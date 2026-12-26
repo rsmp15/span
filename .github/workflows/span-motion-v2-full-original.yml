@@ -1,0 +1,42 @@
+name: Span RN v2 original full native recapture
+on:
+  push:
+    branches: [codex/span-motion-reference-v2-final-delivery]
+    paths: ['motion-parity/reference/v2-original-full-recapture.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: span-rn-v2-full-original-recapture
+  cancel-in-progress: false
+jobs:
+  recapture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact original source APK and actual assembly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python motion-parity/reference/recapture_apk.py motion-parity/reference/v2-original-full-recapture.json recapture-apk
+      - name: Enable KVM and native media tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: false
+          script: adb install -r recapture-apk/reference.apk && bash motion-parity/reference/android-helper/install.sh && mkdir -p motion-parity/evidence-v2-full-original && cp recapture-apk/provenance.json motion-parity/evidence-v2-full-original/apk-provenance.json && SPAN_NATIVE_SDK_DUMP=1 SPAN_APK_SOURCE_HEAD=b85585dd715b7eb6ab339a35b41d9c79744234f2 SPAN_APK_SOURCE_RUN=52010733032 SPAN_REFERENCE_OUT=motion-parity/evidence-v2-full-original python motion-parity/reference/capture_v2_full_original.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rn-motion-v2-full-original-evidence
+          path: motion-parity/evidence-v2-full-original/
+          if-no-files-found: warn

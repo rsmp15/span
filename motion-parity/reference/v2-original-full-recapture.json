@@ -1,0 +1,9 @@
+{
+  "artifactId": 17937551933,
+  "runId": 52010733032,
+  "workflowHead": "b85585dd715b7eb6ab339a35b41d9c79744234f2",
+  "digest": "sha256:967e25735aacb0797ff8662f56315683849397a2ccaec250aff12c028855bcc6",
+  "jobName": "reference-v2",
+  "buildStep": "Build actual pinned native RN fixture",
+  "profile": "Original native full1080x2400 18Mbps ADB tap/swipe/hold, no matched native absolute clock"
+}
