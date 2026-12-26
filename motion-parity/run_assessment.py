@@ -45,6 +45,11 @@ def fetch(spec, cache):
             dest=(extracted/f.filename).resolve()
             assert dest==extracted.resolve() or extracted.resolve() in dest.parents,"Unsafe archive member"
         z.extractall(extracted)
+    sub=spec.get('archiveSubdir')
+    if sub:
+        scoped=(extracted/sub).resolve()
+        assert extracted.resolve() in scoped.parents and scoped.is_dir(),'Invalid declared archive profile directory'
+        return scoped
     return extracted
 
 def locate_files(root,spec,clip):

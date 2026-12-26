@@ -41,6 +41,14 @@ def load_clip(meta_path):
     meta['nativePtsDiagnostics']={'originalDecodedFrames':len(frames),'uniqueTimes':int(keep.sum()),
         'duplicatePtsFrames':len(duplicate_details),'duplicateDetails':duplicate_details,
         'method':'Original raw clip untouched; chronological first actual frame at each PTS only for comparison.'}
+    if meta.get('platform')=='android-emulator':
+        try:
+            from winscope import read_winscope
+            clock=read_winscope(clip)
+            clock['uniqueFrameElapsedNs']=[n for n,k in zip(clock['nativeFrameElapsedNs'],keep) if k]
+            meta['nativeFrameClock']=clock
+        except (ValueError,KeyError,IndexError,subprocess.SubprocessError) as err:
+            meta['nativeFrameClock']={'status':'UNAVAILABLE_OR_UNVERIFIED','reason':str(err)[:300]}
     unique=pts[keep]
     return meta,unique-unique[0],[f for f,k in zip(frames,keep) if k]
 
