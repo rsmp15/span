@@ -104,6 +104,8 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
     meta={'clip':local.name,'sha256':digest(local),'componentId':component_id or name.split('-')[0],'variant':variant,
           'theme':'light','reducedMotion':False,'gesture':gesture,'transition':transition or name.split('-',1)[1],
           'gestureDurationMs':duration,'sourceRun':os.environ['GITHUB_RUN_ID'],
+          'captureHarnessCommit':os.environ.get('GITHUB_SHA'),'apkSourceRun':os.environ.get('SPAN_APK_SOURCE_RUN'),
+          'apkSourceWorkflowHead':os.environ.get('SPAN_APK_SOURCE_HEAD'),
           'gestureDispatchSecondsAfterHostRecordStart':dispatch,'gestureBoundsPx':b,
           'gestureStartPx':[x,y],'gestureEndPx':[x2,y2],'geometryBasis':geometry_basis,
           'sliderTrackBoundsPx':track,'sliderVisualTrackBoundsPx':visual_track,'relatedBoundsBeforePx':support_bounds(before_xml),
