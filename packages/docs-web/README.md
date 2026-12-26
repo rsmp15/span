@@ -5,3 +5,13 @@ The static site adapts actual Apache-2.0 HeroUI v3 documentation code from ce26c
 Motion previews are React-only web references, with eight directly adapted MIT web counterparts from starc007/ui-components at 0820a358bf817735809e2574f9477344df14665a, and independent functional React examples for other motion families. No Flutter web, iframes, native UI runtime, private/pro material, logos or external video/audio assets are included. Upstream copyright and MIT notices are retained.
 
 GitHub Actions builds the static export, tests the actual browser interactions for each motion family and core controls, captures 212 light/dark thumbnails, verifies navigation, search, code switching and copying, and publishes downloadable build artifacts. No PC builds are needed.
+
+## Verified native package revisions
+
+| Framework | Exact source revision | Simulator/CI scope |
+| --- | --- | --- |
+| Flutter | `2d5d427a7bc587415ce110f95c92d09b62fc4003` | [Run 51953692902](https://github.com/rsmp15/span/actions/runs/51953692902): 168 tests on Android and 168 tests on iOS (106 render/scroll + 62 motion interaction cases each), analysis and 105 widget tests |
+| SwiftUI | `a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da` | [Run 51960355599](https://github.com/rsmp15/span/actions/runs/51960355599): 106 catalog entries, 4 iOS simulator UI tests, 5 package unit tests; 62 motion screenshot attachments |
+| Kotlin Compose | `e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc` | [Run 51959705693](https://github.com/rsmp15/span/actions/runs/51959705693): 106 catalog navigations, 8 Android emulator tests, build and unit checks |
+
+Motion usage source files were byte-identical between the earlier pinned revisions and these exact verified revisions. The website's source links now use the verified pins. Simulator evidence is not a claim of physical-device behavior, every variant, pixel-perfect fidelity or exact upstream animation parity. Web previews remain React visual references.

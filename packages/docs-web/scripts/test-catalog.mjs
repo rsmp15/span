@@ -5,6 +5,8 @@ const data=JSON.parse(await readFile(new URL('../src/snippets.json',import.meta.
 assert.equal(Object.keys(data).length,106);
 assert.equal(Object.keys(data).filter(id=>id.startsWith("motion-")).length,62);
 for(const [name,examples] of Object.entries(data)){assert.equal(Object.keys(examples).length,3,name);for(const s of Object.values(examples)){assert.match(s.code,/Span|Motion|dev\.span/);assert.match(s.source,/github\.com\/rsmp15\/span\/blob\//);}}
+const finalPins={"kotlin":"e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc","flutter":"2d5d427a7bc587415ce110f95c92d09b62fc4003","swift":"a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da"};
+for(const [id,examples] of Object.entries(data)) if(id.startsWith('motion-')) for(const [lang,pin] of Object.entries(finalPins)) assert.ok(examples[lang].source.includes('/blob/'+pin+'/'),id+' '+lang+' source must use exact verified pin');
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  const context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
@@ -281,6 +283,13 @@ try{
    }
  });
  console.log('PASS: 62 motion families have interactive web references and all 186 native examples are source-backed.');
+ await openDemo('motion-button');
+ for(const [language,run] of [['Flutter','51953692902'],['SwiftUI','51960355599'],['Kotlin','51959705693']]) {
+   await page.getByRole('tab',{name:language}).click();
+   await expect(page.getByRole('link',{name:'Verification run ↗'})).toHaveAttribute('href','https://github.com/rsmp15/span/actions/runs/'+run);
+ }
+ console.log('PASS: all 186 motion snippet source pins and each final native verification link.');
+
  assert.deepEqual(failures,[], "One or more demo interactions failed");
  console.log('PASS: real pointer/keyboard interaction and observable state across button, controls, overlays, action menus, links, and input examples.');
  assert.deepEqual(pageErrors,[]);
