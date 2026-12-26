@@ -22,7 +22,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 75
     env:
-      SPAN_MODE: ${{ inputs.mode || 'pilot' }}
+      SPAN_MODE: ${{ inputs.mode || 'all' }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Verify capture utilities
