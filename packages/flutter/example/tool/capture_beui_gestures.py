@@ -39,13 +39,25 @@ def capture(component,label,result,kind):
     rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','6',remote])
     time.sleep(1.2)
     if kind=='tap':adb('shell','input','tap',x,y)
+    elif kind=='down':
+        # Reorder handle uses a 220ms delayed native recognizer. Establish a
+        # stationary down before moving; an immediate swipe loses the arena.
+        adb('shell','input','motionevent','DOWN',x,y)
+        time.sleep(.45)
+        for step in range(1,9):
+            adb('shell','input','motionevent','MOVE',x,round(y+(y2-y)*step/8))
+            time.sleep(.06)
+        adb('shell','input','motionevent','UP',x,y2)
     else:adb('shell','input','swipe',x,y,x2,y2,500)
     rec.wait(timeout=15)
     if rec.returncode:raise RuntimeError('screenrecord failed '+component)
-    xml,_=require(result)
-    (ROOT/(component+'-after.xml')).write_text(xml)
-    after=screen(component+'-after.png')
     adb('pull',remote,f)
+    after=screen(component+'-after.png')
+    try: xml,_=require(result)
+    except RuntimeError:
+        (ROOT/(component+'-failed.xml')).write_text(snapshot())
+        raise
+    (ROOT/(component+'-after.xml')).write_text(xml)
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(f)]))['streams'][0]
     return {'id':component,'sourceCommit':os.environ['GITHUB_SHA'],'sourceRun':os.environ['GITHUB_RUN_ID'],
             'gesture':kind,'gestureBoundsPx':b,'startPx':[x,y],'endPx':[x2,y2],'assertedBefore':'Ready','assertedAfter':result,
