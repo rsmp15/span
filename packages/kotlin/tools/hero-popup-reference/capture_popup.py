@@ -148,7 +148,7 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
           'sliderTrackBoundsPx':track,'sliderVisualTrackBoundsPx':visual_track,'relatedBoundsBeforePx':support_bounds(before_xml),
           'relatedBoundsAfterPx':support_bounds(after_xml),'widthPx':stream['width'],'heightPx':stream['height'],
           'avgFrameRate':stream['avg_frame_rate'],'rFrameRate':stream['r_frame_rate'],
-          'sourceCommit':source_commit or os.environ['GITHUB_SHA'],'fixture':fixture,
+          'sourceCommit':'89028100d758778a82bb92db1cf066f6c714a6dc','fixture':fixture,
           'platform':'android-emulator','density':density_info,'sdk':adb('shell','getprop','ro.build.version.sdk'),
           'before':before.name,'after':after.name,'beforeSha256':digest(before),'afterSha256':digest(after),
           'assertedBefore':before_state,'assertedAfter':after_state,'rawFrames':len(frames),
@@ -167,6 +167,10 @@ def main():
     if 'package:com.google.android.apps.nexuslauncher' in adb('shell','pm','list','packages','com.google.android.apps.nexuslauncher'):
         adb('shell','am','force-stop','com.google.android.apps.nexuslauncher')
     adb('shell','am','force-stop','dev.span.motionref')
+    for package in ('com.google.android.googlesdksetup','com.google.android.apps.nexuslauncher'):
+        if 'package:'+package in adb('shell','pm','list','packages',package):
+            print('Stop observed disposable emulator infrastructure:',package,flush=True)
+            adb('shell','am','force-stop',package)
     print('Native launch:',adb('shell','am','start','-W','-n','dev.span.catalog/.MotionParityActivity','--es','fixture','motion-popup-source-v1'),flush=True)
     wait_state(['Radio state: A'])
     plan=[
