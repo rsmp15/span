@@ -28,13 +28,13 @@ rr,cr=regions(rm),regions(cm)
 features={}
 for name in rr:
     f={'reference':rr[name],'candidate':cr[name]}
-    if name=='content':f.update(target=[214,0,166],background=[255,255,255])
-    if name=='follower':f.update(target=[0,160,80],background=[255,255,255])
+    if name=='content':f.update(target=[214,0,166],background=[255,255,255],colorClass='magenta')
+    if name=='follower':f.update(target=[0,160,80],background=[255,255,255],colorClass='green')
     if name=='chevron':f.update(rotationTemplate=True)
     if name=='checkbox':
         # Upstream accent in oklch(0.6204 0.195 253.83) maps approximately
         # to sRGB(4,133,247). White background projection is an estimate
         # affected by field color and video compression, not true opacity.
-        f.update(target=[4,133,247],background=[255,255,255])
+        f.update(target=[4,133,247],background=[255,255,255],colorClass='blue')
     features[name]=f
 pathlib.Path(a.out).write_text(json.dumps({'features':features},indent=2))
