@@ -1,11 +1,11 @@
 {
-  "fixtureKind": "heroui-v2-sampling",
-  "artifactId": 17934675031,
-  "runId": 52002038721,
-  "workflowHead": "4a33dff7a3aa59ffa9afc512f4146d00f3373441",
-  "digest": "sha256:25c090cd1324173a752e367b2ecf992eaf3d7d591a1a33a9e147ef6bd98582c5",
-  "jobName": "reference-v2",
-  "buildStep": "Build actual pinned native RN fixture",
+  "fixtureKind": "heroui-core-half",
+  "artifactId": 17935365763,
+  "runId": 52004252027,
+  "workflowHead": "339318158ce6bb641c7caf1b960da2b686de37cc",
+  "digest": "sha256:4dfd86ac11f7520e565aa08ff3598f551fb2c64afb1e948613dbe0403086a811",
+  "jobName": "reference-android",
+  "buildStep": "Set up actual pinned upstream Expo app",
   "sdkHelper": true,
-  "retry": "actual-sdk-screenshot-samples-and-native-timed-drag"
+  "retry": "half-native-encoder-matched-profile"
 }

@@ -2,7 +2,7 @@
 import json,os,pathlib,shutil,subprocess,sys
 P=pathlib.Path
 spec=json.loads(P('motion-parity/reference/recapture-input.json').read_text())
-script={'heroui-v2':'capture_v2.py','heroui-v2-sampling':'capture_v2_sampling.py','beui-v1':'capture_beui.py'}[spec['fixtureKind']]
+script={'heroui-v2':'capture_v2.py','heroui-core-half':'capture_core_half.py','heroui-v2-sampling':'capture_v2_sampling.py','beui-v1':'capture_beui.py'}[spec['fixtureKind']]
 out=P('motion-parity/evidence-recapture');out.mkdir(parents=True,exist_ok=True)
 shutil.copy('recapture-apk/provenance.json',out/'apk-provenance.json')
 subprocess.run(['adb','install','-r','recapture-apk/reference.apk'],check=True)
