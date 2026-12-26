@@ -34,8 +34,11 @@ try{
    try{
      const p=await ctx.newPage();
      if(failPreview)await p.route("**/native-stills/"+stillSample.thumbnail.file,route=>route.abort());
-     await p.goto("http://127.0.0.1:8766/",{waitUntil:"domcontentloaded"});
+     await p.goto("http://127.0.0.1:8766/",{waitUntil:"networkidle"});
+     await p.getByRole("heading",{name:"All Components",exact:true}).waitFor();
+     const manifestReady=p.waitForResponse(response=>response.url().endsWith("/native-videos/frameworks/swiftui.json")&&response.ok());
      await p.locator("#native-thumbnail-framework").selectOption("swiftui");
+     await manifestReady;
      const card=p.locator('a[href="?component='+stillSample.componentId+'&framework=swiftui"]').filter({has:p.locator(".native-thumbnail-stage")}).first();
      await card.scrollIntoViewIfNeeded();
      const image=card.locator('[data-native-still-thumbnail="'+(failPreview?"original":"optimized")+'"]');
@@ -51,7 +54,7 @@ try{
      if(!failPreview&&width>320){await card.hover();await expect(image).toHaveAttribute("data-native-still-thumbnail","optimized");await expect(card.locator('[data-native-thumbnail="animated"]')).toHaveCount(0);await card.focus();await expect(image).toHaveAttribute("data-native-still-thumbnail","optimized");}
      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      if(!process.env.SPAN_SKIP_THUMBNAILS)await card.screenshot({path:'test-output/native-still-gallery-'+width+'-'+(failPreview?'fallback':'webp')+'.png'});
-     await p.goto("http://127.0.0.1:8766/?component="+stillSample.componentId+"&framework=swiftui",{waitUntil:"domcontentloaded"});
+     await p.goto("http://127.0.0.1:8766/?component="+stillSample.componentId+"&framework=swiftui",{waitUntil:"networkidle"});
      const full=p.locator('[data-native-still-image]');
      await expect(full).toBeVisible();
      await expect(full).toHaveAttribute("src","./native-stills/"+stillSample.file);
