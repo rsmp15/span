@@ -158,6 +158,41 @@ def record(udid, marker, runner_docs, dest, scratch, device, sha, run):
         raise RuntimeError(f"Expected at least three distinct real video frames: {identifier}")
     width, height = int(video["width"]), int(video["height"])
     scale = width / marker["appFrame"]["width"]
+    release_evidence = None
+    if identifier == "button-press":
+        initial = bounds(marker["targetFrame"], scale)
+        final = bounds(done["targetFrameAfter"], scale)
+        x = round(initial[0] + (initial[2]-initial[0])*0.25)
+        y = round((initial[1]+initial[3])/2)
+        # Actual screenshot pixels and actual decoded native frame samples.
+        # This gate catches a frozen pressed overlay/scale even if the action
+        # callback increments the bound count correctly.
+        def rgb_samples(path):
+            values = subprocess.check_output([
+                "ffmpeg","-hide_banner","-loglevel","error","-i",str(path),
+                "-vf",f"format=rgb24,crop=1:1:{x}:{y}",
+                "-an","-fps_mode","passthrough","-pix_fmt","rgb24","-f","rawvideo","-"
+            ])
+            return [list(values[i:i+3]) for i in range(0,len(values),3)]
+        orig = rgb_samples(before)[0]
+        released = rgb_samples(after)[0]
+        press_samples = rgb_samples(raw)
+        target = [53,146,249]
+        def distance(a,b):
+            return sum(abs(i-j) for i,j in zip(a,b))
+        released_width_error = abs((initial[2]-initial[0])-(final[2]-final[0]))
+        release_evidence = {
+            "samplePx": [x,y], "beforeRGB": orig, "releasedRGB": released,
+            "closestRecordedPressRGB": min(press_samples,key=lambda rgb: distance(rgb,target)),
+            "widthErrorPx": released_width_error,
+            "sourceNormalRGB": [4,133,247], "sourcePressedRGB": target,
+            "decodedOriginalFrames": len(press_samples)
+        }
+        write_json(dest / "button-press-release-evidence.json", release_evidence)
+        if (distance(orig,[4,133,247])>6 or distance(orig,released)>6
+                or released_width_error>3
+                or min(distance(rgb,target) for rgb in press_samples)>22):
+            raise RuntimeError(f"Native button failed actual visual press/release: {release_evidence}")
     payload = {
         "componentId": component, "variant": variant, "fixture": "motion-reference-v2",
         "theme": "light", "reducedMotion": False, "platform": "ios-simulator",
@@ -186,7 +221,8 @@ def record(udid, marker, runner_docs, dest, scratch, device, sha, run):
 
         "assertedBefore": done["actualBefore"], "assertedAfter": done["actualAfter"],
         "gestureDispatchSecondsAfterHostRecordStart": done["gestureInvokedEpoch"] - started_epoch,
-        "gestureDispatchNote": "Approximate XCUI invocation, not native touch onset. Derive onset from raw frames."
+        "gestureDispatchNote": "Approximate XCUI invocation, not native touch onset. Derive onset from raw frames.",
+        "buttonReleaseEvidence": release_evidence
     }
     write_json(dest / f"{identifier}.json", payload)
     print(f"Recorded {identifier}, {width}x{height}, {len(timestamps)} actual PTS, {len(hashes)} distinct sampled frames", flush=True)

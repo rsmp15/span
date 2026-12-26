@@ -81,7 +81,15 @@ struct SpanSourcePressPresentation<Content: View>: View {
         TimelineView(.animation(paused: !animating || !isAnimated)) { context in
             let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
             let color = highlight ?? Color(spanRGB: scheme == .dark ? 0xD4D4D8 : 0x3F3F46)
-            let alpha = isAnimated ? opacity.value(at: context.date) : 0
+            // A paused TimelineView may retain its last scheduled date. Never
+            // render a stale in-flight sample after native press release.
+            // While active, sample actual elapsed presentation time; once
+            // settled, use the current native ButtonStyle configuration.
+            let t = max(context.date, Date())
+            let alpha = !isAnimated ? 0 : animating ? opacity.value(at: t) :
+                (pressed && highlights ? (highlight == nil ? 0.1 : 1) : 0)
+            let scaleValue = !isAnimated ? 1 : animating ? scale.value(at: t) :
+                (pressed ? SpanCoreControlMotion.pressedScale(width: width) : 1)
             label
                 .background(GeometryReader { proxy in Color.clear.preference(key: SpanMeasuredControlWidth.self, value: proxy.size.width) })
                 .background {
@@ -95,7 +103,7 @@ struct SpanSourcePressPresentation<Content: View>: View {
                         shape.fill(color.opacity(alpha)).allowsHitTesting(false)
                     }
                 }
-                .scaleEffect(CGFloat(isAnimated ? scale.value(at: context.date) : 1))
+                .scaleEffect(CGFloat(scaleValue))
                 .transaction { $0.animation = nil }
         }
         .onPreferenceChange(SpanMeasuredControlWidth.self) { value in
@@ -107,7 +115,12 @@ struct SpanSourcePressPresentation<Content: View>: View {
             guard animating && isAnimated else { return }
             let delay = max(0,max(scale.deadline,opacity.deadline).timeIntervalSinceNow+0.04)
             try? await Task.sleep(nanoseconds: UInt64(delay*1_000_000_000))
-            if !Task.isCancelled { animating = false }
+            if !Task.isCancelled {
+                let now = Date()
+                scale = .settled(pressed ? SpanCoreControlMotion.pressedScale(width: width) : 1, at: now)
+                opacity = .settled(pressed && highlights ? (highlight == nil ? 0.1 : 1) : 0, at: now)
+                animating = false
+            }
         }
     }
 }

@@ -43,3 +43,11 @@ same-platform RN frame comparisons pass. Native font rendering, color
 interpolation, layout spring integration, button ripple, select popover
 chrome, and subvariant coverage must be measured separately. No claim of
 pixel-perfect parity.
+
+The real raw v2 run 52004222734 exposed a visual defect despite its correct
+logical action count: the native button highlight and pressed scale remained
+visible after release. This targeted source update explicitly uses the current
+native ButtonStyle state when the presentation timeline is paused, and verifies
+actual screenshot RGB and released accessibility width plus a sampled original
+pressed frame. The prior footage remains genuine diagnostic evidence, not
+proof of correct visual release or upstream frame parity.
