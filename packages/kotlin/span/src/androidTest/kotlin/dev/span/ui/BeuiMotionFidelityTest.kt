@@ -5,6 +5,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
@@ -87,5 +90,33 @@ class BeuiMotionFidelityTest {
         }
         compose.waitForIdle()
         compose.onNodeWithText("Order: Second,Third,First").assertExists()
+    }
+    @Test fun visualCheckboxKeepsAccessibleHitAreaAndAccordionGroupSingleState(){
+        var visual=Rect.Zero
+        compose.setContent{MotionTheme(disableAnimation=true){
+            var checked by remember{mutableStateOf(false)}
+            var selected by remember{mutableStateOf<String?>(null)}
+            Column(Modifier.fillMaxWidth().padding(top=24.dp)){
+                MotionCheckbox(checked,{checked=it},"Accept small",Modifier.onGloballyPositioned{visual=it.boundsInRoot()})
+                Spacer(Modifier.height(30.dp))
+                MotionBouncyAccordionGroup(listOf(
+                    MotionAccordionEntry("first","First group"){Text("First content")},
+                    MotionAccordionEntry("second","Second group"){Text("Second content")}),selected,{selected=it})
+            }
+        }}
+        compose.waitForIdle()
+        val maxVisual=with(compose.density){24.dp.toPx()}
+        org.junit.Assert.assertTrue("Visual checkbox layout stays source-sized instead of occupying touch slop: ${visual.height}",visual.height in 1f..maxVisual)
+        // Native Compose's extended touch target must still react outside the visual rectangle.
+        val extra=with(compose.density){8.dp.toPx()}
+        compose.onRoot().performTouchInput{click(Offset(visual.center.x,visual.top-extra))}
+        compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role,androidx.compose.ui.semantics.Role.Checkbox)).assertIsOn()
+        compose.onNodeWithText("First group").performClick()
+        compose.onNodeWithText("First content").assertExists()
+        compose.onNodeWithText("Second group").performClick()
+        compose.onNodeWithText("First content").assertDoesNotExist()
+        compose.onNodeWithText("Second content").assertExists()
+        compose.onNodeWithText("Second group").performClick()
+        compose.onNodeWithText("Second content").assertDoesNotExist()
     }
 }

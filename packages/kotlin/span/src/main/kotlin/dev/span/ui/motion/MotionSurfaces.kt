@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.geometry.Offset
@@ -34,6 +35,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.window.Dialog
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
@@ -71,21 +74,52 @@ private fun beuiDurationSpring(ratio:Float)=Easing{t->
         response(t)/response(1f)
     }
 }
+data class MotionAccordionEntry(val id:String,val title:String,val enabled:Boolean=true,val content:@Composable ()->Unit)
+@Composable fun MotionBouncyAccordionGroup(entries:List<MotionAccordionEntry>,selected:String?,onSelected:(String?)->Unit,
+    modifier:Modifier=Modifier,collapsible:Boolean=true){
+    val activeIndex=entries.indexOfFirst{it.id==selected}
+    Column(modifier.fillMaxWidth()){
+        entries.forEachIndexed{index,item->key(item.id){
+            val open=item.id==selected
+            val previousOpen=activeIndex==index-1
+            val nextOpen=activeIndex==index+1
+            MotionBouncyRow(item.title,open,{
+                val next=if(open){if(collapsible)null else item.id}else item.id
+                if(next!=selected)onSelected(next)
+            },Modifier.fillMaxWidth(),startsGroup=open||index==0||previousOpen,
+                endsGroup=open||index==entries.lastIndex||nextOpen,
+                separated=index>0&&(open||previousOpen),enabled=item.enabled,content=item.content)
+        }}
+    }
+}
 @Composable fun MotionBouncyAccordion(title:String,expanded:Boolean,onChange:(Boolean)->Unit,modifier:Modifier=Modifier,content:@Composable ()->Unit){
+    MotionBouncyRow(title,expanded,{onChange(!expanded)},modifier,startsGroup=true,endsGroup=true,separated=false,enabled=true,content=content)
+}
+@Composable private fun MotionBouncyRow(title:String,expanded:Boolean,onToggle:()->Unit,modifier:Modifier,startsGroup:Boolean,endsGroup:Boolean,separated:Boolean,enabled:Boolean,content:@Composable ()->Unit){
     val no=MotionTheme.disableAnimation;val c=MotionTheme.colors
     val interaction=remember{MutableInteractionSource()};val pressed by interaction.collectIsPressedAsState()
     val rotation by animateFloatAsState(if(expanded)180f else 0f,if(no)snap()else tween(420,easing=beuiDurationSpring(.72f)),label="accordion chevron")
-    val highlight by animateFloatAsState(if(pressed).08f else 0f,if(no)snap()else tween(if(pressed)80 else 220,easing=MotionPhysics.easeOut),label="accordion press highlight")
-    val shape=RoundedCornerShape(16.dp)
-    Column(modifier.fillMaxWidth().clip(shape).background(c.surface).border(1.dp,c.borderStrong.copy(alpha=.45f),shape)){
+    val highlight by animateFloatAsState(if(pressed).05f else 0f,if(no)snap()else tween(if(pressed)80 else 220,easing=MotionPhysics.easeOut),label="accordion press highlight")
+    val gap by animateDpAsState(if(separated)12.dp else 0.dp,if(no)snap()else tween(550,easing=beuiDurationSpring(.62f)),label="accordion group gap")
+    val top by animateDpAsState(if(startsGroup)28.dp else 0.dp,if(no)snap()else tween(550,easing=beuiDurationSpring(.62f)),label="accordion group top radius")
+    val bottom by animateDpAsState(if(endsGroup)28.dp else 0.dp,if(no)snap()else tween(550,easing=beuiDurationSpring(.62f)),label="accordion group bottom radius")
+    val shape=RoundedCornerShape(topStart=top.coerceAtLeast(0.dp),topEnd=top.coerceAtLeast(0.dp),bottomStart=bottom.coerceAtLeast(0.dp),bottomEnd=bottom.coerceAtLeast(0.dp))
+    Column(modifier.fillMaxWidth().padding(top=gap.coerceAtLeast(0.dp)).alpha(if(enabled)1f else .5f).clip(shape).background(c.surface)){
         Row(Modifier.fillMaxWidth().heightIn(min=54.dp).background(c.foreground.copy(alpha=highlight))
-            .clickable(interactionSource=interaction,indication=null,role=Role.Button){onChange(!expanded)}
-            .semantics{stateDescription=if(expanded)"Expanded"else"Collapsed"}.padding(horizontal=14.dp),verticalAlignment=Alignment.CenterVertically){
-            MotionText(title,Modifier.weight(1f),size=16);MotionText("⌄",Modifier.rotate(rotation),size=18)
+            .clickable(interactionSource=interaction,indication=null,enabled=enabled,role=Role.Button,onClick=onToggle)
+            .semantics{stateDescription=if(expanded)"Expanded"else"Collapsed"}.padding(horizontal=20.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)){
+            Text(title,Modifier.weight(1f),color=c.foreground,fontSize=15.sp,fontWeight=FontWeight.Medium,lineHeight=20.sp)
+            Box(Modifier.size(24.dp).rotate(rotation),contentAlignment=Alignment.Center){
+                Canvas(Modifier.size(16.dp)){
+                    val unit=size.width/24f
+                    drawLine(c.muted,Offset(6f*unit,9f*unit),Offset(12f*unit,15f*unit),strokeWidth=2f*unit,cap=StrokeCap.Round)
+                    drawLine(c.muted,Offset(12f*unit,15f*unit),Offset(18f*unit,9f*unit),strokeWidth=2f*unit,cap=StrokeCap.Round)
+                }
+            }
         }
         AnimatedVisibility(expanded,enter=expandVertically(if(no)snap()else tween(580,easing=beuiDurationSpring(.68f)))+fadeIn(tween(if(no)0 else 180,easing=MotionPhysics.easeOut)),
             exit=shrinkVertically(if(no)snap()else tween(520,easing=beuiDurationSpring(.55f)))+fadeOut(tween(if(no)0 else 180,easing=MotionPhysics.easeOut))){
-            Box(Modifier.fillMaxWidth().padding(start=14.dp,end=14.dp,bottom=14.dp)){content()}
+            Box(Modifier.fillMaxWidth().padding(start=20.dp,end=20.dp,bottom=20.dp)){content()}
         }
     }
 }
