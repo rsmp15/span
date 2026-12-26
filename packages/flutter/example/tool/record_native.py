@@ -22,11 +22,23 @@ TREATMENTS = {
     "motion-checkbox": "activate checkbox and verify changed state",
     "motion-bouncy-accordion": "expand accordion and verify changed state",
 }
+ALL_IDS = ["accordion","alert","avatar","bottom-sheet","button","card","checkbox","chip","close-button","control-field","description","dialog","field-error","glass-view","input","input-group","input-otp","label","link-button","list-group","menu","motion-add-to-cart","motion-agent-activity","motion-alert","motion-animated-badge","motion-approval-card","motion-avatar-group","motion-before-after","motion-bookmark-button","motion-bottom-sheet","motion-bouncy-accordion","motion-button","motion-card","motion-checkbox","motion-citations","motion-code-block","motion-color-picker","motion-confetti","motion-copy-button","motion-donut","motion-expandable-control","motion-file-diff","motion-follow-button","motion-image-generation","motion-image-viewer","motion-input","motion-keypad","motion-like-button","motion-line-chart","motion-loader","motion-loading-states","motion-lock-toggle","motion-menu","motion-message","motion-message-bubble","motion-message-scroller","motion-morphing-modal","motion-multi-select","motion-mute-toggle","motion-notification-bell","motion-number","motion-otp-input","motion-prompt-input","motion-radio","motion-range-slider","motion-select","motion-slide-button","motion-sortable-stack","motion-sparkline","motion-star-rating","motion-streaming-response","motion-swipe-deck","motion-swipeable-list","motion-switch","motion-tabs","motion-text-animation","motion-toast","motion-todo-list","motion-tool-approval","motion-tool-result","motion-upvote-button","motion-voice-orb","motion-wheel-picker","popover","portal","pressable-feedback","radio","radio-group","scroll-shadow","search-field","select","separator","skeleton","skeleton-group","slider","spinner","sub-menu","surface","switch","tabs","tag-group","text","text-area","text-field","theme-background","toast"]
+STATIC = ["avatar","chip","text","surface","separator","glass-view","theme-background","spinner"]
+TREATMENTS.update({"close-button":"Dismiss message with actual close button","link-button":"Tap Terms and verify selection","pressable-feedback":"Press feedback control and verify press counter","tag-group":"Select Travel and verify tag selection","description":"Enter invalid email and verify description changes","input":"Enter sample email with keyboard hidden","input-group":"Enter sample password and reveal text","input-otp":"Enter six digits and verify completion","label":"Enter sample username in labeled field","control-field":"Toggle control field","field-error":"Toggle live validation error","search-field":"Enter sample query in search field","text-area":"Enter message in native text area","text-field":"Enter sample email into labeled text field","radio":"Toggle radio","radio-group":"Choose express shipping","slider":"Move volume slider and verify output change","tabs":"Switch to appearance tab","card":"Add to cart and verify feedback","list-group":"Tap account item and verify feedback","scroll-shadow":"Scroll list to expose additional rows","skeleton":"Toggle loading state to real content","skeleton-group":"Toggle grouped loading state to real content","alert":"Dismiss success alert","bottom-sheet":"Open bottom sheet and verify content","dialog":"Open dialog and verify content","menu":"Open menu and choose New file","sub-menu":"Open preferences submenu and select Dark","popover":"Open fact popover","toast":"Show success toast","portal":"Open portal and verify overlay","motion-keypad":"Enter three digits via native keypad","motion-input":"Enter sample text and validate","motion-otp-input":"Enter verification digits and verify success","motion-prompt-input":"Enter prompt and submit","motion-color-picker":"Move native hue slider","motion-range-slider":"Move native range slider","motion-star-rating":"Rate four stars","motion-select":"Expand options then select a value","motion-tabs":"Select second tab","motion-radio":"Select second radio value","motion-multi-select":"Select an option","motion-before-after":"Drag image comparison reveal","motion-slide-button":"Drag thumb to confirm","motion-swipe-deck":"Swipe top card","motion-swipeable-list":"Swipe first list item to dismiss","motion-wheel-picker":"Scroll native wheel picker"})
+for name in STATIC:
+    TREATMENTS[name] = "Static/idle native render; no interaction asserted"
+for name in ALL_IDS:
+    TREATMENTS.setdefault(name, "Activate native component; assert semantic state transition")
 def run(*cmd, **kwargs):
     return subprocess.run(cmd, check=True, text=True, **kwargs)
 
 def main():
     dest = pathlib.Path(sys.argv[1]).resolve()
+    mode = os.environ.get("SPAN_VIDEO_MODE", "pilot")
+    index = int(os.environ.get("SPAN_VIDEO_SHARD", "0"))
+    count = int(os.environ.get("SPAN_VIDEO_SHARDS", "1"))
+    names = PILOT if mode == "pilot" else ALL_IDS
+    selected = [name for i, name in enumerate(names) if i % count == index]
     output = dest / "flutter"
     output.mkdir(parents=True, exist_ok=True)
     serial = os.environ.get("ANDROID_SERIAL", "emulator-5554")
@@ -57,7 +69,7 @@ def main():
             target = output / f"{component}.mp4"
             raw_meta = json.loads(run("ffprobe", "-v", "error", "-show_format", "-of", "json", str(raw), capture_output=True).stdout)
             raw_duration = float(raw_meta["format"]["duration"])
-            assert raw_duration >= 1.2, (component, "native recording too short", raw_duration)
+            assert component in STATIC or raw_duration >= 1.2, (component, "native recording too short", raw_duration)
             run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw),
                 "-an", "-vf", "scale=320:640:flags=lanczos,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=6,trim=duration=6",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23",
@@ -77,7 +89,7 @@ def main():
             hashes = run("ffmpeg", "-v", "error", "-i", str(target), "-f", "framemd5", "-",
                 capture_output=True).stdout.splitlines()
             distinct = {line.rsplit(",", 1)[-1].strip() for line in hashes if not line.startswith("#")}
-            assert len(distinct) > 4, (component, "frozen recording")
+            assert component in STATIC or len(distinct) > 4, (component, "frozen recording")
             captures.append({"componentId": component, "framework": "flutter",
                 "device": {"platform": "Android", "name": device, "osVersion": android, "simulator": True},
                 "sourceCommit": os.environ["GITHUB_SHA"], "sourceRun": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
@@ -95,7 +107,7 @@ def main():
         if not match:
             return
         event, component = match.groups()
-        if component not in PILOT:
+        if component not in selected:
             errors.append(f"Unexpected marker {component}")
             return
         if event == "PASS":
@@ -112,7 +124,7 @@ def main():
         threads.append(thread)
         print(f"CAPTURE_STARTED {component}", flush=True)
     test = subprocess.Popen(["flutter", "test", "integration_test/video_capture_test.dart",
-        "-d", serial, "--reporter", "expanded", "--dart-define=SPAN_RECORDING=true"],
+        "-d", serial, "--reporter", "expanded", "--dart-define=SPAN_RECORDING=true", f"--dart-define=SPAN_VIDEO_MODE={mode}", f"--dart-define=SPAN_VIDEO_SHARD={index}", f"--dart-define=SPAN_VIDEO_SHARDS={count}"],
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
     try:
         assert test.stdout
@@ -124,12 +136,12 @@ def main():
         for thread in threads:
             thread.join(timeout=30)
         assert not errors, errors
-        assert passed == set(PILOT), ("interaction markers", passed)
-        assert {c["componentId"] for c in captures} == set(PILOT), ("capture IDs", captures)
+        assert passed == set(selected), ("interaction markers", passed)
+        assert {c["componentId"] for c in captures} == set(selected), ("capture IDs", captures)
         for clip in captures:
-            clip["interactionVerified"] = True
+            clip["interactionVerified"] = clip["componentId"] not in STATIC
         manifest = {"schemaVersion": 1, "source": "native Android screenrecord of actual Flutter app",
-            "coverage": "pilot", "videos": sorted(captures, key=lambda c: c["componentId"])}
+            "coverage": mode, "shard": index, "shards": count, "videos": sorted(captures, key=lambda c: c["componentId"])}
         (dest / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         print(f"MANIFEST_VALIDATED {len(captures)} real native clips", flush=True)
     finally:

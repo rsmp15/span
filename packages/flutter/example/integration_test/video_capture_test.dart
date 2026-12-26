@@ -22,6 +22,16 @@ Future<void> tapVisible(WidgetTester tester, Finder target) async {
   await pause(tester, 300);
 }
 
+Future<void> enterSample(WidgetTester tester, String sample) async {
+  final target = find.byType(EditableText).first;
+  await tester.ensureVisible(target);
+  await tester.enterText(target, sample);
+  await SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
+  FocusManager.instance.primaryFocus?.unfocus();
+  await pause(tester, 300);
+  expect(tester.widget<EditableText>(target).controller.text, sample);
+}
+
 Future<void> exercise(WidgetTester tester, String id) async {
   switch (id) {
     case 'button':
@@ -56,6 +66,169 @@ Future<void> exercise(WidgetTester tester, String id) async {
       await tapVisible(tester, find.text('Select a state'));
       await tapVisible(tester, find.text('California').first);
       expect(find.text('California'), findsOneWidget);
+    case 'close-button':
+      await tapVisible(tester, find.byType(SpanCloseButton).first);
+      expect(find.text('Dismissible message'), findsNothing);
+    case 'link-button':
+      await tapVisible(tester, find.text('Terms'));
+      expect(find.text('Terms selected'), findsOneWidget);
+    case 'pressable-feedback':
+      await tapVisible(tester, find.byType(SpanPressableFeedback).first);
+      expect(find.text('Pressed: 1'), findsOneWidget);
+    case 'tag-group':
+      await tapVisible(tester, find.text('Travel').first);
+      expect(tester.widget<SpanTagGroup>(find.byType(SpanTagGroup).first).selected, contains('travel'));
+    case 'description':
+      await enterSample(tester, 'invalid');
+      expect(find.text('Enter a valid email address.'), findsOneWidget);
+    case 'input':
+    case 'text-field':
+      await enterSample(tester, 'hello@example.com');
+    case 'input-group':
+      await enterSample(tester, 'Sample123');
+      await tapVisible(tester, find.byTooltip('Show password'));
+      expect(find.byTooltip('Hide password'), findsOneWidget);
+    case 'input-otp':
+      await enterSample(tester, '123456');
+      expect(find.text('Completed: 123456'), findsOneWidget);
+    case 'label':
+      await enterSample(tester, 'span_user');
+    case 'control-field':
+      final target = find.byType(SpanControlField).first;
+      expect(tester.widget<SpanControlField>(target).isSelected, isTrue);
+      await tapVisible(tester, target);
+      expect(tester.widget<SpanControlField>(target).isSelected, isFalse);
+    case 'field-error':
+      await tapVisible(tester, find.text('Toggle validation error'));
+      expect(find.text('Username is already taken'), findsNothing);
+    case 'search-field':
+      await enterSample(tester, 'components');
+    case 'text-area':
+      await enterSample(tester, 'Hello from Span!');
+    case 'radio':
+      final target = find.byType(SpanRadio).at(1);
+      await tapVisible(tester, target);
+      expect(tester.widget<SpanRadio>(target).isSelected, isTrue);
+    case 'radio-group':
+      await tapVisible(tester, find.text('Express shipping'));
+      expect(tester.widget<SpanRadioGroup<String>>(find.byType(SpanRadioGroup<String>).first).value, 'express');
+    case 'slider':
+      final target = find.byType(SpanSlider).first;
+      final area = tester.getRect(target);
+      final oldLabel = find.descendant(of:target, matching:find.text('30'));
+      expect(oldLabel, findsOneWidget);
+      await tester.tapAt(Offset(area.left+area.width*.8, area.bottom-10));
+      await pause(tester, 350);
+      expect(oldLabel, findsNothing);
+    case 'tabs':
+      await tapVisible(tester, find.text('Appearance').first);
+      expect(tester.widget<SpanTabs<String>>(find.byType(SpanTabs<String>).first).value, 'appearance');
+    case 'card':
+      await tapVisible(tester, find.text('Add to cart').first);
+      expect(find.text('Added to cart'), findsOneWidget);
+    case 'list-group':
+      await tapVisible(tester, find.text('Personal Info').first);
+      expect(find.byType(SnackBar), findsOneWidget);
+    case 'scroll-shadow':
+      await tester.drag(find.byType(ListView).first, const Offset(0, -170));
+      await pause(tester, 450);
+      expect(find.text('Scroll item 7'), findsWidgets);
+    case 'skeleton':
+    case 'skeleton-group':
+      await tapVisible(tester, find.byType(SwitchListTile).first);
+      expect(find.text('Loaded Content'), findsOneWidget);
+    case 'alert':
+      await tapVisible(tester, find.byType(SpanOverlayClose).first);
+      expect(find.text('Reset alert'), findsOneWidget);
+    case 'bottom-sheet':
+      await tapVisible(tester, find.text('Basic bottom sheet'));
+      expect(find.text('Keep yourself safe'), findsOneWidget);
+    case 'dialog':
+      await tapVisible(tester, find.text('Basic dialog'));
+      expect(find.text('Low Disk Space'), findsOneWidget);
+    case 'menu':
+      await tapVisible(tester, find.text('Actions').first);
+      await tapVisible(tester, find.text('New file').first);
+      expect(find.text('Selected: New file'), findsOneWidget);
+    case 'sub-menu':
+      await tapVisible(tester, find.text('Preferences'));
+      await tapVisible(tester, find.text('Appearance').first);
+      await tapVisible(tester, find.text('Dark').first);
+      expect(find.text('Selected: Dark'), findsOneWidget);
+    case 'popover':
+      await tapVisible(tester, find.text('Did you know?'));
+      expect(find.text('Fun Fact!'), findsOneWidget);
+    case 'toast':
+      await tapVisible(tester, find.text('Success toast'));
+      expect(find.text('Plan upgraded'), findsOneWidget);
+    case 'portal':
+      await tapVisible(tester, find.text('Open portal'));
+      expect(find.text('Portal content'), findsOneWidget);
+    case 'avatar':
+    case 'chip':
+    case 'text':
+    case 'surface':
+    case 'separator':
+    case 'glass-view':
+    case 'theme-background':
+    case 'spinner':
+      // Intentionally static render, or idle animation; no interaction claim.
+      await pause(tester, 800);
+      if (id == 'text' || id == 'surface') {
+        await tester.drag(find.byKey(ValueKey('page/$id')), const Offset(0,-160));
+        await pause(tester, 300);
+      }
+    case 'motion-keypad':
+      await tapVisible(tester, find.text('1').first);
+      await tapVisible(tester, find.text('2').first);
+      await tapVisible(tester, find.text('3').first);
+      expect(find.text('123'), findsOneWidget);
+    case 'motion-input':
+    case 'motion-otp-input':
+    case 'motion-prompt-input':
+      await enterSample(tester, id == 'motion-otp-input' ? '123456' : 'Hello Span');
+      await tapVisible(tester, find.byKey(const ValueKey('motion-action')).first);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('motion-state'))).data,
+        id == 'motion-prompt-input' ? 'Sent' : 'Success');
+    case 'motion-color-picker':
+    case 'motion-range-slider':
+      final slider = find.byType(Slider).first;
+      final bounds = tester.getRect(slider);
+      await tester.tapAt(Offset(bounds.left+bounds.width*.8,bounds.center.dy));
+      await pause(tester, 350);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('motion-state'))).data, isNot('Ready'));
+    case 'motion-star-rating':
+      await tapVisible(tester, find.byType(IconButton).at(3));
+      expect(find.text('Rating 4'), findsOneWidget);
+    case 'motion-select':
+      await tapVisible(tester, find.byKey(const ValueKey('motion-action')).first);
+      await tapVisible(tester, find.text('Kai').first);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('motion-state'))).data, 'Kai');
+    case 'motion-tabs':
+    case 'motion-radio':
+    case 'motion-multi-select':
+      await tapVisible(tester, find.text('Kai').first);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('motion-state'))).data, 'Kai');
+    case 'motion-before-after':
+      await tester.drag(find.byType(SpanMotionBeforeAfter), const Offset(-110,0));
+      await pause(tester, 350);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('motion-state'))).data, startsWith('Reveal'));
+    case 'motion-slide-button':
+      await tester.drag(find.byKey(const ValueKey('motion-action')), const Offset(145,0));
+      await pause(tester, 350);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('motion-state'))).data, 'Confirmed');
+    case 'motion-swipe-deck':
+      await tester.drag(find.text('Card 1').first, const Offset(135,0));
+      await pause(tester, 350);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('motion-state'))).data, 'Swiped');
+    case 'motion-swipeable-list':
+      await tester.drag(find.byType(Dismissible).first, const Offset(-250,0));
+      await pause(tester, 650);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('motion-state'))).data, startsWith('Removed'));
+    case 'motion-wheel-picker':
+      await tester.drag(find.byType(ListWheelScrollView), const Offset(0,-75));
+      await pause(tester, 300);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('motion-state'))).data, isNot('Ready'));
     default:
       final state = find.byKey(const ValueKey('motion-state'));
       final action = find.byKey(const ValueKey('motion-action')).first;
@@ -81,6 +254,36 @@ String treatment(String id) => switch (id) {
   _ => 'activate native component and verify changed state',
 };
 
+
+// Representative actual Span button snippet, not a screenshot or mock:
+// pressing the small and medium buttons visibly advances the counter.
+class FocusedButtonVideoDemo extends StatefulWidget {
+  const FocusedButtonVideoDemo({super.key});
+  @override
+  State<FocusedButtonVideoDemo> createState() => _FocusedButtonVideoDemoState();
+}
+class _FocusedButtonVideoDemoState extends State<FocusedButtonVideoDemo> {
+  int presses = 0;
+  void _press() => setState(() => presses++);
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const SpanText('Button', type: SpanTextType.h5),
+      const SizedBox(height: 16),
+      Wrap(spacing: 10, runSpacing: 10, children: [
+        SpanButton(size: SpanActionSize.sm, label: 'Small Button', onPressed: _press),
+        SpanButton(size: SpanActionSize.md, label: 'Medium Button', onPressed: _press),
+      ]),
+      const SizedBox(height: 12),
+      SpanButton(label: 'Secondary', variant: SpanButtonVariant.secondary, onPressed: _press),
+      const SizedBox(height: 16),
+      SpanDescription('Pressed: $presses'),
+    ],
+  );
+}
+
 // Dedicated video stage. It renders the actual native gallery demo in the
 // same Span theme without navigation/title chrome. Short examples center;
 // tall examples remain native scrollable surfaces.
@@ -94,7 +297,7 @@ class NativeVideoStage extends StatelessWidget {
     home: Scaffold(
       body: SafeArea(
         child: LayoutBuilder(builder: (context, constraints) {
-          final demo = componentDemos[component]!;
+          final WidgetBuilder demo = component == 'button' ? (_) => const FocusedButtonVideoDemo() : componentDemos[component]!;
           return SingleChildScrollView(
             key: ValueKey('page/$component'),
             padding: const EdgeInsets.all(24),
@@ -119,7 +322,13 @@ void main() {
   }
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
-  for (final id in pilotIds) {
+  const mode = String.fromEnvironment('SPAN_VIDEO_MODE', defaultValue: 'pilot');
+  const index = int.fromEnvironment('SPAN_VIDEO_SHARD', defaultValue: 0);
+  const count = int.fromEnvironment('SPAN_VIDEO_SHARDS', defaultValue: 1);
+  final names = mode == 'pilot' ? pilotIds : (componentDemos.keys.toList()..sort());
+  if (names.length != (mode == 'pilot' ? 8 : 106)) throw StateError('Unexpected video inventory');
+  final assigned = [for (var i=0;i<names.length;i++) if(i%count==index) names[i]];
+  for (final id in assigned) {
     testWidgets('native recording: $id', (tester) async {
       await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
       await tester.pumpWidget(NativeVideoStage(key: ValueKey(id), component: id));

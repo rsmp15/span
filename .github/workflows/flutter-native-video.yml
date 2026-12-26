@@ -9,10 +9,18 @@ concurrency:
   group: span-flutter-native-video-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  pilot:
-    name: Record actual Flutter Android pilot
+  capture:
+    name: Record actual Flutter Android shard ${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      SPAN_VIDEO_MODE: all
+      SPAN_VIDEO_SHARD: ${{ matrix.shard }}
+      SPAN_VIDEO_SHARDS: 4
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
@@ -43,8 +51,27 @@ jobs:
           script: cd packages/flutter/example && python3 -u tool/record_native.py "${{ runner.temp }}/span-flutter-video"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: span-flutter-native-pilot
+          name: span-flutter-native-shard-${{ matrix.shard }}
           path: ${{ runner.temp }}/span-flutter-video
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+  assemble:
+    name: Verify and assemble all 106 native clips
+    needs: capture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: span-flutter-native-shard-*
+          path: ${{ runner.temp }}/shards
+      - name: Verify and assemble
+        run: python3 packages/flutter/example/tool/assemble_native.py "${{ runner.temp }}/shards" "${{ runner.temp }}/span-flutter-all"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: span-flutter-native-all
+          path: ${{ runner.temp }}/span-flutter-all
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
