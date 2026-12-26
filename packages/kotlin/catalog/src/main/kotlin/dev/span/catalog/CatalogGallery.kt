@@ -17,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -136,6 +138,7 @@ private fun SpanColors.darkMode()=background.red<.25f
     BackHandler(current!=null){current=null}
     SpanTheme(dark){
         val c=SpanTheme.colors
+        val focus=LocalFocusManager.current
         val selected=galleryEntries.find{it.id==current}
         Scaffold(containerColor=c.background,topBar={
             TopAppBar(colors=TopAppBarDefaults.topAppBarColors(containerColor=c.surface,titleContentColor=c.foreground),
@@ -151,8 +154,9 @@ private fun SpanColors.darkMode()=background.red<.25f
                     (library=="All"||((library=="Motion")==entry.motion))&&(group==null||group==entry.group)&&
                     (query.isBlank()||listOf(entry.title,entry.id,entry.summary,entry.group.label).any{it.contains(query.trim(),ignoreCase=true)})
                 }}
-                BoxWithConstraints(Modifier.padding(padding).fillMaxSize()){
-                    val columns=if(maxWidth>=840.dp)4 else if(maxWidth>=600.dp)3 else if(maxWidth>=340.dp)2 else 1
+                Box(Modifier.padding(padding).fillMaxSize()){
+                    val availableWidth=LocalConfiguration.current.screenWidthDp
+                    val columns=if(availableWidth>=840)4 else if(availableWidth>=600)3 else if(availableWidth>=340)2 else 1
                     LazyColumn(Modifier.testTag("catalog-list").fillMaxSize().padding(horizontal=16.dp),state=listState,verticalArrangement=Arrangement.spacedBy(11.dp),contentPadding=PaddingValues(bottom=24.dp)){
                         item("intro"){
                             Column(Modifier.padding(top=20.dp,bottom=3.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
@@ -165,14 +169,14 @@ private fun SpanColors.darkMode()=background.red<.25f
                         item("library"){
                             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.surface).border(1.dp,c.border,RoundedCornerShape(12.dp)).padding(4.dp),horizontalArrangement=Arrangement.spacedBy(4.dp)){
                                 listOf("All","Core","Motion").forEach{value->val chosen=library==value
-                                    Box(Modifier.weight(1f).heightIn(min=40.dp).clip(RoundedCornerShape(9.dp)).background(if(chosen)c.foreground else Color.Transparent).clickable(role=Role.Tab){library=value},contentAlignment=Alignment.Center){Text(value,color=if(chosen)c.background else c.muted,fontWeight=if(chosen)FontWeight.SemiBold else FontWeight.Medium,fontSize=13.sp)}
+                                    Box(Modifier.weight(1f).heightIn(min=40.dp).testTag("library-${value.lowercase()}").clip(RoundedCornerShape(9.dp)).background(if(chosen)c.foreground else Color.Transparent).clickable(role=Role.Tab){focus.clearFocus();library=value},contentAlignment=Alignment.Center){Text(value,color=if(chosen)c.background else c.muted,fontWeight=if(chosen)FontWeight.SemiBold else FontWeight.Medium,fontSize=13.sp)}
                                 }
                             }
                         }
                         item("filters"){
                             Column(verticalArrangement=Arrangement.spacedBy(9.dp)){
                                 Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(7.dp)){
-                                    (listOf<GalleryGroup?>(null)+GalleryGroup.entries).forEach{entry->FilterChip(selected=group==entry,onClick={group=entry},label={Text(entry?.label?:"All categories",fontSize=12.sp)})}
+                                    (listOf<GalleryGroup?>(null)+GalleryGroup.entries).forEach{entry->FilterChip(selected=group==entry,onClick={focus.clearFocus();group=entry},label={Text(entry?.label?:"All categories",fontSize=12.sp)})}
                                 }
                                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
                                     Text("${results.size} component" + if(results.size==1) "" else "s",fontSize=13.sp,fontWeight=FontWeight.SemiBold,color=c.foreground)
@@ -181,9 +185,9 @@ private fun SpanColors.darkMode()=background.red<.25f
                             }
                         }
                         if(results.isEmpty())item("empty"){Column(Modifier.fillMaxWidth().padding(vertical=36.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){Text("No components found",fontWeight=FontWeight.SemiBold,color=c.foreground);Text("Try a different search or reset your filters.",fontSize=13.sp,color=c.muted);TextButton({query="";group=null;library="All"}){Text("Reset filters")}}}
-                        items(results.chunked(columns)){row->
+                        items(results.chunked(columns),key={row->row.joinToString("|"){it.id}}){row->
                             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)){
-                                row.forEach{entry->EntryCard(entry,{current=entry.id;reset=0},Modifier.weight(1f))}
+                                row.forEach{entry->EntryCard(entry,{focus.clearFocus();current=entry.id;reset=0},Modifier.weight(1f))}
                                 repeat(columns-row.size){Spacer(Modifier.weight(1f))}
                             }
                         }

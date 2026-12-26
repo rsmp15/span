@@ -23,7 +23,7 @@ class GalleryExperienceTest {
         screenshot("gallery-light")
         compose.onNodeWithTag("catalog-search").performTextInput("checkbox")
         compose.onNodeWithText("2 components").assertExists()
-        compose.onNodeWithText("Motion",substring=false).performClick()
+        compose.onNodeWithTag("library-motion").performClick()
         compose.onNodeWithText("1 component").assertExists()
         compose.onNodeWithTag("catalog-list").performScrollToNode(hasTestTag("catalog-motion-checkbox"))
         compose.onNode(hasText("Open example") and hasAnyAncestor(hasTestTag("catalog-motion-checkbox"))).performClick()
