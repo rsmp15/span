@@ -41,6 +41,8 @@ jobs:
           set -euo pipefail
           flutter pub get
           flutter analyze lib test integration_test test_driver --no-fatal-infos
+          xcodebuild -project ios/Runner.xcodeproj -target Runner -configuration Debug -showBuildSettings > "$SPAN_IOS_GLASS_OUT/runner-debug-build-settings.txt"
+          grep 'SWIFT_ACTIVE_COMPILATION_CONDITIONS.*SPAN_CAPTURE_RENDERER' "$SPAN_IOS_GLASS_OUT/runner-debug-build-settings.txt"
           flutter build ios --simulator --debug --target integration_test/glass_ios_integration_test.dart --dart-define=SPAN_GLASS_CAPTURE_LIQUID=true
           test -d build/ios/iphonesimulator/Runner.app
       - name: Real optical renderer, actual native app interaction and PNG/video evidence

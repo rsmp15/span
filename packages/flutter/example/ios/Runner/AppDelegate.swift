@@ -5,6 +5,10 @@ import Metal
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+#if SPAN_CAPTURE_RENDERER
+  private var rendererEvidenceChannel: FlutterMethodChannel?
+#endif
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -14,11 +18,13 @@ import Metal
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-#if DEBUG
+#if SPAN_CAPTURE_RENDERER
     // Example-only native simulator evidence. Public UIKit/QuartzCore/Metal
     // APIs; this does not mutate the renderer or set a claimed backend.
     let channel = FlutterMethodChannel(name: "span.capture.renderer",
                                        binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    rendererEvidenceChannel = channel
+    NSLog("Span native renderer evidence channel registered on implicit engine")
     channel.setMethodCallHandler { call, result in
       guard call.method == "renderer" else { result(FlutterMethodNotImplemented); return }
       func findFlutter(_ controller: UIViewController?) -> FlutterViewController? {

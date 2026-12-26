@@ -13,17 +13,18 @@ void main(){
     await tester.pumpWidget(const MaterialApp(home:SizedBox.shrink()));
     await tester.pump(const Duration(milliseconds:200));
     await tester.runAsync(initializeSpanGlass);
-    final probe=await tester.runAsync(()=>const MethodChannel('span.capture.renderer').invokeMapMethod<String,dynamic>('renderer'));
-    expect(probe?['nativeMetalLayerPresent'],isTrue,reason:'Actual FlutterViewController has a CAMetalLayer');
-    expect(probe?['metalDeviceName'],isNotEmpty,reason:'Actual native Metal device is attached');
     final supported=spanGlassShaderSupported(),ready=spanGlassShadersReady();
     final tier=spanGlassQuality(forceLiquid:true);
     binding.reportData={'nativePlatform':'iOS simulator','shaderFilterSupported':supported,
-      'shaderProgramsReady':ready,'actualTier':tier.name,'nativeRendererProbe':probe,
+      'shaderProgramsReady':ready,'actualTier':tier.name,
       'runtimeImpellerEnabled':supported,
       'physicalWidthPx':tester.view.physicalSize.width,'physicalHeightPx':tester.view.physicalSize.height,
       'devicePixelRatio':tester.view.devicePixelRatio,
       'captureMethod':'Native simulator app integration pointer/text events and integration native screenshots'};
+    final probe=await tester.runAsync(()=>const MethodChannel('span.capture.renderer').invokeMapMethod<String,dynamic>('renderer'));
+    binding.reportData!['nativeRendererProbe']=probe;
+    expect(probe?['nativeMetalLayerPresent'],isTrue,reason:'Actual FlutterViewController has a CAMetalLayer');
+    expect(probe?['metalDeviceName'],isNotEmpty,reason:'Actual native Metal device is attached');
     expect(supported,isTrue,reason:'Actual native renderer must support shader image filters');
     expect(ready,isTrue,reason:'All exact FluidGlass shader programs must load');
     expect(tier,GlassQuality.liquid,reason:'Actual renderer must allow optical tier');
