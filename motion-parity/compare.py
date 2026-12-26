@@ -1,0 +1,136 @@
+"""Every decoded frame, with PTS; compares matching capture metadata only.
+
+Calibration JSON holds named regions: {feature:{reference:[x,y,w,h],
+candidate:[x,y,w,h],target:[R,G,B],background:[R,G,B]}}. ROI coordinates
+are fractional screen dimensions, each source calibrated to the same logical
+content. target/background optional; without them report baseline pixel
+change, not inferred opacity.
+"""
+import argparse, csv, hashlib, json, pathlib, subprocess
+import cv2
+import numpy as np
+
+FIELDS=('componentId','variant','fixture','gesture','theme','reducedMotion','platform')
+def load_clip(meta_path):
+    meta=json.loads(pathlib.Path(meta_path).read_text())
+    clip=pathlib.Path(meta_path).parent/meta['clip']
+    if hashlib.sha256(clip.read_bytes()).hexdigest()!=meta['sha256']:
+        raise ValueError(f'{clip}: checksum mismatch')
+    parts=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+      '-show_frames','-show_entries','frame=best_effort_timestamp_time','-of','json',clip]))['frames']
+    pts=np.array([float(p['best_effort_timestamp_time']) for p in parts])
+    if not len(pts) or np.any(np.diff(pts)<=0): raise ValueError(f'{clip}: invalid PTS')
+    cap=cv2.VideoCapture(str(clip))
+    frames=[]
+    while True:
+        ok,im=cap.read()
+        if not ok: break
+        frames.append(cv2.cvtColor(im,cv2.COLOR_BGR2RGB))
+    cap.release()
+    if len(frames)!=len(pts): raise ValueError(f'{clip}: decoded frames != PTS')
+    return meta,pts-pts[0],frames
+
+def process(pts,frames,regions,side):
+    h,w=frames[0].shape[:2]
+    result={}
+    for name,config in regions.items():
+        x,y,rw,rh=config[side]
+        if min(x,y,rw,rh)<0 or x+rw>1.000001 or y+rh>1.000001: raise ValueError('invalid normalized ROI')
+        xa,ya,xb,yb=round(x*w),round(y*h),round((x+rw)*w),round((y+rh)*h)
+        if xb<=xa or yb<=ya: raise ValueError('empty ROI')
+        baseline=frames[0][ya:yb,xa:xb].astype(np.float32)
+        targets=config.get('target'); bg=config.get('background')
+        rows=[]
+        for t,frame in zip(pts,frames):
+            region=frame[ya:yb,xa:xb].astype(np.float32)
+            diff=np.sqrt(np.mean((region-baseline)**2,axis=2))/255
+            row={'tMs':float(t*1000),'meanDelta':float(diff.mean()),'changedArea':float((diff>.07).mean())}
+            if targets is not None and bg is not None:
+                target=np.asarray(targets,np.float32); background=np.asarray(bg,np.float32)
+                vec=target-background
+                alpha=np.sum((region-background)*vec,axis=2)/np.dot(vec,vec)
+                residual=np.sqrt(np.mean((region-(background+alpha[...,None]*vec))**2,axis=2))
+                alpha=np.where((residual<25)&(alpha>.06),np.clip(alpha,0,1),0)
+                ys,xs=np.nonzero(alpha>.12)
+                row.update(markerCoverage=float((alpha>.12).mean()),markerMass=float(alpha.mean()),
+                           opacityProxy=float(np.quantile(alpha[alpha>.12],.9)) if len(xs) else None,
+                           centerX=float(xs.mean()/region.shape[1]) if len(xs) else None,
+                           centerY=float(ys.mean()/region.shape[0]) if len(xs) else None,
+                           width=float((xs.max()-xs.min()+1)/region.shape[1]) if len(xs) else None,
+                           height=float((ys.max()-ys.min()+1)/region.shape[0]) if len(xs) else None)
+            rows.append(row)
+        result[name]=rows
+    return result
+
+def onset(rows):
+    # Fixed threshold and sustained 2-frame change, never optimizing timing
+    # for lowest error. No fabricated onset if capture did not change.
+    for i in range(1,len(rows)-1):
+        if all(r['meanDelta']>.003 and r['changedArea']>.002 for r in rows[i:i+2]):
+            return rows[i]['tMs']
+    return None
+
+def sample_stats(pts):
+    gap=np.diff(pts)*1000
+    return {'decodedFrames':len(pts),'durationMs':float(pts[-1]*1000),
+            'medianInterFrameMs':float(np.median(gap)) if len(gap) else None,
+            'maxGapMs':float(np.max(gap)) if len(gap) else None,
+            'frameGapsOver1_5xMedian':int((gap>np.median(gap)*1.5).sum()) if len(gap) else 0}
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('--reference',required=True)
+    p.add_argument('--candidate')
+    p.add_argument('--regions',required=True)
+    p.add_argument('--out',required=True)
+    a=p.parse_args(); out=pathlib.Path(a.out); out.mkdir(parents=True,exist_ok=True)
+    config=json.loads(pathlib.Path(a.regions).read_text())
+    rm,rt,rf=load_clip(a.reference); rr=process(rt,rf,config['features'],'reference')
+    report={'status':'REFERENCE_ONLY','reference':sample_stats(rt),'referenceMetadata':rm,'features':{}}
+    for name,rows in rr.items():
+        report['features'][name]={'referenceOnsetMs':onset(rows)}
+        with (out/f'reference-{name}.csv').open('w') as f:
+            writer=csv.DictWriter(f,fieldnames=rows[0]); writer.writeheader(); writer.writerows(rows)
+    if a.candidate:
+        cm,ct,cf=load_clip(a.candidate)
+        mismatch=[k for k in FIELDS if rm.get(k)!=cm.get(k) or k not in rm or k not in cm]
+        report.update(candidate=sample_stats(ct),candidateMetadata=cm,metadataMismatch=mismatch)
+        if mismatch:
+            report['status']='UNMATCHED_NOT_SCORED'
+        else:
+            cr=process(ct,cf,config['features'],'candidate')
+            report['status']='FRAME_COMPARISON_COMPLETE_NOT_PARITY_CERTIFIED'
+            # Every decoded frame is retained; comparisons use timestamps
+            # with nearest frame, not a time stretched or retimed animation.
+            for name,rrows in rr.items():
+                crows=cr[name]; ro=onset(rrows); co=onset(crows)
+                d=report['features'][name];d['candidateOnsetMs']=co
+                with (out/f'candidate-{name}.csv').open('w') as f:
+                    writer=csv.DictWriter(f,fieldnames=crows[0]);writer.writeheader();writer.writerows(crows)
+                if ro is None or co is None:
+                    d['comparison']='NO_MEASURABLE_ONSET';continue
+                d['captureOnsetOffsetMs']=co-ro
+                metrics=[k for k in rrows[0] if k!='tMs']
+                err={k:[] for k in metrics}; table=[]
+                ctimes=np.asarray([r['tMs']-co for r in crows])
+                for r in rrows:
+                    tm=r['tMs']-ro
+                    if tm<ctimes[0] or tm>ctimes[-1]:continue
+                    i=int(np.abs(ctimes-tm).argmin());c=crows[i]
+                    row={'referenceRelativeMs':tm,'candidateRelativeMs':float(ctimes[i]),
+                         'timeGapMs':abs(float(ctimes[i])-tm)}
+                    for k in metrics:
+                        v=None if r.get(k) is None or c.get(k) is None else abs(r[k]-c[k])
+                        row[k+'AbsError']=v
+                        if v is not None:err[k].append(v)
+                    table.append(row)
+                if table:
+                    with (out/f'comparison-{name}.csv').open('w') as f:
+                        writer=csv.DictWriter(f,fieldnames=table[0]);writer.writeheader();writer.writerows(table)
+                d['pairedReferenceFrames']=len(table)
+                d['errors']={k:{'mae':float(np.mean(v)),'max':float(max(v)),'n':len(v)} for k,v in err.items() if v}
+                d['endpoints']={k:{'referenceStart':rrows[0].get(k),'candidateStart':crows[0].get(k),
+                                   'referenceEnd':rrows[-1].get(k),'candidateEnd':crows[-1].get(k)} for k in metrics}
+    (out/'report.json').write_text(json.dumps(report,indent=2))
+    print(json.dumps(report,indent=2))
+if __name__=='__main__':main()
