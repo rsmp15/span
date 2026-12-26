@@ -82,7 +82,9 @@ export async function buildSnapshot(root = repoRoot) {
     const verifiedRecommendation=raw.recommendedPackages?.[f];
     const explicit=verifiedRecommendation&&additions.some(v=>v.commit===verifiedRecommendation.commit&&v.run===verifiedRecommendation.run)&&/^[a-f0-9]{40}$/.test(verifiedRecommendation.commit)&&/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/.test(verifiedRecommendation.run)?verifiedRecommendation:null;
     const combined=explicit??(additions.length>=2&&additions.every(v=>v.commit===additions[0].commit&&v.run===additions[0].run)?additions[0]:null);
-    return [f,combined?{...meta,recommendedRevision:combined.commit,recommendedRun:combined.run,recommendedScope:combined.scope,recommendedCheckout:"git clone https://github.com/rsmp15/span.git\ncd span\ngit checkout "+combined.commit,recommendedPackageSource:"https://github.com/rsmp15/span/tree/"+combined.commit+"/packages/"+(f==="swiftui"?"swift":f)}:meta];
+    const newer=f==="flutter"?raw.additionalVerification?.flutterCombinedPackage?.flutter:null;
+    const related=newer&&/^[a-f0-9]{40}$/.test(newer.commit)&&/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/.test(newer.run)?{separateCombinedPackage:{revision:newer.commit,run:newer.run,scope:newer.scope,source:"https://github.com/rsmp15/span/tree/"+newer.commit+"/packages/flutter"}}:{};
+    return [f,combined?{...meta,...related,recommendedRevision:combined.commit,recommendedRun:combined.run,recommendedScope:combined.scope,recommendedCheckout:"git clone https://github.com/rsmp15/span.git\ncd span\ngit checkout "+combined.commit,recommendedPackageSource:"https://github.com/rsmp15/span/tree/"+combined.commit+"/packages/"+(f==="swiftui"?"swift":f)}:{...meta,...related}];
   }));
   let docsRevision;
   try { docsRevision=execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(); } catch { docsRevision=null; }

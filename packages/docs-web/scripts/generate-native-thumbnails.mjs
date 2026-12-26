@@ -21,8 +21,10 @@ try{
     const animation=join(temp,"animation.webp"),poster=join(temp,"poster.webp"),gif=join(temp,"comparison.gif");
     const stem=entry.framework+"/"+entry.componentId;
     const seconds=Math.min(entry.durationMs/1000,8);
-    ff(["-i",input,"-t",String(seconds),"-vf","fps="+fps+","+filter,"-an","-c:v","libwebp_anim","-quality",String(q),"-compression_level","5","-loop","0",animation]);
     ff(["-i",input,"-vf",filter,"-frames:v","1","-c:v","libwebp","-quality","72",poster]);
+    // For longer actual interactions, never present a cut-off animation as the full response. Use the actual static poster and retain full native playback in details.
+    if(entry.durationMs>8000){const pb=await readFile(poster);if(pb.length>120000)continue;const p=verifyThumbnail(pb,false);output={thumbnail:{poster:{file:stem+".poster.webp",width:p.width,height:p.height,bytes:pb.length,sha256:createHash("sha256").update(pb).digest("hex")},sourceSha256:entry.sha256},pb};console.log(stem+": full native interaction exceeds 8s; actual static poster, full original clip on detail");break;}
+    ff(["-i",input,"-t",String(seconds),"-vf","fps="+fps+","+filter,"-an","-c:v","libwebp_anim","-quality",String(q),"-compression_level","5","-loop","0",animation]);
     ff(["-i",input,"-t",String(seconds),"-vf","fps="+fps+","+filter,"-an",gif]);
     const [ab,pb,gb]=await Promise.all([readFile(animation),readFile(poster),readFile(gif)]);
     if(pb.length>120000)continue;

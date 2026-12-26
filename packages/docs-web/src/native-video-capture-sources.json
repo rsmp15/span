@@ -2028,5 +2028,115 @@
         "sha256": "23cada165ec9dd43f11fde50ca63e8cc6872f96e9806fad566da2f26a0086993"
       }
     }
+  },
+  {
+    "framework": "flutter",
+    "artifactId": 17940084294,
+    "artifactSha256": "31eff27e73b6b38fddf3b36b344a3077c290bea7f831c171cb67c851ed03b6d3",
+    "artifactRun": "52021829391",
+    "implementationCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+    "captureCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+    "componentIds": [
+      "glass-button",
+      "glass-toolbar",
+      "glass-tab-bar",
+      "glass-navigation-bar",
+      "glass-morphing-controls",
+      "glass-sheet",
+      "glass-segmented-control"
+    ],
+    "entries": {
+      "glass-button": {
+        "captureCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+        "sha256": "c2fcb341b7961cf664bbee28efc7bdce713e7730c8fe39c857ebb040e39c54a6",
+        "captureEvidence": {
+          "originalArtifactId": 17936233343,
+          "originalArtifactSha256": "02b670da660cc954cfab4110a0a642f3cefd55fe4bef15a89c91bcc41d77e8fb",
+          "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17936233343",
+          "apkSourceRun": "52011198987",
+          "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+          "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
+        }
+      },
+      "glass-toolbar": {
+        "captureCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+        "sha256": "84517e722e4a49feb298e4288192ee9c1dbc762f25d7138a95977bd42b59ad73",
+        "captureEvidence": {
+          "originalArtifactId": 17936233343,
+          "originalArtifactSha256": "02b670da660cc954cfab4110a0a642f3cefd55fe4bef15a89c91bcc41d77e8fb",
+          "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17936233343",
+          "apkSourceRun": "52011198987",
+          "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+          "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
+        }
+      },
+      "glass-tab-bar": {
+        "captureCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+        "sha256": "0ae1da1b93821cd498eb41c0f7587acc99990b35d6d4070184efdbca2876a06b",
+        "captureEvidence": {
+          "originalArtifactId": 17936233343,
+          "originalArtifactSha256": "02b670da660cc954cfab4110a0a642f3cefd55fe4bef15a89c91bcc41d77e8fb",
+          "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17936233343",
+          "apkSourceRun": "52011198987",
+          "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+          "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
+        }
+      },
+      "glass-navigation-bar": {
+        "captureCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+        "sha256": "642a1f7dc44978f270e85227edde7d0d09ea675385102f06a422b779287003af",
+        "captureEvidence": {
+          "originalArtifactId": 17937356138,
+          "originalArtifactSha256": "6321da9564847cba80357b9c6630485ca721193ee2186c82616115294bf0d2bc",
+          "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17937356138",
+          "apkSourceRun": "52011198987",
+          "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+          "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
+        }
+      },
+      "glass-morphing-controls": {
+        "captureCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+        "sha256": "16d71f00a4891d5cb57a9daab33375c99465edcbe33effcd26f4d869f3d93544",
+        "captureEvidence": {
+          "originalArtifactId": 17937356138,
+          "originalArtifactSha256": "6321da9564847cba80357b9c6630485ca721193ee2186c82616115294bf0d2bc",
+          "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17937356138",
+          "apkSourceRun": "52011198987",
+          "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+          "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
+        }
+      },
+      "glass-sheet": {
+        "captureCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+        "sha256": "2384975049b4f190d98115d253f21526a7ae44eff72531199f28b447cc31b719",
+        "captureEvidence": {
+          "originalArtifactId": 17937356138,
+          "originalArtifactSha256": "6321da9564847cba80357b9c6630485ca721193ee2186c82616115294bf0d2bc",
+          "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17937356138",
+          "apkSourceRun": "52011198987",
+          "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+          "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
+        }
+      },
+      "glass-segmented-control": {
+        "captureCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52013726539",
+        "sha256": "917581cf4466d72e0f5e27b2104bd0c2b5fddf9fb145c6d0cb657c21079821db",
+        "captureEvidence": {
+          "originalArtifactId": 17937479489,
+          "originalArtifactSha256": "8ec038d8419e0588fcdb6c6003b21e9d69cfe0802c86d34351ac3b4a8e3ddd27",
+          "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52013726539/artifacts/17937479489",
+          "apkSourceRun": "52011198987",
+          "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+          "captureHarnessCommit": "612b4781af316e8a902a7fee71e5418a78bb4acf"
+        }
+      }
+    }
   }
 ]

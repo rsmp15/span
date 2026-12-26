@@ -523,5 +523,38 @@
     "observedResponse": "Project card selected-state external blue outline appears.",
     "captureEvidence": "Native toggle-sequence; actual state 'Card: Not selected' → 'Card: Selected'. Exact source MP4 SHA verified; adjacent actual decoded PTS and settled state visually inspected; target center from source bounds. Website pointer illustrative, not asserted touch timestamp.",
     "basis": "observed-response"
+  },
+  {
+    "framework": "flutter",
+    "componentId": "glass-button",
+    "sourceSha256": "c2fcb341b7961cf664bbee28efc7bdce713e7730c8fe39c857ebb040e39c54a6",
+    "responseMs": 3617,
+    "x": 0.5,
+    "y": 0.29375,
+    "observedResponse": "Actual Continue action changes Ready to Pressed.",
+    "captureEvidence": "Actual native Android translucent fallback screenrecord, exact source SHA-256. Prior decoded sample 2555ms (Ready), first visible asserted response sample 3617ms; 1062ms between observed frames is sampling cadence, not input or animation timing. Target center from actual native gesture bounds on 540×1200 capture. Website pointer is illustrative, not captured touch timestamp or optical evidence.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "flutter",
+    "componentId": "glass-tab-bar",
+    "sourceSha256": "0ae1da1b93821cd498eb41c0f7587acc99990b35d6d4070184efdbca2876a06b",
+    "responseMs": 3435,
+    "x": 0.5,
+    "y": 0.29333,
+    "observedResponse": "Actual Explore selection changes status from Ready to Explore; native selection indicator then moves.",
+    "captureEvidence": "Actual native Android translucent fallback screenrecord, exact source SHA-256. Prior decoded sample 2745ms (Ready), first visible asserted response sample 3435ms; 690ms between observed frames is sampling cadence, not input or animation timing. Target center from actual native gesture bounds on 540×1200 capture. Website pointer is illustrative, not captured touch timestamp or optical evidence.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "flutter",
+    "componentId": "glass-morphing-controls",
+    "sourceSha256": "16d71f00a4891d5cb57a9daab33375c99465edcbe33effcd26f4d869f3d93544",
+    "responseMs": 3638,
+    "x": 0.34907,
+    "y": 0.29333,
+    "observedResponse": "Actual Join action changes status Ready to Joined; native control surfaces then move together.",
+    "captureEvidence": "Actual native Android translucent fallback screenrecord, exact source SHA-256. Prior decoded sample 2514ms (Ready), first visible asserted response sample 3638ms; 1124ms between observed frames is sampling cadence, not input or animation timing. Target center from actual native gesture bounds on 540×1200 capture. Website pointer is illustrative, not captured touch timestamp or optical evidence.",
+    "basis": "observed-response"
   }
 ]

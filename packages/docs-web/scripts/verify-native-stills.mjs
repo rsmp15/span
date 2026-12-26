@@ -22,6 +22,8 @@ for(const s of data.stills){
  assert.match(s.sha256,/^[a-f0-9]{64}$/);
  assert.match(s.artifactSha256,/^[a-f0-9]{64}$/);
  assert.ok(Number.isSafeInteger(s.artifactId));
+ if(s.apkSourceRun!==undefined){assert.match(s.apkSourceRun,/^\d+$/);assert.match(s.apkSha256,/^[a-f0-9]{64}$/);assert.match(s.captureHarnessCommit,/^[a-f0-9]{40}$/);assert.ok(typeof s.assertedBefore==="string"&&s.assertedBefore.length>4&&typeof s.assertedAfter==="string"&&s.assertedAfter.length>4);}
+
  if(s.artifactUrl!==undefined){assert.match(s.artifactUrl,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/artifacts\/\d+$/);assert.ok(s.artifactUrl.endsWith('/'+s.artifactId));}
  assert.ok(s.device&&["android","ios"].includes(s.device.platform)&&typeof s.device.name==="string"&&typeof s.device.simulator==="boolean");
  assert.ok(s.framework!=="swiftui"||s.device.platform==="ios");

@@ -747,73 +747,85 @@
       "id": "glass-button",
       "title": "Glass Button",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-toolbar",
       "title": "Glass Toolbar",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-tab-bar",
       "title": "Glass Tab Bar",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-navigation-bar",
       "title": "Glass Navigation Bar",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-morphing-controls",
       "title": "Glass Morphing Controls",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-sheet",
       "title": "Glass Sheet",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-search-bar",
       "title": "Glass Search Bar",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-segmented-control",
       "title": "Glass Segmented Control",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-slider",
       "title": "Glass Slider",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-switch",
       "title": "Glass Switch",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-menu",
       "title": "Glass Menu",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "glass-card",
       "title": "Glass Card",
       "family": "glass",
-      "kotlin": "android-api35-real-emulator-interaction-verified"
+      "kotlin": "android-api35-real-emulator-interaction-verified",
+      "flutter": "android-api35-native-translucent-fallback-state-verified"
     },
     {
       "id": "autocomplete",
@@ -960,6 +972,11 @@
         "commit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
         "run": "https://github.com/rsmp15/span/actions/runs/52005053502",
         "scope": "Exact combined 133-family package, 12 actual API35 native glass interactions and source-backed recordings; Android AGSL/RenderEffect and fallback."
+      },
+      "flutter": {
+        "commit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "run": "https://github.com/rsmp15/span/actions/runs/52011198987",
+        "scope": "Exact original Flutter Glass source and same immutable plain Android APK. First two plain native jobs independently successful; one selected segmented state verified in partial repair; 5 exact Android Skia fallback still jobs green. Seven actual original raw MP4s and five actual after stills; all12 state interactions reviewed and verified, no optical/iOS or pixel/frame-time parity claim. Twelve standalone excerpts analyzed in run52020912963."
       }
     },
     "advanced": {
@@ -1019,6 +1036,13 @@
         "commit": "b7c31c895f4a80077764cb6bb314142975b1ff48",
         "run": "https://github.com/rsmp15/span/actions/runs/52017618149",
         "scope": "Exact later native Card/Sortable Stack geometry refinements, actual blue selection ring and leading-grip drag state verified; no timing parity. Both exact standalone excerpts compiled run52019022472."
+      }
+    },
+    "flutterCombinedPackage": {
+      "flutter": {
+        "commit": "e532cffc082590370ba18e4871966a3036614760",
+        "run": "https://github.com/rsmp15/span/actions/runs/52018908399",
+        "scope": "Separate newer combined Flutter package with all133 registered native routes and actual SDK/native checks, exact dependency lock and actual native plain fallback evidence. Existing component media and source excerpts retain their own immutable older capture-source labels; this is newer package setup, not a re-pin of those recordings."
       }
     }
   },

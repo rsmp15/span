@@ -25,40 +25,52 @@
     "swiftui": "2836604256980b4cde8aea6b16beffbd0b08e052"
   },
   "glass-button": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-card": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-menu": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-morphing-controls": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-navigation-bar": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-search-bar": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-segmented-control": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-sheet": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-slider": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-switch": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-tab-bar": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "glass-toolbar": {
-    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "flutter": "7325d052d5aacc8fddd6694e2569d80f95f0abf5"
   },
   "model-selector": {
     "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6",

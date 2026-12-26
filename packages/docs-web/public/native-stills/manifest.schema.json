@@ -162,6 +162,28 @@
                 "maximum": 1
               }
             }
+          },
+          "apkSourceRun": {
+            "type": "string",
+            "pattern": "^\\d+$"
+          },
+          "apkSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "captureHarnessCommit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "assertedBefore": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 300
+          },
+          "assertedAfter": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 300
           }
         }
       }
