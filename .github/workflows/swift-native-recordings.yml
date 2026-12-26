@@ -1,0 +1,62 @@
+name: SwiftUI native component recordings
+on:
+  push:
+    branches: ["codex/swiftui-native-recordings"]
+    paths:
+      - "packages/swift/**"
+      - ".github/workflows/swift-native-recordings.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Pilot eight interactive clips or all 106 native gallery pages"
+        type: choice
+        options: [pilot, all]
+        default: pilot
+permissions:
+  contents: read
+concurrency:
+  group: swift-native-recordings-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  capture:
+    runs-on: macos-15
+    timeout-minutes: 75
+    env:
+      SPAN_MODE: ${{ inputs.mode || 'pilot' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify capture utilities
+        run: |
+          xcodebuild -version
+          command -v ffmpeg || brew install ffmpeg
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+      - name: Boot an available iPhone simulator
+        run: |
+          DEVICE="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=json.load(sys.stdin)["devices"]; runtimes=[(k,v) for k,v in ds.items() if "iOS" in k]; rows=[d for k,v in reversed(runtimes) for d in v if d.get("isAvailable") and d["name"].startswith("iPhone")]; preferred=[d for d in rows if d["name"] in ("iPhone 16 Pro","iPhone 16","iPhone 15 Pro")]; print((preferred or rows)[0]["udid"])')"
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl ui "$DEVICE" appearance light
+          xcrun simctl status_bar "$DEVICE" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100 || true
+      - name: Build the actual SwiftUI gallery for UI testing
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/swift-capture-debug"
+          xcodebuild build-for-testing -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/swift-capture-derived" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/swift-capture-debug/build.log"
+      - name: Capture actual simulator video and assert native states
+        run: |
+          python3 packages/swift/scripts/record_native_gallery.py --mode "$SPAN_MODE" --device "$DEVICE" --derived "$RUNNER_TEMP/swift-capture-derived" --output "$RUNNER_TEMP/swift-native-videos" --scratch "$RUNNER_TEMP/swift-capture-debug"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: swiftui-native-videos-${{ env.SPAN_MODE }}
+          path: ${{ runner.temp }}/swift-native-videos/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swiftui-native-video-diagnostics-${{ env.SPAN_MODE }}
+          path: |
+            ${{ runner.temp }}/swift-capture-debug/*.log
+            ${{ runner.temp }}/swift-capture-debug/recording.xcresult
+          if-no-files-found: ignore
