@@ -190,4 +190,112 @@ final class SpanCatalogUITests: XCTestCase {
             try waitMotionPhase("finished", token: token)
         }
     }
+
+    private func selectNativeVariant(_ label: String, picker: String, app: XCUIApplication) {
+        let button = app.buttons[picker]
+        XCTAssertTrue(button.waitForExistence(timeout: 8), app.debugDescription)
+        button.tap()
+        let target = app.buttons[label]
+        XCTAssertTrue(target.waitForExistence(timeout: 5), app.debugDescription)
+        target.tap()
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+    }
+
+    private func keepNativeVariantScreenshot(_ label: String, app: XCUIApplication) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = label
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    func testAccordionReferenceVariantsActualInteraction() {
+        let app = XCUIApplication()
+        app.launch()
+        open("accordion", app)
+        let variants = app.buttons["accordion-all-variants"]
+        XCTAssertTrue(variants.waitForExistence(timeout: 5))
+        variants.tap()
+        let picker = "accordion-variant-picker"
+        let first = app.buttons["How do I place an order?"]
+        let second = app.buttons["Can I modify or cancel my order?"]
+        XCTAssertTrue(first.waitForExistence(timeout: 8), app.debugDescription)
+        XCTAssertEqual(second.value as? String, "Expanded")
+        first.tap()
+        XCTAssertEqual(first.value as? String, "Expanded")
+        XCTAssertEqual(second.value as? String, "Collapsed")
+        keepNativeVariantScreenshot("accordion-default", app: app)
+
+        for name in ["Surface variant", "Without separators", "Custom indicator", "Custom entering animation"] {
+            selectNativeVariant(name, picker: picker, app: app)
+            XCTAssertTrue(first.waitForExistence(timeout: 5), app.debugDescription)
+            XCTAssertEqual(first.value as? String, "Collapsed")
+            first.tap()
+            XCTAssertEqual(first.value as? String, "Expanded")
+            keepNativeVariantScreenshot("accordion-" + name, app: app)
+            first.tap()
+            XCTAssertEqual(first.value as? String, "Collapsed")
+        }
+        selectNativeVariant("Multiple selection", picker: picker, app: app)
+        XCTAssertEqual(first.value as? String, "Expanded")
+        second.tap()
+        XCTAssertEqual(first.value as? String, "Expanded")
+        XCTAssertEqual(second.value as? String, "Expanded")
+        keepNativeVariantScreenshot("accordion-multiple", app: app)
+
+        selectNativeVariant("With depth effect", picker: picker, app: app)
+        let depthFirst = app.buttons["What is design engineering?"]
+        let depthSecond = app.buttons["What defines UI craftsmanship?"]
+        XCTAssertTrue(depthFirst.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertEqual(depthSecond.value as? String, "Expanded")
+        depthFirst.tap()
+        XCTAssertEqual(depthFirst.value as? String, "Expanded")
+        XCTAssertEqual(depthSecond.value as? String, "Collapsed")
+        keepNativeVariantScreenshot("accordion-depth", app: app)
+        let depthControl = app.switches["Depth"]
+        XCTAssertTrue(depthControl.waitForExistence(timeout: 5))
+        depthControl.tap()
+        XCTAssertEqual(depthControl.value as? String, "0")
+        keepNativeVariantScreenshot("accordion-depth-disabled", app: app)
+    }
+
+    func testCheckboxReferenceVariantsActualInteraction() {
+        let app = XCUIApplication()
+        app.launch()
+        open("checkbox", app)
+        let variants = app.buttons["checkbox-all-variants"]
+        XCTAssertTrue(variants.waitForExistence(timeout: 5))
+        variants.tap()
+        let picker = "checkbox-variant-picker"
+        let newsletter = app.buttons["Subscribe to newsletter"]
+        let marketing = app.buttons["Marketing communications"]
+        XCTAssertTrue(newsletter.waitForExistence(timeout: 8), app.debugDescription)
+        XCTAssertEqual(newsletter.value as? String, "Checked")
+        XCTAssertEqual(marketing.value as? String, "Unchecked")
+        marketing.tap()
+        XCTAssertEqual(marketing.value as? String, "Checked")
+        XCTAssertEqual(newsletter.value as? String, "Checked")
+        keepNativeVariantScreenshot("checkbox-basic", app: app)
+        selectNativeVariant("States", picker: picker, app: app)
+        let disabled = app.buttons["Disabled checkbox"]
+        XCTAssertTrue(disabled.waitForExistence(timeout: 5))
+        XCTAssertFalse(disabled.isEnabled)
+        let invalid = app.buttons["Invalid checkbox"]
+        invalid.tap()
+        XCTAssertEqual(invalid.value as? String, "Unchecked")
+        keepNativeVariantScreenshot("checkbox-states", app: app)
+        selectNativeVariant("Custom styles", picker: picker, app: app)
+        for label in ["Yellow custom check", "Indigo offset check", "Sun moon check"] {
+            let checkbox = app.buttons[label]
+            XCTAssertTrue(checkbox.waitForExistence(timeout: 5), app.debugDescription)
+            XCTAssertEqual(checkbox.value as? String, "Checked")
+            checkbox.tap()
+            XCTAssertEqual(checkbox.value as? String, "Unchecked")
+        }
+        keepNativeVariantScreenshot("checkbox-custom-unchecked", app: app)
+        app.buttons["Yellow custom check"].tap()
+        app.buttons["Indigo offset check"].tap()
+        app.buttons["Sun moon check"].tap()
+        XCTAssertEqual(app.buttons["Sun moon check"].value as? String, "Checked")
+        keepNativeVariantScreenshot("checkbox-custom-checked", app: app)
+    }
 }

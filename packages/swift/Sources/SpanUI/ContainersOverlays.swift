@@ -119,20 +119,32 @@ public struct SpanAccordion<Content: View>: View {
     let leading: AnyView?
     let titleColor: Color?
     let accessibilityTitle: String?
+    let indicatorStyle: SpanAccordionIndicatorStyle
+    let entryEffect: SpanAccordionEntryEffect
+    let indicatorSpring: SpanAccordionSpring
+    let layoutSpring: SpanAccordionSpring
+    let contentInset: CGFloat?
     let content: Content
 
     public init(_ title: String, expanded: Binding<Bool>,
                 variant: SpanAccordionVariant = .standard, animationEnabled: Bool = true,
                 leading: AnyView? = nil, titleColor: Color? = nil, accessibilityTitle: String? = nil,
+                indicatorStyle: SpanAccordionIndicatorStyle = .chevron,
+                entryEffect: SpanAccordionEntryEffect = .fade,
+                indicatorSpring: SpanAccordionSpring = .indicator,
+                layoutSpring: SpanAccordionSpring = .layout, contentInset: CGFloat? = nil,
                 @ViewBuilder content: () -> Content) {
         self.title = title; self._expanded = expanded; self.variant = variant
         self.animationEnabled = animationEnabled; self.leading = leading
-        self.titleColor = titleColor; self.accessibilityTitle = accessibilityTitle; self.content = content()
+        self.titleColor = titleColor; self.accessibilityTitle = accessibilityTitle
+        self.indicatorStyle = indicatorStyle; self.entryEffect = entryEffect
+        self.indicatorSpring = indicatorSpring; self.layoutSpring = layoutSpring
+        self.contentInset = contentInset; self.content = content()
     }
 
     private var effectiveVariant: SpanAccordionVariant { group?.variant ?? variant }
     private var motion: Bool { animationEnabled && (group?.animationEnabled ?? true) && !reduceMotion }
-    private var inset: CGFloat { effectiveVariant == .surface ? 20 : 12 }
+    private var inset: CGFloat { contentInset ?? (effectiveVariant == .surface ? 20 : 12) }
 
     private var row: some View {
         let palette = SpanPalette(dark: scheme == .dark)
@@ -143,12 +155,17 @@ public struct SpanAccordion<Content: View>: View {
                     Text(title).font(.system(size: 16, weight: .regular))
                         .foregroundStyle(titleColor ?? palette.foreground)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    SpanAccordionChevron()
-                        .stroke(palette.foreground, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
-                        .frame(width: 16, height: 16)
-                        .rotationEffect(.degrees(expanded ? -180 : 0))
-                        .animation(motion ? SpanNativeMotion.accordionIndicator : nil, value: expanded)
-                        .accessibilityHidden(true)
+                    if indicatorStyle == .chevron {
+                        SpanAccordionChevron()
+                            .stroke(palette.foreground, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+                            .frame(width: 16, height: 16)
+                            .rotationEffect(.degrees(expanded ? -180 : 0))
+                            .animation(motion ? indicatorSpring.animation : nil, value: expanded)
+                            .accessibilityHidden(true)
+                    } else {
+                        SpanAccordionCustomIndicator(style: indicatorStyle, expanded: expanded, motion: motion,
+                            color: palette.accent.opacity(0.8))
+                    }
                 }
                 .padding(.horizontal, inset)
                 .padding(.vertical, 16)
@@ -158,23 +175,33 @@ public struct SpanAccordion<Content: View>: View {
             .accessibilityLabel(accessibilityTitle ?? title)
             .accessibilityValue(expanded ? "Expanded" : "Collapsed")
             .accessibilityAddTraits(expanded ? .isSelected : [])
-            content
-                .padding(.horizontal, inset)
-                .padding(.bottom, 16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .background(GeometryReader { geometry in
-                    Color.clear.preference(key: SpanAccordionContentHeight.self, value: geometry.size.height)
-                })
-                .opacity(expanded ? 1 : 0)
-                .animation(motion ? SpanNativeMotion.accordionFade(expanding: expanded) : nil, value: expanded)
-                .frame(height: expanded ? (measuredHeight > 0 ? measuredHeight : nil) : 0, alignment: .top)
-                .animation(motion ? SpanNativeMotion.accordionLayout : nil, value: expanded)
-                .clipped()
-                .allowsHitTesting(expanded)
-                .accessibilityHidden(!expanded)
+            Group {
+                if entryEffect == .fade {
+                    measuredContent
+                        .opacity(expanded ? 1 : 0)
+                        .animation(motion ? SpanNativeMotion.accordionFade(expanding: expanded) : nil, value: expanded)
+                } else {
+                    SpanAccordionCustomEntry(expanded: expanded, effect: entryEffect, motion: motion) { measuredContent }
+                }
+            }
+            .frame(height: expanded ? (measuredHeight > 0 ? measuredHeight : nil) : 0, alignment: .top)
+            .animation(motion ? layoutSpring.animation : nil, value: expanded)
+            .clipped()
+            .allowsHitTesting(expanded)
+            .accessibilityHidden(!expanded)
         }
         .onPreferenceChange(SpanAccordionContentHeight.self) { measuredHeight = $0 }
+    }
+
+    private var measuredContent: some View {
+        content
+            .padding(.horizontal, inset)
+            .padding(.bottom, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .background(GeometryReader { geometry in
+                Color.clear.preference(key: SpanAccordionContentHeight.self, value: geometry.size.height)
+            })
     }
 
     public var body: some View {

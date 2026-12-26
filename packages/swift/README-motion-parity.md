@@ -45,7 +45,39 @@ The SwiftUI spring integrator/settling, text rasterization and shadow
 compositing may differ from the native reference; grouped content remains
 mounted for measuring intrinsic height (not interactive/accessibility
 visible while collapsed). Rapid interrupted stroke-delay behavior,
-custom indicator and custom entering/with-depth Accordion variants,
-and custom-style Checkbox variants still require direct source-backed
-implementation and separate measurement. There is no claim of exact
-animation parity for these or other component families.
+and other variants still require independent same-platform frame measurement.
+There is no claim of exact animation parity for these or other component
+families.
+
+## Native source variant showcase
+
+The new native catalog links expose all seven accordion and all three
+checkbox variant groups from the pinned reference sample. See
+`example/src/app/(home)/components/accordion.tsx`,
+`example/src/components/accordion/accordion-with-depth-effect.tsx`,
+`example/src/app/(home)/components/checkbox.tsx`, and
+`src/helpers/internal/components/animated-check-icon.tsx` at the pinned
+Apache-2.0 HeroUI commit. Reanimated 4.7.1 Fade/Zoom builders and spring
+configuration are the reference for default 300 ms entry, 25 pt horizontal
+offset, and GentleSpring D120/K900/M4. The public SwiftUI API remains native:
+
+- `SpanAccordion`: optional `indicatorStyle`, `entryEffect`,
+  `indicatorSpring`, `layoutSpring`, and `contentInset`. Defaults preserve
+  ordinary group styling; source variants use 200 ms plus/minus scaling,
+  50 ms delay and 300 ms right/left/zoom entries, distinct 60/50/40 damping,
+  and separate content exit.
+- `SpanDepthAccordionGroup`: controlled single selection, optional depth,
+  0.9 nonselected scale / 200 ms ease-out, D70/K1000/M2 layout spring,
+  neighbor-aware corner rounding and spacing, and 250 ms rotating close
+  glyph starting at −210°.
+- `SpanStyledCheckbox`: native controlled styles (24 pt yellow circle,
+  32 pt offset indigo/pink square, and 48 pt sun/moon circle) with real
+  state, hit targets, press/entry/selection timing and Reduced Motion support.
+  SF Symbols replace the sample's FontAwesome/Ionicons vector glyphs and
+  older supported OS versions use an uneven rounded path fallback for depth.
+
+These are source-derived implementation parameters, not measured parity.
+The focused macOS workflow exercises the real catalog navigation and
+state changes, exports simulator screenshots, and preserves the original
+default component UI test. Native visual/dynamic type differences and
+rapid interrupted animations are explicitly unverified pending recordings.

@@ -6,7 +6,7 @@ import Foundation
 /// The piecewise timing curve is evaluated from actual presentation time,
 /// rather than using SwiftUI's visually similar but different easeInOut.
 enum SpanNativeEasing {
-    case quadraticInOut, easeIn, easeOut
+    case quadraticInOut, easeIn, easeOut, easeInOutEase, outExponential
 
     func progress(_ input: Double) -> Double {
         let t = min(1, max(0, input))
@@ -17,6 +17,11 @@ enum SpanNativeEasing {
             return Self.bezier(t, x1: 0.42, y1: 0, x2: 1, y2: 1)
         case .easeOut:
             return Self.bezier(t, x1: 0, y1: 0, x2: 0.58, y2: 1)
+        case .easeInOutEase:
+            return t < 0.5 ? 0.5 * Self.bezier(t * 2, x1: 0.42, y1: 0, x2: 1, y2: 1)
+                : 1 - 0.5 * Self.bezier((1 - t) * 2, x1: 0.42, y1: 0, x2: 1, y2: 1)
+        case .outExponential:
+            return t >= 1 ? 1 : 1 - pow(2, -10 * t)
         }
     }
 

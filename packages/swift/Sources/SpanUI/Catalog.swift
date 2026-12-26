@@ -71,6 +71,8 @@ public struct SpanComponentExample: View {
         switch component {
         case .accordion:
             SpanAccordion("What is Span?",expanded:$expanded) { SpanDescription("A cross-platform component system with native implementations.") }
+            NavigationLink("Explore all 7 accordion variants") { SpanAccordionVariantsExample() }
+                .accessibilityIdentifier("accordion-all-variants")
         case .alert:
             SpanAlert("Information",detail:"A message with context.")
             SpanAlert("Success",detail:"Your changes were saved.",color:.success)
@@ -92,6 +94,8 @@ public struct SpanComponentExample: View {
             SpanCheckbox("Accept terms",checked:$checked)
             SpanCheckbox("Mixed",checked:$expanded,indeterminate:true)
             SpanCheckbox("Disabled",checked:$checked).disabled(true)
+            NavigationLink("Explore all 3 checkbox variants") { SpanCheckboxVariantsExample() }
+                .accessibilityIdentifier("checkbox-all-variants")
         case .chip:
             ForEach(SpanChipVariant.allCases,id:\.self) { variant in
                 SpanText(variant.rawValue,type:.h6)

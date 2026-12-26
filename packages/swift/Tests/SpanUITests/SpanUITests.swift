@@ -83,4 +83,25 @@ final class SpanUITests: XCTestCase {
         XCTAssertEqual(SpanNativeMotion.accordionDamping, 140)
         XCTAssertEqual(SpanNativeMotion.accordionFadeDuration, 0.2)
     }
+
+    func testCustomVariantTimingGeometryAndDepthParameters() {
+        XCTAssertEqual(SpanAccordionEntryEffect.fadeFromLeft.startOffset, -25)
+        XCTAssertEqual(SpanAccordionEntryEffect.fadeFromRight.startOffset, 25)
+        XCTAssertEqual(SpanAccordionEntryEffect.zoom.startScale, 0)
+        XCTAssertEqual(SpanAccordionEntryEffect.fade.enteringDelay, 0)
+        XCTAssertEqual(SpanAccordionEntryEffect.zoom.enteringDelay, 0.05)
+        XCTAssertEqual(SpanAccordionEntryEffect.fadeFromRight.enteringDuration, 0.3)
+        XCTAssertEqual(SpanAccordionSpring.customRight, .init(mass: 3, stiffness: 900, damping: 60))
+        XCTAssertEqual(SpanAccordionSpring.customLeft, .init(mass: 3, stiffness: 900, damping: 50))
+        XCTAssertEqual(SpanAccordionSpring.customZoom, .init(mass: 3, stiffness: 900, damping: 40))
+        XCTAssertEqual(SpanAccordionSpring.depth, .init(mass: 2, stiffness: 1000, damping: 70))
+        XCTAssertEqual(SpanNativeEasing.easeInOutEase.progress(0.5), 0.5, accuracy: 0.000001)
+        XCTAssertEqual(SpanNativeEasing.easeInOutEase.progress(0.25), 1 - SpanNativeEasing.easeInOutEase.progress(0.75), accuracy: 0.000001)
+        XCTAssertEqual(SpanNativeEasing.outExponential.progress(0), 0, accuracy: 0.000001)
+        XCTAssertEqual(SpanNativeEasing.outExponential.progress(1), 1, accuracy: 0.000001)
+        XCTAssertEqual(SpanCheckboxVariantSpring.progress(elapsed: 0), 0)
+        XCTAssertGreaterThan(SpanCheckboxVariantSpring.progress(elapsed: 0.2), 0.7)
+        XCTAssertGreaterThan(SpanCheckboxVariantSpring.progress(elapsed: 1), 0.999)
+        XCTAssertEqual(SpanStyledCheckboxStyle.allCases.map(\.rootSize), [24,32,48])
+    }
 }
