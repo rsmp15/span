@@ -10,7 +10,8 @@ const pins=JSON.parse(await readFile(new URL("../src/native-video-pins.json",imp
 const snippets=JSON.parse(await readFile(new URL("../src/snippets.json",import.meta.url),"utf8"));
 assert.equal(manifest.schemaVersion,1);
 assert.ok(Array.isArray(manifest.videos)&&manifest.videos.length<=318);
-const seen=new Set();
+const seen=new Set(), seenThumbnails=new Set();
+import {verifyThumbnail} from './native-thumbnail-format.mjs';
 const validText=(v,min,max)=>typeof v==="string"&&v.trim().length>=min&&v.length<=max;
 const intIn=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 for(const entry of manifest.videos){
@@ -42,11 +43,33 @@ for(const entry of manifest.videos){
   assert.equal(video.width,width);
   assert.equal(video.height,height);
   assert.ok(Math.abs(Number(probe.format.duration)*1000-durationMs)<=Math.max(150,durationMs*.02),"Duration mismatch for "+file);
+  if(entry.thumbnail){
+    const t=entry.thumbnail;
+    assert.equal(t.sourceSha256,sha256,"Thumbnail source hash does not match recording");
+    for(const [kind,asset,limit] of [["poster",t.poster,120000],["animated",t.animation,400000]]){
+      const expected=framework+"/"+componentId+"."+kind+".webp";
+      assert.equal(asset.file,expected);
+      assert.ok(!seenThumbnails.has(expected));
+      seenThumbnails.add(expected);
+      const buffer=await readFile(new URL(expected,root));
+      assert.ok(intIn(asset.bytes,100,limit));
+      assert.equal(buffer.length,asset.bytes);
+      assert.equal(createHash("sha256").update(buffer).digest("hex"),asset.sha256);
+      const decoded=verifyThumbnail(buffer,kind==="animated");
+      assert.equal(decoded.width,asset.width);
+      assert.equal(decoded.height,asset.height);
+      assert.ok(intIn(asset.width,64,320)&&intIn(asset.height,64,560));
+      if(kind==="animated")assert.ok(intIn(t.durationMs,250,10000)&&Math.abs(t.durationMs-decoded.durationMs)<=1);
+    }
+    assert.equal(t.poster.width,t.animation.width);
+    assert.equal(t.poster.height,t.animation.height);
+  }
   console.log("Verified real native recording:",framework,componentId,device.name,sourceCommit);
 }
 // Reject unregistered MP4s, so a captured clip cannot accidentally appear under another framework.
 for(const framework of Object.keys(pins)){
   let files=[]; try{files=await readdir(new URL(framework+"/",root));}catch(e){if(e.code!=="ENOENT")throw e;}
   for(const file of files.filter(file=>file.toLowerCase().endsWith(".mp4"))) assert.ok(seen.has(framework+"/"+file),"Unregistered video: "+framework+"/"+file);
+  for(const file of files.filter(file=>file.toLowerCase().endsWith(".webp"))) assert.ok(seenThumbnails.has(framework+"/"+file),"Unregistered thumbnail: "+framework+"/"+file);
 }
-console.log("PASS: "+seen.size+" verified native video entries; absent recordings remain unavailable.");
+console.log("PASS: "+seen.size+" verified native video entries; "+seenThumbnails.size+" validated thumbnail assets; absent recordings remain unavailable.");

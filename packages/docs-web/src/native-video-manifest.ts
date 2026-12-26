@@ -1,11 +1,13 @@
 import verifiedPins from "./native-video-pins.json";
 export type NativeFramework = "flutter" | "swiftui" | "kotlin";
 export type NativeVideoDevice = {platform:"android"|"ios";name:string;osVersion:string;simulator:boolean};
+export type ThumbnailAsset = {file:string; width:number; height:number; bytes:number; sha256:string};
+export type NativeThumbnail = {poster:ThumbnailAsset; animation:ThumbnailAsset; durationMs:number; sourceSha256:string};
 export type NativeVideoEntry = {
   componentId:string; framework:NativeFramework; file:string;
   sourceCommit:string; sourceRun:string; device:NativeVideoDevice;
   interaction:string; durationMs:number; width:number; height:number;
-  bytes:number; sha256:string; capturedAt?:string; theme?:"light"|"dark";
+  bytes:number; sha256:string; capturedAt?:string; theme?:"light"|"dark"; thumbnail?:NativeThumbnail;
 };
 export type NativeManifest = {schemaVersion:1;videos:NativeVideoEntry[]};
 export const nativeFrameworkLabels:Record<NativeFramework,string> = {
@@ -27,6 +29,11 @@ export function isVerifiedVideo(value:unknown,componentIds:Set<string>): value i
   if(!isText(entry.interaction,4,400)||!intIn(entry.durationMs,500,60000)||!intIn(entry.width,240,2160)||!intIn(entry.height,240,3840)||!intIn(entry.bytes,1024,25000000)||!/^[a-f0-9]{64}$/.test(entry.sha256))return false;
   if(entry.capturedAt!==undefined&&(typeof entry.capturedAt!=="string"||Number.isNaN(Date.parse(entry.capturedAt))))return false;
   if(entry.theme!==undefined&&!["light","dark"].includes(entry.theme))return false;
+  if(entry.thumbnail!==undefined){
+    const t=entry.thumbnail;
+    const valid=(a:ThumbnailAsset,suffix:string,limit:number)=>a&&a.file===entry.framework+"/"+entry.componentId+suffix+".webp"&&intIn(a.width,64,320)&&intIn(a.height,64,560)&&intIn(a.bytes,100,limit)&&/^[a-f0-9]{64}$/.test(a.sha256);
+    if(!t||t.sourceSha256!==entry.sha256||!valid(t.poster,".poster",120000)||!valid(t.animation,".animated",400000)||!intIn(t.durationMs,250,10000)||t.poster.width!==t.animation.width||t.poster.height!==t.animation.height)return false;
+  }
   return true;
 }
 export function parseNativeManifest(value:unknown,componentIds:Set<string>): NativeManifest {

@@ -19,16 +19,36 @@ try{
  await page.getByRole('heading',{name:'All Components',exact:true}).waitFor();
  assert.equal(await page.locator('a[href^="?component="]').count(),212);
  await page.locator('#nd-toc').waitFor({state:'visible'});
- if(!process.env.SPAN_SKIP_THUMBNAILS){
+ if(!process.env.SPAN_SKIP_THUMBNAILS&&!nativeManifest.videos.some(v=>v.componentId==="button"&&v.framework==="flutter"&&v.thumbnail)){
    await page.locator('img[src="./previews/button-dark.png"]').waitFor({state:'visible'});
    assert.equal(await page.locator('img[src="./previews/button-dark.png"]').evaluate(img=>img.complete&&img.naturalWidth>0),true);
+ }
+ // No overview MP4 requests and no initial animated media. Test actual assets only.
+ await expect(page.locator('video')).toHaveCount(0);
+ await expect(page.locator('[data-native-thumbnail="animated"]')).toHaveCount(0);
+ const availableThumb=nativeManifest.videos.find(v=>v.thumbnail);
+ if(availableThumb){
+   await page.locator('#native-thumbnail-framework').selectOption(availableThumb.framework);
+   await page.locator('input[aria-label="Search components"]').fill(availableThumb.componentId.replaceAll('-',' '));
+   const card=page.locator('#nd-page a[href^="?component='+availableThumb.componentId+'"]').first();
+   await card.scrollIntoViewIfNeeded();
+   await expect(card.locator('[data-native-thumbnail="poster"]')).toHaveAttribute('src','./native-videos/'+availableThumb.thumbnail.poster.file);
+   await card.hover();
+   await expect(card.locator('[data-native-thumbnail="animated"]')).toHaveAttribute('src','./native-videos/'+availableThumb.thumbnail.animation.file);
+   await expect(card.locator('[data-native-thumbnail="animated"]')).toHaveJSProperty('complete',true);
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await expect(card.locator('[data-native-thumbnail="poster"]')).toBeVisible();
+   await page.mouse.move(0,0);
+   await page.emulateMedia({reducedMotion:'no-preference'});
+   await page.locator('input[aria-label="Search components"]').fill('');
+   await page.locator('#native-thumbnail-framework').selectOption('flutter');
  }
  await mkdir('test-output',{recursive:true});
  if(!process.env.SPAN_SKIP_THUMBNAILS) await page.screenshot({path:'test-output/docs-overview.png'});
  await page.locator('input[aria-label="Search components"]').fill('button');
- await page.locator('#nd-page a[href="?component=button"]').waitFor();
+ await page.locator('#nd-page a[href^="?component=button"]').waitFor();
  assert.equal(await page.locator('#nd-page a[href="?component=accordion"]').count(),0);
- await page.locator('#nd-page a[href="?component=button"]').click();
+ await page.locator('#nd-page a[href^="?component=button"]').click();
  await page.getByRole('heading',{name:'Button',exact:true}).waitFor();
  await expect(page.getByRole('tab',{name:'Native video',exact:true})).toHaveAttribute('aria-selected','true');
  // Switching framework in native mode must also update exact displayed usage code.

@@ -6,7 +6,7 @@ import type {CatalogCategory, CatalogItem, ComponentsCatalog} from "../../catalo
 
 
 
-import {useDeferredValue, useMemo, useState} from "react";
+import {useDeferredValue, useEffect, useMemo, useState} from "react";
 import type {Key} from "@heroui/react";
 import {SearchField, Tabs} from "@heroui/react";
 
@@ -14,6 +14,7 @@ import {SearchField, Tabs} from "@heroui/react";
 import {cn} from "../../utils/cn";
 
 import {ComponentTile} from "./component-tile";
+import {parseNativeManifest,nativeFrameworkLabels,type NativeFramework,type NativeVideoEntry} from "../../native-video-manifest";
 
 type License = "all" | "interactive" | "display";
 
@@ -31,7 +32,7 @@ function matchesLicense(category: CatalogCategory, license: License) {
   return license === "all" || (license === "interactive") === INTERACTIVE.has(category.id);
 }
 
-function CategorySection({category, isFirst}: {category: CatalogCategory; isFirst: boolean}) {
+function CategorySection({category, isFirst, recordings}: {category: CatalogCategory; isFirst: boolean; recordings:Map<string,NativeVideoEntry>}) {
   return (
     <section className={cn("flex flex-col gap-4", isFirst ? "pt-9" : "pt-12")}>
       <h2
@@ -42,7 +43,7 @@ function CategorySection({category, isFirst}: {category: CatalogCategory; isFirs
       </h2>
       <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {category.items.map((item) => (
-          <ComponentTile key={item.name} item={item} />
+          <ComponentTile key={item.name} item={item} entry={recordings.get(item.name)} />
         ))}
       </div>
     </section>
@@ -50,6 +51,15 @@ function CategorySection({category, isFirst}: {category: CatalogCategory; isFirs
 }
 
 export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
+  const [framework,setFramework]=useState<NativeFramework>("flutter");
+  const [nativeEntries,setNativeEntries]=useState<NativeVideoEntry[]>([]);
+  const ids=useMemo(()=>new Set(catalog.categories.flatMap(category=>category.items.map(item=>item.name))),[catalog]);
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch("./native-videos/manifest.json",{signal:controller.signal}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json();}).then(value=>setNativeEntries(parseNativeManifest(value,ids).videos)).catch(()=>{});
+    return ()=>controller.abort();
+  },[ids]);
+  const recordings=useMemo(()=>new Map(nativeEntries.filter(item=>item.framework===framework).map(item=>[item.componentId,item])),[nativeEntries,framework]);
   const [license, setLicense] = useState<License>("all");
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query.trim().toLowerCase());
@@ -110,8 +120,9 @@ export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
         </SearchField>
       </div>
 
+      <div className="flex flex-wrap items-center gap-2 mt-4 text-sm"><label htmlFor="native-thumbnail-framework">Native thumbnails</label><select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>{Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><span className="span-setup">{[...recordings.values()].filter(entry=>entry.thumbnail).length} native thumbnails · hover or focus to animate. Unavailable thumbnails show React web reference images.</span></div>
       {visibleCategories.map((category, index) => (
-        <CategorySection key={category.id} category={category} isFirst={index === 0} />
+        <CategorySection key={category.id} category={category} isFirst={index === 0} recordings={recordings} />
       ))}
 
       {visibleCategories.length === 0 ? (

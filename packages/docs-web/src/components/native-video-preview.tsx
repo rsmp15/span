@@ -99,6 +99,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
         aria-describedby="native-recording-interaction"
         src={hasEntered?"./native-videos/"+entry.file:undefined}
         preload={hasEntered?"metadata":"none"}
+        poster={hasEntered&&entry.thumbnail?"./native-videos/"+entry.thumbnail.poster.file:undefined}
         muted
         playsInline
         loop={prefKnown&&!reduced}

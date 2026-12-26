@@ -3,23 +3,45 @@
 "use client";
 
 import type {CatalogItem} from "../../catalog";
-import type {ReactNode} from "react";
+import {useEffect,useRef,useState,type ReactNode} from "react";
+import {nativeFrameworkLabels,type NativeVideoEntry} from "../../native-video-manifest";
 import {DemoFrame} from "../demo-frame";
 
 function TileLink({
   children,
   className,
   item,
+  href,
 }: {
   children: ReactNode;
   className?: string;
   item: CatalogItem;
+  href?:string;
 }) {
-  return <a className={className} href={item.href}>{children}</a>;
+  return <a className={className} href={href||item.href}>{children}</a>;
 }
 
 /** A component card on the components index and in Related Components. */
-export function ComponentTile({item}: {item: CatalogItem}) {
+export function ComponentTile({item,entry}: {item: CatalogItem;entry?:NativeVideoEntry}) {
+  const stage=useRef<HTMLDivElement>(null);
+  const [visible,setVisible]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[reduced,setReduced]=useState(true),[failed,setFailed]=useState(false),[animationFailed,setAnimationFailed]=useState(false);
+  useEffect(()=>{setFailed(false);setAnimationFailed(false);},[entry?.thumbnail?.poster.file]);
+  useEffect(()=>{
+    const query=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update=()=>setReduced(query.matches);
+    update();query.addEventListener("change",update);return ()=>query.removeEventListener("change",update);
+  },[]);
+  useEffect(()=>{
+    if(!stage.current)return;
+    if(!("IntersectionObserver" in window)){setVisible(true);return;}
+    const observer=new IntersectionObserver(([e])=>setVisible(e.isIntersecting&&e.intersectionRatio>=.15),{threshold:[0,.15]});
+    observer.observe(stage.current);return ()=>observer.disconnect();
+  },[]);
+  const thumbnail=entry?.thumbnail;
+  const useNative=Boolean(entry&&thumbnail&&!failed);
+  const animate=useNative&&visible&&!reduced&&!animationFailed&&(hovered||focused);
+  const media=animate?thumbnail?.animation:thumbnail?.poster;
+  const link=item.href+(entry&&entry.framework!=="flutter"?"&framework="+entry.framework:"");
   const title = (
     <span className="order-1 flex h-5 min-w-0 items-center gap-2 text-sm font-medium text-(--docs-fg) sm:order-2">
       <span className="truncate">{item.title}</span>
@@ -27,13 +49,18 @@ export function ComponentTile({item}: {item: CatalogItem}) {
   );
 
   return (
-    <TileLink className="group flex flex-col gap-[9px] rounded-[18px]" item={item}>
+    <div ref={stage} onPointerEnter={()=>setHovered(true)} onPointerLeave={()=>setHovered(false)} onFocus={()=>setFocused(true)} onBlur={()=>setFocused(false)}>
+    <TileLink className="group flex flex-col gap-[9px] rounded-[18px]" item={item} href={link}>
       {title}
       <DemoFrame
         className="order-2 transition-opacity duration-150 group-hover:opacity-85 sm:order-1"
         size="sm"
         stageClassName="h-[300px]"
       >
+        {useNative&&entry&&media ? <>
+          {visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="absolute inset-0 block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}
+          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} native recording{animate?" · animated":""}</span>
+        </> : <>
         <img
           alt=""
           className="absolute inset-0 block size-full object-contain dark:hidden"
@@ -50,7 +77,9 @@ export function ComponentTile({item}: {item: CatalogItem}) {
           src={item.media.dark}
           width={874}
         />
+        </>}
       </DemoFrame>
     </TileLink>
+    </div>
   );
 }

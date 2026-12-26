@@ -56,6 +56,7 @@ function PreviewTabs({label,prefix,panel,options,value,onChange}:{label:string;p
 }
 function Detail({component,mode}: {component:string;mode:Mode}) {
   const [language,setLanguage]=useState<Framework>("flutter");
+  useEffect(()=>{const selected=new URLSearchParams(location.search).get("framework");if(selected==="flutter"||selected==="kotlin"||selected==="swiftui")setLanguage(selected==="swiftui"?"swift":selected);},[]);
   const [feedback,setFeedback]=useState("");
   const [previewMode,setPreviewMode]=useState<"native"|"web">("native");
   const recording=useNativeRecording(component,videoFramework[language],componentIds);
