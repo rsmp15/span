@@ -5,10 +5,12 @@ after Liquid Glass and original advanced native controls both pass their
 real simulator interaction gates. It covers the same 12+15 IDs as the
 shared catalog and never creates synthetic component animations.
 
-`record_new_native_families.py` expects the integrated actual app fixture
-`--span-capture-new <component-id>` and a native
-`SpanCatalogUITests.testRecordNewNativeFamilies` method. That test
-must launch the real component screen, publish a token-specific
+`record_new_native_families.py` expects the integrated actual app catalog
+routes and a native `SpanCatalogUITests.testRecordNewNativeFamilies` method.
+The source-neutral draft `scripts/NewNativeRecordingTests.swift` contains
+that handshake for all 27 IDs. Integrate its methods into the native XCTest
+class only after exact Glass and Advanced component source verification.
+The test must launch and navigate to the real component screen, publish a token-specific
 `span-new-capture-ready.json` with observed native state and target frame,
 await the host "perform" command, drive genuine XCTest interaction(s),
 assert an actual resulting state, publish `span-new-capture-done.json`,
