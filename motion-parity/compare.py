@@ -19,7 +19,7 @@ def load_clip(meta_path):
     parts=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
       '-show_frames','-show_entries','frame=best_effort_timestamp_time','-of','json',clip]))['frames']
     pts=np.array([float(p['best_effort_timestamp_time']) for p in parts])
-    if not len(pts) or np.any(np.diff(pts)<=0): raise ValueError(f'{clip}: invalid PTS')
+    if not len(pts) or np.any(np.diff(pts)<0): raise ValueError(f'{clip}: missing/backward native PTS')
     cap=cv2.VideoCapture(str(clip))
     frames=[]
     while True:
@@ -28,7 +28,21 @@ def load_clip(meta_path):
         frames.append(cv2.cvtColor(im,cv2.COLOR_BGR2RGB))
     cap.release()
     if len(frames)!=len(pts): raise ValueError(f'{clip}: decoded frames != PTS')
-    return meta,pts-pts[0],frames
+    # Some actual simctl VFR captures code more than one frame at an identical
+    # original PTS. Keep the raw recording untouched; for time-aligned scoring,
+    # use only its first frame per timestamp and disclose omitted duplicates.
+    # This avoids treating two same-time samples as distinct temporal evidence.
+    keep=np.r_[True,np.diff(pts)>0]
+    duplicate_details=[]
+    for i in np.flatnonzero(~keep):
+        previous=i-1
+        duplicate_details.append({'originalFrameIndex':int(i),'originalPtsSeconds':float(pts[i]),
+           'meanAbsRGBDeltaFromPrevious':float(np.mean(np.abs(frames[i].astype(np.int16)-frames[previous].astype(np.int16))))})
+    meta['nativePtsDiagnostics']={'originalDecodedFrames':len(frames),'uniqueTimes':int(keep.sum()),
+        'duplicatePtsFrames':len(duplicate_details),'duplicateDetails':duplicate_details,
+        'method':'Original raw clip untouched; chronological first actual frame at each PTS only for comparison.'}
+    unique=pts[keep]
+    return meta,unique-unique[0],[f for f,k in zip(frames,keep) if k]
 
 def process(pts,frames,regions,side):
     h,w=frames[0].shape[:2]

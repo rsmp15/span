@@ -30,7 +30,10 @@ def density(m):
     d=m.get("density")
     if isinstance(d,(int,float)) and d>0:return float(d)
     match=re.search(r"(?:Physical|Override) density:\s*(\d+)",str(d))
-    return float(match.group(1))/160 if match else None
+    if not match:return None
+    # Physical-density metadata remains native; scale only when the real
+    # Android encoder produced a declared smaller raster.
+    return float(match.group(1))/160*float(m.get("encodedDensityScale",1))
 
 def geometry(m):
     d=density(m)
@@ -54,8 +57,8 @@ def logical_markers(rows,meta,roi):
             row[key]=value
 
 def cadence_evidence(meta,pts,frames,regions,side):
-    if not meta.get("captureCadenceMarker"):return None
-    b=meta.get("cadenceWitnessBoundsPx") or meta.get("cadenceWitnessNominalBoundsPx")
+    b=meta.get("cadenceWitnessBoundsPx") or meta.get("cadenceMarkerBoundsPx") or meta.get("cadenceWitnessNominalBoundsPx")
+    if not meta.get("captureCadenceMarker") and not b:return None
     if not b or len(b)!=4:return {"status":"WITNESS_BOUNDS_UNAVAILABLE"}
     x1,y1,x2,y2=map(int,b)
     h,w=frames[0].shape[:2]
@@ -176,7 +179,8 @@ def main():
     cm,ct,cf=load_clip(a.candidate)
     report={"status":"UNMATCHED_NOT_SCORED","referenceMetadata":rm,"candidateMetadata":cm,
             "referenceSampleStats":sample_stats(rt),"candidateSampleStats":sample_stats(ct),
-            "metadataMismatch":[k for k in FIELDS if k not in rm or k not in cm or rm[k]!=cm[k]],
+            "metadataMismatch":[k for k in FIELDS if k not in rm or k not in cm or rm[k]!=cm[k]]+
+                (["encodedRasterProfile"] if (rm["widthPx"],rm["heightPx"])!=(cm["widthPx"],cm["heightPx"]) else []),
             "method":"One motion-response timeline per clip; unique native PTS pairs no more than 25 ms apart. Visual marker/opacity metrics are proxies.",
             "limits":"A coded stream cannot establish every display refresh or exact gesture latency. No time rescaling or interpolated frames.",
             "features":{}, "calibrationNotes":config.get("calibrationNotes"),

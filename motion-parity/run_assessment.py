@@ -86,6 +86,8 @@ def main():
                 "referenceArtifactId":ref["artifactId"],"candidateArtifactId":candidate["artifactId"],
                 "referenceHead":ref["workflowHead"],"candidateHead":candidate["workflowHead"],
                 "referenceSampleStats":evidence["referenceSampleStats"],"candidateSampleStats":evidence["candidateSampleStats"],
+                "referenceNativePtsDiagnostics":evidence["referenceMetadata"].get("nativePtsDiagnostics"),
+                "candidateNativePtsDiagnostics":evidence["candidateMetadata"].get("nativePtsDiagnostics"),
                 "globalSettleDifferenceMs":evidence.get("globalSettleDifferenceMs"),"gestureGeometryLogical":evidence.get("gestureGeometryLogical"),
                 "metadataMismatch":evidence.get("metadataMismatch"),"referenceOnlyRegions":evidence.get("referenceOnlyRegions"),
                 "referenceCadenceWitness":{k:v for k,v in (evidence.get("referenceCadenceWitness") or {}).items() if k!="rows"},
