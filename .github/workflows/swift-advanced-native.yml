@@ -11,12 +11,20 @@ concurrency:
   cancel-in-progress: true
 jobs:
   native:
-    runs-on: macos-15
+    runs-on: macos-26-intel
     timeout-minutes: 95
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 2
+          fetch-depth: 3
+      - name: Select exact installed native iOS 26.2 toolchain
+        run: |
+          DEVELOPER_DIR=/Applications/Xcode_26.2.app/Contents/Developer
+          test -d "$DEVELOPER_DIR"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR
+          xcodebuild -version | grep -x 'Xcode 26.2'
+          xcodebuild -showsdks
       - name: Package and original inventory tests
         run: |
           xcodebuild -version
