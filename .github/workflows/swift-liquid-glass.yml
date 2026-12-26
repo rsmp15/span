@@ -1,0 +1,79 @@
+name: SwiftUI native Liquid Glass
+on:
+  push:
+    branches: ["codex/swiftui-liquid-glass"]
+    paths: ["packages/swift/**", ".github/workflows/swift-liquid-glass.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: swift-liquid-glass-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Select an actual iOS 26 or newer SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          DEVELOPER_DIR="$(python3 - <<'PY'
+          import glob, os, re, subprocess
+          options=[]
+          for app in glob.glob('/Applications/Xcode*.app'):
+              developer=app+'/Contents/Developer'
+              if not os.path.isdir(developer): continue
+              env=dict(os.environ,DEVELOPER_DIR=developer)
+              p=subprocess.run(['xcodebuild','-version'],env=env,text=True,capture_output=True)
+              match=re.search(r'Xcode (\d+(?:\.\d+)*)',p.stdout)
+              if p.returncode==0 and match:
+                  version=tuple(map(int,match.group(1).split('.')))
+                  if version[0]>=26: options.append((version,developer))
+          if not options: raise SystemExit('No actual Xcode 26+ available; native glass cannot be verified on this runner')
+          print(sorted(options)[-1][1])
+          PY
+          )"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcrun swift --version
+      - name: Package tests including older-runtime fallback
+        run: swift test --package-path packages/swift
+      - name: Boot an actual iOS 26 or newer iPhone simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          DEVICE="$(xcrun simctl list devices available -j | python3 -c 'import json,sys,re; ds=json.load(sys.stdin)["devices"]; rows=[(tuple(map(int,k.split(".iOS-")[-1].split("-"))),d) for k,v in ds.items() if re.search(r"\.iOS-\d+",k) and int(k.split(".iOS-")[-1].split("-")[0])>=26 for d in v if d.get("isAvailable") and d["name"].startswith("iPhone")]; assert rows,"No modern iPhone simulator; cannot verify native Liquid Glass"; rows.sort(key=lambda item:(item[0],item[1]["name"] in ("iPhone 16 Pro","iPhone 17 Pro","iPhone 17","iPhone 16")),reverse=True); version,device=rows[0]; print(device["udid"])')"
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl ui "$DEVICE" appearance light
+          xcrun simctl status_bar "$DEVICE" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100 || true
+          mkdir -p "$RUNNER_TEMP/swift-glass-debug"
+          xcrun simctl list devices booted -j > "$RUNNER_TEMP/swift-glass-debug/device.json"
+      - name: Build and verify native system glass catalog and actual controls
+        run: |
+          set -o pipefail
+          xcodebuild test -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/swift-glass-derived" -resultBundlePath "$RUNNER_TEMP/swift-glass-debug/glass.xcresult" -parallel-testing-enabled NO -only-testing:SpanCatalogUITests/SpanGlassCatalogUITests CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/swift-glass-debug/xcode.log"
+      - name: Export actual simulator screenshots
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/swift-glass-debug/glass.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/swift-glass-debug/glass.xcresult" --output-path "$RUNNER_TEMP/swift-glass-debug/screenshots" || true
+          fi
+      - name: Package verified simulator build
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/swift-glass-derived/Build/Products/Debug-iphonesimulator/SpanCatalog.app" "$RUNNER_TEMP/SpanCatalog-native-glass-ios-simulator.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SpanCatalog-native-glass-ios-simulator
+          path: ${{ runner.temp }}/SpanCatalog-native-glass-ios-simulator.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SwiftUI-glass-native-evidence
+          path: ${{ runner.temp }}/swift-glass-debug/
+          if-no-files-found: ignore
