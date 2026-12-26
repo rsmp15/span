@@ -37,7 +37,7 @@ def main():
     mode = os.environ.get("SPAN_VIDEO_MODE", "pilot")
     index = int(os.environ.get("SPAN_VIDEO_SHARD", "0"))
     count = int(os.environ.get("SPAN_VIDEO_SHARDS", "1"))
-    names = PILOT if mode == "pilot" else ALL_IDS
+    names = PILOT if mode == "pilot" else ["spinner","tabs","text-field"] if mode == "missing" else ALL_IDS
     selected = [name for i, name in enumerate(names) if i % count == index]
     output = dest / "flutter"
     output.mkdir(parents=True, exist_ok=True)

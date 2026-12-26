@@ -296,6 +296,27 @@ class _FocusedButtonVideoDemoState extends State<FocusedButtonVideoDemo> {
   );
 }
 
+// Actual spinner sizes, focused to avoid running the whole animated catalog at once.
+class FocusedSpinnerVideoDemo extends StatelessWidget {
+  const FocusedSpinnerVideoDemo({super.key});
+  @override
+  Widget build(BuildContext context) => const Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SpanText('Spinner',type: SpanTextType.h5),
+      SizedBox(height:24),
+      Row(mainAxisAlignment: MainAxisAlignment.spaceAround,children:[
+        SpanSpinner(size:SpanSpinnerSize.sm),
+        SpanSpinner(),
+        SpanSpinner(size:SpanSpinnerSize.lg),
+      ]),
+      SizedBox(height:24),
+      SpanDescription('Loading…'),
+    ],
+  );
+}
+
 // Dedicated video stage. It renders the actual native gallery demo in the
 // same Span theme without navigation/title chrome. Short examples center;
 // tall examples remain native scrollable surfaces.
@@ -309,7 +330,7 @@ class NativeVideoStage extends StatelessWidget {
     home: Scaffold(
       body: SafeArea(
         child: LayoutBuilder(builder: (context, constraints) {
-          final WidgetBuilder demo = component == 'button' ? (_) => const FocusedButtonVideoDemo() : componentDemos[component]!;
+          final WidgetBuilder demo = component == 'button' ? (_) => const FocusedButtonVideoDemo() : component == 'spinner' ? (_) => const FocusedSpinnerVideoDemo() : componentDemos[component]!;
           return SingleChildScrollView(
             key: ValueKey('page/$component'),
             padding: const EdgeInsets.all(24),
@@ -337,8 +358,8 @@ void main() {
   const mode = String.fromEnvironment('SPAN_VIDEO_MODE', defaultValue: 'pilot');
   const index = int.fromEnvironment('SPAN_VIDEO_SHARD', defaultValue: 0);
   const count = int.fromEnvironment('SPAN_VIDEO_SHARDS', defaultValue: 1);
-  final names = mode == 'pilot' ? pilotIds : (componentDemos.keys.toList()..sort());
-  if (names.length != (mode == 'pilot' ? 8 : 106)) throw StateError('Unexpected video inventory');
+  final names = mode == 'pilot' ? pilotIds : mode == 'missing' ? const ['spinner','tabs','text-field'] : (componentDemos.keys.toList()..sort());
+  if (names.length != (mode == 'pilot' ? 8 : mode == 'missing' ? 3 : 106)) throw StateError('Unexpected video inventory');
   final assigned = [for (var i=0;i<names.length;i++) if(i%count==index) names[i]];
   for (final id in assigned) {
     testWidgets('native recording: $id', (tester) async {

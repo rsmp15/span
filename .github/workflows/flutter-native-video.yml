@@ -11,15 +11,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   capture:
-    name: Record actual Flutter Android shard ${{ matrix.shard }}
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 3]
+    name: Record final three Flutter Android components
     env:
-      SPAN_VIDEO_MODE: all
-      SPAN_VIDEO_SHARD: ${{ matrix.shard }}
-      SPAN_VIDEO_SHARDS: 4
+      SPAN_VIDEO_MODE: missing
+      SPAN_VIDEO_SHARD: 0
+      SPAN_VIDEO_SHARDS: 1
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -53,7 +49,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: span-flutter-native-recovery-${{ matrix.shard }}
+          name: span-flutter-native-final-three
           path: ${{ runner.temp }}/span-flutter-video
           if-no-files-found: error
           retention-days: 30
@@ -68,13 +64,13 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 51983308285
-          pattern: span-flutter-native-shard-*
-          path: ${{ runner.temp }}/shards
+          run-id: 51987099349
+          name: span-flutter-native-verified
+          path: ${{ runner.temp }}/shards/prior
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: span-flutter-native-recovery-*
-          path: ${{ runner.temp }}/shards
+          name: span-flutter-native-final-three
+          path: ${{ runner.temp }}/shards/final-three
       - name: Verify and assemble
         run: python3 packages/flutter/example/tool/assemble_native.py "${{ runner.temp }}/shards" "${{ runner.temp }}/span-flutter-all"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
