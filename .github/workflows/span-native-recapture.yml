@@ -1,0 +1,42 @@
+name: Span existing native APK recapture
+on:
+  push:
+    branches: [codex/span-motion-comparison]
+    paths: ['motion-parity/reference/recapture-input.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: span-existing-native-apk-recapture
+  cancel-in-progress: false
+jobs:
+  recapture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact APK digest and proven native assembly stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python motion-parity/reference/recapture_apk.py motion-parity/reference/recapture-input.json recapture-apk
+      - name: Enable KVM and actual native media inspection
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: false
+          script: python motion-parity/reference/run_recapture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rn-native-recapture-evidence
+          path: motion-parity/evidence-recapture/
+          if-no-files-found: warn
