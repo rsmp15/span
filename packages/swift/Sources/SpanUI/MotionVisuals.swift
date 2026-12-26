@@ -73,38 +73,82 @@ public struct SpanMotionToast: View {
     }
 }
 public struct SpanMotionLoader: View {
-    public enum Style: String, CaseIterable { case dots, bars, ring, pulse, orbit, wave, bounce, grid, arc, ripple, fade, line, squares, rotate, typing, spinner, shimmer }
-    let style:Style
+    public enum Style: String, CaseIterable {
+        case spinner, dots, bars, dotMatrix = "dot-matrix", dither, morph, comet, scramble, metaballs, newton, helix, percent, ascii, asciiLine = "ascii-line", asciiBraille = "ascii-braille", asciiBlocks = "ascii-blocks", asciiBounce = "ascii-bounce"
+    }
+    let style:Style, size:CGFloat, speed:Double
     @Environment(\.accessibilityReduceMotion) private var reduced
-    public init(_ style:Style = .dots) { self.style = style }
+    public init(_ style:Style = .spinner,size:CGFloat = 32,speed:Double = 1) { self.style = style; self.size = max(16,size);self.speed = max(0.1,speed) }
     public var body:some View {
         TimelineView(.animation(paused:reduced)) { timeline in
-            let t = reduced ? 0 : timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy:60)
-            Canvas { ctx,size in
-                let center = CGPoint(x:size.width/2,y:size.height/2)
-                let count = style == .grid || style == .squares ? 9 : 3
-                if [.ring,.arc,.orbit,.rotate,.spinner].contains(style) {
-                    let r:CGFloat = 15
-                    var p = Path()
-                    p.addArc(center:center,radius:r,startAngle:.degrees(t*360),endAngle:.degrees(t*360+250),clockwise:false)
-                    ctx.stroke(p,with:.color(.accentColor),style:StrokeStyle(lineWidth:3,lineCap:.round))
-                } else if style == .bars || style == .wave || style == .line || style == .shimmer {
-                    for i in 0..<5 {
-                        let h = CGFloat(8 + 18*(0.5+0.5*sin(t*7+Double(i)*0.8)))
-                        let x = center.x-24+CGFloat(i)*10
-                        ctx.fill(Path(roundedRect:CGRect(x:x,y:center.y-h/2,width:6,height:h),cornerRadius:3),with:.color(.accentColor))
-                    }
-                } else {
-                    for i in 0..<count {
-                        let phase = sin(t*6+Double(i)*1.2), radius = CGFloat(4 + 3*(phase+1)/2)
-                        let x = center.x+CGFloat(i%3-1)*14
-                        let y = center.y+(count == 9 ? CGFloat(i/3-1)*14 : style == .bounce ? CGFloat(phase*7) : 0)
-                        let box = CGRect(x:x-radius,y:y-radius,width:2*radius,height:2*radius)
-                        ctx.fill(style == .squares ? Path(box) : Path(ellipseIn:box),with:.color(.accentColor.opacity(0.65+0.35*(phase+1)/2)))
+            let t = reduced ? 0 : timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy:60)/speed
+            if style == .percent {
+                Text("\(Int(t.truncatingRemainder(dividingBy:1)*100))%").font(.system(size:size*0.34,design:.monospaced)).foregroundStyle(.primary)
+            } else if [.ascii,.asciiLine,.asciiBraille,.asciiBlocks,.asciiBounce,.scramble].contains(style) {
+                Text(glyph(t)).font(.system(size:size*0.42,design:.monospaced)).foregroundStyle(.primary)
+            } else {
+                Canvas { ctx,geometry in
+                    let center = CGPoint(x:geometry.width/2,y:geometry.height/2)
+                    let u = min(geometry.width,geometry.height)/32
+                    switch style {
+                    case .spinner,.comet:
+                        for i in 0..<12 {
+                            let angle = Double(i)*Double.pi/6+t*2*Double.pi
+                            let x = center.x+CGFloat(cos(angle))*11*u, y = center.y+CGFloat(sin(angle))*11*u
+                            let opacity = 0.15+Double(i)/12*0.85
+                            if style == .spinner {
+                                var p=Path();p.move(to:CGPoint(x:x,y:y));p.addLine(to:CGPoint(x:center.x+CGFloat(cos(angle))*7*u,y:center.y+CGFloat(sin(angle))*7*u))
+                                ctx.stroke(p,with:.color(.primary.opacity(opacity)),style:StrokeStyle(lineWidth:2*u,lineCap:.round))
+                            } else { dot(ctx,x,y,(1+CGFloat(i)/12*2)*u,opacity) }
+                        }
+                    case .bars:
+                        for i in 0..<5 {
+                            let h=CGFloat(6+17*(0.5+0.5*sin(t*6.28+Double(i)*0.8)))*u
+                            ctx.fill(Path(roundedRect:CGRect(x:center.x+CGFloat(i-2)*5*u-1.5*u,y:center.y-h/2,width:3*u,height:h),cornerRadius:1.5*u),with:.color(.primary))
+                        }
+                    case .dotMatrix,.dither:
+                        for i in 0..<25 {
+                            let phase = style == .dither ? sin(Double(i)*12.9898+t*6.28) : sin(t*6.28+Double(i%5+i/5)*0.8)
+                            dot(ctx,center.x+CGFloat(i%5-2)*5*u,center.y+CGFloat(i/5-2)*5*u,1.6*u,0.15+0.85*(phase+1)/2)
+                        }
+                    case .morph:
+                        let k = CGFloat(0.5+0.5*sin(t*6.28))
+                        ctx.fill(Path(roundedRect:CGRect(x:center.x-10*u,y:center.y-10*u,width:20*u,height:20*u),cornerRadius:k*10*u),with:.color(.primary))
+                    case .metaballs:
+                        for i in 0..<3 { let angle=t*6.28+Double(i)*2.094;dot(ctx,center.x+CGFloat(cos(angle))*6*u,center.y+CGFloat(sin(angle))*6*u,6*u,0.85) }
+                    case .newton:
+                        for i in 0..<5 {
+                            let x=CGFloat(i-2)*5*u
+                            let shift=i==0 ? -CGFloat(max(0,sin(t*6.28)))*7*u : i==4 ? CGFloat(max(0,-sin(t*6.28)))*7*u : 0
+                            dot(ctx,center.x+x+shift,center.y-abs(shift)*0.5,2.5*u,1)
+                        }
+                    case .helix:
+                        for i in 0..<7 {
+                            let wave=CGFloat(sin(t*6.28+Double(i)*0.7))*6*u
+                            dot(ctx,center.x+CGFloat(i-3)*4*u,center.y+wave,2*u,0.9)
+                            dot(ctx,center.x+CGFloat(i-3)*4*u,center.y-wave,1.5*u,0.4)
+                        }
+                    default:
+                        for i in 0..<3 { let phase=sin(t*6.28+Double(i)*1.2);dot(ctx,center.x+CGFloat(i-1)*8*u,center.y,CGFloat(2+phase*0.9)*u,0.5+0.5*(phase+1)/2) }
                     }
                 }
             }
-        }.frame(width:70,height:52).accessibilityLabel("Loading")
+        }.frame(width:size,height:size).accessibilityLabel("Loading")
+    }
+    private func dot(_ ctx:GraphicsContext,_ x:CGFloat,_ y:CGFloat,_ r:CGFloat,_ opacity:Double) {
+        ctx.fill(Path(ellipseIn:CGRect(x:x-r,y:y-r,width:2*r,height:2*r)),with:.color(.primary.opacity(opacity)))
+    }
+    private func glyph(_ time:Double)->String {
+        let frames:[String]
+        switch style {
+        case .asciiLine: frames=["|","/","—","\\\\"] 
+        case .asciiBraille: frames=["⠋","⠙","⠹","⠸","⠼","⠴","⠦","⠧","⠇","⠏"]
+        case .asciiBlocks: frames=["▁","▂","▃","▄","▅","▆","▇","█"]
+        case .asciiBounce: frames=["[=   ]","[ =  ]","[  = ]","[   =]","[  = ]","[ =  ]"]
+        case .scramble: frames=["%$","&*","!?","@#","⟡+"]
+        default:frames=[".","..","...","·"]
+        }
+        return frames[Int(time*8)%frames.count]
     }
 }
 private struct MotionLineShape: Shape {
