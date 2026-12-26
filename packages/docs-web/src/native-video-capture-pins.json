@@ -46,6 +46,11 @@
       "captureCommit": "09721cc4a25f47271485fbb6053b8a1bee2d58f6",
       "implementationCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/51988707441"
+    },
+    {
+      "captureCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "implementationCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833"
     }
   ],
   "swiftui": [

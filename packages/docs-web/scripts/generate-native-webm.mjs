@@ -17,9 +17,10 @@ try{
   if(entry.webm)continue;
   const input=fileURLToPath(new URL(entry.file,root)),output=join(temp,"video.webm");
   let qualified=false;
-  const exactVfr=entry.framework==="kotlin"&&Boolean(entry.captureDetails);
+  const timedVfr=["kotlin","flutter"].includes(entry.framework)&&Boolean(entry.captureDetails);
+  const maxDeltaUs=entry.framework==="kotlin"?0:500;
   for(const crf of [28,24,20,16]){
-   execFileSync("ffmpeg",["-hide_banner","-loglevel","error","-y","-i",input,"-an",...(exactVfr?["-fps_mode","passthrough","-enc_time_base","1:1000"]:[]),"-c:v","libvpx-vp9","-crf",String(crf),"-b:v","0","-deadline","good","-cpu-used","2","-row-mt","1","-pix_fmt","yuv420p",output]);
+   execFileSync("ffmpeg",["-hide_banner","-loglevel","error","-y","-i",input,"-an",...(timedVfr?["-fps_mode","passthrough","-enc_time_base","1:1000"]:[]),"-c:v","libvpx-vp9","-crf",String(crf),"-b:v","0","-deadline","good","-cpu-used","2","-row-mt","1","-pix_fmt","yuv420p",output]);
    const log=execFileSync("ffmpeg",["-hide_banner","-loglevel","info","-i",input,"-i",output,"-lavfi","[0:v]settb=AVTB,setpts=PTS-STARTPTS[a];[1:v]settb=AVTB,setpts=PTS-STARTPTS[b];[a][b]ssim=stats_file=-","-f","null","-"],{encoding:"utf8",stdio:["ignore","pipe","ignore"]});
    const vals=[...log.matchAll(/All:([\d.]+)/g)].map(x=>Number(x[1]));
    const ssim=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
@@ -27,7 +28,7 @@ try{
    const stream=probe.streams.find(s=>s.codec_type==="video"),durationMs=Math.round(Number(probe.format.duration)*1000);
    if(ssim<.97)continue;
    if(bytes<1024||bytes>Math.min(25000000,Math.max(25000,entry.bytes*2))||stream?.width!==entry.width||stream?.height!==entry.height||Math.abs(durationMs-entry.durationMs)>Math.max(150,entry.durationMs*.02))continue;
-   const timelineVerification=exactVfr?compareDecodedTimeline(input,output):undefined;
+   const timelineVerification=timedVfr?compareDecodedTimeline(input,output,maxDeltaUs):undefined;
    const purpose=bytes<=entry.bytes*.85?"smaller":"compatibility";
    const data=await readFile(output),file=entry.framework+"/"+entry.componentId+".webm";
    await writeFile(new URL(file,root),data);

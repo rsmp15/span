@@ -99,7 +99,7 @@ for source in sources:
                     if "assertedBefore" in entry and "assertedAfter" in entry:
                         # Preserve actual capture metadata and state assertions from the exact
                         # checksum-pinned source artifact. Host dispatch time is not video PTS.
-                        extra={k:entry[k] for k in ("assertedBefore","assertedAfter","beforeSha256","afterSha256","gestureBoundsPx","secondaryGestureBoundsPx","gestureDispatchSecondsAfterHostRecordStart") if entry.get(k) is not None}
+                        extra={k:entry[k] for k in ("assertedBefore","assertedAfter","beforeSha256","afterSha256","gestureBoundsPx","secondaryGestureBoundsPx","gesturePathDevicePx","gestureDeviceSizePx","gestureDispatchSecondsAfterHostRecordStart") if entry.get(k) is not None}
                         extra.update(expected(cid).get("captureEvidence",{}))
                         extra["recording"]=recording
                         extra["artifactId"]=int(source["artifactId"])

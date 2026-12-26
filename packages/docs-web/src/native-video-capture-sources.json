@@ -1883,5 +1883,48 @@
         "sttsRowSplit": true
       }
     }
+  },
+  {
+    "framework": "flutter",
+    "artifactId": 17936914301,
+    "artifactSha256": "f2caa38485ecf76405ae6cf73e1e171a694f4c89a0e789501e2d715f42a77261",
+    "artifactRun": "52013642768",
+    "implementationCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+    "captureCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+    "selectedOnly": true,
+    "componentIds": [
+      "motion-parallax-carousel",
+      "motion-stack-carousel",
+      "motion-swipe-actions",
+      "motion-draggable-card"
+    ],
+    "entries": {
+      "motion-parallax-carousel": {
+        "captureCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+        "sha256": "8c059a3a650ec804bf2c444ccad974d167de5bff02d8dc77d14b8aa5d098017a"
+      },
+      "motion-stack-carousel": {
+        "captureCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+        "sha256": "e7c6d69e1614406de70f51da774df8886bad6b6569ba592af1dacfb8bea2d2fd"
+      },
+      "motion-swipe-actions": {
+        "captureCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+        "sha256": "eb2ebd94a1b10270d09985fe2c883e4542f7eea2306dcfb7ff2bf1a407751694"
+      },
+      "motion-draggable-card": {
+        "captureCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+        "sha256": "967665c152662dcf35e5cf14419c7ce98daedd4c06ed69eaa3d7935399137557"
+      }
+    },
+    "originalArtifact": {
+      "id": 17937715935,
+      "sha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "run": "52011293833"
+    }
   }
 ]

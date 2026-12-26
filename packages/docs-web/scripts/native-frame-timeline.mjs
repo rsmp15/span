@@ -10,10 +10,10 @@ export function decodedPresentationTimeline(path){
  return {pts,lastSampleDurationUs:sampleDuration};
 }
 export const decodedPresentationTimestamps=path=>decodedPresentationTimeline(path).pts;
-export function compareDecodedTimeline(source,derived){
+export function compareDecodedTimeline(source,derived,maxAllowedDeltaUs=0){
  const a=decodedPresentationTimestamps(source),b=decodedPresentationTimestamps(derived);
  assert.equal(b.length,a.length,"Derived recording frame count changed");
  const maxTimestampDeltaUs=Math.max(...a.map((t,i)=>Math.abs(t-b[i])));
- assert.equal(maxTimestampDeltaUs,0,"Derived recording presentation timestamps changed");
+ assert.ok(maxTimestampDeltaUs<=maxAllowedDeltaUs,"Derived recording presentation timestamps changed beyond permitted container quantization: "+maxTimestampDeltaUs+"µs");
  return {frameCount:a.length,maxTimestampDeltaUs};
 }

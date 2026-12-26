@@ -291,7 +291,9 @@
                     "maximum": 10000
                   },
                   "maxTimestampDeltaUs": {
-                    "const": 0
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 500
                   }
                 }
               }
@@ -534,6 +536,25 @@
                     }
                   }
                 }
+              },
+              "gesturePathDevicePx": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "description": "Actual host-dispatched swipe endpoints in original device pixels, not exact media PTS."
+              },
+              "gestureDeviceSizePx": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
               }
             },
             "dependentRequired": {
@@ -545,11 +566,39 @@
                 "sourceBuildArtifact",
                 "sourceApkSha256",
                 "captureHarnessCommit"
+              ],
+              "gesturePathDevicePx": [
+                "gestureDeviceSizePx"
               ]
             }
           }
         },
         "allOf": [
+          {
+            "if": {
+              "required": [
+                "captureDetails",
+                "webm"
+              ],
+              "properties": {
+                "framework": {
+                  "enum": [
+                    "flutter",
+                    "kotlin"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "webm": {
+                  "required": [
+                    "timelineVerification"
+                  ]
+                }
+              }
+            }
+          },
           {
             "if": {
               "required": [
@@ -565,9 +614,15 @@
             "then": {
               "properties": {
                 "webm": {
-                  "required": [
-                    "timelineVerification"
-                  ]
+                  "properties": {
+                    "timelineVerification": {
+                      "properties": {
+                        "maxTimestampDeltaUs": {
+                          "const": 0
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }

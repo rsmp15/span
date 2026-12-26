@@ -25,7 +25,8 @@ const licenseFiles=[
   ['licenses/beui-native-flutter-MIT.txt','packages/flutter/MOTION-LICENSE'],
   ['licenses/beui-native-swiftui-MIT.txt','packages/swift/LICENSE-beui-MIT.txt'],
   ['licenses/beui-native-kotlin-MIT.txt','packages/kotlin/LICENSE.beui-MIT'],
-  ['licenses/beui-web-MIT.txt','packages/docs-web/src/demos/motion-upstream/LICENSE']
+  ['licenses/beui-web-MIT.txt','packages/docs-web/src/demos/motion-upstream/LICENSE'],
+  ['licenses/flutter-file-selector-BSD.txt','packages/docs-web/LICENSE.flutter-file-selector-BSD']
 ];
 for(const [target,p] of licenseFiles) files.set('docs/'+target,await readFile(path.join(repoRoot,p)));
 const metadata={
@@ -42,13 +43,13 @@ const performanceBenchmark=await readFile(path.join(repoRoot,"packages/docs-web/
 if(hash(performanceBenchmark)!==metadata.performance.reviewedBenchmarkSha256)throw Error("Reviewed benchmark evidence digest changed");
 files.set("docs/native-format-benchmark.json",performanceBenchmark);
 docs("docs/performance.md","# Span native media performance\n\nSpan retains actual native platform recordings. The component catalog requests the selected framework's compact verified metadata; details request only their component metadata. Native video and WebP derivatives are loaded on demand; unverified or unavailable footage is never substituted as genuine native playback.\n\n## Reviewed historical format benchmark\n\nExact verified source run: https://github.com/rsmp15/span/actions/runs/52002007341 (December 26, 2026). Raw evidence: [format benchmark JSON](native-format-benchmark.json); SHA-256 `6546e6ad4a0e2177f6d273668e14f8f0c1c1c6af18daa15e0e765f4b064bf4d0`.\n\nNine real native recordings from Flutter, Kotlin and SwiftUI, at 8fps comparison samples with the same resolution and duration within each clip, in cold-cache headless Chromium under 80ms RTT and 1.5Mbps downlink. Median of per-clip medians:\n\n| Format | Median size (bytes) | Median first-frame time (ms) |\n|---|---:|---:|\n| H.264 MP4 | 10808 | 151 |\n| WebM VP9 | 8208 | 136 |\n| Animated WebP | 10186 | 138 |\n| GIF | 34548 | 275 |\n\nThese are historical controlled pilot measurements, not predictions for every device/network, full-resolution capture or production host. GIF is not used. WebP is a lightweight, lazily loaded hover thumbnail, while native H.264 remains canonical and downloadable; actual full WebM compatibility alternatives are qualified by real source duration, geometry and SSIM requirements. Source hashes identify the exact nine measured clips; changed pilot source hashes require a new measurement rather than treating these numbers as current.\n\nReduced-motion controls and actual media seeking are respected. Original native pixels are not fabricated or interpolated.\n");
-const licenseNote='Licensing: see [Apache-2.0](../LICENSE), [NOTICE](../NOTICE), '+ '[beUI Native MIT](../licenses/beui-native-docs-MIT.txt). No user-supplied assets are included or relicensed.';
+const licenseNote='Licensing: see [Apache-2.0](../LICENSE), [NOTICE](../NOTICE), '+ '[beUI Native MIT](../licenses/beui-native-docs-MIT.txt). No user-supplied assets are included or relicensed. Flutter Advanced attachment example uses the Flutter team’s BSD-3-Clause [file_selector 1.1.0](../licenses/flutter-file-selector-BSD.txt); the package itself is Flutter SDK-only.';
 const fullSections=[files.get("docs/performance.md").toString("utf8")];
 for(const [f,meta] of Object.entries(snapshot.frameworks)){
   const start=[
     '# Getting started with Span '+meta.title,
     meta.requirements,meta.install,
-    ...(meta.recommendedRevision?['Combined native package verified at '+meta.recommendedRevision+'. Source: '+meta.recommendedPackageSource+' · Verification: '+meta.recommendedRun+'.']:[]),
+    ...(meta.recommendedRevision?['Combined native package verified at '+meta.recommendedRevision+'. Source: '+meta.recommendedPackageSource+' · Verification: '+meta.recommendedRun+'.',meta.recommendedScope??'',fence(meta.recommendedCheckout,'bash')]:[]),
     fence(meta.setupCode,f==='flutter'?'yaml':meta.language),
     'Source: ['+meta.config+']('+source(meta.config)+').',
     'Use '+meta.theme,

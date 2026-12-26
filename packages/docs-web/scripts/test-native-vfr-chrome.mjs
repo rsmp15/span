@@ -7,7 +7,7 @@ import {fileURLToPath} from "node:url";
 import {decodedPresentationTimeline} from "./native-frame-timeline.mjs";
 const root=new URL("../public/native-videos/",import.meta.url);
 const manifest=JSON.parse(await readFile(new URL("manifest.json",root),"utf8"));
-const rows=manifest.videos.filter(v=>v.framework==="kotlin"&&v.captureDetails);
+const rows=manifest.videos.filter(v=>["kotlin","flutter"].includes(v.framework)&&v.captureDetails);
 const output=new URL("../test-output/",import.meta.url);
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true,channel:"chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
@@ -38,7 +38,7 @@ try{
    const nearEnd=await v.evaluate(async v=>{const t=Math.max(0,v.duration-.08);await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error("seek timeout")),5000);v.addEventListener("seeked",()=>{clearTimeout(timer);resolve();},{once:true});v.currentTime=t;});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {time:v.currentTime,duration:v.duration,decoded:v.getVideoPlaybackQuality().totalVideoFrames,ready:v.readyState,seekable:v.seekable.length?v.seekable.end(v.seekable.length-1):null};});
    assert.ok(nearEnd.decoded>0&&nearEnd.ready>=2&&nearEnd.time>=nearEnd.duration-.12&&nearEnd.seekable!==null,"Actual Chrome playback/near-end decode failed "+clip.file);
    if(e.captureDetails.recording.containerTimingCorrection||["glass-button","glass-morphing-controls","glass-navigation-bar","glass-sheet","glass-tab-bar"].includes(e.componentId))await v.screenshot({path:new URL("vfr-final-"+e.componentId+"-"+clip.format+".png",output).pathname});
-   const result={id:e.componentId,format:clip.format,sha256:clip.sha256,declaredDurationMs:clip.durationMs,lastDecodedPresentationTimestampMs:lastFramePTS,lastDecodedSampleExtentMs:lastSampleEnd,browserDurationMs:Math.round(actual.duration*1000),nearEnd};
+   const result={framework:e.framework,id:e.componentId,format:clip.format,sha256:clip.sha256,declaredDurationMs:clip.durationMs,lastDecodedPresentationTimestampMs:lastFramePTS,lastDecodedSampleExtentMs:lastSampleEnd,browserDurationMs:Math.round(actual.duration*1000),nearEnd};
    results.push(result);console.log("PASS actual Chrome native "+clip.format,JSON.stringify(result));
   }
  }

@@ -140,6 +140,306 @@
       "sha256": "e0d0b3eda0227e1e713eaa3d7e02d53bb815f52878c40ed62b163081c0f2def4",
       "artifactId": 17935416876,
       "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98"
+    },
+    {
+      "componentId": "autocomplete",
+      "framework": "flutter",
+      "file": "flutter/autocomplete.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native baseline still: city search field, no selection shown.",
+      "bytes": 41405,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "2d64e1b398c845c88f76d77fca72cbbcb9f6f5ee50ec641f4d100151fa0f2956",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "combo-box",
+      "framework": "flutter",
+      "file": "flutter/combo-box.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native baseline still: editable choice field.",
+      "bytes": 42070,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "0389c494dca99130328240dd9c69826d64b820aa1720895dd5cbed1a62a1969a",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "morph-tabs",
+      "framework": "flutter",
+      "file": "flutter/morph-tabs.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native baseline still: Today selected in the segmented morph tabs.",
+      "bytes": 44080,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "3906032b20b2f41e23e99dd7b5971267a6278ba58ad61ac1f3f61117ce0a56e3",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "number-stepper",
+      "framework": "flutter",
+      "file": "flutter/number-stepper.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native baseline still: quantity 2.",
+      "bytes": 35410,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "c74b8f483beffcc49b6bee8baab98345209d76606b6d49297cf836a1f663e02a",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "progress-bar",
+      "framework": "flutter",
+      "file": "flutter/progress-bar.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native baseline still: 35% upload progress.",
+      "bytes": 48371,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "947b167073d51670ae429ff13a2205ceefd91e568424e2ead9506eda9b759fb3",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "progress-circle",
+      "framework": "flutter",
+      "file": "flutter/progress-circle.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native baseline still: 35% upload progress circle.",
+      "bytes": 51786,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "1a05c061eba2cf8844960e5323c49f1002fab771910baa5fb273c65dae671b2d",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "date-picker",
+      "framework": "flutter",
+      "file": "flutter/date-picker.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native baseline still: selected date field.",
+      "bytes": 37073,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "f629277815c90ed1a006eb0620ea2dcdca4d8ed54d4c3725b741a7688765d4a1",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "flip-card",
+      "framework": "flutter",
+      "file": "flutter/flip-card.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native baseline still: membership card front.",
+      "bytes": 47352,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "4152f1a09f3b059c5d1ac6aaa23357f2b39ddc2f2397bf1f23b92bb38e5d3f5f",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "timeline",
+      "framework": "flutter",
+      "file": "flutter/timeline.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native baseline still: order tracking timeline.",
+      "bytes": 63503,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "003183d22242539bd783303a292c2c1de81bdf1da8c281df4c531f6126d92f9f",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "model-selector",
+      "framework": "flutter",
+      "file": "flutter/model-selector.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native baseline still: Balanced model option selected.",
+      "bytes": 40234,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "fb31b275a9e5e8df69a0d03f36696cd1c10ce11d35addebc5c0a882024bfb060",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "chat-attachment",
+      "framework": "flutter",
+      "file": "flutter/chat-attachment.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native after screenshot: one local demo attachment selected in the system DocumentsUI picker. No file upload.",
+      "bytes": 45969,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "8807835b2cd8b5c344c72dc2672493f2325288ebb354918719399587e1d06f9f",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "motion-parallax-carousel",
+      "framework": "flutter",
+      "file": "flutter/motion-parallax-carousel.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native after screenshot: Coastline, page 2 of 3.",
+      "bytes": 110474,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "9d0d6f6cb7278401cfc63a19d8cca88b4094f10fcae2159cabc734d8b3497c30",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "motion-stack-carousel",
+      "framework": "flutter",
+      "file": "flutter/motion-stack-carousel.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native after screenshot: Coastline, page 2 of 3.",
+      "bytes": 104025,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "e6271aed983727a9185e500cf02d3cceeb6c78d82c7c0d25b52f0bfb90fcb9b3",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "motion-swipe-actions",
+      "framework": "flutter",
+      "file": "flutter/motion-swipe-actions.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native after screenshot: physical swipe reveals Pin and Archive actions; no Archive execution implied.",
+      "bytes": 43187,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "6fea685d9c50c961275f9929632661b80bb3786a2f896d590beb7119c0176273",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+    },
+    {
+      "componentId": "motion-draggable-card",
+      "framework": "flutter",
+      "file": "flutter/motion-draggable-card.png",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "caption": "Actual native after screenshot: card docked on the right.",
+      "bytes": 56698,
+      "width": 1080,
+      "height": 2400,
+      "sha256": "d90110f7ffc6c922457a0d4db0c9fb1028a1c037c9802e55c98a3f6989177ee2",
+      "artifactId": 17937715935,
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
     }
   ]
 }

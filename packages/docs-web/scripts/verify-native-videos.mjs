@@ -42,6 +42,7 @@ for(const entry of manifest.videos){
     if(r.containerTimingCorrection){const c=r.containerTimingCorrection;assert.ok(d.originalArtifactId&&d.containerCorrectionRun);assert.match(d.containerCorrectionRun,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/);assert.match(c.originalSha256,/^[a-f0-9]{64}$/);assert.equal(c.newSha256,sha256);assert.ok(c.originalSha256!==sha256&&intIn(c.originalDurationMs,500,60000)&&c.correctedDurationMs===durationMs&&validText(c.method,4,300)&&c.allEncodedPacketPayloadHashesAndPtsDtsEqual===true&&c.allDecodedFramePixelHashesAndPtsEqual===true&&intIn(c.frameCount,2,10000)&&intIn(c.oldFinalDecodeSampleDeltaMs,1,60000)&&intIn(c.newFinalDecodeSampleDeltaMs,1,60000)&&typeof c.sttsRowSplit==="boolean");}
     if(r.sampleElapsedMs!==undefined){assert.ok(Array.isArray(r.sampleElapsedMs)&&r.sampleElapsedMs.length===r.sampleCount&&r.sampleElapsedMs.every((v,i,a)=>Number.isFinite(v)&&v>=0&&(i===0||v>=a[i-1])));}
     for(const bounds of [d.gestureBoundsPx,d.secondaryGestureBoundsPx])if(bounds){assert.ok(Array.isArray(bounds)&&bounds.length===4&&bounds.every(Number.isFinite));const [x1,y1,x2,y2]=bounds;assert.ok(x1>=0&&y1>=0&&x1<x2&&y1<y2&&x2<=width&&y2<=height);}
+    if(d.gesturePathDevicePx!==undefined){const path=d.gesturePathDevicePx,size=d.gestureDeviceSizePx;assert.ok(Array.isArray(path)&&path.length===4&&path.every(Number.isFinite)&&Array.isArray(size)&&size.length===2&&size.every(x=>Number.isInteger(x)&&x>0)&&path[0]>=0&&path[2]>=0&&path[0]<=size[0]&&path[2]<=size[0]&&path[1]>=0&&path[3]>=0&&path[1]<=size[1]&&path[3]<=size[1]);}
     if(d.gestureDispatchSecondsAfterHostRecordStart!==undefined)assert.ok(Number.isFinite(d.gestureDispatchSecondsAfterHostRecordStart)&&d.gestureDispatchSecondsAfterHostRecordStart>=0);
   }
   assert.match(sourceRun,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/[0-9]+$/);
@@ -81,9 +82,10 @@ for(const entry of manifest.videos){
     const stream=result.streams.find(stream=>stream.codec_type==="video");
     assert.equal(stream?.codec_name,"vp9");assert.equal(stream.width,width);assert.equal(stream.height,height);
     assert.ok(Math.abs(Number(result.format.duration)*1000-w.durationMs)<=Math.max(150,w.durationMs*.02));
-    if(framework==="kotlin"&&entry.captureDetails){
-      assert.ok(w.timelineVerification&&intIn(w.timelineVerification.frameCount,2,10000)&&w.timelineVerification.maxTimestampDeltaUs===0,"Missing exact VFR timeline evidence");
-      assert.deepEqual(compareDecodedTimeline(fileURLToPath(new URL(file,root)),fileURLToPath(target)),w.timelineVerification,"Derived presentation timestamps changed");
+    if(["kotlin","flutter"].includes(framework)&&entry.captureDetails){
+      const limit=framework==="kotlin"?0:500;
+      assert.ok(w.timelineVerification&&intIn(w.timelineVerification.frameCount,2,10000)&&intIn(w.timelineVerification.maxTimestampDeltaUs,0,limit),"Missing VFR timeline evidence");
+      assert.deepEqual(compareDecodedTimeline(fileURLToPath(new URL(file,root)),fileURLToPath(target),limit),w.timelineVerification,"Derived presentation timestamps changed");
     }
     assert.ok(!seenWebM.has(expected));seenWebM.add(expected);
   }

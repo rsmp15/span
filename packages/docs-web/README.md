@@ -10,7 +10,7 @@ GitHub Actions builds the static export, tests the actual browser interactions f
 
 | Framework | Exact source revision | Simulator/CI scope |
 | --- | --- | --- |
-| Flutter | `2d5d427a7bc587415ce110f95c92d09b62fc4003` | [Run 51953692902](https://github.com/rsmp15/span/actions/runs/51953692902): 168 tests on Android and 168 tests on iOS (106 render/scroll + 62 motion interaction cases each), analysis and 105 widget tests |
+| Flutter | `c7d34cb5b29e38c8c4950bab05ed789392211970` | [Run 52011293833](https://github.com/rsmp15/span/actions/runs/52011293833): SDK-only public package, 15 actual Advanced Android API36 native stills, 4 actual gesture clips, native system document picker and swipe-action semantics. All 15 standalone copyable snippets passed [actual Flutter analyzer 52014261152](https://github.com/rsmp15/span/actions/runs/52014261152) with no issues. Baseline 106 independent prior Android/iOS verification remains [51953692902](https://github.com/rsmp15/span/actions/runs/51953692902); no Advanced iOS claim. |
 | SwiftUI | `a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da` | [Run 51960355599](https://github.com/rsmp15/span/actions/runs/51960355599): 106 catalog entries, 4 iOS simulator UI tests, 5 package unit tests; 62 motion screenshot attachments |
 | Kotlin Compose | `095619657e967583a49a598ad53a7fd7f428cdd6` | [Run 52008513412](https://github.com/rsmp15/span/actions/runs/52008513412): combined 133-family package, seven refined original core and seven revised beUI-inspired motion families with native API35 state/gesture evidence. The prior 27 Glass/Advanced files are unchanged from the separately verified combined revision. |
 
