@@ -59,13 +59,17 @@ jobs:
           cp build/app/outputs/flutter-apk/app-debug.apk "${{ runner.temp }}/span-glass-capture.apk"
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
-          api-level: 36
+          api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_7
           disable-animations: false
           script: |
             mkdir -p "${{ runner.temp }}/span-glass"
+            adb shell wm size 540x1200
+            adb shell wm density 210
+            adb shell wm size > "${{ runner.temp }}/span-glass/native-device-profile.txt"
+            adb shell wm density >> "${{ runner.temp }}/span-glass/native-device-profile.txt"
             adb install -r "${{ runner.temp }}/span-glass-capture.apk"
             SPAN_GLASS_OUT="${{ runner.temp }}/span-glass" python3 -u packages/flutter/example/tool/capture_glass.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

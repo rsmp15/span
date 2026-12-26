@@ -65,7 +65,11 @@ def restart():
     adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
     adb('shell','input','keyevent','KEYCODE_WAKEUP')
     adb('shell','wm','dismiss-keyguard')
-    await_label('glass-button')
+    try:
+        await_label('glass-button')
+    except Exception:
+        diagnostic('startup-failed')
+        raise
 
 def navigate(index):
     restart()
@@ -90,6 +94,7 @@ for index, family in enumerate(families):
         'id':component,'tier':tier,'sourceCommit':os.environ['GITHUB_SHA'],
         'sourceRun':os.environ['GITHUB_RUN_ID'],
         'screen':adb('shell','wm','size'),'density':adb('shell','wm','density'),
+        'captureProfile':'Native emulator display 540x1200 at 210dpi, same logical dp; original actual pixels',
         'screenshot':screenshot(component),
     }
     (out/(component+'-baseline.xml')).write_text(adb('shell','cat','/sdcard/glass.xml'))

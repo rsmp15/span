@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:span/span.dart';
 import 'glass_demo.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await initializeSpanGlass();
+void main() {
   runApp(const MaterialApp(
   debugShowCheckedModeBanner: false,
   home: _Capture(),
