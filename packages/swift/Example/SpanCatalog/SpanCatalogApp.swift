@@ -28,6 +28,10 @@ struct SpanCatalogApp: App {
 private struct RecordingRoute: View {
     let componentID: String
     @State private var armed = false
+    @State private var settled = true
+    private var presentationOnly: Bool {
+        !["button","checkbox","switch","accordion","select","motion-checkbox","motion-bouncy-accordion","motion-add-to-cart"].contains(componentID)
+    }
     var body: some View {
         NavigationStack {
             Group {
@@ -39,14 +43,23 @@ private struct RecordingRoute: View {
                     Text("Invalid capture component")
                 }
             }
+            .offset(y: settled ? 0 : 12)
         }
         .overlay(alignment: .bottom) {
             if !armed {
                 Button("Prepare recording") {
                     armed = true
+                    if presentationOnly { settled = false }
                     Task { @MainActor in
                         try? await Task.sleep(nanoseconds: 350_000_000)
                         publishReady()
+                        // Static surfaces may not produce video frames until the
+                        // real simulator view changes. This is an explicitly
+                        // disclosed capture-route presentation, not component motion.
+                        if presentationOnly {
+                            try? await Task.sleep(nanoseconds: 1_350_000_000)
+                            withAnimation(.easeOut(duration: 0.65)) { settled = true }
+                        }
                     }
                 }
                 .padding(14)
