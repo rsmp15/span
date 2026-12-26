@@ -28,7 +28,11 @@ def fetch(spec, cache):
     assert r["id"]==int(spec["runId"]) and r["head_sha"]==spec["workflowHead"]
     assert meta["digest"]==spec["digest"],"Artifact digest metadata mismatch"
     action=get_json(f"repos/{REPO}/actions/runs/{r['id']}")
-    assert action["status"]=="completed" and action["conclusion"]=="success" and action["head_sha"]==r["head_sha"],"Actual exact run not green"
+    assert action["status"]=="completed" and action["head_sha"]==r["head_sha"],"Actual exact run is not completed/matching"
+    if spec.get("diagnosticPartial"):
+        assert action["conclusion"]=="failure" and spec.get("diagnosticReason"),"Only explicitly declared terminal failure allowed for separate partial diagnostic"
+    else:
+        assert action["conclusion"]=="success","Actual exact run not green"
     if not archive.exists():
         token=os.environ["GH_TOKEN"]
         # Curl drops authorization on a cross-host redirect by default;
@@ -58,6 +62,8 @@ def locate_files(root,spec,clip):
     path=found[0]
     m=json.loads(path.read_text())
     assert m["sourceCommit"]==spec["captureSourceCommit"]
+    if spec.get("diagnosticPartial"):
+        assert m.get("assertedBefore") and m.get("assertedAfter") and m.get("before") and m.get("after"),"Partial diagnostic must have actual completed per-case state and endpoint screenshots"
     assert str(m["sourceRun"]).rstrip("/").split("/")[-1]==str(spec["runId"])
     movie=(path.parent/m["clip"]).resolve()
     assert path.parent.resolve() in movie.parents
@@ -90,8 +96,16 @@ def main():
             run(sys.executable,"motion-parity/assess.py","--reference",r,"--candidate",c,
                 "--regions",regions,"--out",dest)
             evidence=json.loads((dest/"assessment.json").read_text())
+            diagnostic=bool(ref.get("diagnosticPartial") or candidate.get("diagnosticPartial"))
+            if diagnostic:
+                evidence["underlyingMeasurementStatus"]=evidence["status"]
+                evidence["status"]="PARTIAL_SOURCE_RUN_DIAGNOSTIC_NOT_PARITY_CERTIFIED"
+                evidence["diagnosticPartialReason"]=ref.get("diagnosticReason") or candidate.get("diagnosticReason")
+                (dest/"assessment.json").write_text(json.dumps(evidence,indent=2))
             summary["pairs"].append({"framework":name,"clip":clip,"status":evidence["status"],
                 "referenceArtifactId":ref["artifactId"],"candidateArtifactId":candidate["artifactId"],
+                "diagnosticPartialSourceRun":diagnostic,"underlyingMeasurementStatus":evidence.get("underlyingMeasurementStatus"),
+                "diagnosticPartialReason":evidence.get("diagnosticPartialReason"),
                 "referenceHead":ref["workflowHead"],"candidateHead":candidate["workflowHead"],
                 "referenceSampleStats":evidence["referenceSampleStats"],"candidateSampleStats":evidence["candidateSampleStats"],
                 "referenceNativePtsDiagnostics":evidence["referenceMetadata"].get("nativePtsDiagnostics"),

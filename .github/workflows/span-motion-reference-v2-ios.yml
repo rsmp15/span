@@ -12,7 +12,7 @@ concurrency:
 jobs:
   reference-ios:
     runs-on: macos-15
-    timeout-minutes: 70
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -78,6 +78,15 @@ jobs:
           xcrun simctl bootstatus "$device" -b
           xcodebuild -version
           xcodebuild build-for-testing -workspace "$workspace" -scheme "$scheme" -configuration Release -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$GITHUB_WORKSPACE/rn-motion-derived" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)"
+      - name: Preserve exact native app and XCTest runner for independent recapture
+        run: |
+          cd rn-motion-derived
+          tar -czf "$GITHUB_WORKSPACE/rn-motion-build.tar.gz" Build/Products/Release-iphonesimulator/*.app Build/Products/*.xctestrun
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rn-motion-reference-ios-v2-native-build
+          path: rn-motion-build.tar.gz
+          retention-days: 7
       - name: Record actual native RN iOS interactions and measure frames
         run: |
           brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg

@@ -279,6 +279,9 @@ def main():
         for key in ("assertedBefore","assertedAfter"):
             if key not in rm or key not in cm or rm[key]!=cm[key]:
                 report["metadataMismatch"].append(key)
+    if rm.get("fixture")=="motion-reference-v2":
+        for key in ("gestureInitialPressMs","gestureFinalHoldMs"):
+            if int(rm.get(key) or 0)!=int(cm.get(key) or 0):report["metadataMismatch"].append(key)
     if rm.get("fixture")=="beui-gesture-reference-v1" and rm.get("componentId")=="motion-sortable-stack":
         ro=rm.get("actualFinalRowOrder");co=cm.get("actualFinalRowOrder") or cm.get("actualAfterOrder")
         if not ro or ro!=co:report["metadataMismatch"].append("actualFinalNativeRowOrder")

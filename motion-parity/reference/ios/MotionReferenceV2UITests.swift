@@ -24,12 +24,16 @@ final class MotionReferenceUITests: XCTestCase {
     func element(_ label:String)->XCUIElement {
         app.descendants(matching:.any).matching(NSPredicate(format:"label == %@",label)).firstMatch
     }
-    func actualState(_ allowed:[String],timeout:TimeInterval=12) throws -> String {
+    func matchingState(_ allowed:[String],timeout:TimeInterval=12) -> String? {
         let deadline=Date().addingTimeInterval(timeout)
         while Date()<deadline {
             for label in allowed where element(label).exists {return label}
             Thread.sleep(forTimeInterval:0.1)
         }
+        return nil
+    }
+    func actualState(_ allowed:[String],timeout:TimeInterval=12) throws -> String {
+        if let matched=matchingState(allowed,timeout:timeout){return matched}
         XCTFail("Actual native state missing: \(allowed)")
         throw NSError(domain:"MotionReferenceV2",code:2)
     }
@@ -68,7 +72,7 @@ final class MotionReferenceUITests: XCTestCase {
             "gestureEndPoints":[Double(end.x),Double(end.y)],
             "assumedVisualTrackGeometry":trackGeometry,"relatedBoundsBeforePoints":related(),
             "assertedBefore":before,"gestureKind":kind,"desiredDurationMs":duration,
-            "gestureInitialPressMs":kind=="drag" ? 50 : 0])
+            "gestureInitialPressMs":kind=="drag" ? 50 : 0,"gestureFinalHoldMs":kind=="drag" ? 50 : 0])
         try waitPhase(token,"perform")
         let invocation=Date().timeIntervalSince1970
         if kind=="hold" {target.press(forDuration:Double(duration)/1000)}
@@ -77,25 +81,34 @@ final class MotionReferenceUITests: XCTestCase {
             let a=origin.withOffset(CGVector(dx:start.x-screen.minX,dy:start.y-screen.minY))
             let b=origin.withOffset(CGVector(dx:end.x-screen.minX,dy:end.y-screen.minY))
             let velocity=XCUIGestureVelocity(abs(end.x-start.x)/(CGFloat(duration)/1000))
-            a.press(forDuration:0.05,thenDragTo:b,withVelocity:velocity,thenHoldForDuration:0)
+            a.press(forDuration:0.05,thenDragTo:b,withVelocity:velocity,thenHoldForDuration:0.05)
         } else {target.tap()}
         let returned=Date().timeIntervalSince1970
         Thread.sleep(forTimeInterval:0.65)
-        let after=try actualState(afterAllowed)
-        try write("motion-done.json",["token":token,"assertedAfter":after,"relatedBoundsAfterPoints":related(),
+        let after=matchingState(afterAllowed)
+        let observed=after == nil ? app.descendants(matching:.any).allElementsBoundByIndex.map{$0.label}.filter{!$0.isEmpty} : []
+        let afterValue:Any = after.map{$0 as Any} ?? NSNull()
+        // A failed endpoint gets genuine native recording and screenshot
+        // evidence too, but never a fabricated asserted-after state.
+        try write("motion-done.json",["token":token,"assertedAfter":afterValue,"statePassed":after != nil,
+            "actualVisibleNativeLabels":observed,"relatedBoundsAfterPoints":related(),
             "gestureInvokedEpoch":invocation,"gestureReturnedEpoch":returned])
         try waitPhase(token,"finished")
+        if after == nil {
+            XCTFail("Actual native state missing: \(afterAllowed); visible: \(observed)")
+            throw NSError(domain:"MotionReferenceV2",code:2)
+        }
     }
     func testMotionCaptures() throws {
         continueAfterFailure=false;app.launch()
         try record("button-press","motion button","hold",350,["Button state: Count 0"],["Button state: Count 1"])
         try record("switch-select","motion switch","hold",350,["Switch state: Off"],["Switch state: On"])
         try record("switch-deselect","motion switch","hold",350,["Switch state: On"],["Switch state: Off"])
-        try record("slider-increase","motion slider thumb","drag",400,["Slider state: 25"],["Slider state: 74","Slider state: 75","Slider state: 76"],dragSign:1)
-        try record("slider-decrease","motion slider thumb","drag",400,["Slider state: 74","Slider state: 75","Slider state: 76"],["Slider state: 24","Slider state: 25","Slider state: 26"],dragSign:-1)
         try record("tabs-long","motion tab long","tap",0,["Tabs state: Short"],["Tabs state: Longer label"])
         try record("tabs-short","motion tab short","tap",0,["Tabs state: Longer label"],["Tabs state: Short"])
         try record("select-open","motion select","tap",0,["Select state: Closed One"],["motion option two"])
         try record("select-choose","motion option two","tap",0,["motion option two"],["Select state: Closed Two"])
+        try record("slider-increase","motion slider thumb","drag",400,["Slider state: 25"],["Slider state: 74","Slider state: 75","Slider state: 76"],dragSign:1)
+        try record("slider-decrease","motion slider thumb","drag",400,["Slider state: 74","Slider state: 75","Slider state: 76"],["Slider state: 24","Slider state: 25","Slider state: 26"],dragSign:-1)
     }
 }

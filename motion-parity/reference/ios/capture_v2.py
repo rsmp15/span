@@ -27,7 +27,7 @@ if len(apps)!=1:raise RuntimeError(f'Expected one reference app: {apps}')
 run('xcrun','simctl','install',a.device,apps[0])
 run('xcrun','simctl','status_bar',a.device,'override','--time','9:41')
 run('xcrun','simctl','ui',a.device,'appearance','light')
-expected=['button-press','switch-select','switch-deselect','slider-increase','slider-decrease','tabs-long','tabs-short','select-open','select-choose']
+expected=['button-press','switch-select','switch-deselect','tabs-long','tabs-short','select-open','select-choose','slider-increase','slider-decrease']
 videos=[]
 with (out/'test.log').open('w') as log:
     tester=subprocess.Popen(['xcodebuild','test-without-building','-xctestrun',str(xctestrun[0]),'-destination','platform=iOS Simulator,id='+a.device,'-parallel-testing-enabled','NO','-only-testing:MotionReferenceUITests/MotionReferenceUITests/testMotionCaptures','CODE_SIGNING_ALLOWED=NO'],stdout=log,stderr=subprocess.STDOUT)
@@ -82,11 +82,12 @@ with (out/'test.log').open('w') as log:
             def pixels(coords):return [round(x*scale) for x in coords]
             meta={'clip':clip.name,'sha256':hashlib.sha256(clip.read_bytes()).hexdigest(),'componentId':component,
                   'variant':variant,'theme':'light','reducedMotion':False,'gesture':ready['gestureKind'],
-                  'transition':transition,'gestureDurationMs':ready['desiredDurationMs'],'gestureInitialPressMs':ready['gestureInitialPressMs'],
+                  'transition':transition,'gestureDurationMs':ready['desiredDurationMs'],'gestureInitialPressMs':ready['gestureInitialPressMs'],'gestureFinalHoldMs':ready.get('gestureFinalHoldMs',0),
                   'gestureBoundsPx':bounds,'gestureStartPx':pixels(ready['gestureStartPoints']),'gestureEndPx':pixels(ready['gestureEndPoints']),
                   'geometryBasis':ready['assumedVisualTrackGeometry'],'relatedBoundsBeforePx':{k:pixels(v) for k,v in ready['relatedBoundsBeforePoints'].items()},
                   'relatedBoundsAfterPx':{k:pixels(v) for k,v in done['relatedBoundsAfterPoints'].items()},
-                  'assertedBefore':ready['assertedBefore'],'assertedAfter':done['assertedAfter'],
+                  'assertedBefore':ready['assertedBefore'],'assertedAfter':done['assertedAfter'],'actualStateEndpointsPassed':done.get('statePassed',bool(done['assertedAfter'])),
+                  'actualVisibleNativeLabelsOnFailure':done.get('actualVisibleNativeLabels',[]),
                   'before':name+'-before.png','after':name+'-after.png',
                   'beforeSha256':hashlib.sha256((out/(name+'-before.png')).read_bytes()).hexdigest(),
                   'afterSha256':hashlib.sha256((out/(name+'-after.png')).read_bytes()).hexdigest(),
@@ -96,6 +97,11 @@ with (out/'test.log').open('w') as log:
                   'deviceUdid':a.device,'gestureDispatchSecondsAfterHostRecordStart':dispatch}
             (out/(name+'.json')).write_text(json.dumps(meta,indent=2))
             videos.append(meta)
+            write(out/'manifest.json',{'fixture':'motion-reference-v2','videos':videos,'missing':[x for x in expected if x not in {m['componentId']+'-'+m['transition'] for m in videos if m.get('actualStateEndpointsPassed')}],'xctestExitCode':None})
+            if not meta['actualStateEndpointsPassed']:
+                code=tester.wait(timeout=60)
+                write(out/'manifest.json',{'fixture':'motion-reference-v2','videos':videos,'missing':[x for x in expected if x not in {m['componentId']+'-'+m['transition'] for m in videos if m.get('actualStateEndpointsPassed')}],'xctestExitCode':code})
+                raise RuntimeError('Actual native endpoint failed after preserving original recording and screenshot '+name)
         code=tester.wait(timeout=180)
         (out/'manifest.json').write_text(json.dumps({'fixture':'motion-reference-v2','videos':videos,'missing':sorted(set(expected)-{m['componentId']+'-'+m['transition'] for m in videos}),'xctestExitCode':code},indent=2))
         if code:raise RuntimeError('XCTest failed; inspect test.log')

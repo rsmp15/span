@@ -1,30 +1,54 @@
 {
   "comparisons": [
     {
-      "name": "kotlin-beui-geometry-revised-android",
+      "name": "flutter-popup-android",
       "clips": [
-        "motion-checkbox-select",
-        "motion-checkbox-deselect",
-        "motion-bouncy-accordion-expand",
-        "motion-bouncy-accordion-collapse",
-        "motion-add-to-cart-add",
-        "motion-add-to-cart-increment",
-        "motion-add-to-cart-decrement",
-        "motion-add-to-cart-remove"
+        "radio-select",
+        "popover-open",
+        "popover-dismiss",
+        "menu-open",
+        "menu-select",
+        "dialog-open",
+        "dialog-short-return",
+        "dialog-long-dismiss"
       ],
       "reference": {
-        "artifactId": 17934137573,
-        "runId": 52005417030,
-        "workflowHead": "f2a877d291a91595f17d5060bcd040a08cbc3497",
-        "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
-        "digest": "sha256:32b3cb4d8d2438dc6d05ba3d2955f9b097ec31da6f6858f408c35d505a3b5b43"
+        "artifactId": 17936184549,
+        "runId": 52011719909,
+        "workflowHead": "b13d07c59d97f6855da553d926b616f088df8021",
+        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+        "digest": "sha256:3ef23d69fa5d3929962fcffc2c0590666997c085f915215b503666f6e8e1392f"
       },
       "candidate": {
-        "artifactId": 17935003936,
-        "runId": 52009028812,
-        "workflowHead": "13ec442a2232d28a23f822c41a22a053a8d4ad1f",
-        "captureSourceCommit": "26abe0b5f903805bc54c7dada2cc3f8367ab9bb9",
-        "digest": "sha256:c99bb5486628a398812cfef362d53d39a7902400c12f8582f33ab7f0c7568dcb"
+        "artifactId": 17934821640,
+        "runId": 52005388205,
+        "workflowHead": "4b8b8fc35c15fa9afc55f9981c0dd3d0ec84146e",
+        "captureSourceCommit": "4b8b8fc35c15fa9afc55f9981c0dd3d0ec84146e",
+        "digest": "sha256:91649158a92ba8a3ef7e9161d4280e857b329a7936a665a525c809ba47b46d8e"
+      }
+    },
+    {
+      "name": "swiftui-ios-v2-partial-holds",
+      "clips": [
+        "button-press",
+        "switch-select",
+        "switch-deselect"
+      ],
+      "reference": {
+        "artifactId": 17937570042,
+        "runId": 52004617177,
+        "workflowHead": "7f8f373ec38239db794a35f2482324f10c406d0e",
+        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+        "digest": "sha256:a587fe37b4422e94bdda30685b9f1384a77ba20e83037c23c36e9f32573c8a23",
+        "diagnosticPartial": true,
+        "diagnosticReason": "Only first three actual native source hold cases have completed state assertions, raw clip and paired screenshots. Later actual Slider original gesture reached72, not required75; exact source run failed. Separate partial diagnostic, not green source dataset."
+      },
+      "candidate": {
+        "artifactId": 17935048876,
+        "runId": 52007002434,
+        "workflowHead": "02ceb28c7885fc8b8bd83412dd52354960808475",
+        "captureSourceCommit": "02ceb28c7885fc8b8bd83412dd52354960808475",
+        "digest": "sha256:227ce257753796d3942eb6ce1be5325e84b0d18bfd2e1bf3902bd3bbda245e18"
       }
     }
   ]
