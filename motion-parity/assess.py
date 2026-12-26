@@ -39,6 +39,20 @@ def geometry(m):
     return {"left":x1/d,"top":y1/d,"width":(x2-x1)/d,"height":(y2-y1)/d,
             "screenWidth":m["widthPx"]/d,"screenHeight":m["heightPx"]/d}
 
+def logical_markers(rows,meta,roi):
+    d=density(meta)
+    if not d:return
+    x,y,w,h=roi
+    sx=meta["widthPx"]/d;sy=meta["heightPx"]/d
+    for row in rows:
+        if "markerMass" not in row:continue
+        row["logicalPaintedMarkerArea"]=row["markerMass"]*w*h*sx*sy
+        for key,value in (("logicalMarkerWidth",None if row["width"] is None else row["width"]*w*sx),
+                          ("logicalMarkerHeight",None if row["height"] is None else row["height"]*h*sy),
+                          ("logicalMarkerCenterX",None if row["centerX"] is None else (x+row["centerX"]*w)*sx),
+                          ("logicalMarkerCenterY",None if row["centerY"] is None else (y+row["centerY"]*h)*sy)):
+            row[key]=value
+
 def timeline(features):
     starts={k:onset(rows) for k,rows in features.items()}
     seen=[s for s in starts.values() if s is not None]
@@ -61,6 +75,8 @@ def state_evidence(rows, feature, transition):
     positive=transition in ("expand","select")
     delta=l-f
     return {"markerMassStart":f,"markerMassEnd":l,"markerMassDelta":delta,
+            "logicalMarkerAreaStart":rows[0].get("logicalPaintedMarkerArea"),
+            "logicalMarkerAreaEnd":rows[-1].get("logicalPaintedMarkerArea"),
             "expectedDirection":"increase" if positive else "decrease",
             "observedExpectedDirection":(delta>.001 if positive else delta<-.001)}
 
@@ -113,6 +129,9 @@ def errors(rr,cr,pairs):
         if not vals:continue
         # Engineering target only; no aggregate pixel-equivalence claim.
         tol=10.0 if key=="rotationDegreesCCW" else .1 if key=="opacityProxy" else .05
+        if key.startswith("logicalMarker"):tol=2.0
+        if key=="logicalPaintedMarkerArea":
+            tol=max(4.,.1*max(r.get(key,0) or 0 for r in rr))
         result[key]={"n":len(vals),"mae":float(np.mean(vals)),"max":float(max(vals)),
                      "tolerance":tol,"withinTolerance":float(np.mean(vals))<=tol}
     return table,result
@@ -145,13 +164,18 @@ def main():
             report["gestureGeometryLogical"]["within4PointSizeTolerance"]=all(ge[k]<=GEOMETRY_TOLERANCE for k in ("width","height"))
         rr=process(rt,rf,config["features"],"reference");cr=process(ct,cf,config["features"],"candidate")
         del rf,cf
+        for k,config_feature in config["features"].items():
+            logical_markers(rr[k],rm,config_feature["reference"])
+            logical_markers(cr[k],cm,config_feature["candidate"])
         rtime,ctime=timeline(rr),timeline(cr)
         report.update(referenceTimeline=rtime,candidateTimeline=ctime)
         for k in rr:
             write_csv(out/f"reference-{k}.csv",rr[k])
             write_csv(out/f"candidate-{k}.csv",cr[k])
             re=state_evidence(rr[k],k,rm["transition"]);ce=state_evidence(cr[k],k,rm["transition"])
-            report["features"][k]={"referenceStateEvidence":re,"candidateStateEvidence":ce}
+            report["features"][k]={"referenceStateEvidence":re,"candidateStateEvidence":ce,
+                "referenceMarkerGeometryLogical":{"start":{x:y for x,y in rr[k][0].items() if x.startswith("logical")},"end":{x:y for x,y in rr[k][-1].items() if x.startswith("logical")}},
+                "candidateMarkerGeometryLogical":{"start":{x:y for x,y in cr[k][0].items() if x.startswith("logical")},"end":{x:y for x,y in cr[k][-1].items() if x.startswith("logical")}}}
         if rtime and ctime and rtime["globalSettledMs"] is not None and ctime["globalSettledMs"] is not None:
             rt0,ct0=rtime["globalOnsetMs"],ctime["globalOnsetMs"]
             rend=rtime["globalSettledMs"]-rt0;cend=ctime["globalSettledMs"]-ct0
