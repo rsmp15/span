@@ -49,7 +49,28 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   const [preferWebM,setPreferWebM]=useState(false);
   const [formatKnown,setFormatKnown]=useState(false);
   const [presentation,setPresentation]=useState(true);
-  const annotation=presentationEvents.find(event=>event.componentId===entry.componentId&&event.framework===entry.framework&&event.sourceSha256===entry.sha256&&event.basis==="observed-response"&&event.responseMs>0&&event.responseMs<entry.durationMs);
+  const [browserControls,setBrowserControls]=useState(false);
+  const [mediaReady,setMediaReady]=useState(false);
+  const [position,setPosition]=useState(0);
+  const [seekEnd,setSeekEnd]=useState(0);
+  const durationSeconds=entry.durationMs/1000;
+  function updateMediaTime(){
+    const media=video.current;if(!media)return;
+    if(Number.isFinite(media.currentTime))setPosition(media.currentTime);
+    const end=media.seekable.length?media.seekable.end(media.seekable.length-1):0;
+    setSeekEnd(Number.isFinite(end)?Math.min(end,durationSeconds):0);
+  }
+  function seek(value:number){
+    const media=video.current;if(!media||!media.seekable.length)return;
+    // Only expose a decoded native media seek range; never simulate a clock/frame.
+    const target=Math.min(Math.max(0,value),seekEnd);
+    for(let i=0;i<media.seekable.length;i++)if(target>=media.seekable.start(i)&&target<=media.seekable.end(i)){
+      media.currentTime=target;updateMediaTime();return;
+    }
+  }
+  const timeLabel=(seconds:number,precise=false)=>Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0")+(precise?"."+String(Math.floor((seconds%1)*10)):"");
+  type GuidedEvent={framework:string;componentId:string;sourceSha256:string;responseMs:number;x:number;y:number;basis:string;nativeMarker?:boolean};
+  const annotation=(presentationEvents as GuidedEvent[]).find(event=>event.componentId===entry.componentId&&event.framework===entry.framework&&event.sourceSha256===entry.sha256&&event.basis==="observed-response"&&event.responseMs>0&&event.responseMs<entry.durationMs);
   useEffect(()=>{const supportsVP9=Boolean(video.current?.canPlayType('video/webm; codecs="vp9"'));const supportsMP4=Boolean(video.current?.canPlayType('video/mp4; codecs="avc1.42E01E"'));setPreferWebM(Boolean(entry.webm&&supportsVP9&&(entry.webm.purpose==="smaller"||!supportsMP4)));setFormatKnown(true);},[entry.webm]);
   useEffect(()=>{
     const query=window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -135,23 +156,33 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     <div ref={stage} className="native-landscape-stage" data-device-platform={entry.device.platform} data-focus={focused?"true":"false"} data-native-presentation={effectActive?"true":"false"}>
       <div className="native-phone-frame" data-supplied-bezel={suppliedBezel?"true":undefined} style={{aspectRatio:suppliedBezel?"1350/2760":entry.width+"/"+entry.height}}>
       <div className="native-device-screen">
+      {hasEntered&&entry.thumbnail&&!mediaReady&&!browserControls&&<img className="native-video-rest-poster" data-native-rest-poster src={"./native-videos/"+entry.thumbnail.poster.file} alt="" aria-hidden="true" decoding="async"/>}
       <video
         ref={video}
         aria-label={playerLabel}
         aria-describedby="native-recording-interaction"
+        className={!mediaReady&&!browserControls?"native-video-awaiting-frame":undefined}
+        data-media-ready={mediaReady?"true":"false"}
         src={hasEntered&&formatKnown?"./native-videos/"+(preferWebM&&entry.webm?entry.webm.file:entry.file):undefined}
         preload={hasEntered?"metadata":"none"}
         poster={hasEntered&&entry.thumbnail?"./native-videos/"+entry.thumbnail.poster.file:undefined}
         muted
         playsInline
         loop={prefKnown&&!reduced}
-        controls
+        controls={browserControls}
+        onLoadStart={()=>{setMediaReady(false);setPosition(0);setSeekEnd(0);}}
+        onLoadedMetadata={updateMediaTime}
+        onLoadedData={()=>{setMediaReady(true);updateMediaTime();}}
+        onCanPlay={()=>{setMediaReady(true);updateMediaTime();}}
+        onProgress={updateMediaTime}
+        onTimeUpdate={updateMediaTime}
+        onSeeked={updateMediaTime}
         onError={()=>{if(preferWebM){setPreferWebM(false);return;}onFailure();}}
         onPlay={()=>{if(!video.current?.paused){setPlaying(true);setPlayDenied(false);setManualPaused(false);}}}
-        onPause={()=>{setPlaying(false);if(programmaticPause.current){programmaticPause.current=false;}else if(visible){setManualPaused(true);}}}
+        onPause={()=>{setPlaying(false);updateMediaTime();if(programmaticPause.current){programmaticPause.current=false;}else if(visible){setManualPaused(true);}}}
         onEnded={()=>{setPlaying(false);if(reduced)setManualPaused(true);}}
       />
-      {annotation&&<div aria-hidden="true" className="native-presentation-pointer"><span/></div>}
+      {annotation&&!annotation.nativeMarker&&<div aria-hidden="true" className="native-presentation-pointer"><span/></div>}
       </div>
       {suppliedBezel&&<img className="native-device-bezel" src="./frames/user-iphone-bezel.png" alt="" aria-hidden="true" decoding="async"/>}
       {!hasEntered&&<div className="native-video-wait" role="status">Recording loads when visible</div>}
@@ -162,9 +193,16 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" onClick={toggle} disabled={!hasEntered}>{playing?"Pause recording":"Play recording"}</button>
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={focused} aria-label="Focus component" onClick={()=>setFocused(v=>!v)}>{focused?"Show full device":"Focus component"}</button>
       {annotation&&<button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" disabled={reduced} aria-pressed={presentation&&!reduced} onClick={()=>setPresentation(v=>!v)}>{presentation&&!reduced?"Hide guided motion":"Show guided motion"}</button>}
+      <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={browserControls} onClick={()=>setBrowserControls(v=>!v)}>{browserControls?"Hide browser controls":"Show browser controls"}</button>
       <span className="span-setup">{formatDuration(entry.durationMs)} · Muted · {preferWebM?"WebM VP9":"MP4"}</span>
     </div>
-    {annotation&&<p className="span-setup text-center">Illustrative pointer and focus using the observed native response at {Math.round(annotation.responseMs)/1000}s. The path and zoom are website presentation, not an actual finger trajectory or measured tap dispatch timestamp. {reduced?"Guided motion is disabled by your reduced-motion preference.":""}</p>}
+    <div className="native-video-timeline">
+      <label className="sr-only" htmlFor="native-recording-seek">Seek recording</label>
+      <input id="native-recording-seek" aria-label="Seek recording" type="range" min={0} max={Math.max(.1,seekEnd)} step={.1} value={Math.min(position,Math.max(.1,seekEnd))} disabled={!hasEntered||seekEnd<.1} aria-valuetext={timeLabel(position,true)+" of "+timeLabel(durationSeconds,true)} onChange={event=>seek(Number(event.target.value))}/>
+      <span className="span-setup" aria-hidden="true">{timeLabel(position)} / {timeLabel(durationSeconds)}</span>
+    </div>
+    {hasEntered&&!mediaReady&&<p className="span-setup text-center" role="status">{playing?"Loading the native frame…":"Verified poster shown until playback."}</p>}
+    {annotation&&<p className="span-setup text-center">{annotation.nativeMarker?"Guided camera focus uses the visible touch marker from the original native capture; no duplicate cursor is placed over it.":"Illustrative pointer and camera focus use the observed native response."} Response at {Math.round(annotation.responseMs)/1000}s. Camera zoom{annotation.nativeMarker?"":" and pointer path"} are website presentation, not measured physical touch dispatch timestamps. {reduced?"Guided motion is disabled by your reduced-motion preference.":""}</p>}
     {focused&&<p className="span-setup text-center">Magnified center of the actual recording. The top and bottom of the device may be cropped.</p>}
     {playDenied&&<p className="span-setup text-center" role="status">Autoplay is unavailable. Press Play recording.</p>}
     <div className="native-video-evidence">
@@ -174,7 +212,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
       <div className="flex flex-wrap gap-3 text-sm">
         <a className="span-source" href={"https://github.com/rsmp15/span/commit/"+entry.sourceCommit}>Recording revision {entry.sourceCommit.slice(0,8)} ↗</a>
         {entry.implementationCommit&&<a className="span-source" href={"https://github.com/rsmp15/span/commit/"+entry.implementationCommit}>Verified implementation {entry.implementationCommit.slice(0,8)} ↗</a>}
-        <a className="span-source" href={entry.sourceRun}>Capture run ↗</a>
+        <a className="span-source" href={entry.sourceRun}>Capture run ↗</a><a className="span-source" href={"./native-videos/"+entry.file} download>Original MP4 ↓</a>
       </div>
       {entry.captureNote&&<p className="span-setup">{entry.captureNote}</p>}
       <details className="span-setup mt-2"><summary>Recording checksum and dimensions</summary><code className="native-video-checksum">{entry.sha256}</code><p>{entry.width} × {entry.height} · {(entry.bytes/1024/1024).toFixed(2)} MiB</p></details>

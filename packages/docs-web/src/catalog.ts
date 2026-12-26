@@ -1,6 +1,6 @@
 // Source adapted from https://github.com/heroui-inc/heroui/blob/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/lib/components-catalog.ts
 // Apache-2.0. Span changes: Retain upstream native category order and grouping; add five additional Span families; substitute local preview paths, remove Pro/CDN/server-only sources.
-import catalogMetadata from "../../../catalog/components.json";
+import catalogMetadata from "./catalog-metadata.json";
 export interface CatalogItem { name: string; title: string; href: string; media?: {light:string; dark:string}; nativeOnly?: boolean; availableFrameworks?: ("flutter"|"swiftui"|"kotlin")[]; }
 export interface CatalogCategory {id:string; title:string; items:CatalogItem[];}
 export interface ComponentsCatalog {categories:CatalogCategory[];}

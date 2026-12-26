@@ -7,8 +7,9 @@
     "x": 0.20833,
     "y": 0.47361,
     "observedResponse": "Small Button; count begins to advance",
-    "captureEvidence": "Flutter capture explicitly holds Small Button, then taps Medium Button.",
-    "basis": "observed-response"
+    "captureEvidence": "Flutter capture explicitly holds Small Button, then taps Medium Button. Original native recording contains a visible touch marker at the target; camera-only website presentation avoids a duplicate pointer.",
+    "basis": "observed-response",
+    "nativeMarker": true
   },
   {
     "framework": "flutter",
@@ -18,8 +19,9 @@
     "x": 0.90556,
     "y": 0.36111,
     "observedResponse": "Receive notifications checkbox switches off",
-    "captureEvidence": "First checkbox target confirmed by integration test.",
-    "basis": "observed-response"
+    "captureEvidence": "First checkbox target confirmed by integration test. Original native recording contains a visible touch marker at the target; camera-only website presentation avoids a duplicate pointer.",
+    "basis": "observed-response",
+    "nativeMarker": true
   },
   {
     "framework": "flutter",
@@ -29,8 +31,9 @@
     "x": 0.5,
     "y": 0.49306,
     "observedResponse": "Add to cart expands into stepper",
-    "captureEvidence": "Add to cart action followed by increment, asserted in capture test.",
-    "basis": "observed-response"
+    "captureEvidence": "Add to cart action followed by increment, asserted in capture test. Original native recording contains a visible touch marker at the target; camera-only website presentation avoids a duplicate pointer.",
+    "basis": "observed-response",
+    "nativeMarker": true
   },
   {
     "framework": "kotlin",
@@ -97,5 +100,175 @@
     "observedResponse": "Add to cart morphs into quantity stepper",
     "captureEvidence": "Capture manifest asserts quantity 1.",
     "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "switch",
+    "sourceSha256": "09e438cc1010bbaf328f9717f7a4d8e71835950b13ab265c187a154c80632494",
+    "responseMs": 1133,
+    "x": 0.847,
+    "y": 0.535,
+    "observedResponse": "Airplane mode switch begins changing to checked.",
+    "captureEvidence": "Toggle airplane mode; verified checked state Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "accordion",
+    "sourceSha256": "6de1615075478d8ee4891206117c77ce8d3fbbcfab804f0a08155b81bb583bd1",
+    "responseMs": 1300,
+    "x": 0.5,
+    "y": 0.525,
+    "observedResponse": "First accordion row expands and reveals its description.",
+    "captureEvidence": "Expand accordion; verified One design system across native frameworks. Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-checkbox",
+    "sourceSha256": "831f0d27982e82269d9537cde088102c89ea5a9da8118168cbaa092a644c9278",
+    "responseMs": 1433,
+    "x": 0.125,
+    "y": 0.555,
+    "observedResponse": "Accept terms checkbox becomes selected.",
+    "captureEvidence": "Toggle checkbox; verified checked state Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-bouncy-accordion",
+    "sourceSha256": "97414148c14d8f49747f2dfec7aaae5c1aeb5093c520b8124d4275ce0562e16f",
+    "responseMs": 1100,
+    "x": 0.5,
+    "y": 0.555,
+    "observedResponse": "What is Span? row press feedback begins before expansion.",
+    "captureEvidence": "Expand spring accordion; verified A native, reusable component library. Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "select",
+    "sourceSha256": "0ffbeb29afb585947978ec147270eedf49a3007d3cfae7c9d499a3343880c7dc",
+    "responseMs": 1200,
+    "x": 0.5,
+    "y": 0.496,
+    "observedResponse": "First select field receives press feedback before option menu opens.",
+    "captureEvidence": "Open the option menu and select Express; verified Express Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "flutter",
+    "componentId": "switch",
+    "sourceSha256": "a31899fcd027e82d28e4070e7c3b990a262497df85eb098ebec079d6f99fe872",
+    "responseMs": 1267,
+    "x": 0.875,
+    "y": 0.361,
+    "observedResponse": "Push notifications switch begins toggling off, before Wi-Fi is toggled.",
+    "captureEvidence": "toggle two independent switches Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target. Original clip includes visible touch marker; use camera-only guidance to avoid duplicating it.",
+    "basis": "observed-response",
+    "nativeMarker": true
+  },
+  {
+    "framework": "flutter",
+    "componentId": "motion-checkbox",
+    "sourceSha256": "508958e2bdae78333c24487563a9cead3b209555570449f5b9c756da7df87907",
+    "responseMs": 1333,
+    "x": 0.5,
+    "y": 0.49,
+    "observedResponse": "Accept terms pill begins its selected-state transition.",
+    "captureEvidence": "activate checkbox and verify changed state Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target. Original clip includes visible touch marker; use camera-only guidance to avoid duplicating it.",
+    "basis": "observed-response",
+    "nativeMarker": true
+  },
+  {
+    "framework": "flutter",
+    "componentId": "motion-bouncy-accordion",
+    "sourceSha256": "7a4420a327ba4a6da10d95fe89f14527112af60c38c43070fe5662356715cf78",
+    "responseMs": 1333,
+    "x": 0.5,
+    "y": 0.49,
+    "observedResponse": "Does it work in Flutter? row begins expanding.",
+    "captureEvidence": "expand accordion and verify changed state Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target. Original clip includes visible touch marker; use camera-only guidance to avoid duplicating it.",
+    "basis": "observed-response",
+    "nativeMarker": true
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "switch",
+    "sourceSha256": "cb96e145833e3d391e9057585cf9079bba4b5bd303472fcd0a035e86c7fd12eb",
+    "responseMs": 1800,
+    "x": 0.89,
+    "y": 0.321,
+    "observedResponse": "Enabled switch begins moving and tinting to On.",
+    "captureEvidence": "Tapped the native switch; value changed to On. Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "accordion",
+    "sourceSha256": "189fb5beacf8d91b5ce269572ec3b8b22d29dd81ed02e412b6d3b0cf03e21ae0",
+    "responseMs": 1533,
+    "x": 0.5,
+    "y": 0.334,
+    "observedResponse": "What is Span? row starts expanding and reveals the description.",
+    "captureEvidence": "Tapped What is Span?; expansion revealed the description. Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "motion-checkbox",
+    "sourceSha256": "de28586f4c863a8ccc4438b17a1d90b23e3f06adca95a00c8dce7ec777f1ca95",
+    "responseMs": 1467,
+    "x": 0.078,
+    "y": 0.331,
+    "observedResponse": "Accept terms checkbox begins blue selection and drawn checkmark.",
+    "captureEvidence": "Tapped Accept terms; checkmark drew in and state became selected. Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "motion-bouncy-accordion",
+    "sourceSha256": "d748a2f10fdd999e64c5f7978233fcba8ac2a69ad0326b0d712bd990357e2c1b",
+    "responseMs": 1800,
+    "x": 0.5,
+    "y": 0.333,
+    "observedResponse": "What is motion? row starts expanding.",
+    "captureEvidence": "Tapped What is motion?; row expanded and description appeared. Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "select",
+    "sourceSha256": "d7a513b9050768df35196e5533fb1ef50d099e8f88cf29aaeea5636aeec20383",
+    "responseMs": 2300,
+    "x": 0.5,
+    "y": 0.334,
+    "observedResponse": "News selection menu begins opening before Travel is chosen.",
+    "captureEvidence": "Opened the native menu and selected Travel; selected value changed. Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "flutter",
+    "componentId": "accordion",
+    "sourceSha256": "5dc7d40b4ac812f7c4c4f34cfb5d0f1bce96ebe6bb381196b4f78653ca7d4721",
+    "responseMs": 433,
+    "x": 0.458,
+    "y": 0.457,
+    "observedResponse": "Returns row begins expanding after the native marker on that row.",
+    "captureEvidence": "expand Returns and verify content Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target. Original clip includes visible touch marker; use camera-only guidance to avoid duplicating it.",
+    "basis": "observed-response",
+    "nativeMarker": true
+  },
+  {
+    "framework": "flutter",
+    "componentId": "select",
+    "sourceSha256": "69fcb925da21824fab0309be04bc229cb8541d6a9400129ed037e02e9513562c",
+    "responseMs": 1400,
+    "x": 0.471,
+    "y": 0.308,
+    "observedResponse": "Single-select field begins opening its native Flutter options after the source touch marker.",
+    "captureEvidence": "open selection and choose California Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target. Original clip includes visible touch marker; use camera-only guidance to avoid duplicating it.",
+    "basis": "observed-response",
+    "nativeMarker": true
   }
 ]

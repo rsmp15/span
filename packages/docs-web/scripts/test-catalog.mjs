@@ -396,7 +396,8 @@ try{
    await player.scrollIntoViewIfNeeded();
    await expect(player).toHaveAttribute('src','./native-videos/'+(clip.webm&&(clip.webm.purpose==='smaller'||!await player.evaluate(v=>Boolean(v.canPlayType('video/mp4; codecs="avc1.42E01E"'))))?clip.webm.file:clip.file));
    await expect.poll(()=>player.evaluate(video=>video.readyState),{timeout:15000}).toBeGreaterThanOrEqual(1);
-   assert.equal(await player.evaluate(video=>video.muted&&video.paused&&!video.loop&&video.controls),true);
+   assert.equal(await player.evaluate(video=>video.muted&&video.paused&&!video.loop&&!video.controls),true);
+   await expect(mediaPage.getByRole("slider",{name:"Seek recording",exact:true})).toBeVisible();
    const stage=mediaPage.locator(".native-landscape-stage"),phone=mediaPage.locator(".native-phone-frame");
    await expect(stage).toHaveAttribute("data-device-platform",clip.device.platform);
    const stageBox=await stage.boundingBox(),phoneBox=await phone.boundingBox();
@@ -405,6 +406,12 @@ try{
    assert.deepEqual(dimensions,[clip.width,clip.height]);
    if(!process.env.SPAN_SKIP_THUMBNAILS&&["button","checkbox","motion-add-to-cart"].includes(clip.componentId))await stage.screenshot({path:"test-output/native-"+clip.framework+"-"+clip.componentId+".png"});
    if(clip.componentId==="checkbox"){
+     const opts=mediaPage.getByRole("button",{name:"Show browser controls",exact:true});
+     await opts.click();await expect.poll(()=>player.evaluate(v=>v.controls)).toBe(true);
+     await mediaPage.getByRole("button",{name:"Hide browser controls",exact:true}).click();await expect.poll(()=>player.evaluate(v=>v.controls)).toBe(false);
+     const original=mediaPage.getByRole("link",{name:"Original MP4 ↓",exact:true});await expect(original).toHaveAttribute("href","./native-videos/"+clip.file);
+     const rangeResponse=await mediaPage.request.get("http://127.0.0.1:8766/native-videos/"+clip.file,{headers:{Range:"bytes=0-31"}});
+     assert.equal(rangeResponse.status(),206);assert.equal((await rangeResponse.body()).length,32);
      const focus=mediaPage.getByRole("button",{name:"Focus component",exact:true});
      await focus.click();await expect(focus).toHaveAttribute("aria-pressed","true");
      await expect(stage).toHaveAttribute("data-focus","true");
@@ -414,10 +421,20 @@ try{
      if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:"test-output/native-"+clip.framework+"-checkbox-focus.png"});
      await focus.click();await expect(focus).toHaveAttribute("aria-pressed","false");
    }
-   await mediaPage.getByRole('button',{name:'Play recording',exact:true}).click();
+   const playButton=mediaPage.getByRole('button',{name:'Play recording',exact:true});
+   if(clip.componentId==="checkbox")await playButton.press("Enter");else await playButton.click();
    await expect.poll(()=>player.evaluate(video=>video.currentTime),{timeout:10000}).toBeGreaterThan(0);
-   await mediaPage.getByRole('button',{name:'Pause recording',exact:true}).click();
+   const pauseButton=mediaPage.getByRole('button',{name:'Pause recording',exact:true});
+   if(clip.componentId==="checkbox")await pauseButton.press("Enter");else await pauseButton.click();
    await expect.poll(()=>player.evaluate(video=>video.paused)).toBe(true);
+   if(clip.componentId==="checkbox"){
+     const seek=mediaPage.getByRole("slider",{name:"Seek recording",exact:true});
+     await expect(seek).toBeEnabled();
+     await seek.press("Home");
+     await expect.poll(()=>player.evaluate(v=>v.paused&&!v.seeking&&v.currentTime<.12)).toBe(true);
+     await seek.press("ArrowRight");
+     await expect.poll(()=>player.evaluate(v=>v.paused&&!v.seeking&&v.currentTime>.05&&v.currentTime<.3)).toBe(true);
+   }
    const key=clip.framework==='swiftui'?'swift':clip.framework;
    await expect(mediaPage.locator('#native-usage-panel pre')).toHaveText(data[clip.componentId][key].code);
    console.log('PASS actual native video playback:',clip.framework,clip.componentId);
@@ -445,11 +462,12 @@ try{
     const sample=()=>{
       const style=getComputedStyle(el),time=media.currentTime*1000;
       const scale=Number(style.getPropertyValue("--native-presentation-scale"));
-      const opacity=Number(getComputedStyle(pointer).opacity);
+      const opacity=pointer?Number(getComputedStyle(pointer).opacity):0;
       const x=parseFloat(style.getPropertyValue("--native-presentation-x"))/100;
       const y=parseFloat(style.getPropertyValue("--native-presentation-y"))/100;
-      last={time,scale,opacity,x,y,paused:media.paused,seeking:media.seeking,duration:media.duration,readyState:media.readyState,source:media.currentSrc};
-      if(time>=event.responseMs-100&&time<=event.responseMs+220&&scale>1.3&&opacity>.1&&Math.abs(x-event.x)<.11&&Math.abs(y-event.y)<.11&&!media.paused){
+      last={time,scale,opacity,x,y,hasPointer:Boolean(pointer),paused:media.paused,seeking:media.seeking,duration:media.duration,readyState:media.readyState,source:media.currentSrc};
+      const markerCorrect=event.nativeMarker?!pointer:Boolean(pointer)&&opacity>.1;
+      if(time>=event.responseMs-(event.nativeMarker?15:100)&&time<=event.responseMs+220&&scale>1.3&&markerCorrect&&Math.abs(x-event.x)<.11&&Math.abs(y-event.y)<.11&&!media.paused){
         // Hold actual decoded frame straight from the player's media clock for the screenshot.
         media.pause();resolve(last);return;
       }
@@ -458,10 +476,11 @@ try{
     };
     sample();
   }),event);
-  assert.ok(observed.scale>1.3&&observed.opacity>.1&&Math.abs(observed.time-event.responseMs)<=220);
+  assert.ok(observed.scale>1.3&&(event.nativeMarker?!observed.hasPointer:observed.opacity>.1)&&Math.abs(observed.time-event.responseMs)<=220);
   await expect(stage).toHaveAttribute("data-native-presentation","true");
-  await expect(gp.locator('.native-presentation-pointer')).toBeVisible();
-  console.log("Actual guided response frame",event.framework,event.componentId,observed.time,observed.scale,observed.x,observed.y);
+  if(event.nativeMarker)await expect(gp.locator('.native-presentation-pointer')).toHaveCount(0);
+  else await expect(gp.locator('.native-presentation-pointer')).toBeVisible();
+  console.log("Actual guided response frame",event.framework,event.componentId,observed.time,observed.scale,observed.x,observed.y,event.nativeMarker?"native marker preserved":"illustrative pointer");
   if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:'test-output/guided-'+event.framework+'-'+event.componentId+'.png'});
   await gp.getByRole('button',{name:'Hide guided motion'}).click();await expect(stage).toHaveAttribute('data-native-presentation','false');
   await expect(gp.locator('.native-presentation-pointer')).toBeHidden();
@@ -493,6 +512,7 @@ try{
   await expect(p.getByRole('tab',{name:'SwiftUI',exact:true})).toHaveAttribute('aria-selected','true');
   const video=p.locator('#native-preview-panel video');await video.scrollIntoViewIfNeeded();
   await expect(video).toBeVisible();await expect(p.locator('.native-device-bezel')).toBeVisible();
+  await expect.poll(()=>video.evaluate(v=>!v.controls)).toBe(true);await expect(p.getByRole('slider',{name:'Seek recording'})).toBeVisible();
   await expect.poll(()=>p.locator('.native-device-bezel').evaluate(img=>img.complete&&img.naturalWidth===1350)).toBe(true);
   await noOverflow();
   await p.getByRole('button',{name:'Copy code',exact:true}).click();

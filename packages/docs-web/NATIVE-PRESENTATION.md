@@ -1,20 +1,22 @@
-# Native guided presentation (9 reviewed clips)
+# Native guided presentation (24 reviewed clips)
 
-Illustrative pointer travels from the lower screen to the actual target visible
-in the decoded native recording, then the frame zooms and returns. The original
-MP4 and its checksum are unchanged. The time is an **observed response frame
-PTS**, not an exact input dispatch time or physical finger trajectory.
+The eight pilot component families in Flutter, Kotlin and SwiftUI have reviewed
+native response metadata linked to the exact original MP4 SHA-256. On 16 Kotlin
+and SwiftUI recordings, the illustrative pointer travels from the lower screen
+to the actual visible response target, and the frame zooms and returns. The
+eight Flutter recordings already contain a visible captured touch marker; camera
+focus uses that target without a duplicate website cursor.
 
 Coordinates use the decoded native screen (normalized x/y), not the outer bezel.
-Review source: the exact capture manifest's verified semantic interaction and
-first/last frame comparisons, plus 30-fps decoded frames. Response times are
-observed ROI changes persisting across multiple frames; the first Swift button
-transient at 0.53 s was rejected because the count stayed 0. The actual count
-changed at 2.867 s. Flutter button target derives from capture source
-packages/flutter/example/integration_test/video_capture_test.dart in 09721cc4:
-hold Small Button then tap Medium Button; the first count advance is at 1.7 s.
+Each response time is an observed decoded frame PTS, not an exact input dispatch
+time, physical finger trajectory, or separate native animation. The original MP4
+and verified checksum remain unchanged. Review uses adjacent decoded frames,
+source capture semantic assertions, actual target geometry, and sustained
+response changes; native route settle is not counted as interaction.
 
-The exact original SHA-256 is required before animation can appear. The JSON
-contains the observed target, timestamp and capture assertion; no synthetic
-annotation is used for unreviewed clips. Reduced motion disables the effect.
-Manual center focus remains available across all recordings.
+The browser presentation follows the actual media clock. Reduced motion disables
+the guided effect. Manual center focus is available across all recordings.
+The verified real screenshot poster displays until a decoded frame is ready.
+Play/pause, focus, guided mode, time and a real media seek slider sit outside the
+device. Browser-native controls can be explicitly enabled for accessibility
+without covering the stage by default. The original native MP4 remains downloadable.

@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prebuild": "node scripts/sync-native-catalog.mjs",
+    "predev": "node scripts/sync-native-catalog.mjs",
     "build": "next build",
     "dev": "next dev",
     "previews": "node scripts/capture-previews.mjs",
