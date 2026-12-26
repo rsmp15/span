@@ -130,7 +130,12 @@ def main():
             "metadataMismatch":[k for k in FIELDS if k not in rm or k not in cm or rm[k]!=cm[k]],
             "method":"One motion-response timeline per clip; unique native PTS pairs no more than 25 ms apart. Visual marker/opacity metrics are proxies.",
             "limits":"A coded stream cannot establish every display refresh or exact gesture latency. No time rescaling or interpolated frames.",
-            "features":{}}
+            "features":{}, "calibrationNotes":config.get("calibrationNotes"),
+            "referenceOnlyRegions":config.get("referenceOnlyRegions",[]),"candidateOnlyRegions":config.get("candidateOnlyRegions",[])}
+    if rm.get("fixture") in ("motion-reference-v2","beui-motion-reference-v1"):
+        for key in ("assertedBefore","assertedAfter"):
+            if key not in rm or key not in cm or rm[key]!=cm[key]:
+                report["metadataMismatch"].append(key)
     if not report["metadataMismatch"]:
         rg,cg=geometry(rm),geometry(cm)
         report["gestureGeometryLogical"]={"reference":rg,"candidate":cg}
