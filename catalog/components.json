@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "id": "accordion",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "alert",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "avatar",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "bottom-sheet",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "button",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "card",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "checkbox",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "chip",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "close-button",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "control-field",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "description",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "dialog",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "field-error",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "glass-view",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "input",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "input-group",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "input-otp",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "label",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "link-button",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "list-group",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "menu",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "popover",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "portal",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "pressable-feedback",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "radio",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "radio-group",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "scroll-shadow",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "search-field",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "select",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "separator",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "skeleton",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "skeleton-group",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "slider",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "spinner",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "sub-menu",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "surface",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "switch",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "tabs",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "tag-group",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "text",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "text-area",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "text-field",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "theme-background",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    },
+    {
+      "id": "toast",
+      "flutter": "implemented-unverified",
+      "reactNative": "planned",
+      "kotlin": "planned"
+    }
+  ]
+}

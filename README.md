@@ -1,21 +1,20 @@
-# HeroUI Flutter
+# SpanKit
 
-An independent Dart/Flutter port of the HeroUI Native component library, using the source from `heroui-inc/heroui-native`, revision `13a45304e1996711ab0dc15f700d24d2027a5b6a` (v1.1.2). Upstream source and design are Apache-2.0; see LICENSE. This is not an official HeroUI package.
+One design system. Multiple native frameworks.
 
-## Structure
+SpanKit is an independent cross-platform UI component project providing
+framework-specific code and consistent semantic styling. Each component is
+intended to have individually inspectable examples and device checks.
 
-- `lib/src/tokens.dart` — default light/dark semantic colors converted from upstream OKLCH, typography and spacing.
-- `lib/src/actions.dart`, `fields.dart`, `controls.dart`, `containers.dart`, `overlays.dart` — Flutter implementations.
-- `example/lib/*_demo.dart` — individually navigable component examples.
-- `test/` — focused widget interaction tests.
-- `example/integration_test/gallery_test.dart` — one runtime render/scroll case for every registered component.
+| Implementation | Status |
+| --- | --- |
+| [Flutter](packages/flutter) | First implementation with component gallery and tests; CI pending |
+| [React Native](packages/react-native) | Next implementation; pending integration |
+| [Kotlin / Jetpack Compose](packages/kotlin) | Planned |
 
-Run the example on a development machine with Flutter and the intended device:
-```
-cd example
-flutter pub get
-flutter run -d <device-id>
-flutter test integration_test/gallery_test.dart -d <device-id>
-```
+The component catalog lives in `catalog/components.json`.
+GitHub Actions runs Flutter analysis, widget tests, and Android/iOS simulator
+integration tests. Device results are reported by Actions; a green build
+does not itself establish pixel-perfect visual parity.
 
-The iOS runner requires macOS/Xcode. Do not claim exact native motion, compound-slot API, or pixel parity without device evidence. Flutter uses idiomatic Dart constructor slots and controllers instead of directly reusing React JSX or Uniwind.
+The project uses the Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
