@@ -1,5 +1,5 @@
 """Record actual native Android emulator interactions; no mock images."""
-import hashlib, json, pathlib, re, subprocess, time, xml.etree.ElementTree as ET
+import hashlib, json, os, pathlib, re, subprocess, time, xml.etree.ElementTree as ET
 ROOT=pathlib.Path('motion-parity/evidence')
 ROOT.mkdir(parents=True,exist_ok=True)
 def adb(*args): return subprocess.check_output(['adb',*map(str,args)],text=True).strip()
@@ -29,7 +29,9 @@ def capture(name,label,gesture='tap'):
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',local]))['streams'][0]
     meta={'clip':local.name,'sha256':hashlib.sha256(local.read_bytes()).hexdigest(),
           'componentId':name.split('-')[0],'variant':'default' if name.startswith('accordion') else 'primary',
-          'theme':'light','reducedMotion':False,'gesture':gesture,'gestureDispatchSecondsAfterHostRecordStart':dispatch,
+          'theme':'light','reducedMotion':False,'gesture':gesture,'transition':name.split('-',1)[1],
+          'gestureDurationMs':350 if gesture=='hold' else 0,
+          'sourceRun':os.getenv('GITHUB_RUN_ID'),'gestureDispatchSecondsAfterHostRecordStart':dispatch,
           'gestureBoundsPx':b,'widthPx':info['width'],'heightPx':info['height'],
           'avgFrameRate':info['avg_frame_rate'],'rFrameRate':info['r_frame_rate'],
           'sourceCommit':'13a45304e1996711ab0dc15f700d24d2027a5b6a',
