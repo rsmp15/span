@@ -53,4 +53,22 @@ class HeroToastFidelityTest {
         compose.onNodeWithText("Clear").performTouchInput{click()}
         compose.onNodeWithText("Count: 0").assertExists()
     }
+    @Test fun duplicateIdAndEvictionUseRealLifecycleCallbacks(){
+        compose.setContent{SpanTheme(false){
+            val state=rememberSpanToastState(maxToasts=1)
+            var events by remember{mutableStateOf(listOf<String>())}
+            Column(Modifier.padding(20.dp)){
+                SpanButton({
+                    val first=SpanToastMessage("First",durationMillis=null,id="first",onShow={events=events+"Shown first"},onHide={events=events+"Hidden first"})
+                    state.show(first);state.show(first)
+                    state.show(SpanToastMessage("Second",durationMillis=null,id="second",onShow={events=events+"Shown second"}))
+                }){Text("Insert")}
+                Text(events.joinToString(","));Text("Count: ${state.activeCount}");SpanToastHost(state)
+            }
+        }}
+        compose.onNodeWithText("Insert").performTouchInput{click()}
+        compose.onNodeWithText("Shown first,Hidden first,Shown second").assertExists()
+        compose.onNodeWithText("Count: 1").assertExists()
+        compose.onNodeWithContentDescription("Second").assertIsDisplayed()
+    }
 }

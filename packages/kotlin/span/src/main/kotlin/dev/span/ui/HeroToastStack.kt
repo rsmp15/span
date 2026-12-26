@@ -52,7 +52,9 @@ data class SpanToastMessage(
     val actionLabel:String?=null,
     val onAction:((SpanToastState,String)->Unit)?=null,
     val dismissButton:Boolean=false,
-    val onHide:(()->Unit)?=null
+    val onHide:(()->Unit)?=null,
+    val id:String?=null,
+    val onShow:(()->Unit)?=null
 )
 internal class SpanToastRecord(val id:String,val message:SpanToastMessage){
     var active by mutableStateOf(true)
@@ -60,7 +62,7 @@ internal class SpanToastRecord(val id:String,val message:SpanToastMessage){
     var visibleInHost=false
     var exitingVisible=false
     var timer:Job?=null
-    var remaining:Long?=message.durationMillis
+    var remaining:Long?=message.durationMillis?.takeIf{it>=0L}
     var timerStarted=0L
 }
 @Stable class SpanToastState internal constructor(private val scope:CoroutineScope,private val maxToasts:Int?){
@@ -69,11 +71,17 @@ internal class SpanToastRecord(val id:String,val message:SpanToastMessage){
     val activeCount:Int get()=records.count{it.active}
     val hasToasts:Boolean get()=activeCount>0
     fun show(message:SpanToastMessage):String{
-        val id="span-toast-${++sequence}"
+        val explicit=message.id
+        if(explicit!=null&&records.any{it.active&&it.id==explicit})return explicit
+        val id=explicit?:"span-toast-${++sequence}"
+        // A previously hidden, still-exiting record with the same explicit ID
+        // cannot be used as a second Compose key when the caller shows it again.
+        records.removeAll{!it.active&&it.id==id}
         val item=SpanToastRecord(id,message)
-        records.add(item);resume(id)
-        val limit=maxToasts?.coerceAtLeast(1)
+        records.add(item)
+        val limit=maxToasts?.takeIf{it>=1}
         if(limit!=null){val excess=(activeCount-limit).coerceAtLeast(0);records.filter{it.active}.take(excess).forEach{hide(it.id)}}
+        try{message.onShow?.invoke()}finally{resume(id)}
         return id
     }
     fun show(title:String)=show(SpanToastMessage(title))
