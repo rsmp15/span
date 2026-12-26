@@ -120,7 +120,7 @@ private val options=listOf(SpanOption("standard","Standard","5–7 business days
             SpanTabs(tabs,selection,{selection=it}){SpanText("Tab: "+it)}
             SpanTabs(tabs,selection,{selection=it},secondary=true){SpanDescription("Panel: "+it)}
         }
-        "tag-group"->{SpanTagGroup(tags,onRemove={tags=tags-it});SpanButton({tags=tags+"Tag "+tags.size}){Text("Add tag")}}
+        "tag-group"->{SpanTagGroup(tags,onRemove={tags=tags-it});SpanButton({tags=tags+("Tag "+tags.size)}){Text("Add tag")}}
         "text"->{SpanText("Heading",size=24);SpanText("Body");SpanDescription("Muted supporting text")}
         "text-area"->SpanTextArea(text,{text=it},placeholder="Write a message")
         "text-field"->SpanTextField("Email",text,{text=it},placeholder="name@example.com",required=true,error=if(text.isNotEmpty()&&!text.contains('@'))"Enter a valid email" else null)
