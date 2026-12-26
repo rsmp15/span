@@ -176,26 +176,44 @@ final class SpanCatalogUITests: XCTestCase {
         "motion-voice-orb": "Pause"
     ]
 
-    private func waitCapturePhase(_ phase: String, in app: XCUIApplication, timeout:Double = 30) {
-        let status = app.descendants(matching:.any).matching(identifier:"span-capture-status").firstMatch
-        XCTAssertTrue(status.waitForExistence(timeout:5), app.debugDescription)
-        let expectation = XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",phase), object:status)
-        XCTAssertEqual(XCTWaiter.wait(for:[expectation], timeout:timeout), .completed, "Recorder phase \(phase): \(app.debugDescription)")
+    private var recordingDirectory: URL {
+        FileManager.default.urls(for:.documentDirectory,in:.userDomainMask).first!
     }
 
-    private func capture(_ id: String, _ app: XCUIApplication) {
+    private func writeCaptureMarker(_ name: String, id: String, token: String) throws {
+        try FileManager.default.createDirectory(at:recordingDirectory,withIntermediateDirectories:true)
+        let marker = try JSONSerialization.data(withJSONObject:["id":id,"token":token])
+        try marker.write(to:recordingDirectory.appendingPathComponent(name),options:.atomic)
+    }
+
+    private func waitCapturePhase(_ phase: String, token: String, timeout: Double = 60) {
+        let command = recordingDirectory.appendingPathComponent("span-capture-command.json")
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if let data = try? Data(contentsOf:command),
+               let item = (try? JSONSerialization.jsonObject(with:data)) as? [String:String],
+               item["token"] == token {
+                if item["phase"] == phase { return }
+                if item["phase"] == "failed" { XCTFail("Host recorder failed");return }
+            }
+            Thread.sleep(forTimeInterval:0.1)
+        }
+        XCTFail("Host did not acknowledge recording phase \(phase)")
+    }
+
+    private func capture(_ id: String, _ app: XCUIApplication) throws {
         app.terminate()
         app.launchArguments = ["--span-capture", id]
         app.launch()
         XCTAssertTrue(app.navigationBars[id].waitForExistence(timeout: 8), id)
-        let arm = app.buttons["span-record-arm"]
-        XCTAssertTrue(arm.waitForExistence(timeout: 5), id)
-        arm.tap()
-        XCTAssertFalse(arm.exists, "Recording control must be hidden")
-        // The host writes start only after simctl reports Recording started.
-        // No UI action occurs until that explicit acknowledgment reaches us.
-        waitCapturePhase("running", in:app)
-        Thread.sleep(forTimeInterval:0.6)
+        // These files belong to the XCTest runner's own simulator sandbox.
+        // The host only records after this test has observed the requested
+        // screen; the test waits for explicit recorder and snapshot readiness.
+        let token = UUID().uuidString
+        try writeCaptureMarker("span-capture-ready.json",id:id,token:token)
+        waitCapturePhase("perform",token:token)
+        XCTAssertTrue(app.navigationBars[id].exists, "Before state is wrong screen: "+id)
+        Thread.sleep(forTimeInterval:0.3)
         switch id {
         case "button":
             let button = app.buttons["sm"]
@@ -248,21 +266,23 @@ final class SpanCatalogUITests: XCTestCase {
                 }
             }
         }
-        // Host finished means recordVideo has exited and the file is closed.
-        // Only now can XCTest terminate or launch the next component.
-        waitCapturePhase("finished", in:app, timeout:45)
+        // Real interaction and assertions are finished. Host must capture the
+        // actual after state, stop recordVideo, and finish the file before the
+        // XCTest runner is allowed to visit the next component.
+        try writeCaptureMarker("span-capture-done.json",id:id,token:token)
+        waitCapturePhase("finished",token:token,timeout:90)
         print("SPAN_CAPTURE_DONE|\(id)")
     }
 
     func testRecordPilot() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["SPAN_RECORDING_ENABLED"] == "1", "Dedicated capture workflow only")
         let app = XCUIApplication()
-        for id in recordingPilot { capture(id, app) }
+        for id in recordingPilot { try capture(id, app) }
     }
 
     func testRecordAll() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["SPAN_RECORDING_ENABLED"] == "1", "Dedicated capture workflow only")
         let app = XCUIApplication()
-        for id in ids + motionIDs { capture(id, app) }
+        for id in ids + motionIDs { try capture(id, app) }
     }
 }
