@@ -8,7 +8,7 @@ def simple(name,label,before,after,component,transition):
                    transition=transition,fixture=FIXTURE,source_commit=os.environ['GITHUB_SHA'])
 def vertical(name,delta_dp,after):
     xml,_=wait_state(['Dialog surface'])
-    b=bounds(xml,'Dialog surface');x,y=center(b)
+    b=bounds(xml,'motion dialog panel');x,y=center(b)
     density=adb('shell','wm','density')
     scale=float(re.findall(r'density:\s*(\d+)',density)[-1])/160
     y2=round(y+delta_dp*scale)
@@ -17,18 +17,27 @@ def vertical(name,delta_dp,after):
     (ROOT/(name+'-before.xml')).write_text(xml)
     adb('shell','rm','-f',remote)
     rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','18000000','--time-limit','5',remote])
-    time.sleep(1.2);adb('shell','input','swipe',x,y,x,y2,350);rec.wait(timeout=15)
+    started=time.monotonic()
+    time.sleep(1.2);dispatch=time.monotonic()-started;adb('shell','input','swipe',x,y,x,y2,350);rec.wait(timeout=15)
     if rec.returncode:raise RuntimeError('Native drag recording failed')
     adb('pull',remote,local)
     afterxml,actual=wait_state([after])
     (ROOT/(name+'-after.xml')).write_text(afterxml)
     final=ROOT/(name+'-after.png');screen(final)
-    info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',local]))['streams'][0]
+    probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-show_frames','-of','json',local]))
+    (ROOT/(name+'-ffprobe.json')).write_text(json.dumps(probe,indent=2))
+    info=probe['streams'][0]
     meta={'clip':local.name,'sha256':digest(local),'sourceCommit':os.environ['GITHUB_SHA'],
           'sourceRun':os.environ['GITHUB_RUN_ID'],'componentId':'dialog','variant':'default',
+          'theme':'light','reducedMotion':False,'platform':'android-emulator','density':density,
+          'sdk':adb('shell','getprop','ro.build.version.sdk'),'captureProfile':'native-full',
+          'nativeDisplaySize':adb('shell','wm','size'),'referenceSourceCommit':'13a45304e1996711ab0dc15f700d24d2027a5b6a',
+          'avgFrameRate':info['avg_frame_rate'],'rFrameRate':info['r_frame_rate'],'rawFrames':len(probe['frames']),
+          'gestureDispatchSecondsAfterHostRecordStart':dispatch,'geometryBasis':'actual named dialog panel wrapper accessibility bounds',
           'transition':name,'fixture':FIXTURE,'gesture':'vertical-drag','gestureDurationMs':350,
           'gestureBoundsPx':b,'gestureStartPx':[x,y],'gestureEndPx':[x,y2],'widthPx':info['width'],'heightPx':info['height'],
           'assertedBefore':'Dialog surface','assertedAfter':actual,'before':before.name,'after':final.name,
+          'beforeSha256':digest(before),'afterSha256':digest(final),
           'captureMethod':'original native Android screenrecord'}
     (ROOT/(name+'.json')).write_text(json.dumps(meta,indent=2));return meta
 adb('shell','cmd','uimode','night','no')
