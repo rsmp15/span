@@ -1,7 +1,7 @@
 name: Span Flutter Native Popup Panel Capture
 on:
   push:
-    branches: [codex/span-flutter-popup-panel-panel-capture]
+    branches: [codex/span-flutter-popup-panel-capture]
   workflow_dispatch:
 permissions:
   contents: read
