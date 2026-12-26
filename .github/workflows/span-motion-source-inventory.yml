@@ -1,0 +1,29 @@
+name: Span pinned motion source inventory
+on:
+  push:
+    branches: [codex/span-motion-source-inventory]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: rsmp15/heroui-native
+          ref: 13a45304e1996711ab0dc15f700d24d2027a5b6a
+          path: upstream-hero
+      - uses: actions/checkout@v4
+        with:
+          repository: starc007/beui-native
+          ref: 2398ef944a08417486b57e2882cb7d887a8b1c3e
+          path: upstream-beui
+      - name: Index exact public source files and motion timing references
+        run: python3 motion-parity/inventory.py --hero upstream-hero --beui upstream-beui --out motion-parity/evidence-inventory/inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinned-motion-source-inventory
+          path: motion-parity/evidence-inventory/
