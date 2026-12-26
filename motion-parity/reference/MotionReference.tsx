@@ -1,8 +1,8 @@
 // Original measurement harness. The widgets are the pinned upstream HeroUI
 // Native components, imported through the upstream example's Babel alias.
 // No custom implementation of their animation is used.
-import React, {useState} from 'react';
-import {Text, View, StatusBar} from 'react-native';
+import React, {useState,useEffect} from 'react';
+import {Text, View, StatusBar, Platform, Pressable} from 'react-native';
 import {registerRootComponent} from 'expo';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {HeroUINativeProvider, Accordion, Checkbox} from 'heroui-native';
@@ -17,16 +17,36 @@ Uniwind.setTheme('light');
 // No update to the React component subtree, and no generated motion frames.
 function CadenceWitness() {
   const phase=useSharedValue(0);
-  useFrameCallback(()=>{phase.value=(phase.value+1)%16;});
+  const [active,setActive]=useState(Platform.OS!=='android');
+  const ticker=useFrameCallback(()=>{phase.value=(phase.value+1)%16;},false);
+  useEffect(()=>{
+    ticker.setActive(active);
+    if(!active)phase.value=0;
+    return ()=>ticker.setActive(false);
+  },[active,phase,ticker]);
   const a=useAnimatedStyle(()=>({backgroundColor:phase.value&1?'#000':'#fff'}));
   const b=useAnimatedStyle(()=>({backgroundColor:phase.value&2?'#000':'#fff'}));
   const c=useAnimatedStyle(()=>({backgroundColor:phase.value&4?'#000':'#fff'}));
   const d=useAnimatedStyle(()=>({backgroundColor:phase.value&8?'#000':'#fff'}));
   const cell={width:4,height:4};
-  return <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants"
-      accessibilityElementsHidden style={{position:'absolute',right:8,bottom:8,width:8,height:8,flexDirection:'row',flexWrap:'wrap'}}>
+  const witness=<View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants"
+      accessibilityElementsHidden style={{width:8,height:8,flexDirection:'row',flexWrap:'wrap'}}>
     <Animated.View style={[cell,a]}/><Animated.View style={[cell,b]}/>
     <Animated.View style={[cell,c]}/><Animated.View style={[cell,d]}/>
+  </View>;
+  if(Platform.OS==='android'){
+    // The Android native accessibility hierarchy may not become idle while
+    // the witness is continuously redrawn. A capture-fixture-only control
+    // toggles it before recording and after recorder completion.
+    return <Pressable accessibilityLabel="cadence witness control" accessibilityState={{selected:active}}
+      onPress={()=>setActive(v=>!v)}
+      style={{position:'absolute',right:8,bottom:40,width:24,height:24,alignItems:'center',justifyContent:'center'}}>
+      {witness}
+    </Pressable>;
+  }
+  return <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants"
+    accessibilityElementsHidden style={{position:'absolute',right:8,bottom:8,width:8,height:8}}>
+    {witness}
   </View>;
 }
 function MotionReference() {
