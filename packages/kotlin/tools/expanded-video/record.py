@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Record actual user-facing Kotlin glass and advanced component interactions.
-Native screenrecord VFR only. No synthetic motion, speed adjustment or duplicated frame fallback.
+Actual native screenrecord VFR, or measured native framebuffer samples when the headless encoder omits static intervals. No synthetic motion, speed adjustment or interpolation.
 """
-import argparse, hashlib, json, os, pathlib, re, subprocess, tempfile, time, xml.etree.ElementTree as ET
+import argparse, hashlib, json, os, pathlib, re, subprocess, tempfile, time, threading, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 PLAY = {
@@ -74,7 +74,10 @@ def find(data,label,actionable=True):
                 target=parent
             if field(target,'clickable')!='true' and field(target,'checkable')!='true':target=n
         found.append((rank,bounds(target),field(n,'text'),field(n,'resource-id')))
-    if not found:raise RuntimeError("Missing visible native target "+label)
+    if not found:
+        alternative={'date-confirm':'Confirm','model-deep':'Depth','choice-us-tx':'Texas','custom-choice':'Use "Lisbon"','step-increase':'+','flip-card':'Review card','attachment-remove-sample':'Remove','swipe-save':'Save'}.get(label)
+        if alternative:return find(data,alternative,actionable)
+        raise RuntimeError("Missing visible native target "+label)
     found.sort(key=lambda f:f[0]);return found[0][1]
 
 def actual_feedback(data,tag):
@@ -146,7 +149,49 @@ def action_for(component,data):
         else:raise RuntimeError(kind)
     return data,b,second,action,expected,tag,kind
 
-def capture(component,dest):
+def record_sampled(raw,tmp,action,seconds):
+    """Record actual framebuffer PNGs on monotonic native-adb timestamps.
+    A stationary UI may not yield MediaCodec samples on headless emulator.
+    The frames are genuinely captured, not interpolated, looped or held.
+    """
+    frames=[];errors=[];ready=threading.Event();timing={}
+    start=time.monotonic()
+    def gesture():
+        try:
+            if not ready.wait(5):raise RuntimeError('No actual initial native frame')
+            delay=.9-(time.monotonic()-start)
+            if delay>0:time.sleep(delay)
+            timing['dispatch']=time.monotonic()-start
+            action()
+        except Exception as exc:errors.append(exc)
+    worker=threading.Thread(target=gesture,daemon=True);worker.start()
+    while time.monotonic()-start<seconds-.22:
+        t0=time.monotonic()
+        data=subprocess.check_output(['adb','exec-out','screencap','-p'],timeout=8)
+        stamp=(t0+time.monotonic())/2
+        if not data.startswith(b'\x89PNG\r\n\x1a\n'):raise RuntimeError('Invalid actual framebuffer')
+        frame=pathlib.Path(tmp)/f'frame-{len(frames):04d}.png'
+        frame.write_bytes(data);frames.append((stamp,frame))
+        if len(frames)>=2:ready.set()
+    worker.join(timeout=8)
+    if worker.is_alive() or errors:raise RuntimeError(f'Native sampled gesture failed {errors}')
+    distinct=len({sha(path) for _,path in frames})
+    if len(frames)<15 or distinct<4:raise RuntimeError(f'Insufficient actual sampled frames {len(frames)}, distinct {distinct}')
+    timeline=pathlib.Path(tmp)/'frames.txt'
+    with timeline.open('w') as out:
+        for i,(timestamp,path) in enumerate(frames):
+            out.write(f"file '{path}'\n")
+            if i<len(frames)-1:
+                out.write(f"duration {frames[i+1][0]-timestamp:.6f}\n")
+    # Each sampled frame gets its measured interval to the next actual frame.
+    # The final decoded frame is an actual screenshot; no extrapolated tail.
+    run('ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(timeline),'-an','-fps_mode','vfr',
+        '-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-video_track_timescale','1000',str(raw),timeout=120)
+    return timing['dispatch'],dict(sampleCount=len(frames),distinctSourceFrames=distinct,
+        captureElapsedMs=round((frames[-1][0]-frames[0][0])*1000),
+        sampleElapsedMs=[round((t-frames[0][0])*1000,3) for t,_ in frames])
+
+def capture(component,dest,sampled=False):
     data=launch(component);data,b,second,action,expected,tag,kind=action_for(component,data)
     before=actual_feedback(data,tag)
     if valid_state(before,expected):raise RuntimeError("Initial state already equals target")
@@ -159,16 +204,20 @@ def capture(component,dest):
     seconds=7 if kind in ('two-taps','type-select','type','swipe-tap') else 5
     with tempfile.TemporaryDirectory() as tmp:
         raw=pathlib.Path(tmp)/'raw.mp4'
-        start=time.monotonic()
-        rec=subprocess.Popen(['adb','shell','screenrecord','--size','720x1280','--bit-rate','5000000','--time-limit',str(seconds),remote])
-        try:
-            time.sleep(.9);dispatch=time.monotonic()-start
-            if rec.poll() is not None:raise RuntimeError("Native recorder ended before gesture")
-            action();rec.wait(timeout=seconds+15)
-            if rec.returncode:raise RuntimeError("Native screenrecord failed")
-        finally:
-            if rec.poll() is None:rec.terminate();rec.wait(timeout=8)
-        adb('pull',remote,raw);shell('rm','-f',remote)
+        sampling={}
+        if sampled:
+            dispatch,sampling=record_sampled(raw,tmp,action,seconds)
+        else:
+            start=time.monotonic()
+            rec=subprocess.Popen(['adb','shell','screenrecord','--size','720x1280','--bit-rate','5000000','--time-limit',str(seconds),remote])
+            try:
+                time.sleep(.9);dispatch=time.monotonic()-start
+                if rec.poll() is not None:raise RuntimeError("Native recorder ended before gesture")
+                action();rec.wait(timeout=seconds+15)
+                if rec.returncode:raise RuntimeError("Native screenrecord failed")
+            finally:
+                if rec.poll() is None:rec.terminate();rec.wait(timeout=8)
+            adb('pull',remote,raw);shell('rm','-f',remote)
         post,actual=await_feedback(tag,expected)
         (evidence/(component+'-after.xml')).write_text(post);snap(after_png)
         raw_info=json.loads(run('ffprobe','-v','error','-show_streams','-show_format','-of','json',str(raw)))
@@ -176,7 +225,7 @@ def capture(component,dest):
         if dur<2.0 or dur>seconds+.4:raise RuntimeError(f'Raw duration invalid: {dur:.3f}')
         # Keep actual hardware timestamps. Encode compatible H264 without adding or interpolating frames.
         path=dest/'kotlin'/(component+'.mp4')
-        run('ffmpeg','-y','-v','error','-i',str(raw),'-an','-vf','setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2','-fps_mode','vfr','-c:v','libx264','-crf','21','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',str(path),timeout=100)
+        run('ffmpeg','-y','-v','error','-i',str(raw),'-an','-vf','setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2','-fps_mode','vfr','-video_track_timescale','1000','-c:v','libx264','-crf','21','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',str(path),timeout=100)
         info=json.loads(run('ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)))
         stream=next(x for x in info['streams'] if x['codec_type']=='video');duration=round(float(info['format']['duration'])*1000)
         assert stream['width']==720 and stream['height']==1280 and stream['codec_name']=='h264' and stream['pix_fmt']=='yuv420p'
@@ -193,7 +242,7 @@ def capture(component,dest):
                     bytes=path.stat().st_size,sha256=sha(path),capturedAt=datetime.now(timezone.utc).isoformat(),theme='light',
                     gestureBoundsPx=b,secondaryGestureBoundsPx=second,gestureDispatchSecondsAfterHostRecordStart=dispatch,
                     recording=dict(nativeSourceDurationMs=round(dur*1000),timelineScale=1.0,normalizedDurationMs=duration,finalFrameHoldMs=0,
-                        method='Actual Android screenrecord, original VFR timestamps; H264 compatible encode only',distinctDecodedFrames=unique),
+                        method=('Actual Android framebuffer captures at measured real timestamps; VFR H264 encoding, no synthetic frames or tail hold' if sampled else 'Actual Android screenrecord, original VFR timestamps; H264 compatible encode only'),distinctDecodedFrames=unique,**sampling),
                     assertedBefore=before,assertedAfter=actual,beforeSha256=sha(before_png),afterSha256=sha(after_png))
 
 def main():
@@ -207,7 +256,7 @@ def main():
     for component in ids:
         for attempt in range(2):
             try:
-                result=capture(component,args.output);entries.append(result)
+                result=capture(component,args.output,sampled=(attempt>0));entries.append(result)
                 print(component,result['interaction'],result['durationMs'],flush=True);break
             except Exception as exc:
                 (args.output/'kotlin'/(component+'.mp4')).unlink(missing_ok=True)
