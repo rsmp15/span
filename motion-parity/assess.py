@@ -1,0 +1,183 @@
+"""Assess real native recordings without retiming or hiding sparse samples.
+
+This assessment is evidence, not a whole-component parity certification.
+Compare independently recorded responses using the earliest observable change
+as a shared timeline origin. Keep every source frame's original PTS. Pair only
+distinct real frames sufficiently close in time; never synthesize missing frames.
+"""
+import argparse
+import csv
+import json
+import pathlib
+import re
+
+import numpy as np
+from compare import FIELDS, load_clip, onset, process, sample_stats, settle_proxy
+
+P=pathlib.Path
+MAX_PAIR_GAP_MS=25.0
+MAX_ACTIVE_GAP_MS=40.0
+MIN_ACTIVE_PAIRS=8
+MIN_COVERAGE=.75
+GEOMETRY_TOLERANCE=4.0
+
+def write_csv(path, rows):
+    if not rows:return
+    with path.open("w") as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+
+def density(m):
+    d=m.get("density")
+    if isinstance(d,(int,float)) and d>0:return float(d)
+    match=re.search(r"(?:Physical|Override) density:\s*(\d+)",str(d))
+    return float(match.group(1))/160 if match else None
+
+def geometry(m):
+    d=density(m)
+    if d is None:return None
+    x1,y1,x2,y2=m["gestureBoundsPx"]
+    return {"left":x1/d,"top":y1/d,"width":(x2-x1)/d,"height":(y2-y1)/d,
+            "screenWidth":m["widthPx"]/d,"screenHeight":m["heightPx"]/d}
+
+def timeline(features):
+    starts={k:onset(rows) for k,rows in features.items()}
+    seen=[s for s in starts.values() if s is not None]
+    if not seen:return None
+    t0=min(seen)
+    ends={k:(starts[k]+settle_proxy(rows,starts[k])
+             if starts[k] is not None and settle_proxy(rows,starts[k]) is not None else None)
+          for k,rows in features.items()}
+    valid=[v for v in ends.values() if v is not None]
+    return {"globalOnsetMs":t0,"globalSettledMs":max(valid) if valid else None,
+            "featureOnsetsMs":starts,"featureSettledMs":ends,
+            "unsettled": [k for k in starts if starts[k] is not None and ends[k] is None]}
+
+def state_evidence(rows, feature, transition):
+    # Visual endpoint evidence derived from actual marker pixels, not a
+    # fabricated state bit. Compression/projection can affect this proxy.
+    if feature not in ("content","checkbox"):return None
+    f=rows[0].get("markerMass");l=rows[-1].get("markerMass")
+    if f is None or l is None:return None
+    positive=transition in ("expand","select")
+    delta=l-f
+    return {"markerMassStart":f,"markerMassEnd":l,"markerMassDelta":delta,
+            "expectedDirection":"increase" if positive else "decrease",
+            "observedExpectedDirection":(delta>.001 if positive else delta<-.001)}
+
+def active_frame_quality(rows, t0, t_end):
+    alltimes=np.array([r["tMs"]-t0 for r in rows],dtype=float)
+    active=alltimes[(alltimes>=0)&(alltimes<=t_end)]
+    # Include interval boundaries. Long gaps are observable absences of
+    # samples, not a claim that the native display itself dropped frames.
+    sampled=np.r_[0.,active,t_end]
+    gaps=np.diff(sampled)
+    return {"count":int(len(active)),"activeWindowMs":float(t_end),
+            "maxActiveSampleGapMs":float(np.max(gaps)) if len(gaps) else None,
+            "medianActiveSampleGapMs":float(np.median(np.diff(active))) if len(active)>1 else None}
+
+def pair_real_frames(rr,cr,rt0,ct0,t_end):
+    R=[(i,r,r["tMs"]-rt0) for i,r in enumerate(rr) if 0<=r["tMs"]-rt0<=t_end]
+    C=[(i,r,r["tMs"]-ct0) for i,r in enumerate(cr) if 0<=r["tMs"]-ct0<=t_end]
+    # Time-ordered monotonic matching: candidate must be unique and preserve
+    # presentation order. No interpolation, no time stretching.
+    pairs=[]
+    j=0
+    for ri,r,t in R:
+        while j<len(C) and C[j][2]<t-MAX_PAIR_GAP_MS:j+=1
+        choices=[]
+        k=j
+        while k<len(C) and C[k][2]<=t+MAX_PAIR_GAP_MS:
+            choices.append((abs(C[k][2]-t),k));k+=1
+        if not choices:continue
+        _,k=min(choices)
+        ci,c,u=C[k]
+        j=k+1
+        pairs.append((ri,r,t,ci,c,u))
+    return R,C,pairs
+
+def errors(rr,cr,pairs):
+    metrics=[k for k in rr[0] if k!="tMs"]
+    table=[];acc={k:[] for k in metrics}
+    for ri,r,t,ci,c,u in pairs:
+        row={"referenceFrame":ri,"candidateFrame":ci,
+             "referencePTSRelativeMs":t,"candidatePTSRelativeMs":u,
+             "gapMs":abs(t-u)}
+        for k in metrics:
+            d=None if r.get(k) is None or c.get(k) is None else abs(r[k]-c[k])
+            if d is not None and k=="rotationDegreesCCW":d=min(d,360-d)
+            row[k+"AbsError"]=d
+            if d is not None:acc[k].append(d)
+        table.append(row)
+    result={}
+    for key,vals in acc.items():
+        if not vals:continue
+        # Engineering target only; no aggregate pixel-equivalence claim.
+        tol=10.0 if key=="rotationDegreesCCW" else .1 if key=="opacityProxy" else .05
+        result[key]={"n":len(vals),"mae":float(np.mean(vals)),"max":float(max(vals)),
+                     "tolerance":tol,"withinTolerance":float(np.mean(vals))<=tol}
+    return table,result
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--reference",required=True);p.add_argument("--candidate",required=True)
+    p.add_argument("--regions",required=True);p.add_argument("--out",required=True)
+    a=p.parse_args();out=P(a.out);out.mkdir(parents=True,exist_ok=True)
+    config=json.loads(P(a.regions).read_text())
+    rm,rt,rf=load_clip(a.reference)
+    cm,ct,cf=load_clip(a.candidate)
+    report={"status":"UNMATCHED_NOT_SCORED","referenceMetadata":rm,"candidateMetadata":cm,
+            "referenceSampleStats":sample_stats(rt),"candidateSampleStats":sample_stats(ct),
+            "metadataMismatch":[k for k in FIELDS if k not in rm or k not in cm or rm[k]!=cm[k]],
+            "method":"One motion-response timeline per clip; unique native PTS pairs no more than 25 ms apart. Visual marker/opacity metrics are proxies.",
+            "limits":"A coded stream cannot establish every display refresh or exact gesture latency. No time rescaling or interpolated frames.",
+            "features":{}}
+    if not report["metadataMismatch"]:
+        rg,cg=geometry(rm),geometry(cm)
+        report["gestureGeometryLogical"]={"reference":rg,"candidate":cg}
+        if rg and cg:
+            ge={k:abs(rg[k]-cg[k]) for k in rg}
+            report["gestureGeometryLogical"]["absDifference"]=ge
+            report["gestureGeometryLogical"]["within4PointSizeTolerance"]=all(ge[k]<=GEOMETRY_TOLERANCE for k in ("width","height"))
+        rr=process(rt,rf,config["features"],"reference");cr=process(ct,cf,config["features"],"candidate")
+        del rf,cf
+        rtime,ctime=timeline(rr),timeline(cr)
+        report.update(referenceTimeline=rtime,candidateTimeline=ctime)
+        for k in rr:
+            write_csv(out/f"reference-{k}.csv",rr[k])
+            write_csv(out/f"candidate-{k}.csv",cr[k])
+            re=state_evidence(rr[k],k,rm["transition"]);ce=state_evidence(cr[k],k,rm["transition"])
+            report["features"][k]={"referenceStateEvidence":re,"candidateStateEvidence":ce}
+        if rtime and ctime and rtime["globalSettledMs"] is not None and ctime["globalSettledMs"] is not None:
+            rt0,ct0=rtime["globalOnsetMs"],ctime["globalOnsetMs"]
+            rend=rtime["globalSettledMs"]-rt0;cend=ctime["globalSettledMs"]-ct0
+            active=max(rend,cend)
+            report["globalSettleDifferenceMs"]=abs(rend-cend)
+            report["captureOnsetDifferenceMs"]=ct0-rt0
+            report["status"]="MEASURED_PARTIAL_EVIDENCE_NOT_PARITY_CERTIFIED"
+            for k in rr:
+                row=report["features"][k]
+                ro,co=rtime["featureOnsetsMs"][k],ctime["featureOnsetsMs"][k]
+                row["onsetDelayAfterGlobalResponseMs"]={"reference":None if ro is None else ro-rt0,"candidate":None if co is None else co-ct0}
+                rs,cs=rtime["featureSettledMs"][k],ctime["featureSettledMs"][k]
+                row["settledDelayAfterGlobalResponseMs"]={"reference":None if rs is None else rs-rt0,"candidate":None if cs is None else cs-ct0}
+                q1,q2=active_frame_quality(rr[k],rt0,active),active_frame_quality(cr[k],ct0,active)
+                rows1,rows2,pairs=pair_real_frames(rr[k],cr[k],rt0,ct0,active)
+                coverage=min(len(pairs)/max(1,len(rows1)),len(pairs)/max(1,len(rows2)))
+                row.update(referenceActiveQuality=q1,candidateActiveQuality=q2,uniquePairedFrames=len(pairs),
+                           minimumActiveCoverage=coverage)
+                reliable=(len(pairs)>=MIN_ACTIVE_PAIRS and coverage>=MIN_COVERAGE and
+                          all(q["maxActiveSampleGapMs"] is not None and q["maxActiveSampleGapMs"]<=MAX_ACTIVE_GAP_MS for q in (q1,q2)))
+                state_ok=all(x is None or x["observedExpectedDirection"] for x in (row["referenceStateEvidence"],row["candidateStateEvidence"]))
+                row["status"]="FEATURE_METRICS_AVAILABLE" if reliable and state_ok else "SPARSE_OR_UNVERIFIED_STATE_NO_PARITY_SCORE"
+                table,measurement=errors(rr[k],cr[k],pairs)
+                write_csv(out/f"native-paired-{k}.csv",table)
+                # Retain measured differences even for sparse evidence but
+                # suppress pass-like tolerances in that case.
+                if not reliable or not state_ok:
+                    for metric in measurement.values():metric.pop("withinTolerance",None)
+                row["pairedSampleMetrics"]=measurement
+        else:
+            report["status"]="NO_RELIABLE_SUSTAINED_RESPONSE_OR_SETTLE"
+    (out/"assessment.json").write_text(json.dumps(report,indent=2))
+    print(json.dumps({"status":report["status"],"features":{k:{x:y for x,y in v.items() if x in ("status","uniquePairedFrames","minimumActiveCoverage")} for k,v in report["features"].items()}},indent=2))
+if __name__=="__main__":main()
