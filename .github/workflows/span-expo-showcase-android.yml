@@ -54,6 +54,7 @@ jobs:
       - name: Build real Flutter release AAR from pinned module
         run: |
           cp -R flutter-embed-reference/packages/flutter_embed packages/flutter_embed
+          python apps/showcase/prepare_flutter.py packages/flutter_embed
           cd packages/flutter_embed
           flutter create --template=module --org dev.span --project-name flutter_embed --no-pub .
           flutter pub get

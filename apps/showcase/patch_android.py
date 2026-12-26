@@ -59,6 +59,7 @@ if text.count(anchor)!=1:raise RuntimeError("Generated React package anchor chan
 p.write_text(text.replace(anchor,anchor+"\n              add(dev.span.host.SpanPreviewPackage())",1))
 native=main/"dev/span/host";native.mkdir(parents=True,exist_ok=True)
 shutil.copy2(overlay/"SpanPreviewPackage.kt",native/"SpanPreviewPackage.kt")
+shutil.copy2(overlay/"FocusedSpanExample.kt",native/"FocusedSpanExample.kt")
 # Existing Kotlin UI library and catalog are copied exactly, not reimplemented.
 for path in [span/"packages/kotlin/span/src/main/kotlin/dev/span/ui",span/"packages/kotlin/catalog/src/main/kotlin/dev/span/catalog"]:
     shutil.copytree(path,main/"dev/span"/path.name,dirs_exist_ok=True)

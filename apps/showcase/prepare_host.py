@@ -1,5 +1,5 @@
 """Assemble the exact upstream example, applying only audited Span overlays."""
-import argparse, json, re, shutil, hashlib, base64, io, pathlib
+import argparse, json, re, shutil, hashlib, base64, io, pathlib, subprocess
 from PIL import Image, ImageDraw, ImageFont
 p=argparse.ArgumentParser()
 p.add_argument("--host",required=True,type=pathlib.Path)
@@ -98,6 +98,11 @@ if (media_root/"manifest.json").is_file():
         if hashlib.sha256(clip.read_bytes()).hexdigest()!=entry.get("sha256"):continue
         destination=bundled/expected;destination.parent.mkdir(exist_ok=True);shutil.copy2(clip,destination);manifest["videos"].append(entry)
 (data/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+head=subprocess.check_output(["git","-C",str(span),"rev-parse","HEAD"],text=True).strip()
+focused={"variants":{"button":["sizes","variants","disabled-state"],"checkbox":["states"]},"source":{}}
+for framework,name in [("flutter","focused_span_example.dart"),("kotlin","FocusedSpanExample.kt")]:
+    focused["source"][framework]={"code":(overlay/name).read_text(),"source":f"https://github.com/rsmp15/span/blob/{head}/apps/showcase/{name}"}
+(data/"focused.json").write_text(json.dumps(focused,indent=2)+"\n")
 presentation=src/"components/component-presentation";shutil.copy2(overlay/"SpanFrameworkTabs.tsx",presentation/"SpanFrameworkTabs.tsx")
 picker=presentation/"usage-variant-flatlist.tsx"
 rep(picker,"import { useLingui } from '@lingui/react/macro';","import { useLingui } from '@lingui/react/macro';\nimport {usePathname} from 'expo-router';\nimport {SpanFrameworkTabs} from './SpanFrameworkTabs';")

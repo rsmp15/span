@@ -65,7 +65,7 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
  init{reactContext.addLifecycleEventListener(this)}
  private fun params()=LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT)
  fun update(){
-  val key=listOf(framework,componentId,theme,file,sha256,bytes.toString()).joinToString(":")
+  val key=listOf(framework,componentId,theme,if(hasFocusedVariant(componentId,variant))variant else "",file,sha256,bytes.toString()).joinToString(":")
   if(key==previousKey||componentId !in componentIds && componentId !in motionComponentIds)return
   previousKey=key;release()
   when(framework){
@@ -73,7 +73,7 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
      val route=Uri.Builder().path("/preview").appendQueryParameter("componentId",componentId).appendQueryParameter("theme",theme).appendQueryParameter("variant",variant).build().toString()
      e.navigationChannel.setInitialRoute(route);e.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault())
      val v=FlutterView(reactContext,FlutterTextureView(reactContext));flutter=v;v.attachToFlutterEngine(e);addView(v,params());e.lifecycleChannel.appIsResumed()}
-   "kotlin"->{val v=ComposeView(reactContext);compose=v;v.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow);val id=componentId;val dark=theme=="dark";v.setContent{SpanComposePreview(id,dark)};addView(v,params())}
+   "kotlin"->{val v=ComposeView(reactContext);compose=v;v.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow);val id=componentId;val dark=theme=="dark";val usage=variant;v.setContent{SpanComposePreview(id,dark,usage)};addView(v,params())}
    "video"->loadVideo(key)
   }
  }
@@ -122,6 +122,6 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
  override fun onHostPause(){engine?.lifecycleChannel?.appIsPaused();video?.pause()}
  override fun onHostDestroy(){previousKey="";release()}
 }
-@Composable private fun SpanComposePreview(id:String,dark:Boolean){
- SpanTheme(dark){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){if(id.startsWith("motion-"))MotionTheme(dark){MotionExample(id.removePrefix("motion-"))}else ComponentExample(id)}}}
+@Composable private fun SpanComposePreview(id:String,dark:Boolean,usage:String){
+ SpanTheme(dark){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){if(id.startsWith("motion-"))MotionTheme(dark){MotionExample(id.removePrefix("motion-"))}else if(hasFocusedVariant(id,usage))FocusedSpanExample(id,usage) else ComponentExample(id)}}}
 }
