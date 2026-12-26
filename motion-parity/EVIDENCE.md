@@ -876,3 +876,35 @@ partial,16 no reliable sustained response);10 profile-mismatched endpoints,
 28 failed-run diagnostics (13 measured partial,15 no reliable response).
 Repeated revisions and variants, not unique source families. **Zero certified
 frame parity.**
+
+## Bounded revised Flutter MIT Sort/Card actual geometry recapture
+
+Exact cded3d8907570e9b5c7740d92615420434bc5a87 run52027174147 GREEN,
+artifact17943037531 SHA `afd100f2d402a6d0dd6be9e3408b464b24c148513a02a22dd886acc71c2ab61d`.
+Independent6/6 raw/PNG hashes and actual Reordered/Selected states. Genuine
+source archive17939432646 separately verified same6 media hashes. Actual
+source sort gesture[121,418]→[121,798], revised Flutter[121,417]→[121,797],
+380px physical travel exact, final order Build component, Verify behavior,
+Inspect data flow exact. Native static after rows source y337–500,521–684,
+705–868 (163px each); Flutter336–498,519–682,703–866 (162/163/163px).
+First row height source62.095 vs61.714dp, remaining exact; final row bottom
+−2px (−0.762dp). Actual static native after source card outer blue mask
+x50..1029,y334..604 vs revised Flutter x50..1029,y333..608, same broad
+threshold B>130,G>70,B−R>70,G−R>25 in control crop. Actual width373.333dp
+exact, height103.238 vs105.143dp (+1.905dp); broad blue area1765.297 vs
+1892.426dp² (+7.2%, color coverage not exact outline thickness). Source actual
+semantic root H266px versus candidate270px, accounts for most height difference.
+Source after PNG SHA5ff814c79a7628d355fd81e4a1253f86012841f66abab2cf1e2fe949d6ddbb03,
+Flutter f16868f8f286f31246e4c1af3903eb45dad380ff5715666a5e5890ddfecf92b5.
+No source-backed timing retune. Actual raw28/15 PTS and same nominal source
+sort/tap profile; comparator queued.
+
+Separate Flutter native iOS optical exact8921e339 run52022660964 artifact
+17942278968 SHA `d4b76fbf332a82079c4cab42b0b943b6c38c370bba667a5acd06970389c23c65`.
+Archive, 24 manifest PNG hashes/dimensions1206×2622 and original video hash
+verified; actual engine log Impeller Metal, FlutterMetalLayer, native device
+and drawable confirmed, actual integration test pass. **Hash validity is not
+visual pair validity**: separate root visual inspection found black
+button-before, duplicate toolbar-after/tab-before, card-before still Menu,
+and menu-after unsettled. Runtime/backend verified only; visual capture
+correction pending and not counted in source comparison coverage.
