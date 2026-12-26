@@ -168,7 +168,7 @@ final class SpanCatalogUITests: XCTestCase {
             break
         }
         // Do not terminate the app while the host capture is still running.
-        Thread.sleep(forTimeInterval: 5.0)
+        Thread.sleep(forTimeInterval: 6.5)
     }
 
     func testRecordPilot() throws {
