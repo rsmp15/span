@@ -45,15 +45,18 @@ def main():
     captures = []
     def capture(component, remote, process):
         try:
-            rc = process.wait(timeout=12)
+            rc = process.wait(timeout=22)
             if rc:
                 raise RuntimeError(f"screenrecord exit {rc} for {component}")
             raw = dest / f".{component}.raw.mp4"
             run(*adb, "pull", remote, str(raw))
             run(*adb, "shell", "rm", "-f", remote)
             target = output / f"{component}.mp4"
+            raw_meta = json.loads(run("ffprobe", "-v", "error", "-show_format", "-of", "json", str(raw), capture_output=True).stdout)
+            raw_duration = float(raw_meta["format"]["duration"])
+            assert raw_duration >= 1.2, (component, "native recording too short", raw_duration)
             run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw),
-                "-an", "-vf", "scale=320:640:flags=lanczos,setsar=1,fps=30",
+                "-an", "-vf", "scale=320:640:flags=lanczos,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=6,trim=duration=6",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23",
                 "-preset", "fast", "-movflags", "+faststart", str(target))
             raw.unlink()
@@ -64,7 +67,7 @@ def main():
             video = streams[0]
             assert video["pix_fmt"] == "yuv420p" and (video["width"], video["height"]) == (320, 640), (component, "format", video)
             duration = float(meta["format"]["duration"])
-            assert 2 <= duration <= 5, (component, duration)
+            assert 5 <= duration <= 7.5, (component, duration)
             assert int(video.get("nb_frames", 0)) >= 30, (component, "frame count", video.get("nb_frames"))
             # Verify full decode and ensure recording is not a frozen frame.
             run("ffmpeg", "-v", "error", "-i", str(target), "-f", "null", "-")
@@ -76,7 +79,8 @@ def main():
                 "device": {"platform": "Android", "name": device, "osVersion": android, "simulator": True},
                 "sourceCommit": os.environ["GITHUB_SHA"], "sourceRun": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
                 "file": f"flutter/{component}.mp4", "interaction": TREATMENTS[component],
-                "durationMs": round(duration * 1000), "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+                "durationMs": round(duration * 1000), "nativeRecordedDurationMs": round(raw_duration * 1000),
+                "presentation": "native screen recording, final idle frame held when Android omits duplicate frames", "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                 "bytes": target.stat().st_size, "codec": "h264", "width": 320, "height": 640,
                 "pixel_format": "yuv420p", "silent": True})
             print(f"CAPTURE_VALIDATED {component} {duration:.3f}s {target.stat().st_size} bytes", flush=True)
@@ -98,7 +102,7 @@ def main():
             return
         remote = f"/sdcard/span-{component}.mp4"
         record = subprocess.Popen([*adb, "shell", "screenrecord", "--size", "320x640",
-            "--bit-rate", "1500000", "--time-limit", "4", remote])
+            "--bit-rate", "1500000", "--time-limit", "6", remote])
         pending[component] = record
         thread = threading.Thread(target=capture, args=(component, remote, record), daemon=True)
         thread.start()

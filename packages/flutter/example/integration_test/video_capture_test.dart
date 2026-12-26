@@ -81,6 +81,37 @@ String treatment(String id) => switch (id) {
   _ => 'activate native component and verify changed state',
 };
 
+// Dedicated video stage. It renders the actual native gallery demo in the
+// same Span theme without navigation/title chrome. Short examples center;
+// tall examples remain native scrollable surfaces.
+class NativeVideoStage extends StatelessWidget {
+  const NativeVideoStage({super.key, required this.component});
+  final String component;
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: spanTheme(),
+    home: Scaffold(
+      body: SafeArea(
+        child: LayoutBuilder(builder: (context, constraints) {
+          final demo = componentDemos[component]!;
+          return SingleChildScrollView(
+            key: ValueKey('page/$component'),
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: (constraints.maxHeight-48).clamp(0, double.infinity).toDouble()),
+              child: Align(
+                alignment: Alignment.center,
+                child: SizedBox(width: double.infinity, child: Builder(builder: demo)),
+              ),
+            ),
+          );
+        }),
+      ),
+    ),
+  );
+}
+
 void main() {
   if (!const bool.fromEnvironment('SPAN_RECORDING')) {
     test('recording requires capture host', () {}, skip: 'Run the dedicated native video workflow');
@@ -91,9 +122,9 @@ void main() {
   for (final id in pilotIds) {
     testWidgets('native recording: $id', (tester) async {
       await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-      await tester.pumpWidget(GalleryApp(key: ValueKey(id), initialComponent: id));
+      await tester.pumpWidget(NativeVideoStage(key: ValueKey(id), component: id));
       await pause(tester, 750);
-      expect(find.byKey(ValueKey('title/$id')), findsOneWidget);
+      expect(find.byKey(ValueKey('page/$id')), findsOneWidget);
       expect(tester.takeException(), isNull);
       // Runner starts a real Android screen recording at this marker.
       debugPrintSynchronously('SPAN_VIDEO_READY:$id');
@@ -102,7 +133,7 @@ void main() {
       expect(tester.takeException(), isNull);
       debugPrintSynchronously('SPAN_VIDEO_PASS:$id');
       // Keep this component visible until the recording is complete.
-      await pause(tester, 4100);
+      await pause(tester, 7000);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
     }, timeout: const Timeout(Duration(minutes: 2)));
