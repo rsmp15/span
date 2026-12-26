@@ -5,6 +5,8 @@ import android.app.Instrumentation;
 import android.app.UiAutomation;
 import android.graphics.Rect;
 import android.graphics.Bitmap;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Base64;
@@ -60,31 +62,22 @@ public final class CaptureInstrumentation extends Instrumentation {
         serializer.endTag(null,"hierarchy");
         serializer.endDocument();
         result.putString("span_xml_base64",Base64.encodeToString(output.toString().getBytes("UTF-8"),Base64.NO_WRAP));
-      } else if("hold".equals(action)||"tap".equals(action)) {
-        float x=Float.parseFloat(args.getString("x")),y=Float.parseFloat(args.getString("y"));
-        int duration=Integer.parseInt(args.getString("duration","0"));
-        if(duration<0||duration>1000) throw new IllegalArgumentException("Only fixture touch 0–1000ms allowed");
-        long down=SystemClock.uptimeMillis();
-        MotionEvent press=MotionEvent.obtain(down,down,MotionEvent.ACTION_DOWN,x,y,0);
-        press.setSource(InputDevice.SOURCE_TOUCHSCREEN);
-        boolean began=automation.injectInputEvent(press,true);
-        press.recycle();
-        if(!began)throw new IllegalStateException("Real native touch DOWN rejected");
-        long remaining=down+duration-SystemClock.uptimeMillis();
-        if(remaining>0)SystemClock.sleep(remaining);
-        long up=SystemClock.uptimeMillis();
-        MotionEvent release=MotionEvent.obtain(down,up,MotionEvent.ACTION_UP,x,y,0);
-        release.setSource(InputDevice.SOURCE_TOUCHSCREEN);
-        boolean ended=automation.injectInputEvent(release,true);
-        release.recycle();
-        if(!ended)throw new IllegalStateException("Real native touch UP rejected");
-        result.putString("span_touch_down_ms",Long.toString(down));
-        result.putString("span_touch_up_ms",Long.toString(up));
-        result.putString("span_touch_elapsed_ms",Long.toString(up-down));
+      } else if("hold".equals(action)||"tap".equals(action)||"drag".equals(action)||"vertical-drag".equals(action)) {
+        performTouch(automation,result,action);
+      } else if("codecs".equals(action)) {
+        StringBuilder list=new StringBuilder();
+        for(MediaCodecInfo codec:new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos()){
+          if(!codec.isEncoder())continue;
+          for(String type:codec.getSupportedTypes()){
+            if("video/avc".equalsIgnoreCase(type)){
+              if(list.length()>0)list.append(";");
+              list.append(codec.getName()).append("|").append(codec.isSoftwareOnly()).append("|").append(codec.isHardwareAccelerated());
+            }
+          }
+        }
+        result.putString("span_avc_encoders",list.toString());
       } else if("sample".equals(action)) {
         sampleGesture(automation,result);
-      } else if("drag".equals(action)) {
-        performTouch(automation,result,"drag");
       } else throw new IllegalArgumentException("Unsupported debug fixture action");
       finish(Activity.RESULT_OK,result);
     } catch(Exception error) {
@@ -99,8 +92,8 @@ public final class CaptureInstrumentation extends Instrumentation {
     float y2=Float.parseFloat(args.getString("y2",Float.toString(y)));
     int duration=Integer.parseInt(args.getString("duration","0"));
     if(duration<0||duration>1000)throw new IllegalArgumentException("Fixture duration outside 0-1000ms");
-    long down=SystemClock.uptimeMillis(), downNs=SystemClock.elapsedRealtimeNanos();
-    sendTouch(automation,down,MotionEvent.ACTION_DOWN,x,y);
+    long down=SystemClock.uptimeMillis();
+    long[] downDelivery=sendTouch(automation,down,MotionEvent.ACTION_DOWN,x,y);
     int moves=0;
     if("drag".equals(gesture)||"vertical-drag".equals(gesture)) {
       if(duration<60)throw new IllegalArgumentException("Drag duration must exceed 60ms");
@@ -116,22 +109,27 @@ public final class CaptureInstrumentation extends Instrumentation {
     }
     long left=down+duration-SystemClock.uptimeMillis();
     if(left>0)SystemClock.sleep(left);
-    long up=SystemClock.uptimeMillis(), upNs=SystemClock.elapsedRealtimeNanos();
-    sendTouch(automation,down,MotionEvent.ACTION_UP,x2,y2);
+    long up=SystemClock.uptimeMillis();
+    long[] upDelivery=sendTouch(automation,down,MotionEvent.ACTION_UP,x2,y2);
     result.putString("span_touch_down_ms",Long.toString(down));
     result.putString("span_touch_up_ms",Long.toString(up));
-    result.putString("span_touch_down_elapsed_ns",Long.toString(downNs));
-    result.putString("span_touch_up_elapsed_ns",Long.toString(upNs));
+    result.putString("span_touch_down_elapsed_ns",Long.toString(downDelivery[0]));
+    result.putString("span_touch_down_delivery_end_elapsed_ns",Long.toString(downDelivery[1]));
+    result.putString("span_touch_up_elapsed_ns",Long.toString(upDelivery[0]));
+    result.putString("span_touch_up_delivery_end_elapsed_ns",Long.toString(upDelivery[1]));
     result.putString("span_touch_elapsed_ms",Long.toString(up-down));
     result.putString("span_touch_move_count",Integer.toString(moves));
   }
 
-  private static void sendTouch(UiAutomation automation,long down,int action,float x,float y) throws Exception {
+  private static long[] sendTouch(UiAutomation automation,long down,int action,float x,float y) throws Exception {
     MotionEvent event=MotionEvent.obtain(down,SystemClock.uptimeMillis(),action,x,y,0);
     event.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+    long sent=SystemClock.elapsedRealtimeNanos();
     boolean delivered=automation.injectInputEvent(event,true);
+    long completed=SystemClock.elapsedRealtimeNanos();
     event.recycle();
     if(!delivered)throw new IllegalStateException("Native MotionEvent rejected action "+action);
+    return new long[]{sent,completed};
   }
 
   private static final class Sample {

@@ -1,5 +1,5 @@
 {
-  "fixtureKind": "heroui-v2-sampling",
+  "fixtureKind": "heroui-clocked",
   "artifactId": 17934675031,
   "runId": 52002038721,
   "workflowHead": "4a33dff7a3aa59ffa9afc512f4146d00f3373441",
@@ -7,5 +7,8 @@
   "jobName": "reference-v2",
   "buildStep": "Build actual pinned native RN fixture",
   "sdkHelper": true,
-  "retry": "actual-sdk-screenshot-samples-and-native-timed-drag"
+  "retry": "actual-native-winscope-clock-and-sdk-input-all-independent-families",
+  "clockedMode": "v2",
+  "captureProfile": "540x1200",
+  "codec": "default"
 }
