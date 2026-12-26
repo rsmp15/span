@@ -136,6 +136,17 @@ final class SpanGlassCatalogUITests: XCTestCase {
         search.typeText("Ocean")
         XCTAssertTrue(app.staticTexts["Ocean"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["Forest"].exists)
+        // Native iOS 26 bottom search temporarily hides the navigation bar
+        // while editing. The verified hierarchy exposes a system close action;
+        // dismiss search as a real user before exercising the actual back button.
+        if !app.navigationBars["glass-search-bar"].exists {
+            let close = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "close")).firstMatch
+            let cancel = app.buttons["Cancel"]
+            let dismissSearch = close.exists ? close : cancel
+            XCTAssertTrue(dismissSearch.waitForExistence(timeout: 5), app.debugDescription)
+            dismissSearch.tap()
+            XCTAssertTrue(app.navigationBars["glass-search-bar"].waitForExistence(timeout: 8), app.debugDescription)
+        }
         back("glass-search-bar", app)
 
         open("glass-segmented-control", app)
