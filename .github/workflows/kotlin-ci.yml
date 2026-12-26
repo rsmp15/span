@@ -38,12 +38,11 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: |
-            cd packages/kotlin
-            gradle --no-daemon :span:connectedDebugAndroidTest :catalog:connectedDebugAndroidTest
-            mkdir -p screenshots
-            adb pull /sdcard/Download/span-gallery-light.png screenshots/gallery-light.png
-            adb pull /sdcard/Download/span-checkbox-detail.png screenshots/checkbox-detail.png
-            adb pull /sdcard/Download/span-gallery-dark.png screenshots/gallery-dark.png
+            gradle -p packages/kotlin --no-daemon :span:connectedDebugAndroidTest :catalog:connectedDebugAndroidTest
+            mkdir -p packages/kotlin/screenshots
+            adb pull /sdcard/Download/span-gallery-light.png packages/kotlin/screenshots/gallery-light.png
+            adb pull /sdcard/Download/span-checkbox-detail.png packages/kotlin/screenshots/checkbox-detail.png
+            adb pull /sdcard/Download/span-gallery-dark.png packages/kotlin/screenshots/gallery-dark.png
       - name: Upload catalog APK
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
