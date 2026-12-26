@@ -83,36 +83,37 @@ def main():
         except Exception as exc:
             errors.append(str(exc))
     threads = []
-    logcat = subprocess.Popen([*adb, "logcat", "-v", "brief"], stdout=subprocess.PIPE,
-                             stderr=subprocess.STDOUT, text=True, bufsize=1)
-    def watch_lines():
-        assert logcat.stdout
-        for line in logcat.stdout:
-            match = re.search(r"SPAN_VIDEO_(READY|PASS):([a-z0-9-]+)", line)
-            if not match:
-                continue
-            event, component = match.groups()
-            if component not in PILOT:
-                errors.append(f"Unexpected marker {component}")
-                continue
-            if event == "PASS":
-                passed.add(component)
-                continue
-            if component in pending:
-                continue
-            remote = f"/sdcard/span-{component}.mp4"
-            record = subprocess.Popen([*adb, "shell", "screenrecord", "--size", "320x640",
-                "--bit-rate", "1500000", "--time-limit", "4", remote])
-            pending[component] = record
-            thread = threading.Thread(target=capture, args=(component, remote, record), daemon=True)
-            thread.start()
-            threads.append(thread)
-            print(f"CAPTURE_STARTED {component}", flush=True)
-    watcher = threading.Thread(target=watch_lines, daemon=True)
-    watcher.start()
+    def handle_marker(line):
+        match = re.search(r"SPAN_VIDEO_(READY|PASS):([a-z0-9-]+)", line)
+        if not match:
+            return
+        event, component = match.groups()
+        if component not in PILOT:
+            errors.append(f"Unexpected marker {component}")
+            return
+        if event == "PASS":
+            passed.add(component)
+            return
+        if component in pending:
+            return
+        remote = f"/sdcard/span-{component}.mp4"
+        record = subprocess.Popen([*adb, "shell", "screenrecord", "--size", "320x640",
+            "--bit-rate", "1500000", "--time-limit", "4", remote])
+        pending[component] = record
+        thread = threading.Thread(target=capture, args=(component, remote, record), daemon=True)
+        thread.start()
+        threads.append(thread)
+        print(f"CAPTURE_STARTED {component}", flush=True)
+    test = subprocess.Popen(["flutter", "test", "integration_test/video_capture_test.dart",
+        "-d", serial, "--reporter", "expanded", "--dart-define=SPAN_RECORDING=true"],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
     try:
-        run("flutter", "test", "integration_test/video_capture_test.dart", "-d", serial,
-            "--reporter", "expanded", "--dart-define=SPAN_RECORDING=true")
+        assert test.stdout
+        for line in test.stdout:
+            print(line, end="", flush=True)
+            handle_marker(line)
+        if test.wait():
+            raise RuntimeError("Native integration test failed")
         for thread in threads:
             thread.join(timeout=30)
         assert not errors, errors
@@ -125,7 +126,8 @@ def main():
         (dest / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         print(f"MANIFEST_VALIDATED {len(captures)} real native clips", flush=True)
     finally:
-        logcat.terminate()
+        if test.poll() is None:
+            test.terminate()
         for process in pending.values():
             if process.poll() is None:
                 process.terminate()
