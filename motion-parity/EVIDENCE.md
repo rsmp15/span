@@ -610,3 +610,62 @@ Cumulative before next report:81 fully-green scored-attempted native case pairs
 (72 partial,9 no reliable response),2 unmatched-profile endpoints,28 explicit
 failed-source diagnostics (13 measured partial,15 no reliable response).
 Zero certified frame parity.
+
+## Actual full-state source Toast comparison
+
+Exact `72313fa46270dd944127fff8736cbc5f5f3f6f88` run52020734286
+artifact17940581253 SHA `a9a2b29f009a55398e832485bb1c569450e62428e2ad82748ea3d8731c7e31c4`.
+All source and Kotlin state datasets native green. 6 measured partial
+(show, stack second/third, short return, first action, timer), 1 second action
+no reliable sustained response, 1 long separately declared actual duration
+UNMATCHED_NOT_SCORED. Actual timer onset-relative visual response settle
+source4092ms vs Kotlin4244ms, actual active sample gaps up to2258/2852ms;
+not exact timer duration or animation timing. Real timed-visible PNG and
+actual source/candidate callbacks independently verified.
+Cumulative **88 green-source/candidate matched attempts** (78 measured
+partial,10 no sustained),3 profile-mismatched state endpoints not scored;
+28 explicit failed-run diagnostics (13 measured partial,15 no reliable
+response). Zero certified frame parity.
+
+## Actual gesture travel check and genuine source action full-state recapture
+
+Flutter per-case actual gesture metadata b23ed6 run52016685709
+artifact17940721683 SHA `0625f572f5e7472facc24db694524e45aa223c48c2d5220105ad64c1f47cdb0f`
+verified all4 actual state/order and12/12 media hashes. Old Flutter Sort
+native actual vertical gesture travel460px, source380px at density2.625,
+30.48dp displacement mismatch despite nominal930ms. New exact comparator
+gate8d368085a34d030e84ef4e652e238a410ffd12da requires actual displacement
+vector agreement within4dp for declared drag profiles, in addition to
+duration, source/variant/raster/state and other gates. Old Flutter Deck/List
+actual duration mismatch and Sort actual travel mismatch cannot be temporally
+scored; actual state endpoint proof retained. New source-matched Flutter
+capture6d41ddb exact native input geometry/stepwise defined but achieved
+actual duration still matters. Genuine static review contact sheets now
+show at most6 deterministic unique pairs per ROI with actual raw PTS and
+visual-response relative labels, common display scale, no synthetic frames;
+numeric per-pair CSV remains complete.
+
+MIT action source initial exact26727dd run52016280110 artifact17938939828
+SHA `a979767d36c731fa327fe753c41072d200cf0f0995217301832898e77d5e3b07`
+actual8 state/24 media hashes completed. Like/Upvote not attempted because
+actual native Android accessibility appended the count to explicit label,
+`128, Like, 128` and `412, Upvote, 412` observed in genuine XML. No source
+product mutation or inferred gesture. Same exact verified native source APK
+recaptured using observed labels and native full1080×2400/8Mbps profile,
+exact `d7a0c0665f2b90c450f853c1707e35bc66a9cd4f` run52020943833
+artifact17941140056 SHA `63a8737431ec14a3c5c5e00c57f84b3bd3e89371958e324c532309a8ebfc5355`.
+All10 actual source states and30 media hashes independently verified,
+raw23/22/17/32/24/18/22/20/18/20. Real clipboard write/read verified in
+source actual callback. Actual Flutter matched full candidate da167398
+run52016783434 artifact17937894946 SHA
+`33e0b6ce2a5ab7e03d43a28cbe1d8627bdc8b286d077dcfde647cfc2d29f93c2`,
+all10 actual state/30 media hashes. Independent visible control color/
+state ROI comparisons queued, no timing parity assumption.
+
+Flutter distinct MIT source controls candidate exact6a21b5cd8b1f4ca085419741cdbd67ff294f18d8
+run52019350612 artifact17940286588 SHA
+`2dde54f5d3940c5bca639e71eb3f1cd8d62071efa7e44a297549551dd9c037bb`,
+all8 real state/24 media hashes, actual full1080×2400/8Mbps and genuine
+nominal400ms slider25→75→25, eight native PTS13/20/16/20/20/21/18/19.
+Actual source separate MIT native run0518dd pending, not HeroUI control
+source substitute.

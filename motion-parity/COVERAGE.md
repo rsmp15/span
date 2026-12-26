@@ -1,6 +1,6 @@
 # Native motion reference coverage (source-specific, not release certification)
 
-Snapshot: 2026-12-26 22:48 UTC. Full evidence ledger: [EVIDENCE.md](EVIDENCE.md).
+Snapshot: 2026-12-26 22:59 UTC. Full evidence ledger: [EVIDENCE.md](EVIDENCE.md).
 Public source revisions: HeroUI Native Apache-2.0 `13a45304e1996711ab0dc15f700d24d2027a5b6a`;
 beUI Native MIT `2398ef944a08417486b57e2882cb7d887a8b1c3e`. The separate
 source inventory exact d38bb4aa/run51999349931 artifact17931766639 indexed
@@ -35,8 +35,8 @@ scored as matched frame timings.
 | beUI SwipeableList | Actual unchanged source APK stepwise full swipe→Delete row green | Kotlin actual same source row geometry/state; original horizontal input profile mismatched, no frame score. Flutter independent candidate state recorded |
 | beUI SortableList | Actual source leading grip first→last green | Kotlin original/revised same-profile partial; revised actual endpoint label position within~1.14dp. Flutter candidate recorded, complete metadata recapture pending |
 | beUI Card | Actual source native selected green | Kotlin original/revised same-profile partial; revised actual static blue ring width exact, height within0.38dp. Flutter candidate recorded, metadata recapture pending |
-| beUI Button, Bookmark, Like, Follow, Lock, Mute, NotificationBell, Copy, Upvote | Actual exact pinned native source action fixture build/capture pending | Flutter actual full native 10 state/30 media hashes verified; source comparison not yet completed |
-| beUI Radio, Switch, RangeSlider, Tabs | Actual separate exact pinned native source 8 cases build pending | Flutter distinct source-backed candidate native run pending; not HeroUI same-name variants |
+| beUI Button, Bookmark, Like, Follow, Lock, Mute, NotificationBell, Copy, Upvote | Actual pinned native source unchanged APK recapture all10 full state green, raw full8Mbps. Real clipboard callback verified | Flutter matched full native 10 state/30 hashes; actual frame comparisons queued |
+| beUI Radio, Switch, RangeSlider, Tabs | Actual separate exact pinned native source 8 cases build pending | Flutter distinct actual native 8 state/24 hashes green, source actual native build pending; not HeroUI same-name variants |
 
 ## Capture quality and genuine UI checks
 
@@ -57,8 +57,8 @@ scored as matched frame timings.
   to their own exact commits/CI evidence. No protected Pro source/media.
 
 Latest cumulative comparison ledger before pending subsequent results:
-81 fully-green scored-attempted native case pairs (72 measured partial,
-9 no reliable sustained response); 2 explicit mismatched-profile endpoints
+88 fully-green scored-attempted native case pairs (78 measured partial,
+10 no reliable sustained response); 3 explicit mismatched-profile endpoints
 not temporally scored; 28 failed-source/failed-candidate diagnostic cases
 (13 measured partial,15 no reliable response). Counts repeat revisions and
 cases. **0 certified frame parity.**

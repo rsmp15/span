@@ -1,26 +1,32 @@
 {
   "comparisons": [
     {
-      "name": "flutter-beui-native-original-profile-baseline",
+      "name": "flutter-beui-actions-native-full",
       "clips": [
-        "motion-swipe-deck",
-        "motion-swipeable-list",
-        "motion-sortable-stack",
-        "motion-card"
+        "motion-button-activate",
+        "motion-bookmark-button-activate",
+        "motion-like-button-activate",
+        "motion-follow-button-activate",
+        "motion-lock-toggle-activate",
+        "motion-mute-toggle-activate",
+        "motion-notification-bell-activate",
+        "motion-notification-bell-clear",
+        "motion-copy-button-activate",
+        "motion-upvote-button-activate"
       ],
       "reference": {
-        "artifactId": 17939432646,
-        "runId": 52015589892,
-        "workflowHead": "8365fd51182f25262b9df4fa0c6f4ea31d9f19a9",
+        "artifactId": 17941140056,
+        "runId": 52020943833,
+        "workflowHead": "d7a0c0665f2b90c450f853c1707e35bc66a9cd4f",
         "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
-        "digest": "sha256:5012e61e0d418e9997d708d1ea37748bf78c18ba737533c1c6f586c224c03488"
+        "digest": "sha256:63a8737431ec14a3c5c5e00c57f84b3bd3e89371958e324c532309a8ebfc5355"
       },
       "candidate": {
-        "artifactId": 17940721683,
-        "runId": 52016685709,
-        "workflowHead": "b23ed6cab0fe506788d9faa1792f0b7a7cb63702",
-        "captureSourceCommit": "b23ed6cab0fe506788d9faa1792f0b7a7cb63702",
-        "digest": "sha256:0625f572f5e7472facc24db694524e45aa223c48c2d5220105ad64c1f47cdb0f"
+        "artifactId": 17937894946,
+        "runId": 52016783434,
+        "workflowHead": "da16739862d554fb05e1d299a3ea0ce53b8b8fe8",
+        "captureSourceCommit": "da16739862d554fb05e1d299a3ea0ce53b8b8fe8",
+        "digest": "sha256:33e0b6ce2a5ab7e03d43a28cbe1d8627bdc8b286d077dcfde647cfc2d29f93c2"
       }
     }
   ]
