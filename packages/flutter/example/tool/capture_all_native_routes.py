@@ -86,21 +86,55 @@ def go_back():
     # after each physical back; never assert a route from an assumed state.
     adb('shell','input','keyevent','KEYCODE_BACK')
     return current_gallery()
-def open_route(slug,home):
-    node=field(home);b=rect(node);prior=node.get('text') or ''
-    tap_bounds(b)
-    if prior:
-        adb('shell','input','keyevent','KEYCODE_MOVE_END')
-        adb('shell','input','keyevent',*(['KEYCODE_DEL']*len(prior)))
-    adb('shell','input','text',slug);time.sleep(.3)
-    search_xml=None
-    for _ in range(5):
+def await_editor_focus():
+    last=None
+    for _ in range(10):
         try:
-            r=get_xml()
-            if field(r).get('text')==slug:search_xml=r;break
+            r=get_xml();n=field(r);last=n.get('text')
+            if n.get('focused')=='true':
+                # The input connection may still be attaching after a Flutter
+                # focus event. Require the actual IME when present and allow
+                # one real frame/keyboard cycle before dispatching characters.
+                shown=keyboard_shown()
+                time.sleep(.5 if shown else .8)
+                r=get_xml();n=field(r)
+                if n.get('focused')=='true':return r,n
+        except (RuntimeError,ET.ParseError,subprocess.SubprocessError):pass
+        time.sleep(.25)
+    raise RuntimeError('Actual native editor focus not established; last='+str(last))
+def search_value(expected,attempts=5):
+    for _ in range(attempts):
+        try:
+            r=get_xml();n=field(r)
+            if n.get('text')==expected:return r
         except (RuntimeError,ET.ParseError,subprocess.SubprocessError):pass
         time.sleep(.3)
-    if search_xml is None:raise RuntimeError('Actual native search value not observed: '+slug)
+    return None
+def clear_search():
+    for _ in range(4):
+        r,n=await_editor_focus();actual=n.get('text') or ''
+        if not actual:return r
+        adb('shell','input','keyevent','KEYCODE_MOVE_END')
+        adb('shell','input','keyevent',*(['KEYCODE_DEL']*len(actual)))
+        r=search_value('',3)
+        if r is not None:return r
+    raise RuntimeError('Actual native editor could not be cleared')
+def open_route(slug,home):
+    node=field(home);b=rect(node);tap_bounds(b)
+    await_editor_focus()
+    search_xml=None
+    # Actual recorded diagnostic showed the first injected character can be
+    # lost when native input connection readiness lags. Dispatch the first
+    # letter only after verified focus, confirm it from the real editor, and
+    # retry actual clear/type if the keyboard drops a character.
+    for _ in range(3):
+        clear_search()
+        adb('shell','input','text',slug[0])
+        if search_value(slug[0],4) is None:continue
+        if len(slug)>1:adb('shell','input','text',slug[1:])
+        search_xml=search_value(slug,5)
+        if search_xml is not None:break
+    if search_xml is None:raise RuntimeError('Actual exact native search value not observed: '+slug)
     (OUT/(slug+'-search.xml')).write_text(search_xml)
     if keyboard_shown():adb('shell','input','keyevent','KEYCODE_BACK')
     title=route_title(slug);result=matching(title,3)
@@ -111,6 +145,7 @@ def open_route(slug,home):
         adb('shell','input','swipe',270,920,270,430,300);result=matching(title,3)
     if not result:raise RuntimeError('Actual native filtered list title absent: '+title)
     search,row=result
+    if field(search).get('text')!=slug:raise RuntimeError('Actual native search changed before route tap')
     (OUT/(slug+'-filtered.xml')).write_text(search)
     tap_bounds(row)
     route=None
@@ -139,7 +174,7 @@ def open_route(slug,home):
       'verifiedRendererTier':tier,'screenshot':frame,'routeXml':slug+'.xml','captureMethod':'Actual native display PNG after physical search and route navigation only; no component action or timing claim'}
 ids=json.loads(pathlib.Path('packages/flutter/example/tool/component-route-ids.json').read_text())
 assert len(ids)==len(set(ids))==133
-shard=int(os.environ['SPAN_ROUTE_SHARD']);selected=ids[shard::4]
+shard=int(os.environ['SPAN_ROUTE_SHARD']);selected=['accordion','alert','glass-search-bar'] if os.getenv('SPAN_ROUTE_PILOT')=='1' else ids[shard::4]
 adb('shell','cmd','uimode','night','no')
 known='com.google.android.apps.nexuslauncher'
 if 'package:'+known in adb('shell','pm','list','packages',known).splitlines():adb('shell','am','force-stop',known)
@@ -155,6 +190,7 @@ for slug in selected:
     except Exception as e:
         errors.append({'componentId':slug,'error':str(e)})
         print('Native route failed: '+slug+' '+str(e),flush=True);diagnostic(slug+'-failure')
+        if len(errors)>=2 and not entries:break
         try:home=restart()
         except Exception:break
     finally:
