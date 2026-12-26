@@ -10,3 +10,11 @@ Copyright remains with the respective upstream contributors.
 The Flutter implementation adapts the upstream component designs, styling
 tokens and behavior into Dart/Flutter, with modifications and limitations.
 Span is independent and is not an official or endorsed upstream package.
+
+Documentation layout reference:
+HeroUI React, heroui-inc/heroui, commit ce26c59bbf674e0c54ae48342c4068bc4c158d49
+https://github.com/heroui-inc/heroui/tree/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/components/components-index
+https://github.com/heroui-inc/heroui/tree/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/components/fumadocs/layouts/notebook
+Apache License, Version 2.0. Span independently implements the navigation,
+search, grouped tile grid and page outline layout in Flutter. No HeroUI logos,
+website imagery, product videos or Pro components are incorporated.
