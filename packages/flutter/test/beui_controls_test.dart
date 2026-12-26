@@ -15,7 +15,8 @@ void main(){
     final dot=find.byKey(const ValueKey('beui-radio-dot'));
     expect(dot,findsOneWidget);expect(tester.getSize(dot),const Size(8,8));
     final first=tester.getCenter(dot).dy;
-    await tester.tap(find.byKey(const ValueKey('radio-b')));await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('radio-b')));expect(changes,['b']);await tester.pump();
+    await tester.pump(); // post-layout source spring starts on the next frame
     await tester.pump(const Duration(milliseconds:80));
     final moving=tester.getCenter(dot).dy;
     expect(moving,greaterThan(first));expect(moving,lessThan(first+32));
@@ -31,13 +32,23 @@ void main(){
     final track=find.byKey(const ValueKey('beui-switch-track')),thumb=find.byKey(const ValueKey('beui-switch-thumb'));
     expect(tester.getSize(track),const Size(48,28));expect(tester.getSize(thumb),const Size(20,20));
     final first=tester.getCenter(thumb).dx;
-    final press=await tester.startGesture(tester.getCenter(track));await tester.pump(const Duration(milliseconds:180));
-    expect(tester.getSize(thumb).width,greaterThan(20));
-    await press.up();await tester.pumpAndSettle();
+    final press=await tester.startGesture(tester.getCenter(track));
+    try {
+      await tester.pump();await tester.pump(const Duration(milliseconds:180));
+      expect(tester.getSize(thumb).width,greaterThan(20));
+    } finally {await press.up();}
+    await tester.pumpAndSettle();
     expect(changes,[true]);expect(tester.getCenter(thumb).dx-first,closeTo(20,.6));
     await tester.pumpWidget(const MaterialApp(home:Scaffold(body:SpanBeUiSwitch(checked:true,onChanged:null,disabled:true,label:'Disabled'))));
     expect(tester.getSize(track),const Size(48,28));
     await tester.tap(track);await tester.pump(const Duration(milliseconds:450));await tester.pumpAndSettle();
+    expect(tester.takeException(),isNull);
+  });
+  testWidgets('unmount during native switch press does not use dead state',(tester) async{
+    await tester.pumpWidget(MaterialApp(home:Scaffold(body:SpanBeUiSwitch(checked:false,onChanged:(_){},label:'Held'))));
+    final press=await tester.startGesture(tester.getCenter(find.byKey(const ValueKey('beui-switch-track'))));
+    await tester.pump();await tester.pump(const Duration(milliseconds:80));
+    await tester.pumpWidget(const SizedBox.shrink());await press.cancel();
     expect(tester.takeException(),isNull);
   });
   test('range slider terminal max participates in uneven steps', (){

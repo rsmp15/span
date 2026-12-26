@@ -57,8 +57,11 @@ class _SpanBeUiRadioGroupState extends State<SpanBeUiRadioGroup> with TickerProv
   final _presses=<String,SpanSourceSpring>{};
   late final _x=_spring(this,0,360,32,.6),_y=_spring(this,0,360,32,.6),_dot=_spring(this,1,500,30,.6);
   String? _pressed;
-  bool _visible=false,_measureQueued=false;
-  bool get _animate=>!widget.disableAnimation&&!MediaQuery.disableAnimationsOf(context);
+  bool _visible=false,_measureQueued=false,_active=true,_reduced=false;
+  bool get _animate=>!widget.disableAnimation&&!_reduced;
+  @override void didChangeDependencies(){super.didChangeDependencies();_reduced=MediaQuery.disableAnimationsOf(context);}
+  @override void deactivate(){_active=false;super.deactivate();}
+  @override void activate(){super.activate();_active=true;_release();}
   @override void initState(){super.initState();_sync();}
   @override void didUpdateWidget(covariant SpanBeUiRadioGroup old){super.didUpdateWidget(old);_sync();}
   void _sync(){
@@ -82,7 +85,7 @@ class _SpanBeUiRadioGroupState extends State<SpanBeUiRadioGroup> with TickerProv
     _measureQueued=true;
     WidgetsBinding.instance.addPostFrameCallback((_){
       _measureQueued=false;
-      if(!mounted)return;
+      if(!mounted||!_active)return;
       final box=_rect(_rings[widget.value]);
       if(box==null){if(_visible)setState(()=>_visible=false);return;}
       final left=box.left+6,top=box.top+6;
@@ -105,12 +108,13 @@ class _SpanBeUiRadioGroupState extends State<SpanBeUiRadioGroup> with TickerProv
     return best;
   }
   void _down(Offset position){
-    if(!_animate)return;
+    if(!_active||!_animate)return;
     final item=_at(position);if(item==null)return;
     _pressed=item.value;_target(_presses[item.value]!, .92,_animate);
     if(widget.value==item.value)_target(_dot,.92,_animate);
   }
   void _release(){
+    if(!_active)return;
     final previous=_pressed;_pressed=null;
     if(previous!=null&&_presses.containsKey(previous))_target(_presses[previous]!,1,_animate);
     _target(_dot,1,_animate);
@@ -152,17 +156,18 @@ class _SpanBeUiRadioGroupState extends State<SpanBeUiRadioGroup> with TickerProv
     final group=widget.horizontal?Wrap(spacing:12,runSpacing:12,children:rows):
       Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,
         children:[for(var i=0;i<rows.length;i++)...[if(i>0)const SizedBox(height:12),rows[i]]]);
-    return GestureDetector(excludeFromSemantics:true,behavior:HitTestBehavior.translucent,
-      onTapDown:(e)=>_down(e.localPosition),onTapCancel:_release,onTapUp:(e){final item=_at(e.localPosition);_release();if(item!=null)_choose(item);},
+    return Listener(behavior:HitTestBehavior.translucent,onPointerDown:(e)=>_down(e.localPosition),
+      onPointerUp:(_)=>_release(),onPointerCancel:(_)=>_release(),child:GestureDetector(excludeFromSemantics:true,behavior:HitTestBehavior.translucent,
+      onTapCancel:_release,onTapUp:(e){if(!_active)return;final item=_at(e.localPosition);_release();if(item!=null)_choose(item);},
       child:Stack(key:_root,clipBehavior:Clip.none,children:[
         group,
         if(_visible)AnimatedBuilder(animation:Listenable.merge([_x,_y,_dot]),builder:(context,_)=>Positioned(
           key:const ValueKey('beui-radio-dot'),left:_x.position,top:_y.position,
           child:IgnorePointer(child:ExcludeSemantics(child:Transform.scale(scale:_dot.position,
             child:const SizedBox(width:8,height:8,child:DecoratedBox(decoration:BoxDecoration(color:_primary,shape:BoxShape.circle)))))))),
-      ]));
+      ])));
   }
-  @override void dispose(){for(final spring in _presses.values){spring.dispose();}_x.dispose();_y.dispose();_dot.dispose();super.dispose();}
+  @override void dispose(){_active=false;for(final spring in _presses.values){spring.dispose();}_x.dispose();_y.dispose();_dot.dispose();super.dispose();}
 }
 
 enum SpanBeUiSwitchSize { sm, md }
@@ -184,21 +189,24 @@ class _SpanBeUiSwitchState extends State<SpanBeUiSwitch> with TickerProviderStat
   late final _shake=AnimationController(vsync:this,duration:const Duration(milliseconds:800));
   late final _shakeValue=TweenSequence<double>([
     TweenSequenceItem(tween:ConstantTween<double>(0),weight:200),
-    TweenSequenceItem(tween:Tween<double>(begin:0,end:-2),weight:150),
-    TweenSequenceItem(tween:Tween<double>(begin:-2,end:2),weight:150),
-    TweenSequenceItem(tween:Tween<double>(begin:2,end:-1),weight:150),
-    TweenSequenceItem(tween:Tween<double>(begin:-1,end:0),weight:150),
+    TweenSequenceItem(tween:Tween<double>(begin:0,end:-2).chain(CurveTween(curve:_sourceTiming)),weight:150),
+    TweenSequenceItem(tween:Tween<double>(begin:-2,end:2).chain(CurveTween(curve:_sourceTiming)),weight:150),
+    TweenSequenceItem(tween:Tween<double>(begin:2,end:-1).chain(CurveTween(curve:_sourceTiming)),weight:150),
+    TweenSequenceItem(tween:Tween<double>(begin:-1,end:0).chain(CurveTween(curve:_sourceTiming)),weight:150),
   ]).animate(_shake);
-  bool get _animate=>!widget.disableAnimation&&!MediaQuery.disableAnimationsOf(context);
+  bool _active=true,_reduced=false;
+  bool get _animate=>!widget.disableAnimation&&!_reduced;
   bool get _enabled=>!widget.disabled&&widget.onChanged!=null;
+  @override void deactivate(){_active=false;super.deactivate();}
+  @override void activate(){super.activate();_active=true;_up();}
   @override void didUpdateWidget(covariant SpanBeUiSwitch old){super.didUpdateWidget(old);_target(_travel,widget.checked?1:0,_animate);if(!_enabled)_target(_press,0,false);}
-  @override void didChangeDependencies(){super.didChangeDependencies();if(!_animate){_target(_travel,widget.checked?1:0,false);_target(_press,0,false);_shake.reset();}}
+  @override void didChangeDependencies(){super.didChangeDependencies();_reduced=MediaQuery.disableAnimationsOf(context);if(!_animate){_target(_travel,widget.checked?1:0,false);_target(_press,0,false);_shake.reset();}}
   void _down(){
-    if(!_animate)return;
+    if(!_active||!_animate)return;
     if(!_enabled){_shake.forward(from:0);}else{_target(_press,1,true);}
   }
-  void _up()=>_target(_press,0,_animate);
-  void _toggle(){if(_enabled)widget.onChanged?.call(!widget.checked);}
+  void _up(){if(_active)_target(_press,0,_animate);}
+  void _toggle(){if(_active&&_enabled)widget.onChanged?.call(!widget.checked);}
   @override Widget build(BuildContext context){
     final small=widget.size==SpanBeUiSwitchSize.sm;
     final width=small?40.0:48.0,height=small?24.0:28.0,pad=small?3.0:4.0,thumb=small?18.0:20.0,stretch=small?3.0:4.0;
@@ -222,12 +230,13 @@ class _SpanBeUiSwitchState extends State<SpanBeUiSwitch> with TickerProviderStat
       child:FocusableActionDetector(enabled:_enabled,
         shortcuts:const {SingleActivator(LogicalKeyboardKey.enter):ActivateIntent(),SingleActivator(LogicalKeyboardKey.space):ActivateIntent()},
         actions:{ActivateIntent:CallbackAction<ActivateIntent>(onInvoke:(_){_toggle();return null;})},
-        child:GestureDetector(excludeFromSemantics:true,behavior:HitTestBehavior.opaque,onTapDown:(_)=>_down(),onTapUp:(_)=>_up(),onTapCancel:_up,onTap:_toggle,
+        child:Listener(behavior:HitTestBehavior.opaque,onPointerDown:(_)=>_down(),onPointerUp:(_)=>_up(),onPointerCancel:(_)=>_up(),
+          child:GestureDetector(excludeFromSemantics:true,behavior:HitTestBehavior.opaque,onTapCancel:_up,onTap:_toggle,
           child:Opacity(opacity:widget.disabled ? .6 : 1,child:ConstrainedBox(constraints:const BoxConstraints(minHeight:48),
             child:Row(mainAxisSize:MainAxisSize.min,children:[control,
-              if(widget.label!=null)...[const SizedBox(width:12),Flexible(child:ExcludeSemantics(child:Text(widget.label!,style:TextStyle(fontSize:14,color:_fg(context)))))]]))))));
+              if(widget.label!=null)...[const SizedBox(width:12),Flexible(child:ExcludeSemantics(child:Text(widget.label!,style:TextStyle(fontSize:14,color:_fg(context)))))]])))))));
   }
-  @override void dispose(){_travel.dispose();_press.dispose();_shake.dispose();super.dispose();}
+  @override void dispose(){_active=false;_travel.dispose();_press.dispose();_shake.dispose();super.dispose();}
 }
 
 /// Source six-decimal nearest step, including an uneven terminal max.
@@ -269,21 +278,24 @@ class _SpanBeUiRangeSliderState extends State<SpanBeUiRangeSlider> with TickerPr
   double _fraction(double value)=>_hi>_lo?(value-_lo)/(_hi-_lo):0;
   late double _reported=_current;
   late final _position=_spring(this,_fraction(_current),700,50,.5),_stretch=_spring(this,1,500,14,.7);
-  bool get _animate=>!widget.disableAnimation&&!MediaQuery.disableAnimationsOf(context);
+  bool _active=true,_reduced=false;
+  bool get _animate=>!widget.disableAnimation&&!_reduced;
   bool get _enabled=>!widget.disabled&&widget.onChanged!=null;
+  @override void deactivate(){_active=false;super.deactivate();}
+  @override void activate(){super.activate();_active=true;_grab(false);}
   @override void didUpdateWidget(covariant SpanBeUiRangeSlider old){super.didUpdateWidget(old);
     if(widget.value!=old.value||widget.min!=old.min||widget.max!=old.max){_reported=_current;_target(_position,_fraction(_current),_animate);}
   }
-  @override void didChangeDependencies(){super.didChangeDependencies();if(!_animate){_target(_position,_fraction(_current),false);_target(_stretch,1,false);}}
-  void _grab(bool active){if(_enabled)_target(_stretch,active&&_animate?1.35:1,_animate);}
+  @override void didChangeDependencies(){super.didChangeDependencies();_reduced=MediaQuery.disableAnimationsOf(context);if(!_animate){_target(_position,_fraction(_current),false);_target(_stretch,1,false);}}
+  void _grab(bool active){if(_active&&_enabled)_target(_stretch,active&&_animate?1.35:1,_animate);}
   void _commit(double value){
-    if(!_enabled)return;
+    if(!_active||!_enabled)return;
     final next=spanBeUiSnapSliderValue(value,_lo,_hi,_step);
     if(next==_reported)return;
     _reported=next;_target(_position,_fraction(next),_animate);widget.onChanged?.call(next);
   }
   void _move(double x,double width){if(width>20)_commit(_lo+_unit((x-10)/(width-20))*(_hi-_lo));}
-  void _complete(){_grab(false);if(_enabled)widget.onSlidingComplete?.call(_reported);}
+  void _complete(){if(!_active)return;_grab(false);if(_enabled)widget.onSlidingComplete?.call(_reported);}
   String _format(double value)=>widget.formatValue?.call(value)??(value==value.roundToDouble()?value.toInt().toString():value.toString());
   @override Widget build(BuildContext context){
     final count=double.parse(((_hi-_lo)/_step).toStringAsFixed(6)).floor();
@@ -317,7 +329,7 @@ class _SpanBeUiRangeSliderState extends State<SpanBeUiRangeSlider> with TickerPr
             )));
         })));
   }
-  @override void dispose(){_position.dispose();_stretch.dispose();super.dispose();}
+  @override void dispose(){_active=false;_position.dispose();_stretch.dispose();super.dispose();}
 }
 
 class _RangePaint extends CustomPainter{
