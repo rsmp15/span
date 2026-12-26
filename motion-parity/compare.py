@@ -52,7 +52,7 @@ def load_clip(meta_path):
     unique=pts[keep]
     return meta,unique-unique[0],[f for f,k in zip(frames,keep) if k]
 
-def process(pts,frames,regions,side):
+def process(pts,frames,regions,side,tracking_frame=None):
     h,w=frames[0].shape[:2]
     result={}
     for name,config in regions.items():
@@ -62,6 +62,15 @@ def process(pts,frames,regions,side):
         if xb<=xa or yb<=ya: raise ValueError('empty ROI')
         baseline=frames[0][ya:yb,xa:xb].astype(np.float32)
         targets=config.get('target'); bg=config.get('background')
+        tracker=None
+        if config.get('trackingTemplate') and tracking_frame is not None:
+            tx,ty,tw,th=config[side+'Template']
+            ah,aw=tracking_frame.shape[:2]
+            template=tracking_frame[round(ty*ah):round((ty+th)*ah),round(tx*aw):round((tx+tw)*aw)]
+            if template.size:
+                gray=cv2.cvtColor(template,cv2.COLOR_RGB2GRAY)
+                if gray.shape[0]<=yb-ya and gray.shape[1]<=xb-xa and gray.std()>3:
+                    tracker=gray
         templates=[]
         if config.get('rotationTemplate'):
             ink=np.clip((255-baseline.mean(axis=2))/255,0,1).astype(np.float32)
@@ -91,6 +100,7 @@ def process(pts,frames,regions,side):
                     elif color_class=='green':hue=(green-red>12)&(green-blue>12)
                     elif color_class=='blue':hue=(blue-red>18)&(blue-green>8)
                     elif color_class=='white':hue=(red>247)&(green>247)&(blue>247)
+                    elif color_class=='red':hue=(red-green>24)&(red-blue>24)
                     else:raise ValueError(f'Unknown marker color class {color_class}')
                     alpha=np.where(hue,alpha,0)
                     count,labels,stats,_=cv2.connectedComponentsWithStats((alpha>.12).astype(np.uint8),connectivity=8)
@@ -105,6 +115,18 @@ def process(pts,frames,regions,side):
                            centerY=float(ys.mean()/region.shape[0]) if len(xs) else None,
                            width=float((xs.max()-xs.min()+1)/region.shape[1]) if len(xs) else None,
                            height=float((ys.max()-ys.min()+1)/region.shape[0]) if len(xs) else None)
+            if config.get('trackingTemplate'):
+                tx=ty=confidence=None
+                if tracker is not None:
+                    region_gray=cv2.cvtColor(region.astype(np.uint8),cv2.COLOR_RGB2GRAY)
+                    response=cv2.matchTemplate(region_gray,tracker,cv2.TM_CCOEFF_NORMED)
+                    _,confidence,_,loc=cv2.minMaxLoc(response)
+                    # The template is actual native before-screenshot glyph
+                    # ink; uncertain/occluded matches are explicitly unknown.
+                    if confidence>=.75:
+                        tx=(loc[0]+tracker.shape[1]/2)/region.shape[1]
+                        ty=(loc[1]+tracker.shape[0]/2)/region.shape[0]
+                row.update(trackedCenterX=tx,trackedCenterY=ty,trackerConfidence=confidence)
             if config.get('rotationTemplate'):
                 angle=confidence=None
                 if templates:

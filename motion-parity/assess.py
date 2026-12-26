@@ -7,11 +7,13 @@ distinct real frames sufficiently close in time; never synthesize missing frames
 """
 import argparse
 import csv
+import hashlib
 import json
 import pathlib
 import re
 
 import numpy as np
+import cv2
 from compare import FIELDS, load_clip, onset, process, sample_stats, settle_proxy
 
 P=pathlib.Path
@@ -48,6 +50,9 @@ def logical_markers(rows,meta,roi):
     x,y,w,h=roi
     sx=meta["widthPx"]/d;sy=meta["heightPx"]/d
     for row in rows:
+        if "trackedCenterX" in row:
+            row["logicalTrackedCenterX"]=None if row["trackedCenterX"] is None else (x+row["trackedCenterX"]*w)*sx
+            row["logicalTrackedCenterY"]=None if row["trackedCenterY"] is None else (y+row["trackedCenterY"]*h)*sy
         if "markerMass" not in row:continue
         row["logicalPaintedMarkerArea"]=row["markerMass"]*w*h*sx*sy
         for key,value in (("logicalMarkerWidth",None if row["width"] is None else row["width"]*w*sx),
@@ -102,7 +107,7 @@ def timeline(features):
 def state_evidence(rows, feature, transition):
     # Visual endpoint evidence derived from actual marker pixels, not a
     # fabricated state bit. Compression/projection can affect this proxy.
-    if feature not in ("content","checkbox"):return None
+    if feature not in ("content","checkbox","cardSelectionOutline"):return None
     f=rows[0].get("markerMass");l=rows[-1].get("markerMass")
     if f is None or l is None:return None
     positive=transition in ("expand","select")
@@ -162,7 +167,7 @@ def errors(rr,cr,pairs):
         if not vals:continue
         # Engineering target only; no aggregate pixel-equivalence claim.
         tol=10.0 if key=="rotationDegreesCCW" else .1 if key=="opacityProxy" else .05
-        if key.startswith("logicalMarker"):tol=2.0
+        if key.startswith("logicalMarker") or key.startswith("logicalTracked"):tol=2.0
         if key=="logicalPaintedMarkerArea":
             tol=max(4.,.1*max(r.get(key,0) or 0 for r in rr))
         result[key]={"n":len(vals),"mae":float(np.mean(vals)),"max":float(max(vals)),
@@ -243,6 +248,15 @@ def direct_clock_compare(rm,cm,rr,cr,out):
         result["features"][k]={"metrics":metrics}
     return result
 
+def tracking_before_frame(path,meta):
+    if not meta.get("before"):return None
+    p=P(path).parent/meta["before"]
+    raw=p.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=meta.get("beforeSha256"):raise ValueError("Actual tracker baseline screenshot hash mismatch")
+    img=cv2.imdecode(np.frombuffer(raw,np.uint8),cv2.IMREAD_COLOR)
+    if img is None or img.shape[:2]!=(meta["heightPx"],meta["widthPx"]):return None
+    return cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--reference",required=True);p.add_argument("--candidate",required=True)
@@ -261,10 +275,13 @@ def main():
             "referenceOnlyRegions":config.get("referenceOnlyRegions",[]),"candidateOnlyRegions":config.get("candidateOnlyRegions",[])}
     if rm.get("fixture")=="motion-reference-v1-cadence" and not (rm.get("captureCadenceMarker") and cm.get("captureCadenceMarker")):
         report["metadataMismatch"].append("captureCadenceMarker")
-    if rm.get("fixture") in ("motion-reference-v2","beui-motion-reference-v1","motion-popup-source-v1"):
+    if rm.get("fixture") in ("motion-reference-v2","beui-motion-reference-v1","motion-popup-source-v1","beui-gesture-reference-v1"):
         for key in ("assertedBefore","assertedAfter"):
             if key not in rm or key not in cm or rm[key]!=cm[key]:
                 report["metadataMismatch"].append(key)
+    if rm.get("fixture")=="beui-gesture-reference-v1" and rm.get("componentId")=="motion-sortable-stack":
+        ro=rm.get("actualFinalRowOrder");co=cm.get("actualFinalRowOrder") or cm.get("actualAfterOrder")
+        if not ro or ro!=co:report["metadataMismatch"].append("actualFinalNativeRowOrder")
     if not report["metadataMismatch"]:
         rg,cg=geometry(rm),geometry(cm)
         report["gestureGeometryLogical"]={"reference":rg,"candidate":cg}
@@ -274,7 +291,10 @@ def main():
             report["gestureGeometryLogical"]["within4PointSizeTolerance"]=all(ge[k]<=GEOMETRY_TOLERANCE for k in ("width","height"))
         report["referenceCadenceWitness"]=cadence_evidence(rm,rt,rf,config["features"],"reference")
         report["candidateCadenceWitness"]=cadence_evidence(cm,ct,cf,config["features"],"candidate")
-        rr=process(rt,rf,config["features"],"reference");cr=process(ct,cf,config["features"],"candidate")
+        has_tracker=any(f.get("trackingTemplate") for f in config["features"].values())
+        rtrack=tracking_before_frame(a.reference,rm) if has_tracker else None
+        ctrack=tracking_before_frame(a.candidate,cm) if has_tracker else None
+        rr=process(rt,rf,config["features"],"reference",rtrack);cr=process(ct,cf,config["features"],"candidate",ctrack)
         del rf,cf
         for k,config_feature in config["features"].items():
             logical_markers(rr[k],rm,config_feature["reference"])

@@ -82,7 +82,10 @@ def main():
             dest=out/name/clip;dest.mkdir(parents=True,exist_ok=True)
             regions=dest/"regions.json"
             fixture=json.loads(r.read_text())["fixture"]
-            calibration="motion-parity/calibrate.py" if fixture.startswith("motion-reference-v1") else ("motion-parity/calibrate_popup.py" if fixture=="motion-popup-source-v1" else "motion-parity/calibrate_v2.py")
+            if fixture.startswith("motion-reference-v1"):calibration="motion-parity/calibrate.py"
+            elif fixture=="motion-popup-source-v1":calibration="motion-parity/calibrate_popup.py"
+            elif fixture=="beui-gesture-reference-v1":calibration="motion-parity/calibrate_beui_gestures.py"
+            else:calibration="motion-parity/calibrate_v2.py"
             run(sys.executable,calibration,"--reference",r,"--candidate",c,"--out",regions)
             run(sys.executable,"motion-parity/assess.py","--reference",r,"--candidate",c,
                 "--regions",regions,"--out",dest)
