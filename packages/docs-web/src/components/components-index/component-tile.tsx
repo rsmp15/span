@@ -58,7 +58,11 @@ export function ComponentTile({item,entry}: {item: CatalogItem;entry?:NativeVide
         stageClassName="h-[300px]"
       >
         {useNative&&entry&&media ? <>
-          {visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="absolute inset-0 block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}
+          <div className="native-thumbnail-stage" data-device-platform={entry.device.platform}>
+            <div className="native-thumbnail-phone" style={{aspectRatio:media.width+"/"+media.height}}>
+              {visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}
+            </div>
+          </div>
           <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} native recording{animate?" · animated":""}</span>
         </> : <>
         <img

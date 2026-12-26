@@ -95,7 +95,8 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     }
   }
   return <div className="native-recording">
-    <div ref={stage} className="native-phone-frame" style={{aspectRatio:entry.width+"/"+entry.height}}>
+    <div ref={stage} className="native-landscape-stage" data-device-platform={entry.device.platform}>
+      <div className="native-phone-frame" style={{aspectRatio:entry.width+"/"+entry.height}}>
       <video
         ref={video}
         aria-label={playerLabel}
@@ -114,6 +115,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
         onEnded={()=>{setPlaying(false);if(reduced)setManualPaused(true);}}
       />
       {!hasEntered&&<div className="native-video-wait" role="status">Recording loads when visible</div>}
+      </div>
     </div>
     <div className="native-video-control-row">
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" onClick={toggle} disabled={!hasEntered}>{playing?"Pause recording":"Play recording"}</button>
