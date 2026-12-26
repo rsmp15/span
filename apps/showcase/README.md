@@ -1,0 +1,4 @@
+# Span Expo showcase host
+Built from the actual Apache-2.0 HeroUI Native OSS example at 13a45304e1996711ab0dc15f700d24d2027a5b6a, with its Home, Themes, Showcase, component routes, navigation, source variants, settings, and original React Native behaviors retained. The build's deterministic source assembly only changes Span identity, removes upstream OTA/store checks and remote artwork, and adds source-backed Flutter/Kotlin/Swift tabs. The live Flutter engine and Jetpack Compose surfaces run their original family examples; SwiftUI is represented by real iOS recording or source only. No EAS, Play Store publish, remote account, or PC builds. Family-level native visual/behavior parity is not claimed.
+
+Run the branch Android showcase cloud workflow. It produces a standalone debug-signed release APK plus exact assembled source and device evidence. Original upstream Apache and Span motion MIT notices are retained.
