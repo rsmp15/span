@@ -5,11 +5,12 @@ homepage:
 
 environment:
   sdk: ^3.13.0
-  flutter: ">=1.17.0"
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  fluid_glass: 0.6.1
 
 dev_dependencies:
   flutter_test:

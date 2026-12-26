@@ -1,0 +1,86 @@
+name: Span Flutter All Native Glass Interaction
+on:
+  push:
+    branches: [codex/span-flutter-glass-native-all]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: span-flutter-glass-all-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  widget:
+    name: Analyze and verify fallback/controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Analyze package and tests
+        working-directory: packages/flutter
+        run: |
+          flutter pub get
+          flutter analyze lib test --no-fatal-infos
+          flutter test --reporter expanded
+      - name: Analyze and test full gallery
+        working-directory: packages/flutter/example
+        run: |
+          flutter pub get
+          flutter analyze lib test integration_test --no-fatal-infos
+          flutter test --reporter expanded
+  capture:
+    name: Real Android ${{ matrix.profile }} interaction for all 12 glass families
+    needs: widget
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [plain, optical]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Enable KVM and install FFmpeg
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Build full native glass showcase
+        working-directory: packages/flutter/example
+        run: |
+          flutter pub get
+          flutter build apk --debug --target lib/glass_capture_main.dart --dart-define=SPAN_GLASS_CAPTURE_LIQUID=${{ matrix.profile == 'optical' }} --dart-define=SPAN_GLASS_CAPTURE_PLAIN=${{ matrix.profile == 'plain' }}
+          cp build/app/outputs/flutter-apk/app-debug.apk "${{ runner.temp }}/span-glass-capture.apk"
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          script: |
+            mkdir -p "${{ runner.temp }}/span-glass"
+            adb shell wm size 540x1200
+            adb shell wm density 210
+            adb shell wm size > "${{ runner.temp }}/span-glass/native-device-profile.txt"
+            adb shell wm density >> "${{ runner.temp }}/span-glass/native-device-profile.txt"
+            adb install -r "${{ runner.temp }}/span-glass-capture.apk"
+            SPAN_GLASS_OUT="${{ runner.temp }}/span-glass" SPAN_GLASS_PROFILE="${{ matrix.profile }}" python3 -u packages/flutter/example/tool/capture_glass_all.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-flutter-liquid-glass-${{ matrix.profile }}
+          path: ${{ runner.temp }}/span-glass
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

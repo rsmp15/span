@@ -1,0 +1,107 @@
+[
+  {
+    "id": "autocomplete",
+    "widget": "SpanAutocomplete",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "combo-box",
+    "widget": "SpanComboBox",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "morph-tabs",
+    "widget": "SpanMorphTabs",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "number-stepper",
+    "widget": "SpanNumberStepper",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "progress-bar",
+    "widget": "SpanProgressBar",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "progress-circle",
+    "widget": "SpanProgressCircle",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "date-picker",
+    "widget": "SpanDatePicker",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "flip-card",
+    "widget": "SpanFlipCard",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "timeline",
+    "widget": "SpanTimeline",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "model-selector",
+    "widget": "SpanModelSelector",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "chat-attachment",
+    "widget": "SpanChatAttachment",
+    "source": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "motion-parallax-carousel",
+    "widget": "SpanParallaxCarousel",
+    "source": "lib/src/advanced_motion.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "motion-stack-carousel",
+    "widget": "SpanStackCarousel",
+    "source": "lib/src/advanced_motion.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "motion-swipe-actions",
+    "widget": "SpanSwipeActions",
+    "source": "lib/src/advanced_motion.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "motion-draggable-card",
+    "widget": "SpanDraggableCard",
+    "source": "lib/src/advanced_motion.dart",
+    "example": "example/lib/advanced_demo.dart",
+    "license": "Apache-2.0"
+  }
+]

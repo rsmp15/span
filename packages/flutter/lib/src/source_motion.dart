@@ -24,6 +24,11 @@ class SpanSourceSpring extends ChangeNotifier {
   void animateTo(double value) {
     if (active && target == value) return;
     _ticker.stop();
+    // Pinned Reanimated clips inherited velocity that points away from the
+    // next target; retain momentum only when it already assists the change.
+    if ((value > position && velocity < 0) || (value < position && velocity > 0)) {
+      velocity = 0;
+    }
     target = value;
     final displacement = position - target;
     // Source computes initial energy with configured default velocity (zero).
