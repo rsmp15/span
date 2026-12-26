@@ -161,11 +161,23 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
  override fun onHostDestroy(){previousKey="";release()}
 }
 @Composable private fun SpanComposePreview(id:String,dark:Boolean,usage:String){
- SpanTheme(dark){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){when {
-  hasFocusedVariant(id,usage)->FocusedSpanExample(id,usage)
-  id in glassComponentIds->GlassExample(id)
-  id in advancedComponentIds->AdvancedExample(id)
-  id in motionComponentIds->MotionTheme(dark){MotionExample(id.removePrefix("motion-"))}
-  id in componentIds->ComponentExample(id)
- }}}}
+ SpanTheme(dark){
+  // Match the native catalog's full viewport scroll layout: keep the Android
+  // ComposeView's gesture surface stable across expansion and collapse. Center
+  // short examples *within* the viewport, rather than recentering an intrinsic
+  // wrapped scroll child whose bounds move whenever an accordion changes size.
+  BoxWithConstraints(Modifier.fillMaxSize()){
+   val viewport=maxHeight
+   Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min=viewport).padding(18.dp),
+    verticalArrangement=Arrangement.spacedBy(15.dp,Alignment.CenterVertically)){
+    when {
+     hasFocusedVariant(id,usage)->FocusedSpanExample(id,usage)
+     id in glassComponentIds->GlassExample(id)
+     id in advancedComponentIds->AdvancedExample(id)
+     id in motionComponentIds->MotionTheme(dark){MotionExample(id.removePrefix("motion-"))}
+     id in componentIds->ComponentExample(id)
+    }
+   }
+  }
+ }
 }

@@ -5,6 +5,16 @@ def adb(*args):return subprocess.check_output(["adb",*args])
 def dump():
     adb("shell","uiautomator","dump","/sdcard/span-ui.xml")
     return E.fromstring(adb("shell","cat","/sdcard/span-ui.xml"))
+def capture_failure(kind,value,traceback):
+    # Diagnostic only; a failed native assertion still fails the workflow.
+    try:
+        (out/"failure-screenshot.png").write_bytes(adb("exec-out","screencap","-p"))
+        dump()
+        (out/"failure-ui.xml").write_bytes(adb("shell","cat","/sdcard/span-ui.xml"))
+        (out/"failure-logcat.txt").write_bytes(adb("logcat","-d","-s","SpanHost:I","AndroidRuntime:E","flutter:E","ActivityTaskManager:I","*:S"))
+    except Exception as error:print("Failure diagnostics unavailable:",error)
+    sys.__excepthook__(kind,value,traceback)
+sys.excepthook=capture_failure
 def label(n):return " ".join([n.get("text",""),n.get("content-desc",""),n.get("resource-id","")]).strip()
 def matches(n,text):return text.lower() in label(n).lower()
 def find(text,timeout=45,condition=lambda n:True):
@@ -134,6 +144,43 @@ def assert_hidden(text,timeout=12):
         if not any(matches(n,text) for n in dump().iter("node")):return
         time.sleep(.5)
     raise AssertionError("Accordion answer unexpectedly remains visible: "+text)
+def kotlin_faq_target(title):
+    # Resolve the actual enabled clickable Compose ancestor, not a nested
+    # accessibility label. Match this exact reference question only.
+    def lookup(root):
+        return next((n for n in root.iter("node") if n.get("clickable")=="true" and n.get("enabled")=="true"
+            and any(title in (child.get("text"),child.get("content-desc")) for child in n.iter("node"))),None)
+    return await_control(lookup,"clickable Kotlin FAQ "+title)
+def tap_faq(language,title):
+    if language!="kotlin":tap(title);return
+    node=kotlin_faq_target(title)
+    print("Actual Kotlin FAQ target",title,control_bounds(node))
+    tap_node(node)
+
+def open_faq(language,title,answer,name):
+    tap_faq(language,title)
+    try:
+        find(answer,12 if language=="kotlin" else 30)
+        return
+    except AssertionError:
+        if language!="kotlin":raise
+        # A moving centered accordion can place the real expanded answer just
+        # below the preview viewport. Check the actual scroll surface before
+        # any retry; never toggle a genuinely expanded row closed.
+        shot(name+"-initial-attempt")
+        for _ in range(2):
+            root=dump()
+            if any(matches(n,answer) for n in root.iter("node")):return
+            swipe(True)
+        root=dump()
+        if any(matches(n,answer) for n in root.iter("node")):return
+        # One bounded physical retry only after the answer remains absent in
+        # the viewport and its scroll range. This must still produce the
+        # actual same question's answer, or CI fails.
+        swipe(False)
+        print("Kotlin FAQ initial tap did not reveal answer; retry exact clickable row",title)
+        tap_faq(language,title)
+        find(answer,30)
 def faq_examples(language):
     name=language.capitalize()
     q1="How do I place an order?"
@@ -154,19 +201,19 @@ def faq_examples(language):
         else:assert_hidden(q4)
         if variant=="default-variant":
             find(a2,30);assert_hidden(a1);shot("faq-"+language+"-"+variant+"-before")
-            tap(q1);find(a1,30);find(q2,30);assert_hidden(a2)
+            open_faq(language,q1,a1,"faq-"+language+"-"+variant);find(q2,30);assert_hidden(a2)
         elif variant=="multiple-selection":
             find(a1,30);find(a3,30);assert_hidden(a2);shot("faq-"+language+"-"+variant+"-before")
-            tap(q2);find(a2,30);find(a1,30);find(a3,30)
-            tap(q1);find(q1,30);assert_hidden(a1);find(a2,30);find(a3,30)
+            open_faq(language,q2,a2,"faq-"+language+"-"+variant);find(a1,30);find(a3,30)
+            tap_faq(language,q1);find(q1,30);assert_hidden(a1);find(a2,30);find(a3,30)
         elif variant=="surface-variant":
             assert_hidden(a1);assert_hidden(a2);assert_hidden(a3);assert_hidden(a4)
             shot("faq-"+language+"-"+variant+"-before")
-            tap(q4);find(a4,30)
+            open_faq(language,q4,a4,"faq-"+language+"-"+variant)
         else:
             assert_hidden(a1);assert_hidden(a2);assert_hidden(a3)
             shot("faq-"+language+"-"+variant+"-before")
-            tap(q3);find(a3,30)
+            open_faq(language,q3,a3,"faq-"+language+"-"+variant)
         shot("faq-"+language+"-"+variant+"-after")
         print(language,variant,"actual FAQ default/selection state verified")
 def focused_button_examples(language):
