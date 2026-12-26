@@ -1,0 +1,43 @@
+import {chromium} from '@playwright/test';
+import {readFile,mkdir} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const data=JSON.parse(await readFile(new URL('../src/snippets.json',import.meta.url),'utf8'));
+assert.equal(Object.keys(data).length,44);
+for(const [name,examples] of Object.entries(data)){assert.equal(Object.keys(examples).length,3,name);for(const s of Object.values(examples)){assert.match(s.code,/Span/);assert.match(s.source,/github\.com\/rsmp15\/span\/blob\//);}}
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+try{
+ const context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
+ const page=await context.newPage();
+ const pageErrors=[];page.on('pageerror',e=>pageErrors.push(String(e)));
+ await page.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
+ await page.getByRole('heading',{name:'All Components',exact:true}).waitFor();
+ assert.equal(await page.locator('a[href^="?component="]').count(),88);
+ await page.locator('#nd-toc').waitFor({state:'visible'});
+ await page.locator('img[src="./previews/button-dark.png"]').waitFor({state:'visible'});
+ assert.equal(await page.locator('img[src="./previews/button-dark.png"]').evaluate(img=>img.complete&&img.naturalWidth>0),true);
+ await mkdir('test-output',{recursive:true});
+ await page.screenshot({path:'test-output/docs-overview.png'});
+ await page.locator('input[aria-label="Search components"]').fill('button');
+ await page.locator('#nd-page a[href="?component=button"]').waitFor();
+ assert.equal(await page.locator('#nd-page a[href="?component=accordion"]').count(),0);
+ await page.locator('#nd-page a[href="?component=button"]').click();
+ await page.getByRole('heading',{name:'Button',exact:true}).waitFor();
+ await page.locator('[data-name="button"]').getByRole('button',{name:'Click me'}).waitFor();
+ await page.locator('[data-name="button"]').getByRole('button',{name:'Click me'}).click();
+ assert.equal(await page.locator('iframe').count(),0);
+ await page.getByRole('tab',{name:'SwiftUI'}).click();
+ assert.match(await page.locator('pre').innerText(),/import SpanUI/);
+ await page.getByRole('tab',{name:'Kotlin'}).click();
+ assert.match(await page.locator('pre').innerText(),/import dev.span.ui/);
+ await page.getByRole('button',{name:'Copy code'}).click();
+ await page.waitForFunction(()=>document.querySelector('[aria-label="Copy code"]')?.textContent==='Copied');
+ assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/SpanButton/);
+ await page.screenshot({path:'test-output/docs-component.png',fullPage:true});
+ assert.deepEqual(pageErrors,[]);
+ const mobile=await browser.newPage({viewport:{width:390,height:844}});
+ await mobile.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
+ await mobile.getByRole('button',{name:'Open menu'}).click();
+ await mobile.getByRole('button',{name:'Close menu'}).waitFor();
+ await mobile.screenshot({path:'test-output/docs-mobile.png'});
+ console.log('PASS: 132 source references; 44 overview cards; search; native tabs; clipboard; live React example and no iframe; mobile menu.');
+}finally{await browser.close();}
