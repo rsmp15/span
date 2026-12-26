@@ -53,10 +53,12 @@ Future<void> verifyGestures(WidgetTester tester) async {
     onChanged:(items)=>ids=items.map((item)=>item.id).toList(),
   )));
   await tester.pumpAndSettle();
-  final handle=find.byIcon(Icons.drag_handle).first;
+  final handle=find.byKey(const ValueKey('beui-sortable-grip/a'));
+  expect(tester.getSize(handle),const Size(44,44));
+  expect(tester.getCenter(handle).dx,lessThan(tester.getCenter(find.text('Alpha')).dx));
   final drag=await tester.startGesture(tester.getCenter(handle));
   await tester.pump(const Duration(milliseconds:100));
-  await drag.moveBy(const Offset(0,130));
+  await drag.moveBy(const Offset(0,160));
   await tester.pump(const Duration(milliseconds:300));
   await drag.up();
   await tester.pumpAndSettle();

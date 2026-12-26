@@ -35,9 +35,9 @@ def capture(component,label,result,kind):
     if kind=='left':x=min(w-40,int(w*.86));x2=int(w*.10)
     if kind=='down':
         # Native accessibility merges the handle label into the full-width row.
-        # The visible trailing handle is 26dp from that row’s trailing edge.
-        x=round(b[2]-26*w/(1080/2.625));x2=x
-        y2=y+min(380,int(h*.16))
+        # Upstream 44dp grip leads the row with 4dp inset; center=26dp.
+        x=round(b[0]+26*w/(1080/2.625));x2=x
+        y2=y+min(460,int(h*.192))
     remote='/sdcard/'+component+'.mp4';f=ROOT/(component+'.mp4')
     adb('shell','rm','-f',remote)
     rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','6',remote])
@@ -62,6 +62,15 @@ def capture(component,label,result,kind):
         (ROOT/(component+'-failed.xml')).write_text(snapshot())
         raise
     (ROOT/(component+'-after.xml')).write_text(xml)
+    if component=='motion-sortable-stack':
+        expected=['Build component','Verify behavior','Inspect data flow']
+        rows=[]
+        for name in expected:
+            rect=bounds(xml,'Drag item '+name)
+            if not rect:raise RuntimeError('Actual reordered row absent: '+name)
+            rows.append((rect[1],name))
+        if [name for _,name in sorted(rows)]!=expected:
+            raise RuntimeError('Actual dragged order did not place first item last: '+str(rows))
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(f)]))['streams'][0]
     return {'id':component,'sourceCommit':os.environ['GITHUB_SHA'],'sourceRun':os.environ['GITHUB_RUN_ID'],
             'gesture':kind,'gestureBoundsPx':b,'startPx':[x,y],'endPx':[x2,y2],'assertedBefore':'Ready','assertedAfter':result,

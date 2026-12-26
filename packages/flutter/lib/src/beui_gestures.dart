@@ -516,13 +516,17 @@ class _SpanBeUiSortableStackState extends State<SpanBeUiSortableStack>{
                 if(i>0)const CustomSemanticsAction(label:'Move to top'):()=>_move(i,0),
                 if(i+1<_items.length)const CustomSemanticsAction(label:'Move to bottom'):()=>_move(i,_items.length-1),
               },
-              child:Material(color:_surface(context),borderRadius:BorderRadius.circular(16),
-                child:Row(children:[
-                  Expanded(child:_ShortLongPressListener(index:i,child:Padding(padding:const EdgeInsets.all(14),child:_items[i].child))),
-                  Semantics(label:'Drag item ${_items[i].label}',child:ReorderableDragStartListener(index:i,child:const Padding(
-                    padding:EdgeInsets.all(14),child:Icon(Icons.drag_handle),
-                  ))),
-                ]),
+              child:Material(color:_background(context),shape:RoundedRectangleBorder(
+                borderRadius:BorderRadius.circular(16),side:BorderSide(color:Theme.of(context).brightness==Brightness.dark?const Color(0xff343434):const Color(0xffe5e5e5))),
+                child:Padding(padding:const EdgeInsetsDirectional.fromSTEB(4,8,12,8),child:Row(children:[
+                  Semantics(label:'Drag item ${_items[i].label}',child:ReorderableDragStartListener(index:i,
+                    key:ValueKey('beui-sortable-grip/${_items[i].id}'),
+                    child:SizedBox.square(dimension:44,child:Center(child:CustomPaint(
+                      size:const Size(18,18),painter:_BeGripPainter(Theme.of(context).brightness==Brightness.dark?const Color(0xff868686):const Color(0xff636363)),
+                    ))))),
+                  const SizedBox(width:4),
+                  Expanded(child:_ShortLongPressListener(index:i,child:_items[i].child)),
+                ])),
               ),
             ),
           ),
@@ -533,6 +537,13 @@ class _SpanBeUiSortableStackState extends State<SpanBeUiSortableStack>{
       TextButton(onPressed:_previous==null?null:_undo,child:const Text('Undo')),
     ]),
   ]);
+}
+
+class _BeGripPainter extends CustomPainter{
+  const _BeGripPainter(this.color);final Color color;
+  @override void paint(Canvas canvas,Size size){canvas.scale(size.width/24,size.height/24);final paint=Paint()..color=color;
+    for(final x in [9.0,15.0]){for(final y in [5.0,12.0,19.0]){canvas.drawCircle(Offset(x,y),1.6,paint);}}}
+  @override bool shouldRepaint(_BeGripPainter old)=>old.color!=color;
 }
 
 class _ShortLongPressListener extends ReorderableDragStartListener{
