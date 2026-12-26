@@ -118,7 +118,7 @@ try{
    const demo=await openDemo('select');
     await demo.getByRole('button',{name:/State|Select one/}).click();
     await page.getByRole('option',{name:'California'}).click();
-    await expect(demo.getByText('California',{exact:true})).toBeVisible();
+    await expect(demo.locator('[data-slot="select-value"]')).toHaveText('California');
  });
  await runCase('tabs',async()=>{
    const demo=await openDemo('tabs');

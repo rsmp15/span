@@ -9,6 +9,7 @@ export function Basic() {
   const [dismissed, setDismissed] = useState(false);
   return (
     <div className="grid w-full max-w-xl gap-4">
+      <p role="status" className="text-sm text-muted">{message || "Try Refresh, Retry or Dismiss"}</p>
       {/* Default - General information */}
       <Alert>
         <Alert.Indicator />
@@ -34,7 +35,7 @@ export function Basic() {
             Refresh
           </Button>
         </Alert.Content>
-        <Button className="hidden sm:block" size="sm" variant="primary">
+        <Button className="hidden sm:block" size="sm" variant="primary" onPress={() => setMessage("Refresh complete (demo)")}>
           Refresh
         </Button>
       </Alert>
@@ -56,7 +57,7 @@ export function Basic() {
             Retry
           </Button>
         </Alert.Content>
-        <Button className="hidden sm:block" size="sm" variant="danger">
+        <Button className="hidden sm:block" size="sm" variant="danger" onPress={() => setMessage("Retry complete (demo)")}>
           Retry
         </Button>
       </Alert>
@@ -83,8 +84,6 @@ export function Basic() {
           </Alert.Description>
         </Alert.Content>
       </Alert>
-
-      <p role="status" className="text-sm text-muted">{message || "Try Refresh, Retry or Dismiss"}</p>
 
       {/* Without close button */}
       <Alert status="warning">
