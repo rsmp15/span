@@ -43,7 +43,15 @@ def regions(m):
         x1,y1,x2,y2=root
         out['switchThumb']=norm(m,[x1+s*4,y1+s*6,x2-s*4,y2-s*6])
     elif cid=='slider':
-        track=m.get('sliderTrackBoundsPx') or related(m,'motion slider track')
+        track=m.get('sliderVisualTrackBoundsPx')
+        if track is None:
+            # The accessible track can include extra hit slop; sibling Button
+            # is the same actual full-width layout in the matched fixture.
+            button=related(m,'motion button')
+            knob=related(m,'motion slider thumb') or b
+            if button:
+                cy=(knob[1]+knob[3])/2
+                track=[button[0],cy-10*s,button[2],cy+10*s]
         thumb=related(m,'motion slider thumb') or b
         if track is None:
             # Both fixtures define an explicit full-width row with 20dp
