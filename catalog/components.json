@@ -820,105 +820,120 @@
       "title": "Autocomplete",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "combo-box",
       "title": "Combo Box",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "morph-tabs",
       "title": "Morph Tabs",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "number-stepper",
       "title": "Number Stepper",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "progress-bar",
       "title": "Progress Bar",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "progress-circle",
       "title": "Progress Circle",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "date-picker",
       "title": "Date Picker",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "flip-card",
       "title": "Flip Card",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "timeline",
       "title": "Timeline",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "model-selector",
       "title": "Model Selector",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "chat-attachment",
       "title": "Chat Attachment",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "motion-parallax-carousel",
       "title": "Motion Parallax Carousel",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "motion-stack-carousel",
       "title": "Motion Stack Carousel",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "motion-swipe-actions",
       "title": "Motion Swipe Actions",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     },
     {
       "id": "motion-draggable-card",
       "title": "Motion Draggable Card",
       "family": "advanced",
       "kotlin": "android-api35-real-emulator-interaction-verified",
-      "flutter": "android-emulator-source-interaction-verified"
+      "flutter": "android-emulator-source-interaction-verified",
+      "swiftui": "ios-simulator-source-interaction-verified"
     }
   ],
   "verification": {
@@ -957,6 +972,11 @@
         "commit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
         "run": "https://github.com/rsmp15/span/actions/runs/52011293833",
         "scope": "Exact original Flutter Advanced Android API36 emulator source: 15 genuine stills/on-device controls; four actual physical gesture recordings; actual system DocumentsUI attachment selection; hidden swipe-action accessibility verified. No iOS Advanced or pixel/frame-time parity claim. All 15 standalone source excerpts passed actual Flutter analysis in run 52014261152."
+      },
+      "swiftui": {
+        "commit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "scope": "Exact standalone original SwiftUI Advanced iPhone16 Pro iOS26.2 simulator source: actual interactions on all15 families; 17 real settled/OS-picker screenshots with 15 primary actual stills. No new recordings, macOS/physical-device parity, or unverified combined aggregate publication. All 15 actual standalone excerpts compiled against iOS Simulator SDK in run52015647973."
       }
     },
     "core": {

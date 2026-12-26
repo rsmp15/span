@@ -1803,6 +1803,17 @@
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
       }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var query=\"\"\n    @State private var autocompleteSelection:String?\n    private let countries=[\"California\",\"Colorado\",\"Florida\",\"New York\",\"Tennessee\",\"Texas\",\"Washington\"]\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanAutocomplete(options:countries,query:$query,selection:$autocompleteSelection,\n                             placeholder:\"Search a location\",accessibilityTitle:\"Search options\")\n            amount(\"Selected: \"+(autocompleteSelection ?? \"None\"))\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L116-L119",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedControls.swift#L20-L80",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
+      }
     }
   },
   "combo-box": {
@@ -1826,6 +1837,17 @@
         "status": "Exact original Flutter Advanced source; actual Android API36 emulator native interaction and 15 source-specific catalog stills verified. Actual native controlled-state interaction tested; no separate video claimed. The standalone excerpt passed Flutter analyzer against the exact native API in run 52014261152 (no issues).",
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
+      }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var combo=\"Draft\"\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanComboBox(options:[\"Draft\",\"In review\",\"Ready\"],value:$combo)\n            amount(\"Selected: \"+combo)\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L120-L122",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedControls.swift#L81-L138",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
       }
     }
   },
@@ -1851,6 +1873,17 @@
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
       }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var tab=\"home\"\n    private let morphItems=[\n        SpanMorphTabItem(id:\"home\",title:\"Home\",icon:\"house\"),\n        SpanMorphTabItem(id:\"search\",title:\"Search\",icon:\"magnifyingglass\"),\n        SpanMorphTabItem(id:\"saved\",title:\"Saved\",icon:\"bookmark\")\n    ]\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanMorphTabs(items:morphItems,selection:$tab)\n            amount(\"Selected: \"+tab)\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L123-L125",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedControls.swift#L139-L184",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
+      }
     }
   },
   "number-stepper": {
@@ -1874,6 +1907,17 @@
         "status": "Exact original Flutter Advanced source; actual Android API36 emulator native interaction and 15 source-specific catalog stills verified. Actual native controlled-state interaction tested; no separate video claimed. The standalone excerpt passed Flutter analyzer against the exact native API in run 52014261152 (no issues).",
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
+      }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var quantity=2\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanNumberStepper(value:$quantity,range:1...10)\n            amount(\"Quantity: \"+String(quantity))\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L126-L128",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedControls.swift#L185-L222",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
       }
     }
   },
@@ -1899,6 +1943,17 @@
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
       }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var progress=0.35\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n    private func advance(){progress=min(1,progress+0.15)}\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanProgressBar(value:progress,label:\"Upload progress\")\n            SpanButton(\"Advance progress\"){advance()}\n            amount(\"Progress: \"+String(Int((progress*100).rounded()))+\"%\")\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L129-L132",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedControls.swift#L223-L243",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
+      }
     }
   },
   "progress-circle": {
@@ -1922,6 +1977,17 @@
         "status": "Exact original Flutter Advanced source; actual Android API36 emulator native interaction and 15 source-specific catalog stills verified. Actual native controlled-state interaction tested; no separate video claimed. The standalone excerpt passed Flutter analyzer against the exact native API in run 52014261152 (no issues).",
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
+      }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var progress=0.35\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n    private func advance(){progress=min(1,progress+0.15)}\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanProgressCircle(value:progress,label:\"Complete\").frame(maxWidth:.infinity)\n            SpanButton(\"Advance progress\"){advance()}\n            amount(\"Progress: \"+String(Int((progress*100).rounded()))+\"%\")\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L133-L136",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedControls.swift#L244-L270",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
       }
     }
   },
@@ -1947,6 +2013,17 @@
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
       }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var date=Calendar(identifier:.gregorian).date(from:DateComponents(year:2027,month:1,day:15))!\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n    private var selectedDateString:String{\n        let format=DateFormatter()\n        format.locale=Locale(identifier:\"en_US_POSIX\")\n        format.calendar=Calendar(identifier:.gregorian)\n        format.dateFormat=\"yyyy-MM-dd\"\n        return format.string(from:date)\n    }\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanSurface {\n                SpanDatePicker(\"Select a date\",selection:$date)\n            }\n            amount(\"Date: \"+selectedDateString)\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L137-L141",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedControls.swift#L271-L283",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
+      }
     }
   },
   "flip-card": {
@@ -1970,6 +2047,17 @@
         "status": "Exact original Flutter Advanced source; actual Android API36 emulator native interaction and 15 source-specific catalog stills verified. Actual native controlled-state interaction tested; no separate video claimed. The standalone excerpt passed Flutter analyzer against the exact native API in run 52014261152 (no issues).",
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
+      }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var flipped=false\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n    private func flipFace(_ back:Bool)->some View {\n        ZStack(alignment:.bottomLeading){\n            LinearGradient(colors:back ? [Color(spanRGB:0x155E75),Color(spanRGB:0x0891B2)] : [Color(spanRGB:0x3730A3),Color(spanRGB:0x6366F1)],\n                           startPoint:.topLeading,endPoint:.bottomTrailing)\n            Image(systemName:back ? \"checkmark.seal.fill\":\"sparkles\").font(.system(size:65))\n                .foregroundStyle(.white.opacity(0.5)).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topTrailing).padding(18)\n            VStack(alignment:.leading,spacing:6){\n                Text(back ? \"Details\":\"A little surprise\").font(.system(size:24,weight:.bold,design:.rounded))\n                Text(back ? \"A real native second face.\":\"Tap to reveal the other side.\").font(.subheadline)\n            }.foregroundStyle(.white).padding(20)\n        }.frame(height:172).clipShape(RoundedRectangle(cornerRadius:24,style:.continuous))\n    }\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanFlipCard(flipped:$flipped) { flipFace(false) } back: { flipFace(true) }\n            amount(flipped ? \"Back\":\"Front\")\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L142-L144",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedMotion.swift#L25-L50",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
       }
     }
   },
@@ -1995,6 +2083,17 @@
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
       }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var timelineSelection:String?=\"processing\"\n    private let timelineEntries=[\n        SpanTimelineEntry(id:\"queued\",title:\"Queued\",detail:\"The request was received.\"),\n        SpanTimelineEntry(id:\"processing\",title:\"Processing\",detail:\"The files are being prepared.\"),\n        SpanTimelineEntry(id:\"ready\",title:\"Ready\",detail:\"Your files are ready to review.\")\n    ]\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanSurface {SpanTimeline(entries:timelineEntries,selectedID:$timelineSelection)}\n            amount(\"Selected: \"+(timelineSelection ?? \"None\"))\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L145-L147",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedControls.swift#L284-L333",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
+      }
     }
   },
   "model-selector": {
@@ -2018,6 +2117,17 @@
         "status": "Exact original Flutter Advanced source; actual Android API36 emulator native interaction and 15 source-specific catalog stills verified. Actual native controlled-state interaction tested; no separate video claimed. The standalone excerpt passed Flutter analyzer against the exact native API in run 52014261152 (no issues).",
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
+      }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var model=\"quick\"\n    private let models=[\n        SpanModelOption(id:\"quick\",name:\"Quick\",group:\"General\",detail:\"Fast everyday tasks\"),\n        SpanModelOption(id:\"deep\",name:\"Deep\",group:\"General\",detail:\"Detailed analysis\"),\n        SpanModelOption(id:\"vision\",name:\"Vision\",group:\"Multimodal\",detail:\"Image-oriented tasks\")\n    ]\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanModelSelector(options:models,selection:$model)\n            amount(\"Selected: \"+model)\n            SpanDescription(\"Local selection only. No model is invoked.\")\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L148-L151",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedControls.swift#L334-L376",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Local model option selection, no model invocation. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
       }
     }
   },
@@ -2043,6 +2153,17 @@
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only. Example additionally uses BSD-3-Clause file_selector 1.1.0; app owns actual picker and file handles."
       }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var attachments:[SpanChatAttachmentItem]=[]\n    @State private var sampleError:String?\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n    private func addGeneratedSample(){\n        do {\n            let url=FileManager.default.temporaryDirectory.appendingPathComponent(\"Span sample.txt\")\n            try Data(\"Original Span attachment example. Local file only.\".utf8).write(to:url,options:.atomic)\n            if !attachments.contains(where:{$0.url==url}){attachments.append(.init(url:url))}\n            sampleError=nil\n        }catch{sampleError=\"Could not create the local sample.\"}\n    }\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanChatAttachments(items:$attachments)\n            SpanButton(\"Attach generated sample\",variant:.secondary){addGeneratedSample()}\n            if let sampleError{SpanFieldError(sampleError)}\n            amount(\"Attachments: \"+String(attachments.count))\n            SpanDescription(\"Files stay local. The importer does not upload.\")\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L152-L157",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedControls.swift#L377-L426",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Actual native Files importer opened/canceled and genuine generated local sample added/removed; no external file selected or upload. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
+      }
     }
   },
   "motion-parallax-carousel": {
@@ -2066,6 +2187,17 @@
         "status": "Exact original Flutter Advanced source; actual Android API36 emulator native interaction and 15 source-specific catalog stills verified. Real physical gesture capture supplied separately; no pixel/frame parity claim. The standalone excerpt passed Flutter analyzer against the exact native API in run 52014261152 (no issues).",
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
+      }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var carousel=0\n    private let slides=[\n        SpanCarouselItem(id:\"alpine\",title:\"Alpine morning\",detail:\"Explore a quiet ridge.\",icon:\"mountain.2.fill\",colors:[Color(spanRGB:0x334155),Color(spanRGB:0x0EA5E9)]),\n        SpanCarouselItem(id:\"coast\",title:\"Coastal light\",detail:\"Follow the ocean breeze.\",icon:\"water.waves\",colors:[Color(spanRGB:0x0F766E),Color(spanRGB:0x38BDF8)]),\n        SpanCarouselItem(id:\"forest\",title:\"Forest path\",detail:\"Take the scenic route.\",icon:\"tree.fill\",colors:[Color(spanRGB:0x166534),Color(spanRGB:0x84CC16)])\n    ]\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanParallaxCarousel(items:slides,selectedIndex:$carousel)\n            amount(\"Slide: \"+slides[min(max(0,carousel),slides.count-1)].title)\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L158-L160",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedMotion.swift#L51-L154",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
       }
     }
   },
@@ -2091,6 +2223,17 @@
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
       }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var carousel=0\n    private let slides=[\n        SpanCarouselItem(id:\"alpine\",title:\"Alpine morning\",detail:\"Explore a quiet ridge.\",icon:\"mountain.2.fill\",colors:[Color(spanRGB:0x334155),Color(spanRGB:0x0EA5E9)]),\n        SpanCarouselItem(id:\"coast\",title:\"Coastal light\",detail:\"Follow the ocean breeze.\",icon:\"water.waves\",colors:[Color(spanRGB:0x0F766E),Color(spanRGB:0x38BDF8)]),\n        SpanCarouselItem(id:\"forest\",title:\"Forest path\",detail:\"Take the scenic route.\",icon:\"tree.fill\",colors:[Color(spanRGB:0x166534),Color(spanRGB:0x84CC16)])\n    ]\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanStackCarousel(items:slides,selectedIndex:$carousel)\n            amount(\"Card: \"+slides[min(max(0,carousel),slides.count-1)].title)\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L161-L163",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedMotion.swift#L51-L196",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
+      }
     }
   },
   "motion-swipe-actions": {
@@ -2115,6 +2258,17 @@
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
       }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @State private var swipeItems=[\n        SpanSwipeActionItem(id:\"proposal\",title:\"Draft proposal\",detail:\"Today\"),\n        SpanSwipeActionItem(id:\"assets\",title:\"Brand assets\",detail:\"Yesterday\"),\n        SpanSwipeActionItem(id:\"review\",title:\"Design review\",detail:\"Monday\")\n    ]\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n\n\n    var body: some View {\n        VStack(alignment:.leading, spacing:20) {\n            SpanSwipeActions(items:$swipeItems).frame(height:240)\n            amount(\"Archived: \"+String(swipeItems.filter{$0.archived}.count)+\" · Rows: \"+String(swipeItems.count))\n            SpanDescription(\"Swipe left for archive and delete; swipe right for favorite.\")\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L164-L167",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedMotion.swift#L197-L243",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
+      }
     }
   },
   "motion-draggable-card": {
@@ -2138,6 +2292,17 @@
         "status": "Exact original Flutter Advanced source; actual Android API36 emulator native interaction and 15 source-specific catalog stills verified. Real physical gesture capture supplied separately; no pixel/frame parity claim. The standalone excerpt passed Flutter analyzer against the exact native API in run 52014261152 (no issues).",
         "packageSource": "https://github.com/rsmp15/span/tree/c7d34cb5b29e38c8c4950bab05ed789392211970/packages/flutter",
         "setup": "Flutter 3.47 / Dart 3.13. Check out exact c7d34cb5b29e38c8c4950bab05ed789392211970 from rsmp15/span and add packages/flutter as a path or pinned Git dependency. Public package is Flutter SDK-only."
+      }
+    },
+    "swift": {
+      "code": "// Actual source-backed SwiftUI catalog case and relevant state in a standalone Example.\nimport SwiftUI\nimport Foundation\nimport SpanUI\n\nstruct Example: View {\n    @Environment(\\.colorScheme) private var scheme\n    @State private var dragOffset=CGSize.zero\n    private func amount(_ text:String)->some View {\n        SpanText(text,type:.bodySm,muted:true).accessibilityIdentifier(\"advanced-state\")\n    }\n\n\n    var body: some View {\n        let p=SpanPalette(dark:scheme == .dark)\n        VStack(alignment:.leading, spacing:20) {\n            SpanDraggableCard(offset:$dragOffset){\n                VStack(spacing:6){\n                    Image(systemName:\"hand.draw\").foregroundStyle(p.accent)\n                    Text(\"Drag me\").font(.subheadline.weight(.semibold))\n                }.foregroundStyle(p.foreground)\n            }\n            SpanButton(\"Reset position\",variant:.secondary){ dragOffset = .zero }\n            amount(\"Offset: \"+String(Int(dragOffset.width))+\", \"+String(Int(dragOffset.height)))\n        }.padding(20)\n    }\n}\n",
+      "source": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedCatalog.swift#L168-L176",
+      "implementation": "https://github.com/rsmp15/span/blob/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift/Sources/SpanUI/AdvancedMotion.swift#L266-L318",
+      "verification": {
+        "run": "https://github.com/rsmp15/span/actions/runs/52009628101",
+        "status": "Exact original native SwiftUI Advanced component source, actual iPhone 16 Pro iOS 26.2 simulator interactions verified and genuine settled source still. Native interaction verified; no fresh public video or pixel/frame-time parity claimed. Standalone source excerpt compiled against the actual iOS Simulator SDK in run 52015647973.",
+        "packageSource": "https://github.com/rsmp15/span/tree/2836604256980b4cde8aea6b16beffbd0b08e052/packages/swift",
+        "setup": "Xcode with Swift tools 5.9 package, iOS 16+ package target; exact native verification iPhone 16 Pro iOS 26.2 simulator (not macOS or physical device parity). Check out exact 2836604256980b4cde8aea6b16beffbd0b08e052 and add local Swift package packages/swift; link SpanUI product and import SpanUI."
       }
     }
   }

@@ -25,9 +25,10 @@ test('all available Markdown examples preserve exact snippets, source URLs and n
       if(snapshot.frameworks[f].recommendedRevision)assert(getting.includes('git checkout '+snapshot.frameworks[f].recommendedRevision));
       assert((await get('docs/'+f+'/implementation.md')).includes('implementation'));
     }
-    for(const p of ['llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','docs/performance.md','docs/native-format-benchmark.json'])assert((await get(p)).length>100);
+    for(const p of ['llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','docs/performance.md','docs/native-format-benchmark.json','docs/native-format-benchmark-revised.json'])assert((await get(p)).length>100);
     const m=JSON.parse(await get('docs/manifest.json'));
     assert.deepEqual(m.counts,snapshot.counts);
+    assert.equal(hash(await readFile(path.join(temp,'docs/native-format-benchmark-revised.json'))),'1215fd6a08d5b096592b390ade3c7a3ecfd177b1bd53f49b88c7c829c3dba448');
     assert.equal(m.counts.core,44);
     assert.equal(m.counts.motion,62);
     assert.ok(m.licenseFiles.length>=8);

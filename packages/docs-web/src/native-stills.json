@@ -19,7 +19,8 @@
       "height": 1280,
       "sha256": "38fac42510ff756d6bd18bf87909b0685b1b79f2f3a4dedab9c2fba7eb75d445",
       "artifactId": 17935416876,
-      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98"
+      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
     },
     {
       "componentId": "glass-switch",
@@ -39,7 +40,8 @@
       "height": 1280,
       "sha256": "a889bec78360db60323a3d016af34b84e5e558fa6776b030e878479e12bbe33a",
       "artifactId": 17935416876,
-      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98"
+      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
     },
     {
       "componentId": "glass-tab-bar",
@@ -59,7 +61,8 @@
       "height": 1280,
       "sha256": "01c17e0f18bfba86688f0e88bca75483adfe60890357100880ba0cfb915846ad",
       "artifactId": 17935416876,
-      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98"
+      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
     },
     {
       "componentId": "autocomplete",
@@ -79,7 +82,8 @@
       "height": 1280,
       "sha256": "d3053db87ed64d61079a285878128a0d4880dc7cdee03b0e29e517badb662a79",
       "artifactId": 17935416876,
-      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98"
+      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
     },
     {
       "componentId": "flip-card",
@@ -99,7 +103,8 @@
       "height": 1280,
       "sha256": "b9b1c0442f359f91faa4ff6288ce5b320efd2f629d0c6f82581051c7f4b264be",
       "artifactId": 17935416876,
-      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98"
+      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
     },
     {
       "componentId": "motion-draggable-card",
@@ -119,7 +124,8 @@
       "height": 1280,
       "sha256": "970f0a765b7d2df901783c130d5cae443d69e74337345f5546866a58a12cfb4c",
       "artifactId": 17935416876,
-      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98"
+      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
     },
     {
       "componentId": "motion-stack-carousel",
@@ -139,7 +145,8 @@
       "height": 1280,
       "sha256": "e0d0b3eda0227e1e713eaa3d7e02d53bb815f52878c40ed62b163081c0f2def4",
       "artifactId": 17935416876,
-      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98"
+      "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
     },
     {
       "componentId": "autocomplete",
@@ -159,7 +166,8 @@
       "height": 2400,
       "sha256": "2d64e1b398c845c88f76d77fca72cbbcb9f6f5ee50ec641f4d100151fa0f2956",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "combo-box",
@@ -179,7 +187,8 @@
       "height": 2400,
       "sha256": "0389c494dca99130328240dd9c69826d64b820aa1720895dd5cbed1a62a1969a",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "morph-tabs",
@@ -199,7 +208,8 @@
       "height": 2400,
       "sha256": "3906032b20b2f41e23e99dd7b5971267a6278ba58ad61ac1f3f61117ce0a56e3",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "number-stepper",
@@ -219,7 +229,8 @@
       "height": 2400,
       "sha256": "c74b8f483beffcc49b6bee8baab98345209d76606b6d49297cf836a1f663e02a",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "progress-bar",
@@ -239,7 +250,8 @@
       "height": 2400,
       "sha256": "947b167073d51670ae429ff13a2205ceefd91e568424e2ead9506eda9b759fb3",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "progress-circle",
@@ -259,7 +271,8 @@
       "height": 2400,
       "sha256": "1a05c061eba2cf8844960e5323c49f1002fab771910baa5fb273c65dae671b2d",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "date-picker",
@@ -279,7 +292,8 @@
       "height": 2400,
       "sha256": "f629277815c90ed1a006eb0620ea2dcdca4d8ed54d4c3725b741a7688765d4a1",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "flip-card",
@@ -299,7 +313,8 @@
       "height": 2400,
       "sha256": "4152f1a09f3b059c5d1ac6aaa23357f2b39ddc2f2397bf1f23b92bb38e5d3f5f",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "timeline",
@@ -319,7 +334,8 @@
       "height": 2400,
       "sha256": "003183d22242539bd783303a292c2c1de81bdf1da8c281df4c531f6126d92f9f",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "model-selector",
@@ -339,7 +355,8 @@
       "height": 2400,
       "sha256": "fb31b275a9e5e8df69a0d03f36696cd1c10ce11d35addebc5c0a882024bfb060",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "chat-attachment",
@@ -359,7 +376,8 @@
       "height": 2400,
       "sha256": "8807835b2cd8b5c344c72dc2672493f2325288ebb354918719399587e1d06f9f",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "motion-parallax-carousel",
@@ -379,7 +397,8 @@
       "height": 2400,
       "sha256": "9d0d6f6cb7278401cfc63a19d8cca88b4094f10fcae2159cabc734d8b3497c30",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "motion-stack-carousel",
@@ -399,7 +418,8 @@
       "height": 2400,
       "sha256": "e6271aed983727a9185e500cf02d3cceeb6c78d82c7c0d25b52f0bfb90fcb9b3",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "motion-swipe-actions",
@@ -419,7 +439,8 @@
       "height": 2400,
       "sha256": "6fea685d9c50c961275f9929632661b80bb3786a2f896d590beb7119c0176273",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
     },
     {
       "componentId": "motion-draggable-card",
@@ -439,7 +460,323 @@
       "height": 2400,
       "sha256": "d90110f7ffc6c922457a0d4db0c9fb1028a1c037c9802e55c98a3f6989177ee2",
       "artifactId": 17937715935,
-      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98"
+      "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+    },
+    {
+      "componentId": "autocomplete",
+      "framework": "swiftui",
+      "file": "swiftui/autocomplete.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: Texas selected.",
+      "bytes": 112625,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "d4905fea001137832441eed638236d5e6fe99f1c12f813c28fb79e5600414026",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "combo-box",
+      "framework": "swiftui",
+      "file": "swiftui/combo-box.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: Custom project selected.",
+      "bytes": 111079,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "d06738c3231de737c4123ace18f049387ad97bf4cb1437919634f9a5d8d01235",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "morph-tabs",
+      "framework": "swiftui",
+      "file": "swiftui/morph-tabs.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: Saved tab selected.",
+      "bytes": 114223,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "6e95a4abece37461fec6137d062f3340416238fa48049cb1a8b9a8648adb2e0b",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "number-stepper",
+      "framework": "swiftui",
+      "file": "swiftui/number-stepper.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: quantity 3.",
+      "bytes": 109208,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "bdb0e9061446cc5051ceffa4fbfa62301a4fb9de2208c03210f1152bb9045ed1",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "progress-bar",
+      "framework": "swiftui",
+      "file": "swiftui/progress-bar.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: upload progress 50%.",
+      "bytes": 128388,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "e88a14083e0b1ba85e5bb0d6217cef2563c700f650ab179bad7c795614ff4dbd",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "progress-circle",
+      "framework": "swiftui",
+      "file": "swiftui/progress-circle.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: 50% progress circle.",
+      "bytes": 140451,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "c2b2e6976a9f0ec45dfb375a4521dc67bee8268acdd3f03b30dbf08b1ac7c8be",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "date-picker",
+      "framework": "swiftui",
+      "file": "swiftui/date-picker.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: January 20, 2027 selected in native date picker.",
+      "bytes": 175350,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "59d62b11c9c5899ecfb73645fbd06628850c716ab43722ec6ffd2a8525859f39",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "flip-card",
+      "framework": "swiftui",
+      "file": "swiftui/flip-card.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: revealed Details back face; original front separately captured in source archive.",
+      "bytes": 679585,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "f6ac243d30cf9c879dca4e36ee1724fd596f65a7964f899ecf523a906706153e",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "timeline",
+      "framework": "swiftui",
+      "file": "swiftui/timeline.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: Ready step selected.",
+      "bytes": 127751,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "baa3446d0b1d545f27def2aa2ffcbac873cdc096e5e31a74310ca667465744b6",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "model-selector",
+      "framework": "swiftui",
+      "file": "swiftui/model-selector.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: Vision option selected; local selection, no model invocation.",
+      "bytes": 125664,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "3b658a96458cdc346bb356b434c11de5bae03190de25ab579c743b7875219ec0",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "chat-attachment",
+      "framework": "swiftui",
+      "file": "swiftui/chat-attachment.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: generated local Span sample.txt, one attachment. Native Files importer separately opened/canceled in source evidence; no upload.",
+      "bytes": 144104,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "3db7370330fea0150a2cd428767cee2f2c8adf47a15388f793e899223944094f",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "motion-parallax-carousel",
+      "framework": "swiftui",
+      "file": "swiftui/motion-parallax-carousel.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: Coastal light slide selected.",
+      "bytes": 861260,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "733212209961eeeb264f313f5e519346563100522465315530abd43c04ceef8f",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "motion-stack-carousel",
+      "framework": "swiftui",
+      "file": "swiftui/motion-stack-carousel.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: Coastal light card selected.",
+      "bytes": 797747,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "60f0ace64618e8293dcd70112393c91332a9635d3e97d084e4425a15b337980b",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "motion-swipe-actions",
+      "framework": "swiftui",
+      "file": "swiftui/motion-swipe-actions.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: one archived item and two remaining rows; native swipe behavior verified separately.",
+      "bytes": 147865,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "51faf6f41c7d23a7f6808db4b89a14128939804932e7d818def999939126d534",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+    },
+    {
+      "componentId": "motion-draggable-card",
+      "framework": "swiftui",
+      "file": "swiftui/motion-draggable-card.png",
+      "sourceCommit": "2836604256980b4cde8aea6b16beffbd0b08e052",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52009628101",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual settled native still: card offset 96,48 after actual drag.",
+      "bytes": 171103,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "b89647e24bb2e427309bb192999affb05a1b353a8ccfc9fefea0c09d10784394",
+      "artifactId": 17938202426,
+      "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
     }
   ]
 }

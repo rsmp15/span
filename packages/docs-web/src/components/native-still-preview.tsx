@@ -2,7 +2,7 @@
 import stillManifest from "../native-stills.json";
 import {DemoFrame} from "./demo-frame";
 import {nativeFrameworkLabels,type NativeFramework} from "../native-video-manifest";
-export type NativeStillEntry={componentId:string;framework:NativeFramework;file:string;sourceCommit:string;sourceRun:string;device:{platform:"android"|"ios";name:string;simulator:boolean};caption:string;bytes:number;width:number;height:number;sha256:string;artifactId:number;artifactSha256:string};
+export type NativeStillEntry={componentId:string;framework:NativeFramework;file:string;sourceCommit:string;sourceRun:string;device:{platform:"android"|"ios";name:string;simulator:boolean};caption:string;bytes:number;width:number;height:number;sha256:string;artifactId:number;artifactSha256:string;artifactUrl?:string};
 export const nativeStills=stillManifest.stills as NativeStillEntry[];
 export function nativeStillFor(component:string,framework:NativeFramework){return nativeStills.find(still=>still.componentId===component&&still.framework===framework);}
 export function NativeStillPreview({still}:{still:NativeStillEntry}){
@@ -18,10 +18,10 @@ export function NativeStillPreview({still}:{still:NativeStillEntry}){
   </DemoFrame>
   <div className="native-video-evidence">
    <b>{nativeFrameworkLabels[still.framework]} · Native screenshot (still image)</b>
-   <p className="span-setup">{still.device.name} · {still.width} × {still.height}. No native video for this component yet.{suppliedBezel?" User-supplied iPhone bezel presents the unchanged screenshot.":""}</p>
+   <p className="span-setup">{still.device.name} · {still.width} × {still.height}. This is a verified native still, not moving footage.{suppliedBezel?" User-supplied iPhone bezel presents the unchanged screenshot.":""}</p>
    <p className="span-setup">{still.caption}</p>
-   <div className="flex flex-wrap gap-3 text-sm"><a className="span-source" href={"https://github.com/rsmp15/span/commit/"+still.sourceCommit}>Source revision {still.sourceCommit.slice(0,8)} ↗</a><a className="span-source" href={still.sourceRun}>Native verification run ↗</a><a className="span-source" href={"./native-stills/"+still.file} download>Original screenshot ↓</a></div>
-   <details className="span-setup mt-2"><summary>Screenshot checksum</summary><code className="native-video-checksum">{still.sha256}</code></details>
+   <div className="flex flex-wrap gap-3 text-sm"><a className="span-source" href={"https://github.com/rsmp15/span/commit/"+still.sourceCommit}>Source revision {still.sourceCommit.slice(0,8)} ↗</a><a className="span-source" href={still.sourceRun}>Native verification run ↗</a>{still.artifactUrl&&<a className="span-source" href={still.artifactUrl}>Exact source evidence archive ↗</a>}<a className="span-source" href={"./native-stills/"+still.file} download>Original screenshot ↓</a></div>
+   <details className="span-setup mt-2"><summary>Screenshot and source archive checksums</summary><p>Screenshot SHA‑256: <code className="native-video-checksum">{still.sha256}</code></p><p>Source archive SHA‑256: <code className="native-video-checksum">{still.artifactSha256}</code></p></details>
   </div>
  </div>;
 }
