@@ -1,5 +1,5 @@
 // Source adapted from https://github.com/heroui-inc/heroui/blob/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/components/components-index/component-tile.tsx
-// Apache-2.0. Span changes: Remove Pro-only links/status/video branch, use plain anchors and first-party screenshots generated from actual compiled Span Flutter component previews. Original image tile/frame JSX and layout classes are retained.
+// Apache-2.0. Span changes: Remove Pro-only links/status/video branch, use plain anchors and first-party screenshots generated from actual React web reference previews. Original tile/frame JSX and layout classes are retained.
 "use client";
 
 import type {CatalogItem} from "../../catalog";

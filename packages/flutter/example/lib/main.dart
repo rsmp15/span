@@ -20,20 +20,11 @@ final componentDemos = <String, WidgetBuilder>{
 String componentTitle(String name) => name.split('-').map((word) =>
   word == 'otp' ? 'OTP' : word[0].toUpperCase() + word.substring(1)).join(' ');
 
-void main() {
-  final parameters = kIsWeb ? Uri.base.queryParameters : const <String, String>{};
-  final component = parameters['component'];
-  runApp(GalleryApp(
-    initialComponent: componentDemos.containsKey(component) ? component : null,
-    initialBrightness: parameters['theme'] == 'dark' ? Brightness.dark : Brightness.light,
-    embedded: parameters['embed'] == '1',
-  ));
-}
+void main() => runApp(const GalleryApp());
 
 class GalleryApp extends StatefulWidget {
-  const GalleryApp({super.key, this.initialComponent, this.initialBrightness = Brightness.light, this.embedded = false});
+  const GalleryApp({super.key, this.initialComponent, this.initialBrightness = Brightness.light});
   final String? initialComponent;
-  final bool embedded;
   final Brightness initialBrightness;
   @override
   State<GalleryApp> createState() => _GalleryAppState();
@@ -48,7 +39,7 @@ class _GalleryAppState extends State<GalleryApp> {
     theme: spanTheme(),
     darkTheme: spanTheme(brightness: Brightness.dark),
     themeMode: _dark ? ThemeMode.dark : ThemeMode.light,
-    home: kIsWeb && widget.embedded && widget.initialComponent != null ? EmbeddedPreview(name: widget.initialComponent!) : kIsWeb ? CatalogWeb(demos: componentDemos, title: componentTitle, initialComponent: widget.initialComponent) : widget.initialComponent == null
+    home: kIsWeb ? CatalogWeb(demos: componentDemos, title: componentTitle, initialComponent: widget.initialComponent) : widget.initialComponent == null
       ? GalleryHome(dark: _dark, toggle: () => setState(() => _dark = !_dark))
       : ComponentPage(name: widget.initialComponent!),
   );
@@ -151,26 +142,6 @@ class ComponentPage extends StatelessWidget {
           const SizedBox(height: 24),
         ]),
       )),
-    );
-  }
-}
-
-class EmbeddedPreview extends StatelessWidget {
-  const EmbeddedPreview({super.key, required this.name});
-  final String name;
-  @override
-  Widget build(BuildContext context) {
-    final demo = componentDemos[name];
-    return Scaffold(
-      body: SafeArea(child: LayoutBuilder(builder: (context, constraints) {
-        final child = SizedBox(width: 440, child: SingleChildScrollView(
-          padding: const EdgeInsets.all(18),
-          child: demo == null ? const Text('Component not found') : Builder(builder: demo),
-        ));
-        return Center(child: constraints.maxWidth < 440
-            ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: child)
-            : child);
-      })),
     );
   }
 }
