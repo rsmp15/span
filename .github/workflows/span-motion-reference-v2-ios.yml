@@ -1,0 +1,93 @@
+name: Span RN motion reference v2 iOS
+on:
+  push:
+    branches: [codex/span-motion-comparison]
+    paths: ['motion-parity/reference/v2-ios-build.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: span-motion-reference-v2-ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reference-ios:
+    runs-on: macos-15
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: rsmp15/heroui-native
+          ref: 13a45304e1996711ab0dc15f700d24d2027a5b6a
+          path: upstream
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Select Xcode 26 or newer required by pinned Expo Swift package
+        run: |
+          set -euo pipefail
+          DEVELOPER_DIR="$(python3 - <<'PY'
+          import glob,os,re,subprocess
+          tools=[]
+          for app in glob.glob('/Applications/Xcode*.app'):
+              dev=app+'/Contents/Developer'
+              result=subprocess.run(['xcodebuild','-version'],env=dict(os.environ,DEVELOPER_DIR=dev),text=True,capture_output=True)
+              match=re.search(r'Xcode (\d+(?:\.\d+)*)',result.stdout)
+              if result.returncode==0 and match:
+                  v=tuple(map(int,match.group(1).split('.')))
+                  if v[0]>=26:tools.append((v,dev))
+          if not tools: raise SystemExit('Pinned Expo requires Swift tools 6.2; no Xcode 26+ installed')
+          exact=[x for x in tools if x[0][:2]==(26,2)]
+          print(sorted(exact or tools)[-1][1])
+          PY
+          )"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR
+          xcodebuild -version
+          xcrun swift --version
+      - name: Prepare pinned RN Expo reference
+        run: |
+          cp motion-parity/reference/MotionReferenceV2.tsx upstream/example/motion-reference.tsx
+          cd upstream
+          corepack enable
+          yarn install --immutable
+          node -e "const fs=require('fs'),path='example/package.json';const p=JSON.parse(fs.readFileSync(path));p.main='motion-reference.tsx';fs.writeFileSync(path,JSON.stringify(p,null,2))"
+          cat > example/app.json <<'EOF'
+          {"expo":{"name":"Span Motion Reference","slug":"span-motion-reference","version":"1.0.0","orientation":"portrait","userInterfaceStyle":"light","ios":{"bundleIdentifier":"dev.span.motionref"}}}
+          EOF
+          cd example
+          yarn exec expo prebuild --platform ios --clean --no-install
+          cd ios
+          pod install
+      - name: Build reference application and native UI test runner
+        run: |
+          cp motion-parity/reference/ios/MotionReferenceV2UITests.swift upstream/example/ios/MotionReferenceUITests.swift
+          cd upstream/example/ios
+          scheme=$(ruby ../../../motion-parity/reference/ios/setup.rb | tail -1)
+          workspace=$(find . -maxdepth 1 -name '*.xcworkspace' -print -quit)
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import json,subprocess
+          d=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
+          runtime='com.apple.CoreSimulator.SimRuntime.iOS-26-2'
+          phones=[x for x in d.get(runtime,[]) if x['name']=='iPhone 16 Pro' and x.get('isAvailable')]
+          if not phones:raise RuntimeError('Exact iPhone 16 Pro iOS 26.2 reference runtime unavailable')
+          print('DEVICE='+phones[0]['udid'])
+          PY
+          device=$(tail -1 "$GITHUB_ENV" | cut -d= -f2)
+          xcrun simctl boot "$device" || true
+          xcrun simctl bootstatus "$device" -b
+          xcodebuild -version
+          xcodebuild build-for-testing -workspace "$workspace" -scheme "$scheme" -configuration Release -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$GITHUB_WORKSPACE/rn-motion-derived" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)"
+      - name: Record actual native RN iOS interactions and measure frames
+        run: |
+          brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
+          python3 -m venv .motionvenv
+          source .motionvenv/bin/activate
+          pip install opencv-python-headless numpy
+          python motion-parity/reference/ios/capture_v2.py --device "$DEVICE" --derived rn-motion-derived --out motion-parity/evidence-ios-v2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rn-motion-reference-ios-v2-evidence
+          path: motion-parity/evidence-ios-v2/
+          if-no-files-found: warn
