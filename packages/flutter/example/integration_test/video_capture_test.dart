@@ -140,7 +140,19 @@ Future<void> exercise(WidgetTester tester, String id) async {
     case 'alert':
       await tapVisible(tester, find.byType(SpanOverlayClose).first);
       expect(find.text('Reset alert'), findsOneWidget);
+      await pause(tester, 700);
+      await tapVisible(tester, find.text('Reset alert'));
+      expect(find.text('Profile updated successfully'), findsOneWidget);
+      await pause(tester, 650);
+      await tapVisible(tester, find.byType(SpanOverlayClose).first);
+      expect(find.text('Reset alert'), findsOneWidget);
     case 'bottom-sheet':
+      await tapVisible(tester, find.text('Basic bottom sheet'));
+      expect(find.text('Keep yourself safe'), findsOneWidget);
+      await pause(tester, 650);
+      await tapVisible(tester, find.text('Later'));
+      await pause(tester, 450);
+      expect(find.text('Keep yourself safe'), findsNothing);
       await tapVisible(tester, find.text('Basic bottom sheet'));
       expect(find.text('Keep yourself safe'), findsOneWidget);
     case 'dialog':
