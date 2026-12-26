@@ -1135,7 +1135,16 @@
       "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
       "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
       "assertedBefore": "Glass status: Ready",
-      "assertedAfter": "Glass status: Search: Mountains"
+      "assertedAfter": "Glass status: Search: Mountains",
+      "thumbnail": {
+        "file": "flutter/glass-search-bar.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 10826,
+        "sha256": "a031bc74191274ee7959333fab2c03b94f280d8884aced0d0a786ea6ef7d850d",
+        "sourceSha256": "401fd91c01292f9409e880827364e7d878bd64b09cb5e1454d72ca6211159c26",
+        "ssim": 0.990915
+      }
     },
     {
       "componentId": "glass-slider",
@@ -1161,7 +1170,16 @@
       "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
       "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
       "assertedBefore": "Glass status: Ready",
-      "assertedAfter": "Glass status: Volume 85%"
+      "assertedAfter": "Glass status: Volume 85%",
+      "thumbnail": {
+        "file": "flutter/glass-slider.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 5270,
+        "sha256": "cdf731974ea457f0cff94ea5e1ccb9bafefe22fa65bd3cfaa3db96014f4beb54",
+        "sourceSha256": "ed4bcc04847433b34cf752d8a514e07caaa8ec42a7f32fde4f72cd5595ae1059",
+        "ssim": 0.994212
+      }
     },
     {
       "componentId": "glass-switch",
@@ -1187,7 +1205,16 @@
       "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
       "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
       "assertedBefore": "Glass status: Ready",
-      "assertedAfter": "Glass status: On"
+      "assertedAfter": "Glass status: On",
+      "thumbnail": {
+        "file": "flutter/glass-switch.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 5228,
+        "sha256": "9a9e6e6d9ad63a0d9e4ce7249e42edd20bee6d2adb3108b39f3681a5455b10fa",
+        "sourceSha256": "ba9e84c5cb693a6bfefee69effa30142cdb92c7ceabf33045614e98441e41ace",
+        "ssim": 0.994254
+      }
     },
     {
       "componentId": "glass-menu",
@@ -1213,7 +1240,16 @@
       "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
       "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
       "assertedBefore": "Glass status: Ready",
-      "assertedAfter": "Glass status: Rename"
+      "assertedAfter": "Glass status: Rename",
+      "thumbnail": {
+        "file": "flutter/glass-menu.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 5190,
+        "sha256": "d82d515afa631bfdc021cadb1ad63c55c0bc733d9901be285ef5a8a6c5e9df3e",
+        "sourceSha256": "74b15c031fa3c761865d3af1382736d665f0b300d33cb3f9bcf5b577c75e8cd8",
+        "ssim": 0.993891
+      }
     },
     {
       "componentId": "glass-card",
@@ -1239,7 +1275,268 @@
       "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
       "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
       "assertedBefore": "Glass status: Ready",
-      "assertedAfter": "Glass status: Saved"
+      "assertedAfter": "Glass status: Saved",
+      "thumbnail": {
+        "file": "flutter/glass-card.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 5948,
+        "sha256": "03ad0c92b981ced7589befb1c4850ae9112cf0fcfadafff58ebb1b4a2821ff8f",
+        "sourceSha256": "f4694aaaa9a04d62ea74434e69489897e8cb17f64f66e89cf89c6ca390ed4ac9",
+        "ssim": 0.993837
+      }
+    },
+    {
+      "componentId": "glass-card",
+      "framework": "swiftui",
+      "file": "swiftui/glass-card.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS system renderer baseline: Weekend escape native glass card with Explore action on source-drawn gradient.",
+      "bytes": 497626,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "82ddc1b2117e8a4e5bb81525ebd13305a8231e5f735e916ce93668abbdc48788",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-menu",
+      "framework": "swiftui",
+      "file": "swiftui/glass-menu.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS system renderer baseline: closed native glass menu with Open glass menu trigger.",
+      "bytes": 122692,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "ed058b29e718f33bec9131b8eafd4906dc89320b25a423835915911c81d254f1",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-switch",
+      "framework": "swiftui",
+      "file": "swiftui/glass-switch.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS standard system switch baseline: Off; actual native system renderer environment.",
+      "bytes": 115969,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "70f2304e31844afa5bf34ee52e03a3ab198c1c0df299e74466724d9edde15386",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-slider",
+      "framework": "swiftui",
+      "file": "swiftui/glass-slider.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS standard system slider baseline: Level 35; actual native system renderer environment.",
+      "bytes": 121375,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "0974c36ce010fe2448ebd227b928b6247ee51e6d95df9fa12914a1867801ffbe",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-segmented-control",
+      "framework": "swiftui",
+      "file": "swiftui/glass-segmented-control.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS standard system control baseline: Day selected; actual native system renderer environment.",
+      "bytes": 128920,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "9910a0b84189019367d497774d609b92b8467e77379fdf1e96caacd97ce4b2b8",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-search-bar",
+      "framework": "swiftui",
+      "file": "swiftui/glass-search-bar.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS system renderer baseline: unfiltered place list; native system navigation/search controls verified separately.",
+      "bytes": 163826,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "d168d29789a983668f8ee112ceb871404f89e12ad66b9be6e53526d31833ebd4",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-sheet",
+      "framework": "swiftui",
+      "file": "swiftui/glass-sheet.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS system renderer baseline: closed sheet and Open native sheet trigger; separate native action test passed.",
+      "bytes": 119296,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "6e6074987bcfc436afd2608b45e136e325632e585b6085443324cb49e42e1c1e",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-morphing-controls",
+      "framework": "swiftui",
+      "file": "swiftui/glass-morphing-controls.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS system renderer baseline: collapsed native glass morph control; no animation shown in this still.",
+      "bytes": 642451,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "fd516c0d3d7bbcbefd3654affd5e797bcd4baadb6a34c6eea0646d698a810d6a",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-navigation-bar",
+      "framework": "swiftui",
+      "file": "swiftui/glass-navigation-bar.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS system renderer baseline: native back/add toolbar and Open details navigation action.",
+      "bytes": 177448,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "1928689385cc9f1e25d7a13e8042458c41479ec638b4333e1cc7c4b406039cf8",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-tab-bar",
+      "framework": "swiftui",
+      "file": "swiftui/glass-tab-bar.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS system renderer baseline: Home tab selected with native tab bar, scrolling source cards visible.",
+      "bytes": 179930,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "69be71491cc44f929f6bf04180102b29b418304f6ba90a3aae68ddad6ef604b5",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-toolbar",
+      "framework": "swiftui",
+      "file": "swiftui/glass-toolbar.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS system renderer baseline: native glass share, favorite and add actions over original source-drawn gradient.",
+      "bytes": 750452,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "67ce90acc8701532680eb519a4632271b0a0a90cae9298549858f6006c502694",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
+    },
+    {
+      "componentId": "glass-button",
+      "framework": "swiftui",
+      "file": "swiftui/glass-button.png",
+      "sourceCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52019258301",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro (iOS 26.2 simulator)",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "caption": "Actual iOS system renderer baseline: regular, prominent and disabled glass buttons over original source-drawn gradient.",
+      "bytes": 669569,
+      "width": 1206,
+      "height": 2622,
+      "sha256": "6c0c4a30c75404318f26b20859ec37089d8ce71bd442f5d16e5fd6ebac1e5acc",
+      "artifactId": 17941098280,
+      "artifactSha256": "97ed2591aea83e3002b58d8f9bc1a93b46e6d95823eaddb53e835875ce355c84",
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52019258301/artifacts/17941098280"
     }
   ]
 }
