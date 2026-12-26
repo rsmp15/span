@@ -9,7 +9,6 @@
     "componentIds": [
       "alert",
       "chip",
-      "dialog",
       "input-group",
       "list-group",
       "pressable-feedback",
@@ -42,8 +41,6 @@
       "close-button",
       "field-error",
       "input-otp",
-      "menu",
-      "radio",
       "separator",
       "spinner",
       "tag-group",
@@ -76,12 +73,9 @@
       "control-field",
       "glass-view",
       "label",
-      "popover",
-      "radio-group",
       "skeleton",
       "sub-menu",
       "text",
-      "toast",
       "motion-confetti",
       "motion-menu",
       "motion-range-slider",
@@ -1732,12 +1726,10 @@
     "replaceExisting": true,
     "componentIds": [
       "accordion",
-      "button",
       "checkbox",
       "motion-add-to-cart",
       "motion-bouncy-accordion",
       "motion-checkbox",
-      "select",
       "slider",
       "switch",
       "tabs"
@@ -1747,11 +1739,6 @@
         "captureCommit": "095619657e967583a49a598ad53a7fd7f428cdd6",
         "sourceRun": "https://github.com/rsmp15/span/actions/runs/52008513412",
         "sha256": "7514f943ba7df2a5f2be09533451728d230e7d668c1a54839f413ba03981f08e"
-      },
-      "button": {
-        "captureCommit": "095619657e967583a49a598ad53a7fd7f428cdd6",
-        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52008513412",
-        "sha256": "b730a8aa992d0426f56e5cee2bdd02a0416c1038086d70509903de6fa4203c99"
       },
       "checkbox": {
         "captureCommit": "095619657e967583a49a598ad53a7fd7f428cdd6",
@@ -1779,11 +1766,6 @@
           "captureHarnessCommit": "f7dd36423c90176e498b85191401642a2ae3a856"
         }
       },
-      "select": {
-        "captureCommit": "095619657e967583a49a598ad53a7fd7f428cdd6",
-        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52008513412",
-        "sha256": "8a59952c33a7ca09b5f4235347497eb0d987e9ee0d2754843edf986277cb64f8"
-      },
       "slider": {
         "captureCommit": "095619657e967583a49a598ad53a7fd7f428cdd6",
         "sourceRun": "https://github.com/rsmp15/span/actions/runs/52008513412",
@@ -1806,19 +1788,6 @@
       "run": "52010105942"
     },
     "containerCorrections": {
-      "button": {
-        "originalSha256": "bd7af972d2319b200ac38d9ded78b351d24d01378993f04be74ceaf00e1075f5",
-        "originalDurationMs": 2739,
-        "correctedDurationMs": 2995,
-        "newSha256": "b730a8aa992d0426f56e5cee2bdd02a0416c1038086d70509903de6fa4203c99",
-        "method": "ISO-BMFF final stts decode-duration metadata correction to existing mvhd presentation extent; no re-encoding",
-        "allEncodedPacketPayloadHashesAndPtsDtsEqual": true,
-        "allDecodedFramePixelHashesAndPtsEqual": true,
-        "frameCount": 23,
-        "oldFinalDecodeSampleDeltaMs": 86,
-        "newFinalDecodeSampleDeltaMs": 342,
-        "sttsRowSplit": false
-      },
       "checkbox": {
         "originalSha256": "f96cfd1c0baee28cf27dce5051af893c2909587194c4de18c1111b3966845f2a",
         "originalDurationMs": 2734,
@@ -2135,6 +2104,148 @@
           "apkSourceRun": "52011198987",
           "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
           "captureHarnessCommit": "612b4781af316e8a902a7fee71e5418a78bb4acf"
+        }
+      }
+    }
+  },
+  {
+    "framework": "kotlin",
+    "artifactId": 17940247253,
+    "artifactSha256": "4a5ee3d355aac2be9193ba98067374814dd600f4742cd2ed0278bebaf7911f88",
+    "artifactRun": "52020290863",
+    "implementationCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+    "captureCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+    "selectedOnly": true,
+    "replaceExisting": true,
+    "componentIds": [
+      "button",
+      "dialog",
+      "menu",
+      "popover",
+      "radio",
+      "radio-group"
+    ],
+    "entries": {
+      "button": {
+        "captureCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52018564320",
+        "sha256": "fa7dda4e5a11b3d3bd0ada6ff2f916f3dcf9e301f8fa1166e3bfa004b84103d7"
+      },
+      "dialog": {
+        "captureCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52018564320",
+        "sha256": "d67cac917057ea091f6988510ec90345dc5136be88b4c1d7921fcd8f84905e12"
+      },
+      "menu": {
+        "captureCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52018564320",
+        "sha256": "15a935076bce53c3a51342c89eeed859128bc8294597485ae3b7e0c60f3be302"
+      },
+      "popover": {
+        "captureCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52020290863",
+        "sha256": "c5684ee18d108bfbd6d41c5d258cb2e050b4add8d2cdfa12b8a00a4be0891564",
+        "captureEvidence": {
+          "captureHarnessCommit": "10513000849b1667b619a531ec8ad012026f8ce8",
+          "apkSourceRun": "52018564320",
+          "apkSha256": "ae2aae0a6769a9d378d970f91896524a13018bb7fb9dc9e9e87aea74e83fcb45",
+          "gestureSequenceBoundsPx": [
+            [
+              78,
+              658,
+              232,
+              718
+            ],
+            [
+              35,
+              774,
+              125,
+              834
+            ],
+            [
+              78,
+              658,
+              232,
+              718
+            ]
+          ]
+        }
+      },
+      "radio": {
+        "captureCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52018564320",
+        "sha256": "21eb6d243720f0523985e9069afe50f8ab2e0c705a8fa9f732fb1c8939429a9d"
+      },
+      "radio-group": {
+        "captureCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52018564320",
+        "sha256": "821fd29adad4bebb654949d22ac51c1788bddf702b0e72f5c33f8d47c3406449"
+      }
+    }
+  },
+  {
+    "framework": "kotlin",
+    "artifactId": 17940379729,
+    "artifactSha256": "199c81d57e88951c69244a0d99f4872cba6055cc5c5b01af7a17e32d73b375eb",
+    "artifactRun": "52022680553",
+    "implementationCommit": "80897e302a349e3d28e2319f9975aecc1eaa4cff",
+    "captureCommit": "80897e302a349e3d28e2319f9975aecc1eaa4cff",
+    "selectedOnly": true,
+    "replaceExisting": true,
+    "componentIds": [
+      "select"
+    ],
+    "entries": {
+      "select": {
+        "captureCommit": "80897e302a349e3d28e2319f9975aecc1eaa4cff",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52022680553",
+        "sha256": "bb5ba2abc3d8cfb0d3522a620ddf329494ec65bdb78cb40f6a52f81f95c2adbc",
+        "captureEvidence": {
+          "captureHarnessCommit": "3c7ed7ad988481130b33e14c16cfc0171cb29561",
+          "apkSourceRun": "52019487903",
+          "apkSha256": "26c8349069fbc88d1b3ad44131a7f70847fff7b69c869a98a15bf2b3647b9d87"
+        }
+      }
+    }
+  },
+  {
+    "framework": "kotlin",
+    "artifactId": 17942750487,
+    "artifactSha256": "186f64e1ef9463847f95a799d9bdae68dcb5ac2a7bcf5b551c09db58ca587cd0",
+    "artifactRun": "52024889182",
+    "implementationCommit": "c455b963ac5ed5921b2c4d0840d1948813356ad2",
+    "captureCommit": "c455b963ac5ed5921b2c4d0840d1948813356ad2",
+    "selectedOnly": true,
+    "replaceExisting": true,
+    "componentIds": [
+      "toast"
+    ],
+    "entries": {
+      "toast": {
+        "captureCommit": "c455b963ac5ed5921b2c4d0840d1948813356ad2",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024889182",
+        "sha256": "45c5c6cfaa6276b9b802b4eeeb6483db5926c6c8962a8b82141dfef01bbfc527",
+        "captureEvidence": {
+          "gestureSequenceBoundsPx": [
+            [
+              78,
+              613,
+              218,
+              673
+            ],
+            [
+              78,
+              564,
+              218,
+              624
+            ],
+            [
+              78,
+              558,
+              218,
+              618
+            ]
+          ]
         }
       }
     }

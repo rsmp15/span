@@ -339,17 +339,6 @@
   },
   {
     "framework": "kotlin",
-    "componentId": "button",
-    "sourceSha256": "b730a8aa992d0426f56e5cee2bdd02a0416c1038086d70509903de6fa4203c99",
-    "responseMs": 1027,
-    "x": 0.18819,
-    "y": 0.24453,
-    "observedResponse": "Primary button changes Clicks count from 0 to 1.",
-    "captureEvidence": "Native hold; actual state 'Clicks: 0' → 'Clicks: 1'. Exact corrected MP4 digest verified; container-only metadata correction left actual decoded pixels and PTS unchanged; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
-    "basis": "observed-response"
-  },
-  {
-    "framework": "kotlin",
     "componentId": "checkbox",
     "sourceSha256": "7725aa54986fc2ffc180c5c61e690f6230ca81afd8ec3f4cdd2f3c2f494b9653",
     "responseMs": 1133,
@@ -390,17 +379,6 @@
     "y": 0.55547,
     "observedResponse": "Accept terms checkbox becomes checked.",
     "captureEvidence": "Native toggle-sequence; actual state 'Unchecked' → 'Checked'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
-    "basis": "observed-response"
-  },
-  {
-    "framework": "kotlin",
-    "componentId": "select",
-    "sourceSha256": "8a59952c33a7ca09b5f4235347497eb0d987e9ee0d2754843edf986277cb64f8",
-    "responseMs": 1537,
-    "x": 0.5,
-    "y": 0.49688,
-    "observedResponse": "First select field opens the native option popup.",
-    "captureEvidence": "Native three-taps; actual state 'No selection' → 'Express selected'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
     "basis": "observed-response"
   },
   {
@@ -555,6 +533,39 @@
     "y": 0.29333,
     "observedResponse": "Actual Join action changes status Ready to Joined; native control surfaces then move together.",
     "captureEvidence": "Actual native Android translucent fallback screenrecord, exact source SHA-256. Prior decoded sample 2514ms (Ready), first visible asserted response sample 3638ms; 1124ms between observed frames is sampling cadence, not input or animation timing. Target center from actual native gesture bounds on 540×1200 capture. Website pointer is illustrative, not captured touch timestamp or optical evidence.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "button",
+    "sourceSha256": "fa7dda4e5a11b3d3bd0ada6ff2f916f3dcf9e301f8fa1166e3bfa004b84103d7",
+    "responseMs": 704,
+    "x": 0.18542,
+    "y": 0.24453,
+    "observedResponse": "Actual primary button changes Clicks 0 to Clicks 1.",
+    "captureEvidence": "Actual native Android screenrecord, exact checksum-bound source. Previous decoded state at 658ms, first visible asserted response at 704ms; 46ms between actual samples is not input time or animation parity. Target center from actual native gesture bounds. Website pointer is illustrative, not measured touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "radio",
+    "sourceSha256": "21eb6d243720f0523985e9069afe50f8ab2e0c705a8fa9f732fb1c8939429a9d",
+    "responseMs": 702,
+    "x": 0.12917,
+    "y": 0.49648,
+    "observedResponse": "First actual native Radio state changes Off to On; later Off/On cycle remains visible.",
+    "captureEvidence": "Actual native Android screenrecord, exact checksum-bound source. Previous decoded state at 0ms, first visible asserted response at 702ms; 702ms between actual samples is not input time or animation parity. Target center from actual native gesture bounds. Website pointer is illustrative, not measured touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "radio-group",
+    "sourceSha256": "821fd29adad4bebb654949d22ac51c1788bddf702b0e72f5c33f8d47c3406449",
+    "responseMs": 1105,
+    "x": 0.5,
+    "y": 0.54922,
+    "observedResponse": "Actual Express row selected, Radio group changes standard to express.",
+    "captureEvidence": "Actual native Android screenrecord, exact checksum-bound source. Previous decoded state at 0ms, first visible asserted response at 1105ms; 1105ms between actual samples is not input time or animation parity. Target center from actual native gesture bounds. Website pointer is illustrative, not measured touch timestamp.",
     "basis": "observed-response"
   }
 ]

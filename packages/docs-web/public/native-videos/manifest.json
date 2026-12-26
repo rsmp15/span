@@ -4356,7 +4356,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Complete build task and collapse checklist; verified Tasks · 2 of 3",
+      "interaction": "Complete build task and collapse checklist; verified Tasks \u00b7 2 of 3",
       "durationMs": 3800,
       "width": 720,
       "height": 1280,
@@ -15433,7 +15433,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native type-select; actual state 'No selection' → 'Selected: Texas'",
+      "interaction": "Native type-select; actual state 'No selection' \u2192 'Selected: Texas'",
       "durationMs": 3072,
       "width": 720,
       "height": 1280,
@@ -15523,7 +15523,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native picker-cancel-remove; actual state '1 attachment(s)' → '0 attachment(s)'",
+      "interaction": "Native picker-cancel-remove; actual state '1 attachment(s)' \u2192 '0 attachment(s)'",
       "durationMs": 6720,
       "width": 720,
       "height": 1280,
@@ -15664,7 +15664,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native type-select; actual state 'No selection' → 'Selected: Lisbon'",
+      "interaction": "Native type-select; actual state 'No selection' \u2192 'Selected: Lisbon'",
       "durationMs": 2953,
       "width": 720,
       "height": 1280,
@@ -15754,7 +15754,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native date-live-confirm; actual state 'No date selected' → 'Date selected'",
+      "interaction": "Native date-live-confirm; actual state 'No date selected' \u2192 'Date selected'",
       "durationMs": 4873,
       "width": 720,
       "height": 1280,
@@ -15848,7 +15848,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Front' → 'Back'",
+      "interaction": "Native tap; actual state 'Front' \u2192 'Back'",
       "durationMs": 4800,
       "width": 720,
       "height": 1280,
@@ -15971,7 +15971,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Ready' → 'Pressed 1'",
+      "interaction": "Native tap; actual state 'Ready' \u2192 'Pressed 1'",
       "durationMs": 5394,
       "width": 720,
       "height": 1280,
@@ -16069,7 +16069,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native three-same; actual state 'Ready' → 'Details 3'",
+      "interaction": "Native three-same; actual state 'Ready' \u2192 'Details 3'",
       "durationMs": 4366,
       "width": 720,
       "height": 1280,
@@ -16157,7 +16157,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native two-taps; actual state 'Ready' → 'Share'",
+      "interaction": "Native two-taps; actual state 'Ready' \u2192 'Share'",
       "durationMs": 2400,
       "width": 720,
       "height": 1280,
@@ -16247,7 +16247,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native two-taps; actual state 'Ready' → 'Photo'",
+      "interaction": "Native two-taps; actual state 'Ready' \u2192 'Photo'",
       "durationMs": 4456,
       "width": 720,
       "height": 1280,
@@ -16351,7 +16351,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Ready' → 'Done'",
+      "interaction": "Native tap; actual state 'Ready' \u2192 'Done'",
       "durationMs": 4058,
       "width": 720,
       "height": 1280,
@@ -16449,7 +16449,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native type; actual state 'Ready' → 'Search: Notes'",
+      "interaction": "Native type; actual state 'Ready' \u2192 'Search: Notes'",
       "durationMs": 7000,
       "width": 720,
       "height": 1280,
@@ -16533,7 +16533,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Ready' → 'Week'",
+      "interaction": "Native tap; actual state 'Ready' \u2192 'Week'",
       "durationMs": 3714,
       "width": 720,
       "height": 1280,
@@ -16617,7 +16617,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native two-taps; actual state 'Ready' → 'Done'",
+      "interaction": "Native two-taps; actual state 'Ready' \u2192 'Done'",
       "durationMs": 7086,
       "width": 720,
       "height": 1280,
@@ -16721,7 +16721,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native slider; actual state 'Ready' → 'Volume 79%'",
+      "interaction": "Native slider; actual state 'Ready' \u2192 'Volume 79%'",
       "durationMs": 2980,
       "width": 720,
       "height": 1280,
@@ -16805,7 +16805,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Ready' → 'On'",
+      "interaction": "Native toggle-sequence; actual state 'Ready' \u2192 'On'",
       "durationMs": 3746,
       "width": 720,
       "height": 1280,
@@ -16893,7 +16893,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Ready' → 'Saved'",
+      "interaction": "Native tap; actual state 'Ready' \u2192 'Saved'",
       "durationMs": 4390,
       "width": 720,
       "height": 1280,
@@ -16991,7 +16991,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Ready' → 'Share'",
+      "interaction": "Native tap; actual state 'Ready' \u2192 'Share'",
       "durationMs": 4434,
       "width": 720,
       "height": 1280,
@@ -17075,7 +17075,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native two-taps; actual state 'Mode: fast' → 'Mode: deep'",
+      "interaction": "Native two-taps; actual state 'Mode: fast' \u2192 'Mode: deep'",
       "durationMs": 2328,
       "width": 720,
       "height": 1280,
@@ -17165,7 +17165,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'View: day' → 'View: week'",
+      "interaction": "Native tap; actual state 'View: day' \u2192 'View: week'",
       "durationMs": 4760,
       "width": 720,
       "height": 1280,
@@ -17282,7 +17282,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native drag; actual state 'Not moved' → 'Dropped: 14, 43'",
+      "interaction": "Native drag; actual state 'Not moved' \u2192 'Dropped: 14, 43'",
       "durationMs": 4680,
       "width": 720,
       "height": 1280,
@@ -17399,7 +17399,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native left; actual state 'Page: coast' → 'Page: summit'",
+      "interaction": "Native left; actual state 'Page: coast' \u2192 'Page: summit'",
       "durationMs": 4680,
       "width": 720,
       "height": 1280,
@@ -17509,7 +17509,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native left; actual state 'Page: coast' → 'Page: summit'",
+      "interaction": "Native left; actual state 'Page: coast' \u2192 'Page: summit'",
       "durationMs": 2535,
       "width": 720,
       "height": 1280,
@@ -17593,7 +17593,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native swipe-tap; actual state 'No action' → 'Saved'",
+      "interaction": "Native swipe-tap; actual state 'No action' \u2192 'Saved'",
       "durationMs": 6720,
       "width": 720,
       "height": 1280,
@@ -17736,7 +17736,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Quantity: 2' → 'Quantity: 3'",
+      "interaction": "Native tap; actual state 'Quantity: 2' \u2192 'Quantity: 3'",
       "durationMs": 4760,
       "width": 720,
       "height": 1280,
@@ -17862,7 +17862,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Progress: 35%' → 'Progress: 55%'",
+      "interaction": "Native tap; actual state 'Progress: 35%' \u2192 'Progress: 55%'",
       "durationMs": 4680,
       "width": 720,
       "height": 1280,
@@ -17985,7 +17985,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Progress: 35%' → 'Progress: 55%'",
+      "interaction": "Native tap; actual state 'Progress: 35%' \u2192 'Progress: 55%'",
       "durationMs": 4800,
       "width": 720,
       "height": 1280,
@@ -18101,7 +18101,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Selected: ordered' → 'Selected: shipped'",
+      "interaction": "Native tap; actual state 'Selected: ordered' \u2192 'Selected: shipped'",
       "durationMs": 4760,
       "width": 720,
       "height": 1280,
@@ -18218,7 +18218,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Collapsed' → 'Expanded'",
+      "interaction": "Native tap; actual state 'Collapsed' \u2192 'Expanded'",
       "durationMs": 3651,
       "width": 720,
       "height": 1280,
@@ -18302,7 +18302,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native hold; actual state 'Clicks: 0' → 'Clicks: 1'",
+      "interaction": "Native hold; actual state 'Clicks: 0' \u2192 'Clicks: 1'",
       "durationMs": 2995,
       "width": 720,
       "height": 1280,
@@ -18400,7 +18400,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Unchecked' → 'Checked'",
+      "interaction": "Native tap; actual state 'Unchecked' \u2192 'Checked'",
       "durationMs": 3450,
       "width": 720,
       "height": 1280,
@@ -18498,7 +18498,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native cart-sequence; actual state 'Quantity 0' → 'Quantity 1'",
+      "interaction": "Native cart-sequence; actual state 'Quantity 0' \u2192 'Quantity 1'",
       "durationMs": 2833,
       "width": 720,
       "height": 1280,
@@ -18588,7 +18588,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Collapsed' → 'Expanded'",
+      "interaction": "Native tap; actual state 'Collapsed' \u2192 'Expanded'",
       "durationMs": 4800,
       "width": 720,
       "height": 1280,
@@ -18715,7 +18715,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Unchecked' → 'Checked'",
+      "interaction": "Native toggle-sequence; actual state 'Unchecked' \u2192 'Checked'",
       "durationMs": 2697,
       "width": 720,
       "height": 1280,
@@ -18803,7 +18803,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native three-taps; actual state 'No selection' → 'Express selected'",
+      "interaction": "Native three-taps; actual state 'No selection' \u2192 'Express selected'",
       "durationMs": 3815,
       "width": 720,
       "height": 1280,
@@ -18893,7 +18893,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native slider; actual state 'Volume 30' → 'Volume 79'",
+      "interaction": "Native slider; actual state 'Volume 30' \u2192 'Volume 79'",
       "durationMs": 4800,
       "width": 720,
       "height": 1280,
@@ -19004,7 +19004,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Unchecked' → 'Checked'",
+      "interaction": "Native toggle-sequence; actual state 'Unchecked' \u2192 'Checked'",
       "durationMs": 2918,
       "width": 720,
       "height": 1280,
@@ -19088,7 +19088,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Tab: standard' → 'Tab: appearance'",
+      "interaction": "Native tap; actual state 'Tab: standard' \u2192 'Tab: appearance'",
       "durationMs": 4800,
       "width": 720,
       "height": 1280,
@@ -19213,7 +19213,7 @@
         "osVersion": "16 (API 36)",
         "simulator": true
       },
-      "interaction": "Actual native physical left swipe: Highland → Coastline, Card 2.",
+      "interaction": "Actual native physical left swipe: Highland \u2192 Coastline, Card 2.",
       "durationMs": 2427,
       "width": 540,
       "height": 1200,
@@ -19299,7 +19299,7 @@
         "osVersion": "16 (API 36)",
         "simulator": true
       },
-      "interaction": "Actual native physical left swipe: Highland → Coastline, Card 2.",
+      "interaction": "Actual native physical left swipe: Highland \u2192 Coastline, Card 2.",
       "durationMs": 2325,
       "width": 540,
       "height": 1200,
@@ -19557,7 +19557,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Saved: No' → 'Saved: Yes'",
+      "interaction": "Native toggle-sequence; actual state 'Saved: No' \u2192 'Saved: Yes'",
       "durationMs": 7086,
       "width": 720,
       "height": 1280,
@@ -19642,7 +19642,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Copies: 0' → 'Copies: 1'",
+      "interaction": "Native tap; actual state 'Copies: 0' \u2192 'Copies: 1'",
       "durationMs": 4600,
       "width": 720,
       "height": 1280,
@@ -19727,7 +19727,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Likes: 128' → 'Likes: 129'",
+      "interaction": "Native toggle-sequence; actual state 'Likes: 128' \u2192 'Likes: 129'",
       "durationMs": 6963,
       "width": 720,
       "height": 1280,
@@ -19843,7 +19843,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Lock: Locked' → 'Lock: Unlocked'",
+      "interaction": "Native toggle-sequence; actual state 'Lock: Locked' \u2192 'Lock: Unlocked'",
       "durationMs": 3878,
       "width": 720,
       "height": 1280,
@@ -19928,7 +19928,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Audio: Unmuted' → 'Audio: Muted'",
+      "interaction": "Native toggle-sequence; actual state 'Audio: Unmuted' \u2192 'Audio: Muted'",
       "durationMs": 6907,
       "width": 720,
       "height": 1280,
@@ -20057,7 +20057,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Unread: 0' → 'Unread: 1'",
+      "interaction": "Native tap; actual state 'Unread: 0' \u2192 'Unread: 1'",
       "durationMs": 4887,
       "width": 720,
       "height": 1280,
@@ -20183,7 +20183,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Votes: 412' → 'Votes: 413'",
+      "interaction": "Native toggle-sequence; actual state 'Votes: 412' \u2192 'Votes: 413'",
       "durationMs": 5716,
       "width": 720,
       "height": 1280,
@@ -20268,7 +20268,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native follow; actual state 'Subscription: Not following' → 'Subscription: Following'",
+      "interaction": "Native follow; actual state 'Subscription: Not following' \u2192 'Subscription: Following'",
       "durationMs": 3538,
       "width": 720,
       "height": 1280,
@@ -20353,7 +20353,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native deck; actual state 'Deck: Ready' → 'Deck: Liked Maya'",
+      "interaction": "Native deck; actual state 'Deck: Ready' \u2192 'Deck: Liked Maya'",
       "durationMs": 3380,
       "width": 720,
       "height": 1280,
@@ -20438,7 +20438,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native stepwise-full-swipe; actual state 'Action: Ready' → 'Action: Delete Inspect data flow'",
+      "interaction": "Native stepwise-full-swipe; actual state 'Action: Ready' \u2192 'Action: Delete Inspect data flow'",
       "durationMs": 6818,
       "width": 720,
       "height": 1280,
@@ -20566,7 +20566,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native long-drag; actual state 'Order: Inspect data flow,Build component,Verify behavior' → 'Order: Build component,Verify behavior,Inspect data flow'",
+      "interaction": "Native long-drag; actual state 'Order: Inspect data flow,Build component,Verify behavior' \u2192 'Order: Build component,Verify behavior,Inspect data flow'",
       "durationMs": 7224,
       "width": 720,
       "height": 1280,
@@ -20651,7 +20651,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Card: Not selected' → 'Card: Selected'",
+      "interaction": "Native toggle-sequence; actual state 'Card: Not selected' \u2192 'Card: Selected'",
       "durationMs": 2831,
       "width": 720,
       "height": 1280,
@@ -20732,7 +20732,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -20825,7 +20825,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -20918,7 +20918,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -21011,7 +21011,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -21104,7 +21104,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -21197,7 +21197,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -21288,7 +21288,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52013726539",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },

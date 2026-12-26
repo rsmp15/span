@@ -584,6 +584,20 @@
               "apkSha256": {
                 "type": "string",
                 "pattern": "^[a-f0-9]{64}$"
+              },
+              "gestureSequenceBoundsPx": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 20,
+                "items": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
               }
             },
             "dependentRequired": {

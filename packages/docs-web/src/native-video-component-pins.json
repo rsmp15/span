@@ -138,7 +138,7 @@
     "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
   },
   "button": {
-    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+    "kotlin": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7"
   },
   "checkbox": {
     "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
@@ -165,7 +165,7 @@
     "kotlin": "a080c93a76116a0b9120057dfd1625bb13c8a697"
   },
   "select": {
-    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+    "kotlin": "80897e302a349e3d28e2319f9975aecc1eaa4cff"
   },
   "slider": {
     "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
@@ -199,5 +199,23 @@
   },
   "motion-follow-button": {
     "kotlin": "37020b6b3cfb6296e63d302b065b90c670cd9908"
+  },
+  "dialog": {
+    "kotlin": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7"
+  },
+  "menu": {
+    "kotlin": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7"
+  },
+  "popover": {
+    "kotlin": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7"
+  },
+  "radio": {
+    "kotlin": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7"
+  },
+  "radio-group": {
+    "kotlin": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7"
+  },
+  "toast": {
+    "kotlin": "c455b963ac5ed5921b2c4d0840d1948813356ad2"
   }
 }

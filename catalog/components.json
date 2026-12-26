@@ -1061,6 +1061,34 @@
         "run": "https://github.com/rsmp15/span/actions/runs/52018908399",
         "scope": "Separate newer combined Flutter package with all133 registered native routes and actual SDK/native checks, exact dependency lock and actual native plain fallback evidence. Existing component media and source excerpts retain their own immutable older capture-source labels; this is newer package setup, not a re-pin of those recordings."
       }
+    },
+    "corePopupActions": {
+      "kotlin": {
+        "commit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+        "run": "https://github.com/rsmp15/span/actions/runs/52018564320",
+        "scope": "Six independently approved actual native Button/Dialog/Menu/Popover/Radio/Radio Group source and state-capture refinements; Popover actual immutable exact APK source recapture52020290863. Source-specific standalone compile run52022153919. Select and Toast remain separately gated, not included here. No universal pixel or frame-time parity."
+      }
+    },
+    "coreSelect": {
+      "kotlin": {
+        "commit": "80897e302a349e3d28e2319f9975aecc1eaa4cff",
+        "run": "https://github.com/rsmp15/span/actions/runs/52022680553",
+        "scope": "Exact corrected Select native gallery actual three-tap No selection→Express selected and separate full device geometry fixture 1080×2400; run source native full133 green52019487903, actual capture immutable APK source held, harness3c7ed7. Real measured native inset/row bounds, not timing or universal parity."
+      }
+    },
+    "coreToast": {
+      "kotlin": {
+        "commit": "c455b963ac5ed5921b2c4d0840d1948813356ad2",
+        "run": "https://github.com/rsmp15/span/actions/runs/52024889182",
+        "scope": "Exact final native Kotlin Toast source, real Android count0→3 and three clearly visible progressive rear layers with no clipping in actual gallery capture. Separate raw8 matched native diagnostic scenes all verified, native source same APK build. Source-specific geometry/state proof, not shadow/timing or global parity."
+      }
+    },
+    "kotlinCombinedPackage": {
+      "kotlin": {
+        "commit": "c455b963ac5ed5921b2c4d0840d1948813356ad2",
+        "run": "https://github.com/rsmp15/span/actions/runs/52024889182",
+        "scope": "Separate latest combined native Kotlin 133-family package with actual full native build/interaction verification and final native Toast source corrections. Older exact component snippets and native recording source pins remain distinct. This combined package setup is not a media re-pin or claim every old copied excerpt matches the newest source."
+      }
     }
   },
   "recommendedPackages": {
