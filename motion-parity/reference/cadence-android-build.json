@@ -1,0 +1,6 @@
+{
+  "fixture": "motion-reference-v1-cadence",
+  "upstream": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+  "witness": "8x8dp four binary cells at root bottom-right; outside all component measurements",
+  "cases": 4
+}
