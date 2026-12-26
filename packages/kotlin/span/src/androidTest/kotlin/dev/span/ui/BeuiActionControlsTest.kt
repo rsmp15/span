@@ -83,7 +83,7 @@ class BeuiActionControlsTest {
                 org.junit.Assert.assertTrue(action(layouts))
             }
             val result=layouts.single()
-            org.junit.Assert.assertFalse("Following layout overflow: ${result.size}",result.hasVisualOverflow)
+            org.junit.Assert.assertFalse("Following layout overflow: ${result.size}; width=${result.didOverflowWidth}; height=${result.didOverflowHeight}; lineEnd=${result.getLineEnd(0,visibleEnd=true)}",result.hasVisualOverflow)
             org.junit.Assert.assertEquals(1,result.lineCount)
             org.junit.Assert.assertEquals("Following".length,result.getLineEnd(0,visibleEnd=true))
         }

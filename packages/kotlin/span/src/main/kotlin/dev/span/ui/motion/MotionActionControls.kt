@@ -222,33 +222,33 @@ private val plusSegments=listOf(actionSegment(12,5,12,19),actionSegment(5,12,19,
     }
     val circle=phase!=0
     val text=if(following)"Following"else"Follow"
-    val density=LocalDensity.current;val measure=rememberTextMeasurer()
-    // Resolve precisely the same text style for measurement and rendering.
-    // Material Text may inherit letter spacing; a mismatched measure truncates "Following".
-    val labelStyle=LocalTextStyle.current.merge(TextStyle(fontSize=14.sp,fontWeight=FontWeight.SemiBold,
+    // Use the actual laid-out Text width instead of a second, potentially
+    // different text-measurement pass. Native animateContentSize morphs the
+    // measured intrinsic pill; the text is unbounded while it is laid out.
+    val labelStyle=LocalTextStyle.current.merge(TextStyle(fontSize=14.sp,lineHeight=20.sp,fontWeight=FontWeight.SemiBold,
         fontFamily=FontFamily.SansSerif,letterSpacing=0.sp,platformStyle=PlatformTextStyle(includeFontPadding=true)))
-    val measured=measure.measure(text,style=labelStyle,maxLines=1,softWrap=false).size
-    val labelWidth=with(density){(measured.width+2).toDp()} // integer pixel / raster edge guard
-    val pillHeight=maxOf(36.dp,with(density){measured.height.toDp()}+12.dp)
-    val width by animateDpAsState(if(circle)pillHeight else maxOf(pillHeight,46.dp+labelWidth),if(no)snap()else MotionPhysics.layout(),label="follow pill width")
     val opacity by animateFloatAsState(if(circle)0f else 1f,if(no)snap()else tween(if(circle)120 else 160,if(circle)0 else 80,MotionPhysics.easeOut),label="follow label")
     val solid=!following||circle;val ink=if(solid)c.onPrimary else c.foreground
     val interactions=remember{MutableInteractionSource()};val pressed by interactions.collectIsPressedAsState()
     val scale by animateFloatAsState(if(pressed&&!no).93f else 1f,if(no)snap()else MotionPhysics.press(),label="follow press")
-    Box(Modifier.scale(scale).then(modifier).width(width.coerceAtLeast(pillHeight)).height(pillHeight).clip(CircleShape)
+    Box(Modifier.scale(scale).then(modifier).clip(CircleShape)
         .background(if(solid)c.primary else Color.Transparent).then(if(solid)Modifier else Modifier.border(1.dp,c.borderStrong,CircleShape))
         .semantics{contentDescription="Follow";stateDescription=if(following)"Following"else"Not following"}
-        .selectable(following,interactionSource=interactions,indication=null,role=Role.Button){onChange(!following)}){
-        Box(Modifier.align(if(circle)Alignment.Center else Alignment.CenterStart).then(if(circle)Modifier else Modifier.padding(start=10.dp)).size(16.dp),contentAlignment=Alignment.Center){
-            when(phase){
-                1->CircularProgressIndicator(Modifier.fillMaxSize(),color=ink,strokeWidth=2.dp)
-                else->Canvas(Modifier.fillMaxSize()){scale(size.width/24f,size.height/24f,pivot=Offset.Zero){
-                    actionDrawSegments(if(following)standardCheck else plusSegments,if(following)draw.value else 1f,ink,2.5f)
-                }}
+        .selectable(following,interactionSource=interactions,indication=null,role=Role.Button){onChange(!following)}
+        .animateContentSize(animationSpec=if(no)snap()else MotionPhysics.layout(),alignment=Alignment.Center),contentAlignment=Alignment.Center){
+        Row(Modifier.defaultMinSize(minWidth=36.dp,minHeight=36.dp)
+            .padding(start=10.dp,end=if(circle)10.dp else 14.dp,top=6.dp,bottom=6.dp),
+            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
+            Box(Modifier.size(16.dp),contentAlignment=Alignment.Center){
+                when(phase){
+                    1->CircularProgressIndicator(Modifier.fillMaxSize(),color=ink,strokeWidth=2.dp)
+                    else->Canvas(Modifier.fillMaxSize()){scale(size.width/24f,size.height/24f,pivot=Offset.Zero){
+                        actionDrawSegments(if(following)standardCheck else plusSegments,if(following)draw.value else 1f,ink,2.5f)
+                    }}
+                }
             }
-        }
-        if(opacity>0f)Box(Modifier.align(Alignment.CenterStart).padding(start=32.dp).width(labelWidth).alpha(opacity),contentAlignment=Alignment.CenterStart){
-            Text(text,color=ink,style=labelStyle,maxLines=1,softWrap=false)
+            if(!circle)Text(text,Modifier.wrapContentWidth(unbounded=true).padding(end=2.dp).alpha(opacity),
+                color=ink,style=labelStyle,maxLines=1,softWrap=false)
         }
     }
 }
