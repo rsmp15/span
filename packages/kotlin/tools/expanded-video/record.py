@@ -45,7 +45,9 @@ def shell(*args,**kwargs):return adb('shell',*args,**kwargs)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def xml():
     path='/sdcard/span-expanded.xml'
-    shell('uiautomator','dump','--compressed',path,timeout=15)
+    shell('rm','-f',path)
+    result=shell('uiautomator','dump','--compressed',path,timeout=15)
+    if 'ERROR' in result:raise RuntimeError('Actual hierarchy dump failed: '+result)
     return shell('cat',path)
 def nodes(data):return list(ET.fromstring(data).iter('node'))
 def bounds(node):
@@ -93,26 +95,36 @@ def valid_state(actual,expected):
     if expected=='Dropped: ':
         return actual.startswith(expected) and actual!='Dropped: 0, 0'
     return actual==expected
-def await_feedback(tag,expected,max_wait=12):
+def await_feedback(tag,expected,max_wait=12,reader=actual_feedback,validator=valid_state):
     end=time.monotonic()+max_wait
     while time.monotonic()<end:
         try:
-            data=xml();actual=actual_feedback(data,tag)
-            if valid_state(actual,expected):return data,actual
+            data=xml();actual=reader(data,tag)
+            if validator(actual,expected):return data,actual
         except Exception:pass
         time.sleep(.45)
     raise RuntimeError(f'Expected real {tag} state {expected!r}; latest {actual if "actual" in locals() else "missing"}')
+def awake():
+    shell('input','keyevent','KEYCODE_WAKEUP')
+    shell('wm','dismiss-keyguard')
+    shell('svc','power','stayon','true')
+    time.sleep(.4)
 def launch(component):
+    awake()
     shell('am','force-stop',PACKAGE)
     result=shell('am','start','-W','-n',PACKAGE+'/.MainActivity','--es','span_capture_component',component)
     if 'Error:' in result:raise RuntimeError(result)
+    time.sleep(.8)
+    last='';err=''
     for n in range(8):
         try:
-            data=xml()
+            data=xml();last=data
             if any(field(x,'text')=='Live preview' for x in nodes(data)):return data
-        except Exception:pass
+        except Exception as exc:err=repr(exc)
         time.sleep(.5)
-    raise RuntimeError("Actual capture route did not open: "+component)
+    labels=[(field(x,'text'),field(x,'content-desc')) for x in nodes(last) if field(x,'text') or field(x,'content-desc')] if last else []
+    resumed=[x.strip() for x in shell('dumpsys','activity','activities').splitlines() if 'mResumedActivity' in x or 'topResumedActivity' in x]
+    raise RuntimeError(f'Actual capture route did not open {component}; launch {result!r}; latest labels {labels[:16]}; actual resumed {resumed}; dump {err}')
 def snap(path):path.write_bytes(adb('exec-out','screencap','-p',binary=True))
 def pt(b,f=.5,g=.5):return (round(b[0]+(b[2]-b[0])*f),round(b[1]+(b[3]-b[1])*g))
 def touch(b):
@@ -191,17 +203,17 @@ def record_sampled(raw,tmp,action,seconds):
         captureElapsedMs=round((frames[-1][0]-frames[0][0])*1000),
         sampleElapsedMs=[round((t-frames[0][0])*1000,3) for t,_ in frames])
 
-def capture(component,dest,sampled=False):
-    data=launch(component);data,b,second,action,expected,tag,kind=action_for(component,data)
-    before=actual_feedback(data,tag)
-    if valid_state(before,expected):raise RuntimeError("Initial state already equals target")
+def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual_feedback,validator=valid_state):
+    data=launch(component);data,b,second,action,expected,tag,kind=prepare_action(component,data)
+    before=reader(data,tag)
+    if validator(before,expected):raise RuntimeError("Initial state already equals target")
     evidence=dest/'diagnostics';evidence.mkdir(exist_ok=True)
     before_png=evidence/(component+'-before.png');after_png=evidence/(component+'-after.png')
     (evidence/(component+'-before.xml')).write_text(data);snap(before_png)
     remote='/sdcard/span-expanded-'+component+'.mp4'
     shell('rm','-f',remote)
     # Multistep native flows need time for actual platform popup/IME transitions.
-    seconds=7 if kind in ('two-taps','type-select','type','swipe-tap') else 5
+    seconds=7 if kind in ('two-taps','three-taps','type-select','type','swipe-tap','long-drag') else 5
     with tempfile.TemporaryDirectory() as tmp:
         raw=pathlib.Path(tmp)/'raw.mp4'
         sampling={}
@@ -218,7 +230,7 @@ def capture(component,dest,sampled=False):
             finally:
                 if rec.poll() is None:rec.terminate();rec.wait(timeout=8)
             adb('pull',remote,raw);shell('rm','-f',remote)
-        post,actual=await_feedback(tag,expected)
+        post,actual=await_feedback(tag,expected,reader=reader,validator=validator)
         (evidence/(component+'-after.xml')).write_text(post);snap(after_png)
         raw_info=json.loads(run('ffprobe','-v','error','-show_streams','-show_format','-of','json',str(raw)))
         dur=float(raw_info['format']['duration'])
@@ -248,7 +260,7 @@ def capture(component,dest,sampled=False):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=3);p.add_argument('--ids',nargs='+',default=[])
     args=p.parse_args();args.output.mkdir(parents=True,exist_ok=True);(args.output/'kotlin').mkdir(exist_ok=True)
-    shell('wm','size','720x1280');shell('wm','density','200')
+    shell('wm','size','720x1280');shell('wm','density','200');awake()
     for key in ['window_animation_scale','transition_animation_scale','animator_duration_scale']:shell('settings','put','global',key,'1')
     shell('settings','put','system','show_touches','1')
     ids=args.ids or [k for n,k in enumerate(PLAY) if n%args.shards==args.shard]

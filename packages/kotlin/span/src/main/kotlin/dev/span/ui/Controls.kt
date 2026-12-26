@@ -4,7 +4,8 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
@@ -23,15 +24,19 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.key.*
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
@@ -68,27 +73,85 @@ private val cssEase=CubicBezierEasing(.25f,.1f,.25f,1f)
         Box(Modifier.offset(x=offset,y=2.dp).size(28.dp,20.dp).shadow(1.dp,CircleShape).clip(CircleShape).background(thumbColor),contentAlignment=Alignment.Center){thumbContent?.invoke()}
     }
 }
-@OptIn(ExperimentalMaterial3Api::class)
+/** Native Compose slider whose mapping uses the actual thumb centre / full track.
+ * Material Slider's relative drag discarded part of the identical reference
+ * gesture after touch slop. Absolute mapping keeps the visual and value endpoints
+ * aligned. Native accessible range semantics, keyboard input and RTL remain exposed.
+ */
 @Composable fun SpanSlider(value:Float,onValueChange:(Float)->Unit,modifier:Modifier=Modifier,range:ClosedFloatingPointRange<Float> = 0f..100f,steps:Int=0,enabled:Boolean=true,onValueChangeFinished:(()->Unit)?=null){
+    require(range.endInclusive>range.start && steps>=0)
     val c=SpanTheme.colors
-    val interaction=remember{MutableInteractionSource()}
-    val dragged by interaction.collectIsDraggedAsState()
-    val scale by animateFloatAsState(if(dragged).9f else 1f,if(enabled)SpanHeroTiming.physical(200f,15f,.5f,.001f)else snap(),label="slider knob drag scale")
-    val fraction=((value-range.start)/(range.endInclusive-range.start).coerceAtLeast(.0001f)).coerceIn(0f,1f)
-    // Material Slider retains its native gestures, value semantics and keyboard handling.
-    // Slot rendering maps the pinned 20dp full track / 28x20dp knob container; Material's
-    // actual layout and touch target are intentionally retained for Android accessibility.
-    Slider(value,onValueChange,modifier.height(20.dp).alpha(if(enabled)1f else .5f),enabled=enabled,valueRange=range,steps=steps,onValueChangeFinished=onValueChangeFinished,
-        interactionSource=interaction,colors=SliderDefaults.colors(thumbColor=c.accent,activeTrackColor=c.accent,inactiveTrackColor=c.default),
-        thumb={
-            Box(Modifier.size(28.dp,20.dp).semantics{contentDescription="Slider thumb"}.clip(RoundedCornerShape(12.dp)).background(c.accent).padding(2.dp)){
-                Box(Modifier.fillMaxSize().scale(scale).shadow(1.dp,RoundedCornerShape(12.dp)).clip(RoundedCornerShape(12.dp)).background(c.accentForeground))
-            }
-        },track={
-            Box(Modifier.fillMaxWidth().height(20.dp).clip(RoundedCornerShape(12.dp)).background(c.default)){
-                Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(c.accent))
-            }
-        })
+    val rtl=LocalLayoutDirection.current==LayoutDirection.Rtl
+    val safe=value.coerceIn(range)
+    val current by rememberUpdatedState(safe)
+    val callback by rememberUpdatedState(onValueChange)
+    val finish by rememberUpdatedState(onValueChangeFinished)
+    var dragged by remember{mutableStateOf(false)}
+    val scale by animateFloatAsState(if(dragged&&enabled).9f else 1f,
+        if(enabled)SpanHeroTiming.physical(200f,15f,.5f,.001f)else snap(),label="slider knob drag scale")
+    val span=range.endInclusive-range.start
+    val fraction=((safe-range.start)/span).coerceIn(0f,1f)
+    fun snapValue(raw:Float):Float {
+        val normalized=((raw-range.start)/span).coerceIn(0f,1f)
+        val quantized=if(steps>0){val increments=steps+1; (normalized*increments).roundToInt().toFloat()/increments}else normalized
+        return range.start+quantized*span
+    }
+    fun publish(raw:Float){val next=snapValue(raw);if(abs(next-current)>.0001f)callback(next)}
+    val input=if(!enabled)Modifier else Modifier.pointerInput(range,steps,rtl){
+        val thumb=28.dp.toPx().coerceAtMost(size.width.toFloat())
+        fun update(x:Float){
+            val physical=((x-thumb/2f)/(size.width-thumb).coerceAtLeast(1f)).coerceIn(0f,1f)
+            publish(range.start+(if(rtl)1f-physical else physical)*span)
+        }
+        awaitEachGesture{
+            val down=awaitFirstDown(requireUnconsumed=false)
+            var horizontal=false
+            var cancelled=false
+            try {
+                while(true){
+                    val event=awaitPointerEvent()
+                    val change=event.changes.firstOrNull{it.id==down.id}?:break
+                    if(!horizontal&&change.isConsumed){cancelled=true;break}
+                    val dx=change.position.x-down.position.x;val dy=change.position.y-down.position.y
+                    if(!horizontal){
+                        if(abs(dy)>viewConfiguration.touchSlop&&abs(dy)>abs(dx)){cancelled=true;break}
+                        if(abs(dx)>viewConfiguration.touchSlop){horizontal=true;dragged=true}
+                    }
+                    if(horizontal){update(change.position.x);change.consume()}
+                    if(!change.pressed){
+                        if(!cancelled){if(!horizontal){update(change.position.x);change.consume()};finish?.invoke()}
+                        break
+                    }
+                }
+            } finally {dragged=false}
+        }
+    }
+    val keyboard=Modifier.onKeyEvent{event->
+        if(!enabled||event.type!=KeyEventType.KeyDown)false else{
+            val increment=if(steps>0)span/(steps+1)else span/20f
+            val direction=when(event.key){Key.DirectionLeft->if(rtl)1 else -1;Key.DirectionRight->if(rtl)-1 else 1;Key.DirectionUp->1;Key.DirectionDown->-1;else->0}
+            if(direction==0)false else{publish(current+increment*direction);finish?.invoke();true}
+        }
+    }
+    BoxWithConstraints(modifier.fillMaxWidth().height(20.dp).alpha(if(enabled)1f else .5f).semantics{
+        progressBarRangeInfo=ProgressBarRangeInfo(safe,range,steps)
+        if(!enabled)disabled()else setProgress{target->
+            val next=snapValue(target)
+            if(abs(next-current)<=.0001f)false else{callback(next);finish?.invoke();true}
+        }
+    }.then(keyboard).focusable(enabled).then(input),contentAlignment=Alignment.CenterStart){
+        val thumbWidth=minOf(maxWidth,28.dp)
+        val physical=if(rtl)1f-fraction else fraction
+        val thumbX=(maxWidth-thumbWidth)*physical
+        val fillWidth=(maxWidth-thumbWidth)*fraction+thumbWidth/2
+        val shape=RoundedCornerShape(12.dp)
+        Box(Modifier.matchParentSize().clip(shape).background(c.default)){
+            Box(Modifier.align(if(rtl)AbsoluteAlignment.CenterRight else AbsoluteAlignment.CenterLeft).width(fillWidth).fillMaxHeight().background(c.accent))
+        }
+        Box(Modifier.align(AbsoluteAlignment.CenterLeft).absoluteOffset(x=thumbX).size(thumbWidth,20.dp).semantics{contentDescription="Slider thumb"}.clip(shape).background(c.accent).padding(2.dp)){
+            Box(Modifier.fillMaxSize().scale(scale).shadow(1.dp,shape).clip(shape).background(c.accentForeground))
+        }
+    }
 }
 @Composable fun SpanRangeSlider(value:ClosedFloatingPointRange<Float>,onValueChange:(ClosedFloatingPointRange<Float>)->Unit,modifier:Modifier=Modifier,range:ClosedFloatingPointRange<Float> = 0f..100f,steps:Int=0,enabled:Boolean=true){
     val c=SpanTheme.colors
