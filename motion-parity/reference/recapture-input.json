@@ -6,5 +6,6 @@
   "digest": "sha256:25c090cd1324173a752e367b2ecf992eaf3d7d591a1a33a9e147ef6bd98582c5",
   "jobName": "reference-v2",
   "buildStep": "Build actual pinned native RN fixture",
-  "sdkHelper": true
+  "sdkHelper": true,
+  "retry": "sdk-capture-parser-syntax-verified"
 }
