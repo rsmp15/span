@@ -1,7 +1,7 @@
 name: Span Flutter beUI Action Full Native Raster
 on:
   push:
-    branches: [codex/span-flutter-beui-actions-full-full]
+    branches: [codex/span-flutter-beui-actions-full]
   workflow_dispatch:
 permissions:
   contents: read
