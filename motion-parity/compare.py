@@ -10,7 +10,7 @@ import argparse, csv, hashlib, json, pathlib, subprocess
 import cv2
 import numpy as np
 
-FIELDS=('componentId','variant','fixture','gesture','theme','reducedMotion','platform')
+FIELDS=('componentId','variant','fixture','gesture','transition','gestureDurationMs','theme','reducedMotion','platform')
 def load_clip(meta_path):
     meta=json.loads(pathlib.Path(meta_path).read_text())
     clip=pathlib.Path(meta_path).parent/meta['clip']
@@ -40,6 +40,15 @@ def process(pts,frames,regions,side):
         if xb<=xa or yb<=ya: raise ValueError('empty ROI')
         baseline=frames[0][ya:yb,xa:xb].astype(np.float32)
         targets=config.get('target'); bg=config.get('background')
+        templates=[]
+        if config.get('rotationTemplate'):
+            ink=np.clip((255-baseline.mean(axis=2))/255,0,1).astype(np.float32)
+            ys,xs=np.nonzero(ink>.35)
+            if len(xs)>5:
+                pivot=(float((xs.min()+xs.max())/2),float((ys.min()+ys.max())/2))
+                for angle in range(-180,181,5):
+                    matrix=cv2.getRotationMatrix2D(pivot,angle,1)
+                    templates.append((angle,cv2.warpAffine(ink,matrix,(ink.shape[1],ink.shape[0]))))
         rows=[]
         for t,frame in zip(pts,frames):
             region=frame[ya:yb,xa:xb].astype(np.float32)
@@ -58,6 +67,17 @@ def process(pts,frames,regions,side):
                            centerY=float(ys.mean()/region.shape[0]) if len(xs) else None,
                            width=float((xs.max()-xs.min()+1)/region.shape[1]) if len(xs) else None,
                            height=float((ys.max()-ys.min()+1)/region.shape[0]) if len(xs) else None)
+            if config.get('rotationTemplate'):
+                angle=confidence=None
+                if templates:
+                    ink=np.clip((255-region.mean(axis=2))/255,0,1)
+                    errs=[float(np.mean((ink-template)**2)) for _,template in templates]
+                    idx=int(np.argmin(errs))
+                    confidence=errs[idx]
+                    # Report unknown if shape moved/clipped or font contamination
+                    # dominates the fit; degrees are image CCW, 5-degree grid.
+                    if confidence<.02: angle=templates[idx][0]
+                row.update(rotationDegreesCCW=angle,rotationTemplateMse=confidence)
             rows.append(row)
         result[name]=rows
     return result
@@ -121,6 +141,7 @@ def main():
                          'timeGapMs':abs(float(ctimes[i])-tm)}
                     for k in metrics:
                         v=None if r.get(k) is None or c.get(k) is None else abs(r[k]-c[k])
+                        if v is not None and k=='rotationDegreesCCW': v=min(v,360-v)
                         row[k+'AbsError']=v
                         if v is not None:err[k].append(v)
                     table.append(row)
