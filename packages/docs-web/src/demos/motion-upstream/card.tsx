@@ -1,5 +1,5 @@
 // MIT Copyright (c) 2026 Saurabh Chauhan. Source: https://github.com/starc007/ui-components/blob/0820a358bf817735809e2574f9477344df14665a/components/motion/card.tsx
-// Span adaptation: local import paths only, no upstream imagery, Pro media or services.
+// Span adaptation: local import paths and explicit DOM-to-motion type cast for this React version; no upstream imagery, Pro media or services.
 "use client";
 
 import { animate, isDragActive, motion, useMotionValue, useReducedMotion } from "motion/react";
@@ -105,7 +105,7 @@ export function Card({
   return (
     <CardSizeContext.Provider value={size}>
       <motion.div
-        {...(props as React.ComponentProps<typeof motion.div>)}
+        {...(props as unknown as React.ComponentProps<typeof motion.div>)}
         onPointerDown={press}
         // Only an interactive card carries the scale, so a plain one keeps
         // any transform the caller gives it.
