@@ -101,12 +101,19 @@ def process(pts,frames,regions,side,tracking_frame=None):
                     elif color_class=='blue':hue=(blue-red>18)&(blue-green>8)
                     elif color_class=='white':hue=(red>247)&(green>247)&(blue>247)
                     elif color_class=='red':hue=(red-green>24)&(red-blue>24)
+                    elif color_class=='dark':hue=(red<100)&(green<100)&(blue<100)
                     else:raise ValueError(f'Unknown marker color class {color_class}')
                     alpha=np.where(hue,alpha,0)
                     count,labels,stats,_=cv2.connectedComponentsWithStats((alpha>.12).astype(np.uint8),connectivity=8)
                     if count>1:
-                        largest=1+int(np.argmax(stats[1:,cv2.CC_STAT_AREA]))
-                        alpha=np.where(labels==largest,alpha,0)
+                        maximum=config.get(side+'ComponentMaxPx')
+                        minimum=config.get(side+'ComponentMinPx',1)
+                        eligible=[i for i in range(1,count) if minimum<=stats[i,cv2.CC_STAT_WIDTH] and minimum<=stats[i,cv2.CC_STAT_HEIGHT]
+                            and (maximum is None or max(stats[i,cv2.CC_STAT_WIDTH],stats[i,cv2.CC_STAT_HEIGHT])<=maximum)]
+                        if eligible:
+                            largest=max(eligible,key=lambda i:stats[i,cv2.CC_STAT_AREA])
+                            alpha=np.where(labels==largest,alpha,0)
+                        else:alpha=np.zeros_like(alpha)
                     else:alpha=np.zeros_like(alpha)
                 # Bright modal surface is distinguishable only while the actual
                 # independent blank backdrop has darkened. Otherwise the

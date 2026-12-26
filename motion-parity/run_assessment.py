@@ -110,6 +110,7 @@ def main():
                 elif fixture=="motion-popup-source-v1":calibration="motion-parity/calibrate_popup.py"
                 elif fixture=="beui-gesture-reference-v1":calibration="motion-parity/calibrate_beui_gestures.py"
                 elif fixture=="beui-action-source-v1":calibration="motion-parity/calibrate_beui_actions.py"
+                elif fixture=="beui-control-source-v1":calibration="motion-parity/calibrate_beui_controls.py"
                 elif fixture=="motion-toast-source-v1":calibration="motion-parity/calibrate_toast.py"
                 else:calibration="motion-parity/calibrate_v2.py"
                 run(sys.executable,calibration,"--reference",r,"--candidate",c,"--out",regions)

@@ -275,14 +275,14 @@ def main():
             "referenceOnlyRegions":config.get("referenceOnlyRegions",[]),"candidateOnlyRegions":config.get("candidateOnlyRegions",[])}
     if rm.get("fixture")=="motion-reference-v1-cadence" and not (rm.get("captureCadenceMarker") and cm.get("captureCadenceMarker")):
         report["metadataMismatch"].append("captureCadenceMarker")
-    if rm.get("fixture") in ("motion-reference-v2","beui-motion-reference-v1","motion-popup-source-v1","beui-gesture-reference-v1","beui-action-source-v1","motion-toast-source-v1"):
+    if rm.get("fixture") in ("motion-reference-v2","beui-motion-reference-v1","motion-popup-source-v1","beui-gesture-reference-v1","beui-action-source-v1","motion-toast-source-v1","beui-control-source-v1"):
         for key in ("assertedBefore","assertedAfter"):
             if key not in rm or key not in cm or rm[key]!=cm[key]:
                 report["metadataMismatch"].append(key)
     if rm.get("fixture")=="motion-reference-v2":
         for key in ("gestureInitialPressMs","gestureFinalHoldMs"):
             if int(rm.get(key) or 0)!=int(cm.get(key) or 0):report["metadataMismatch"].append(key)
-    if rm.get("fixture") in ("beui-action-source-v1","motion-toast-source-v1"):
+    if rm.get("fixture") in ("beui-action-source-v1","motion-toast-source-v1","beui-control-source-v1"):
         if str(rm.get("sdk"))!=str(cm.get("sdk")) or not rm.get("sdk") or not cm.get("sdk"):report["metadataMismatch"].append("sdk")
     if rm.get("fixture")=="motion-toast-source-v1":
         for key in ("gestureTravelLogicalDp","placement","toastDurationMode","actualFrontBefore","actualFrontAfter"):
