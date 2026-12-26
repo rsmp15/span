@@ -30,7 +30,7 @@ def screen(name):
 def launch():
     adb('shell','input','keyevent','KEYCODE_HOME')
     adb('shell','am','force-stop','com.example.span_example')
-    adb('shell','am','start','-W','--activity-new-task','--activity-clear-task','-n','com.example.span_example/.MainActivity')
+    adb('shell','am','start','-W','-f','0x10008000','-n','com.example.span_example/.MainActivity')
     wait('glass-button');wait('Optical glass');wait('Glass status: Ready')
 def action(name,record):
     launch();r,b=wait('Continue')
