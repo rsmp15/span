@@ -147,8 +147,8 @@ private fun SpanColors.darkMode()=background.red<.25f
     }
 }
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable fun Catalog(initialComponent:String?=null){
-    var current by rememberSaveable{mutableStateOf(initialComponent)}
+@Composable fun Catalog(){
+    var current by rememberSaveable{mutableStateOf<String?>(null)}
     var dark by rememberSaveable{mutableStateOf(false)}
     var query by rememberSaveable{mutableStateOf("")}
     var library by rememberSaveable{mutableStateOf("All")}

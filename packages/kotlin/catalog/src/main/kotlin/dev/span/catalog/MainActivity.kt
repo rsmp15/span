@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity(){
         val captureId=if((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE)!=0)
             intent.getStringExtra("span_capture_component")?.takeIf{it in componentIds || it in motionComponentIds}
             else null
-        setContent{Catalog(initialComponent=captureId)}
+        setContent{if(captureId==null)Catalog() else CaptureCatalog(captureId)}
     }
 }
 private val options=listOf(SpanOption("standard","Standard","5–7 business days"),SpanOption("express","Express","2–3 business days"),SpanOption("next","Next-day",enabled=false))

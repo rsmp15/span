@@ -25,12 +25,12 @@ PILOT = ("button", "checkbox", "switch", "accordion", "select",
          "motion-checkbox", "motion-bouncy-accordion", "motion-add-to-cart")
 PACKAGE = "dev.span.catalog"
 SCREEN = (720, 1280)
-SECONDS = 6
-OUTPUT_SECONDS = 4.2
+SECONDS = 5
+OUTPUT_SECONDS = 3.8
 # Each intended tap targets actual accessibility text/content descriptions.
 # "drag" plans use the actual bounds of an accessible native element.
 TAPS = {
-    "button": ("Primary", "Press primary button"),
+    "button": ("Primary", "Press primary button", "Clicks: 1"),
     "checkbox": ("Checkbox", "Toggle checkbox", "checked"),
     "switch": ("Switch", "Toggle airplane mode", "checked"),
     "accordion": ("What is Span?", "Expand accordion", "One design system across native frameworks."),
@@ -228,7 +228,7 @@ def record(device_file, action):
                              "--time-limit", str(SECONDS), device_file],
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     try:
-        time.sleep(1.15)
+        time.sleep(1.0)
         if proc.poll() is not None:
             raise RuntimeError("screenrecord exited before gesture: " + str(proc.communicate()))
         action()
@@ -325,20 +325,25 @@ def capture(component, output, strict):
         adb("pull", device_file, str(source))
         shell("rm", "-f", device_file)
         destination = output / "kotlin" / f"{component}.mp4"
-        raw_probe = json.loads(run(["ffprobe", "-v", "error", "-show_streams",
-                                    "-show_format", "-of", "json", str(source)]).stdout)
-        raw_duration = float(raw_probe["format"]["duration"])
-        raw_stream = next(v for v in raw_probe["streams"] if v["codec_type"] == "video")
-        print(f"{component}: device screenrecord {raw_duration:.3f}s {raw_stream['width']}x{raw_stream['height']}", flush=True)
         if strict:
             diagnostics = output / "diagnostics"
             diagnostics.mkdir(exist_ok=True)
             shutil.copyfile(source, diagnostics / f"{component}-device.mp4")
-        # Emulators may deliver few frames for static surfaces or timestamps
-        # longer than wall time. Normalize to a bounded 4.2s clip; held still
-        # frames come from the actual device capture, never generated.
-        speed = min(1.0, 3.8 / max(raw_duration, .01))
-        filters = (f"setpts={speed:.8f}*(PTS-STARTPTS),fps=30,"
+        raw_probe = json.loads(run(["ffprobe", "-v", "error", "-show_streams",
+                                    "-show_format", "-of", "json", str(source)]).stdout)
+        try:
+            raw_duration = float(raw_probe["format"]["duration"])
+            raw_stream = next(v for v in raw_probe["streams"] if v["codec_type"] == "video")
+        except (KeyError, StopIteration, ValueError) as exc:
+            raise RuntimeError("Native recorder returned no valid video duration/stream") from exc
+        print(f"{component}: device screenrecord {raw_duration:.3f}s {raw_stream['width']}x{raw_stream['height']}", flush=True)
+        if interacted and raw_duration<1.25:
+            raise RuntimeError(f"Native interactive capture was too short: {raw_duration:.3f}s")
+        # Preserve device timestamps and native playback speed. Only trim the
+        # tail or hold the actual final captured frame to settle the result.
+        # No synthetic animation, interpolation or speed adjustment.
+        speed = 1.0
+        filters = (f"setpts=PTS-STARTPTS,fps=30,"
                    f"scale={SCREEN[0]}:{SCREEN[1]}:force_original_aspect_ratio=decrease,"
                    f"pad={SCREEN[0]}:{SCREEN[1]}:(ow-iw)/2:(oh-ih)/2,tpad=stop_mode=clone:stop_duration=5")
         run(["ffmpeg", "-y", "-v", "error", "-i", str(source), "-an",
@@ -350,7 +355,7 @@ def capture(component, output, strict):
                          "-f", "framemd5", "-"], timeout=45).stdout
         unique = len({line.rsplit(",", 1)[-1].strip() for line in frame_md5.splitlines()
                       if line and not line.startswith("#")})
-        if interacted and unique < 2:
+        if interacted and unique < 4:
             raise RuntimeError(f"No frame change observed for {component}")
         # Record only expected semantic outcomes that were observed on the actual device.
         if expected:
@@ -382,8 +387,8 @@ def capture(component, output, strict):
             "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
             "capturedAt": datetime.now(timezone.utc).isoformat(), "theme": "light",
             "recording": {"nativeSourceDurationMs": round(raw_duration*1000),
-                          "timelineScale": speed, "normalizedDurationMs": duration,
-                          "method": "Android screenrecord, FFmpeg timing and final-frame hold"},
+                          "timelineScale": speed, "normalizedDurationMs": duration, "finalFrameHoldMs": max(0, duration-round(raw_duration*1000)),
+                          "method": "Android screenrecord, unchanged native playback speed; optional final-frame hold"},
         }
 
 
@@ -415,7 +420,18 @@ def main():
     errors = {}
     for component in selected:
         try:
-            entry = capture(component, args.output, args.mode == "pilot")
+            failures=[]
+            for attempt in range(1,4):
+                try:
+                    entry = capture(component, args.output, args.mode == "pilot")
+                    break
+                except Exception as exc:
+                    failures.append(repr(exc))
+                    (args.output / "kotlin" / f"{component}.mp4").unlink(missing_ok=True)
+                    print(f"{component} attempt {attempt}/3 rejected: {exc!r}", flush=True)
+                    time.sleep(.5)
+            else:
+                raise RuntimeError("; ".join(failures))
             entries.append(entry)
             print(f"Recorded {component}: {entry['durationMs']}ms, {entry['interaction']}", flush=True)
         except Exception as exc:
