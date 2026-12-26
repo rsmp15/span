@@ -32,7 +32,12 @@ text=text.replace('apply plugin: "org.jetbrains.kotlin.android"','apply plugin: 
 text+="""
 android {
     buildFeatures { compose true }
-    defaultConfig { minSdkVersion 24 }
+    defaultConfig {
+        minSdkVersion 24
+        if (project.hasProperty("spanArm64Only")) {
+            ndk { abiFilters.clear(); abiFilters "arm64-v8a" }
+        }
+    }
 }
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))

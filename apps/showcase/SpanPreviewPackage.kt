@@ -6,6 +6,11 @@ import android.net.Uri
 import android.widget.FrameLayout
 import android.widget.MediaController
 import android.widget.VideoView
+import android.widget.TextView
+import android.graphics.Color
+import java.net.URL
+import javax.net.ssl.HttpsURLConnection
+import java.security.MessageDigest
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -49,16 +54,18 @@ class SpanNativePreviewManager:SimpleViewManager<SpanNativePreview>(){
  @ReactProp(name="variant") fun variant(v:SpanNativePreview,x:String?){v.variant=x.orEmpty()}
  @ReactProp(name="theme") fun theme(v:SpanNativePreview,x:String?){v.theme=x.orEmpty()}
  @ReactProp(name="file") fun file(v:SpanNativePreview,x:String?){v.file=x.orEmpty()}
+ @ReactProp(name="sha256") fun sha256(v:SpanNativePreview,x:String?){v.sha256=x.orEmpty()}
+ @ReactProp(name="bytes") fun bytes(v:SpanNativePreview,x:Int){v.bytes=x}
  override fun onAfterUpdateTransaction(view:SpanNativePreview){super.onAfterUpdateTransaction(view);view.update()}
  override fun onDropViewInstance(view:SpanNativePreview){view.dispose();super.onDropViewInstance(view)}
 }
 class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout(reactContext),LifecycleEventListener{
- var framework="";var componentId="";var variant="";var theme="light";var file=""
+ var framework="";var componentId="";var variant="";var theme="light";var file="";var sha256="";var bytes=0
  private var previousKey="";private var engine:FlutterEngine?=null;private var flutter:FlutterView?=null;private var compose:ComposeView?=null;private var video:VideoView?=null
  init{reactContext.addLifecycleEventListener(this)}
  private fun params()=LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT)
  fun update(){
-  val key=listOf(framework,componentId,theme,variant,file).joinToString(":")
+  val key=listOf(framework,componentId,theme,file,sha256,bytes.toString()).joinToString(":")
   if(key==previousKey||componentId !in componentIds && componentId !in motionComponentIds)return
   previousKey=key;release()
   when(framework){
@@ -67,17 +74,53 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
      e.navigationChannel.setInitialRoute(route);e.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault())
      val v=FlutterView(reactContext,FlutterTextureView(reactContext));flutter=v;v.attachToFlutterEngine(e);addView(v,params());e.lifecycleChannel.appIsResumed()}
    "kotlin"->{val v=ComposeView(reactContext);compose=v;v.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow);val id=componentId;val dark=theme=="dark";v.setContent{SpanComposePreview(id,dark)};addView(v,params())}
-   "video"->{if(file!="swiftui/"+componentId+".mp4")return
-      val cached=File(reactContext.cacheDir,"span-"+componentId+".mp4")
-      try{reactContext.assets.open("span-native-videos/"+file).use{input->cached.outputStream().use{input.copyTo(it)}}}catch(_:Exception){return}
-      val v=VideoView(reactContext);video=v;v.setVideoURI(Uri.fromFile(cached));val controller=MediaController(reactContext);controller.setAnchorView(v);v.setMediaController(controller);v.setOnPreparedListener{player->player.isLooping=true;v.start()};addView(v,params())}
+   "video"->loadVideo(key)
   }
  }
+ private fun loadVideo(key:String){
+   val id=componentId;val digest=sha256;val expected=bytes.toLong();val path=file
+   if(path!="swiftui/"+id+".mp4" || !digest.matches(Regex("[a-f0-9]{64}")) || expected !in 1L..52428800L)return
+   val status=TextView(reactContext).apply{text="Verifying native iOS recording…";gravity=android.view.Gravity.CENTER;setTextColor(if(theme=="dark")Color.WHITE else Color.DKGRAY)}
+   addView(status,params())
+   val cached=File(reactContext.cacheDir,"span-video-"+digest+".mp4")
+   Thread{
+     var success=false
+     val tmp=File(reactContext.cacheDir,"span-video-"+digest+"-"+System.nanoTime()+".partial")
+     try{
+       fun valid(f:File):Boolean{
+         if(!f.isFile||f.length()!=expected)return false
+         val md=MessageDigest.getInstance("SHA-256")
+         f.inputStream().use{input->val buffer=ByteArray(32768);while(true){val n=input.read(buffer);if(n<0)break;md.update(buffer,0,n)}}
+         return md.digest().joinToString(""){b->"%02x".format(b.toInt() and 255)}==digest
+       }
+       if(!valid(cached)){
+         try{reactContext.assets.open("span-native-videos/"+path).use{input->tmp.outputStream().use{input.copyTo(it)}}}catch(_:Exception){
+           val conn=URL("https://span-ui-gallery.ritesh-shash-9553.chatgpt.site/native-videos/"+path).openConnection() as HttpsURLConnection
+           try{
+             conn.instanceFollowRedirects=false;conn.connectTimeout=8000;conn.readTimeout=10000
+             if(conn.responseCode!=200)throw IllegalStateException("Recording unavailable")
+             conn.inputStream.use{input->tmp.outputStream().use{output->val buffer=ByteArray(32768);var total=0L;while(true){val n=input.read(buffer);if(n<0)break;total+=n;if(total>expected)throw IllegalStateException("Recording length mismatch");output.write(buffer,0,n)}}}
+           }finally{conn.disconnect()}
+         }
+         if(!valid(tmp))throw IllegalStateException("Recording integrity failed")
+         if(!tmp.renameTo(cached)){tmp.copyTo(cached,overwrite=true)}
+       }
+       success=valid(cached)
+     }catch(_:Exception){}finally{tmp.delete()}
+     post{
+       if(previousKey!=key||status.parent!==this)return@post
+       if(!success){status.text="Recording unavailable or failed integrity verification. Source is still available.";return@post}
+       removeView(status)
+       val v=VideoView(reactContext);video=v;v.setVideoURI(Uri.fromFile(cached));val controller=MediaController(reactContext);controller.setAnchorView(v);v.setMediaController(controller);v.setOnPreparedListener{player->player.isLooping=true;v.start()};addView(v,params())
+     }
+   }.start()
+ }
+ 
  private fun release(){video?.stopPlayback();video=null;compose?.disposeComposition();compose=null;flutter?.detachFromFlutterEngine();flutter=null;engine?.lifecycleChannel?.appIsDetached();engine?.destroy();engine=null;removeAllViews()}
  fun dispose(){release();reactContext.removeLifecycleEventListener(this)}
- override fun onHostResume(){engine?.lifecycleChannel?.appIsResumed()}
+ override fun onHostResume(){if(previousKey.isEmpty())update();engine?.lifecycleChannel?.appIsResumed()}
  override fun onHostPause(){engine?.lifecycleChannel?.appIsPaused();video?.pause()}
- override fun onHostDestroy(){release()}
+ override fun onHostDestroy(){previousKey="";release()}
 }
 @Composable private fun SpanComposePreview(id:String,dark:Boolean){
  SpanTheme(dark){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){if(id.startsWith("motion-"))MotionTheme(dark){MotionExample(id.removePrefix("motion-"))}else ComponentExample(id)}}}

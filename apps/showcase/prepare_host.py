@@ -102,7 +102,8 @@ presentation=src/"components/component-presentation";shutil.copy2(overlay/"SpanF
 picker=presentation/"usage-variant-flatlist.tsx"
 rep(picker,"import { useLingui } from '@lingui/react/macro';","import { useLingui } from '@lingui/react/macro';\nimport {usePathname} from 'expo-router';\nimport {SpanFrameworkTabs} from './SpanFrameworkTabs';")
 rep(picker,"const [currentVariant, setCurrentVariant] = useState<UsageVariant>(data[0]!);","const [currentVariant, setCurrentVariant] = useState<UsageVariant>(data[0]!);\n  const componentId=usePathname().split('/').filter(Boolean).pop()??'button';")
-rep(picker,"  return (\n    <>\n      <Animated.FlatList","  return (\n    <SpanFrameworkTabs componentId={componentId} referenceVariant={currentVariant?.value}>\n    <>\n      <Animated.FlatList")
+rep(picker,"  return (\n    <>\n      <Animated.FlatList","  return (\n    <SpanFrameworkTabs componentId={componentId} referenceVariant={currentVariant?.value} referenceChoices={data.map(item=>({id:item.value,label:t(item.label)}))} onReferenceSelect={(id)=>{const index=data.findIndex(item=>item.value===id);if(index>=0){setCurrentVariant(data[index]!);scrollY.set(index*itemHeight);}}}>\n    <>\n      <Animated.FlatList")
+rep(picker,"        ref={listRef}","        ref={listRef}\n        initialScrollIndex={Math.max(0,data.findIndex(item=>item.value===currentVariant?.value))}")
 rep(picker,"    </>\n  );\n};","    </>\n    </SpanFrameworkTabs>\n  );\n};")
 # Original 38 routes are preserved; append 68 families with genuine native examples and source.
 list_path=src/"app/(home)/components/index.tsx"
