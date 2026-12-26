@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Native iOS capture tooling for the 12 Glass and 15 original advanced families.
 
-Requires an actual merged SpanCatalog app exposing --span-capture-new and
+Requires an actual merged SpanCatalog app with native catalog routes and
 SpanCatalogUITests.testRecordNewNativeFamilies. Never creates mock component
 states, cadence markers, synthetic keyframes, or route-settle animations.
 Raw simctl MOV/PTS and paired actual state evidence are retained separately.
