@@ -1,10 +1,8 @@
 {
   "comparisons": [
     {
-      "name": "kotlin-beui-native-stepwise-reference",
+      "name": "kotlin-beui-card-sort-refined-native",
       "clips": [
-        "motion-swipe-deck",
-        "motion-swipeable-list",
         "motion-sortable-stack",
         "motion-card"
       ],
@@ -16,11 +14,11 @@
         "digest": "sha256:5012e61e0d418e9997d708d1ea37748bf78c18ba737533c1c6f586c224c03488"
       },
       "candidate": {
-        "artifactId": 17938432491,
-        "runId": 52014663145,
-        "workflowHead": "03628b41c8f16187d8d7d2cb67463cb2ee121e02",
-        "captureSourceCommit": "03628b41c8f16187d8d7d2cb67463cb2ee121e02",
-        "digest": "sha256:1ad8b68e17d712bd0b8405fd52bebe8978c10f3cebb9290178aa54618bb7b89c"
+        "artifactId": 17939846037,
+        "runId": 52017618149,
+        "workflowHead": "b7c31c895f4a80077764cb6bb314142975b1ff48",
+        "captureSourceCommit": "b7c31c895f4a80077764cb6bb314142975b1ff48",
+        "digest": "sha256:d624ab802635e5a95921ab9c1e00e75673eb65571f6fe0fcf516c699f768f730"
       }
     }
   ]
