@@ -70,7 +70,7 @@ class CatalogAttribution extends StatelessWidget {
         child: const Text('License'),
       ),
       TextButton(
-        onPressed: () => openCatalogLink(context, '$_repo/blob/$_flutterRef/NOTICE'),
+        onPressed: () => openCatalogLink(context, '$_repo/blob/c7fed1af467623cdace3925e6f4b1e1d86f1b285/NOTICE'),
         child: const Text('Notice'),
       ),
     ],
