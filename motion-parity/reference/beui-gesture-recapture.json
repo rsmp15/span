@@ -1,0 +1,8 @@
+{
+  "artifactId": 17937986945,
+  "runId": 52010301514,
+  "workflowHead": "ce7f8da2506f14a26cb0532d8e497054cca3368b",
+  "digest": "sha256:abb29654ff4bf58ed87d88e9401d9128d7cb6aa31f71ba7298aca30ee519c8b6",
+  "jobName": "reference",
+  "buildStep": "Build real pinned public MIT beUI gesture controls"
+}
