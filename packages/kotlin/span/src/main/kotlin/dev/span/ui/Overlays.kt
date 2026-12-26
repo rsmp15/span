@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 
@@ -21,16 +22,25 @@ import androidx.compose.ui.window.PopupProperties
     }
 }
 @Composable fun SpanDialog(open:Boolean,onDismiss:()->Unit,title:String,description:String?=null,confirmLabel:String="Confirm",onConfirm:(()->Unit)?=null,content:@Composable (() -> Unit)?=null){
-    if(open) AlertDialog(onDismissRequest=onDismiss,title={SpanText(title,size=20)},text={Column(verticalArrangement=Arrangement.spacedBy(8.dp)){description?.let{SpanDescription(it)};content?.invoke()}},
-        confirmButton={SpanButton(onConfirm?:onDismiss){Text(confirmLabel)}},dismissButton={TextButton(onDismiss){Text("Cancel")}},containerColor=SpanTheme.colors.overlay,shape=RoundedCornerShape(24.dp))
+    SpanDialogSurface(open,onDismiss){
+        Column(verticalArrangement=Arrangement.spacedBy(12.dp)){
+            SpanText(title,size=20,weight=androidx.compose.ui.text.font.FontWeight.Medium)
+            description?.let{SpanDescription(it)};content?.invoke()
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End,verticalAlignment=Alignment.CenterVertically){
+                SpanButton(onDismiss,variant=SpanVariant.Ghost){Text("Cancel")}
+                SpanButton(onConfirm?:onDismiss){Text(confirmLabel)}
+            }
+        }
+    }
 }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun SpanBottomSheet(open:Boolean,onDismiss:()->Unit,content:@Composable ColumnScope.()->Unit){
     if(open) ModalBottomSheet(onDismissRequest=onDismiss,containerColor=SpanTheme.colors.overlay,shape=RoundedCornerShape(topStart=24.dp,topEnd=24.dp)){Column(Modifier.fillMaxWidth().padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp),content=content)}
 }
-@Composable fun SpanMenu(expanded:Boolean,onDismiss:()->Unit,options:List<SpanOption>,onSelected:(String)->Unit,modifier:Modifier=Modifier){
-    DropdownMenu(expanded,onDismiss,modifier,containerColor=SpanTheme.colors.overlay){
-        options.forEach{item->DropdownMenuItem(text={Column{SpanText(item.label);item.description?.let{SpanDescription(it)}}},enabled=item.enabled,onClick={onSelected(item.id);onDismiss()})}
+@Composable fun SpanMenu(expanded:Boolean,onDismiss:()->Unit,options:List<SpanOption>,onSelected:(String)->Unit,modifier:Modifier=Modifier,
+    width:Dp?=null,placement:SpanPopupPlacement=SpanPopupPlacement.Bottom,alignment:SpanPopupAlignment=SpanPopupAlignment.Center,disableAnimation:Boolean=false){
+    SpanAnchoredPopup(expanded,onDismiss,modifier,width,placement,alignment,disableAnimation=disableAnimation,horizontalPadding=6.dp){
+        options.forEach{item->SpanPopupMenuItem(item,{onSelected(item.id);onDismiss()},disableAnimation=disableAnimation)}
     }
 }
 @Composable fun SpanSubMenu(label:String,expanded:Boolean,onExpandedChange:(Boolean)->Unit,options:List<SpanOption>,onSelected:(String)->Unit,modifier:Modifier=Modifier){
@@ -42,8 +52,10 @@ import androidx.compose.ui.window.PopupProperties
 @Composable fun SpanPortal(open:Boolean,onDismiss:()->Unit,alignment:Alignment=Alignment.Center,content:@Composable ()->Unit){
     if(open)Popup(alignment=alignment,onDismissRequest=onDismiss,properties=PopupProperties(focusable=true)){content()}
 }
-@Composable fun SpanPopover(open:Boolean,onDismiss:()->Unit,content:@Composable ColumnScope.()->Unit){
-    DropdownMenu(open,onDismiss,containerColor=SpanTheme.colors.overlay,content=content)
+@Composable fun SpanPopover(open:Boolean,onDismiss:()->Unit,width:Dp?=null,
+    placement:SpanPopupPlacement=SpanPopupPlacement.Bottom,alignment:SpanPopupAlignment=SpanPopupAlignment.Center,disableAnimation:Boolean=false,
+    content:@Composable ColumnScope.()->Unit){
+    SpanAnchoredPopup(open,onDismiss,width=width,placement=placement,alignment=alignment,disableAnimation=disableAnimation,content=content)
 }
 @Composable fun SpanToast(hostState:SnackbarHostState,modifier:Modifier=Modifier){
     val c=SpanTheme.colors

@@ -75,7 +75,9 @@ private val options=listOf(SpanOption("standard","Standard","5–7 business days
         "close-button"->{if(!checked)SpanCloseButton({checked=true});SpanButton({checked=false}){Text("Reset")}}
         "control-field"->SpanControlField("Notifications","Manage notifications"){SpanSwitch(checked,{checked=it})}
         "description"->{SpanLabel("Email address");SpanDescription("We will never share your email.")}
-        "dialog"->{SpanButton({open=true}){Text("Open dialog")};SpanDialog(open,{open=false},"Confirm deletion","This is an example.",onConfirm={open=false;count++});SpanText("Confirmed: "+count)}
+        "dialog"->{SpanButton({open=true;detail="Open"}){Text("Open dialog")}
+            SpanDialog(open,{open=false;detail="Dismissed"},"Confirm deletion","This is an example.",onConfirm={open=false;detail="Confirmed";count++})
+            SpanText("Dialog: "+detail.ifEmpty{"Closed"});SpanText("Confirmed: "+count)}
         "field-error"->{SpanInput(text,{text=it},placeholder="Required",invalid=text.isBlank());if(text.isBlank())SpanFieldError("Please enter a value")}
         "glass-view"->Box(Modifier.fillMaxWidth().background(SpanTheme.colors.accent).padding(16.dp)){SpanGlassView{SpanText("Translucent surface")}}
         "input"->SpanInput(text,{text=it},placeholder="Enter text")
@@ -85,11 +87,16 @@ private val options=listOf(SpanOption("standard","Standard","5–7 business days
         "link-button"->{SpanLinkButton("Open resource",{count++});SpanText("Clicks: "+count)}
         "list-group"->{SpanListGroup(options,onItemClick={selection=it});SpanText("Selected: "+selection)}
         "menu"->{Box{SpanButton({open=true}){Text("Open menu")};SpanMenu(open,{open=false},options,{selection=it})};SpanText("Selected: "+selection)}
-        "popover"->Box{SpanButton({open=true}){Text("Show details")};SpanPopover(open,{open=false}){SpanDescription("Anchored details");TextButton({open=false}){Text("Close")}}}
+        "popover"->{Box{SpanButton({open=true}){Text("Show details")};SpanPopover(open,{open=false},width=240.dp){SpanDescription("Anchored details");SpanButton({open=false},variant=SpanVariant.Ghost){Text("Close")}}};SpanText(if(open)"Popover: Open"else"Popover: Closed")}
         "portal"->{SpanButton({open=true}){Text("Open portal")};SpanPortal(open,{open=false}){SpanCard(title="Portal content"){SpanButton({open=false}){Text("Close")}}}}
         "pressable-feedback"->{SpanPressableFeedback({count++}){SpanCard(title="Press me")};SpanText("Clicks: "+count)}
-        "radio"->{SpanRadio(checked,{checked=!checked});SpanRadio(false,{},enabled=false);SpanRadio(true,{},invalid=true)}
-        "radio-group"->SpanRadioGroup(options,selection,{selection=it})
+        "radio"->{
+            Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){SpanRadio(checked,{checked=!checked},label="Default radio");SpanText("Default")}
+            Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){SpanRadio(false,{},enabled=false,label="Disabled radio");SpanText("Disabled")}
+            Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){SpanRadio(true,{},invalid=true,label="Invalid radio");SpanText("Invalid")}
+            SpanText(if(checked)"Radio: On"else"Radio: Off")
+        }
+        "radio-group"->{SpanRadioGroup(options,selection,{selection=it});SpanText("Radio group: "+selection)}
         "scroll-shadow"->SpanScrollShadow{repeat(15){SpanText("Row "+it,Modifier.padding(12.dp));SpanSeparator()}}
         "search-field"->{SpanSearchField(text,{text=it});options.filter{it.label.contains(text,ignoreCase=true)}.forEach{SpanText(it.label)}}
         "select"->{SpanSelect(options,selectedItems,{selectedItems=it},multiple=true);SpanSelect(options,setOf(selection),{selection=it.firstOrNull().orEmpty()},presentation=SpanSelectPresentation.Dialog);SpanSelect(options,setOf(selection),{selection=it.firstOrNull().orEmpty()},presentation=SpanSelectPresentation.BottomSheet)}
@@ -111,6 +118,12 @@ private val options=listOf(SpanOption("standard","Standard","5–7 business days
         "text-area"->SpanTextArea(text,{text=it},placeholder="Write a message")
         "text-field"->SpanTextField("Email",text,{text=it},placeholder="name@example.com",required=true,error=if(text.isNotEmpty()&&!text.contains('@'))"Enter a valid email" else null)
         "theme-background"->SpanThemeBackground(Modifier.fillMaxWidth().height(100.dp)){SpanText("The current theme background",Modifier.padding(16.dp))}
-        "toast"->{val host=remember{SnackbarHostState()};val scope=rememberCoroutineScope();SpanButton({scope.launch{host.showSnackbar("Changes saved",actionLabel="Dismiss")}}){Text("Show toast")};SpanToast(host)}
+        "toast"->{
+            val host=rememberSpanToastState()
+            SpanButton({count++;host.show(SpanToastMessage("Changes saved $count","A real stacked notification.",SpanStatus.Success,durationMillis=null,dismissButton=true))}){Text("Show toast")}
+            SpanButton({host.hideAll()},variant=SpanVariant.Ghost){Text("Dismiss all")}
+            SpanText("Toasts: "+host.activeCount)
+            SpanToastHost(host)
+        }
     }
 }

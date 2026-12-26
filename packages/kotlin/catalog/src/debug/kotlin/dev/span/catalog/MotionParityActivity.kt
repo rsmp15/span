@@ -27,8 +27,14 @@ class MotionParityActivity : ComponentActivity(){
         WindowCompat.setDecorFitsSystemWindows(window,false)
         WindowCompat.getInsetsController(window,window.decorView).isAppearanceLightStatusBars=true
         WindowCompat.getInsetsController(window,window.decorView).isAppearanceLightNavigationBars=true
-        val v2=intent.getStringExtra("fixture")=="motion-reference-v2"
-        setContent{SpanTheme(false){if(v2)MotionParityFixtureV2()else MotionParityFixture()}}
+        val fixture=intent.getStringExtra("fixture")
+        setContent{SpanTheme(false){when(fixture){
+            "motion-reference-v2"->MotionParityFixtureV2()
+            "beui-gesture-reference-v1"->BeuiGestureFixture()
+            "motion-popup-source-v1"->PopupParityFixture()
+            "motion-toast-source-v1"->ToastParityFixture()
+            else->MotionParityFixture()
+        }}}
     }
 }
 

@@ -22,6 +22,8 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -74,7 +76,7 @@ import androidx.compose.ui.unit.sp
         val labelSize=when(size){SpanSize.Small->14.sp;SpanSize.Medium->16.sp;SpanSize.Large->18.sp}
         val lineHeight=when(size){SpanSize.Small->20.sp;SpanSize.Medium->24.sp;SpanSize.Large->28.sp}
         Box(Modifier.fillMaxHeight().padding(horizontal=if(iconOnly)0.dp else padding),contentAlignment=Alignment.Center){
-            CompositionLocalProvider(LocalContentColor provides fg){ ProvideTextStyle(TextStyle(fontSize=labelSize,lineHeight=lineHeight,fontWeight=FontWeight.Medium)){
+            CompositionLocalProvider(LocalContentColor provides fg){ ProvideTextStyle(TextStyle(fontSize=labelSize,lineHeight=lineHeight,fontWeight=FontWeight.Medium,fontFamily=FontFamily.SansSerif,letterSpacing=0.sp,platformStyle=PlatformTextStyle(includeFontPadding=true))){
                 Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(gap)){
                     if(loading) CircularProgressIndicator(Modifier.size(18.dp),color=fg,strokeWidth=2.dp)
                     content()
