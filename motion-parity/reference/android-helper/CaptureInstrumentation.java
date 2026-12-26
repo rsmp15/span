@@ -76,6 +76,8 @@ public final class CaptureInstrumentation extends Instrumentation {
           }
         }
         result.putString("span_avc_encoders",list.toString());
+      } else if("scheduled".equals(action)) {
+        scheduledGesture(automation,result);
       } else if("sample".equals(action)) {
         sampleGesture(automation,result);
       } else throw new IllegalArgumentException("Unsupported debug fixture action");
@@ -86,6 +88,35 @@ public final class CaptureInstrumentation extends Instrumentation {
     }
   }
 
+  /** Arm actual SDK input before starting screenrecord. Host signals a file
+   * in this disposable helper's private directory only after encoder startup.
+   * Avoid am instrument startup latency inside the movie. Real MotionEvents
+   * and native enqueue intervals remain unchanged and independently logged.
+   */
+  private void scheduledGesture(UiAutomation automation,Bundle result) throws Exception {
+    String id=args.getString("gate","");
+    if(!id.matches("[a-z0-9-]{1,80}"))throw new IllegalArgumentException("Invalid fixture gate name");
+    String gesture=args.getString("gesture","tap");
+    if(!gesture.matches("tap|hold|drag|vertical-drag"))throw new IllegalArgumentException("Invalid fixture gesture");
+    File dir=new File(getTargetContext().getFilesDir(),"native-gates");
+    if(!dir.exists()&&!dir.mkdirs())throw new IllegalStateException("Cannot create native gesture gate directory");
+    File gate=new File(dir,id);
+    if(gate.exists()&&!gate.delete())throw new IllegalStateException("Cannot clear prior native gate");
+    long readyNs=SystemClock.elapsedRealtimeNanos();
+    Bundle ready=new Bundle();
+    ready.putString("span_ready",id);
+    ready.putString("span_ready_elapsed_ns",Long.toString(readyNs));
+    sendStatus(1,ready);
+    long until=SystemClock.elapsedRealtime()+45000;
+    while(!gate.exists()&&SystemClock.elapsedRealtime()<until)SystemClock.sleep(10);
+    if(!gate.exists())throw new IllegalStateException("Actual gesture start gate not observed");
+    long observedNs=SystemClock.elapsedRealtimeNanos();
+    if(!gate.delete())throw new IllegalStateException("Cannot consume actual native gesture gate");
+    performTouch(automation,result,gesture);
+    result.putString("span_gate_ready_elapsed_ns",Long.toString(readyNs));
+    result.putString("span_gate_observed_elapsed_ns",Long.toString(observedNs));
+  }
+
   private void performTouch(UiAutomation automation, Bundle result, String gesture) throws Exception {
     float x=Float.parseFloat(args.getString("x")),y=Float.parseFloat(args.getString("y"));
     float x2=Float.parseFloat(args.getString("x2",Float.toString(x)));
@@ -94,6 +125,10 @@ public final class CaptureInstrumentation extends Instrumentation {
     if(duration<0||duration>1000)throw new IllegalArgumentException("Fixture duration outside 0-1000ms");
     boolean async=Boolean.parseBoolean(args.getString("async","false"));
     int finalDwell=Integer.parseInt(args.getString("finalDwell","8"));
+    int moveStep=Integer.parseInt(args.getString("moveStepMs","16"));
+    int minHold=Integer.parseInt(args.getString("minimumFinalHoldMs","0"));
+    if(moveStep<16||moveStep>100||minHold<0||minHold>500)throw new IllegalArgumentException("Invalid explicit move step/final hold");
+    long lastMoveReturn=0;
     long down=SystemClock.uptimeMillis();
     long[] downDelivery=sendTouch(automation,down,MotionEvent.ACTION_DOWN,x,y,!async);
     int moves=0;
@@ -101,25 +136,28 @@ public final class CaptureInstrumentation extends Instrumentation {
       if(duration<60)throw new IllegalArgumentException("Drag duration must exceed 60ms");
       if(finalDwell<8||finalDwell>=duration/2)throw new IllegalArgumentException("Invalid declared drag final dwell");
       int movement=duration-finalDwell;
-      int count=Math.max(4,movement/16);
+      int count=Math.max(4,movement/moveStep);
       for(int i=1;i<=count;i++) {
         long target=down+Math.round(movement*(i/(float)count));
         long delay=target-SystemClock.uptimeMillis();
         if(delay>0)SystemClock.sleep(delay);
         float f=i/(float)count;
         sendTouch(automation,down,MotionEvent.ACTION_MOVE,x+(x2-x)*f,y+(y2-y)*f,!async);
-        moves++;
+        moves++;lastMoveReturn=SystemClock.uptimeMillis();
       }
       // Explicitly retain the final actual target for a declared dwell
       // inside the total gesture duration. Stationary MOVE events ensure
       // the recognizer can observe the actual final finger coordinate.
-      for(int t=movement+16;t<duration-8;t+=16){
+      for(int t=movement+moveStep;t<duration-8;t+=moveStep){
         long delay=down+t-SystemClock.uptimeMillis();if(delay>0)SystemClock.sleep(delay);
-        sendTouch(automation,down,MotionEvent.ACTION_MOVE,x2,y2,!async);moves++;
+        sendTouch(automation,down,MotionEvent.ACTION_MOVE,x2,y2,!async);moves++;lastMoveReturn=SystemClock.uptimeMillis();
       }
     }
     long left=down+duration-SystemClock.uptimeMillis();
     if(left>0)SystemClock.sleep(left);
+    // Separate declared diagnostic: hold at the genuine last delivered
+    // coordinate for at least minHold *after* the last SDK return.
+    if(moves>0&&minHold>0){long remaining=lastMoveReturn+minHold-SystemClock.uptimeMillis();if(remaining>0)SystemClock.sleep(remaining);}
     long up=SystemClock.uptimeMillis();
     long[] upDelivery=sendTouch(automation,down,MotionEvent.ACTION_UP,x2,y2,!async);
     if(async)SystemClock.sleep(120); // allow accepted input to reach actual app before instrumentation disconnect
@@ -133,6 +171,8 @@ public final class CaptureInstrumentation extends Instrumentation {
     result.putString("span_touch_move_count",Integer.toString(moves));
     result.putString("span_input_dispatch_mode",async?"async-queue-acceptance":"sync-processing-return");
     result.putString("span_drag_final_dwell_ms",moves>0?Integer.toString(finalDwell):"0");
+    result.putString("span_native_move_step_ms",moves>0?Integer.toString(moveStep):"0");
+    result.putString("span_actual_final_hold_ms",moves>0?Long.toString(up-lastMoveReturn):"0");
   }
 
   private static long[] sendTouch(UiAutomation automation,long down,int action,float x,float y,boolean sync) throws Exception {
