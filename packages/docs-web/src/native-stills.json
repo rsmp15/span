@@ -20,7 +20,16 @@
       "sha256": "38fac42510ff756d6bd18bf87909b0685b1b79f2f3a4dedab9c2fba7eb75d445",
       "artifactId": 17935416876,
       "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876",
+      "thumbnail": {
+        "file": "kotlin/glass-card.thumb.webp",
+        "width": 220,
+        "height": 392,
+        "bytes": 4666,
+        "sha256": "d745892237c1c292521e6445c6e634aafcd8e9bb6065f3848bc0bb86b51bd5a1",
+        "sourceSha256": "38fac42510ff756d6bd18bf87909b0685b1b79f2f3a4dedab9c2fba7eb75d445",
+        "ssim": 0.992397
+      }
     },
     {
       "componentId": "glass-switch",
@@ -41,7 +50,16 @@
       "sha256": "a889bec78360db60323a3d016af34b84e5e558fa6776b030e878479e12bbe33a",
       "artifactId": 17935416876,
       "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876",
+      "thumbnail": {
+        "file": "kotlin/glass-switch.thumb.webp",
+        "width": 220,
+        "height": 392,
+        "bytes": 4368,
+        "sha256": "0f41babf2d2431e815005e7428c05af462fb10ebe0dc6f2bb44adbea4d444fb3",
+        "sourceSha256": "a889bec78360db60323a3d016af34b84e5e558fa6776b030e878479e12bbe33a",
+        "ssim": 0.992508
+      }
     },
     {
       "componentId": "glass-tab-bar",
@@ -62,7 +80,16 @@
       "sha256": "01c17e0f18bfba86688f0e88bca75483adfe60890357100880ba0cfb915846ad",
       "artifactId": 17935416876,
       "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876",
+      "thumbnail": {
+        "file": "kotlin/glass-tab-bar.thumb.webp",
+        "width": 220,
+        "height": 392,
+        "bytes": 4586,
+        "sha256": "3fe071716db616e65fc11bcb1bf763be8f29515ff862bceba3551a9685dda204",
+        "sourceSha256": "01c17e0f18bfba86688f0e88bca75483adfe60890357100880ba0cfb915846ad",
+        "ssim": 0.992269
+      }
     },
     {
       "componentId": "autocomplete",
@@ -83,7 +110,16 @@
       "sha256": "d3053db87ed64d61079a285878128a0d4880dc7cdee03b0e29e517badb662a79",
       "artifactId": 17935416876,
       "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876",
+      "thumbnail": {
+        "file": "kotlin/autocomplete.thumb.webp",
+        "width": 220,
+        "height": 392,
+        "bytes": 1572,
+        "sha256": "0150c5037aeb6f1c30f06a0f2edef07c7993c3360c97b13bf06e9fe857730924",
+        "sourceSha256": "d3053db87ed64d61079a285878128a0d4880dc7cdee03b0e29e517badb662a79",
+        "ssim": 0.995896
+      }
     },
     {
       "componentId": "flip-card",
@@ -104,7 +140,16 @@
       "sha256": "b9b1c0442f359f91faa4ff6288ce5b320efd2f629d0c6f82581051c7f4b264be",
       "artifactId": 17935416876,
       "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876",
+      "thumbnail": {
+        "file": "kotlin/flip-card.thumb.webp",
+        "width": 220,
+        "height": 392,
+        "bytes": 1540,
+        "sha256": "7ca8614863f612043c28417fb0015e1695b9e1f1f2d80256c8da161de70ef4c4",
+        "sourceSha256": "b9b1c0442f359f91faa4ff6288ce5b320efd2f629d0c6f82581051c7f4b264be",
+        "ssim": 0.996249
+      }
     },
     {
       "componentId": "motion-draggable-card",
@@ -125,7 +170,16 @@
       "sha256": "970f0a765b7d2df901783c130d5cae443d69e74337345f5546866a58a12cfb4c",
       "artifactId": 17935416876,
       "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876",
+      "thumbnail": {
+        "file": "kotlin/motion-draggable-card.thumb.webp",
+        "width": 220,
+        "height": 392,
+        "bytes": 2148,
+        "sha256": "78429ce968d99e5d711b633163c3c183ca8dfffee98ac94370ca936e231e4f02",
+        "sourceSha256": "970f0a765b7d2df901783c130d5cae443d69e74337345f5546866a58a12cfb4c",
+        "ssim": 0.995693
+      }
     },
     {
       "componentId": "motion-stack-carousel",
@@ -146,7 +200,16 @@
       "sha256": "e0d0b3eda0227e1e713eaa3d7e02d53bb815f52878c40ed62b163081c0f2def4",
       "artifactId": 17935416876,
       "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52007089011/artifacts/17935416876",
+      "thumbnail": {
+        "file": "kotlin/motion-stack-carousel.thumb.webp",
+        "width": 220,
+        "height": 392,
+        "bytes": 2716,
+        "sha256": "953e214325fad5083fed8e5d283181c748d28b49193073ffca6126748d7f0479",
+        "sourceSha256": "e0d0b3eda0227e1e713eaa3d7e02d53bb815f52878c40ed62b163081c0f2def4",
+        "ssim": 0.994659
+      }
     },
     {
       "componentId": "autocomplete",
@@ -167,7 +230,16 @@
       "sha256": "2d64e1b398c845c88f76d77fca72cbbcb9f6f5ee50ec641f4d100151fa0f2956",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/autocomplete.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 1674,
+        "sha256": "a6b8b2d8a28fe57cb757095f6f868005618c81d28e9d09d0bacbd26db879cf2d",
+        "sourceSha256": "2d64e1b398c845c88f76d77fca72cbbcb9f6f5ee50ec641f4d100151fa0f2956",
+        "ssim": 0.997302
+      }
     },
     {
       "componentId": "combo-box",
@@ -188,7 +260,16 @@
       "sha256": "0389c494dca99130328240dd9c69826d64b820aa1720895dd5cbed1a62a1969a",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/combo-box.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 1702,
+        "sha256": "ecf22c1fcd67593c8ada00d712130fa7925728d8141b9cdd44d716628b4660d8",
+        "sourceSha256": "0389c494dca99130328240dd9c69826d64b820aa1720895dd5cbed1a62a1969a",
+        "ssim": 0.997368
+      }
     },
     {
       "componentId": "morph-tabs",
@@ -209,7 +290,16 @@
       "sha256": "3906032b20b2f41e23e99dd7b5971267a6278ba58ad61ac1f3f61117ce0a56e3",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/morph-tabs.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 1698,
+        "sha256": "ffffdb38e3f6fead095ac0e4f9cbc7bcbbf74d04928235ba5305bbbb6767eee1",
+        "sourceSha256": "3906032b20b2f41e23e99dd7b5971267a6278ba58ad61ac1f3f61117ce0a56e3",
+        "ssim": 0.997196
+      }
     },
     {
       "componentId": "number-stepper",
@@ -230,7 +320,16 @@
       "sha256": "c74b8f483beffcc49b6bee8baab98345209d76606b6d49297cf836a1f663e02a",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/number-stepper.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 1568,
+        "sha256": "c2ea3236b7040363a76eee5cbc480a10da6ae36f9f0c51beadee470f0d38df2d",
+        "sourceSha256": "c74b8f483beffcc49b6bee8baab98345209d76606b6d49297cf836a1f663e02a",
+        "ssim": 0.997295
+      }
     },
     {
       "componentId": "progress-bar",
@@ -251,7 +350,16 @@
       "sha256": "947b167073d51670ae429ff13a2205ceefd91e568424e2ead9506eda9b759fb3",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/progress-bar.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 1964,
+        "sha256": "3e2e4a492a9452107b0a6d449787a3c378685a4795ddbe0cebf309ab40cc11f7",
+        "sourceSha256": "947b167073d51670ae429ff13a2205ceefd91e568424e2ead9506eda9b759fb3",
+        "ssim": 0.996895
+      }
     },
     {
       "componentId": "progress-circle",
@@ -272,7 +380,16 @@
       "sha256": "1a05c061eba2cf8844960e5323c49f1002fab771910baa5fb273c65dae671b2d",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/progress-circle.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 2520,
+        "sha256": "53d25643031533ee310638a25f693f8e28351b252b3915567ebcb988652e97f5",
+        "sourceSha256": "1a05c061eba2cf8844960e5323c49f1002fab771910baa5fb273c65dae671b2d",
+        "ssim": 0.996895
+      }
     },
     {
       "componentId": "date-picker",
@@ -293,7 +410,16 @@
       "sha256": "f629277815c90ed1a006eb0620ea2dcdca4d8ed54d4c3725b741a7688765d4a1",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/date-picker.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 1792,
+        "sha256": "2be2e5e640040ed43dfafc8c5c393bd4dd757e087fe0b2ba20360bc10305e7e2",
+        "sourceSha256": "f629277815c90ed1a006eb0620ea2dcdca4d8ed54d4c3725b741a7688765d4a1",
+        "ssim": 0.997455
+      }
     },
     {
       "componentId": "flip-card",
@@ -314,7 +440,16 @@
       "sha256": "4152f1a09f3b059c5d1ac6aaa23357f2b39ddc2f2397bf1f23b92bb38e5d3f5f",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/flip-card.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 2132,
+        "sha256": "f0cdeb42cfc9fdb2f43a6b04016d87ec402e47cd887c87fdf9a3e98ffed75dea",
+        "sourceSha256": "4152f1a09f3b059c5d1ac6aaa23357f2b39ddc2f2397bf1f23b92bb38e5d3f5f",
+        "ssim": 0.997546
+      }
     },
     {
       "componentId": "timeline",
@@ -335,7 +470,16 @@
       "sha256": "003183d22242539bd783303a292c2c1de81bdf1da8c281df4c531f6126d92f9f",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/timeline.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 2948,
+        "sha256": "2038b49897a6b4296e45f5c4b22c06d6b63a22a53c7f12c2ad026d5ad72e2ecd",
+        "sourceSha256": "003183d22242539bd783303a292c2c1de81bdf1da8c281df4c531f6126d92f9f",
+        "ssim": 0.996942
+      }
     },
     {
       "componentId": "model-selector",
@@ -356,7 +500,16 @@
       "sha256": "fb31b275a9e5e8df69a0d03f36696cd1c10ce11d35addebc5c0a882024bfb060",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/model-selector.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 1788,
+        "sha256": "534baca943f8c3524735389cf8af20b74a9c96824f0221a9a5dc74cc6c7f05a2",
+        "sourceSha256": "fb31b275a9e5e8df69a0d03f36696cd1c10ce11d35addebc5c0a882024bfb060",
+        "ssim": 0.9972
+      }
     },
     {
       "componentId": "chat-attachment",
@@ -377,7 +530,16 @@
       "sha256": "8807835b2cd8b5c344c72dc2672493f2325288ebb354918719399587e1d06f9f",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/chat-attachment.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 2128,
+        "sha256": "c361b6f997258c15dbc59e3636d5a56b210f6ec9c3b5d59a65f47b05534dc441",
+        "sourceSha256": "8807835b2cd8b5c344c72dc2672493f2325288ebb354918719399587e1d06f9f",
+        "ssim": 0.997311
+      }
     },
     {
       "componentId": "motion-parallax-carousel",
@@ -398,7 +560,16 @@
       "sha256": "9d0d6f6cb7278401cfc63a19d8cca88b4094f10fcae2159cabc734d8b3497c30",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/motion-parallax-carousel.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 4200,
+        "sha256": "e6a83b5c321de4aa981bbda7f9fab93024dcd273f6acc299456711a87bc9bcf8",
+        "sourceSha256": "9d0d6f6cb7278401cfc63a19d8cca88b4094f10fcae2159cabc734d8b3497c30",
+        "ssim": 0.993728
+      }
     },
     {
       "componentId": "motion-stack-carousel",
@@ -419,7 +590,16 @@
       "sha256": "e6271aed983727a9185e500cf02d3cceeb6c78d82c7c0d25b52f0bfb90fcb9b3",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/motion-stack-carousel.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 3954,
+        "sha256": "06bee4d5887f0eb8024625e6fff7018ebfa00ebddbed9a9a9e62c14b497ffb17",
+        "sourceSha256": "e6271aed983727a9185e500cf02d3cceeb6c78d82c7c0d25b52f0bfb90fcb9b3",
+        "ssim": 0.994742
+      }
     },
     {
       "componentId": "motion-swipe-actions",
@@ -440,7 +620,16 @@
       "sha256": "6fea685d9c50c961275f9929632661b80bb3786a2f896d590beb7119c0176273",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/motion-swipe-actions.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 2182,
+        "sha256": "3b3c58fba01d9a86e6f56a918308d2d80b95fa66312b5449cf1f118be7c701ab",
+        "sourceSha256": "6fea685d9c50c961275f9929632661b80bb3786a2f896d590beb7119c0176273",
+        "ssim": 0.996945
+      }
     },
     {
       "componentId": "motion-draggable-card",
@@ -461,7 +650,16 @@
       "sha256": "d90110f7ffc6c922457a0d4db0c9fb1028a1c037c9802e55c98a3f6989177ee2",
       "artifactId": 17937715935,
       "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935",
+      "thumbnail": {
+        "file": "flutter/motion-draggable-card.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 2860,
+        "sha256": "9637b5f92833281c84446231a75e9dc6be89f5cf3a6482a6168c23e49db3ba10",
+        "sourceSha256": "d90110f7ffc6c922457a0d4db0c9fb1028a1c037c9802e55c98a3f6989177ee2",
+        "ssim": 0.996087
+      }
     },
     {
       "componentId": "autocomplete",
@@ -482,7 +680,16 @@
       "sha256": "d4905fea001137832441eed638236d5e6fe99f1c12f813c28fb79e5600414026",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/autocomplete.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 4010,
+        "sha256": "1f908a77e49989826272070bc92430c3101d120345c1ec9e352322c40a829cad",
+        "sourceSha256": "d4905fea001137832441eed638236d5e6fe99f1c12f813c28fb79e5600414026",
+        "ssim": 0.996311
+      }
     },
     {
       "componentId": "combo-box",
@@ -503,7 +710,16 @@
       "sha256": "d06738c3231de737c4123ace18f049387ad97bf4cb1437919634f9a5d8d01235",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/combo-box.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 3840,
+        "sha256": "eff2ebc508df818273c1a0f49822703ee79a24b2d0bcb05ca328909473c02fc2",
+        "sourceSha256": "d06738c3231de737c4123ace18f049387ad97bf4cb1437919634f9a5d8d01235",
+        "ssim": 0.996387
+      }
     },
     {
       "componentId": "morph-tabs",
@@ -524,7 +740,16 @@
       "sha256": "6e95a4abece37461fec6137d062f3340416238fa48049cb1a8b9a8648adb2e0b",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/morph-tabs.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 4142,
+        "sha256": "aacd6d1ed0c0fde3a1840f3b2309fef8c2910031ae539ef7df10f613ee5dc209",
+        "sourceSha256": "6e95a4abece37461fec6137d062f3340416238fa48049cb1a8b9a8648adb2e0b",
+        "ssim": 0.996509
+      }
     },
     {
       "componentId": "number-stepper",
@@ -545,7 +770,16 @@
       "sha256": "bdb0e9061446cc5051ceffa4fbfa62301a4fb9de2208c03210f1152bb9045ed1",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/number-stepper.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 4066,
+        "sha256": "8884e4f35d249ef6484517402b2424d08ca527ed4aad4d4331433eb70a851e34",
+        "sourceSha256": "bdb0e9061446cc5051ceffa4fbfa62301a4fb9de2208c03210f1152bb9045ed1",
+        "ssim": 0.996403
+      }
     },
     {
       "componentId": "progress-bar",
@@ -566,7 +800,16 @@
       "sha256": "e88a14083e0b1ba85e5bb0d6217cef2563c700f650ab179bad7c795614ff4dbd",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/progress-bar.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 4982,
+        "sha256": "9ec6ebcd035ca0ef95094ee732d54f49b801d53749d28aa02a2c5528ce0bf6d9",
+        "sourceSha256": "e88a14083e0b1ba85e5bb0d6217cef2563c700f650ab179bad7c795614ff4dbd",
+        "ssim": 0.996125
+      }
     },
     {
       "componentId": "progress-circle",
@@ -587,7 +830,16 @@
       "sha256": "c2b2e6976a9f0ec45dfb375a4521dc67bee8268acdd3f03b30dbf08b1ac7c8be",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/progress-circle.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 5804,
+        "sha256": "6c4db656d370a6998dc4667659f2be2d123fa1d3d5957d1652ee509c75c9dd65",
+        "sourceSha256": "c2b2e6976a9f0ec45dfb375a4521dc67bee8268acdd3f03b30dbf08b1ac7c8be",
+        "ssim": 0.995672
+      }
     },
     {
       "componentId": "date-picker",
@@ -608,7 +860,16 @@
       "sha256": "59d62b11c9c5899ecfb73645fbd06628850c716ab43722ec6ffd2a8525859f39",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/date-picker.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 7392,
+        "sha256": "5d5e83ce456f402bfca0b35a18768ac7769e9d6b87ef52db693d18c980f17280",
+        "sourceSha256": "59d62b11c9c5899ecfb73645fbd06628850c716ab43722ec6ffd2a8525859f39",
+        "ssim": 0.994908
+      }
     },
     {
       "componentId": "flip-card",
@@ -629,7 +890,16 @@
       "sha256": "f6ac243d30cf9c879dca4e36ee1724fd596f65a7964f899ecf523a906706153e",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/flip-card.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 4782,
+        "sha256": "d6e6ba318e832fef44b4716ba8fc1722b10eb5f5c63ae9135f37bea0f18b3e6e",
+        "sourceSha256": "f6ac243d30cf9c879dca4e36ee1724fd596f65a7964f899ecf523a906706153e",
+        "ssim": 0.995039
+      }
     },
     {
       "componentId": "timeline",
@@ -650,7 +920,16 @@
       "sha256": "baa3446d0b1d545f27def2aa2ffcbac873cdc096e5e31a74310ca667465744b6",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/timeline.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 4772,
+        "sha256": "0fcd10c6e14364d129d8ed4ecb45194ec611013c5e5eea78c123668598267910",
+        "sourceSha256": "baa3446d0b1d545f27def2aa2ffcbac873cdc096e5e31a74310ca667465744b6",
+        "ssim": 0.995816
+      }
     },
     {
       "componentId": "model-selector",
@@ -671,7 +950,16 @@
       "sha256": "3b658a96458cdc346bb356b434c11de5bae03190de25ab579c743b7875219ec0",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/model-selector.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 5076,
+        "sha256": "064ad9cb5e3134d72c12a4e20822d87548ff6dd1d2abef39fa835991872f2f3d",
+        "sourceSha256": "3b658a96458cdc346bb356b434c11de5bae03190de25ab579c743b7875219ec0",
+        "ssim": 0.996039
+      }
     },
     {
       "componentId": "chat-attachment",
@@ -692,7 +980,16 @@
       "sha256": "3db7370330fea0150a2cd428767cee2f2c8adf47a15388f793e899223944094f",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/chat-attachment.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 6654,
+        "sha256": "2b326f58256d34f14baf1d986d578e4bb19ddcaa346a323dc61e6fa5ea02d73d",
+        "sourceSha256": "3db7370330fea0150a2cd428767cee2f2c8adf47a15388f793e899223944094f",
+        "ssim": 0.995008
+      }
     },
     {
       "componentId": "motion-parallax-carousel",
@@ -713,7 +1010,16 @@
       "sha256": "733212209961eeeb264f313f5e519346563100522465315530abd43c04ceef8f",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/motion-parallax-carousel.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 7518,
+        "sha256": "529df422ded94cecbd70786df43016bb8c14ba932fe2c29fc207087e1820ab62",
+        "sourceSha256": "733212209961eeeb264f313f5e519346563100522465315530abd43c04ceef8f",
+        "ssim": 0.994293
+      }
     },
     {
       "componentId": "motion-stack-carousel",
@@ -734,7 +1040,16 @@
       "sha256": "60f0ace64618e8293dcd70112393c91332a9635d3e97d084e4425a15b337980b",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/motion-stack-carousel.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 7718,
+        "sha256": "82bce0546f4b7260c39b32ea38ce9e6991d698af24cd66375b22c8784e5d9773",
+        "sourceSha256": "60f0ace64618e8293dcd70112393c91332a9635d3e97d084e4425a15b337980b",
+        "ssim": 0.994165
+      }
     },
     {
       "componentId": "motion-swipe-actions",
@@ -755,7 +1070,16 @@
       "sha256": "51faf6f41c7d23a7f6808db4b89a14128939804932e7d818def999939126d534",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/motion-swipe-actions.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 6300,
+        "sha256": "fa1e0177134eb71d3f463a1d2256157ebfd2128f342035821b054c4fca22091b",
+        "sourceSha256": "51faf6f41c7d23a7f6808db4b89a14128939804932e7d818def999939126d534",
+        "ssim": 0.996052
+      }
     },
     {
       "componentId": "motion-draggable-card",
@@ -776,7 +1100,16 @@
       "sha256": "b89647e24bb2e427309bb192999affb05a1b353a8ccfc9fefea0c09d10784394",
       "artifactId": 17938202426,
       "artifactSha256": "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d",
-      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426"
+      "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52009628101/artifacts/17938202426",
+      "thumbnail": {
+        "file": "swiftui/motion-draggable-card.thumb.webp",
+        "width": 220,
+        "height": 478,
+        "bytes": 5450,
+        "sha256": "a4a0e3656139df603bfec6aa26e8b55d1bab6a0642fd1b6b5cb229d9055f133c",
+        "sourceSha256": "b89647e24bb2e427309bb192999affb05a1b353a8ccfc9fefea0c09d10784394",
+        "ssim": 0.994804
+      }
     }
   ]
 }
