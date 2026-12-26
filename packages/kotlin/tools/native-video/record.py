@@ -16,6 +16,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -241,6 +242,59 @@ def record(device_file, action):
             proc.wait(timeout=5)
 
 
+def record_sampled_frames(destination, tmp, action, interacted):
+    """Fallback native capture using real device screen frames with measured times.
+
+    A recorder that misses presentation timestamps on a headless emulator can
+    return an empty MP4. Sampling actual framebuffer screenshots maintains
+    the real before/after state. No generated or interpolated frames are used.
+    """
+    frames = []
+    errors = []
+    start_action = threading.Event()
+    def gesture():
+        try:
+            if not start_action.wait(5):
+                raise RuntimeError("No initial video frame")
+            time.sleep(.7)
+            action()
+        except Exception as exc:
+            errors.append(exc)
+    worker = threading.Thread(target=gesture, daemon=True)
+    worker.start()
+    start = time.monotonic()
+    while time.monotonic() - start < 4.5:
+        before = time.monotonic()
+        captured = subprocess.run(["adb", "exec-out", "screencap", "-p"], check=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=8).stdout
+        instant = (before + time.monotonic()) / 2
+        if not captured.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise RuntimeError("Native screenshot frame was invalid")
+        path = Path(tmp)/f"frame-{len(frames):04d}.png"
+        path.write_bytes(captured)
+        frames.append((instant, path))
+        if len(frames) == 2:
+            start_action.set()
+    worker.join(timeout=5)
+    if worker.is_alive() or errors:
+        raise RuntimeError(f"Native frame capture gesture failed: {errors}")
+    if len(frames)<(15 if interacted else 5):
+        raise RuntimeError(f"Native frame sampling too slow ({len(frames)} samples)")
+    distinct = len({hashlib.sha256(path.read_bytes()).hexdigest() for _,path in frames})
+    if interacted and distinct<3:
+        raise RuntimeError(f"Native frame sampling captured only {distinct} distinct frames")
+    timeline = Path(tmp)/"timeline.txt"
+    with timeline.open("w") as file:
+        for i,(instant,path) in enumerate(frames):
+            duration = (frames[i+1][0]-instant) if i+1<len(frames) else max(.05,time.monotonic()-instant)
+            file.write(f"file '{path}'\nduration {duration:.6f}\n")
+        file.write(f"file '{frames[-1][1]}'\n")
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(timeline),
+         "-an", "-vsync", "vfr", "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(destination)], timeout=120)
+    return {"sampleCount": len(frames), "distinctSourceFrames": distinct,
+            "captureElapsedMs": round((frames[-1][0]-frames[0][0])*1000)}
+
 def prepare(component, strict):
     """Resolve targets before the capture, never interrupt its timeline with UI dump."""
     route_ok = False
@@ -315,15 +369,19 @@ def probe(path):
     return duration, stream["width"], stream["height"]
 
 
-def capture(component, output, strict):
+def capture(component, output, strict, sampled=False):
     launch(component)
     action, description, expected, interacted = prepare(component, strict)
     device_file = f"/sdcard/Download/span-{component}.mp4"
     with tempfile.TemporaryDirectory() as tmp:
         source = Path(tmp) / "capture.mp4"
-        record(device_file, action)
-        adb("pull", device_file, str(source))
-        shell("rm", "-f", device_file)
+        sampling = None
+        if sampled:
+            sampling = record_sampled_frames(source, tmp, action, interacted)
+        else:
+            record(device_file, action)
+            adb("pull", device_file, str(source))
+            shell("rm", "-f", device_file)
         destination = output / "kotlin" / f"{component}.mp4"
         if strict:
             diagnostics = output / "diagnostics"
@@ -336,7 +394,7 @@ def capture(component, output, strict):
             raw_stream = next(v for v in raw_probe["streams"] if v["codec_type"] == "video")
         except (KeyError, StopIteration, ValueError) as exc:
             raise RuntimeError("Native recorder returned no valid video duration/stream") from exc
-        print(f"{component}: device screenrecord {raw_duration:.3f}s {raw_stream['width']}x{raw_stream['height']}", flush=True)
+        print(f"{component}: native {'frame sampling' if sampled else 'screenrecord'} {raw_duration:.3f}s {raw_stream['width']}x{raw_stream['height']}", flush=True)
         if interacted and raw_duration<1.25:
             raise RuntimeError(f"Native interactive capture was too short: {raw_duration:.3f}s")
         # Preserve device timestamps and native playback speed. Only trim the
@@ -388,7 +446,9 @@ def capture(component, output, strict):
             "capturedAt": datetime.now(timezone.utc).isoformat(), "theme": "light",
             "recording": {"nativeSourceDurationMs": round(raw_duration*1000),
                           "timelineScale": speed, "normalizedDurationMs": duration, "finalFrameHoldMs": max(0, duration-round(raw_duration*1000)),
-                          "method": "Android screenrecord, unchanged native playback speed; optional final-frame hold"},
+                          "method": ("Android framebuffer screen captures at measured real timestamps"
+                                     if sampled else "Android screenrecord") + ", unchanged native playback speed; optional final-frame hold",
+                          **(sampling or {})},
         }
 
 
@@ -423,7 +483,8 @@ def main():
             failures=[]
             for attempt in range(1,4):
                 try:
-                    entry = capture(component, args.output, args.mode == "pilot")
+                    entry = capture(component, args.output, args.mode == "pilot",
+                                    sampled=(attempt>1 or component in ("button","motion-add-to-cart")))
                     break
                 except Exception as exc:
                     failures.append(repr(exc))

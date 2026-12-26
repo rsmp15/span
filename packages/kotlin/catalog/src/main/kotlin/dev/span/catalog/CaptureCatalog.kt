@@ -8,6 +8,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
+import android.app.Activity
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,6 +31,14 @@ internal fun CaptureCatalog(id:String){
     val entry=galleryEntries.first{it.id==id}
     SpanTheme(false){
         val colors=SpanTheme.colors
+        val view=LocalView.current
+        SideEffect {
+            (view.context as? Activity)?.window?.let{window->
+                val bars=WindowCompat.getInsetsController(window,view)
+                bars.isAppearanceLightStatusBars=true
+                bars.isAppearanceLightNavigationBars=true
+            }
+        }
         BoxWithConstraints(Modifier.fillMaxSize().background(colors.background).systemBarsPadding()){
             val viewport=maxHeight
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min=viewport).padding(horizontal=20.dp,vertical=16.dp),
