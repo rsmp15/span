@@ -47,14 +47,16 @@ class _BeSpring extends ChangeNotifier {
     _m = durationMs == null ? mass : 4;
     _zeta = dampingRatio ?? damping / (2 * math.sqrt(k * mass));
     _k = durationMs == null ? k : _durationStiffness(x, velocity, _m, _zeta, durationMs);
-    _energy = .5 * _k * x*x + .5 * _m * velocity*velocity;
+    // The source energy reference uses configured default velocity (0),
+    // while the actual frame solver may retain toward-target momentum.
+    _energy = .5 * _k * x*x;
     _last = Duration.zero;
     _ticker.start();
   }
 
   double _durationStiffness(double x, double v, double m, double zeta, int ms) {
     final time = ms * .0015;
-    var lo = 1e-10, hi = 8000.0;
+    var lo = 2.220446049250313e-16, hi = 8000.0;
     for (var i = 0; i < 100; i++) {
       final k = (lo + hi) / 2;
       final omega = math.sqrt(k/m) * zeta;

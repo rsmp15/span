@@ -8,6 +8,7 @@ SOURCE=os.environ['GITHUB_SHA']
 FIXTURE='beui-motion-reference-v1'
 def main():
     adb('shell','cmd','uimode','night','no')
+    adb('shell','am','force-stop','com.example.span_example')
     adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
     wait_state(['Checkbox state: Unselected'])
     plan=[
@@ -25,6 +26,7 @@ def main():
         videos.append(capture(f'{cid}-{transition}',label,gesture,duration,before,after,variant,
                               component_id=cid,transition=transition,fixture=FIXTURE,source_commit=SOURCE))
         videos[-1]['referenceSourceCommit']=REFERENCE
+        videos[-1]['fixtureTextLineHeightDp']={'heading':24.76,'state':19.43}
         (ROOT/(f'{cid}-{transition}.json')).write_text(json.dumps(videos[-1],indent=2))
     (ROOT/'manifest.json').write_text(json.dumps({'fixture':FIXTURE,'sourceCommit':SOURCE,'videos':videos,'missing':[]},indent=2))
 if __name__=='__main__':main()

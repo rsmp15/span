@@ -20,9 +20,9 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context)=>Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
     Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
-      Text(title,style:const TextStyle(fontSize:18,color:Color(0xff111111),fontWeight:FontWeight.w400)),
+      Text(title,style:const TextStyle(fontSize:18,height:24.76/18,color:Color(0xff111111),fontWeight:FontWeight.w400)),
       Semantics(label:'$title state: $state',excludeSemantics:true,
-        child:Text(state,style:const TextStyle(fontSize:14,color:Color(0xff111111),fontWeight:FontWeight.w400))),
+        child:Text(state,style:const TextStyle(fontSize:14,height:19.43/14,color:Color(0xff111111),fontWeight:FontWeight.w400))),
     ]),
     const SizedBox(height:8),child,
   ]);

@@ -67,7 +67,9 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
     (ROOT/(name+'-before.xml')).write_text(before_xml);screen(before)
     remote='/sdcard/'+name+'.mp4';local=ROOT/(name+'.mp4')
     adb('shell','rm','-f',remote)
-    start=time.monotonic();rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','18000000','--time-limit','5',remote])
+    profile=os.getenv('SPAN_PARITY_CAPTURE_SIZE')
+    options=['--size',profile,'--bit-rate','6000000'] if profile else ['--bit-rate','18000000']
+    start=time.monotonic();rec=subprocess.Popen(['adb','shell','screenrecord',*options,'--time-limit','5',remote])
     try:
         time.sleep(1.2)
         dispatch=time.monotonic()-start
@@ -92,6 +94,7 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
           'gestureStartPx':[x,y],'gestureEndPx':[x2,y2],'geometryBasis':geometry_basis,
           'sliderTrackBoundsPx':track,'relatedBoundsBeforePx':support_bounds(before_xml),
           'relatedBoundsAfterPx':support_bounds(after_xml),'widthPx':stream['width'],'heightPx':stream['height'],
+          'nativeDisplaySize':size,'captureProfile':profile or 'native-full',
           'avgFrameRate':stream['avg_frame_rate'],'rFrameRate':stream['r_frame_rate'],
           'sourceCommit':source_commit,'fixture':fixture,
           'platform':'android-emulator','density':density_info,'sdk':adb('shell','getprop','ro.build.version.sdk'),
