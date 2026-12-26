@@ -1,0 +1,38 @@
+{
+  "comparisons": [
+    {
+      "name": "flutter-android",
+      "reference": {
+        "artifactId": 17933406153,
+        "runId": 51998128728,
+        "workflowHead": "784ce92827a271578c1c28b447c6e722d4bbc712",
+        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+        "digest": "sha256:cec49daf23df97af4c0d2cff20764598e9dac3eea20ce79e2817e705e7309a43"
+      },
+      "candidate": {
+        "artifactId": 17932265643,
+        "runId": 51998515303,
+        "workflowHead": "a28dafcfdf013d580189f100155bb2fe0783a054",
+        "captureSourceCommit": "a28dafcfdf013d580189f100155bb2fe0783a054",
+        "digest": "sha256:9355db6eea8b18f660ca67778a7aa50db06d5126bbc349a56d3f3ba95f7b78b3"
+      }
+    },
+    {
+      "name": "kotlin-android",
+      "reference": {
+        "artifactId": 17933406153,
+        "runId": 51998128728,
+        "workflowHead": "784ce92827a271578c1c28b447c6e722d4bbc712",
+        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+        "digest": "sha256:cec49daf23df97af4c0d2cff20764598e9dac3eea20ce79e2817e705e7309a43"
+      },
+      "candidate": {
+        "artifactId": 17931557202,
+        "runId": 51998655937,
+        "workflowHead": "c34e7943c63f4df9787bb3eae95d6ccf00dbe309",
+        "captureSourceCommit": "c34e7943c63f4df9787bb3eae95d6ccf00dbe309",
+        "digest": "sha256:933e1433a7dc5b486b2e2ec751d80b8cfda3c2382dc3c7d3b460bbda7738b825"
+      }
+    }
+  ]
+}
