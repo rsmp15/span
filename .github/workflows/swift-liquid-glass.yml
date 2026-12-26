@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   native:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -19,25 +19,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          DEVELOPER_DIR="$(python3 - <<'PY'
-          import glob, os, re, subprocess
-          options=[]
-          for app in glob.glob('/Applications/Xcode*.app'):
-              developer=app+'/Contents/Developer'
-              if not os.path.isdir(developer): continue
-              env=dict(os.environ,DEVELOPER_DIR=developer)
-              p=subprocess.run(['xcodebuild','-version'],env=env,text=True,capture_output=True)
-              match=re.search(r'Xcode (\d+(?:\.\d+)*)',p.stdout)
-              if p.returncode==0 and match:
-                  version=tuple(map(int,match.group(1).split('.')))
-                  if version[0]>=26: options.append((version,developer))
-          if not options: raise SystemExit('No actual Xcode 26+ available; native glass cannot be verified on this runner')
-          print(sorted(options)[-1][1])
-          PY
-          )"
+          # Standard free public macOS runner alternate pool; retain the
+          # previously verified compiler and actual same simulator runtime.
+          DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer
+          test -d "$DEVELOPER_DIR"
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           export DEVELOPER_DIR
           xcodebuild -version
+          xcodebuild -version | grep -x 'Xcode 26.3'
           xcodebuild -showsdks
           xcrun swift --version
       - name: Package tests including older-runtime fallback
@@ -46,7 +35,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          DEVICE="$(xcrun simctl list devices available -j | python3 -c 'import json,sys,re; ds=json.load(sys.stdin)["devices"]; rows=[(tuple(map(int,k.split(".iOS-")[-1].split("-"))),d) for k,v in ds.items() if re.search(r"\.iOS-\d+",k) and int(k.split(".iOS-")[-1].split("-")[0])>=26 for d in v if d.get("isAvailable") and d["name"].startswith("iPhone")]; assert rows,"No modern iPhone simulator; cannot verify native Liquid Glass"; rows.sort(key=lambda item:(item[0],item[1]["name"] in ("iPhone 16 Pro","iPhone 17 Pro","iPhone 17","iPhone 16")),reverse=True); version,device=rows[0]; print(device["udid"])')"
+          RUNTIME=com.apple.CoreSimulator.SimRuntime.iOS-26-2
+          xcrun simctl list runtimes available -j | python3 -c 'import json,sys; assert any(r["identifier"]=="com.apple.CoreSimulator.SimRuntime.iOS-26-2" and r.get("isAvailable") for r in json.load(sys.stdin)["runtimes"]),"Actual iOS26.2 simulator runtime required"'
+          DEVICE="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; rows=json.load(sys.stdin)["devices"].get("com.apple.CoreSimulator.SimRuntime.iOS-26-2",[]); print(next((d["udid"] for d in rows if d.get("isAvailable") and d["name"]=="iPhone 16 Pro"),""))')"
+          if [ -z "$DEVICE" ]; then
+            DEVICE="$(xcrun simctl create "iPhone 16 Pro" com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro "$RUNTIME")"
+          fi
           echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
           xcrun simctl boot "$DEVICE" || true
           xcrun simctl bootstatus "$DEVICE" -b
