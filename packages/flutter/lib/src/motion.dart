@@ -73,7 +73,6 @@ const spanMotionFamilies = <String>[
 
 const _motionDuration = Duration(milliseconds: 340);
 const _motionCurve = Curves.easeOutBack;
-String _title(String s) => s.split('-').map((s) => s[0].toUpperCase()+s.substring(1)).join(' ');
 
 /// A reusable pressable surface with native semantics and spring press feedback.
 class SpanMotionPress extends StatefulWidget {
@@ -259,7 +258,7 @@ class _FamilyState extends State<SpanMotionFamily> {
     action('Remove first',()=>change(items.isEmpty?'Empty':'Removed ${items.first}',(){if(items.isNotEmpty)items.removeAt(0);})),
   ]);
   Widget reorder()=>col([
-    ReorderableListView(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),onReorder:(old,next)=>change('Reordered',(){if(next>old)next--;items.insert(next,items.removeAt(old));}),children:[for(final item in items)ListTile(key:ValueKey(item),title:Text(item),leading:const Icon(Icons.drag_handle))]),
+    ReorderableListView(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),onReorderItem:(old,next)=>change('Reordered',(){items.insert(next,items.removeAt(old));}),children:[for(final item in items)ListTile(key:ValueKey(item),title:Text(item),leading:const Icon(Icons.drag_handle))]),
     action('Move first to last',()=>change('Reordered',(){if(items.isNotEmpty)items.add(items.removeAt(0));})),
   ]);
   Widget swipeDeck()=>col([SizedBox(height:160,child:Stack(alignment:Alignment.center,children:[
