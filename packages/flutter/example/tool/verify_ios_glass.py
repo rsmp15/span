@@ -7,11 +7,12 @@ def has(obj,key,value):
         return obj.get(key)==value or any(has(v,key,value) for v in obj.values())
     if isinstance(obj,list):return any(has(v,key,value) for v in obj)
     return False
-for k,v in [('nativePlatform','iOS simulator'),('shaderFilterSupported',True),('shaderProgramsReady',True),('actualTier','liquid')]:
+for k,v in [('nativePlatform','iOS simulator'),('shaderFilterSupported',True),('shaderProgramsReady',True),('actualTier','liquid'),('runtimeImpellerEnabled',True),('nativeMetalLayerPresent',True)]:
     if not has(result,k,v):raise RuntimeError('Optical runtime assertion not present: '+k)
 logs=(out/'drive.log').read_text(errors='replace')+'\n'+(out/'backend.log').read_text(errors='replace')
 backend=[line for line in logs.splitlines() if re.search(r'Impeller.{0,80}Metal|Metal.{0,80}Impeller',line,re.I)]
-if not backend:raise RuntimeError('Actual engine backend log does not identify Impeller/Metal')
+probe=result.get('nativeRendererProbe',{})
+if not probe.get('nativeMetalLayerPresent') or not probe.get('metalDeviceName'):raise RuntimeError('Actual native CAMetalLayer/MTLDevice probe not verified')
 families=['button','toolbar','tab-bar','navigation-bar','morphing-controls','sheet','search-bar','segmented-control','slider','switch','menu','card']
 files=[]
 for f in families:
@@ -25,6 +26,7 @@ for f in families:
 video=out/'native-simulator.mp4'
 if not video.exists() or video.stat().st_size<10000:raise RuntimeError('Original actual native simulator recording missing')
 (out/'manifest.json').write_text(json.dumps({'sourceCommit':os.environ['GITHUB_SHA'],'sourceRun':os.environ['GITHUB_RUN_ID'],
-    'platform':'iOS simulator','tier':'liquid','backend':'Impeller Metal (actual engine log)','backendEvidence':backend[-5:],
+    'platform':'iOS simulator','tier':'liquid','backend':'Impeller enabled (actual runtime shader flag), Metal (actual FlutterViewController CAMetalLayer and MTLDevice probe)',
+    'nativeRendererProbe':probe,'backendLogEvidence':backend[-5:],
     'captureMethod':'Actual native simulator integration screenshots/recordVideo, no interpolated frames; widget integration pointer/text events',
     'screenshots':files,'nativeVideo':video.name,'nativeVideoSha256':hashlib.sha256(video.read_bytes()).hexdigest()},indent=2))

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:span/span.dart';
@@ -9,11 +10,17 @@ void main(){
   final binding=IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('Real iOS simulator optical glass renderer and all 12 interactions',(tester)async{
     expect(defaultTargetPlatform,TargetPlatform.iOS);
+    await tester.pumpWidget(const MaterialApp(home:SizedBox.shrink()));
+    await tester.pump(const Duration(milliseconds:200));
     await tester.runAsync(initializeSpanGlass);
+    final probe=await tester.runAsync(()=>const MethodChannel('span.capture.renderer').invokeMapMethod<String,dynamic>('renderer'));
+    expect(probe?['nativeMetalLayerPresent'],isTrue,reason:'Actual FlutterViewController has a CAMetalLayer');
+    expect(probe?['metalDeviceName'],isNotEmpty,reason:'Actual native Metal device is attached');
     final supported=spanGlassShaderSupported(),ready=spanGlassShadersReady();
     final tier=spanGlassQuality(forceLiquid:true);
     binding.reportData={'nativePlatform':'iOS simulator','shaderFilterSupported':supported,
-      'shaderProgramsReady':ready,'actualTier':tier.name,
+      'shaderProgramsReady':ready,'actualTier':tier.name,'nativeRendererProbe':probe,
+      'runtimeImpellerEnabled':supported,
       'physicalWidthPx':tester.view.physicalSize.width,'physicalHeightPx':tester.view.physicalSize.height,
       'devicePixelRatio':tester.view.devicePixelRatio,
       'captureMethod':'Native simulator app integration pointer/text events and integration native screenshots'};

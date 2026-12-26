@@ -67,8 +67,10 @@ Future<void> verifyGlassInteractions(WidgetTester tester,{Future<void> Function(
   await tester.pump(const Duration(milliseconds: 400));
   status('Search: Mountains');
   await onAfter?.call('search-bar');
-  tester.testTextInput.hide();
-  await tester.pump();
+  // IntegrationTestWidgetsFlutterBinding does not register the fake test
+  // keyboard on native devices. Dismiss via actual Flutter focus instead.
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pump(const Duration(milliseconds:400));
 
   await open('segmented-control');
   await activate(find.text('Saved').first);
