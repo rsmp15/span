@@ -171,12 +171,14 @@ final class SpanCatalogUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 5.0)
     }
 
-    func testRecordPilot() {
+    func testRecordPilot() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["SPAN_RECORDING_ENABLED"] == "1", "Dedicated capture workflow only")
         let app = XCUIApplication()
         for id in recordingPilot { capture(id, app) }
     }
 
-    func testRecordAll() {
+    func testRecordAll() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["SPAN_RECORDING_ENABLED"] == "1", "Dedicated capture workflow only")
         let app = XCUIApplication()
         for id in ids + motionIDs { capture(id, app) }
     }
