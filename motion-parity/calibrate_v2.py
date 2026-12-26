@@ -101,7 +101,8 @@ def main():
         if k in ('button','switchTrack','sliderFill','checkbox','cartPill'):
             f.update(target=[2,133,247],background=[255,255,255],colorClass='blue')
         if k in ('switchThumb','sliderThumb'):
-            f.update(target=[255,255,255],background=[235,235,236])
+            f.update(target=[255,255,255],background=[235,235,236],colorClass='white')
+        if k=='tabsIndicator':f.update(target=[255,255,255],background=[244,244,244],colorClass='white')
         if k in ('chevron','selectChevron'):f.update(rotationTemplate=True)
         if k=='content':f.update(target=[214,0,166],background=[245,245,245],colorClass='magenta')
         features[k]=f
