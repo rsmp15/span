@@ -859,3 +859,20 @@ CSS multilayer shadow. Actual dominant tertiary action backing RGB
 (235,235,236) and glyph(24,24,27) exact source and port. No timing retune.
 Final same-source comparison queued, source long swipe duration2183ms
 vs candidate350ms remains explicit no temporal score.
+
+Final contrast exact report `03e0282c29b5f463e43aae15aeb528a67131181b`
+run52026440132 GREEN artifact17942946283 SHA
+`da20f2c868334ca1e35682190e5759e0df0a54d311884590604aec6e6515fc1f`.
+Five measured partial (show, stack second/third, short return, timer),
+actual unique pairs1/4/7/6/9; two action state cases no reliable sustained
+raw trajectory, long swipe actual duration mismatch explicitly not scored.
+Eight actual native static endpoint and ten actual paired-frame ROI sheets.
+Timer first-observed response-relative settle4092.244 vs4079.855ms (difference
+12.389ms), nine actual unique pair samples but sparse gaps preclude exact
+input-clock or settle timing. No further tuning based on sparse samples.
+
+Cumulative **123 state-green matched native case attempts** (107 measured
+partial,16 no reliable sustained response);10 profile-mismatched endpoints,
+28 failed-run diagnostics (13 measured partial,15 no reliable response).
+Repeated revisions and variants, not unique source families. **Zero certified
+frame parity.**
