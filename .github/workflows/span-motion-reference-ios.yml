@@ -1,13 +1,13 @@
-name: Span RN motion reference iOS
+name: Span RN iOS cadence-witness reference
 on:
   push:
-    branches: [codex/span-motion-reference-ios]
-    paths: ['motion-parity/**','.github/workflows/span-motion-reference-ios.yml']
+    branches: [codex/span-motion-reference-cadence]
+    paths: ['motion-parity/reference/cadence-build.json']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: span-motion-reference-ios-${{ github.ref }}
+  group: span-motion-reference-cadence-ios-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   reference-ios:
@@ -92,6 +92,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rn-motion-reference-ios-evidence
+          name: rn-motion-reference-ios-cadence-evidence
           path: motion-parity/evidence-ios/
           if-no-files-found: warn
