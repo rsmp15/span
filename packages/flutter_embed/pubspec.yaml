@@ -1,0 +1,22 @@
+name: flutter_embed
+description: Live Span Flutter native component surface for add-to-app hosts.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  span:
+    path: ../flutter
+  span_example:
+    path: ../flutter/example
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  module:
+    androidX: true
+    androidPackage: dev.span.flutter_embed
+    iosBundleIdentifier: dev.span.flutterEmbed
