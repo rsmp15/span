@@ -13,6 +13,7 @@ from pathlib import Path
 import plistlib
 import re
 import signal
+import shutil
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -109,9 +110,10 @@ def record(udid, component, scratch, output):
         raise RuntimeError(f"Invalid video metadata {component}: {probe}")
     digest = hashlib.sha256(mp4.read_bytes()).hexdigest()
     return {"componentId":component,"framework":"swiftui","file":f"swiftui/{component}.mp4",
-            "interaction":PILOT.get(component,"Native initial example rendered; no gesture performed."),
+            "interaction":PILOT.get(component,"Native example presented with a recording-route settle; no component gesture performed."),
             "durationMs":duration,"width":v["width"],"height":v["height"],"bytes":mp4.stat().st_size,"sha256":digest,
             "theme":"light","capturedAt":datetime.now(timezone.utc).isoformat(),
+            "presentation": "native capture-route settle (not component animation)" if component not in PILOT else "actual native interaction",
             "sourceDurationMs":captured_ms,"heldLastFrameMs":max(0,duration-captured_ms),"distinctSampleFrames":distinct_frames}
 
 def main():
@@ -127,6 +129,8 @@ def main():
     derived=args.derived.resolve()
     (output/"swiftui").mkdir(parents=True,exist_ok=True)
     scratch.mkdir(parents=True,exist_ok=True)
+    candidates=scratch/"candidate-videos"
+    (candidates/"swiftui").mkdir(parents=True,exist_ok=True)
     expected = list(PILOT) if args.mode=="pilot" else [x["id"] for x in json.loads((ROOT/"catalog"/"components.json").read_text())["components"]]
     expected_set=set(expected)
     if len(expected_set)!=len(expected) or (args.mode=="all" and len(expected)!=106):
@@ -143,6 +147,8 @@ def main():
     test="testRecordPilot" if args.mode=="pilot" else "testRecordAll"
     logfile=scratch/"xcode-recording-tests.log"
     records=[]
+    errors={}
+    code=1
     seen=set()
     tokens=set()
     with logfile.open("w") as log:
@@ -177,16 +183,18 @@ def main():
                 tokens.add(token)
                 last_ready=time.monotonic()
                 print(f"Recording {component} on {device['name']}",flush=True)
-                meta=record(args.device,component,scratch,output)
-                meta.update({"device":device,"sourceCommit":sha,"sourceRun":run_url})
-                records.append(meta)
+                try:
+                    meta=record(args.device,component,scratch,candidates)
+                    meta.update({"device":device,"sourceCommit":sha,"sourceRun":run_url})
+                    records.append(meta)
+                except (RuntimeError,subprocess.CalledProcessError) as error:
+                    errors[component]=str(error)
+                    print(f"Capture failed for {component}: {error}",flush=True)
                 seen.add(component)
                 last_ready=time.monotonic()
             code=tester.wait()
             if code:
-                raise RuntimeError(f"XCUITest capture failed with exit {code}; see {logfile}")
-            if seen!=expected_set:
-                raise RuntimeError(f"Missing recorded components: {expected_set-seen}")
+                print(f"XCUITest capture failed with exit {code}; preserving completed independent captures only",flush=True)
         finally:
             if tester.poll() is None:
                 tester.terminate()
@@ -194,14 +202,24 @@ def main():
                 except subprocess.TimeoutExpired: tester.kill();tester.wait()
     # Optional controls are only reported if XCTest actually tapped them.
     # Their exact state changes are not asserted like the interactive pilot.
-    tapped = dict(re.findall(r"SPAN_CAPTURE_TAP\|([a-z0-9-]+)\|([^\r\n]+)", logfile.read_text()))
+    test_log = logfile.read_text()
+    tapped = dict(re.findall(r"SPAN_CAPTURE_TAP\|([a-z0-9-]+)\|([^\r\n]+)", test_log))
+    completed = set(re.findall(r"SPAN_CAPTURE_DONE\|([a-z0-9-]+)",test_log))
+    if code == 0:
+        completed=seen
+    records = [meta for meta in records if meta["componentId"] in completed]
     for meta in records:
         component = meta["componentId"]
         if component in tapped and component not in PILOT:
             label = tapped[component].strip()
-            meta["interaction"] = f"Tapped native control {label}; specific resulting state was not asserted."
+            meta["interaction"] = f"Native example presentation plus tapped control {label}; specific resulting state was not asserted."
+        shutil.copy2(candidates / meta["file"], output / meta["file"])
     (output/"manifest.json").write_text(json.dumps({"schemaVersion":1,"videos":sorted(records,key=lambda x:x["componentId"])},indent=2)+"\n")
+    missing=sorted(expected_set-{meta["componentId"] for meta in records})
+    (output/"capture-report.json").write_text(json.dumps({"expected":len(expected),"verified":len(records),"missing":missing,"captureErrors":errors,"xctestExitCode":code},indent=2)+"\n")
     print(f"Verified {len(records)} native simulator recordings",flush=True)
+    if missing or code:
+        raise RuntimeError(f"Full recording gate incomplete: {len(records)}/{len(expected)}; missing {missing}; XCTest {code}")
 
 if __name__=="__main__":
     main()
