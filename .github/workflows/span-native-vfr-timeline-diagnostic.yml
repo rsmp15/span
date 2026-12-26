@@ -23,6 +23,8 @@ jobs:
           npm init -y
           npm install --no-audit --no-fund @playwright/test@1.52.0
           npx playwright install --with-deps chromium
+          if ! command -v google-chrome >/dev/null; then npx playwright install chrome; fi
+          google-chrome --version
       - name: Decode actual Chromium source video presentation and screenshot final frame
         run: |
           cd /tmp/span-vfr
@@ -34,14 +36,19 @@ jobs:
           import {createHash} from 'node:crypto';
           const ids=['glass-button','glass-morphing-controls','glass-navigation-bar','glass-sheet','glass-tab-bar'];
           const manifest=JSON.parse(fs.readFileSync('manifest.json','utf8'));
-          const browser=await chromium.launch({headless:true});
+          const browser=await chromium.launch({headless:true,channel:'chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
           const page=await browser.newPage({viewport:{width:768,height:1360}});
           const results=[];
           for(const id of ids){
             const entry=manifest.videos.find(v=>v.componentId===id);
             const bytes=fs.readFileSync(entry.file);
             if(createHash('sha256').update(bytes).digest('hex')!==entry.sha256) throw Error(id+' digest');
-            await page.goto(pathToFileURL(process.cwd()+'/'+entry.file).href);
+            await page.goto('about:blank');
+            await page.setContent('<video muted playsinline preload="auto"></video>');
+            const capability=await page.locator('video').evaluate(v=>v.canPlayType('video/mp4; codecs="avc1.42E01E"')); if(!capability)throw Error('Chrome H264 unsupported');
+            await page.locator('video').evaluate((v,b64)=>{const a=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));v.src=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));v.load();},bytes.toString('base64'));
+            await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2||Boolean(document.querySelector('video')?.error));
+            const error=await page.locator('video').evaluate(v=>v.error?{code:v.error.code,message:v.error.message}:null); if(error)throw Error(JSON.stringify(error));
             const v=page.locator('video');
             await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2);
             await v.evaluate(v=>{v.pause();v.controls=false;v.style.cssText='width:720px;height:1280px;position:fixed;top:0;left:0;object-fit:contain;background:white';});
