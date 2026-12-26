@@ -7,6 +7,7 @@ const focusedVariants = <String, Set<String>>{
   'button': {'sizes', 'variants', 'disabled-state', 'width-alignment', 'with-icons', 'icon-only'},
   'checkbox': {'basic-usage', 'states'},
   'switch': {'default', 'states'},
+  'accordion': {'default-variant', 'surface-variant', 'multiple-selection', 'without-separators'},
 };
 bool hasFocusedVariant(String id, String? variant) =>
     focusedVariants[id]?.contains(variant) ?? false;
@@ -60,9 +61,41 @@ class _FocusedSpanExampleState extends State<FocusedSpanExample> {
         children[i],
       ]
     ]));
+  Widget faqAccordion() {
+    // The pinned public Apache example uses the same storefront FAQ for these
+    // four distinct root configurations. Actual SpanAccordion owns interaction
+    // and native spring animation; these are usage examples, not replicas.
+    const rows = [
+      ('1', 'How do I place an order?', "Add items to your cart, then open checkout to pay by card or wallet. We'll email your confirmation within a few minutes.", Icons.shopping_bag_outlined),
+      ('2', 'Can I modify or cancel my order?', "You can change or cancel an order free of charge within two hours of placing it. After that your parcel may already be packed, so contact support and we'll help where we can.", Icons.receipt_long_outlined),
+      ('3', 'How much does shipping cost?', "Standard delivery is free on orders over \$50. Below that it's a flat \$4.99.", Icons.inventory_2_outlined),
+      ('4', 'Do you ship internationally?', "We deliver to more than 60 countries, usually within 7 to 14 business days. Any customs duties are calculated and shown at checkout before you pay.", Icons.public),
+    ];
+    final usage = widget.variant;
+    final multiple = usage == 'multiple-selection';
+    final noSeparators = usage == 'without-separators';
+    final surface = usage == 'surface-variant' || multiple;
+    final selected = usage == 'default-variant' ? const {'2'} : multiple ? const {'1', '3'} : const <String>{};
+    final t = SpanTokens.of(context);
+    return SpanAccordion(
+      variant: surface ? SpanAccordionVariant.surface : SpanAccordionVariant.standard,
+      multiple: multiple, hideSeparator: noSeparators, defaultValues: selected,
+      items: [
+        for (final (id, title, content, icon) in rows.take(multiple || noSeparators ? 3 : 4))
+          SpanAccordionItem(
+            value: id, semanticLabel: title,
+            prefix: Icon(icon, size: 16, color: t.muted), prefixGap: 12,
+            title: Text(title, style: TextStyle(fontSize: 16, height: 1.5, color: t.foreground)),
+            content: Padding(padding: const EdgeInsets.symmetric(horizontal: 28),
+              child: Text(content, style: TextStyle(fontSize: 16, height: 1.5, color: t.muted))),
+          ),
+      ],
+    );
+  }
   void press() => setState(() => presses++);
   @override
   Widget build(BuildContext context) {
+    if (widget.id == "accordion") return faqAccordion();
     if (widget.id == 'checkbox' && widget.variant == 'states') {
       Widget item(String label, bool checked, {bool bad = false,
           bool disabled = false, ValueChanged<bool>? toggle}) =>

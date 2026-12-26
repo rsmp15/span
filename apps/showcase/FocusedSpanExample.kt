@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -19,9 +20,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.span.ui.*
 
-private val focusedVariants=mapOf("button" to setOf("sizes","variants","disabled-state","width-alignment","with-icons","icon-only"),"checkbox" to setOf("basic-usage","states"),"switch" to setOf("default","states"))
+private val focusedVariants=mapOf("button" to setOf("sizes","variants","disabled-state","width-alignment","with-icons","icon-only"),"checkbox" to setOf("basic-usage","states"),"switch" to setOf("default","states"),"accordion" to setOf("default-variant","surface-variant","multiple-selection","without-separators"))
 fun hasFocusedVariant(id:String,variant:String)=focusedVariants[id]?.contains(variant)==true
 
 /** Original compact vector icons drawn by the native Compose canvas. */
@@ -43,6 +45,13 @@ fun hasFocusedVariant(id:String,variant:String)=focusedVariants[id]?.contains(va
                 lineTo(11*u,19*u);cubicTo(5*u,25*u,-1*u,18*u,4*u,13*u);lineTo(12*u,5*u)};outline(p)}
             "favorite"->{val p=Path().apply{moveTo(12*u,21*u);cubicTo(-5*u,11*u,4*u,-2*u,12*u,6*u)
                 cubicTo(20*u,-2*u,29*u,11*u,12*u,21*u);close()};drawPath(p,tint)}
+            "bag"->{val p=Path().apply{moveTo(5*u,8*u);lineTo(19*u,8*u);lineTo(21*u,21*u);lineTo(3*u,21*u);close()
+                moveTo(8*u,9*u);lineTo(8*u,5*u);cubicTo(8*u,1*u,16*u,1*u,16*u,5*u);lineTo(16*u,9*u)};outline(p)}
+            "receipt"->{val p=Path().apply{moveTo(5*u,3*u);lineTo(19*u,3*u);lineTo(19*u,21*u);lineTo(15*u,18*u);lineTo(12*u,21*u);lineTo(9*u,18*u);lineTo(5*u,21*u);close()};outline(p)
+                line(8f,8f,16f,8f);line(8f,12f,16f,12f)}
+            "box"->{val p=Path().apply{moveTo(12*u,3*u);lineTo(21*u,7*u);lineTo(21*u,17*u);lineTo(12*u,22*u);lineTo(3*u,17*u);lineTo(3*u,7*u);close()
+                moveTo(3*u,7*u);lineTo(12*u,12*u);lineTo(21*u,7*u);moveTo(12*u,12*u);lineTo(12*u,22*u)};outline(p)}
+            "globe"->{drawCircle(tint,radius=9*u,style=Stroke(1.8f*u));drawOval(tint,topLeft=point(8f,3f),size=Size(8*u,18*u),style=Stroke(1.5f*u));line(3f,12f,21f,12f)}
         }
     }
 }
@@ -70,11 +79,43 @@ private data class FocusField(val title:String,val detail:String,val initial:Boo
     }
 }
 
+private data class FocusFaq(val id:String,val title:String,val detail:String,val icon:String)
+private val focusFaqRows=listOf(
+    FocusFaq("1","How do I place an order?","Add items to your cart, then open checkout to pay by card or wallet. We'll email your confirmation within a few minutes.","bag"),
+    FocusFaq("2","Can I modify or cancel my order?","You can change or cancel an order free of charge within two hours of placing it. After that your parcel may already be packed, so contact support and we'll help where we can.","receipt"),
+    FocusFaq("3","How much does shipping cost?","Standard delivery is free on orders over \$50. Below that it's a flat \$4.99.","box"),
+    FocusFaq("4","Do you ship internationally?","We deliver to more than 60 countries, usually within 7 to 14 business days. Any customs duties are calculated and shown at checkout before you pay.","globe")
+)
+
+/** Dedicated root configurations delegate selection and measured springs to the
+ * verified library's actual SpanAccordionGroup, rather than copying animation. */
+@Composable private fun FocusedFaq(usage:String){
+    val multiple=usage=="multiple-selection"
+    val noSeparators=usage=="without-separators"
+    val surface=usage=="surface-variant"||multiple
+    var selected by remember(usage){mutableStateOf(when{
+        usage=="default-variant"->setOf("2")
+        multiple->setOf("1","3")
+        else->emptySet()
+    })}
+    SpanAccordionGroup(
+        entries=focusFaqRows.take(if(multiple||noSeparators)3 else 4).map{row->
+            SpanAccordionEntry(row.id,row.title,leading={FocusIcon(row.icon,16,SpanTheme.colors.muted)},
+                leadingSpacing=12.dp,accessibilityLabel=row.title,
+                content={Text(row.detail,Modifier.padding(horizontal=28.dp),color=SpanTheme.colors.muted,fontSize=16.sp,lineHeight=24.sp)})
+        },selected=selected,onSelectedChange={selected=it},
+        variant=if(surface)SpanAccordionVariant.Surface else SpanAccordionVariant.Default,
+        selection=if(multiple)SpanAccordionSelection.Multiple else SpanAccordionSelection.Single,
+        hideSeparator=noSeparators
+    )
+}
+
 /** Native Compose ports of the specified distinct reference usage examples. */
 @Composable fun FocusedSpanExample(id:String,usage:String){
     var count by remember(usage){mutableIntStateOf(0)}
     var selected by remember(usage){mutableStateOf(true)}
     var invalid by remember(usage){mutableStateOf(true)}
+    if(id=="accordion"){FocusedFaq(usage);return}
     if(id=="checkbox"&&usage=="states"){
         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){
             Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){

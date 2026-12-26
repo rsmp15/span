@@ -128,6 +128,47 @@ def assert_centered_kotlin_label(label_text,tolerance_fraction):
     delta=abs((title[0]+title[2])/2-(button[0]+button[2])/2)
     assert width>0 and delta<=width*tolerance_fraction,(label_text,button,title,delta)
     print("Centered Kotlin label", label_text, "anchor drift",round(delta,1),"px of",width)
+def assert_hidden(text,timeout=12):
+    until=time.monotonic()+timeout
+    while time.monotonic()<until:
+        if not any(matches(n,text) for n in dump().iter("node")):return
+        time.sleep(.5)
+    raise AssertionError("Accordion answer unexpectedly remains visible: "+text)
+def faq_examples(language):
+    name=language.capitalize()
+    q1="How do I place an order?"
+    q2="Can I modify or cancel my order?"
+    q3="How much does shipping cost?"
+    q4="Do you ship internationally?"
+    a1="Add items to your cart"
+    a2="You can change or cancel an order"
+    a3="Standard delivery is free"
+    a4="We deliver to more than 60 countries"
+    tap("language-"+language)
+    for variant in ("default-variant","surface-variant","multiple-selection","without-separators"):
+        tap_variant(variant)
+        find(name+" · Live native focused example",60)
+        find("Reference: "+variant.replace("-"," "),30)
+        for title in (q1,q2,q3):find(title,30)
+        if variant in ("default-variant","surface-variant"):find(q4,30)
+        else:assert_hidden(q4)
+        if variant=="default-variant":
+            find(a2,30);assert_hidden(a1);shot("faq-"+language+"-"+variant+"-before")
+            tap(q1);find(a1,30);find(q2,30);assert_hidden(a2)
+        elif variant=="multiple-selection":
+            find(a1,30);find(a3,30);assert_hidden(a2);shot("faq-"+language+"-"+variant+"-before")
+            tap(q2);find(a2,30);find(a1,30);find(a3,30)
+            tap(q1);find(q1,30);assert_hidden(a1);find(a2,30);find(a3,30)
+        elif variant=="surface-variant":
+            assert_hidden(a1);assert_hidden(a2);assert_hidden(a3);assert_hidden(a4)
+            shot("faq-"+language+"-"+variant+"-before")
+            tap(q4);find(a4,30)
+        else:
+            assert_hidden(a1);assert_hidden(a2);assert_hidden(a3)
+            shot("faq-"+language+"-"+variant+"-before")
+            tap(q3);find(a3,30)
+        shot("faq-"+language+"-"+variant+"-after")
+        print(language,variant,"actual FAQ default/selection state verified")
 def focused_button_examples(language):
     counter="Pressed" if language=="flutter" else "Clicks"
     name=language.capitalize()
@@ -170,6 +211,8 @@ tap("reference-mode");find("Danger Soft",30);shot("10-original-rn-reference-vari
 # Original RN variant selector remains available; switching reference does not claim native parity.
 tap("native-mode")
 focused_button_examples("flutter");focused_button_examples("kotlin")
+tap("Navigate up");swipe(False);tap_node(scroll_to("Accordion"));find("Flutter · Live native focused example",60)
+faq_examples("flutter");faq_examples("kotlin")
 navigate_component("Checkbox",focused=True)
 toggle("Subscribe to newsletter","11-flutter-checkbox")
 tap("language-kotlin");find("Kotlin · Live native focused example",60)

@@ -108,7 +108,7 @@ if (media_root/"manifest.json").is_file():
         destination=bundled/expected;destination.parent.mkdir(exist_ok=True);shutil.copy2(clip,destination);manifest["videos"].append(entry)
 (data/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
 head=subprocess.check_output(["git","-C",str(span),"rev-parse","HEAD"],text=True).strip()
-focused={"variants":{"button":["sizes","variants","disabled-state","width-alignment","with-icons","icon-only"],"checkbox":["basic-usage","states"],"switch":["default","states"]},"source":{}}
+focused={"variants":{"button":["sizes","variants","disabled-state","width-alignment","with-icons","icon-only"],"checkbox":["basic-usage","states"],"switch":["default","states"],"accordion":["default-variant","surface-variant","multiple-selection","without-separators"]},"source":{}}
 reference=json.loads((data/"reference.json").read_text())
 assert {row["spanComponentId"] for row in reference["components"]}<=catalog_ids
 by_component={row["spanComponentId"]:{v["id"] for v in row["variantEntries"]} for row in reference["components"]}
