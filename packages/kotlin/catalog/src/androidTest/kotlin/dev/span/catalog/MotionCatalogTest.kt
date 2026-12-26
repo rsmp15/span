@@ -11,10 +11,17 @@ class MotionCatalogTest {
     @Test fun opensAllMotionFamilyExamples(){
         assertEquals(62,motionComponentIds.distinct().size)
         for(id in motionComponentIds){
-            compose.onNodeWithTag("catalog-list").performScrollToNode(hasTestTag("catalog-$id"))
+            val columns=compose.runOnIdle {
+                val width=compose.activity.resources.configuration.screenWidthDp
+                if(width>=840)4 else if(width>=600)3 else if(width>=340)2 else 1
+            }
+            val index=(componentIds+motionComponentIds).indexOf(id)
+            compose.onNodeWithTag("catalog-list").performScrollToIndex(4+index/columns)
+            compose.waitForIdle()
             compose.onNode(hasText("Open example") and hasAnyAncestor(hasTestTag("catalog-$id"))).performClick()
             compose.onNodeWithTag("example-$id").assertIsDisplayed()
             compose.onNodeWithTag("catalog-back").performClick()
+            compose.waitForIdle()
         }
     }
 }
