@@ -40,21 +40,27 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-@Composable fun SpanRadio(selected:Boolean,onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,invalid:Boolean=false,secondary:Boolean=false,label:String="Radio"){
+@Composable fun SpanRadio(selected:Boolean,onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,invalid:Boolean=false,secondary:Boolean=false,label:String="Radio",disableAnimation:Boolean=false){
+    Box(modifier.size(24.dp).semantics{contentDescription=label}.selectable(selected,enabled=enabled,role=Role.RadioButton,onClick=onClick),contentAlignment=Alignment.Center){
+        SpanRadioVisual(selected,enabled,invalid,secondary,disableAnimation)
+    }
+}
+@Composable private fun SpanRadioVisual(selected:Boolean,enabled:Boolean,invalid:Boolean,secondary:Boolean,disableAnimation:Boolean){
     val c=SpanTheme.colors
-    Box(modifier.size(24.dp).alpha(if(enabled)1f else .5f).clip(CircleShape).background(
-        if(selected){if(invalid)c.danger else c.accent}else if(invalid)Color.Transparent else if(secondary)c.default else c.surface
-    ).border(1.dp,if(invalid)c.danger else if(selected)c.accent else c.border,CircleShape).semantics{contentDescription=label}.selectable(selected,enabled=enabled,role=Role.RadioButton,onClick=onClick),contentAlignment=Alignment.Center){
-        if(selected) Box(Modifier.size(10.dp).clip(CircleShape).background(c.accentForeground))
+    val thumbScale by animateFloatAsState(if(selected||disableAnimation)1f else 1.5f,if(disableAnimation)snap()else tween(300,easing=SpanHeroTiming.EaseOut),label="radio thumb")
+    Box(Modifier.size(24.dp).alpha(if(enabled)1f else .5f).then(if(!selected&&!invalid&&!secondary)Modifier.shadow(1.dp,CircleShape)else Modifier)
+        .clip(CircleShape).background(if(selected){if(invalid)c.danger else c.accent}else if(invalid)Color.Transparent else if(secondary)c.default else c.surface)
+        .then(if(invalid&&!selected)Modifier.border(1.dp,c.danger,CircleShape)else Modifier),contentAlignment=Alignment.Center){
+        Box(Modifier.size(10.dp).scale(thumbScale).alpha(if(selected)1f else 0f).clip(CircleShape).background(c.accentForeground))
     }
 }
 data class SpanOption(val id:String,val label:String,val description:String?=null,val enabled:Boolean=true,val accessibilityLabel:String?=null)
-@Composable fun SpanRadioGroup(options:List<SpanOption>,selected:String?,onSelected:(String)->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,invalid:Boolean=false){
+@Composable fun SpanRadioGroup(options:List<SpanOption>,selected:String?,onSelected:(String)->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,invalid:Boolean=false,disableAnimation:Boolean=false){
     Column(modifier.selectableGroup(),verticalArrangement=Arrangement.spacedBy(12.dp)){
         options.forEach{option->
-            Row(Modifier.fillMaxWidth().selectable(selected==option.id,enabled=enabled&&option.enabled,role=Role.RadioButton,onClick={onSelected(option.id)}),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
+            Row(Modifier.fillMaxWidth().semantics{option.accessibilityLabel?.let{contentDescription=it}}.selectable(selected==option.id,enabled=enabled&&option.enabled,role=Role.RadioButton,onClick={onSelected(option.id)}),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
                 Column(Modifier.weight(1f)){SpanText(option.label);option.description?.let{SpanDescription(it)}}
-                SpanRadio(selected==option.id,{onSelected(option.id)},enabled=enabled&&option.enabled,invalid=invalid,label=option.label)
+                SpanRadioVisual(selected==option.id,enabled&&option.enabled,invalid,false,disableAnimation)
             }
         }
     }
@@ -174,8 +180,7 @@ enum class SpanSelectPresentation{Popover,Dialog,BottomSheet}
     }
     val items:@Composable ()->Unit={
         Column {
-            options.forEach{option->DropdownMenuItem(text={Column{HeroText(option.label,weight=FontWeight.Medium);option.description?.let{SpanDescription(it)}}},
-                onClick={choose(option.id)},enabled=option.enabled,modifier=Modifier.semantics{option.accessibilityLabel?.let{contentDescription=it}},trailingIcon={if(option.id in selected)SpanText("✓",color=c.accent)})}
+            options.forEach{option->SpanPopupMenuItem(option,{choose(option.id)},selected=option.id in selected)}
             if(multiple)SpanButton({changeOpen(false)},variant=SpanVariant.Secondary){Text("Done")}
         }
     }
@@ -186,9 +191,9 @@ enum class SpanSelectPresentation{Popover,Dialog,BottomSheet}
             val rotation by animateFloatAsState(if(expanded)-180f else 0f,if(enabled)SpanHeroTiming.physical(1000f,140f,4f,.1f)else snap(),label="select chevron")
             SpanHeroSvgPath("M4.455 8.205a1.125 1.125 0 0 1 1.59 0L12 14.16l5.955-5.955a1.125 1.125 0 1 1 1.59 1.59l-6.75 6.75a1.125 1.125 0 0 1-1.59 0l-6.75-6.75a1.125 1.125 0 0 1 0-1.59",24f,16.dp,Modifier.rotate(rotation),c.muted)
         }
-        if(presentation==SpanSelectPresentation.Popover)DropdownMenu(expanded,{changeOpen(false)},modifier=if(triggerWidth>0.dp)Modifier.width(triggerWidth)else Modifier,shape=RoundedCornerShape(24.dp),containerColor=c.overlay){items()}
+        if(presentation==SpanSelectPresentation.Popover)SpanAnchoredPopup(expanded,{changeOpen(false)},width=triggerWidth.takeIf{it>0.dp},horizontalPadding=6.dp){items()}
     }
-    if(expanded&&presentation==SpanSelectPresentation.Dialog) AlertDialog(onDismissRequest={changeOpen(false)},title={SpanText(placeholder)},text={items()},confirmButton={TextButton({changeOpen(false)}){Text("Close")}})
+    if(presentation==SpanSelectPresentation.Dialog) SpanDialogSurface(expanded,{changeOpen(false)}){SpanText(placeholder,size=18,weight=FontWeight.Medium);items();SpanButton({changeOpen(false)},variant=SpanVariant.Ghost){Text("Close")}}
     if(expanded&&presentation==SpanSelectPresentation.BottomSheet) ModalBottomSheet(onDismissRequest={changeOpen(false)},containerColor=c.overlay){items()}
 }
 data class SpanTab(val id:String,val label:String,val accessibilityLabel:String?=null)
