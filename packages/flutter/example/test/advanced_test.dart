@@ -68,7 +68,7 @@ Future<void> verifyAdvancedInteractions(WidgetTester tester) async {
 
   await open('motion-parallax-carousel');
   final pages = find.byKey(const ValueKey('parallax-pages'));
-  await tester.drag(pages, const Offset(-250, 0));
+  await tester.drag(pages, Offset(-tester.getSize(pages).width * .72, 0));
   await tester.pumpAndSettle();
   status('Card 2');
 
@@ -86,7 +86,8 @@ Future<void> verifyAdvancedInteractions(WidgetTester tester) async {
   status('Pinned');
 
   await open('motion-draggable-card');
-  await tester.drag(find.byKey(const ValueKey('free-draggable-card')), const Offset(180, 0));
+  final laneWidth = tester.getSize(find.byType(SpanDraggableCard)).width;
+  await tester.drag(find.byKey(const ValueKey('free-draggable-card')), Offset(laneWidth * .75, 0));
   await tester.pumpAndSettle();
   status('Right dock');
 }
