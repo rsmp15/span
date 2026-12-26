@@ -1,9 +1,20 @@
 """Actual native state-asserted action-family recordings from pinned MIT adaptations."""
 import json,os
-from capture_motion_v2 import ROOT,adb,capture,wait_state,bounds,center
+from capture_motion_v2 import ROOT,adb,capture,wait_state,bounds,center,snapshot,screen
 def main():
     adb('shell','cmd','uimode','night','no')
+    known='com.google.android.apps.nexuslauncher'
+    if 'package:'+known in adb('shell','pm','list','packages',known).splitlines():adb('shell','am','force-stop',known)
+    adb('shell','am','force-stop','com.example.span_example');adb('shell','input','keyevent','KEYCODE_WAKEUP');adb('shell','wm','dismiss-keyguard')
     adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
+    try:
+        r,_=wait_state(['motion-button'],timeout=40);(ROOT/'startup.xml').write_text(r);screen(ROOT/'startup.png')
+    except Exception:
+        try:(ROOT/'startup-failed.xml').write_text(snapshot())
+        except Exception:pass
+        try:screen(ROOT/'startup-failed.png')
+        except Exception:pass
+        raise
     plan=[
       ('button','Save changes','Saved'),
       ('bookmark-button','Save','Saved'),
