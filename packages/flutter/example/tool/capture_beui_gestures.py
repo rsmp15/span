@@ -33,7 +33,11 @@ def capture(component,label,result,kind):
     x2,y2=x,y
     if kind=='right':x=max(40,int(w*.22));x2=int(w*.9)
     if kind=='left':x=min(w-40,int(w*.86));x2=int(w*.10)
-    if kind=='down':y2=y+min(380,int(h*.16))
+    if kind=='down':
+        # Native accessibility merges the handle label into the full-width row.
+        # The visible trailing handle is 26dp from that row’s trailing edge.
+        x=round(b[2]-26*w/(1080/2.625));x2=x
+        y2=y+min(380,int(h*.16))
     remote='/sdcard/'+component+'.mp4';f=ROOT/(component+'.mp4')
     adb('shell','rm','-f',remote)
     rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','6',remote])
