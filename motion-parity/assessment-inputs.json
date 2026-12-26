@@ -1,21 +1,23 @@
 {
   "comparisons": [
     {
-      "name": "kotlin-toast-native-partial-source",
+      "name": "kotlin-toast-native-source-green",
       "clips": [
         "toast-show-first",
         "toast-stack-second",
         "toast-stack-third",
-        "toast-short-return"
+        "toast-short-return",
+        "toast-swipe-dismiss",
+        "toast-action-dismiss-second",
+        "toast-action-dismiss-first",
+        "toast-auto-dismiss"
       ],
       "reference": {
-        "artifactId": 17940046721,
-        "runId": 52015194540,
-        "workflowHead": "2592778d562c3ae743f2c1bc614d6e4f0f65994e",
+        "artifactId": 17940750230,
+        "runId": 52019878585,
+        "workflowHead": "14a7134dcb281fb837d743932386a3274aa2d451",
         "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:73121c38959bb60516ed9b9cfc079a7ad5c96a91490eb5dda4ed143d7d2a58fc",
-        "diagnosticPartial": true,
-        "diagnosticReason": "First four actual pinned RN Toast source state and original media endpoints completed; long actual upward swipe did not dismiss and later source cases not attempted. Explicit partial diagnostic only, no full dataset parity."
+        "digest": "sha256:3cc42e0412dd9c30d2fe526d555e8006de91999604b00d322fb06d4423e3ff86"
       },
       "candidate": {
         "artifactId": 17938303854,

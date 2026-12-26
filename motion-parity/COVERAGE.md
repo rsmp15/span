@@ -1,6 +1,6 @@
 # Native motion reference coverage (source-specific, not release certification)
 
-Snapshot: 2026-12-26 22:44 UTC. Full evidence ledger: [EVIDENCE.md](EVIDENCE.md).
+Snapshot: 2026-12-26 22:48 UTC. Full evidence ledger: [EVIDENCE.md](EVIDENCE.md).
 Public source revisions: HeroUI Native Apache-2.0 `13a45304e1996711ab0dc15f700d24d2027a5b6a`;
 beUI Native MIT `2398ef944a08417486b57e2882cb7d887a8b1c3e`. The separate
 source inventory exact d38bb4aa/run51999349931 artifact17931766639 indexed
@@ -27,7 +27,7 @@ scored as matched frame timings.
 | HeroUI Popover | Actual Android source open/dismiss green | Flutter, Kotlin actual sparse partial |
 | HeroUI Menu | Actual Android source open/select green | Flutter, Kotlin actual sparse partial; source selection often no reliable visual trajectory |
 | HeroUI Dialog | Actual Android source open/short return/long dismiss green | Kotlin and Flutter native actual centered placement repairs verified; backdrop relative20%; sparse samples only |
-| HeroUI Toast | Actual source first/second/third stack and short-return completed; long swipe fails, overall red. Separate stepwise recapture pending | Kotlin actual all8 native independent states; first4 explicit failed-source diagnostic queued. No matching timing for revised long input |
+| HeroUI Toast | Actual source all8 state green on unchanged APK recapture, long distinct stepwise actual2183ms input; actual default4s timer visible/callbacks | Kotlin actual all8 independent states; first4 actual partial source comparison, source-backed stack/action/shadow corrections staged. Seven original-profile and1 explicit duration-mismatch comparison pending |
 | beUI Checkbox | Actual Android MIT source 8-state fixture green | Flutter/Kotlin actual sparse original/revised; geometry fixes verified. Deselect often no sustained raw response |
 | beUI BouncyAccordion | Actual Android MIT source green | Flutter/Kotlin actual source-backed geometry; sparse raw, no exact curve |
 | beUI AddToCart | Actual Android MIT source green | Flutter/Kotlin actual sparse original/revised; visual geometry improved |
@@ -59,6 +59,6 @@ scored as matched frame timings.
 Latest cumulative comparison ledger before pending subsequent results:
 81 fully-green scored-attempted native case pairs (72 measured partial,
 9 no reliable sustained response); 2 explicit mismatched-profile endpoints
-not temporally scored; 24 failed-source/failed-candidate diagnostic cases
-(9 measured partial,15 no reliable response). Counts repeat revisions and
+not temporally scored; 28 failed-source/failed-candidate diagnostic cases
+(13 measured partial,15 no reliable response). Counts repeat revisions and
 cases. **0 certified frame parity.**

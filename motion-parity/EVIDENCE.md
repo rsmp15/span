@@ -570,3 +570,43 @@ uses actual source RadioGroup/Switch/RangeSlider/Tabs, native 8-case full
 moveTo(localX) not HeroUI source JS translation; do not conflate source
 drag results. Source action controls native fixture26727dda separate;
 actual source/candidate artifacts required before comparison.
+
+## Actual Toast source/candidate partial geometry and source full-state repair
+
+Exact first4 explicit failed-source native comparison e99822bb3303b422aab2fe360469d074f503e3d0
+run52019986377 artifact17939658242 SHA
+`25f29d5058d25f0fb85c3d213fd9b392d3e56d05638178dfea20764c11d246ed`.
+All4 measured partial, active unique1/4/4/4; source/candidate stack text
+semantic widths differ substantially because RN text flexes within row and
+candidate semantics capture actual glyph region. These are not visual card
+widths. Actual source stack third after PNG shows three distinct front and
+rear layers, native label y210/238/266 and x74/88/102px. Actual old Kotlin
+stack screenshot lacks separate third visible layer; source inspect
+`HeroToastStack.kt` depth>0 offset10 and scale.97 constant for all rear
+cards, unlike source actual progressive depth. Source native default
+`Toast.Action` chooses tertiary button, actual dark action label, vs Kotlin
+Secondary actual bright blue action. Source CSS light overlay shadow exact
+0 2px8px rgba(0,0,0,.02), 0 −6px12px .01, 0 14px28px .03 vs native
+8dp elevation heavy dark; actual sample y400 x515..565 median luminance
+source243 vs old Kotlin214. Sent concrete source-backed fidelity corrections
+to Kotlin, not timing retuning. Title source CSS font-medium and Kotlin
+already FontWeight.Medium; no arbitrary empirical font change proposed.
+
+Actual unchanged source APK recapture exact
+`14a7134dcb281fb837d743932386a3274aa2d451`
+run [52019878585](https://github.com/rsmp15/span/actions/runs/52019878585),
+artifact17940750230 SHA `3cc42e0412dd9c30d2fe526d555e8006de91999604b00d322fb06d4423e3ff86`.
+**All8 genuine actual source state cases green**, no recovery substitutions,
+24 original raw/PNG hashes plus native timed-visible screenshot and actual
+per-command receipt hash independently verified, raw31/26/19/27/33/7/8/28.
+Actual long contact lower front description [380,324]→[380,140], real12 MOVE
+and150ms final dwell, actual host2183ms vs original nominal350, clearly
+unmatched for temporal scoring. Actual second/first action dismissals and
+source default4000 timer real visible witness and callbacks completed.
+Seven original-profile cases plus1 explicit duration-mismatch endpoint
+comparison pending. Source state success not timing certification.
+
+Cumulative before next report:81 fully-green scored-attempted native case pairs
+(72 partial,9 no reliable response),2 unmatched-profile endpoints,28 explicit
+failed-source diagnostics (13 measured partial,15 no reliable response).
+Zero certified frame parity.
