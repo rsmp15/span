@@ -20,7 +20,7 @@ def get_xml():
         except (ET.ParseError,subprocess.SubprocessError):time.sleep(.4)
     raise RuntimeError('No fresh native Android tree')
 def nodes(xml):return [n for n in ET.fromstring(xml).iter('node') if n.get('visible-to-user','true')=='true']
-def labels(n):return (n.get('text') or '').splitlines()+(n.get('content-desc') or '').splitlines()
+def labels(n):return (n.get('text') or '').splitlines()+(n.get('content-desc') or '').splitlines()+(n.get('hint-text') or '').splitlines()
 def rect(n):
     b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
     if len(b)!=4 or b[2]<=b[0] or b[3]<=b[1]:raise RuntimeError('Actual invalid native bounds')
@@ -78,11 +78,13 @@ def capture(id,slug,title,target,before,after,dark=False,component=None):
     tier=None
     if id.startswith('glass-'):
         wait('Translucent fallback');tier='plain fallback'
-    a=save(id+'-before',s)
+    a=save(id+'-before',s);native_search_hint=None
     if id=='glass-search-bar':
         r,_=wait(target)
         fields=[n for n in nodes(r) if n.get('class')=='android.widget.EditText' and n.get('clickable')=='true']
         if len(fields)!=1:raise RuntimeError('Actual native accessible search field absent')
+        native_search_hint=fields[0].get('hint-text')
+        if native_search_hint!=target:raise RuntimeError('Actual Android EditText hint differs: '+str(native_search_hint))
         b=rect(fields[0]);tap_bounds(b);adb('shell','input','text','Mountains')
     else:
         _,b=wait(target);tap_bounds(b)
@@ -91,7 +93,8 @@ def capture(id,slug,title,target,before,after,dark=False,component=None):
       'captureHarnessCommit':os.environ['GITHUB_SHA'],'captureHarnessRun':os.environ['GITHUB_RUN_ID'],
       'navigation':navigation,'gesture':'physical tap plus native keyboard' if id=='glass-search-bar' else 'physical tap','gestureBoundsPx':b,'assertedBefore':before,'assertedAfter':after,
       'before':a,'after':c,'hierarchyMethods':sorted(methods),'displaySize':adb('shell','wm','size'),'density':adb('shell','wm','density'),
-      'captureMethod':'Actual native Android display PNG/XML before/after original physical input; not video', 'verifiedRendererTier':tier}
+      'captureMethod':'Actual native Android display PNG/XML before/after original physical input; not video', 'verifiedRendererTier':tier,
+      'actualNativeSearchHint':native_search_hint}
 adb('shell','cmd','uimode','night','no')
 known='com.google.android.apps.nexuslauncher'
 if 'package:'+known in adb('shell','pm','list','packages',known).splitlines():adb('shell','am','force-stop',known)

@@ -102,6 +102,7 @@ jobs:
             adb shell wm size 540x1200
             adb shell wm density 210
             adb install -r "${{ runner.temp }}/apk/app-debug.apk"
+            python3 packages/flutter/example/tool/patch_android_capture_hint.py reference-helper/motion-parity/reference/android-helper/CaptureInstrumentation.java
             (cd reference-helper && bash motion-parity/reference/android-helper/install.sh)
             SPAN_AGGREGATE_SOURCE_SHA="$GITHUB_SHA" SPAN_AGGREGATE_SOURCE_RUN="$GITHUB_RUN_ID" SPAN_AGGREGATE_OUT="${{ runner.temp }}/native-evidence" SPAN_AGGREGATE_GROUP="${{ matrix.group }}" python3 -u packages/flutter/example/tool/capture_aggregate.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
