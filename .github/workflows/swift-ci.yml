@@ -28,7 +28,13 @@ jobs:
       - name: Build and test native iOS application
         run: |
           set -o pipefail
-          xcodebuild test -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/span-derived" -resultBundlePath "$RUNNER_TEMP/span-tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO | tee "$RUNNER_TEMP/span-xcode.log"
+          xcodebuild test -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/span-derived" -resultBundlePath "$RUNNER_TEMP/span-tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/span-xcode.log"
+      - name: Export simulator screenshot evidence
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/span-tests.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/span-tests.xcresult" --output-path "$RUNNER_TEMP/span-screenshots" || true
+          fi
       - name: Package simulator app
         run: |
           ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/span-derived/Build/Products/Debug-iphonesimulator/SpanCatalog.app" "$RUNNER_TEMP/SpanCatalog-ios-simulator.zip"
@@ -43,4 +49,5 @@ jobs:
           path: |
             ${{ runner.temp }}/span-tests.xcresult
             ${{ runner.temp }}/span-xcode.log
+            ${{ runner.temp }}/span-screenshots
           if-no-files-found: ignore
