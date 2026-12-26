@@ -1,0 +1,32 @@
+name: Canonically package four exact reviewed actual Flutter aggregate motion gallery previews
+on:
+  push:
+    branches: ['codex/span-flutter-four-controls-docs-media']
+    paths: ['.github/workflows/span-flutter-four-controls-docs-media.yml','media-packaging/flutter-four-controls-media/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download only exact successful actual native gallery evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52023076352 --jq .head_sha)" = "7fd4cfc406a5d2dce5500bc254f427742c1eca71"
+          test "$(gh api repos/rsmp15/span/actions/runs/52023076352 --jq .conclusion)" = "success"
+          gh api repos/rsmp15/span/actions/artifacts/17941228083/zip > /tmp/flutter-four-controls-original.zip
+          echo "68c178c3b7f5d4bc0c712b841b9e2784cb1a7d796f4eb465c9df63b1541fcf4e  /tmp/flutter-four-controls-original.zip" | sha256sum -c
+      - name: Verify actual per-component native route evidence and original unchanged MP4 bytes/PTS
+        run: |
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          python3 media-packaging/flutter-four-controls-media/pack.py media-packaging/flutter-four-controls-media/evidence.json /tmp/flutter-four-controls-original.zip /tmp/span-flutter-four-controls
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: span-flutter-four-controls-canonical-media
+          path: /tmp/span-flutter-four-controls/
+          if-no-files-found: error
+          retention-days: 30

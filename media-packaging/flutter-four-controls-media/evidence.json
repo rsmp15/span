@@ -1,0 +1,543 @@
+{
+  "artifactId": 17941228083,
+  "artifactSha256": "68c178c3b7f5d4bc0c712b841b9e2784cb1a7d796f4eb465c9df63b1541fcf4e",
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "sourceRun": "52023076352",
+  "apkSha256": "f45fbcbb535f368abae5c8e296835d7679c75c374e3101a51150249f0d4c243c",
+  "rows": [
+    {
+      "row": {
+        "componentId": "motion-radio",
+        "variant": "default",
+        "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+        "sourceRun": "52023076352",
+        "sourceApkSha256": "f45fbcbb535f368abae5c8e296835d7679c75c374e3101a51150249f0d4c243c",
+        "fixture": "actual-aggregate-gallery-route",
+        "theme": "light",
+        "rendererProfile": "actual native Android explicit Impeller opt-out, no optical claim",
+        "assertedBefore": "Ready and actual source default state",
+        "assertedAfter": "Kai selected",
+        "navigation": {
+          "componentId": "motion-radio",
+          "nativeTitle": "Motion Radio",
+          "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+          "sourceRun": "52023076352",
+          "captureHarnessCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+          "captureHarnessRun": "52023076352",
+          "sourceApkSha256": "f45fbcbb535f368abae5c8e296835d7679c75c374e3101a51150249f0d4c243c",
+          "rootRegistryCount": 133,
+          "observedSearchValue": "motion-radio",
+          "actualSearchBoundsPx": [
+            26,
+            254,
+            514,
+            328
+          ],
+          "actualRouteListRowBoundsPx": [
+            26,
+            349,
+            514,
+            422
+          ],
+          "actualRouteTitleBoundsPx": [
+            95,
+            86,
+            267,
+            123
+          ],
+          "actualRouteMarkerBoundsPx": [
+            26,
+            168,
+            514,
+            190
+          ],
+          "verifiedRendererTier": null,
+          "screenshot": {
+            "file": "motion-radio.png",
+            "sha256": "56765f7bd5f8b6ee4fd0bf7b0d80565936004e37a44f632b0ff55321b02b4069",
+            "widthPx": 540,
+            "heightPx": 1200
+          },
+          "routeXml": "motion-radio.xml",
+          "captureMethod": "Actual native display PNG after physical search and route navigation only; no component action or timing claim"
+        },
+        "gesture": "tap",
+        "gestureDurationMs": 0,
+        "gestureDispatchSecondsAfterHostRecordStart": 1.2016502349999882,
+        "gestureBoundsPx": [
+          26,
+          258,
+          95,
+          285
+        ],
+        "gestureStartPx": [
+          60,
+          271
+        ],
+        "gestureEndPx": [
+          60,
+          271
+        ],
+        "video": "motion-radio.mp4",
+        "sha256": "09e144b73caa5f7103cab561c850038fba7934a079d72e52ba3186d8d906da18",
+        "rawFrames": 15,
+        "widthPx": 540,
+        "heightPx": 1200,
+        "avgFrameRate": "168750/19933",
+        "rFrameRate": "90000/1",
+        "nativeDisplaySize": "Physical size: 1080x2400\nOverride size: 540x1200",
+        "density": "Physical density: 420\nOverride density: 210",
+        "sdk": "35",
+        "before": {
+          "file": "motion-radio-before.png",
+          "sha256": "56765f7bd5f8b6ee4fd0bf7b0d80565936004e37a44f632b0ff55321b02b4069"
+        },
+        "after": {
+          "file": "motion-radio-after.png",
+          "sha256": "1722eb572f145f9672249ef0a89e7c548b5d9d9c697f3c0b09c8f61b502b1a90"
+        },
+        "hierarchyMethods": [
+          "SDK UiAutomation active window"
+        ],
+        "captureMethod": "Actual native Android gallery physical interaction, original VFR MP4 and native PNG/XML; no generated or interpolated frames"
+      },
+      "probe": {
+        "bytes": 20601,
+        "frameCount": 15,
+        "durationMs": 1772,
+        "bFrames": 0,
+        "width": 540,
+        "height": 1200,
+        "ptsUs": [
+          0,
+          1040589,
+          1105567,
+          1134833,
+          1194422,
+          1280911,
+          1293811,
+          1320722,
+          1385356,
+          1451200,
+          1505400,
+          1560544,
+          1606889,
+          1661867,
+          1716844
+        ],
+        "distinctFrames": 13,
+        "lastExtentMs": 1771.8220000000001
+      }
+    },
+    {
+      "row": {
+        "componentId": "motion-switch",
+        "variant": "default",
+        "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+        "sourceRun": "52023076352",
+        "sourceApkSha256": "f45fbcbb535f368abae5c8e296835d7679c75c374e3101a51150249f0d4c243c",
+        "fixture": "actual-aggregate-gallery-route",
+        "theme": "light",
+        "rendererProfile": "actual native Android explicit Impeller opt-out, no optical claim",
+        "assertedBefore": "Ready and actual source default state",
+        "assertedAfter": "Enabled",
+        "navigation": {
+          "componentId": "motion-switch",
+          "nativeTitle": "Motion Switch",
+          "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+          "sourceRun": "52023076352",
+          "captureHarnessCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+          "captureHarnessRun": "52023076352",
+          "sourceApkSha256": "f45fbcbb535f368abae5c8e296835d7679c75c374e3101a51150249f0d4c243c",
+          "rootRegistryCount": 133,
+          "observedSearchValue": "motion-switch",
+          "actualSearchBoundsPx": [
+            26,
+            254,
+            514,
+            328
+          ],
+          "actualRouteListRowBoundsPx": [
+            26,
+            349,
+            514,
+            422
+          ],
+          "actualRouteTitleBoundsPx": [
+            95,
+            86,
+            280,
+            123
+          ],
+          "actualRouteMarkerBoundsPx": [
+            26,
+            168,
+            514,
+            190
+          ],
+          "verifiedRendererTier": null,
+          "screenshot": {
+            "file": "motion-switch.png",
+            "sha256": "975453832d7a59d55f631fcd268bf441c17051d08ec4fda8db1bdaf1b6714217",
+            "widthPx": 540,
+            "heightPx": 1200
+          },
+          "routeXml": "motion-switch.xml",
+          "captureMethod": "Actual native display PNG after physical search and route navigation only; no component action or timing claim"
+        },
+        "gesture": "tap",
+        "gestureDurationMs": 0,
+        "gestureDispatchSecondsAfterHostRecordStart": 1.2007322179999846,
+        "gestureBoundsPx": [
+          26,
+          216,
+          273,
+          279
+        ],
+        "gestureStartPx": [
+          149,
+          247
+        ],
+        "gestureEndPx": [
+          149,
+          247
+        ],
+        "video": "motion-switch.mp4",
+        "sha256": "41a1e0de0a0b2f55e2db02ee4440cbd2a24c05f7962435112c07c3422a685508",
+        "rawFrames": 26,
+        "widthPx": 540,
+        "heightPx": 1200,
+        "avgFrameRate": "585000/55957",
+        "rFrameRate": "90000/1",
+        "nativeDisplaySize": "Physical size: 1080x2400\nOverride size: 540x1200",
+        "density": "Physical density: 420\nOverride density: 210",
+        "sdk": "35",
+        "before": {
+          "file": "motion-switch-before.png",
+          "sha256": "975453832d7a59d55f631fcd268bf441c17051d08ec4fda8db1bdaf1b6714217"
+        },
+        "after": {
+          "file": "motion-switch-after.png",
+          "sha256": "2f2950fa9f28e448e3d33f86b5790994b4de43feab03c9a91b1ff35a86185088"
+        },
+        "hierarchyMethods": [
+          "SDK UiAutomation active window"
+        ],
+        "captureMethod": "Actual native Android gallery physical interaction, original VFR MP4 and native PNG/XML; no generated or interpolated frames"
+      },
+      "probe": {
+        "bytes": 27932,
+        "frameCount": 26,
+        "durationMs": 2487,
+        "bFrames": 0,
+        "width": 540,
+        "height": 1200,
+        "ptsUs": [
+          0,
+          1010944,
+          1075600,
+          1099778,
+          1139978,
+          1180956,
+          1227033,
+          1282300,
+          1352900,
+          1413900,
+          1465056,
+          1521122,
+          1577967,
+          1810700,
+          1847078,
+          1863733,
+          1927444,
+          1984511,
+          2049511,
+          2085133,
+          2138967,
+          2188800,
+          2256122,
+          2299611,
+          2385044,
+          2436011
+        ],
+        "distinctFrames": 24,
+        "lastExtentMs": 2486.967
+      }
+    },
+    {
+      "row": {
+        "componentId": "motion-range-slider",
+        "variant": "default",
+        "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+        "sourceRun": "52023076352",
+        "sourceApkSha256": "f45fbcbb535f368abae5c8e296835d7679c75c374e3101a51150249f0d4c243c",
+        "fixture": "actual-aggregate-gallery-route",
+        "theme": "light",
+        "rendererProfile": "actual native Android explicit Impeller opt-out, no optical claim",
+        "assertedBefore": "Ready and actual source default state",
+        "assertedAfter": "Value 75",
+        "navigation": {
+          "componentId": "motion-range-slider",
+          "nativeTitle": "Motion Range Slider",
+          "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+          "sourceRun": "52023076352",
+          "captureHarnessCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+          "captureHarnessRun": "52023076352",
+          "sourceApkSha256": "f45fbcbb535f368abae5c8e296835d7679c75c374e3101a51150249f0d4c243c",
+          "rootRegistryCount": 133,
+          "observedSearchValue": "motion-range-slider",
+          "actualSearchBoundsPx": [
+            26,
+            254,
+            514,
+            328
+          ],
+          "actualRouteListRowBoundsPx": [
+            26,
+            349,
+            514,
+            422
+          ],
+          "actualRouteTitleBoundsPx": [
+            95,
+            86,
+            357,
+            123
+          ],
+          "actualRouteMarkerBoundsPx": [
+            26,
+            168,
+            514,
+            190
+          ],
+          "verifiedRendererTier": null,
+          "screenshot": {
+            "file": "motion-range-slider.png",
+            "sha256": "901af08c7399585a36b7c8906ad38b18c132f03826e9f525104735a944dd78ff",
+            "widthPx": 540,
+            "heightPx": 1200
+          },
+          "routeXml": "motion-range-slider.xml",
+          "captureMethod": "Actual native display PNG after physical search and route navigation only; no component action or timing claim"
+        },
+        "gesture": "drag",
+        "gestureDurationMs": 400,
+        "gestureDispatchSecondsAfterHostRecordStart": 1.2004449109999769,
+        "gestureBoundsPx": [
+          26,
+          282,
+          514,
+          345
+        ],
+        "gestureStartPx": [
+          155,
+          313
+        ],
+        "gestureEndPx": [
+          385,
+          313
+        ],
+        "video": "motion-range-slider.mp4",
+        "sha256": "75b320a6326026609004804fb3330e819b0a1a4e64ff9b662e1705c0171205ac",
+        "rawFrames": 34,
+        "widthPx": 540,
+        "heightPx": 1200,
+        "avgFrameRate": "45000/3787",
+        "rFrameRate": "90000/1",
+        "nativeDisplaySize": "Physical size: 1080x2400\nOverride size: 540x1200",
+        "density": "Physical density: 420\nOverride density: 210",
+        "sdk": "35",
+        "before": {
+          "file": "motion-range-slider-before.png",
+          "sha256": "901af08c7399585a36b7c8906ad38b18c132f03826e9f525104735a944dd78ff"
+        },
+        "after": {
+          "file": "motion-range-slider-after.png",
+          "sha256": "e9b831b6bea5abeaf4073087696b949a1763f3417522336311d35671bda0dbce"
+        },
+        "hierarchyMethods": [
+          "SDK UiAutomation active window"
+        ],
+        "captureMethod": "Actual native Android gallery physical interaction, original VFR MP4 and native PNG/XML; no generated or interpolated frames"
+      },
+      "probe": {
+        "bytes": 34856,
+        "frameCount": 34,
+        "durationMs": 2861,
+        "bFrames": 0,
+        "width": 540,
+        "height": 1200,
+        "ptsUs": [
+          0,
+          1123500,
+          1176211,
+          1220489,
+          1261178,
+          1278233,
+          1347300,
+          1408211,
+          1450378,
+          1506544,
+          1560944,
+          1619422,
+          1667244,
+          1721433,
+          1782533,
+          1831156,
+          1891222,
+          1934289,
+          1992233,
+          2055344,
+          2113300,
+          2147278,
+          2202089,
+          2271244,
+          2310133,
+          2371200,
+          2416300,
+          2465278,
+          2510789,
+          2575289,
+          2622256,
+          2679256,
+          2727333,
+          2794311
+        ],
+        "distinctFrames": 25,
+        "lastExtentMs": 2861.289
+      }
+    },
+    {
+      "row": {
+        "componentId": "motion-tabs",
+        "variant": "default",
+        "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+        "sourceRun": "52023076352",
+        "sourceApkSha256": "f45fbcbb535f368abae5c8e296835d7679c75c374e3101a51150249f0d4c243c",
+        "fixture": "actual-aggregate-gallery-route",
+        "theme": "light",
+        "rendererProfile": "actual native Android explicit Impeller opt-out, no optical claim",
+        "assertedBefore": "Ready and actual source default state",
+        "assertedAfter": "Kai selected",
+        "navigation": {
+          "componentId": "motion-tabs",
+          "nativeTitle": "Motion Tabs",
+          "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+          "sourceRun": "52023076352",
+          "captureHarnessCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+          "captureHarnessRun": "52023076352",
+          "sourceApkSha256": "f45fbcbb535f368abae5c8e296835d7679c75c374e3101a51150249f0d4c243c",
+          "rootRegistryCount": 133,
+          "observedSearchValue": "motion-tabs",
+          "actualSearchBoundsPx": [
+            26,
+            254,
+            514,
+            328
+          ],
+          "actualRouteListRowBoundsPx": [
+            26,
+            349,
+            514,
+            422
+          ],
+          "actualRouteTitleBoundsPx": [
+            95,
+            86,
+            255,
+            123
+          ],
+          "actualRouteMarkerBoundsPx": [
+            26,
+            168,
+            514,
+            190
+          ],
+          "verifiedRendererTier": null,
+          "screenshot": {
+            "file": "motion-tabs.png",
+            "sha256": "548e826250a2fc5569a066f273bb121b562108d87f7134e89b4ce7259d217578",
+            "widthPx": 540,
+            "heightPx": 1200
+          },
+          "routeXml": "motion-tabs.xml",
+          "captureMethod": "Actual native display PNG after physical search and route navigation only; no component action or timing claim"
+        },
+        "gesture": "tap",
+        "gestureDurationMs": 0,
+        "gestureDispatchSecondsAfterHostRecordStart": 1.200516639,
+        "gestureBoundsPx": [
+          118,
+          222,
+          181,
+          264
+        ],
+        "gestureStartPx": [
+          149,
+          243
+        ],
+        "gestureEndPx": [
+          149,
+          243
+        ],
+        "video": "motion-tabs.mp4",
+        "sha256": "93658af0f3258b4ad2d59dd632a9f4749cdf24da27cb9a16680b8e5e00a6a694",
+        "rawFrames": 23,
+        "widthPx": 540,
+        "heightPx": 1200,
+        "avgFrameRate": "129375/12566",
+        "rFrameRate": "90000/1",
+        "nativeDisplaySize": "Physical size: 1080x2400\nOverride size: 540x1200",
+        "density": "Physical density: 420\nOverride density: 210",
+        "sdk": "35",
+        "before": {
+          "file": "motion-tabs-before.png",
+          "sha256": "548e826250a2fc5569a066f273bb121b562108d87f7134e89b4ce7259d217578"
+        },
+        "after": {
+          "file": "motion-tabs-after.png",
+          "sha256": "d427b1a15728a84b1c93e183618f1d4935c8ac99004435f0aac53faabccf0b7d"
+        },
+        "hierarchyMethods": [
+          "SDK UiAutomation active window"
+        ],
+        "captureMethod": "Actual native Android gallery physical interaction, original VFR MP4 and native PNG/XML; no generated or interpolated frames"
+      },
+      "probe": {
+        "bytes": 30507,
+        "frameCount": 23,
+        "durationMs": 2234,
+        "bFrames": 0,
+        "width": 540,
+        "height": 1200,
+        "ptsUs": [
+          0,
+          1134722,
+          1180567,
+          1199933,
+          1227656,
+          1278033,
+          1341000,
+          1394844,
+          1445667,
+          1485233,
+          1544689,
+          1612689,
+          1645033,
+          1703678,
+          1750833,
+          1799000,
+          1846600,
+          1917467,
+          1971733,
+          2031767,
+          2079700,
+          2159733,
+          2196844
+        ],
+        "distinctFrames": 21,
+        "lastExtentMs": 2233.955
+      }
+    }
+  ]
+}
