@@ -1,6 +1,6 @@
 # Native motion comparison handoff
 
-**As of 2026-12-26 23:12 UTC. No refresh-perfect or pixel-perfect parity certified.**
+**As of 2026-12-26 23:14 UTC. No refresh-perfect or pixel-perfect parity certified.**
 
 ## Verified coverage and exact evidence
 
@@ -11,8 +11,8 @@ The source inventory indexed 106 entries; that is **not** 106 tested families.
 
 - HeroUI Native Apache-2.0 source `13a45304e1996711ab0dc15f700d24d2027a5b6a`.
 - beUI Native MIT source `2398ef944a08417486b57e2882cb7d887a8b1c3e`.
-- Cumulative 107 matched cases from state-green source and candidate runs:
-  96 measured partial, 11 without reliable sustained raw response. 6 explicit
+- Cumulative 109 matched cases from state-green source and candidate runs:
+  98 measured partial, 11 without reliable sustained raw response. 8 explicit
   unmatched input profiles, 28 failed-run diagnostics (13 partial, 15 without
   reliable response). These counts repeat variants and revisions; not unique
   components. **0 certified frame parity.**
@@ -29,7 +29,7 @@ The source inventory indexed 106 entries; that is **not** 106 tested families.
 | Android HeroUI Toast Kotlin | [52020734286](https://github.com/rsmp15/span/actions/runs/52020734286) | 6 partial,1 no response,1 long duration mismatch |
 | Android MIT Checkbox/BouncyAccordion/Cart Flutter and Kotlin | [52009162131](https://github.com/rsmp15/span/actions/runs/52009162131), [52010810349](https://github.com/rsmp15/span/actions/runs/52010810349) | 14 measured partial/2 no response revised geometry |
 | Android MIT gesture Kotlin original/revised | [52018910650](https://github.com/rsmp15/span/actions/runs/52018910650), [52019096703](https://github.com/rsmp15/span/actions/runs/52019096703) | Deck/List old duration unmatched; actual Sort/Card partial |
-| Android MIT gesture Flutter old metadata | [52021459147](https://github.com/rsmp15/span/actions/runs/52021459147) | 3 unmatched, matched Card no sustained response; new stepwise pending |
+| Android MIT gesture Flutter old/revised stepwise | [52021459147](https://github.com/rsmp15/span/actions/runs/52021459147), [52022762246](https://github.com/rsmp15/span/actions/runs/52022762246) | Old 3 unmatched/1 no response; revised Sort/Card partial, Deck/List duration unmatched. 4 static endpoint and4 actual pair sheets |
 | Android MIT action controls Flutter | [52021690409](https://github.com/rsmp15/span/actions/runs/52021690409) | 10 measured partial,19 actual paired-frame sheets |
 | Android distinct MIT Radio/Switch/RangeSlider/Tabs Flutter | [52022503012](https://github.com/rsmp15/span/actions/runs/52022503012) | 8 measured partial,8 actual native static endpoint sheets and14 actual pair sheets |
 
@@ -40,6 +40,7 @@ The source inventory indexed 106 entries; that is **not** 106 tested families.
 | Swift Accordion old raw cadence had zero intermediate follower points | Native explicit source physical layout repaired, 14 genuine intermediates each direction; preserve exact source spring and do not fit sparse curves. |
 | Kotlin Dialog initially y +51.4dp off due modal viewport cutout; Flutter SafeArea centering off | Both repaired actual panel center ~456.7dp vs source456.96, within0.24dp. Flutter panel bounds exact RN. |
 | Kotlin MIT Card outline clipped inside; Sort row height and label endpoint differed | External outline repaired actual width exact373.33dp, height within0.38; Sort label end error reduced−4.57→+1.14dp. |
+| Flutter MIT Sort/Card visible geometry | Revised sort actual displacement/row order exact, source row62.10 vs59.81dp and label final centerY−6.29dp; source border1 contributes +2dp layout. Actual source Card outline outside root; Flutter raw width−1.90dp. Source-backed correction suggested. |
 | HeroUI Select old Kotlin option inset/gap missing | Source exact12dp inset,48dp option rows, offset8+12. Corrected candidate small-screen native diagnostic achieved12/48 and actual placement flipped above, nearest option gap20; geometry gate must be side-aware or full matched viewport. Await exact native recapture. |
 | HeroUI Toast old rear depth constant, source actual progressively visible 3 layers | Native stack source progressive offsets/scale, tertiary action dark paint, soft shadow needs revised matched recapture. Do not fit timer from sparse samples. |
 | MIT Flutter Switch actual track size47.41×28.19 vs47.79×28.19 source; centerY +10.59dp | Source visual layout28dp versus48dp accessible native row. Keep native touch target, improve visual anchoring only if source-backed and no collisions. RangeSlider actual x endpoints within0.18dp, visual y+4.64 due48 vs40dp row. |
@@ -48,7 +49,7 @@ The source inventory indexed 106 entries; that is **not** 106 tested families.
 ## Limits and next steps
 
 1. Preserve every original raw byte, state assertion, exact artifact hash and
-   per-input profile. Compare revised Flutter stepwise and Kotlin Select/Toast.
+   per-input profile. Revised Flutter stepwise compared; finish Kotlin Select/Toast, then update totals.
    Horizontal ADB stepwise host delays vary even with identical commands:
    source Deck/List4063/3072ms, Flutter2628/2529ms, so no temporal score.
 2. Direct native clock/Winscope provenance yielded useful partial samples, but

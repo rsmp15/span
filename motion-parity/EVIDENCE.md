@@ -756,3 +756,27 @@ waits; physical displacement matches, but actual duration still unmatched.
 Sort real 380px vertical input matches source and actual order first→last;
 nominal930ms original input profile, actual host2371ms not native delivery.
 Card real matched tap. Exact comparison next; no timing parity claim.
+
+Actual revised Flutter same-stepwise report exact
+`c2d429b6b163d4737e2edf36ce4882beea5e0c69` run52022762246,
+artifact17941340797 SHA `743cfbda7b5e1be74975919467bcc4a597cc00c070b54fffc5fd4f3dede59f77`.
+Deck/List actual descriptor and state match, exact actual geometry and travel
+(280/−312.38dp), but actual duration still unmatched. Sort actual displacement
+144.762dp both and same native first→last row order, 12 unique genuine partial
+pairs. Actual source row height62.095 vs59.810dp and tracked label final
+centerY301.143 vs294.857dp (−6.286dp). Source CSS border1 contributes to layout,
+propose source-backed +2dp row correction and no arbitrary timing fit. Card
+3 actual paired samples partial; raw outline source373.33×102.88 vs371.43×101.31dp,
+source outline extends beyond root. Four actual static endpoint review sheets
+and four actual paired frame sheets, no certified timing. Cumulative **109
+matched native case attempts (98 measured partial,11 no reliable response),
+8 unmatched endpoint profiles,28 failed-run diagnostics**. Zero parity certified.
+
+Kotlin corrected Select exact80897e standard native full133 job green, but
+capture gate small viewport source placement flipped above correctly.
+Actual separate diagnostic artifact17939827652 SHA
+`f06d206c5a3a61e1fdb93fa576cd9a3c0027d0e18c50c5dfb69aad71aee4a46e`:
+actual trigger [20,483,300,531], popup[20,355,300,475], option rows y367..415
+and415..463. 12dp horizontal inset,48dp height, nearest row gap20dp from
+trigger top, actual Closed One→Open→Closed Two. Overall run failure retained,
+not counted as matched. Full same-raster exact SDK capture pending.
