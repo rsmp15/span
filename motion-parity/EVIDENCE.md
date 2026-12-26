@@ -250,3 +250,37 @@ source/candidate capture runs (44 measured partial, 6 no sustained response),
 plus6 explicitly partial-run diagnostic pairs (5 measured partial,1 no
 sustained response). No certified frame parity; counts are repeated exact
 revisions/cases, not distinct families.
+
+## Actual same-platform iOS cadence comparison after Swift physical repair
+
+Actual pinned RN cadence source harness `adfd59f4cb034ba5250f99a69c41df46091d9539`
+run [52004604779](https://github.com/rsmp15/span/actions/runs/52004604779),
+artifact17936989349 SHA `bbab980789006c792ef27873a8731c8904e5d9926aa8792f9dd854824ab8879a`.
+Actual Swift physical repair02134d21 (artifact17934253366, above). Same
+iPhone16Pro/iOS26.2, 1206×2622, genuine original native raw PTS and all16
+witness phases each of eight clips. Actual comparison exact
+`1e5dba1f52ab7b7b8e2ca498a519fa61963018d6` run
+[52014231757](https://github.com/rsmp15/span/actions/runs/52014231757),
+artifact17938211322 SHA `9df9528acb7be66aab311da50cc099091edc620a8a43251a5761463ddf6e13d6`.
+
+| Case | Actual native PTS RN/Swift | Unique paired active frames | Observed settle after visual response RN/Swift (ms) | Max active gap RN/Swift (ms) |
+|---|---:|---:|---:|---:|
+| Accordion expand |293/155|5|160/138.3|73.3/41.7|
+| Accordion collapse |178/131|5|95/148.3|66.7/30|
+| Checkbox select |216/153|8|206.7/63.3|125/30|
+| Checkbox deselect |247/143|22|385/438.3|70/30|
+
+Exact matched accordion geometry: gesture362×51.33pt, actual colored
+tile338×96pt, actual follower center201↔313pt. Native Swift intermediate
+layout now genuinely visible (previous actual jump). Checkbox visual
+24.192×24.192pt RN vs23.874×23.874pt Swift, preserve larger native touch
+target36pt. All four cases measured partial, no certified parity. Actual
+capture witness phase diversity is not dense component coverage; reference
+gaps large; no matched SDK clock on iOS. Onset-relative observed samples
+are not absolute gesture latency and must not drive empirical retiming
+without source-backed evidence. No interpolation or synthetic frames.
+
+Cumulative 54 fully-green case-pair attempts: 48 measured partial,6 no
+reliable sustained response; plus6 failed-run explicitly partial diagnostics
+(5 measured partial,1 no reliable response), **zero certified parity**.
+Counts repeat revisions/cases, not distinct component families.
