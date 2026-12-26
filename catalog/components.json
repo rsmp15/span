@@ -938,6 +938,27 @@
         "run": "https://github.com/rsmp15/span/actions/runs/52005053502",
         "scope": "Exact combined 133-family package, 15 actual API35 native advanced interactions and gestures with source-backed recordings."
       }
+    },
+    "core": {
+      "kotlin": {
+        "commit": "095619657e967583a49a598ad53a7fd7f428cdd6",
+        "run": "https://github.com/rsmp15/span/actions/runs/52008513412",
+        "scope": "Seven revised HeroUI-inspired native source families, real API35 Android emulator state and gesture verification; no universal frame-time or pixel parity claim."
+      }
+    },
+    "motion": {
+      "kotlin": {
+        "commit": "095619657e967583a49a598ad53a7fd7f428cdd6",
+        "run": "https://github.com/rsmp15/span/actions/runs/52008513412",
+        "scope": "Seven revised beUI-inspired native source families, real API35 Android emulator state/gesture verification; native timing approximation, not universal frame-time parity."
+      }
+    }
+  },
+  "recommendedPackages": {
+    "kotlin": {
+      "commit": "095619657e967583a49a598ad53a7fd7f428cdd6",
+      "run": "https://github.com/rsmp15/span/actions/runs/52008513412",
+      "scope": "Combined 133-family package; 14 revised core/motion controls, 27 unchanged verified original glass/advanced implementation families. Recordings identify their exact capture revisions separately."
     }
   }
 }

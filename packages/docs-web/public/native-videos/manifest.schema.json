@@ -13,7 +13,6 @@
     },
     "videos": {
       "type": "array",
-      "maxItems": 318,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -277,6 +276,24 @@
                   "smaller",
                   "compatibility"
                 ]
+              },
+              "timelineVerification": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "frameCount",
+                  "maxTimestampDeltaUs"
+                ],
+                "properties": {
+                  "frameCount": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "maxTimestampDeltaUs": {
+                    "const": 0
+                  }
+                }
               }
             }
           },
@@ -288,9 +305,276 @@
             "type": "string",
             "minLength": 4,
             "maxLength": 300
+          },
+          "captureDetails": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "assertedBefore",
+              "assertedAfter",
+              "beforeSha256",
+              "afterSha256",
+              "artifactId",
+              "artifactSha256",
+              "recording"
+            ],
+            "properties": {
+              "assertedBefore": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "assertedAfter": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "beforeSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "afterSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "artifactId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "artifactSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "artifactUrl": {
+                "type": "string",
+                "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+/artifacts/[0-9]+$"
+              },
+              "originalArtifactId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "originalArtifactSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "originalArtifactUrl": {
+                "type": "string",
+                "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+/artifacts/[0-9]+$"
+              },
+              "containerCorrectionRun": {
+                "type": "string",
+                "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+$"
+              },
+              "gestureBoundsPx": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "secondaryGestureBoundsPx": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "gestureDispatchSecondsAfterHostRecordStart": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Host-relative dispatch time; not exact decoded media PTS."
+              },
+              "sourceBuildRun": {
+                "type": "string",
+                "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+$"
+              },
+              "sourceBuildArtifact": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "sourceApkSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "captureHarnessCommit": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              },
+              "recording": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "method",
+                  "nativeSourceDurationMs",
+                  "normalizedDurationMs",
+                  "timelineScale",
+                  "finalFrameHoldMs",
+                  "distinctDecodedFrames"
+                ],
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "minLength": 4,
+                    "maxLength": 300
+                  },
+                  "nativeSourceDurationMs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60000
+                  },
+                  "normalizedDurationMs": {
+                    "type": "integer",
+                    "minimum": 500,
+                    "maximum": 60000
+                  },
+                  "timelineScale": {
+                    "const": 1
+                  },
+                  "finalFrameHoldMs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 60000
+                  },
+                  "distinctDecodedFrames": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "sampleCount": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "sampleElapsedMs": {
+                    "type": "array",
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "distinctSourceFrames": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "captureElapsedMs": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 60000
+                  },
+                  "containerTimingCorrection": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "originalSha256",
+                      "originalDurationMs",
+                      "correctedDurationMs",
+                      "newSha256",
+                      "method",
+                      "allEncodedPacketPayloadHashesAndPtsDtsEqual",
+                      "allDecodedFramePixelHashesAndPtsEqual",
+                      "frameCount",
+                      "oldFinalDecodeSampleDeltaMs",
+                      "newFinalDecodeSampleDeltaMs",
+                      "sttsRowSplit"
+                    ],
+                    "properties": {
+                      "originalSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "originalDurationMs": {
+                        "type": "integer",
+                        "minimum": 500,
+                        "maximum": 60000
+                      },
+                      "correctedDurationMs": {
+                        "type": "integer",
+                        "minimum": 500,
+                        "maximum": 60000
+                      },
+                      "newSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "method": {
+                        "type": "string",
+                        "minLength": 4,
+                        "maxLength": 300
+                      },
+                      "allEncodedPacketPayloadHashesAndPtsDtsEqual": {
+                        "const": true
+                      },
+                      "allDecodedFramePixelHashesAndPtsEqual": {
+                        "const": true
+                      },
+                      "frameCount": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 10000
+                      },
+                      "oldFinalDecodeSampleDeltaMs": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 60000
+                      },
+                      "newFinalDecodeSampleDeltaMs": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 60000
+                      },
+                      "sttsRowSplit": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "dependentRequired": {
+              "originalArtifactId": [
+                "originalArtifactSha256",
+                "originalArtifactUrl"
+              ],
+              "sourceBuildRun": [
+                "sourceBuildArtifact",
+                "sourceApkSha256",
+                "captureHarnessCommit"
+              ]
+            }
           }
-        }
-      }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "captureDetails",
+                "webm"
+              ],
+              "properties": {
+                "framework": {
+                  "const": "kotlin"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "webm": {
+                  "required": [
+                    "timelineVerification"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "description": "One exact recording per currently source-backed component/framework pair. The runtime verifies availability, uniqueness and exact source/capture pins against the canonical catalog."
     }
   }
 }

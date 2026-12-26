@@ -36,39 +36,6 @@
     "nativeMarker": true
   },
   {
-    "framework": "kotlin",
-    "componentId": "button",
-    "sourceSha256": "4237938256f49bca7e3a7e5f99c4b51f7f265221b967c3e75e679a592176610c",
-    "responseMs": 1433,
-    "x": 0.18889,
-    "y": 0.24531,
-    "observedResponse": "Primary button changes Clicks count",
-    "captureEvidence": "Capture manifest states Press primary button; verified Clicks: 1.",
-    "basis": "observed-response"
-  },
-  {
-    "framework": "kotlin",
-    "componentId": "checkbox",
-    "sourceSha256": "93b387c36812d4ad90ba202bd05464f72fbd1163680f25f57bd5ce8761f60674",
-    "responseMs": 933,
-    "x": 0.87222,
-    "y": 0.52031,
-    "observedResponse": "Accept terms checkbox becomes checked",
-    "captureEvidence": "Capture manifest verified checked state.",
-    "basis": "observed-response"
-  },
-  {
-    "framework": "kotlin",
-    "componentId": "motion-add-to-cart",
-    "sourceSha256": "f03ffb3becfb11cdfbcb96f01a0432418d7180f69c8f2de8e680eea022786d1a",
-    "responseMs": 1133,
-    "x": 0.19444,
-    "y": 0.55469,
-    "observedResponse": "Add to cart morphs into quantity controls",
-    "captureEvidence": "Capture manifest verified Remove from cart.",
-    "basis": "observed-response"
-  },
-  {
     "framework": "swiftui",
     "componentId": "button",
     "sourceSha256": "dcb588994b9bd52b7fe328e4a0b8d6bea84bccf7a98688ad6b8ae5f083463230",
@@ -99,61 +66,6 @@
     "y": 0.32822,
     "observedResponse": "Add to cart morphs into quantity stepper",
     "captureEvidence": "Capture manifest asserts quantity 1.",
-    "basis": "observed-response"
-  },
-  {
-    "framework": "kotlin",
-    "componentId": "switch",
-    "sourceSha256": "09e438cc1010bbaf328f9717f7a4d8e71835950b13ab265c187a154c80632494",
-    "responseMs": 1133,
-    "x": 0.847,
-    "y": 0.535,
-    "observedResponse": "Airplane mode switch begins changing to checked.",
-    "captureEvidence": "Toggle airplane mode; verified checked state Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
-    "basis": "observed-response"
-  },
-  {
-    "framework": "kotlin",
-    "componentId": "accordion",
-    "sourceSha256": "6de1615075478d8ee4891206117c77ce8d3fbbcfab804f0a08155b81bb583bd1",
-    "responseMs": 1300,
-    "x": 0.5,
-    "y": 0.525,
-    "observedResponse": "First accordion row expands and reveals its description.",
-    "captureEvidence": "Expand accordion; verified One design system across native frameworks. Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
-    "basis": "observed-response"
-  },
-  {
-    "framework": "kotlin",
-    "componentId": "motion-checkbox",
-    "sourceSha256": "831f0d27982e82269d9537cde088102c89ea5a9da8118168cbaa092a644c9278",
-    "responseMs": 1433,
-    "x": 0.125,
-    "y": 0.555,
-    "observedResponse": "Accept terms checkbox becomes selected.",
-    "captureEvidence": "Toggle checkbox; verified checked state Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
-    "basis": "observed-response"
-  },
-  {
-    "framework": "kotlin",
-    "componentId": "motion-bouncy-accordion",
-    "sourceSha256": "97414148c14d8f49747f2dfec7aaae5c1aeb5093c520b8124d4275ce0562e16f",
-    "responseMs": 1100,
-    "x": 0.5,
-    "y": 0.555,
-    "observedResponse": "What is Span? row press feedback begins before expansion.",
-    "captureEvidence": "Expand spring accordion; verified A native, reusable component library. Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
-    "basis": "observed-response"
-  },
-  {
-    "framework": "kotlin",
-    "componentId": "select",
-    "sourceSha256": "0ffbeb29afb585947978ec147270eedf49a3007d3cfae7c9d499a3343880c7dc",
-    "responseMs": 1200,
-    "x": 0.5,
-    "y": 0.496,
-    "observedResponse": "First select field receives press feedback before option menu opens.",
-    "captureEvidence": "Open the option menu and select Express; verified Express Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target.",
     "basis": "observed-response"
   },
   {
@@ -270,5 +182,258 @@
     "captureEvidence": "open selection and choose California Exact source clip SHA-256 validated; decoded adjacent PTS frames reviewed to identify the response and target. Original clip includes visible touch marker; use camera-only guidance to avoid duplicating it.",
     "basis": "observed-response",
     "nativeMarker": true
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "glass-switch",
+    "sourceSha256": "bf42ce929b7160ec7c3ec0c56c4dd2e2067b0ef07a2a51c8f33ab984c195c5e4",
+    "responseMs": 1045,
+    "x": 0.5,
+    "y": 0.52109,
+    "observedResponse": "Glass switch thumb moves to the selected On state.",
+    "captureEvidence": "Native toggle-sequence; actual state 'Ready' → 'On'. Exact source MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed; target center from capture manifest gesture bounds. This is observed response timing, not an asserted touch timestamp. Website pointer is illustrative.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "glass-segmented-control",
+    "sourceSha256": "fd09585f8d16572290431b0377f24e658bf449788b865c266c84e28f2bd9591f",
+    "responseMs": 1238,
+    "x": 0.49931,
+    "y": 0.52031,
+    "observedResponse": "Week segment selection visibly shifts into place.",
+    "captureEvidence": "Native tap; actual state 'Ready' → 'Week'. Exact source MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed; target center from capture manifest gesture bounds. This is observed response timing, not an asserted touch timestamp. Website pointer is illustrative.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "flip-card",
+    "sourceSha256": "14132fc4bfa5f12507b0ec3991c952bbf5256e6e18b0ff4a297c3d1b09e47b10",
+    "responseMs": 1600,
+    "x": 0.5,
+    "y": 0.53633,
+    "observedResponse": "Review card changes from front to Answer.",
+    "captureEvidence": "Native tap; actual state 'Front' → 'Back'. Exact source MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed; target center from capture manifest gesture bounds. This is observed response timing, not an asserted touch timestamp. Website pointer is illustrative.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "number-stepper",
+    "sourceSha256": "841025a0361a93af285445e2ff9227a17f7215b11eae9e1a8c13730e03d0ea82",
+    "responseMs": 1240,
+    "x": 0.3375,
+    "y": 0.5375,
+    "observedResponse": "Increment control changes quantity from 2 to 3.",
+    "captureEvidence": "Native tap; actual state 'Quantity: 2' → 'Quantity: 3'. Exact source MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed; target center from capture manifest gesture bounds. This is observed response timing, not an asserted touch timestamp. Website pointer is illustrative.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "progress-bar",
+    "sourceSha256": "5b4d610b23a7fe9b65e3b5ce4d45cfa3a00959bebb3cbaf478bf5d64fb2bb50d",
+    "responseMs": 1280,
+    "x": 0.46042,
+    "y": 0.56484,
+    "observedResponse": "Advance control changes progress from 35% to 55%.",
+    "captureEvidence": "Native tap; actual state 'Progress: 35%' → 'Progress: 55%'. Exact source MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed; target center from capture manifest gesture bounds. This is observed response timing, not an asserted touch timestamp. Website pointer is illustrative.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "progress-circle",
+    "sourceSha256": "bee7dd0d9e271598ef96961f4bfbdc4afe238986eb17ebf847996a49e13f29d5",
+    "responseMs": 1360,
+    "x": 0.46042,
+    "y": 0.61094,
+    "observedResponse": "Advance control changes progress to 55%; animated ring displays 54% on this frame.",
+    "captureEvidence": "Native tap; actual state 'Progress: 35%' → 'Progress: 55%'. Exact source MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed; target center from capture manifest gesture bounds. This is observed response timing, not an asserted touch timestamp. Website pointer is illustrative.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "morph-tabs",
+    "sourceSha256": "1937a2fb6e27563fdcaf51b8c5aa5af6502a5426f44e13c32ec85a7c92382344",
+    "responseMs": 1320,
+    "x": 0.5,
+    "y": 0.53672,
+    "observedResponse": "Week tab selection moves from Day toward Week.",
+    "captureEvidence": "Native tap; actual state 'View: day' → 'View: week'. Exact source MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed; target center from capture manifest gesture bounds. This is observed response timing, not an asserted touch timestamp. Website pointer is illustrative.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "timeline",
+    "sourceSha256": "f128824219983ed26c59cab1fda03894fc12ec3c5893e883dbb8f9b0afe52b51",
+    "responseMs": 1280,
+    "x": 0.5,
+    "y": 0.5418,
+    "observedResponse": "Shipped row becomes selected, replacing Ordered.",
+    "captureEvidence": "Native tap; actual state 'Selected: ordered' → 'Selected: shipped'. Exact source MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed; target center from capture manifest gesture bounds. This is observed response timing, not an asserted touch timestamp. Website pointer is illustrative.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "glass-button",
+    "sourceSha256": "23c903ad4c931c591e29e9686ffda1273f06c2b1ae4c7f69f15abcba364a2124",
+    "responseMs": 878,
+    "x": 0.5,
+    "y": 0.51094,
+    "observedResponse": "Continue action changes Ready to Pressed 1.",
+    "captureEvidence": "Native tap; actual state 'Ready' → 'Pressed 1'. Exact corrected MP4 SHA verified; container-only metadata correction left actual decoded pixels and PTS unchanged. Adjacent actual PTS frames visually reviewed; target center from capture manifest gesture bounds. Website pointer is illustrative, not asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "glass-morphing-controls",
+    "sourceSha256": "914903a6b4d92a19339cd9628b59b9af2b8c54781abad63e0d336888052ef2cb",
+    "responseMs": 810,
+    "x": 0.5,
+    "y": 0.52031,
+    "observedResponse": "Plus control begins expanding into native Photo, Camera and File controls.",
+    "captureEvidence": "Native two-taps; actual state 'Ready' → 'Photo'. Exact corrected MP4 SHA verified; container-only metadata correction left actual decoded pixels and PTS unchanged. Adjacent actual PTS frames visually reviewed; target center from capture manifest gesture bounds. Website pointer is illustrative, not asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "glass-navigation-bar",
+    "sourceSha256": "9b3005a2241668be56be5982f996eec6615e7ea5bc34f3a017d0960b311d25a0",
+    "responseMs": 854,
+    "x": 0.79653,
+    "y": 0.52031,
+    "observedResponse": "Done action changes status from Ready to Done.",
+    "captureEvidence": "Native tap; actual state 'Ready' → 'Done'. Exact corrected MP4 SHA verified; container-only metadata correction left actual decoded pixels and PTS unchanged. Adjacent actual PTS frames visually reviewed; target center from capture manifest gesture bounds. Website pointer is illustrative, not asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "glass-sheet",
+    "sourceSha256": "9f92c8fd409925041b5f5908ef2aecef63141d2ccd081b60bafb8dd4574a12c4",
+    "responseMs": 1134,
+    "x": 0.5,
+    "y": 0.52031,
+    "observedResponse": "Open panel control changes to Hide panel before native sheet appears.",
+    "captureEvidence": "Native two-taps; actual state 'Ready' → 'Done'. Exact corrected MP4 SHA verified; container-only metadata correction left actual decoded pixels and PTS unchanged. Adjacent actual PTS frames visually reviewed; target center from capture manifest gesture bounds. Website pointer is illustrative, not asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "glass-tab-bar",
+    "sourceSha256": "7e2664b9f0801a45e20a205e792cdb96bf47a771ee94e1e3cdc1bd48cefff407",
+    "responseMs": 775,
+    "x": 0.5875,
+    "y": 0.52031,
+    "observedResponse": "Selected glass tab moves from Home to Saved.",
+    "captureEvidence": "Native tap; actual state 'Ready' → 'Saved'. Exact corrected MP4 SHA verified; container-only metadata correction left actual decoded pixels and PTS unchanged. Adjacent actual PTS frames visually reviewed; target center from capture manifest gesture bounds. Website pointer is illustrative, not asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "accordion",
+    "sourceSha256": "7514f943ba7df2a5f2be09533451728d230e7d668c1a54839f413ba03981f08e",
+    "responseMs": 1168,
+    "x": 0.5,
+    "y": 0.44766,
+    "observedResponse": "First order accordion item starts expanding while the previous item closes.",
+    "captureEvidence": "Native tap; actual state 'Collapsed' → 'Expanded'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "button",
+    "sourceSha256": "b730a8aa992d0426f56e5cee2bdd02a0416c1038086d70509903de6fa4203c99",
+    "responseMs": 1027,
+    "x": 0.18819,
+    "y": 0.24453,
+    "observedResponse": "Primary button changes Clicks count from 0 to 1.",
+    "captureEvidence": "Native hold; actual state 'Clicks: 0' → 'Clicks: 1'. Exact corrected MP4 digest verified; container-only metadata correction left actual decoded pixels and PTS unchanged; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "checkbox",
+    "sourceSha256": "7725aa54986fc2ffc180c5c61e690f6230ca81afd8ec3f4cdd2f3c2f494b9653",
+    "responseMs": 1133,
+    "x": 0.5,
+    "y": 0.58906,
+    "observedResponse": "Marketing communications checkbox shows checked state.",
+    "captureEvidence": "Native tap; actual state 'Unchecked' → 'Checked'. Exact corrected MP4 digest verified; container-only metadata correction left actual decoded pixels and PTS unchanged; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-add-to-cart",
+    "sourceSha256": "b20bc202b55e975729211b04bbf5ec5337a07bc243a2495f73053330a0ad3117",
+    "responseMs": 1417,
+    "x": 0.22361,
+    "y": 0.55547,
+    "observedResponse": "Add to cart pill morphs into quantity 1 stepper.",
+    "captureEvidence": "Native cart-sequence; actual state 'Quantity 0' → 'Quantity 1'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-bouncy-accordion",
+    "sourceSha256": "9eef0a83d478e96905586ec6bfc1cec5c4ad9b1f15cdd065206198b930b8f90e",
+    "responseMs": 1280,
+    "x": 0.5,
+    "y": 0.52891,
+    "observedResponse": "What is Span? item expands and the second row follows.",
+    "captureEvidence": "Native tap; actual state 'Collapsed' → 'Expanded'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-card",
+    "sourceSha256": "3a2a1ddf2fca4665594f035bbb7b623995ecf7fe73275006dd10a1713c03d548",
+    "responseMs": 840,
+    "x": 0.5,
+    "y": 0.5375,
+    "observedResponse": "Project card becomes selected.",
+    "captureEvidence": "Native toggle-sequence; actual state 'Not selected' → 'Selected'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-checkbox",
+    "sourceSha256": "d6b18a3a016bd48c7b8136114844f37506e08af6d16c210bd451e43ca5617bbc",
+    "responseMs": 1199,
+    "x": 0.22083,
+    "y": 0.55547,
+    "observedResponse": "Accept terms checkbox becomes checked.",
+    "captureEvidence": "Native toggle-sequence; actual state 'Unchecked' → 'Checked'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "select",
+    "sourceSha256": "8a59952c33a7ca09b5f4235347497eb0d987e9ee0d2754843edf986277cb64f8",
+    "responseMs": 1537,
+    "x": 0.5,
+    "y": 0.49688,
+    "observedResponse": "First select field opens the native option popup.",
+    "captureEvidence": "Native three-taps; actual state 'No selection' → 'Express selected'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "switch",
+    "sourceSha256": "cc604e52eb035e9b2ebb01028dce7777917e77a680d426324f54bc91986c8bd3",
+    "responseMs": 973,
+    "x": 0.85,
+    "y": 0.5375,
+    "observedResponse": "Airplane mode switch visibly moves to its selected state.",
+    "captureEvidence": "Native toggle-sequence; actual state 'Unchecked' → 'Checked'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "tabs",
+    "sourceSha256": "a2cccfac7b044576e2fb2e2ff280eec8bd80e93b2202776c83e0fb502388af0b",
+    "responseMs": 1360,
+    "x": 0.35486,
+    "y": 0.50078,
+    "observedResponse": "Selection changes from General to Appearance with native indicator movement.",
+    "captureEvidence": "Native tap; actual state 'Tab: standard' → 'Tab: appearance'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
   }
 ]

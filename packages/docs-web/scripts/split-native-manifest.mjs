@@ -36,4 +36,6 @@ const keys=[...all.keys()].sort();
 assert.deepEqual(componentCounts.sort(),keys);
 assert.deepEqual(frameworkCounts.sort(),keys);
 assert.deepEqual(await readFile(new URL("manifest.json",root)),canonicalRaw);
-console.log(JSON.stringify({canonicalBytes:canonicalRaw.length,maxComponentManifestBytes:maxComponentBytes,maxFrameworkManifestBytes:maxFrameworkBytes,recordings:all.size,componentManifests:ids.length,frameworkManifests:3}));
+const stats={canonicalBytes:canonicalRaw.length,maxComponentManifestBytes:maxComponentBytes,maxFrameworkManifestBytes:maxFrameworkBytes,recordings:all.size,componentManifests:ids.length,frameworkManifests:3};
+await writeFile(new URL("partition-stats.json",root),JSON.stringify(stats)+"\n");
+console.log(JSON.stringify(stats));

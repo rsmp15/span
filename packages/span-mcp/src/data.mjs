@@ -79,7 +79,9 @@ export async function buildSnapshot(root = repoRoot) {
   if(Object.keys(snippets).length!==components.length||Object.keys(snippets).some(id=>!seen.has(id)))throw Error('Catalog and native source IDs differ.');
   const recommendedFrameworks=Object.fromEntries(Object.entries(frameworks).map(([f,meta])=>{
     const additions=Object.entries(raw.additionalVerification??{}).map(([,family])=>family?.[f]).filter(Boolean);
-    const combined=additions.length>=2&&additions.every(v=>v.commit===additions[0].commit&&v.run===additions[0].run)?additions[0]:null;
+    const verifiedRecommendation=raw.recommendedPackages?.[f];
+    const explicit=verifiedRecommendation&&additions.some(v=>v.commit===verifiedRecommendation.commit&&v.run===verifiedRecommendation.run)&&/^[a-f0-9]{40}$/.test(verifiedRecommendation.commit)&&/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/.test(verifiedRecommendation.run)?verifiedRecommendation:null;
+    const combined=explicit??(additions.length>=2&&additions.every(v=>v.commit===additions[0].commit&&v.run===additions[0].run)?additions[0]:null);
     return [f,combined?{...meta,recommendedRevision:combined.commit,recommendedRun:combined.run,recommendedPackageSource:"https://github.com/rsmp15/span/tree/"+combined.commit+"/packages/"+(f==="swiftui"?"swift":f)}:meta];
   }));
   let docsRevision;

@@ -35,6 +35,7 @@ for(const entry of manifest.videos){
     assert.ok(validText(d.assertedBefore,1,400)&&validText(d.assertedAfter,1,400)&&d.assertedBefore!==d.assertedAfter);
     assert.match(d.beforeSha256,/^[a-f0-9]{64}$/);assert.match(d.afterSha256,/^[a-f0-9]{64}$/);assert.match(d.artifactSha256,/^[a-f0-9]{64}$/);
     assert.ok(Number.isSafeInteger(d.artifactId)&&d.artifactId>0);
+    if(d.sourceBuildRun!==undefined){assert.match(d.sourceBuildRun,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/);assert.match(d.sourceBuildArtifact,/^\d+$/);assert.match(d.sourceApkSha256,/^[a-f0-9]{64}$/);assert.match(d.captureHarnessCommit,/^[a-f0-9]{40}$/);}
     if(d.originalArtifactId!==undefined){assert.ok(Number.isSafeInteger(d.originalArtifactId)&&d.originalArtifactId>0);assert.match(d.originalArtifactSha256,/^[a-f0-9]{64}$/);assert.match(d.originalArtifactUrl,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/artifacts\/\d+$/);}
     if(d.artifactUrl)assert.match(d.artifactUrl,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/artifacts\/\d+$/);
     assert.ok(r&&validText(r.method,4,300)&&intIn(r.nativeSourceDurationMs,1,60000)&&r.normalizedDurationMs===durationMs&&r.timelineScale===1&&intIn(r.finalFrameHoldMs,0,60000)&&intIn(r.distinctDecodedFrames,2,10000));

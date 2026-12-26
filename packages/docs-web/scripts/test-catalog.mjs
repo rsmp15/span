@@ -14,8 +14,9 @@ assert.equal(Object.keys(data).length,catalogMetadata.length);
 assert.equal(baseline.length,106);
 assert.equal(motionIds.length,62);
 for(const c of catalogMetadata){const examples=data[c.id];assert.ok(examples,c.id);assert.ok(Object.keys(examples).length>0&&Object.keys(examples).length<=3,c.id);if(baseline.includes(c))assert.equal(Object.keys(examples).length,3,c.id);for(const s of Object.values(examples)){assert.match(s.code,/Span|Motion|dev\.span/);assert.match(s.source,/github\.com\/rsmp15\/span\/blob\//);if(!baseline.includes(c))assert.ok(s.verification?.run&&s.verification?.packageSource,c.id);}}
+const componentPins=JSON.parse(await readFile(new URL('../src/native-video-component-pins.json',import.meta.url),'utf8'));
 const finalPins={"kotlin":"e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc","flutter":"2d5d427a7bc587415ce110f95c92d09b62fc4003","swift":"a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da"};
-for(const [id,examples] of Object.entries(data)) if(motionIds.includes(id)) for(const [lang,pin] of Object.entries(finalPins)) assert.ok(examples[lang].source.includes('/blob/'+pin+'/'),id+' '+lang+' source must use exact verified pin');
+for(const [id,examples] of Object.entries(data)) for(const [lang,pin] of Object.entries(finalPins)){const override=componentPins[id]?.[lang==='swift'?'swiftui':lang];if(override||motionIds.includes(id)){assert.ok(examples[lang]?.source.includes('/blob/'+(override??pin)+'/'),id+' '+lang+' source must use exact verified implementation pin');if(override)assert.ok(examples[lang].verification?.run&&examples[lang].verification?.packageSource,id+' '+lang+' override requires exact native verification');}}
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  const context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
@@ -351,9 +352,10 @@ try{
  });
  console.log('PASS: 62 motion families have interactive web references and all 186 native examples are source-backed.');
  await openDemo('motion-button');
- for(const [language,run] of [['Flutter','51953692902'],['SwiftUI','51960355599'],['Kotlin','51959705693']]) {
+ for(const [language,key,run] of [['Flutter','flutter','51953692902'],['SwiftUI','swift','51960355599'],['Kotlin','kotlin','51959705693']]) {
    await page.getByRole('tab',{name:language}).click();
-   await expect(page.getByRole('link',{name:'Verification run ↗',exact:true})).toHaveAttribute('href','https://github.com/rsmp15/span/actions/runs/'+run);
+   const exactRun=data['motion-button'][key].verification?.run??'https://github.com/rsmp15/span/actions/runs/'+run;
+   await expect(page.getByRole('link',{name:'Verification run ↗',exact:true})).toHaveAttribute('href',exactRun);
  }
  console.log('PASS: all 186 motion snippet source pins and each final native verification link.');
  for(const c of expanded){
@@ -532,8 +534,8 @@ try{
   await p.getByRole('tab',{name:'Kotlin',exact:true}).click();await expect(p.locator('#native-usage-panel pre')).toHaveText(data.checkbox.kotlin.code);
   await expect(p.locator('.native-device-bezel')).toHaveCount(0);
   await p.getByRole('button',{name:'Search catalog'}).click();await expect(p.locator('input[aria-label="Search components"]')).toBeFocused();await p.locator('input[aria-label="Search components"]').fill('button');await expect(p.locator('#nd-page a[href="?component=button"]')).toBeVisible();
-  for(const guide of ['flutter','swiftui','kotlin','implementation','mcp','licenses']){await p.goto('http://127.0.0.1:8766/?guide='+guide,{waitUntil:'domcontentloaded'});await expect(p.locator('#nd-page h1')).toBeVisible();await noOverflow();}
-  for(const file of ['LICENSE','NOTICE','THIRD_PARTY_NOTICES.txt','MOTION-LICENSE','llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','mcp/span-mcp.zip','docs/flutter/checkbox.md','docs/swiftui/checkbox.md','docs/kotlin/checkbox.md']){const response=await p.request.get('http://127.0.0.1:8766/'+file);assert.equal(response.status(),200,file);assert.ok((await response.body()).length>100,file);}
+  for(const guide of ['flutter','swiftui','kotlin','implementation','performance','mcp','licenses']){await p.goto('http://127.0.0.1:8766/?guide='+guide,{waitUntil:'domcontentloaded'});await expect(p.locator('#nd-page h1')).toBeVisible();if(guide==="performance")await expect(p.locator("[data-media-manifest-stats]")).toBeVisible();await noOverflow();}
+  for(const file of ['LICENSE','NOTICE','THIRD_PARTY_NOTICES.txt','MOTION-LICENSE','llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','mcp/span-mcp.zip','docs/flutter/checkbox.md','docs/swiftui/checkbox.md','docs/kotlin/checkbox.md','docs/performance.md','native-videos/format-benchmark-reviewed.json','native-videos/partition-stats.json']){const response=await p.request.get('http://127.0.0.1:8766/'+file);assert.equal(response.status(),200,file);assert.ok((await response.body()).length>100,file);}
   await c.close();console.log('PASS: real mobile '+width+'px navigation, clipboard, framework tabs, bezel, focus, search, Markdown and developer downloads.');
  }
  console.log('PASS: '+Object.values(data).reduce((n,v)=>n+Object.keys(v).length,0)+' available source references; '+catalogMetadata.length+' overview cards; search; native tabs; clipboard; live React example and no iframe; mobile menu.');

@@ -79,5 +79,47 @@
   },
   "timeline": {
     "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "accordion": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "button": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "checkbox": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "motion-add-to-cart": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "motion-bouncy-accordion": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "motion-card": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "motion-checkbox": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "motion-sortable-stack": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "motion-swipe-deck": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "motion-swipeable-list": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "select": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "slider": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "switch": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
+  },
+  "tabs": {
+    "kotlin": "095619657e967583a49a598ad53a7fd7f428cdd6"
   }
 }

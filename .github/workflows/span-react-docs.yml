@@ -64,6 +64,22 @@ jobs:
           if ! command -v google-chrome >/dev/null; then npx playwright install chrome; fi
           google-chrome --version
           node scripts/test-native-vfr-chrome.mjs
+      - name: Verify public JSON schema against exact generated native manifest
+        working-directory: packages/docs-web
+        run: |
+          python3 -m venv /tmp/span-schema-verify
+          /tmp/span-schema-verify/bin/pip -q install --disable-pip-version-check jsonschema==4.26.0
+          /tmp/span-schema-verify/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          root=Path('public/native-videos')
+          schema=json.loads((root/'manifest.schema.json').read_text())
+          manifest=json.loads((root/'manifest.json').read_text())
+          Draft202012Validator.check_schema(schema)
+          Draft202012Validator(schema).validate(manifest)
+          print('PASS public manifest schema for',len(manifest['videos']),'actual media rows')
+          PY
       - name: Partition verified native metadata for efficient mobile loading
         working-directory: packages/docs-web
         run: node scripts/split-native-manifest.mjs

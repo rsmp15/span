@@ -24,6 +24,16 @@ for source in sources:
         for entry in persisted:
             assert matches(entry) and entry['implementationCommit']==source['implementationCommit']
             assert digest((root/entry['file']).read_bytes())==entry['sha256']
+            correction=source.get("containerCorrections",{}).get(entry["componentId"])
+            details=entry.get("captureDetails",{})
+            assert details.get("recording",{}).get("containerTimingCorrection")==correction, "Persisted timing correction provenance differs"
+            if correction:assert details["containerCorrectionRun"]==f"https://github.com/rsmp15/span/actions/runs/{source['artifactRun']}"
+            extra=expected(entry["componentId"]).get("captureEvidence",{})
+            if extra:
+                details=entry["captureDetails"]
+                for key,value in extra.items():
+                    assert key not in details or details[key]==value, "Conflicting persisted capture provenance"
+                    details[key]=value
         print(f"Using {len(persisted)} durably persisted verified {framework} MP4s; capture artifact not required")
         continue
     assert not persisted or source.get('replaceExisting',False), 'Partial durable media snapshot: explicitly repair before importing'
@@ -48,6 +58,8 @@ for source in sources:
                 assert entry["file"]==path
                 mp4=z.read(path)
                 assert len(mp4)==entry["bytes"] and digest(mp4)==entry["sha256"]
+                extra_pin=expected(cid).get("captureEvidence",{})
+                assert all(entry.get(k)==value for k,value in extra_pin.items()), "Capture source APK/harness provenance mismatch: "+cid
                 correction=source.get("containerCorrections",{}).get(cid)
                 actual_correction=entry.get("recording",{}).get("containerTimingCorrection")
                 assert actual_correction==correction, "Unapproved container timing correction: "+cid
@@ -88,6 +100,7 @@ for source in sources:
                         # Preserve actual capture metadata and state assertions from the exact
                         # checksum-pinned source artifact. Host dispatch time is not video PTS.
                         extra={k:entry[k] for k in ("assertedBefore","assertedAfter","beforeSha256","afterSha256","gestureBoundsPx","secondaryGestureBoundsPx","gestureDispatchSecondsAfterHostRecordStart") if entry.get(k) is not None}
+                        extra.update(expected(cid).get("captureEvidence",{}))
                         extra["recording"]=recording
                         extra["artifactId"]=int(source["artifactId"])
                         extra["artifactSha256"]=source["artifactSha256"]
