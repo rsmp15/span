@@ -80,7 +80,7 @@ class _GalleryHomeState extends State<GalleryHome> {
             return Material(color: t.surface, borderRadius: BorderRadius.circular(12),
               child: ListTile(key: ValueKey('nav/$name'), title: Text(componentTitle(name), style: const TextStyle(fontWeight: FontWeight.w500)),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ComponentPage(name: name))));
+                onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ComponentPage(name: name)))));
           },
         )),
       ])),

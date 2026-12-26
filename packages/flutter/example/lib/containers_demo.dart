@@ -313,7 +313,7 @@ Map<String, WidgetBuilder> containersDemos() => {
       ],
     ),
     _caption('Colors'),
-    const Row(
+    Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         for (final color in SpanSpinnerColor.values) SpanSpinner(color: color),
