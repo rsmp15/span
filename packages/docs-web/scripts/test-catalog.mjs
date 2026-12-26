@@ -213,8 +213,9 @@ try{
  });
  await runCase('tag-group',async()=>{
    const demo=await openDemo('tag-group');
-   await demo.getByText('Travel',{exact:true}).click();
-   await expect(demo.locator('[data-selected="true"]').getByText('Travel',{exact:true})).toBeVisible();
+   const travel=demo.getByRole('row',{name:'Travel'});
+   await travel.click();
+   await expect(travel).toHaveAttribute('aria-selected','true');
  });
  await runCase('scroll-shadow',async()=>{
    const demo=await openDemo('scroll-shadow');
