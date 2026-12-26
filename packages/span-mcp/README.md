@@ -21,7 +21,7 @@ local stdio; do not include angle brackets literally.
 {"mcpServers":{"span":{"command":"node","args":["/absolute/path/to/span-mcp/src/server.mjs"]}}}
 ```
 
-The server uses official `@modelcontextprotocol/sdk` v1.30.0 and the legacy
+The server uses official `@modelcontextprotocol/sdk` v1.32.0 and the legacy
 stdio protocol negotiated by compatible MCP clients. An MCP host without a
 local stdio process feature cannot connect directly. The source checkout
 uses fixed catalog and snippet files; the distributed ZIP includes an immutable
