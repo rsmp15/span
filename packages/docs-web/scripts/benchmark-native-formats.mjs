@@ -39,7 +39,8 @@ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const url="http://127.0.0.1:"+server.address().port;
 let browser;
 try{
- browser=await chromium.launch({headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+ const options={headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]};
+ try{browser=await chromium.launch({...options,channel:"chrome"});}catch{browser=await chromium.launch(options);}
  async function firstFrame(name){
   const timings=[];
   for(let sample=0;sample<3;sample++){
@@ -101,7 +102,7 @@ try{
     if(bytes>=1024&&bytes<=entry.bytes*.85&&ssim!==null&&ssim>=.97&&decode.medianMs!==null&&Math.abs(dur-entry.durationMs)<=Math.max(150,entry.durationMs*.02)&&probed.streams[0].width===entry.width&&probed.streams[0].height===entry.height){
       const buffer=await readFile(path),file=entry.framework+"/"+entry.componentId+".webm";
       await writeFile(new URL(file,root),buffer);
-      entry.webm={file,codec:"vp9",width:entry.width,height:entry.height,durationMs:dur,bytes,sha256:createHash("sha256").update(buffer).digest("hex"),sourceSha256:entry.sha256,ssim};result.detailCandidate.qualified=true;
+      entry.webm={file,codec:"vp9",width:entry.width,height:entry.height,durationMs:dur,bytes,sha256:createHash("sha256").update(buffer).digest("hex"),sourceSha256:entry.sha256,ssim,purpose:"smaller"};result.detailCandidate.qualified=true;
     }
    }
    report.push(result);console.log(JSON.stringify(result));

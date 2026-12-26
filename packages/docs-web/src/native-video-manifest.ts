@@ -3,7 +3,7 @@ import capturePins from "./native-video-capture-pins.json";
 export type NativeFramework = "flutter" | "swiftui" | "kotlin";
 export type NativeVideoDevice = {platform:"android"|"ios";name:string;osVersion:string;simulator:boolean};
 export type ThumbnailAsset = {file:string; width:number; height:number; bytes:number; sha256:string};
-export type NativeWebM = ThumbnailAsset & {codec:"vp9"; durationMs:number;sourceSha256:string;ssim:number};
+export type NativeWebM = ThumbnailAsset & {codec:"vp9"; durationMs:number;sourceSha256:string;ssim:number;purpose:"smaller"|"compatibility"};
 export type NativeThumbnail = {poster:ThumbnailAsset; animation:ThumbnailAsset; durationMs:number; sourceSha256:string};
 export type NativeVideoEntry = {
   componentId:string; framework:NativeFramework; file:string;
@@ -38,7 +38,7 @@ export function isVerifiedVideo(value:unknown,componentIds:Set<string>): value i
   if(entry.theme!==undefined&&!["light","dark"].includes(entry.theme))return false;
   if(entry.webm!==undefined){
     const w=entry.webm;
-    if(!w||w.file!==entry.framework+"/"+entry.componentId+".webm"||w.codec!=="vp9"||w.sourceSha256!==entry.sha256||w.width!==entry.width||w.height!==entry.height||!intIn(w.durationMs,500,60000)||Math.abs(w.durationMs-entry.durationMs)>Math.max(150,entry.durationMs*.02)||!intIn(w.bytes,1024,Math.floor(entry.bytes*.85))||!/^[a-f0-9]{64}$/.test(w.sha256)||!Number.isFinite(w.ssim)||w.ssim<.97||w.ssim>1)return false;
+    if(!w||w.file!==entry.framework+"/"+entry.componentId+".webm"||w.codec!=="vp9"||w.sourceSha256!==entry.sha256||w.width!==entry.width||w.height!==entry.height||!intIn(w.durationMs,500,60000)||Math.abs(w.durationMs-entry.durationMs)>Math.max(150,entry.durationMs*.02)||!["smaller","compatibility"].includes(w.purpose)||!intIn(w.bytes,1024,w.purpose==="smaller"?Math.floor(entry.bytes*.85):Math.min(25000000,Math.max(25000,entry.bytes*2)))||!/^[a-f0-9]{64}$/.test(w.sha256)||!Number.isFinite(w.ssim)||w.ssim<.97||w.ssim>1)return false;
   }
   if(entry.thumbnail!==undefined){
     const t=entry.thumbnail;

@@ -230,7 +230,8 @@
               "bytes",
               "sha256",
               "sourceSha256",
-              "ssim"
+              "ssim",
+              "purpose"
             ],
             "properties": {
               "file": {
@@ -272,6 +273,12 @@
                 "type": "number",
                 "minimum": 0.97,
                 "maximum": 1
+              },
+              "purpose": {
+                "enum": [
+                  "smaller",
+                  "compatibility"
+                ]
               }
             }
           },

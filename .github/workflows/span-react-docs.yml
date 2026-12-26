@@ -39,6 +39,9 @@ jobs:
       - name: Derive optimized thumbnails from verified recordings
         working-directory: packages/docs-web
         run: node scripts/generate-native-thumbnails.mjs
+      - name: Encode full native VP9 compatibility alternatives
+        working-directory: packages/docs-web
+        run: node scripts/generate-native-webm.mjs
       - name: Benchmark genuine native pilot formats
         working-directory: packages/docs-web
         run: node scripts/benchmark-native-formats.mjs --id=button --id=checkbox --id=motion-add-to-cart

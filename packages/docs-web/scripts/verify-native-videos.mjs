@@ -52,7 +52,8 @@ for(const entry of manifest.videos){
     assert.equal(w.file,expected);
     assert.equal(w.codec,"vp9");
     assert.equal(w.sourceSha256,sha256);
-    assert.ok(intIn(w.bytes,1024,Math.floor(bytes*.85))&&Number.isFinite(w.ssim)&&w.ssim>=.97&&w.ssim<=1);
+    assert.ok(["smaller","compatibility"].includes(w.purpose));
+    assert.ok(intIn(w.bytes,1024,w.purpose==="smaller"?Math.floor(bytes*.85):Math.min(25000000,Math.max(25000,bytes*2)))&&Number.isFinite(w.ssim)&&w.ssim>=.97&&w.ssim<=1);
     assert.equal(w.width,width);assert.equal(w.height,height);
     assert.ok(intIn(w.durationMs,500,60000)&&Math.abs(w.durationMs-durationMs)<=Math.max(150,durationMs*.02));
     assert.match(w.sha256,/^[a-f0-9]{64}$/);

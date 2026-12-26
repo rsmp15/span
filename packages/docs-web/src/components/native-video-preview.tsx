@@ -45,7 +45,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   const [playDenied,setPlayDenied]=useState(false);
   const [preferWebM,setPreferWebM]=useState(false);
   const [formatKnown,setFormatKnown]=useState(false);
-  useEffect(()=>{setPreferWebM(Boolean(entry.webm&&video.current?.canPlayType('video/webm; codecs="vp9"')));setFormatKnown(true);},[entry.webm]);
+  useEffect(()=>{const supportsVP9=Boolean(video.current?.canPlayType('video/webm; codecs="vp9"'));const supportsMP4=Boolean(video.current?.canPlayType('video/mp4; codecs="avc1.42E01E"'));setPreferWebM(Boolean(entry.webm&&supportsVP9&&(entry.webm.purpose==="smaller"||!supportsMP4)));setFormatKnown(true);},[entry.webm]);
   useEffect(()=>{
     const query=window.matchMedia("(prefers-reduced-motion: reduce)");
     const update=()=>{setReduced(query.matches);setPrefKnown(true);};
