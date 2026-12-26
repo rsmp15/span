@@ -363,7 +363,7 @@ jobs:
           if-no-files-found: warn
 
   hero-toast-reference:
-    if: github.ref == 'refs/heads/feat/kotlin-toast-stack-depth'
+    if: github.ref == 'refs/heads/feat/kotlin-toast-stack-contrast'
     needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -395,12 +395,12 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: kotlin-toast-depth-reference
+          name: kotlin-toast-contrast-reference
           path: toast-evidence/
           if-no-files-found: warn
 
   toast-depth-gallery:
-    if: github.ref == 'refs/heads/feat/kotlin-toast-stack-depth'
+    if: github.ref == 'refs/heads/feat/kotlin-toast-stack-contrast'
     needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -428,6 +428,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: kotlin-toast-depth-gallery
+          name: kotlin-toast-contrast-gallery
           path: toast-gallery/
           if-no-files-found: warn

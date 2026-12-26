@@ -138,6 +138,9 @@ internal class SpanToastRecord(val id:String,val message:SpanToastMessage){
     var frontHeight by remember{mutableIntStateOf(0)};var dragging by remember{mutableStateOf<String?>(null)}
     val sign=if(placement==SpanToastPlacement.Top)1f else -1f
     val align=if(sign>0)Alignment.TopCenter else Alignment.BottomCenter
+    // Reserve exactly the visible stack's rear travel in inline layouts. The
+    // aligned edge stays fixed, while the rear layers remain inside the host.
+    val rearReserve=(10f*(active.size.coerceAtMost(count)-1).coerceAtLeast(0)).dp
     val frontNow by rememberUpdatedState(front)
     val tracker=remember{VelocityTracker()};val offsets=remember{mutableStateMapOf<String,Float>()}
     val decay=rememberSplineBasedDecay<Float>();val screenPx=with(density){LocalConfiguration.current.screenHeightDp.dp.toPx()}.coerceAtLeast(1f)
@@ -151,7 +154,7 @@ internal class SpanToastRecord(val id:String,val message:SpanToastMessage){
             scope.launch{animate(start,0f,animationSpec=if(disableAnimation)snap()else SpanHeroTiming.physical(900f,120f,4f,.1f)){p,_->offsets[id]=p};offsets.remove(id)}
         }
     }
-    Box(modifier.fillMaxWidth().pointerInput(disableAnimation){
+    Box(modifier.fillMaxWidth().padding(top=if(sign<0f)rearReserve else 0.dp,bottom=if(sign>0f)rearReserve else 0.dp).pointerInput(disableAnimation){
         if(!disableAnimation)awaitEachGesture{
             awaitFirstDown(requireUnconsumed=false);val held=frontNow?.id
             if(held!=null)state.pause(held)
@@ -217,7 +220,11 @@ internal class SpanToastRecord(val id:String,val message:SpanToastMessage){
                     alpha=stackOpacity*exitOpacity
                     translationY=(entry.value+stackOffset).dp.toPx()+dy
                     scaleX=stackScale*dragScale;scaleY=scaleX
-                }.then(if(dark)Modifier else Modifier.shadow(4.dp,shape,ambientColor=Color.Black.copy(alpha=.16f),spotColor=Color.Black.copy(alpha=.16f)))
+                }.then(if(dark)Modifier else Modifier
+                    // Native approximation of the pinned soft multi-radius overlay shadow:
+                    // a wider low-alpha layer plus a closer controlled edge shadow.
+                    .shadow(10.dp,shape,clip=false,ambientColor=Color.Black.copy(alpha=.18f),spotColor=Color.Black.copy(alpha=.18f))
+                    .shadow(4.dp,shape,clip=false,ambientColor=Color.Black.copy(alpha=.45f),spotColor=Color.Black.copy(alpha=.45f)))
                 .clip(shape).background(c.overlay)
                 .then(if(dark)Modifier.border(1.dp,Color.White.copy(alpha=.20f),shape)else Modifier)
                 .then(if(isFront&&record.active)Modifier.semantics{contentDescription=record.message.title;liveRegion=LiveRegionMode.Polite}else Modifier.clearAndSetSemantics{})){
