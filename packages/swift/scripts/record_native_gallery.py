@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import signal
 import subprocess
 import time
@@ -93,7 +94,7 @@ def record(udid, component, scratch, output):
     captured_ms = round(float(raw_probe["format"]["duration"])*1000)
     sample_md5 = get_output("ffmpeg","-hide_banner","-loglevel","error","-i",str(raw),"-vf","fps=10,scale=180:-2:flags=area,format=gray","-an","-f","framemd5","-")
     distinct_frames = len({line.rsplit(",",1)[-1].strip() for line in sample_md5.splitlines() if line and not line.startswith("#")})
-    if captured_ms < 250 or (component in PILOT and distinct_frames < 2):
+    if captured_ms <= 0 or (component in PILOT and (captured_ms < 250 or distinct_frames < 2)):
         raise RuntimeError(f"Insufficient actual simulator frames: {component} {captured_ms}ms {distinct_frames} distinct samples")
     mp4 = output / "swiftui" / f"{component}.mp4"
     command("ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(raw),"-t","5.0","-vf","scale=720:-2:flags=lanczos,fps=30,tpad=stop_mode=clone:stop_duration=5.0","-an","-c:v","libx264","-pix_fmt","yuv420p","-crf","22","-preset","fast","-movflags","+faststart",str(mp4))
@@ -191,6 +192,14 @@ def main():
                 tester.terminate()
                 try: tester.wait(timeout=15)
                 except subprocess.TimeoutExpired: tester.kill();tester.wait()
+    # Optional controls are only reported if XCTest actually tapped them.
+    # Their exact state changes are not asserted like the interactive pilot.
+    tapped = dict(re.findall(r"SPAN_CAPTURE_TAP\|([a-z0-9-]+)\|([^\r\n]+)", logfile.read_text()))
+    for meta in records:
+        component = meta["componentId"]
+        if component in tapped and component not in PILOT:
+            label = tapped[component].strip()
+            meta["interaction"] = f"Tapped native control {label}; specific resulting state was not asserted."
     (output/"manifest.json").write_text(json.dumps({"schemaVersion":1,"videos":sorted(records,key=lambda x:x["componentId"])},indent=2)+"\n")
     print(f"Verified {len(records)} native simulator recordings",flush=True)
 
