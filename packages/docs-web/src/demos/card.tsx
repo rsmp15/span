@@ -1,10 +1,12 @@
 // Upstream Apache-2.0 source: https://github.com/heroui-inc/heroui/blob/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/demos/en/card/default.tsx
-// Span retains the real React demo; removes external/brand assets and changes sample branding/links where applicable.
+// Span retains the upstream React demo and adds observable local interactive feedback; no external effects or backend requests.
 "use client";
 import {CircleDollar} from "@gravity-ui/icons";
 import {Card, Link} from "@heroui/react";
+import {useState} from "react";
 
 export function Default() {
+  const [opened, setOpened] = useState(false);
   return (
     <Card className="w-[400px]">
       <CircleDollar aria-label="Dollar sign icon" className="text-primary size-6" role="img" />
@@ -17,16 +19,16 @@ export function Default() {
       </Card.Header>
       <Card.Footer>
         <Link
-          aria-label="Go to Acme Creator Hub (opens in new tab)"
+          aria-label="Open Creator Hub demo"
           className="text-sm"
           href="#"
-          rel="noopener noreferrer"
-          target="_blank"
+          onPress={() => setOpened(true)}
         >
           Creator Hub
           <Link.Icon aria-hidden="true" />
         </Link>
       </Card.Footer>
+      {opened && <p role="status" className="text-sm text-muted">Creator Hub demo opened</p>}
     </Card>
   );
 }
