@@ -12,9 +12,11 @@ concurrency:
 jobs:
   native:
     runs-on: macos-26-intel
-    timeout-minutes: 60
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
       - name: Select an actual iOS 26 or newer SDK
         shell: bash
         run: |
@@ -29,8 +31,11 @@ jobs:
           xcodebuild -version | grep -x 'Xcode 26.2'
           xcodebuild -showsdks
           xcrun swift --version
-      - name: Package tests including older-runtime fallback
-        run: swift test --package-path packages/swift
+      - name: Verify immutable source and package tests
+        run: |
+          git diff --exit-code be21082fcac0b236d76fd8718e3a8f8776a8e91d HEAD -- packages/swift/Sources/SpanUI packages/swift/Package.swift
+          python3 -m py_compile packages/swift/scripts/record_glass_native_families.py
+          swift test --package-path packages/swift
       - name: Boot an actual iOS 26 or newer iPhone simulator
         shell: bash
         run: |
@@ -70,4 +75,45 @@ jobs:
         with:
           name: SwiftUI-glass-native-evidence
           path: ${{ runner.temp }}/swift-glass-debug/
+          if-no-files-found: ignore
+
+      - name: Build actual native Glass recording XCTest after real source checks
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/swift-glass-recording-debug"
+          xcodebuild build-for-testing -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/swift-glass-derived" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/swift-glass-recording-debug/build.log"
+      - name: Record 12 actual native Glass gestures and original MOV
+        run: |
+          python3 packages/swift/scripts/record_glass_native_families.py --device "$DEVICE" --derived "$RUNNER_TEMP/swift-glass-derived" --output "$RUNNER_TEMP/swift-glass-raw-native" --scratch "$RUNNER_TEMP/swift-glass-recording-debug"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SwiftUI-glass-12-raw-native-recordings
+          path: ${{ runner.temp }}/swift-glass-raw-native/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: SwiftUI-glass-native-recording-diagnostics
+          path: ${{ runner.temp }}/swift-glass-recording-debug/
+          if-no-files-found: ignore
+  media:
+    needs: native
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: SwiftUI-glass-12-raw-native-recordings
+          path: raw-native
+      - name: Decode original native PTS and verify exact state evidence
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          python3 packages/swift/scripts/encode_glass_native_recordings.py --input raw-native --output glass-videos --max-display-ms 25000
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SwiftUI-glass-12-real-native-recordings
+          path: glass-videos/
           if-no-files-found: ignore

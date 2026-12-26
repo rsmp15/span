@@ -42,3 +42,21 @@ on that stack; the default standalone initializer continues to create
 one native stack. Avoid competing nested stacks in an active route.
 The catalog uses this mode to preserve real back navigation and search
 focus across all pages.
+
+## Source-specific actual native recording gate
+
+The 12 native iOS26 Glass families were independently verified exact
+`be21082fcac0b236d76fd8718e3a8f8776a8e91d` run 52019258301 with actual iPhone
+16 Pro iOS26.2 system glass and three actual native XCTest suites. This
+recording harness changes no implementation source; the workflow checks
+the exact source diff, reruns the actual native controls, and records
+12 actual state transitions on the same native system renderer.
+The standard free macOS runner outputs original simctl MOV, native state
+assertions and real before/after screenshot hashes. A separate standard free
+Ubuntu media job only inspects those original MOV PTS/decoded frames and
+makes H264 MP4 presentations. No synthetic control movement, route-settle
+effect, cadence witness, retime or frame interpolation is added. CFR may
+repeat/drop original frames and a final actual frame hold is labeled only
+when needed. Each public video row retains both verified implementation
+and actual capture commit/run, original raw hashes and renderer identity.
+This is a separate Glass-only capture, not an aggregate release.

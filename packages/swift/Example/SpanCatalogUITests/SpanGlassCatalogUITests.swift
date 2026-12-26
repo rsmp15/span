@@ -167,4 +167,187 @@ final class SpanGlassCatalogUITests: XCTestCase {
         toggle.tap()
         XCTAssertEqual(app.staticTexts["glass-switch-value"].label, "On")
     }
+
+    private func recordGlassInteraction(_ id: String, app: XCUIApplication,
+                                      target: XCUIElement, description: String,
+                                      before: String, after: [String],
+                                      state: () -> String, gesture: () -> Void) throws {
+        XCTAssertTrue(target.exists, app.debugDescription)
+        if !target.isHittable { app.swipeUp() }
+        XCTAssertTrue(target.isHittable, app.debugDescription)
+        let actualBefore = state()
+        XCTAssertEqual(actualBefore, before, id)
+        // A fresh token isolates each launch and prevents stale-marker acceptance.
+        let token = UUID().uuidString
+        let root = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        func rect(_ value: CGRect) -> [String: Double] {
+            ["x": Double(value.minX), "y": Double(value.minY), "width": Double(value.width), "height": Double(value.height)]
+        }
+        func publish(_ name: String, _ payload: [String: Any]) throws {
+            try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
+                .write(to: root.appendingPathComponent(name), options: .atomic)
+        }
+        func wait(_ phase: String, timeout: Double = 90) throws {
+            let end = Date().addingTimeInterval(timeout)
+            while Date() < end {
+                if let data = try? Data(contentsOf: root.appendingPathComponent("span-glass-capture-command.json")),
+                   let value = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                   value["token"] as? String == token {
+                    if value["phase"] as? String == phase { return }
+                    if value["phase"] as? String == "failed" {
+                        XCTFail("Host capture failed: " + id)
+                        throw NSError(domain: "SpanGlassNativeCapture", code: 1)
+                    }
+                }
+                Thread.sleep(forTimeInterval: 0.08)
+            }
+            XCTFail("Host capture acknowledgement timed out: " + id + " " + phase)
+            throw NSError(domain: "SpanGlassNativeCapture", code: 2)
+        }
+        try publish("span-glass-capture-ready.json", [
+            "id": id, "token": token, "interaction": description,
+            "expectedBefore": before, "expectedAfterAny": after,
+            "appFrame": rect(app.frame), "targetFrame": rect(target.frame),
+            "renderer": app.staticTexts["glass-renderer"].label
+        ])
+        try wait("perform")
+        let epoch = Date().timeIntervalSince1970
+        gesture()
+        // Genuine native animation settling; no intermediate values fabricated.
+        Thread.sleep(forTimeInterval: 0.65)
+        let actualAfter = state()
+        XCTAssertTrue(after.contains(actualAfter), id + ": " + actualAfter)
+        try publish("span-glass-capture-done.json", [
+            "id": id, "token": token, "actualBefore": actualBefore,
+            "actualAfter": actualAfter, "gestureInvokedEpoch": epoch
+        ])
+        try wait("finished")
+        print("SPAN_GLASS_CAPTURE_DONE|" + id)
+    }
+
+    private func glassCaptureLabel(_ identifier: String, _ app: XCUIApplication) -> String {
+        let control=app.staticTexts[identifier]
+        XCTAssertTrue(control.waitForExistence(timeout:5),app.debugDescription)
+        return control.label
+    }
+    func testRecordGlassNativeFamilies() throws {
+        guard ProcessInfo.processInfo.environment["SPAN_RECORDING_ENABLED"] == "1" else {
+            throw XCTSkip("Explicit native host recording is required")
+        }
+        let requested = (ProcessInfo.processInfo.environment["SPAN_RECORD_GLASS_COMPONENTS"] ?? "")
+            .split(separator: ",").map(String.init)
+        XCTAssertFalse(requested.isEmpty)
+        XCTAssertEqual(Set(requested).count, requested.count)
+        XCTAssertTrue(Set(requested).isSubset(of:Set(ids)))
+        let app = XCUIApplication()
+        for id in requested {
+            app.launch()
+            open(id, app)
+            XCTAssertEqual(app.staticTexts["glass-renderer"].label,"Native system Liquid Glass")
+            Thread.sleep(forTimeInterval:0.8)
+            defer { app.terminate() }
+            func count() -> String { glassCaptureLabel("interaction-count", app) }
+            switch id {
+            case "glass-button", "glass-toolbar", "glass-card":
+                let label = id == "glass-button" ? "Regular glass action" :
+                    id == "glass-toolbar" ? "Add action" : "Explore"
+                let control = button(label, app)
+                try recordGlassInteraction(id, app: app, target: control,
+                    description: "Native system Liquid Glass control activation",
+                    before: "Interaction count: 0", after: ["Interaction count: 1"], state: count) {
+                    control.press(forDuration: 0.35)
+                }
+            case "glass-tab-bar":
+                let saved = app.tabBars.buttons["Saved"]
+                XCTAssertTrue(saved.waitForExistence(timeout: 6))
+                try recordGlassInteraction(id, app: app, target: saved,
+                    description: "Native system TabView selects Saved",
+                    before: "Selected: Home", after: ["Selected: Saved"],
+                    state: { glassCaptureLabel("glass-tab-selection", app) }) { saved.tap() }
+            case "glass-navigation-bar":
+                let details = button("Open details", app)
+                try recordGlassInteraction(id, app: app, target: details,
+                    description: "Native system navigation pushes detail view",
+                    before: "Catalog detail link visible", after: ["Navigation details visible"],
+                    state: {
+                        if app.staticTexts["Navigation details"].exists &&
+                            app.navigationBars["Details"].exists { return "Navigation details visible" }
+                        if details.isHittable && app.navigationBars[id].exists { return "Catalog detail link visible" }
+                        return "Unknown navigation state"
+                    }) { details.tap() }
+            case "glass-morphing-controls":
+                let control = button("Expand glass controls", app)
+                try recordGlassInteraction(id, app: app, target: control,
+                    description: "Native GlassEffectContainer expands connected controls",
+                    before: "Collapsed", after: ["Expanded"], state: {
+                        let value = glassCaptureLabel("glass-morph-state", app)
+                        if value == "Expanded" {
+                            XCTAssertTrue(app.buttons["Secondary glass action"].isHittable)
+                        }
+                        return value
+                    }) { control.tap() }
+            case "glass-sheet":
+                let control = button("Open native sheet", app)
+                try recordGlassInteraction(id, app: app, target: control,
+                    description: "Native system partial-height sheet presentation",
+                    before: "Sheet absent", after: ["Native glass sheet visible"],
+                    state: {
+                        if app.staticTexts["Native glass sheet"].exists && app.buttons["Done"].isHittable {
+                            return "Native glass sheet visible"
+                        }
+                        return control.isHittable ? "Sheet absent" : "Unknown sheet state"
+                    }) { control.tap() }
+            case "glass-search-bar":
+                let search = app.searchFields["Find a place"]
+                let action = app.buttons["Search"]
+                let target = search.isHittable ? search : action
+                try recordGlassInteraction(id, app: app, target: target,
+                    description: "Native system searchable enters Ocean and filters actual place results",
+                    before: "Ocean and Forest visible", after: ["Ocean visible, Forest absent"], state: {
+                        let ocean = app.staticTexts["Ocean"].exists
+                        let forest = app.staticTexts["Forest"].exists
+                        if ocean && forest { return "Ocean and Forest visible" }
+                        if ocean && !forest { return "Ocean visible, Forest absent" }
+                        return "Unexpected search results"
+                    }) {
+                    if !search.isHittable { action.tap() }
+                    let field = app.searchFields.firstMatch
+                    XCTAssertTrue(field.waitForExistence(timeout: 5))
+                    field.tap(); field.typeText("Ocean")
+                }
+            case "glass-segmented-control":
+                let week = button("Week", app)
+                try recordGlassInteraction(id, app: app, target: week,
+                    description: "System segmented picker changes Day to Week",
+                    before: "Selected: Day", after: ["Selected: Week"],
+                    state: { glassCaptureLabel("glass-segment-selection", app) }) { week.tap() }
+            case "glass-slider":
+                let slider = app.sliders.firstMatch
+                XCTAssertTrue(slider.waitForExistence(timeout: 5))
+                try recordGlassInteraction(id, app: app, target: slider,
+                    description: "Native slider adjusted toward 80 percent",
+                    before: "Level: 35", after: (70...90).map { "Level: " + String($0) },
+                    state: { glassCaptureLabel("glass-slider-value", app) }) {
+                    slider.adjust(toNormalizedSliderPosition: 0.8)
+                }
+            case "glass-switch":
+                let toggle = app.switches["Glass notifications"]
+                XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+                try recordGlassInteraction(id, app: app, target: toggle,
+                    description: "Native system switch toggles notifications on",
+                    before: "Off", after: ["On"],
+                    state: { glassCaptureLabel("glass-switch-value", app) }) { toggle.tap() }
+            case "glass-menu":
+                let menu = button("Open glass menu", app)
+                try recordGlassInteraction(id, app: app, target: menu,
+                    description: "Native menu opens and Save runs",
+                    before: "Interaction count: 0", after: ["Interaction count: 1"], state: count) {
+                    menu.tap(); button("Save", app).tap()
+                }
+            default:
+                XCTFail("Unexpected Glass component " + id)
+            }
+        }
+    }
 }
