@@ -60,6 +60,21 @@ def process(pts,frames,regions,side):
                 alpha=np.sum((region-background)*vec,axis=2)/np.dot(vec,vec)
                 residual=np.sqrt(np.mean((region-(background+alpha[...,None]*vec))**2,axis=2))
                 alpha=np.where((residual<25)&(alpha>.06),np.clip(alpha,0,1),0)
+                color_class=config.get('colorClass')
+                if color_class:
+                    # Reject near-gray text and compression noise that project
+                    # onto a color vector but are not the controlled marker.
+                    red,green,blue=region[...,0],region[...,1],region[...,2]
+                    if color_class=='magenta':hue=(red-green>12)&(blue-green>12)
+                    elif color_class=='green':hue=(green-red>12)&(green-blue>12)
+                    elif color_class=='blue':hue=(blue-red>18)&(blue-green>8)
+                    else:raise ValueError(f'Unknown marker color class {color_class}')
+                    alpha=np.where(hue,alpha,0)
+                    count,labels,stats,_=cv2.connectedComponentsWithStats((alpha>.12).astype(np.uint8),8)
+                    if count>1:
+                        largest=1+int(np.argmax(stats[1:,cv2.CC_STAT_AREA]))
+                        alpha=np.where(labels==largest,alpha,0)
+                    else:alpha=np.zeros_like(alpha)
                 ys,xs=np.nonzero(alpha>.12)
                 row.update(markerCoverage=float((alpha>.12).mean()),markerMass=float(alpha.mean()),
                            opacityProxy=float(np.quantile(alpha[alpha>.12],.9)) if len(xs) else None,
