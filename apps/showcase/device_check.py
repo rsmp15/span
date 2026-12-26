@@ -71,10 +71,62 @@ def toggle(label_name,name):
             and x.get("checked")!=state),None)
     n=await_control(same_control,label_name+" at "+str(bounds)+" to change from "+state)
     shot(name+"-after");print(name, bounds, state,"=>",n.get("checked"))
-def navigate_component(component):
+def navigate_component(component,focused=False):
     tap("Navigate up")
     tap_node(scroll_to(component))
-    find("Flutter · Live native family example",60)
+    find("Flutter · Live native "+("focused" if focused else "family")+" example",60)
+def tap_variant(variant):
+    wanted="variant-"+variant
+    # Use the existing actual horizontal strip's current bounds. Reset to its start
+    # before scanning left-to-right, so different viewport widths remain testable.
+    for direction in ("right","left"):
+        for _ in range(10):
+            root=dump()
+            for node in root.iter("node"):
+                if node.get("resource-id","")==wanted:
+                    bounds=control_bounds(node)
+                    if len(bounds)==4 and bounds[2]-bounds[0]>24 and bounds[3]>bounds[1]:
+                        tap_node(node);return
+            strip=next((n for n in root.iter("node") if n.get("resource-id","")=="reference-variant-strip"),None)
+            if strip is None:
+                # Native scroll views without exposed RN testID: locate the strip by
+                # its visible variant controls and swipe at their actual centre.
+                nodes=[n for n in root.iter("node") if n.get("resource-id","").startswith("variant-")]
+                assert nodes,"Variant strip is absent"
+                w,_=screen();a,y,b,z=control_bounds(nodes[0]);left,right=int(.10*w),int(.90*w)
+            else:
+                left,y,right,z=control_bounds(strip)
+            x1,x2=(left+(right-left)//8,right-(right-left)//8)
+            if direction=="left":x1,x2=x2,x1
+            adb("shell","input","swipe",str(x1),str((y+z)//2),str(x2),str((y+z)//2),"400")
+            time.sleep(.5)
+    raise AssertionError("Could not reach usage "+variant)
+def unavailable_toggle(label_name,name):
+    def lookup(root):
+        return next((n for n in root.iter("node") if n.get("checkable")=="true" and n.get("enabled")=="false"
+            and any(matches(child,label_name) for child in n.iter("node"))),None)
+    n=await_control(lookup,label_name+" disabled");state=n.get("checked");bounds=control_bounds(n)
+    assert state in ("true","false") and len(bounds)==4,(state,bounds)
+    shot(name+"-before");tap_node(n)
+    n=await_control(lookup,label_name+" stays disabled")
+    assert control_bounds(n)==bounds and n.get("checked")==state,(state,n.attrib)
+    shot(name+"-after");print(name,bounds,"disabled and unchanged",state)
+def focused_button_examples(language):
+    counter="Pressed" if language=="flutter" else "Clicks"
+    name=language.capitalize()
+    tap("language-"+language)
+    for variant,controls,action in [
+        ("width-alignment",["Full Width Button","Start","Center","End"],"Full Width Button"),
+        ("with-icons",["Add Member","Download","Delete"],"Add Member"),
+        ("icon-only",["Attach file","Favorite","Delete"],"Favorite"),
+    ]:
+        tap_variant(variant);find(name+" · Live native focused example",60)
+        find("Reference: "+variant.replace("-"," "),30)
+        for control in controls:find(control,30)
+        find(counter+": 0",30);shot("button-"+language+"-"+variant+"-before")
+        tap(action);find(counter+": 1",30);shot("button-"+language+"-"+variant+"-after")
+        print(language,variant,"counter 0->1")
+
 adb("shell","am","force-stop","dev.span.showcase")
 adb("shell","monkey","-p","dev.span.showcase","-c","android.intent.category.LAUNCHER","1")
 find("Components",80);shot("01-home")
@@ -97,20 +149,25 @@ tap("native-mode");tap("variant-variants");find("Reference: variants",30)
 tap("reference-mode");find("Danger Soft",30);shot("10-original-rn-reference-variants")
 # Original RN variant selector remains available; switching reference does not claim native parity.
 tap("native-mode")
-navigate_component("Checkbox")
-toggle("Receive notifications","11-flutter-checkbox")
-tap("language-kotlin");find("Kotlin · Live native family example",60)
-toggle("Checkbox","12-kotlin-checkbox")
+focused_button_examples("flutter");focused_button_examples("kotlin")
+navigate_component("Checkbox",focused=True)
+toggle("Subscribe to newsletter","11-flutter-checkbox")
+tap("language-kotlin");find("Kotlin · Live native focused example",60)
+toggle("Subscribe to newsletter","12-kotlin-checkbox")
 tap("variant-states");find("Kotlin · Live native focused example",60);toggle("Default","12a-kotlin-focused-checkbox")
 tap("language-flutter");find("Flutter · Live native focused example",60);toggle("Default","12b-flutter-focused-checkbox")
-navigate_component("Switch")
-toggle("Push notifications","13-flutter-switch")
-tap("language-kotlin");find("Kotlin · Live native family example",60)
-toggle("Switch","14-kotlin-switch")
+navigate_component("Switch",focused=True)
+toggle("Enable notifications","13-flutter-switch")
+tap_variant("states");find("Flutter · Live native focused example",60)
+toggle("Email notifications","13a-flutter-focused-switch");unavailable_toggle("Push notifications","13b-flutter-disabled-switch")
+tap("language-kotlin");find("Kotlin · Live native focused example",60)
+toggle("Email notifications","14a-kotlin-focused-switch");unavailable_toggle("Push notifications","14b-kotlin-disabled-switch")
+tap_variant("default");find("Kotlin · Live native focused example",60)
+toggle("Enable notifications","14-kotlin-switch")
 navigate_component("Motion Button")
 find("Save changes",45);shot("15-flutter-motion-before");tap("Save changes");find("Saved",30);shot("16-flutter-motion-after")
 tap("language-kotlin");find("Kotlin · Live native family example",60);tap("Primary");scroll_to("Clicks: 1");shot("17-kotlin-motion-after")
 # Return to home and reopen, ensuring view lifecycle can re-create actual native engines.
 tap("Navigate up");tap("Navigate up");tap("Components");swipe(False);tap("Button")
 find("Small Button",60);scroll_to("Pressed: 0");shot("18-reopened-flutter")
-print("Actual native state changes verified: Flutter + Kotlin button counters, checkbox and switch toggles, source links and copy.")
+print("Actual native state changes verified: Flutter + Kotlin button counters, focused width/icon controls, checkbox + switch toggles and disabled states, source links and copy.")

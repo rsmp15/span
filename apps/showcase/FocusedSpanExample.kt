@@ -1,15 +1,74 @@
 package dev.span.host
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.material3.Surface
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.span.ui.*
 
-private val focusedVariants=mapOf("button" to setOf("sizes","variants","disabled-state"),"checkbox" to setOf("states"))
+private val focusedVariants=mapOf("button" to setOf("sizes","variants","disabled-state","width-alignment","with-icons","icon-only"),"checkbox" to setOf("basic-usage","states"),"switch" to setOf("default","states"))
 fun hasFocusedVariant(id:String,variant:String)=focusedVariants[id]?.contains(variant)==true
+
+/** Original compact vector icons drawn by the native Compose canvas. */
+@Composable private fun FocusIcon(kind:String, dimension:Int = 16, tint:Color = LocalContentColor.current){
+    Canvas(Modifier.size(dimension.dp)){
+        val u=size.width/24f
+        fun point(x:Float,y:Float)=Offset(x*u,y*u)
+        fun line(x:Float,y:Float,x2:Float,y2:Float)=
+            drawLine(tint,point(x,y),point(x2,y2),2*u,StrokeCap.Round)
+        fun outline(p:Path)=drawPath(p,tint,style=Stroke(width=1.8f*u,cap=StrokeCap.Round))
+        when(kind){
+            "add"->{line(12f,4f,12f,20f);line(4f,12f,20f,12f)}
+            "download"->{line(12f,3f,12f,15f);line(7f,10f,12f,15f);line(12f,15f,17f,10f)
+                val p=Path().apply{moveTo(4*u,16*u);lineTo(4*u,21*u);lineTo(20*u,21*u);lineTo(20*u,16*u)};outline(p)}
+            "delete"->{line(4f,6f,20f,6f);line(9f,3f,15f,3f);line(9f,9f,9f,18f);line(15f,9f,15f,18f)
+                val p=Path().apply{moveTo(6*u,6*u);lineTo(7*u,21*u);lineTo(17*u,21*u);lineTo(18*u,6*u)};outline(p)}
+            "attach"->{val p=Path().apply{moveTo(18*u,7*u);lineTo(10*u,15*u);cubicTo(7*u,18*u,4*u,15*u,7*u,12*u)
+                lineTo(15*u,4*u);cubicTo(20*u,-1*u,25*u,5*u,20*u,10*u)
+                lineTo(11*u,19*u);cubicTo(5*u,25*u,-1*u,18*u,4*u,13*u);lineTo(12*u,5*u)};outline(p)}
+            "favorite"->{val p=Path().apply{moveTo(12*u,21*u);cubicTo(-5*u,11*u,4*u,-2*u,12*u,6*u)
+                cubicTo(20*u,-2*u,29*u,11*u,12*u,21*u);close()};drawPath(p,tint)}
+        }
+    }
+}
+private data class FocusField(val title:String,val detail:String,val initial:Boolean,val disabled:Boolean=false)
+
+@Composable private fun FocusedFields(values:List<FocusField>,checkbox:Boolean,usage:String){
+    val fields=remember(usage){mutableStateMapOf<String,Boolean>()}
+    Surface(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp),color=SpanTheme.colors.surface){
+        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(13.dp)){
+            values.forEachIndexed{index,field->
+                if(index>0) androidx.compose.material3.HorizontalDivider(color=SpanTheme.colors.border)
+                val checked=fields[field.title]?:field.initial
+                val toggle:(Boolean)->Unit={if(!field.disabled)fields[field.title]=it}
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp),
+                    verticalAlignment=if(checkbox)Alignment.Top else Alignment.CenterVertically){
+                    if(checkbox) SpanCheckbox(checked,toggle,enabled=!field.disabled,secondary=true,label=field.title)
+                    Column(Modifier.weight(1f).alpha(if(field.disabled).5f else 1f)
+                        .clickable(enabled=!field.disabled){toggle(!checked)}){
+                        SpanLabel(field.title);SpanDescription(field.detail)
+                    }
+                    if(!checkbox) SpanSwitch(checked,toggle,enabled=!field.disabled,label=field.title)
+                }
+            }
+        }
+    }
+}
 
 /** Native Compose ports of the specified distinct reference usage examples. */
 @Composable fun FocusedSpanExample(id:String,usage:String){
@@ -30,8 +89,45 @@ fun hasFocusedVariant(id:String,variant:String)=focusedVariants[id]?.contains(va
         }
         return
     }
+    if(id=="checkbox"&&usage=="basic-usage"){
+        FocusedFields(listOf(
+            FocusField("Subscribe to newsletter","Get weekly updates about new features and tips",true),
+            FocusField("Marketing communications","Receive promotional emails and special offers",false),
+            FocusField("Accept terms and conditions","Agree to our Terms of Service and Privacy Policy",false)
+        ),checkbox=true,usage=usage)
+        return
+    }
+    if(id=="switch"){
+        val values=if(usage=="states")listOf(
+            FocusField("Email notifications","Receive notifications via email",true),
+            FocusField("Push notifications","This feature is currently unavailable",false,disabled=true)
+        )else listOf(
+            FocusField("Enable notifications","Receive push notifications about your account activity",false),
+            FocusField("Dark mode","Switch between light and dark theme",false),
+            FocusField("Auto-update","Automatically download and install updates",true)
+        )
+        FocusedFields(values,checkbox=false,usage=usage);return
+    }
     Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(16.dp)){
         when(usage){
+            "width-alignment"->{
+                SpanButton({count++},modifier=Modifier.fillMaxWidth()){Text("Full Width Button")}
+                listOf("Start" to Alignment.Start,"Center" to Alignment.CenterHorizontally,"End" to Alignment.End).forEach{(label,align)->
+                    SpanButton({count++},modifier=Modifier.align(align),variant=SpanVariant.Secondary,size=SpanSize.Small){Text(label)}
+                }
+            }
+            "with-icons"->{
+                SpanButton({count++},modifier=Modifier.fillMaxWidth()){FocusIcon("add");Text("Add Member")}
+                SpanButton({count++},modifier=Modifier.fillMaxWidth(),variant=SpanVariant.Secondary){Text("Download");FocusIcon("download")}
+                SpanButton({count++},modifier=Modifier.fillMaxWidth(),variant=SpanVariant.Danger){FocusIcon("delete",15);Text("Delete")}
+            }
+            "icon-only"->{
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
+                    SpanButton({count++},modifier=Modifier.semantics{contentDescription="Attach file"},size=SpanSize.Small,iconOnly=true){FocusIcon("attach")}
+                    SpanButton({count++},modifier=Modifier.semantics{contentDescription="Favorite"},variant=SpanVariant.Secondary,iconOnly=true){FocusIcon("favorite",18,SpanTheme.colors.danger)}
+                    SpanButton({count++},modifier=Modifier.semantics{contentDescription="Delete"},variant=SpanVariant.Danger,size=SpanSize.Large,iconOnly=true){FocusIcon("delete",18)}
+                }
+            }
             "sizes"->SpanSize.entries.forEach{size->
                 SpanButton({count++},modifier=Modifier.fillMaxWidth(),size=size){
                     Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.Center){Text(size.name+" Button")}

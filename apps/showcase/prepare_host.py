@@ -99,7 +99,12 @@ if (media_root/"manifest.json").is_file():
         destination=bundled/expected;destination.parent.mkdir(exist_ok=True);shutil.copy2(clip,destination);manifest["videos"].append(entry)
 (data/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
 head=subprocess.check_output(["git","-C",str(span),"rev-parse","HEAD"],text=True).strip()
-focused={"variants":{"button":["sizes","variants","disabled-state"],"checkbox":["states"]},"source":{}}
+focused={"variants":{"button":["sizes","variants","disabled-state","width-alignment","with-icons","icon-only"],"checkbox":["basic-usage","states"],"switch":["default","states"]},"source":{}}
+reference=json.loads((data/"reference.json").read_text())
+by_component={row["spanComponentId"]:{v["id"] for v in row["variantEntries"]} for row in reference["components"]}
+for component,variants in focused["variants"].items():
+    assert set(variants)<=by_component[component],(component,variants)
+    assert len(set(variants))==len(variants),(component,variants)
 for framework,name in [("flutter","focused_span_example.dart"),("kotlin","FocusedSpanExample.kt")]:
     focused["source"][framework]={"code":(overlay/name).read_text(),"source":f"https://github.com/rsmp15/span/blob/{head}/apps/showcase/{name}"}
 (data/"focused.json").write_text(json.dumps(focused,indent=2)+"\n")
@@ -136,5 +141,5 @@ extra=src/"app/(home)/components/span";extra.mkdir(exist_ok=True);shutil.copy2(o
 rep(src/"app/(home)/index.tsx","count: COMPONENTS.length,","count: 106,")
 shutil.copy2(span/"NOTICE",host/"SPAN-NOTICE")
 shutil.copy2(span/"packages/kotlin/LICENSE.beui-MIT",host/"SPAN-MOTION-LICENSE")
-(host/"SPAN-SOURCE-PROVENANCE.json").write_text(json.dumps({"upstream":"https://github.com/heroui-inc/heroui-native","upstreamCommit":"13a45304e1996711ab0dc15f700d24d2027a5b6a","licensedSource":"Apache-2.0","referenceScreens":38,"componentCatalogCount":106,"referenceVariantEntries":197,"replacedArtwork":assets,"replacedRemoteMedia":len(remote),"scope":"Original RN reference app. Actual Flutter/Compose family previews. Swift source or verified iOS recording. No variant-level native parity claim."},indent=2)+"\n")
+(host/"SPAN-SOURCE-PROVENANCE.json").write_text(json.dumps({"upstream":"https://github.com/heroui-inc/heroui-native","upstreamCommit":"13a45304e1996711ab0dc15f700d24d2027a5b6a","licensedSource":"Apache-2.0","referenceScreens":38,"componentCatalogCount":106,"referenceVariantEntries":197,"replacedArtwork":assets,"replacedRemoteMedia":len(remote),"focusedReferenceVariants":focused["variants"],"scope":"Original RN reference app. Actual Flutter/Compose family previews and independently ported focused usages listed above. Swift source or verified iOS recording. No complete variant-level native parity claim."},indent=2)+"\n")
 print(f"Prepared exact original Expo host: 38 references, 106 routes, {len(assets)} local illustrations, {len(remote)} replaced remote sample media")
