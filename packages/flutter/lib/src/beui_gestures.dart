@@ -528,7 +528,7 @@ class _SpanBeUiSortableStackState extends State<SpanBeUiSortableStack>{
           ),
       ],
     ),
-    Row(mainAxisAlignment:MainAxisAlignment.end,children:[
+    Wrap(alignment:WrapAlignment.end,spacing:4,runSpacing:4,children:[
       TextButton(key:widget.actionKey,onPressed:_items.length>1?()=>_move(0,_items.length-1):null,child:const Text('Move first to last')),
       TextButton(onPressed:_previous==null?null:_undo,child:const Text('Undo')),
     ]),
