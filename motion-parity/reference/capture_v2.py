@@ -34,7 +34,7 @@ def screen(path):
     path.write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']))
 def center(b):return ((b[0]+b[2])//2,(b[1]+b[3])//2)
 def support_bounds(xml):
-    labels=['motion button','motion switch','motion slider track','motion slider thumb','motion tab short','motion tab long','motion select','motion option one','motion option two']
+    labels=['motion button','motion switch','motion slider track','motion slider thumb','motion tab short','motion tab long','motion select','motion option one','motion option two','motion beui checkbox','Motion accordion probe','Motion follower','Add to cart','Add one','Remove one','Remove from cart']
     result={}
     for label in labels:
         if find_node(xml,label) is not None:
@@ -42,7 +42,7 @@ def support_bounds(xml):
             except RuntimeError:pass
     return result
 
-def capture(name,label,gesture,duration,before_states,after_states,variant,extra=None):
+def capture(name,label,gesture,duration,before_states,after_states,variant,extra=None,*,component_id=None,transition=None,fixture='motion-reference-v2',source_commit='13a45304e1996711ab0dc15f700d24d2027a5b6a'):
     before_xml,before_state=wait_state(before_states)
     b=bounds(before_xml,label);x,y=center(b); x2,y2=x,y
     density_info=adb('shell','wm','density');density=float(re.findall(r'density:\s*(\d+)',density_info)[-1])/160
@@ -85,15 +85,15 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
     (ROOT/(name+'-ffprobe.json')).write_text(json.dumps(info,indent=2))
     frames=info['frames'];stream=info['streams'][0]
     if len(frames)<3:raise RuntimeError('Insufficient raw native video samples')
-    meta={'clip':local.name,'sha256':digest(local),'componentId':name.split('-')[0],'variant':variant,
-          'theme':'light','reducedMotion':False,'gesture':gesture,'transition':name.split('-',1)[1],
+    meta={'clip':local.name,'sha256':digest(local),'componentId':component_id or name.split('-')[0],'variant':variant,
+          'theme':'light','reducedMotion':False,'gesture':gesture,'transition':transition or name.split('-',1)[1],
           'gestureDurationMs':duration,'sourceRun':os.environ['GITHUB_RUN_ID'],
           'gestureDispatchSecondsAfterHostRecordStart':dispatch,'gestureBoundsPx':b,
           'gestureStartPx':[x,y],'gestureEndPx':[x2,y2],'geometryBasis':geometry_basis,
           'sliderTrackBoundsPx':track,'relatedBoundsBeforePx':support_bounds(before_xml),
           'relatedBoundsAfterPx':support_bounds(after_xml),'widthPx':stream['width'],'heightPx':stream['height'],
           'avgFrameRate':stream['avg_frame_rate'],'rFrameRate':stream['r_frame_rate'],
-          'sourceCommit':'13a45304e1996711ab0dc15f700d24d2027a5b6a','fixture':'motion-reference-v2',
+          'sourceCommit':source_commit,'fixture':fixture,
           'platform':'android-emulator','density':density_info,'sdk':adb('shell','getprop','ro.build.version.sdk'),
           'before':before.name,'after':after.name,'beforeSha256':digest(before),'afterSha256':digest(after),
           'assertedBefore':before_state,'assertedAfter':after_state,'rawFrames':len(frames),
