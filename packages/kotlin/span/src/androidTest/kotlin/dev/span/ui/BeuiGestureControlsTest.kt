@@ -73,7 +73,10 @@ class BeuiGestureControlsTest {
                 Text(rows.joinToString(","){it.label})
             }
         }}
-        val gripY=with(compose.density){30.dp.toPx()};val moveStep=with(compose.density){18.dp.toPx()}
+        val firstRow=compose.onNodeWithContentDescription("Inspect data flow").fetchSemanticsNode().boundsInRoot
+        val heightDp=with(compose.density){firstRow.height.toDp().value}
+        org.junit.Assert.assertTrue("Actual source row including outline is 62dp; measured $heightDp",heightDp in 61.5f..62.5f)
+        val gripY=with(compose.density){31.dp.toPx()};val moveStep=with(compose.density){18.dp.toPx()}
         compose.onNodeWithTag("source-sort").performTouchInput{
             val x=width*.065f;val y=gripY
             down(Offset(x,y));advanceEventTime(450)

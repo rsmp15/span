@@ -109,11 +109,16 @@ def main():
       ('motion-swipeable-list','Inspect data flow','Delete Inspect data flow','left',500,'full-swipe-delete'),
       ('motion-sortable-stack','Inspect data flow','Reordered','down',930,'reorder'),
       ('motion-card','Press to select this surface.','Selected','tap',0,'select')]
-    records=[];errors=[]
+    records=[];errors=[];only=os.environ.get('SPAN_GESTURE_ONLY')
     for i,case in enumerate(plan):
+        if only and case[0]!=only:
+            if i+1<len(plan):
+                nav=wait_label('Next gesture demo');x,y=base.center(bounds(nav,'Next gesture demo'));base.adb('shell','input','tap',x,y)
+            continue
         try:records.append(capture(case))
         except (RuntimeError,subprocess.SubprocessError,ET.ParseError) as err:
             errors.append({'id':case[0],'error':str(err)[:300]});print('Actual source capture failed',case[0],str(err)[:300],flush=True)
+        if only:break
         if i+1<len(plan):
             xml=wait_label('Next gesture demo');x,y=base.center(bounds(xml,'Next gesture demo'));base.adb('shell','input','tap',x,y)
     (ROOT/'manifest.json').write_text(json.dumps({'fixture':'beui-gesture-reference-v1','videos':records,'missing':errors},indent=2))

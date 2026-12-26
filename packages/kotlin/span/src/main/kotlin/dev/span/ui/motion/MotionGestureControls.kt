@@ -296,18 +296,24 @@ data class MotionSortItem(val id:String,val label:String)
     modifier:Modifier=Modifier,gap:Dp=8.dp,showUndo:Boolean=true,enabled:Boolean=true,
     renderItem:@Composable RowScope.(MotionSortItem)->Unit={GestureText(it.label,14)}){
     val c=MotionTheme.colors;val no=MotionTheme.disableAnimation;val density=LocalDensity.current
-    val callback by rememberUpdatedState(onReorder)
+    val callback by rememberUpdatedState(onReorder);val scope=rememberCoroutineScope()
     val itemMap=items.associateBy{it.id};val ids=items.map{it.id}
     var working by remember{mutableStateOf(ids)};var dragging by remember{mutableStateOf<String?>(null)}
     var original by remember{mutableStateOf<List<String>?>(null)};var previous by remember{mutableStateOf<List<String>?>(null)}
     var startTop by remember{mutableFloatStateOf(0f)};var dragY by remember{mutableFloatStateOf(0f)}
-    val heights=remember{mutableStateMapOf<String,Float>()};val gapPx=with(density){gap.toPx()};val fallback=with(density){60.dp.toPx()};val rubber=with(density){24.dp.toPx()}
+    var settlingId by remember{mutableStateOf<String?>(null)};var settlingY by remember{mutableFloatStateOf(0f)};var settleJob by remember{mutableStateOf<Job?>(null)}
+    val heights=remember{mutableStateMapOf<String,Float>()};val gapPx=with(density){gap.toPx()};val fallback=with(density){62.dp.toPx()};val rubber=with(density){24.dp.toPx()}
     fun height(id:String)=heights[id]?:fallback
     fun top(order:List<String>,id:String)=order.takeWhile{it!=id}.sumOf{(height(it)+gapPx).toDouble()}.toFloat()
     fun total(order:List<String>)=if(order.isEmpty())0f else order.sumOf{(height(it)+gapPx).toDouble()}.toFloat()-gapPx
     LaunchedEffect(ids){if(dragging==null)working=ids;previous=previous?.takeIf{it.toSet()==ids.toSet()}}
     val base=LocalViewConfiguration.current;val shortHold=remember(base){object:ViewConfiguration by base{override val longPressTimeoutMillis:Long=220L}}
-    fun begin(id:String){if(!enabled||dragging!=null||id !in working)return;original=working;dragging=id;startTop=top(working,id);dragY=0f}
+    fun begin(id:String){
+        if(!enabled||dragging!=null||id !in working)return
+        val from=if(settlingId==id)settlingY else top(working,id)
+        settleJob?.cancel();settlingId=null
+        original=working;dragging=id;startTop=from;dragY=0f
+    }
     fun move(id:String,amount:Float){
         if(dragging!=id)return
         dragY=(dragY+amount).coerceIn(-startTop-rubber,total(working)-height(id)-startTop+rubber)
@@ -325,8 +331,15 @@ data class MotionSortItem(val id:String,val label:String)
     }
     fun commit(next:List<String>,before:List<String>){if(next==before)return;previous=before;callback(next.mapNotNull{itemMap[it]})}
     fun finish(id:String,save:Boolean){
-        if(dragging!=id)return;val before=original?:ids;if(save)commit(working,before)else working=before
-        dragging=null;dragY=0f;original=null
+        if(dragging!=id)return
+        val before=original?:ids;val from=startTop+dragY
+        if(save)commit(working,before)else working=before
+        val target=top(working,id)
+        settlingId=id;settlingY=from;dragging=null;dragY=0f;original=null
+        settleJob=scope.launch{
+            animate(from,target,animationSpec=if(no)snap()else tween(220,easing=MotionPhysics.easeOut)){v,_->settlingY=v}
+            settlingId=null
+        }
     }
     fun accessibleMove(id:String,target:Int):Boolean{
         if(!enabled||dragging!=null)return false
@@ -374,19 +387,19 @@ data class MotionSortItem(val id:String,val label:String)
             }){
                 working.forEachIndexed{i,id->key(id){
                     val item=itemMap[id]
-                    if(item!=null){val active=dragging==id
+                    if(item!=null){val active=dragging==id;val settling=settlingId==id
                     val animatedY by animateFloatAsState(top(working,id),if(no)snap()else tween(220,easing=MotionPhysics.easeOut),label="measured slot")
-                    val lift by animateFloatAsState(if(active&&!no)1.03f else 1f,if(no)snap()else MotionPhysics.press(),label="sortable lift")
+                    val lift by animateFloatAsState(if(active&&!no)1.03f else 1f,if(no)snap()else if(active)MotionPhysics.press()else tween(220,easing=MotionPhysics.easeOut),label="sortable lift")
                     val shape=RoundedCornerShape(16.dp)
-                    Row(Modifier.fillMaxWidth().wrapContentHeight(unbounded=true).heightIn(min=60.dp).onSizeChanged{heights[id]=it.height.toFloat()}.zIndex(if(active)2f else 0f)
-                        .offset{IntOffset(0,if(active)(startTop+dragY).roundToInt()else animatedY.roundToInt())}.scale(lift)
+                    Row(Modifier.fillMaxWidth().wrapContentHeight(unbounded=true).heightIn(min=62.dp).onSizeChanged{heights[id]=it.height.toFloat()}.zIndex(if(active||settling)2f else 0f)
+                        .offset{IntOffset(0,if(active)(startTop+dragY).roundToInt()else if(settling)settlingY.roundToInt()else animatedY.roundToInt())}.scale(lift)
                         .shadow(if(active)6.dp else 0.dp,shape).clip(shape).background(c.background).border(1.dp,if(active)c.borderStrong else c.border,shape)
                         .semantics{contentDescription=item.label;customActions=listOfNotNull(
                             if(i>0)CustomAccessibilityAction("Move up"){accessibleMove(id,i-1)}else null,
                             if(i>0)CustomAccessibilityAction("Move to top"){accessibleMove(id,0)}else null,
                             if(i<working.lastIndex)CustomAccessibilityAction("Move down"){accessibleMove(id,i+1)}else null,
                             if(i<working.lastIndex)CustomAccessibilityAction("Move to bottom"){accessibleMove(id,working.lastIndex)}else null)}
-                        .padding(start=4.dp,end=12.dp,top=8.dp,bottom=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)){
+                        .padding(start=4.dp,end=12.dp,top=9.dp,bottom=9.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)){
                         Box(Modifier.size(44.dp).semantics{contentDescription="Reorder ${item.label}"},contentAlignment=Alignment.Center){GestureGlyph("Grip",c.muted,20.dp)}
                         Row(Modifier.weight(1f),verticalAlignment=Alignment.CenterVertically,content={renderItem(item)})
                     }

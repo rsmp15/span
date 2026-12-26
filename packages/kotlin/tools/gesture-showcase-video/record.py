@@ -24,7 +24,9 @@ def state(data,cid):
         if geometric!=actual:raise RuntimeError('Actual row order disagrees with callback '+geometric)
     return actual
 def prepare(cid,data):
-    label,kind,expected,_=PLAY[cid];b=find(data,label,actionable=kind!='long-drag')
+    label,kind,expected,_=PLAY[cid]
+    # Actual observed row bounds, source grip center 26dp from leading edge.
+    b=find(data,'Inspect data flow',False) if kind=='long-drag' else find(data,label)
     density=float(re.findall(r'density:\s*(\d+)',shell('wm','density'))[-1])/160
     def action():
         if kind=='toggle-sequence':
@@ -35,18 +37,19 @@ def prepare(cid,data):
             x,y=pt(b,.18 if kind=='deck' else .92);x2,_=pt(b,.9 if kind=='deck' else .08)
             shell('input','swipe',x,y,x2,y,500)
         elif kind=='long-drag':
-            x,y=pt(b);y2=y+round(144*density)
+            _,y=pt(b);x=round(b[0]+26*density);y2=y+round(144*density)
             commands=[f'input motionevent DOWN {x} {y}','sleep 0.45']
             for step in range(1,9):commands.extend([f'input motionevent MOVE {x} {round(y+(y2-y)*step/8)}','sleep 0.06'])
             commands.append(f'input motionevent UP {x} {y2}');shell('; '.join(commands),timeout=20)
     return data,b,None,action,expected,cid,kind
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--ids',nargs='+',default=[]);a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=True);(a.output/'kotlin').mkdir(exist_ok=True)
     shell('wm','size','720x1280');shell('wm','density','200')
     for key in ('window_animation_scale','transition_animation_scale','animator_duration_scale'):shell('settings','put','global',key,'1')
     shell('settings','put','system','show_touches','1');entries=[];errors={}
-    for cid in PLAY:
+    ids=a.ids or list(PLAY)
+    for cid in ids:
         for attempt in range(3):
             try:
                 item=capture(cid,a.output,sampled=attempt>0,prepare_action=prepare,reader=state,validator=lambda actual,expected:actual==expected)
@@ -55,5 +58,5 @@ def main():
                 (a.output/'kotlin'/(cid+'.mp4')).unlink(missing_ok=True);print(cid,'rejected',repr(exc),flush=True)
                 if attempt==2:errors[cid]=repr(exc)
         (a.output/'manifest.json').write_text(json.dumps({'schemaVersion':1,'videos':entries},indent=2)+'\n')
-    (a.output/'errors.json').write_text(json.dumps(errors,indent=2));assert len(entries)==4,errors
+    (a.output/'errors.json').write_text(json.dumps(errors,indent=2));assert len(entries)==len(ids),errors
 if __name__=='__main__':main()
