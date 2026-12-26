@@ -59,7 +59,7 @@ try{
    if(clip){
      const video=page.locator('#native-preview-panel video');
      await expect(video).toBeVisible();
-     await expect(video).toHaveAttribute('src','./native-videos/'+clip.file);
+     await expect(video).toHaveAttribute('src','./native-videos/'+(clip.webm?clip.webm.file:clip.file));
    }else{
      await expect(page.locator('[data-native-video-unavailable="true"]')).toContainText('No verified '+(framework==='kotlin'?'Kotlin Compose':frameworkLabels[framework])+' recording');
      await expect(page.locator('#native-preview-panel video')).toHaveCount(0);
@@ -350,7 +350,7 @@ try{
    const player=mediaPage.locator('#native-preview-panel video');
    await expect(player).toBeVisible();
    await player.scrollIntoViewIfNeeded();
-   await expect(player).toHaveAttribute('src','./native-videos/'+clip.file);
+   await expect(player).toHaveAttribute('src','./native-videos/'+(clip.webm?clip.webm.file:clip.file));
    await expect.poll(()=>player.evaluate(video=>video.readyState),{timeout:15000}).toBeGreaterThanOrEqual(1);
    assert.equal(await player.evaluate(video=>video.muted&&video.paused&&!video.loop&&video.controls),true);
    await mediaPage.getByRole('button',{name:'Play recording',exact:true}).click();

@@ -42,6 +42,9 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   const [manualPaused,setManualPaused]=useState(false);
   const [playing,setPlaying]=useState(false);
   const [playDenied,setPlayDenied]=useState(false);
+  const [preferWebM,setPreferWebM]=useState(false);
+  const [formatKnown,setFormatKnown]=useState(false);
+  useEffect(()=>{setPreferWebM(Boolean(entry.webm&&video.current?.canPlayType('video/webm; codecs="vp9"')));setFormatKnown(true);},[entry.webm]);
   useEffect(()=>{
     const query=window.matchMedia("(prefers-reduced-motion: reduce)");
     const update=()=>{setReduced(query.matches);setPrefKnown(true);};
@@ -63,14 +66,14 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   },[]);
   useEffect(()=>{
     const media=video.current;
-    if(!media||!hasEntered||!prefKnown)return;
+    if(!media||!hasEntered||!prefKnown||!formatKnown)return;
     if(visible&&!reduced&&!manualPaused){
       void media.play().catch(()=>setPlayDenied(true));
     }else if(!visible&&!media.paused){
       programmaticPause.current=true;
       media.pause();
     }
-  },[hasEntered,prefKnown,visible,reduced,manualPaused]);
+  },[hasEntered,prefKnown,visible,reduced,manualPaused,preferWebM,formatKnown]);
   // Stop an existing automatic loop when the OS reduced-motion preference changes.
   useEffect(()=>{
     if(reduced&&video.current&&!video.current.paused){
@@ -97,7 +100,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
         ref={video}
         aria-label={playerLabel}
         aria-describedby="native-recording-interaction"
-        src={hasEntered?"./native-videos/"+entry.file:undefined}
+        src={hasEntered&&formatKnown?"./native-videos/"+(preferWebM&&entry.webm?entry.webm.file:entry.file):undefined}
         preload={hasEntered?"metadata":"none"}
         poster={hasEntered&&entry.thumbnail?"./native-videos/"+entry.thumbnail.poster.file:undefined}
         muted
@@ -105,7 +108,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
         loop={prefKnown&&!reduced}
         autoPlay={hasEntered&&visible&&prefKnown&&!reduced&&!manualPaused}
         controls
-        onError={onFailure}
+        onError={()=>{if(preferWebM){setPreferWebM(false);return;}onFailure();}}
         onPlay={()=>{setPlaying(true);setPlayDenied(false);setManualPaused(false);}}
         onPause={()=>{setPlaying(false);if(programmaticPause.current){programmaticPause.current=false;}else if(visible){setManualPaused(true);}}}
         onEnded={()=>{setPlaying(false);if(reduced)setManualPaused(true);}}
@@ -114,7 +117,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     </div>
     <div className="native-video-control-row">
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" onClick={toggle} disabled={!hasEntered}>{playing?"Pause recording":"Play recording"}</button>
-      <span className="span-setup">{formatDuration(entry.durationMs)} · Muted</span>
+      <span className="span-setup">{formatDuration(entry.durationMs)} · Muted · {preferWebM?"WebM VP9":"MP4"}</span>
     </div>
     {playDenied&&<p className="span-setup text-center" role="status">Autoplay is unavailable. Press Play recording.</p>}
     <div className="native-video-evidence">

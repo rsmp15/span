@@ -217,6 +217,63 @@
                 "pattern": "^[a-f0-9]{64}$"
               }
             }
+          },
+          "webm": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "codec",
+              "durationMs",
+              "width",
+              "height",
+              "bytes",
+              "sha256",
+              "sourceSha256",
+              "ssim"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^(flutter|swiftui|kotlin)/[a-z0-9]+(?:-[a-z0-9]+)*\\.webm$"
+              },
+              "codec": {
+                "const": "vp9"
+              },
+              "durationMs": {
+                "type": "integer",
+                "minimum": 500,
+                "maximum": 60000
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 240,
+                "maximum": 2160
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 240,
+                "maximum": 3840
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1024,
+                "maximum": 25000000
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "sourceSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "ssim": {
+                "type": "number",
+                "minimum": 0.97,
+                "maximum": 1
+              }
+            }
           }
         }
       }

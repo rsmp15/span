@@ -2,12 +2,13 @@ import verifiedPins from "./native-video-pins.json";
 export type NativeFramework = "flutter" | "swiftui" | "kotlin";
 export type NativeVideoDevice = {platform:"android"|"ios";name:string;osVersion:string;simulator:boolean};
 export type ThumbnailAsset = {file:string; width:number; height:number; bytes:number; sha256:string};
+export type NativeWebM = ThumbnailAsset & {codec:"vp9"; durationMs:number;sourceSha256:string;ssim:number};
 export type NativeThumbnail = {poster:ThumbnailAsset; animation:ThumbnailAsset; durationMs:number; sourceSha256:string};
 export type NativeVideoEntry = {
   componentId:string; framework:NativeFramework; file:string;
   sourceCommit:string; sourceRun:string; device:NativeVideoDevice;
   interaction:string; durationMs:number; width:number; height:number;
-  bytes:number; sha256:string; capturedAt?:string; theme?:"light"|"dark"; thumbnail?:NativeThumbnail;
+  bytes:number; sha256:string; capturedAt?:string; theme?:"light"|"dark"; thumbnail?:NativeThumbnail; webm?:NativeWebM;
 };
 export type NativeManifest = {schemaVersion:1;videos:NativeVideoEntry[]};
 export const nativeFrameworkLabels:Record<NativeFramework,string> = {
@@ -29,6 +30,10 @@ export function isVerifiedVideo(value:unknown,componentIds:Set<string>): value i
   if(!isText(entry.interaction,4,400)||!intIn(entry.durationMs,500,60000)||!intIn(entry.width,240,2160)||!intIn(entry.height,240,3840)||!intIn(entry.bytes,1024,25000000)||!/^[a-f0-9]{64}$/.test(entry.sha256))return false;
   if(entry.capturedAt!==undefined&&(typeof entry.capturedAt!=="string"||Number.isNaN(Date.parse(entry.capturedAt))))return false;
   if(entry.theme!==undefined&&!["light","dark"].includes(entry.theme))return false;
+  if(entry.webm!==undefined){
+    const w=entry.webm;
+    if(!w||w.file!==entry.framework+"/"+entry.componentId+".webm"||w.codec!=="vp9"||w.sourceSha256!==entry.sha256||w.width!==entry.width||w.height!==entry.height||!intIn(w.durationMs,500,60000)||Math.abs(w.durationMs-entry.durationMs)>Math.max(150,entry.durationMs*.02)||!intIn(w.bytes,1024,Math.floor(entry.bytes*.85))||!/^[a-f0-9]{64}$/.test(w.sha256)||!Number.isFinite(w.ssim)||w.ssim<.97||w.ssim>1)return false;
+  }
   if(entry.thumbnail!==undefined){
     const t=entry.thumbnail;
     const valid=(a:ThumbnailAsset,suffix:string,limit:number)=>a&&a.file===entry.framework+"/"+entry.componentId+suffix+".webp"&&intIn(a.width,64,320)&&intIn(a.height,64,560)&&intIn(a.bytes,100,limit)&&/^[a-f0-9]{64}$/.test(a.sha256);

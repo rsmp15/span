@@ -10,7 +10,7 @@ const pins=JSON.parse(await readFile(new URL("../src/native-video-pins.json",imp
 const snippets=JSON.parse(await readFile(new URL("../src/snippets.json",import.meta.url),"utf8"));
 assert.equal(manifest.schemaVersion,1);
 assert.ok(Array.isArray(manifest.videos)&&manifest.videos.length<=318);
-const seen=new Set(), seenThumbnails=new Set();
+const seen=new Set(), seenThumbnails=new Set(),seenWebM=new Set();
 import {verifyThumbnail} from './native-thumbnail-format.mjs';
 const validText=(v,min,max)=>typeof v==="string"&&v.trim().length>=min&&v.length<=max;
 const intIn=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
@@ -43,6 +43,24 @@ for(const entry of manifest.videos){
   assert.equal(video.width,width);
   assert.equal(video.height,height);
   assert.ok(Math.abs(Number(probe.format.duration)*1000-durationMs)<=Math.max(150,durationMs*.02),"Duration mismatch for "+file);
+  if(entry.webm){
+    const w=entry.webm,expected=framework+"/"+componentId+".webm";
+    assert.equal(w.file,expected);
+    assert.equal(w.codec,"vp9");
+    assert.equal(w.sourceSha256,sha256);
+    assert.ok(intIn(w.bytes,1024,Math.floor(bytes*.85))&&Number.isFinite(w.ssim)&&w.ssim>=.97&&w.ssim<=1);
+    assert.equal(w.width,width);assert.equal(w.height,height);
+    assert.ok(intIn(w.durationMs,500,60000)&&Math.abs(w.durationMs-durationMs)<=Math.max(150,durationMs*.02));
+    assert.match(w.sha256,/^[a-f0-9]{64}$/);
+    const target=new URL(expected,root),buffer=await readFile(target);
+    assert.equal(buffer.length,w.bytes);
+    assert.equal(createHash("sha256").update(buffer).digest("hex"),w.sha256);
+    const result=JSON.parse(execFileSync("ffprobe",["-v","error","-show_streams","-show_format","-of","json",fileURLToPath(target)],{encoding:"utf8"}));
+    const stream=result.streams.find(stream=>stream.codec_type==="video");
+    assert.equal(stream?.codec_name,"vp9");assert.equal(stream.width,width);assert.equal(stream.height,height);
+    assert.ok(Math.abs(Number(result.format.duration)*1000-w.durationMs)<=Math.max(150,w.durationMs*.02));
+    assert.ok(!seenWebM.has(expected));seenWebM.add(expected);
+  }
   if(entry.thumbnail){
     const t=entry.thumbnail;
     assert.equal(t.sourceSha256,sha256,"Thumbnail source hash does not match recording");
@@ -70,6 +88,7 @@ for(const entry of manifest.videos){
 for(const framework of Object.keys(pins)){
   let files=[]; try{files=await readdir(new URL(framework+"/",root));}catch(e){if(e.code!=="ENOENT")throw e;}
   for(const file of files.filter(file=>file.toLowerCase().endsWith(".mp4"))) assert.ok(seen.has(framework+"/"+file),"Unregistered video: "+framework+"/"+file);
+  for(const file of files.filter(file=>file.toLowerCase().endsWith(".webm"))) assert.ok(seenWebM.has(framework+"/"+file),"Unregistered WebM: "+framework+"/"+file);
   for(const file of files.filter(file=>file.toLowerCase().endsWith(".webp"))) assert.ok(seenThumbnails.has(framework+"/"+file),"Unregistered thumbnail: "+framework+"/"+file);
 }
-console.log("PASS: "+seen.size+" verified native video entries; "+seenThumbnails.size+" validated thumbnail assets; absent recordings remain unavailable.");
+console.log("PASS: "+seen.size+" verified native video entries; "+seenThumbnails.size+" validated thumbnail assets; "+seenWebM.size+" qualified WebM alternatives; absent recordings remain unavailable.");
