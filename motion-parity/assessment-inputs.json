@@ -1,20 +1,20 @@
 {
   "comparisons": [
     {
-      "name": "swiftui-ios-core-physical-cadence",
+      "name": "kotlin-android-popup-source",
       "reference": {
-        "artifactId": 17936989349,
-        "runId": 52004604779,
-        "workflowHead": "adfd59f4cb034ba5250f99a69c41df46091d9539",
+        "artifactId": 17936184549,
+        "runId": 52011719909,
+        "workflowHead": "b13d07c59d97f6855da553d926b616f088df8021",
         "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:bbab980789006c792ef27873a8731c8904e5d9926aa8792f9dd854824ab8879a"
+        "digest": "sha256:3ef23d69fa5d3929962fcffc2c0590666997c085f915215b503666f6e8e1392f"
       },
       "candidate": {
-        "artifactId": 17934253366,
-        "runId": 52004742948,
-        "workflowHead": "02134d21b8a9ac3187fe5aaf0bac0bccd5146696",
-        "captureSourceCommit": "02134d21b8a9ac3187fe5aaf0bac0bccd5146696",
-        "digest": "sha256:644aec64ee559bf66d4c6c1d0224843bf0f9f029efedc52972c3c5f76e7ca26d"
+        "artifactId": 17938485584,
+        "runId": 52014125091,
+        "workflowHead": "c681337f06864f2d71eb762dad03dc5f895d4d15",
+        "captureSourceCommit": "89028100d758778a82bb92db1cf066f6c714a6dc",
+        "digest": "sha256:62f9eec4c071e712b7fdb0ee6c7c12abc54801c213bbb4c617c213c71bf2e0f0"
       }
     }
   ]
