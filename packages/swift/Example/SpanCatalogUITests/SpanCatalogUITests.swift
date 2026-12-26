@@ -202,6 +202,10 @@ final class SpanCatalogUITests: XCTestCase {
     }
 
     private func keepNativeVariantScreenshot(_ label: String, app: XCUIApplication) {
+        // Accessibility selection updates at touch release, before the
+        // actual source-delayed visual entry/exit settles. Capture the final
+        // native face rather than accidentally labeling an in-flight frame.
+        Thread.sleep(forTimeInterval: 0.8)
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = label
         attachment.lifetime = .keepAlways
@@ -232,6 +236,9 @@ final class SpanCatalogUITests: XCTestCase {
             first.tap()
             XCTAssertEqual(first.value as? String, "Expanded")
             keepNativeVariantScreenshot("accordion-" + name, app: app)
+            let answer = app.staticTexts["Add items to your cart, then open checkout to pay by card or wallet. We'll email your confirmation within a few minutes."]
+            XCTAssertTrue(answer.waitForExistence(timeout: 5), name+" expanded content not presented")
+            XCTAssertTrue(answer.isHittable, name+" expanded content not visible")
             first.tap()
             XCTAssertEqual(first.value as? String, "Collapsed")
         }
