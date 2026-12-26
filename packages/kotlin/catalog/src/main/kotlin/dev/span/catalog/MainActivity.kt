@@ -37,7 +37,7 @@ class MainActivity : ComponentActivity(){
     SpanTheme(dark){
         Scaffold(containerColor=SpanTheme.colors.background,topBar={
             TopAppBar(title={SpanText(current?:"Span • Compose",size=20)},
-                navigationIcon={if(current!=null)TextButton({current=null}){Text("Back")}},
+                navigationIcon={if(current!=null)TextButton({current=null},modifier=Modifier.testTag("catalog-back")){Text("Back")}},
                 actions={TextButton({dark=!dark}){Text(if(dark)"Light" else "Dark")}})
         }){padding->
             if(current==null) LazyColumn(Modifier.testTag("catalog-list").padding(padding).fillMaxSize().padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){

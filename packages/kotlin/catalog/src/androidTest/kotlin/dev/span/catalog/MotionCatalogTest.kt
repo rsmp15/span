@@ -14,7 +14,7 @@ class MotionCatalogTest {
             compose.onNodeWithTag("catalog-list").performScrollToNode(hasTestTag("catalog-$id"))
             compose.onNode(hasText("Open example") and hasAnyAncestor(hasTestTag("catalog-$id"))).performClick()
             compose.onNodeWithTag("example-$id").assertIsDisplayed()
-            compose.onNodeWithText("Back").performClick()
+            compose.onNodeWithTag("catalog-back").performClick()
         }
     }
 }
