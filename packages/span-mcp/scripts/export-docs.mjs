@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildSnapshot, repoRoot, packageRoot, hash } from '../src/data.mjs';
+
+const pos=process.argv.indexOf('--out');
+if (pos!==-1&&!process.argv[pos+1]) throw Error('--out requires a directory');
+const out=pos===-1?path.join(repoRoot,'packages/docs-web/public'):path.resolve(process.argv[pos+1]);
+const snapshot=await buildSnapshot();
+const files=new Map();
+const docs=(name,body)=>files.set(name,Buffer.from(body.endsWith('\n')?body:body+'\n'));
+const fence=(code,language)=>{
+  const max=Math.max(2,...[...code.matchAll(/`+/g)].map(x=>x[0].length));
+  const marker='`'.repeat(max+1);
+  return marker+language+'\n'+code+(code.endsWith('\n')?'':'\n')+marker;
+};
+const base='https://github.com/rsmp15/span';
+const source=(p)=>base+'/tree/'+(snapshot.docsRevision??'main')+'/'+p;
+const esc=x=>String(x).replaceAll('|','\\|').replaceAll('\n',' ');
+const licenseFiles=[
+  ['LICENSE','LICENSE'],
+  ['NOTICE','NOTICE'],
+  ['licenses/beui-native-docs-MIT.txt','packages/docs-web/MOTION-LICENSE'],
+  ['licenses/beui-native-flutter-MIT.txt','packages/flutter/MOTION-LICENSE'],
+  ['licenses/beui-native-swiftui-MIT.txt','packages/swift/LICENSE-beui-MIT.txt'],
+  ['licenses/beui-native-kotlin-MIT.txt','packages/kotlin/LICENSE.beui-MIT'],
+  ['licenses/beui-web-MIT.txt','packages/docs-web/src/demos/motion-upstream/LICENSE']
+];
+for(const [target,p] of licenseFiles) files.set('docs/'+target,await readFile(path.join(repoRoot,p)));
+const metadata={
+  schemaVersion:1,docsRevision:snapshot.docsRevision,catalogSha256:snapshot.catalogSha256,snippetsSha256:snapshot.snippetsSha256,
+  counts:{families:106,examples:318,core:44,motion:62},upstream:snapshot.upstream,frameworks:snapshot.frameworks,
+  scope:snapshot.scope,
+  licenseDistribution:'Root Apache-2.0 and complete applicable MIT notices included. The export contains documentation and source-backed native examples only, not upstream videos, Pro material, user-supplied assets, device bezels, commercial content, or runtime library dependencies. No assertion about ownership or license of any user-provided asset.',
+  licenseFiles:licenseFiles.map(([p,sourcePath])=>({path:'/docs/'+p,sourcePath,sha256:hash(files.get('docs/'+p))})),
+  mcp:{name:'span-local-docs',version:'0.1.0',sdk:'@modelcontextprotocol/sdk@1.30.0',transport:'stdio',distribution:'/mcp/span-mcp.zip',publishedToRegistry:false,license:'Apache-2.0'}
+};
+docs('docs/manifest.json',JSON.stringify(metadata,null,2));
+const licenseNote='Licensing: see [Apache-2.0](../LICENSE), [NOTICE](../NOTICE), '+ '[beUI Native MIT](../licenses/beui-native-docs-MIT.txt). No user-supplied assets are included or relicensed.';
+const fullSections=[];
+for(const [f,meta] of Object.entries(snapshot.frameworks)){
+  const start=[
+    '# Getting started with Span '+meta.title,
+    meta.requirements,meta.install,
+    fence(meta.setupCode,f==='flutter'?'yaml':meta.language),
+    'Source: ['+meta.config+']('+source(meta.config)+').',
+    'Use '+meta.theme,
+    'The source package is not a published registry package; obtain an authorized checkout of the Span repository first.',
+    snapshot.scope,licenseNote
+  ].join('\n\n');
+  docs('docs/'+f+'/getting-started.md',start);
+  const impl=[
+    '# Span '+meta.title+' implementation',
+    'Public package: `'+meta.package+'`',
+    'Source package: ['+meta.sourceDir+']('+source(meta.sourceDir)+').',
+    'Implementation: ['+meta.implementation+']('+source(meta.implementation)+').',
+    'Theme setup: '+meta.theme,
+    'Build configuration: ['+meta.config+']('+source(meta.config)+').',
+    'Use actual example source and its verification label; never infer exhaustive API or animation parity from a rendered catalog.',
+    snapshot.scope,licenseNote
+  ].join('\n\n');
+  docs('docs/'+f+'/implementation.md',impl);
+  fullSections.push(start,impl);
+  for(const c of snapshot.components){
+    const ex=c.examples[f];
+    const md=[
+      '# '+c.title+' — '+meta.title,
+      'Component ID: `'+c.id+'` · Family: '+c.family+' · Verification: `'+ex.verification+'`',
+      '[Getting started](getting-started.md) · [Implementation](implementation.md)',
+      'The following is the exact example from the generated Span catalog, not an invented API or an assertion that every upstream variant is supported.',
+      fence(ex.code,ex.language),
+      '## Source / provenance',
+      '- Example source: '+ex.source,
+      ...(ex.implementation?['- Implementation source: '+ex.implementation]:[]),
+      '- Example SHA-256: `'+ex.sha256+'`',
+      '- Reference: '+c.upstream.repository+'/tree/'+c.upstream.commit+' ('+c.upstream.license+')',
+      '- Setup: '+meta.install,
+      snapshot.scope,licenseNote
+    ].join('\n\n');
+    docs('docs/'+f+'/'+c.id+'.md',md);
+    fullSections.push(md);
+  }
+}
+const fwLinks=Object.entries(snapshot.frameworks).map(([f,m])=>'- ['+m.title+' setup](/docs/'+f+'/getting-started.md) · [Implementation](/docs/'+f+'/implementation.md)');
+const index=['# Span developer documentation','> Native Flutter, SwiftUI and Kotlin Compose component source. 106 families, 318 source-backed examples.','## Framework setup',...fwLinks,'## Machine-readable documentation','- [All component links](/llms-components.txt)','- [All full examples](/llms-full.txt)','- [Usage patterns](/llms-patterns.txt)','- [Design tokens and principles](/DESIGN.md)','- [Manifest and attribution](/docs/manifest.json)','- [Read-only local MCP server ZIP](/mcp/span-mcp.zip)','- [Root license](/docs/LICENSE) · [NOTICE](/docs/NOTICE)',snapshot.scope].join('\n\n');
+docs('llms.txt',index);
+docs('llms-components.txt',['# Span component index','106 distinct native families. Every linked file contains its exact source-backed snippet and verification/provenance.','| Component | Family | Flutter | SwiftUI | Kotlin |','|---|---|---|---|---|',...snapshot.components.map(c=>'| '+esc(c.id)+' | '+c.family+' | '+Object.keys(snapshot.frameworks).map(f=>'['+snapshot.frameworks[f].title+'](/docs/'+f+'/'+c.id+'.md)').join(' | ')+' |'),snapshot.scope].join('\n'));
+const patterns=[
+ ['Theme and semantic color',['button','surface','chip']],
+ ['State and controlled forms',['checkbox','switch','text-field','radio-group','input-otp']],
+ ['Overlays and accessibility',['dialog','bottom-sheet','menu','popover','toast']],
+ ['Motion and local interaction',['accordion','motion-add-to-cart','motion-bouncy-accordion','motion-checkbox']]
+];
+docs('llms-patterns.txt',['# Span source-backed usage patterns','Use the native framework setup for the target app. These links are actual catalog examples, not generated hypothetical APIs.',...patterns.flatMap(([label,ids])=>['## '+label,...ids.map(id=>'- '+id+': '+Object.keys(snapshot.frameworks).map(f=>'['+snapshot.frameworks[f].title+'](/docs/'+f+'/'+id+'.md)').join(' · '))]),snapshot.scope].join('\n\n'));
+docs('DESIGN.md',[
+ '# Span design system','Independent native interpretation of the HeroUI Native semantic design language with public MIT beUI motion families. Not a claim of official upstream branding or complete animation parity.',
+ '## Semantic token sources',
+ '- Flutter: ['+'packages/flutter/lib/src/tokens.dart'+']('+source('packages/flutter/lib/src/tokens.dart')+').',
+ '- Kotlin: ['+'SpanTheme.kt'+']('+source('packages/kotlin/span/src/main/kotlin/dev/span/ui/SpanTheme.kt')+').',
+ '- SwiftUI: [SpanUI implementation]('+source('packages/swift/Sources/SpanUI')+').',
+ 'The baseline Flutter and Compose implementation uses accent #0485F7, light background #F5F5F5, dark background #060607, light foreground #18181B, dark foreground #FCFCFC. Consult each native source for its own current values, geometry and environment handling.',
+ 'Prefer platform-native state, semantic colors, accessibility labels, and supported motion settings. Respect reduced-motion preferences. Do not fabricate screenshots, API variants, frame parity or physical-device evidence from static docs.',
+ '## Themes and setup',...fwLinks,
+ '## Licensing / distribution','[Root Apache-2.0](/docs/LICENSE) · [NOTICE](/docs/NOTICE) · [Manifest and MIT notices](/docs/manifest.json). This applies to distributed source/docs as described; no user-provided device bezel or other user asset is included or assigned a license.',
+ snapshot.scope
+].join('\n\n'));
+docs('llms-full.txt',['# Span full source-backed documentation',snapshot.scope,...fullSections].join('\n\n---\n\n'));
+const bundle=new Map();
+for(const p of ['package.json','README.md','src/data.mjs','src/server.mjs'])
+  bundle.set('span-mcp/'+p,await readFile(path.join(packageRoot,p)));
+bundle.set('span-mcp/snapshot.json',Buffer.from(JSON.stringify(snapshot,null,2)+'\n'));
+for(const [p,body] of files) bundle.set('span-mcp/'+p,body);
+bundle.set('span-mcp/LICENSE',files.get('docs/LICENSE'));
+bundle.set('span-mcp/NOTICE',files.get('docs/NOTICE'));
+for(const [p] of licenseFiles.slice(2)) bundle.set('span-mcp/'+p,files.get('docs/'+p));
+
+// Deterministic ZIP store (no external process, compression dependency or
+// network; UTF-8 names, fixed DOS date, validated bounded generated filenames).
+const table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
+const crc32=b=>{let c=0xffffffff;for(const v of b)c=table[(c^v)&255]^(c>>>8);return (c^0xffffffff)>>>0;};
+function zip(entries){
+  const chunks=[],central=[];let offset=0;
+  for(const [n,b] of [...entries].sort(([a],[b])=>a.localeCompare(b))){
+    const name=Buffer.from(n),crc=crc32(b);
+    const h=Buffer.alloc(30);h.writeUInt32LE(0x04034b50);h.writeUInt16LE(20,4);h.writeUInt16LE(0x800,6);h.writeUInt16LE(33,12);h.writeUInt32LE(crc,14);h.writeUInt32LE(b.length,18);h.writeUInt32LE(b.length,22);h.writeUInt16LE(name.length,26);
+    chunks.push(h,name,b);
+    const d=Buffer.alloc(46);d.writeUInt32LE(0x02014b50);d.writeUInt16LE(20,4);d.writeUInt16LE(20,6);d.writeUInt16LE(0x800,8);d.writeUInt16LE(33,14);d.writeUInt32LE(crc,16);d.writeUInt32LE(b.length,20);d.writeUInt32LE(b.length,24);d.writeUInt16LE(name.length,28);d.writeUInt32LE(offset,42);
+    central.push(d,name);offset+=h.length+name.length+b.length;
+  }
+  const directory=Buffer.concat(central);const end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(entries.size,8);end.writeUInt16LE(entries.size,10);end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);
+  return Buffer.concat([...chunks,directory,end]);
+}
+files.set('mcp/span-mcp.zip',zip(bundle));
+for(const [rel,data] of files){
+  const target=path.join(out,rel);await mkdir(path.dirname(target),{recursive:true});await writeFile(target,data);
+}
+console.log(JSON.stringify({out,files:files.size,components:snapshot.components.length,examples:318,bundleBytes:files.get('mcp/span-mcp.zip').length,docsRevision:snapshot.docsRevision}));
