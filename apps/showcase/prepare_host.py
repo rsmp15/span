@@ -160,5 +160,12 @@ extra=src/"app/(home)/components/span";extra.mkdir(exist_ok=True);shutil.copy2(o
 rep(src/"app/(home)/index.tsx","count: COMPONENTS.length,",f"count: {len(components)},")
 shutil.copy2(span/"NOTICE",host/"SPAN-NOTICE")
 shutil.copy2(span/"packages/kotlin/LICENSE.beui-MIT",host/"SPAN-MOTION-LICENSE")
+flutter_notice_root=host/"SPAN-FLUTTER-NOTICES"
+for relative in ("packages/flutter","packages/flutter/example"):
+    source_dir=span/relative
+    destination=flutter_notice_root/("example" if relative.endswith("/example") else "package")
+    destination.mkdir(parents=True,exist_ok=True)
+    for notice in source_dir.iterdir():
+        if notice.is_file() and ("LICENSE" in notice.name.upper() or "NOTICE" in notice.name.upper()):shutil.copy2(notice,destination/notice.name)
 (host/"SPAN-SOURCE-PROVENANCE.json").write_text(json.dumps({"upstream":"https://github.com/heroui-inc/heroui-native","upstreamCommit":"13a45304e1996711ab0dc15f700d24d2027a5b6a","hostCommit":head,"sourceObjects":source_objects,"licensedSource":"Apache-2.0","referenceScreens":reference["referenceComponentCount"],"componentCatalogCount":len(components),"referenceVariantEntries":reference["referenceVariantEntryCount"],"flutterRegisteredCount":len(flutter_supported),"kotlinRegistry":"Resolved at runtime by SpanHost.getKotlinCatalog","replacedArtwork":assets,"replacedRemoteMedia":len(remote),"focusedReferenceVariants":focused["variants"],"scope":"Original RN reference app. Actual Flutter/Compose family previews and independently ported focused usages listed above. Swift source or verified iOS recording. No complete variant-level native parity claim."},indent=2)+"\n")
 print(f"Prepared exact original Expo host: {reference['referenceComponentCount']} references, {len(components)} routes, {len(assets)} local illustrations, {len(remote)} replaced remote sample media")

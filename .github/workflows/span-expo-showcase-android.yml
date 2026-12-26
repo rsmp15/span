@@ -1,7 +1,7 @@
 name: Span Expo Showcase Android
 on:
   push:
-    branches: [main, feat/expo-showcase-host, feat/expo-showcase-focused-variants]
+    branches: [main, feat/expo-showcase-host, feat/expo-showcase-focused-variants, feat/expo-showcase-expanded-native]
     paths: ['apps/showcase/**', 'catalog/showcase-reference.json', 'catalog/components.json', 'packages/flutter/**', 'packages/kotlin/**', 'packages/docs-web/src/snippets.json', '.github/workflows/span-expo-showcase-android.yml']
   workflow_dispatch:
 permissions:
@@ -49,14 +49,17 @@ jobs:
         run: |
           mkdir -p packages/flutter/example/test
           cp apps/showcase/flutter_registry_test.dart packages/flutter/example/test/span_host_registry_test.dart
+          cp apps/showcase/locks/flutter-example-058aa-verified.pubspec.lock packages/flutter/example/pubspec.lock
           cd packages/flutter/example
-          flutter pub get
-          SPAN_FLUTTER_REGISTRY="$RUNNER_TEMP/span-flutter-registry.json" flutter test test/span_host_registry_test.dart
+          echo "4f08c60af0493167cab29f084c6f5a0258d3cf64beb542fb90a1084215087634  pubspec.lock" | sha256sum -c -
+          flutter pub get --enforce-lockfile
+          echo "4f08c60af0493167cab29f084c6f5a0258d3cf64beb542fb90a1084215087634  pubspec.lock" | sha256sum -c -
+          SPAN_FLUTTER_REGISTRY="$RUNNER_TEMP/span-flutter-registry.json" flutter test --no-pub test/span_host_registry_test.dart
       - name: Assemble original app with Span overlays
         run: |
           mkdir -p "$HOST"
           git -C upstream-reference archive HEAD | tar -x -C "$HOST"
-          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python -m pip install --disable-pip-version-check Pillow==11.3.0 PyYAML==6.0.2
           python apps/showcase/prepare_host.py --host "$HOST" --span "$GITHUB_WORKSPACE" --flutter-registry "$RUNNER_TEMP/span-flutter-registry.json"
       - name: Build real Flutter release AAR from pinned module
         run: |
@@ -64,15 +67,20 @@ jobs:
           python apps/showcase/prepare_flutter.py packages/flutter_embed
           cd packages/flutter_embed
           flutter create --template=module --org dev.span --project-name flutter_embed --no-pub .
+          python "$GITHUB_WORKSPACE/apps/showcase/pin_flutter_lock.py" --mode overrides --reference "$GITHUB_WORKSPACE/apps/showcase/locks/flutter-example-058aa-verified.pubspec.lock" --module .
           flutter pub get
+          python "$GITHUB_WORKSPACE/apps/showcase/pin_flutter_lock.py" --mode verify --reference "$GITHUB_WORKSPACE/apps/showcase/locks/flutter-example-058aa-verified.pubspec.lock" --module .
           flutter build aar --no-debug --no-profile
+          python "$GITHUB_WORKSPACE/apps/showcase/pin_flutter_lock.py" --mode verify --reference "$GITHUB_WORKSPACE/apps/showcase/locks/flutter-example-058aa-verified.pubspec.lock" --module . --report "$GITHUB_WORKSPACE/showcase-output/provenance/flutter-module-lock-check.json"
       - name: Export actual embedded Flutter dependency locks and source provenance
         run: |
           mkdir -p showcase-output/provenance
           cp packages/flutter/example/pubspec.lock showcase-output/provenance/flutter-example-pubspec.lock
           cp packages/flutter_embed/pubspec.lock showcase-output/provenance/flutter-embed-pubspec.lock
+          cp packages/flutter_embed/pubspec_overrides.yaml showcase-output/provenance/flutter-embed-overrides.yaml
+          cp "$HOST/example/src/span-data/flutter-registry.json" showcase-output/provenance/flutter-native-registry.json
           cp "$HOST/SPAN-SOURCE-PROVENANCE.json" showcase-output/provenance/host-source.json
-          (cd showcase-output/provenance && sha256sum *.lock host-source.json > SHA256SUMS.txt)
+          (cd showcase-output/provenance && sha256sum *.lock *.yaml *.json > SHA256SUMS.txt)
           cat showcase-output/provenance/SHA256SUMS.txt
       - name: Install exact upstream dependencies
         run: |

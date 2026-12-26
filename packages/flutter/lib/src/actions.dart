@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'tokens.dart';
@@ -61,6 +62,7 @@ class SpanPressableFeedback extends StatefulWidget {
     this.borderRadius = const BorderRadius.all(Radius.circular(24)),
     this.scale = .985,
     this.highlightColor,
+    this.sourceHighlight = false,
     this.semanticLabel,
     this.selected,
     this.button = true,
@@ -72,6 +74,7 @@ class SpanPressableFeedback extends StatefulWidget {
   final BorderRadius borderRadius;
   final double scale;
   final Color? highlightColor;
+  final bool sourceHighlight;
   final String? semanticLabel;
   final bool? selected;
   final bool button;
@@ -81,8 +84,18 @@ class SpanPressableFeedback extends StatefulWidget {
 
 class _SpanPressableFeedbackState extends State<SpanPressableFeedback> {
   bool _pressed = false;
+  final _surfaceKey = GlobalKey();
+  double _width = 300;
+
   void _update(bool pressed) {
-    if (_pressed != pressed && mounted) setState(() => _pressed = pressed);
+    if (_pressed == pressed || !mounted) return;
+    final box = _surfaceKey.currentContext?.findRenderObject();
+    setState(() {
+      _pressed = pressed;
+      if (box is RenderBox && box.hasSize && box.size.width > 0) {
+        _width = box.size.width;
+      }
+    });
   }
 
   @override
@@ -91,18 +104,24 @@ class _SpanPressableFeedbackState extends State<SpanPressableFeedback> {
     final t = SpanTokens.of(context);
     final highlight = widget.variant == SpanFeedbackVariant.scaleHighlight;
     final ripple = widget.variant == SpanFeedbackVariant.scaleRipple;
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    final pressed = active && _pressed && !reduce;
+    final targetScale = 1 - (1 - widget.scale) * (300 / _width);
+    final highlightColor = widget.highlightColor ?? t.foreground.withValues(alpha: .08);
     return Semantics(
       button: widget.button ? true : null,
       label: widget.semanticLabel,
       enabled: active,
       selected: widget.selected,
       child: AnimatedScale(
-        scale: active && _pressed && widget.variant != SpanFeedbackVariant.none
-            ? widget.scale
+        key: const ValueKey('span-press-scale'),
+        scale: pressed && widget.variant != SpanFeedbackVariant.none
+            ? targetScale
             : 1,
-        duration: const Duration(milliseconds: 120),
-        curve: Curves.easeOut,
+        duration: reduce ? Duration.zero : const Duration(milliseconds: 300),
+        curve: const Cubic(0, 0, .58, 1),
         child: Material(
+          key: _surfaceKey,
           type: MaterialType.transparency,
           borderRadius: widget.borderRadius,
           clipBehavior: Clip.antiAlias,
@@ -110,20 +129,59 @@ class _SpanPressableFeedbackState extends State<SpanPressableFeedback> {
             borderRadius: widget.borderRadius,
             onTap: active ? widget.onPressed : null,
             onHighlightChanged: active ? _update : null,
-            highlightColor: highlight
-                ? (widget.highlightColor ?? t.foreground.withValues(alpha: .08))
+            highlightColor: highlight && !widget.sourceHighlight && !reduce
+                ? highlightColor
                 : Colors.transparent,
             splashFactory: ripple
                 ? InkRipple.splashFactory
                 : NoSplash.splashFactory,
             splashColor:
                 widget.highlightColor ?? t.foreground.withValues(alpha: .12),
-            child: widget.child,
+            child: widget.sourceHighlight && highlight
+                ? Stack(children: [
+                    Positioned.fill(child: IgnorePointer(child: AnimatedOpacity(
+                      key: const ValueKey('span-button-highlight'),
+                      opacity: pressed ? 1 : 0,
+                      duration: reduce ? Duration.zero : const Duration(milliseconds: 200),
+                      curve: Curves.easeInOutQuad,
+                      child: ColoredBox(color: highlightColor),
+                    ))),
+                    widget.child,
+                  ])
+                : widget.child,
           ),
         ),
       ),
     );
   }
+}
+
+/// Oklab mixing matches the upstream CSS hover-token interpolation.
+Color _oklabMix(Color first, Color second, double amount) {
+  double linear(double v) => v <= .04045 ? v / 12.92 : math.pow((v + .055) / 1.055, 2.4).toDouble();
+  double cube(double v) => math.pow(v, 1 / 3).toDouble();
+  List<double> lab(Color c) {
+    final r = linear(c.r), g = linear(c.g), b = linear(c.b);
+    final l = cube(.4122214708 * r + .5363325363 * g + .0514459929 * b);
+    final m = cube(.2119034982 * r + .6806995451 * g + .1073969566 * b);
+    final s = cube(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    return [.2104542553*l + .7936177850*m - .0040720468*s,
+      1.9779984951*l - 2.4285922050*m + .4505937099*s,
+      .0259040371*l + .7827717662*m - .8086757660*s];
+  }
+  final x = lab(first), y = lab(second);
+  final v = List<double>.generate(3, (i) => x[i] + (y[i] - x[i]) * amount);
+  final l0 = v[0] + .3963377774*v[1] + .2158037573*v[2];
+  final m0 = v[0] - .1055613458*v[1] - .0638541728*v[2];
+  final s0 = v[0] - .0894841775*v[1] - 1.2914855480*v[2];
+  final l = l0*l0*l0, m = m0*m0*m0, s = s0*s0*s0;
+  int srgb(double value) {
+    final v = value.clamp(0.0, 1.0).toDouble();
+    return ((v <= .0031308 ? 12.92*v : 1.055*math.pow(v, 1/2.4)-.055)*255).round().clamp(0,255).toInt();
+  }
+  return Color.fromARGB(255, srgb(4.0767416621*l - 3.3077115913*m + .2309699292*s),
+    srgb(-1.2684380046*l + 2.6097574011*m - .3413193965*s),
+    srgb(-.0041960863*l - .7034186147*m + 1.7076147010*s));
 }
 
 /// Direct Dart equivalent of the Button root/label slots. A string label is
@@ -173,6 +231,14 @@ class SpanButton extends StatelessWidget {
       ),
       _ => t.foreground,
     };
+    final neutralHover = _oklabMix(t.defaultColor, t.foreground, .04);
+    final hover = switch (variant) {
+      SpanButtonVariant.primary => _oklabMix(t.accent, t.accentForeground, .10),
+      SpanButtonVariant.secondary || SpanButtonVariant.tertiary => neutralHover,
+      SpanButtonVariant.outline || SpanButtonVariant.ghost => neutralHover.withValues(alpha: .3),
+      SpanButtonVariant.danger => _oklabMix(t.danger, t.dangerForeground, .10),
+      SpanButtonVariant.dangerSoft => t.danger.withValues(alpha: .20),
+    };
     final radius = BorderRadius.circular(_size(size, 24, 24, 32));
     final height = _size(size, 40, 48, 56);
     final isDisabled = disabled || onPressed == null;
@@ -188,6 +254,8 @@ class SpanButton extends StatelessWidget {
         onPressed: onPressed,
         variant: feedbackVariant,
         borderRadius: radius,
+        sourceHighlight: true,
+        highlightColor: hover,
         semanticLabel: semanticLabel,
         child: Ink(
           decoration: BoxDecoration(

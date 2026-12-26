@@ -1,0 +1,47 @@
+"""Actual native route/press/radio video evidence; no fabricated behavior."""
+import json,os,subprocess,time,hashlib,re,pathlib
+os.environ.setdefault('SPAN_PARITY_OUT',os.environ.get('SPAN_POPUP_OUT','popup-evidence'))
+from capture_motion_v2 import ROOT,adb,capture,wait_state,bounds,center,snapshot,screen,digest
+FIXTURE='motion-popup-source-v1'
+def simple(name,label,before,after,component,transition):
+    return capture(name,label,'tap',0,[before],[after],'default',component_id=component,
+                   transition=transition,fixture=FIXTURE,source_commit=os.environ['GITHUB_SHA'])
+def vertical(name,delta_dp,after):
+    xml,_=wait_state(['Dialog surface'])
+    b=bounds(xml,'Dialog surface');x,y=center(b)
+    density=adb('shell','wm','density')
+    scale=float(re.findall(r'density:\s*(\d+)',density)[-1])/160
+    y2=round(y+delta_dp*scale)
+    remote='/sdcard/'+name+'.mp4';local=ROOT/(name+'.mp4')
+    before=ROOT/(name+'-before.png');screen(before)
+    (ROOT/(name+'-before.xml')).write_text(xml)
+    adb('shell','rm','-f',remote)
+    rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','18000000','--time-limit','5',remote])
+    time.sleep(1.2);adb('shell','input','swipe',x,y,x,y2,350);rec.wait(timeout=15)
+    if rec.returncode:raise RuntimeError('Native drag recording failed')
+    adb('pull',remote,local)
+    afterxml,actual=wait_state([after])
+    (ROOT/(name+'-after.xml')).write_text(afterxml)
+    final=ROOT/(name+'-after.png');screen(final)
+    info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',local]))['streams'][0]
+    meta={'clip':local.name,'sha256':digest(local),'sourceCommit':os.environ['GITHUB_SHA'],
+          'sourceRun':os.environ['GITHUB_RUN_ID'],'componentId':'dialog','variant':'default',
+          'transition':name,'fixture':FIXTURE,'gesture':'vertical-drag','gestureDurationMs':350,
+          'gestureBoundsPx':b,'gestureStartPx':[x,y],'gestureEndPx':[x,y2],'widthPx':info['width'],'heightPx':info['height'],
+          'assertedBefore':'Dialog surface','assertedAfter':actual,'before':before.name,'after':final.name,
+          'captureMethod':'original native Android screenrecord'}
+    (ROOT/(name+'.json')).write_text(json.dumps(meta,indent=2));return meta
+adb('shell','cmd','uimode','night','no')
+adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
+wait_state(['Radio state: A'])
+videos=[
+    simple('radio-select','radio b','Radio state: A','Radio state: B','radio','select'),
+    simple('popover-open','Open popover','Popover state: Closed','Popover content','popover','open'),
+    simple('popover-dismiss','Close popover','Popover content','Popover state: Closed','popover','dismiss'),
+    simple('menu-open','Open menu','Menu state: Closed','Second option','menu','open'),
+    simple('menu-select','Second option','Second option','Menu state: Second','menu','select'),
+    simple('dialog-open','Open dialog','Dialog state: Closed','Dialog surface','dialog','open'),
+    vertical('dialog-short-return',20,'Dialog surface'),
+    vertical('dialog-long-dismiss',120,'Dialog state: Closed'),
+]
+(ROOT/'manifest.json').write_text(json.dumps({'fixture':FIXTURE,'videos':videos},indent=2))

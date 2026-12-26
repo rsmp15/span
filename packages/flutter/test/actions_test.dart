@@ -71,13 +71,14 @@ void main() {
         ),
       ),
     );
+    final width = tester.getSize(find.byType(SpanPressableFeedback)).width;
     final gesture = await tester.startGesture(
       tester.getCenter(find.text('Tap')),
     );
     await tester.pump(const Duration(milliseconds: 140));
     expect(
       tester.widget<AnimatedScale>(find.byType(AnimatedScale)).scale,
-      .985,
+      closeTo(1 - .015 * 300 / width, .00001),
     );
     await gesture.up();
     await tester.pumpAndSettle();

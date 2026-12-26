@@ -5,6 +5,8 @@ import 'fields_demo.dart';
 import 'controls_demo.dart';
 import 'containers_demo.dart';
 import 'overlays_demo.dart';
+import 'glass_demo.dart';
+import 'advanced_demo.dart';
 
 final componentDemos = <String, WidgetBuilder>{
   ...actionsDemos(),
@@ -12,6 +14,8 @@ final componentDemos = <String, WidgetBuilder>{
   ...controlsDemos(),
   ...containersDemos(),
   ...overlaysDemos(),
+  ...glassDemos(),
+  ...advancedDemos(),
   for (final family in spanMotionFamilies)
     'motion-$family': (_) => SpanMotionFamily(family: family),
 };
@@ -67,7 +71,7 @@ class _GalleryHomeState extends State<GalleryHome> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Component library', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: t.foreground)),
             const SizedBox(height: 4),
-            Text('${componentDemos.length} native Flutter previews · Flutter component previews', style: TextStyle(fontSize: 13, color: t.muted)),
+            Text('${componentDemos.length} native Flutter component previews', style: TextStyle(fontSize: 13, color: t.muted)),
             const SizedBox(height: 16),
             TextField(key: const ValueKey('component-search'), onChanged: (v) => setState(() => query = v),
               decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: 'Find a component',

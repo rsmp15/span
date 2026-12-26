@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:span/src/containers.dart';
@@ -236,4 +237,58 @@ void main() {
       0,
     );
   });
+  testWidgets('accordion source layout spring, critical arrow and independent content fade at 50ms', (tester) async {
+    await tester.pumpWidget(host(const SpanAccordion(items: [
+      SpanAccordionItem(value:'probe', title: Text('Probe'), content:SizedBox(height:96)),
+      SpanAccordionItem(value:'follower', title: Text('Follower'), content:Text('Second')),
+    ])));
+    final follower = find.text('Follower');
+    final initialY = tester.getTopLeft(follower).dy;
+    final layout = find.byKey(const ValueKey('span-accordion-layout/probe'));
+    final fade = find.byKey(const ValueKey('span-accordion-fade/probe'));
+    final chevron = find.byKey(const ValueKey('span-accordion-chevron/probe'));
+    await tester.tap(find.text('Probe'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds:50));
+    const dt = .05, mass = 4.0, damping = 140.0, stiffness = 1600.0;
+    final omega = math.sqrt(stiffness/mass);
+    final zeta = damping/(2*math.sqrt(stiffness*mass));
+    final w1 = omega*math.sqrt(1-zeta*zeta);
+    final expected = 1-math.exp(-zeta*omega*dt)*(math.cos(w1*dt)+zeta*omega/w1*math.sin(w1*dt));
+    expect(tester.widget<Align>(layout).heightFactor, closeTo(expected,.045));
+    expect(tester.widget<Opacity>(fade).opacity, closeTo(const Cubic(0,0,.58,1).transform(.25),.055));
+    final arrowW = math.sqrt(1000/4);
+    final arrowProgress = 1-math.exp(-arrowW*dt)*(1+arrowW*dt);
+    final transform = tester.widget<Transform>(chevron).transform;
+    expect(math.atan2(transform.storage[1],transform.storage[0]), closeTo(-math.pi*arrowProgress,.12));
+    expect(tester.getTopLeft(follower).dy-initialY, closeTo(112*expected,5.5));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(follower).dy-initialY,closeTo(112,1));
+    await tester.tap(find.text('Probe'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds:50));
+    expect(layout,findsOneWidget);
+    expect(tester.widget<Opacity>(fade).opacity,closeTo(1-const Cubic(.42,0,1,1).transform(.25),.055));
+    await tester.pumpAndSettle();
+    expect(layout,findsNothing);
+    expect(tester.getTopLeft(follower).dy,closeTo(initialY,1));
+  });
+
+  testWidgets('accordion reduced animation snaps layout and prevents disabled toggles', (tester) async {
+    await tester.pumpWidget(host(const SpanAccordion(animated:false,items:[
+      SpanAccordionItem(value:'a', title:Text('A'), content:Text('Contents')),
+      SpanAccordionItem(value:'b', title:Text('B'), content:Text('Disabled contents'),disabled:true),
+    ])));
+    final layout=find.byKey(const ValueKey('span-accordion-layout/a'));
+    await tester.tap(find.text('A'));
+    await tester.pump();
+    expect(tester.widget<Align>(layout).heightFactor,1);
+    await tester.tap(find.text('B'));
+    await tester.pump();
+    expect(find.text('Disabled contents'),findsNothing);
+    await tester.tap(find.text('A'));
+    await tester.pump();
+    expect(layout,findsNothing);
+  });
+
 }

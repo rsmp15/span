@@ -10,3 +10,21 @@ Copyright remains with the respective upstream contributors.
 The Flutter implementation adapts the upstream component designs, styling
 tokens and behavior into Dart/Flutter, with modifications and limitations.
 Span is independent and is not an official or endorsed upstream package.
+
+Liquid glass collection: uses FluidGlass 0.6.1 (Apache-2.0),
+https://github.com/TIANLI0/FluidGlass/tree/v0.6.1 and its listed Apache-2.0
+upstream projects. See FLUID-GLASS-NOTICE and FLUID-GLASS-THIRD-PARTY.md.
+Span's adapters and demo artwork are original; no Apple assets or APIs used.
+
+Additional public MIT behavioral ports: starc007/beui-native commit
+2398ef944a08417486b57e2882cb7d887a8b1c3e; see MOTION-LICENSE and MOTION.md.
+Spring math adaptations from Reanimated 4.7.1 (Software Mansion, MIT),
+REANIMATED-LICENSE-MIT. Exact FluidGlass Apache license is retained separately
+in FLUID-GLASS-LICENSE. Example file_selector 1.1.0 is BSD-3-Clause, Flutter
+Authors; see example/FILE-SELECTOR-LICENSE. Original advanced components and
+showcase artwork do not use paid or proprietary assets.
+
+The exact native CI dependency resolution includes official Flutter Authors
+material_ui 1.14.0 and cupertino_ui 1.1.8, both BSD-3-Clause. Identical exact
+upstream license retained in FLUTTER-UI-LICENSE. These are the official SDK
+design widget packages required by FluidGlass, not paid assets.

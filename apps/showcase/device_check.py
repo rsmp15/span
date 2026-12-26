@@ -267,64 +267,70 @@ def unavailable_source(language):
     assert_hidden("copy-code")
     shot("expanded-"+language+"-source-unavailable")
 
-def expanded_examples(documentation):
-    # Test only genuine documented per-language implementations. A framework
-    # not yet documented must expose a truthful source-unavailable view.
+def expanded_examples(documentation,flutter_registered,kotlin_registered):
+    # Test actual compiled runtime availability and documentation independently.
+    # A native package with no verified published snippet still runs its real,
+    # registered preview, but the source tab must honestly show unavailable.
     def supported(id,language):
         return bool(documentation[id].get("swiftui" if language=="swift" else language))
+    def actual(id,language):
+        registered=flutter_registered if language=="flutter" else kotlin_registered
+        present=id in registered
+        assert present or not supported(id,language),(id,language,"documented but absent from native registry")
+        return present
     if "glass-button" in documentation:
         open_catalog_component("Glass Button")
-        if supported("glass-button","flutter"):
+        if actual("glass-button","flutter"):
             find("Flutter · Live native family example",60)
             find("Glass status: Ready",60);tier_root=dump()
             tiers=[name for name in ("Optical glass","Translucent fallback") if any(matches(node,name) for node in tier_root.iter("node"))]
             assert len(tiers)==1,tiers
             print("Embedded Flutter actual glass tier:",tiers[0]);shot("expanded-flutter-glass-before")
             tap("Glass action");find("Glass status: Pressed",30);shot("expanded-flutter-glass-after")
-        else:unavailable_source("flutter")
-        if supported("glass-button","kotlin"):
+        if not supported("glass-button","flutter"):unavailable_source("flutter")
+        if actual("glass-button","kotlin"):
             tap("language-kotlin");find("Kotlin · Live native family example",60);find("Ready",30)
             tap("Continue");find("Pressed 1",30);shot("expanded-kotlin-glass-after")
-        else:unavailable_source("kotlin")
+        if not supported("glass-button","kotlin"):unavailable_source("kotlin")
         if not supported("glass-button","swift"):unavailable_source("swift")
     if "autocomplete" in documentation:
         open_catalog_component("Autocomplete")
-        if supported("autocomplete","flutter"):
+        if actual("autocomplete","flutter"):
             find("Flutter · Live native family example",60)
             tap("Search city");adb("shell","input","text","Bo")
             find("Boston",30);tap("Boston");find("Selected Boston",30);shot("expanded-flutter-autocomplete-after")
             if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")):adb("shell","input","keyevent","4")
-        else:unavailable_source("flutter")
-        if supported("autocomplete","kotlin"):
+        if not supported("autocomplete","flutter"):unavailable_source("flutter")
+        if actual("autocomplete","kotlin"):
             tap("language-kotlin");find("Kotlin · Live native family example",60)
             tap("Find a place");adb("shell","input","text","Te")
             find("Texas",30);tap("Texas");find("Selected: Texas",30);shot("expanded-kotlin-autocomplete-after")
             if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")) or re.search(r"m(InputShown|IsInputViewShown)=true",adb("shell","dumpsys","input_method").decode(errors="replace")):
                 adb("shell","input","keyevent","4")
-        else:unavailable_source("kotlin")
+        if not supported("autocomplete","kotlin"):unavailable_source("kotlin")
     if "motion-parallax-carousel" in documentation:
         open_catalog_component("Motion Parallax Carousel")
-        if supported("motion-parallax-carousel","flutter"):
+        if actual("motion-parallax-carousel","flutter"):
             find("Flutter · Live native family example",60)
             find("Highland",60);find("1 / 3",30);tap("Next card");find("Card 2",40);find("2 / 3",30);find("Coastline",30);shot("expanded-flutter-parallax-after")
-        else:unavailable_source("flutter")
-        if supported("motion-parallax-carousel","kotlin"):
+        if not supported("motion-parallax-carousel","flutter"):unavailable_source("flutter")
+        if actual("motion-parallax-carousel","kotlin"):
             tap("language-kotlin");find("Kotlin · Live native family example",60)
             find("Page: coast",30);tap("Next ›");find("Page: summit",40);shot("expanded-kotlin-parallax-after")
-        else:unavailable_source("kotlin")
+        if not supported("motion-parallax-carousel","kotlin"):unavailable_source("kotlin")
     if "chat-attachment" in documentation:
         open_catalog_component("Chat Attachment")
-        if supported("chat-attachment","flutter"):
+        if actual("chat-attachment","flutter"):
             find("Flutter · Live native family example",60)
             find("Add attachment",60);shot("expanded-flutter-attachment-before");select_embedded_attachment("flutter","Add attachment","1 attached")
-        else:unavailable_source("flutter")
-        if supported("chat-attachment","kotlin"):
+        if not supported("chat-attachment","flutter"):unavailable_source("flutter")
+        if actual("chat-attachment","kotlin"):
             tap("language-kotlin");find("Kotlin · Live native family example",60)
             find("Span-sample-note.txt",30);find("1 attachment(s)",30);shot("expanded-kotlin-attachment-before")
             tap("Remove");find("0 attachment(s)",30);shot("expanded-kotlin-attachment-after")
             select_embedded_attachment("kotlin","+ Attach files","1 attachment(s)")
             tap("Remove");find("0 attachment(s)",30)
-        else:unavailable_source("kotlin")
+        if not supported("chat-attachment","kotlin"):unavailable_source("kotlin")
 
 adb("shell","am","force-stop","dev.span.showcase")
 adb("shell","monkey","-p","dev.span.showcase","-c","android.intent.category.LAUNCHER","1")
@@ -373,11 +379,14 @@ tap("Navigate up");tap("Navigate up");tap("Components");swipe(False);tap("Button
 find("Small Button",60);scroll_to("Pressed: 0");shot("18-reopened-flutter")
 documentation={row["id"]:row for row in json.loads(pathlib.Path("catalog/components.json").read_text())["components"]}
 documented=set(documentation)
-expanded_examples(documentation)
 registry_log=adb("logcat","-d","-s","SpanHost:I","*:S").decode(errors="replace")
 registries=re.findall(r"Kotlin native registry: ([a-z0-9,-]+)",registry_log)
 assert registries,"Native Kotlin registry bridge did not report actual registry"
 actual=set(registries[-1].split(","))
+flutter_actual=set(json.loads((out.parent/"provenance/flutter-native-registry.json").read_text()))
+assert {"button","checkbox","switch","motion-button"}<=flutter_actual
+expanded_examples(documentation,flutter_actual,actual)
+print(f"Flutter embedded registry: {len(flutter_actual&documented)} of {len(documented)} documented families; missing {sorted(documented-flutter_actual)}")
 assert {"button","checkbox","switch","motion-button"}<=actual
 (out/"kotlin-runtime-registry.json").write_text(json.dumps({"registered":sorted(actual),"documented":sorted(documented),"registeredAndDocumented":sorted(actual&documented),"missingFromRuntime":sorted(documented-actual)},indent=2)+"\n")
 print(f"Kotlin runtime registry: {len(actual&documented)} of {len(documented)} documented families; missing {sorted(documented-actual)}")

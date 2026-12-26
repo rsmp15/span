@@ -66,6 +66,8 @@ for path in [span/"packages/kotlin/span/src/main/kotlin/dev/span/ui",span/"packa
 assets=app/"src/main/assets"
 assets.mkdir(parents=True,exist_ok=True)
 shutil.copytree(host/"span-native-media",assets/"span-native-videos",dirs_exist_ok=True)
+flutter_notices=host/"SPAN-FLUTTER-NOTICES"
+if flutter_notices.is_dir():shutil.copytree(flutter_notices,assets/"span-licenses/flutter",dirs_exist_ok=True)
 for name in ("LICENSE","SPAN-NOTICE","SPAN-MOTION-LICENSE","SPAN-SOURCE-PROVENANCE.json"):
     if (host/name).is_file():shutil.copy2(host/name,assets/name)
 print("Registered real FlutterView and ComposeView native surfaces; Kotlin source retained byte-for-byte.")
