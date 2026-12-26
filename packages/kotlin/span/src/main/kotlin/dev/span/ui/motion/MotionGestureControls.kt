@@ -307,11 +307,12 @@ data class MotionSortItem(val id:String,val label:String)
         if(dragging!=id)return
         dragY=(dragY+amount).coerceIn(-startTop-rubber,total(working)-height(id)-startTop+rubber)
         val mid=startTop+dragY+height(id)/2
-        repeat(working.size){
+        var remaining=working.size
+        while(remaining-- > 0){
             val current=working.indexOf(id);var target=current
             if(current<working.lastIndex){val next=working[current+1];if(mid>top(working,next)+height(next)/2)target=current+1}
             if(current>0){val before=working[current-1];if(mid<top(working,before)+height(before)/2)target=current-1}
-            if(target==current)return
+            if(target==current)break
             working=working.toMutableList().also{it.add(target,it.removeAt(current))}
         }
     }
@@ -330,7 +331,8 @@ data class MotionSortItem(val id:String,val label:String)
         Column(modifier.fillMaxWidth()){
             Box(Modifier.fillMaxWidth().height(listHeight)){
                 working.forEachIndexed{i,id->key(id){
-                    val item=itemMap[id]?:return@key;val active=dragging==id
+                    val item=itemMap[id]
+                    if(item!=null){val active=dragging==id
                     val animatedY by animateFloatAsState(top(working,id),if(no)snap()else tween(220,easing=MotionPhysics.easeOut),label="measured slot")
                     val lift by animateFloatAsState(if(active&&!no)1.03f else 1f,if(no)snap()else MotionPhysics.press(),label="sortable lift")
                     val shape=RoundedCornerShape(16.dp)
@@ -348,12 +350,13 @@ data class MotionSortItem(val id:String,val label:String)
                             .pointerInput(id,enabled){if(enabled)detectVerticalDragGestures(onDragStart={begin(id)},onDragEnd={finish(id,true)},onDragCancel={finish(id,false)}){change,amount->move(id,amount);change.consume()}},contentAlignment=Alignment.Center){GestureGlyph("Grip",c.muted,20.dp)}
                         Row(Modifier.weight(1f),verticalAlignment=Alignment.CenterVertically,content={renderItem(item)})
                     }
+                    }
                 }}
             }
             if(showUndo){
                 val canUndo=enabled&&previous!=null
                 Row(Modifier.padding(top=12.dp).heightIn(min=32.dp).alpha(if(canUndo)1f else .4f).clickable(enabled=canUndo,role=Role.Button){
-                    val old=previous?:return@clickable;working=old;previous=null;callback(old.mapNotNull{itemMap[it]})
+                    previous?.let{old->working=old;previous=null;callback(old.mapNotNull{itemMap[it]})}
                 }.padding(horizontal=8.dp,vertical=6.dp),horizontalArrangement=Arrangement.spacedBy(6.dp),verticalAlignment=Alignment.CenterVertically){
                     GestureGlyph("Undo reorder",c.muted,16.dp);GestureText("Undo reorder",12,color=c.muted)
                 }
