@@ -79,6 +79,10 @@ for source in sources:
                     data["captureNote"]=recording["method"]+f"; final still hold {recording.get('finalFrameHoldMs',0)} ms."
                 elif entry.get("presentation"):
                     data["captureNote"]=entry["presentation"]
+                    if entry.get("recordingBoundary"):
+                        data["captureNote"]+="; "+entry["recordingBoundary"]
+                    if "heldLastFrameMs" in entry:
+                        data["captureNote"]+=f"; final still hold {entry['heldLastFrameMs']} ms; actual captured duration {entry.get('sourceDurationMs', entry['durationMs'])} ms."
                 manifest["videos"].append(data)
                 seen.add((framework,cid))
                 print(f"Imported verified capture {path}: {len(mp4)} B, SHA256 {entry['sha256']}")
