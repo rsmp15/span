@@ -1,77 +1,20 @@
 {
   "comparisons": [
     {
-      "name": "flutter-popup-android-six-metadata-complete",
-      "clips": [
-        "radio-select",
-        "popover-open",
-        "popover-dismiss",
-        "menu-open",
-        "menu-select",
-        "dialog-open"
-      ],
+      "name": "swiftui-ios-core-physical-cadence",
       "reference": {
-        "artifactId": 17936184549,
-        "runId": 52011719909,
-        "workflowHead": "b13d07c59d97f6855da553d926b616f088df8021",
+        "artifactId": 17936989349,
+        "runId": 52004604779,
+        "workflowHead": "adfd59f4cb034ba5250f99a69c41df46091d9539",
         "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:3ef23d69fa5d3929962fcffc2c0590666997c085f915215b503666f6e8e1392f"
+        "digest": "sha256:bbab980789006c792ef27873a8731c8904e5d9926aa8792f9dd854824ab8879a"
       },
       "candidate": {
-        "artifactId": 17934821640,
-        "runId": 52005388205,
-        "workflowHead": "4b8b8fc35c15fa9afc55f9981c0dd3d0ec84146e",
-        "captureSourceCommit": "4b8b8fc35c15fa9afc55f9981c0dd3d0ec84146e",
-        "digest": "sha256:91649158a92ba8a3ef7e9161d4280e857b329a7936a665a525c809ba47b46d8e"
-      }
-    },
-    {
-      "name": "swiftui-ios-v2-partial-holds",
-      "clips": [
-        "button-press",
-        "switch-select",
-        "switch-deselect"
-      ],
-      "reference": {
-        "artifactId": 17937570042,
-        "runId": 52004617177,
-        "workflowHead": "7f8f373ec38239db794a35f2482324f10c406d0e",
-        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:a587fe37b4422e94bdda30685b9f1384a77ba20e83037c23c36e9f32573c8a23",
-        "diagnosticPartial": true,
-        "diagnosticReason": "Only first three actual native source hold cases have completed state assertions, raw clip and paired screenshots. Later actual Slider original gesture reached72, not required75; exact source run failed. Separate partial diagnostic, not green source dataset."
-      },
-      "candidate": {
-        "artifactId": 17935048876,
-        "runId": 52007002434,
-        "workflowHead": "02ceb28c7885fc8b8bd83412dd52354960808475",
-        "captureSourceCommit": "02ceb28c7885fc8b8bd83412dd52354960808475",
-        "digest": "sha256:227ce257753796d3942eb6ce1be5325e84b0d18bfd2e1bf3902bd3bbda245e18"
-      }
-    },
-    {
-      "name": "flutter-core-sync-clock-partial-android",
-      "clips": [
-        "accordion-collapse",
-        "checkbox-select",
-        "checkbox-deselect"
-      ],
-      "reference": {
-        "artifactId": 17936270810,
-        "runId": 52009485315,
-        "workflowHead": "f71df19af8ead1915cc4847e670b5df7f9714a6d",
-        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:4e1179becdee86becbf479805a96fb57183fb174cba6a123f06b4faa5b2b0d86"
-      },
-      "candidate": {
-        "artifactId": 17937466783,
-        "runId": 52012131020,
-        "workflowHead": "32259fe379156e35cdf159b1312e7e5b8a2a2c87",
-        "captureSourceCommit": "32259fe379156e35cdf159b1312e7e5b8a2a2c87",
-        "digest": "sha256:8a69ebf7dd783002c2fc5c7a7c02674e7727688a7480187b8e9a47d817f59f60",
-        "diagnosticPartial": true,
-        "requireRawSampleQualityGate": true,
-        "diagnosticReason": "Flutter exact sync software half capture verified all four actual states/clips, but accordion-expand native Winscope coded-relative clock residual102us exceeds declared100us. Compare only three completed strict per-case native clock/PTS/bracket cases; entire source run failed. No full dataset or parity certification."
+        "artifactId": 17934253366,
+        "runId": 52004742948,
+        "workflowHead": "02134d21b8a9ac3187fe5aaf0bac0bccd5146696",
+        "captureSourceCommit": "02134d21b8a9ac3187fe5aaf0bac0bccd5146696",
+        "digest": "sha256:644aec64ee559bf66d4c6c1d0224843bf0f9f029efedc52972c3c5f76e7ca26d"
       }
     }
   ]
