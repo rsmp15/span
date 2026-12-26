@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:span/span.dart';
 import 'package:span_example/catalog_snippets.dart';
 import 'package:span_example/catalog_usage.dart';
+import 'package:span_example/catalog_web.dart';
 import 'package:span_example/main.dart';
 
 void main() {
@@ -46,6 +47,26 @@ void main() {
       expect(copied, code.data);
       expect(find.text('Copied'), findsOneWidget);
     }
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('desktop docs expose searchable Flutter cards and source tabs', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home: CatalogWeb(
+      demos: componentDemos, title: componentTitle,
+    )));
+    await tester.pump();
+    expect(find.text('On this page'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('component-search')), 'button');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('nav/button')), findsOneWidget);
+    expect(find.byKey(const ValueKey('nav/accordion')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('nav/button')));
+    await tester.pump();
+    expect(find.text('Interactive Flutter browser preview. Native SwiftUI and Kotlin are separate device examples.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('language/swift')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
