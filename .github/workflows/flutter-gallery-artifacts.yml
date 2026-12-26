@@ -1,0 +1,63 @@
+name: Span Flutter gallery artifacts
+on:
+  push:
+    branches: ['codex/span-flutter-artifacts']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: span-flutter-artifacts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-apk:
+    name: Build downloadable Android debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Resolve dependencies and build debug APK
+        working-directory: packages/flutter/example
+        run: |
+          flutter pub get
+          flutter build apk --debug --no-pub
+          test -s build/app/outputs/flutter-apk/app-debug.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: span-flutter-gallery-android-debug
+          path: packages/flutter/example/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  web:
+    name: Build downloadable Flutter web gallery
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Resolve dependencies and build web release
+        working-directory: packages/flutter/example
+        run: |
+          flutter pub get
+          flutter build web --release --no-pub --base-href /
+          test -s build/web/index.html
+          test -s build/web/flutter_bootstrap.js
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: span-flutter-gallery-web
+          path: packages/flutter/example/build/web/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Document how to view
+        run: |
+          echo 'Download and unzip the span-flutter-gallery-web artifact. From the extracted directory run `python -m http.server 8000` and open http://localhost:8000 in your browser. No Flutter SDK or local compilation is required.' >> "$GITHUB_STEP_SUMMARY"
