@@ -49,3 +49,10 @@ opaque theme-appropriate backing to default cards without touching caller art
 or swipe behavior. A real settled screenshot gate verifies single visible
 front-card label ink after actual like, pass and undo. Previous real screenshots
 fail that check, not just a source-based approximation.
+
+The actual corrected opaque-card run 52011912127 passed single-label pixel
+checks. The pinned MIT swipe-deck source explicitly sets stack transformOrigin
+bottom (src/components/swipe-deck/swipe-deck.tsx, line 708). Swift now uses the
+same bottom anchor for the existing scale and 12pt depth offset, with actual
+screenshot checks for one exposed lower card after like/pass and two after undo.
+No caller art or interaction threshold is changed.

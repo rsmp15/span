@@ -28,9 +28,23 @@ def main():
         lower=sum(y>=1560 for x,y in points)
         # Actual single native front label has one line of 28pt glyphs.
         # Lower card text must not remain visible through the front surface.
+        # The pinned MIT stack uses bottom origin and 12pt depth offsets.
+        # Inspect actual exposed blue-tinted card bands below the front card.
+        def band(y_ref):
+            count=0
+            for y in range(round((y_ref-3)*h/2622),round((y_ref+4)*h/2622)):
+                for x in range(round(550*w/1206),round(655*w/1206)):
+                    start=3*(y*w+x)
+                    r,g,b=rgb[start:start+3]
+                    if b-r>45 and b-g>20 and r<220:count+=1
+            return count
+        first_band,second_band=band(2265),band(2295)
+        stack_visible=first_band>180 and (second_band>180 if state=="deck-restored" else second_band<30)
         report[state]={"darkTextPixels":len(points),"inkHeightReferencePx":hi-lo,
                        "firstInkY":lo,"lastInkY":hi,"lowerInkPixels":lower,
-                       "pass":len(points)>900 and hi-lo<=85 and lower<120}
+                       "firstStackBandTintPixels":first_band,"secondStackBandTintPixels":second_band,
+                       "nativeStackBandsVisible":stack_visible,
+                       "pass":len(points)>900 and hi-lo<=85 and lower<120 and stack_visible}
     args.report.write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))
     if not all(v["pass"] for v in report.values()):

@@ -423,7 +423,8 @@ public struct SpanMotionSwipeDeck: View {
                         card(entry.element,depth:entry.offset)
                             .overlay(alignment:.topLeading){if top && motion{badge(.right).padding(22)}}
                             .overlay(alignment:.topTrailing){if top && motion{badge(.left).padding(22)}}
-                            .scaleEffect(1-slot*SpanDeckPhysics.depthScale)
+                            // MIT source stack transformOrigin is bottom, not center.
+                            .scaleEffect(1-slot*SpanDeckPhysics.depthScale,anchor:.bottom)
                             .offset(y:slot*SpanDeckPhysics.depthOffset)
                             .offset(x:top ? drag.width+restore.width:0,y:top ? drag.height+restore.height:0)
                             .rotationEffect(.degrees(top && motion ? SpanDeckPhysics.tilt(drag.width,grabTop:grabbedTop):0))
