@@ -282,6 +282,7 @@ class SpanAccordionItem {
     this.prefix,
     this.indicator,
     this.prefixGap = 16,
+    this.semanticLabel,
     this.indicatorDamping = 140,
     this.indicatorStiffness = 1000,
     this.indicatorMass = 4,
@@ -291,6 +292,7 @@ class SpanAccordionItem {
   final bool disabled;
   final Widget? prefix;
   final Widget Function(bool expanded)? indicator;
+  final String? semanticLabel;
   final double prefixGap, indicatorDamping, indicatorStiffness, indicatorMass;
 }
 
@@ -557,6 +559,9 @@ class _SpanAccordionItemViewState extends State<_SpanAccordionItemView>
       children: [
         Semantics(
           button: true, expanded: widget.expanded, enabled: widget.enabled,
+          label: item.semanticLabel,
+          excludeSemantics: item.semanticLabel != null,
+          onTap: widget.enabled ? widget.onToggle : null,
           child: Material(
             color: Colors.transparent,
             child: InkWell(
