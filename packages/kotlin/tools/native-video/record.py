@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -24,7 +25,8 @@ PILOT = ("button", "checkbox", "switch", "accordion", "select",
          "motion-checkbox", "motion-bouncy-accordion", "motion-add-to-cart")
 PACKAGE = "dev.span.catalog"
 SCREEN = (720, 1280)
-SECONDS = 4
+SECONDS = 6
+OUTPUT_SECONDS = 4.2
 # Each intended tap targets actual accessibility text/content descriptions.
 # "drag" plans use the actual bounds of an accessible native element.
 TAPS = {
@@ -32,7 +34,7 @@ TAPS = {
     "checkbox": ("Checkbox", "Toggle checkbox", "checked"),
     "switch": ("Switch", "Toggle airplane mode", "checked"),
     "accordion": ("What is Span?", "Expand accordion", "One design system across native frameworks."),
-    "select": ("Select an option", "Open the option menu and select Standard", "Standard", "Standard"),
+    "select": ("Select an option", "Open the option menu and select Express", "Express", "Express"),
     "motion-checkbox": ("Accept terms", "Toggle checkbox", "checked"),
     "motion-bouncy-accordion": ("What is Span?", "Expand spring accordion", "A native, reusable component library."),
     "motion-add-to-cart": ("Add to cart", "Add item, morph into quantity stepper", "Remove from cart"),
@@ -185,7 +187,12 @@ def find(root, label):
             candidates.append((2, node))
     if not candidates:
         raise ValueError(f"Visible accessibility target not found: {label!r}")
-    candidates.sort(key=lambda pair: pair[0])
+    # Prefer the actual actionable semantics over duplicate visible headings
+    # (e.g. the screen title "Checkbox" also matches the checkbox name).
+    candidates.sort(key=lambda pair: (
+        0 if pair[1].attrib.get("clickable") == "true" or pair[1].attrib.get("checkable") == "true" else 1,
+        pair[0],
+    ))
     return candidates[0][1]
 
 
@@ -211,7 +218,7 @@ def text_present(root, expected):
 
 
 def checked_present(root):
-    return any(node.attrib.get("checked") == "true" for node in root.iter("node"))
+    return any(node.attrib.get("checked") == "true" and node.attrib.get("enabled") != "false" for node in root.iter("node"))
 
 
 def record(device_file, action):
@@ -221,7 +228,7 @@ def record(device_file, action):
                              "--time-limit", str(SECONDS), device_file],
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     try:
-        time.sleep(.7)
+        time.sleep(1.15)
         if proc.poll() is not None:
             raise RuntimeError("screenrecord exited before gesture: " + str(proc.communicate()))
         action()
@@ -299,12 +306,12 @@ def probe(path):
     data = json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-show_format",
                            "-of", "json", str(path)]).stdout)
     video = [s for s in data["streams"] if s["codec_type"] == "video"]
-    assert len(video) == 1 and not any(s["codec_type"] == "audio" for s in data["streams"])
+    assert len(video) == 1 and not any(s["codec_type"] == "audio" for s in data["streams"]), f"Unexpected stream layout {data['streams']}"
     stream = video[0]
     duration = round(float(data["format"]["duration"]) * 1000)
-    assert stream["codec_name"] == "h264" and stream["pix_fmt"] == "yuv420p"
+    assert stream["codec_name"] == "h264" and stream["pix_fmt"] == "yuv420p", f"Unexpected codec or pixel format {stream}"
     assert 2000 <= duration <= 5000, f"Invalid duration: {duration}"
-    assert stream["width"] == SCREEN[0] and stream["height"] == SCREEN[1]
+    assert stream["width"] == SCREEN[0] and stream["height"] == SCREEN[1], f"Unexpected size {stream['width']}×{stream['height']}"
     return duration, stream["width"], stream["height"]
 
 
@@ -318,8 +325,24 @@ def capture(component, output, strict):
         adb("pull", device_file, str(source))
         shell("rm", "-f", device_file)
         destination = output / "kotlin" / f"{component}.mp4"
+        raw_probe = json.loads(run(["ffprobe", "-v", "error", "-show_streams",
+                                    "-show_format", "-of", "json", str(source)]).stdout)
+        raw_duration = float(raw_probe["format"]["duration"])
+        raw_stream = next(v for v in raw_probe["streams"] if v["codec_type"] == "video")
+        print(f"{component}: device screenrecord {raw_duration:.3f}s {raw_stream['width']}x{raw_stream['height']}", flush=True)
+        if strict:
+            diagnostics = output / "diagnostics"
+            diagnostics.mkdir(exist_ok=True)
+            shutil.copyfile(source, diagnostics / f"{component}-device.mp4")
+        # Emulators may deliver few frames for static surfaces or timestamps
+        # longer than wall time. Normalize to a bounded 4.2s clip; held still
+        # frames come from the actual device capture, never generated.
+        speed = min(1.0, 3.8 / max(raw_duration, .01))
+        filters = (f"setpts={speed:.8f}*(PTS-STARTPTS),fps=30,"
+                   f"scale={SCREEN[0]}:{SCREEN[1]}:force_original_aspect_ratio=decrease,"
+                   f"pad={SCREEN[0]}:{SCREEN[1]}:(ow-iw)/2:(oh-ih)/2,tpad=stop_mode=clone:stop_duration=5")
         run(["ffmpeg", "-y", "-v", "error", "-i", str(source), "-an",
-             "-vf", "fps=30", "-c:v", "libx264", "-preset", "fast", "-crf", "21",
+             "-vf", filters, "-t", str(OUTPUT_SECONDS), "-c:v", "libx264", "-preset", "fast", "-crf", "21",
              "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(destination)], timeout=120)
         duration, width, height = probe(destination)
         # Decode all frames and confirm meaningful frame changes on interactive clips.
@@ -332,6 +355,8 @@ def capture(component, output, strict):
         # Record only expected semantic outcomes that were observed on the actual device.
         if expected:
             root = hierarchy()
+            if strict:
+                (output / "diagnostics" / f"{component}-after.xml").write_text(ET.tostring(root, encoding="unicode"))
             outcome = checked_present(root) if expected == "checked" else text_present(root, expected)
             if not outcome:
                 raise RuntimeError(f"Expected state {expected!r} not observed for {component}")
@@ -356,6 +381,9 @@ def capture(component, output, strict):
             "durationMs": duration, "width": width, "height": height,
             "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
             "capturedAt": datetime.now(timezone.utc).isoformat(), "theme": "light",
+            "recording": {"nativeSourceDurationMs": round(raw_duration*1000),
+                          "timelineScale": speed, "normalizedDurationMs": duration,
+                          "method": "Android screenrecord, FFmpeg timing and final-frame hold"},
         }
 
 
@@ -391,8 +419,8 @@ def main():
             entries.append(entry)
             print(f"Recorded {component}: {entry['durationMs']}ms, {entry['interaction']}", flush=True)
         except Exception as exc:
-            errors[component] = str(exc)
-            print(f"ERROR {component}: {exc}", flush=True)
+            errors[component] = repr(exc)
+            print(f"ERROR {component}: {exc!r}", flush=True)
             (args.output / "kotlin" / f"{component}.mp4").unlink(missing_ok=True)
         (args.output / "manifest.json").write_text(json.dumps({"schemaVersion": 1, "videos": entries}, indent=2)+"\n")
     if errors:
