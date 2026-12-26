@@ -1,14 +1,14 @@
 """Record four actual device gesture surfaces and observed before/after states."""
 import hashlib,json,os,pathlib,re,subprocess,time,xml.etree.ElementTree as ET
 ROOT=pathlib.Path(os.environ['SPAN_GESTURE_OUT']);ROOT.mkdir(parents=True,exist_ok=True)
-def adb(*args):return subprocess.check_output(['adb',*map(str,args)],text=True).strip()
+def adb(*args):return subprocess.check_output(['adb',*map(str,args)],text=True,timeout=25).strip()
 def snapshot():
     for _ in range(4):
         try:
             adb('shell','rm','-f','/sdcard/span-gesture.xml')
             adb('shell','uiautomator','dump','/sdcard/span-gesture.xml')
             raw=adb('shell','cat','/sdcard/span-gesture.xml');ET.fromstring(raw);return raw
-        except (ET.ParseError,subprocess.CalledProcessError):time.sleep(.5)
+        except (ET.ParseError,subprocess.CalledProcessError,subprocess.TimeoutExpired):time.sleep(.5)
     raise RuntimeError('No fresh actual native accessibility hierarchy')
 def bounds(xml,label):
     for n in ET.fromstring(xml).iter('node'):
@@ -22,7 +22,7 @@ def require(label):
             xml=snapshot()
             b=bounds(xml,label)
             if b:return xml,b
-        except (RuntimeError,ET.ParseError,subprocess.CalledProcessError):pass
+        except (RuntimeError,ET.ParseError,subprocess.CalledProcessError,subprocess.TimeoutExpired):pass
         time.sleep(.5)
     raise RuntimeError('Actual visible semantic node missing: '+label)
 def tap(label):
@@ -30,10 +30,14 @@ def tap(label):
 def screen(name):
     f=ROOT/name;f.write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']))
     return {'file':name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+def related(xml,labels):
+    return {label:b for label in labels if (b:=bounds(xml,label)) is not None}
 def capture(component,label,result,kind):
     require('Ready')
     xml,b=require(label)
     (ROOT/(component+'-before.xml')).write_text(xml)
+    related_labels=[label,'Ready',result,'Inspect data flow','Build component','Verify behavior','Drag item Inspect data flow','Drag item Build component','Drag item Verify behavior','Maya, card 1 of 5','Archive','Delete','Press to select this surface.']
+    before_bounds=related(xml,related_labels)
     before_order=None
     if kind=='down':
         expected_before=['Inspect data flow','Build component','Verify behavior']
@@ -46,6 +50,7 @@ def capture(component,label,result,kind):
         if before_order!=expected_before:raise RuntimeError('Actual initial order differs: '+str(before_order))
     before=screen(component+'-before.png')
     size=adb('shell','wm','size');w,h=map(int,re.findall(r'(\d+)x(\d+)',size)[-1])
+    density=adb('shell','wm','density');scale=float(re.findall(r'density:\s*(\d+)',density)[-1])/160
     x,y=(b[0]+b[2])//2,(b[1]+b[3])//2
     x2,y2=x,y
     if kind=='right':x=max(40,int(w*.22));x2=int(w*.9)
@@ -53,12 +58,12 @@ def capture(component,label,result,kind):
     if kind=='down':
         # Native accessibility merges the handle label into the full-width row.
         # Upstream 44dp grip leads the row with 4dp inset; center=26dp.
-        x=round(b[0]+26*w/(1080/2.625));x2=x
+        x=round(b[0]+26*scale);x2=x
         y2=y+min(460,int(h*.192))
     remote='/sdcard/'+component+'.mp4';f=ROOT/(component+'.mp4')
     adb('shell','rm','-f',remote)
     rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','6',remote])
-    time.sleep(1.2)
+    start=time.monotonic();time.sleep(1.2);dispatch=time.monotonic()-start
     if kind=='tap':adb('shell','input','tap',x,y)
     elif kind=='down':
         # Hold the actual leading grip, then move the native pointer. The
@@ -74,12 +79,13 @@ def capture(component,label,result,kind):
     rec.wait(timeout=15)
     if rec.returncode:raise RuntimeError('screenrecord failed '+component)
     adb('pull',remote,f)
-    after=screen(component+'-after.png')
     try: xml,_=require(result)
     except RuntimeError:
         (ROOT/(component+'-failed.xml')).write_text(snapshot())
         raise
     (ROOT/(component+'-after.xml')).write_text(xml)
+    after=screen(component+'-after.png');after_bounds=related(xml,related_labels)
+    actual_order=None
     if component=='motion-sortable-stack':
         expected=['Build component','Verify behavior','Inspect data flow']
         rows=[]
@@ -87,26 +93,39 @@ def capture(component,label,result,kind):
             rect=bounds(xml,'Drag item '+name)
             if not rect:raise RuntimeError('Actual reordered row absent: '+name)
             rows.append((rect[1],name))
-        if [name for _,name in sorted(rows)]!=expected:
+        actual_order=[name for _,name in sorted(rows)]
+        if actual_order!=expected:
             raise RuntimeError('Actual dragged order did not place first item last: '+str(rows))
-    meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(f)]))['streams'][0]
+    probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-show_frames','-of','json',str(f)]))
+    (ROOT/(component+'-ffprobe.json')).write_text(json.dumps(probe,indent=2));meta=probe['streams'][0]
+    if len(probe['frames'])<3:raise RuntimeError('Insufficient actual native samples '+component)
     transition={'motion-swipe-deck':'swipe-right','motion-swipeable-list':'full-swipe-delete','motion-sortable-stack':'reorder','motion-card':'select'}[component]
     nominal_ms={'right':500,'left':500,'down':930,'tap':0}[kind]
-    return {'id':component,'componentId':component,'variant':'default','fixture':'beui-gesture-reference-v1','transition':transition,
+    record={'id':component,'componentId':component,'variant':'default','fixture':'beui-gesture-reference-v1','transition':transition,
             'sourceCommit':os.environ['GITHUB_SHA'],'sourceRun':os.environ['GITHUB_RUN_ID'],
             'referenceSourceCommit':'2398ef944a08417486b57e2882cb7d887a8b1c3e',
-            'platform':'android-emulator','density':adb('shell','wm','density'),
+            'platform':'android-emulator','density':density,'sdk':adb('shell','getprop','ro.build.version.sdk'),
+            'theme':'light','reducedMotion':False,'actualAnimationScales':animation_scales,'captureProfile':'native-full',
+            'rawFrames':len(probe['frames']),'avgFrameRate':meta['avg_frame_rate'],'rFrameRate':meta['r_frame_rate'],
+            'relatedBoundsBeforePx':before_bounds,'relatedBoundsAfterPx':after_bounds,'gestureDispatchSecondsAfterHostRecordStart':dispatch,
+            'actualInitialRowOrder':before_order,'actualFinalRowOrder':actual_order,
             'gesture':kind,'gestureDurationMs':nominal_ms,'gestureDurationBasis':'Nominal ADB duration or 450ms hold + 8 scheduled 60ms moves; native delivery overhead not measured',
             'gestureMethod':'ADB motionevent actual DOWN/MOVE/UP' if kind=='down' else 'ADB input actual tap/swipe',
             'gestureBoundsPx':b,'startPx':[x,y],'endPx':[x2,y2],'gestureStartPx':[x,y],'gestureEndPx':[x2,y2],
             'assertedBefore':'Ready','assertedAfter':result,
             'assertedBeforeOrder':before_order,
             'assertedAfterOrder':expected if kind=='down' else None,
-            'video':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'widthPx':meta['width'],'heightPx':meta['height'],
+            'video':f.name,'clip':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'widthPx':meta['width'],'heightPx':meta['height'],
             'before':before,'after':after,'captureMethod':'original native Android screenrecord, no normalized frames'}
+    (ROOT/(component+'.json')).write_text(json.dumps(dict(record,before=before['file'],after=after['file'],beforeSha256=before['sha256'],afterSha256=after['sha256']),indent=2))
+    return record
 adb('shell','input','keyevent','KEYCODE_WAKEUP')
 adb('shell','wm','dismiss-keyguard')
 adb('shell','cmd','uimode','night','no')
+known='com.google.android.apps.nexuslauncher'
+if 'package:'+known in adb('shell','pm','list','packages',known).splitlines():adb('shell','am','force-stop',known)
+animation_scales={key:adb('shell','settings','get','global',key) for key in ('animator_duration_scale','transition_animation_scale','window_animation_scale')}
+if any(v!='null' and float(v)==0 for v in animation_scales.values()):raise RuntimeError('Actual demo animations disabled')
 adb('shell','am','force-stop','com.example.span_example')
 print('Actual native launch:',adb('shell','am','start','-W','-f','0x10008000','-n','com.example.span_example/.MainActivity'),flush=True)
 try:require('motion-swipe-deck')
@@ -126,6 +145,7 @@ entries=[]
 for i,case in enumerate(plan):
     require(case[0])
     entries.append(capture(*case))
+    (ROOT/'manifest.json').write_text(json.dumps(entries,indent=2))
     if i+1<len(plan):tap('Next gesture demo')
 (ROOT/'manifest.json').write_text(json.dumps(entries,indent=2))
 print('Actual recorded gesture surfaces:',len(entries))
