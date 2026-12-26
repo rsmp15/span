@@ -114,7 +114,7 @@ export function MotionDemo({id}:{id:string}){
     case "expandable-control":
       content=<ExpandableButton icon={<span aria-hidden>↗</span>} label="Share" expanded={open} onExpandedChange={v=>change(v?"Expanded":"Collapsed",()=>setOpen(v))}/>;break;
     case "file-diff":
-      content=panel(stack([<div className="motion-row"><b>Main.kt</b>{action(open?"Hide diff":"Show diff",()=>change(open?"Diff hidden":"Diff expanded",()=>setOpen(!open)))}</div>,<small>1 addition · 1 deletion</small>{open&&<pre className="motion-code"><span className="motion-danger">- old()</span>{"\n"}<span className="motion-ok">+ new()</span></pre>} ]));break;
+      content=panel(stack([<div className="motion-row"><b>Main.kt</b>{action(open?"Hide diff":"Show diff",()=>change(open?"Diff hidden":"Diff expanded",()=>setOpen(!open)))}</div>,<small>1 addition · 1 deletion</small>,open&&<pre className="motion-code"><span className="motion-danger">- old()</span>{"\n"}<span className="motion-ok">+ new()</span></pre> ]));break;
     case "follow-button":content=toggle("Follow","Following","+");break;
     case "image-generation":
       content=stack([<div className={"motion-image "+(active?"motion-landscape":"motion-loading-grid")}>{active?"Preview ready":"Generating sample"}</div>,<p>Quiet mountain landscape — local demo</p>,action(active?"Generate again":"Complete preview",()=>change(active?"Generating":"Preview complete",()=>setActive(!active)))]);break;
