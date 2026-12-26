@@ -387,5 +387,38 @@ try{
  await mobile.getByRole('button',{name:'Open menu'}).click();
  await mobile.getByRole('button',{name:'Close menu'}).waitFor();
  if(!process.env.SPAN_SKIP_THUMBNAILS) await mobile.screenshot({path:'test-output/docs-mobile.png'});
+ await mobile.close();
+ // Verify complete production-style documentation, clipboard, downloaded files and real mobile viewports.
+ for(const width of [320,390,430]){
+  const c=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,permissions:['clipboard-read','clipboard-write'],acceptDownloads:true,reducedMotion:'reduce'});
+  const p=await c.newPage();
+  const noOverflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal viewport overflow at "+width);
+  await p.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
+  await expect(p.getByText('Build once in spirit. Native by design.')).toBeVisible();await noOverflow();
+  await p.getByRole('button',{name:'Open menu'}).click();await expect(p.getByRole('button',{name:'Close menu'})).toBeVisible();
+  await p.locator('aside').getByRole('link',{name:'Flutter',exact:true}).click();await expect(p.getByRole('heading',{name:'Getting started with Flutter'})).toBeVisible();await noOverflow();
+  await p.goto('http://127.0.0.1:8766/?component=checkbox&framework=swiftui',{waitUntil:'networkidle'});
+  await expect(p.getByRole('tab',{name:'SwiftUI',exact:true})).toHaveAttribute('aria-selected','true');
+  const video=p.locator('#native-preview-panel video');await video.scrollIntoViewIfNeeded();
+  await expect(video).toBeVisible();await expect(p.locator('.native-device-bezel')).toBeVisible();
+  await expect.poll(()=>p.locator('.native-device-bezel').evaluate(img=>img.complete&&img.naturalWidth===1350)).toBe(true);
+  await noOverflow();
+  await p.getByRole('button',{name:'Copy code',exact:true}).click();
+  await expect.poll(()=>p.evaluate(()=>navigator.clipboard.readText())).toBe(data.checkbox.swift.code);
+  await p.getByRole('button',{name:'Copy prompt',exact:true}).click();
+  await expect.poll(()=>p.evaluate(()=>navigator.clipboard.readText())).toContain('SwiftUI');
+  await p.getByRole('button',{name:'More document actions'}).click();await p.getByRole('button',{name:'Copy Markdown',exact:true}).click();
+  await expect.poll(()=>p.evaluate(()=>navigator.clipboard.readText())).toContain('Span');
+  const downloaded=p.waitForEvent('download');await p.getByRole('link',{name:'Download MD',exact:true}).click();assert.match((await downloaded).suggestedFilename(),/checkbox\.md$/);
+  await p.getByRole('button',{name:'Focus component',exact:true}).click();await expect(p.locator('.native-landscape-stage')).toHaveAttribute('data-focus','true');await noOverflow();
+  if(!process.env.SPAN_SKIP_THUMBNAILS)await p.screenshot({path:'test-output/mobile-'+width+'-native-focus.png'});
+  await p.getByRole('button',{name:'Focus component',exact:true}).click();
+  await p.getByRole('tab',{name:'Kotlin',exact:true}).click();await expect(p.locator('#native-usage-panel pre')).toHaveText(data.checkbox.kotlin.code);
+  await expect(p.locator('.native-device-bezel')).toHaveCount(0);
+  await p.getByRole('button',{name:'Search catalog'}).click();await expect(p.locator('input[aria-label="Search components"]')).toBeFocused();await p.locator('input[aria-label="Search components"]').fill('button');await expect(p.locator('#nd-page a[href="?component=button"]')).toBeVisible();
+  for(const guide of ['flutter','swiftui','kotlin','implementation','mcp','licenses']){await p.goto('http://127.0.0.1:8766/?guide='+guide,{waitUntil:'domcontentloaded'});await expect(p.locator('#nd-page h1')).toBeVisible();await noOverflow();}
+  for(const file of ['LICENSE','NOTICE','THIRD_PARTY_NOTICES.txt','MOTION-LICENSE','llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','mcp/span-mcp.zip','docs/flutter/checkbox.md','docs/swiftui/checkbox.md','docs/kotlin/checkbox.md']){const response=await p.request.get('http://127.0.0.1:8766/'+file);assert.equal(response.status(),200,file);assert.ok((await response.body()).length>100,file);}
+  await c.close();console.log('PASS: real mobile '+width+'px navigation, clipboard, framework tabs, bezel, focus, search, Markdown and developer downloads.');
+ }
  console.log('PASS: 318 source references; 106 overview cards; search; native tabs; clipboard; live React example and no iframe; mobile menu.');
 }finally{await browser.close();}

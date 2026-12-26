@@ -10,6 +10,6 @@
     "export": "node scripts/export-docs.mjs",
     "test": "node --test test/*.test.mjs"
   },
-  "dependencies": {"@modelcontextprotocol/sdk": "1.30.0"},
+  "dependencies": {"@modelcontextprotocol/sdk": "1.32.0"},
   "license": "Apache-2.0"
 }
