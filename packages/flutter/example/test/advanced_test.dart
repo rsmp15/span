@@ -107,6 +107,20 @@ void main() {
 
   testWidgets('controls change real UI state and motion responds to direct gestures', verifyAdvancedInteractions);
 
+  testWidgets('swipe actions expose actual semantics only after physical reveal and hide again', (tester) async {
+    final semantics=tester.ensureSemantics();
+    await tester.pumpWidget(const MaterialApp(home:Scaffold(body:SpanAdvancedDemo(family:'motion-swipe-actions'))));
+    expect(find.bySemanticsLabel('Archive'),findsNothing);
+    await tester.drag(find.byKey(const ValueKey('swipe-actions-row')),const Offset(-140,0));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Archive'),findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Archive'));
+    await tester.pumpAndSettle();
+    expect(find.text('Archived'),findsOneWidget);
+    expect(find.bySemanticsLabel('Archive'),findsNothing);
+    semantics.dispose();
+  });
+
   testWidgets('attachment view uses caller-owned file metadata and supports removal', (tester) async {
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: SpanAdvancedDemo(
       family: 'chat-attachment',

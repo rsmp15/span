@@ -212,8 +212,12 @@ for component in ('motion-draggable-card','motion-parallax-carousel','motion-sta
         elif component in ('motion-parallax-carousel','motion-stack-carousel'):
             entry['interaction']=record_gesture(component,'Highland','Card 2','left')
         elif component=='motion-swipe-actions':
+            if locate('Archive',nodes()):raise RuntimeError('Closed native row exposed hidden Archive action')
             entry['interaction']=record_gesture(component,'Design review','Archive','left')
             tap('Archive');require('Archived');entry['action']=screenshot(component+'-archive')
+            time.sleep(.4)
+            if locate('Archive',nodes()):raise RuntimeError('Closed row still exposes hidden Archive action')
+            entry['actualHiddenActionSemanticsBeforeAndAfter']=True
         else:
             entry['interaction']=record_gesture(component,'Drag me','Right dock','right')
     except Exception as error:

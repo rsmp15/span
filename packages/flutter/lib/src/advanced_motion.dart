@@ -201,9 +201,23 @@ class SpanSwipeActions extends StatefulWidget {
 class _SpanSwipeActionsState extends State<SpanSwipeActions> {
   var _reveal = 0.0;
   var _dragging = false;
+  var _actionsReady = false;
   double get _extent => widget.actions.length * 74.0;
 
-  void _setOpen(bool value) => setState(() { _dragging = false; _reveal = value ? _extent : 0; });
+  void _setOpen(bool value) {
+    final alreadyVisible = _reveal >= _extent - .1;
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    setState(() {
+      _dragging = false;
+      _actionsReady = value && (alreadyVisible || reduce);
+      _reveal = value ? _extent : 0;
+    });
+  }
+  void _onRevealSettled() {
+    if(mounted && !_dragging && _reveal >= _extent - .1 && !_actionsReady) {
+      setState(() => _actionsReady = true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -213,7 +227,7 @@ class _SpanSwipeActionsState extends State<SpanSwipeActions> {
       borderRadius: BorderRadius.circular(18),
       child: SizedBox(height: 76, child: Stack(children: [
         PositionedDirectional(end: 0, width: _extent, top: 0, bottom: 0,
-          child: Row(children: [
+          child: ExcludeSemantics(excluding: !_actionsReady,child: IgnorePointer(ignoring: !_actionsReady,child: Row(children: [
             for (final action in widget.actions)
               Expanded(child: Material(
                 color: action.color,
@@ -226,14 +240,15 @@ class _SpanSwipeActionsState extends State<SpanSwipeActions> {
                   ]),
                 ),
               )),
-          ])),
+          ])))),
         AnimatedPositionedDirectional(
+          onEnd: _onRevealSettled,
           duration: _dragging ? Duration.zero : _duration(context, 260),
           curve: Curves.easeOutCubic,
           start: -_reveal, end: _reveal, top: 0, bottom: 0,
           child: GestureDetector(
             key: const ValueKey('swipe-actions-row'),
-            onHorizontalDragStart: (_) => setState(() => _dragging = true),
+            onHorizontalDragStart: (_) => setState(() { _dragging = true; _actionsReady = false; }),
             onHorizontalDragUpdate: (event) => setState(() {
               _reveal = (_reveal + (rtl ? event.delta.dx : -event.delta.dx)).clamp(0.0, _extent).toDouble();
             }),
