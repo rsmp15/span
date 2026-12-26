@@ -1,53 +1,44 @@
 {
   "comparisons": [
     {
-      "name": "kotlin-android-popup-source",
+      "name": "kotlin-core-prearmed-native-clock",
       "reference": {
-        "artifactId": 17936184549,
-        "runId": 52011719909,
-        "workflowHead": "b13d07c59d97f6855da553d926b616f088df8021",
+        "artifactId": 17937615313,
+        "runId": 52011900703,
+        "workflowHead": "3e4a41b632bcfe758d91c24faacd5b2b95488fb3",
         "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:3ef23d69fa5d3929962fcffc2c0590666997c085f915215b503666f6e8e1392f"
+        "digest": "sha256:170f3041e1d980a2db0356107f68c5848ad149b3a4ea9b006633ac5272681ea7"
       },
       "candidate": {
-        "artifactId": 17938485584,
-        "runId": 52014125091,
-        "workflowHead": "c681337f06864f2d71eb762dad03dc5f895d4d15",
-        "captureSourceCommit": "89028100d758778a82bb92db1cf066f6c714a6dc",
-        "digest": "sha256:62f9eec4c071e712b7fdb0ee6c7c12abc54801c213bbb4c617c213c71bf2e0f0"
-      },
-      "clips": [
-        "radio-select",
-        "popover-open",
-        "popover-dismiss",
-        "menu-open",
-        "menu-select",
-        "dialog-open",
-        "dialog-short-return",
-        "dialog-long-dismiss"
-      ]
+        "artifactId": 17938885202,
+        "runId": 52014297424,
+        "workflowHead": "943e5cb1d3c320363fd94501bf2e20a3294bcbbb",
+        "captureSourceCommit": "c34e7943c63f4df9787bb3eae95d6ccf00dbe309",
+        "digest": "sha256:fef13f1cc67c46b93b3e439dc2085ecb10fb209af51c2e5a4b68949b6dc94454"
+      }
     },
     {
-      "name": "flutter-beui-gesture-partial-source",
+      "name": "flutter-core-prearmed-partial-native-clock",
       "clips": [
-        "motion-sortable-stack",
-        "motion-card"
+        "accordion-collapse",
+        "checkbox-deselect"
       ],
       "reference": {
-        "artifactId": 17938236858,
-        "runId": 52010301514,
-        "workflowHead": "ce7f8da2506f14a26cb0532d8e497054cca3368b",
-        "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
-        "digest": "sha256:ae00e82d66cf9f08eff18c89b492e39ae34455f14bcb3689128bba9f034c326e",
-        "diagnosticPartial": true,
-        "diagnosticReason": "Source native Sortable and Card actual asserted states and original raw media completed; Deck and List actual full swipe expected endpoint not achieved; whole source run terminal failure. Separate partial diagnostic."
+        "artifactId": 17937615313,
+        "runId": 52011900703,
+        "workflowHead": "3e4a41b632bcfe758d91c24faacd5b2b95488fb3",
+        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+        "digest": "sha256:170f3041e1d980a2db0356107f68c5848ad149b3a4ea9b006633ac5272681ea7"
       },
       "candidate": {
-        "artifactId": 17936328224,
-        "runId": 52011317315,
-        "workflowHead": "dc002bf71e4eb29d480bb39e81e5e4b0e3f8953d",
-        "captureSourceCommit": "dc002bf71e4eb29d480bb39e81e5e4b0e3f8953d",
-        "digest": "sha256:0d0cbe84bb687d600f8af396ad24a2b472a524bea09b99a889c675def2171f4c"
+        "artifactId": 17937358849,
+        "runId": 52013389572,
+        "workflowHead": "b706af9a1cf7197c150918f8303938e3aca86796",
+        "captureSourceCommit": "b706af9a1cf7197c150918f8303938e3aca86796",
+        "digest": "sha256:1dcac61f91313103fa1e447cd772d432ed4f3fb1781c9428b5a970064c1a39e1",
+        "diagnosticPartial": true,
+        "requireRawSampleQualityGate": true,
+        "diagnosticReason": "All four actual native state endpoints passed but expand/select native first encoded frame after DOWN, failed declared clock bracket. Only actual accepted collapse/deselect clips; source run failed strict gate; no full dataset parity."
       }
     }
   ]
