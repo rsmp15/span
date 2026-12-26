@@ -59,7 +59,9 @@ class BeuiGestureControlsTest {
             swipe(Offset(width*.78f,height*.5f),Offset(width*.51f,height*.5f),durationMillis=500)
         }
         compose.waitForIdle()
-        compose.onNodeWithText("Archive").assertIsDisplayed().performClick()
+        compose.onNodeWithContentDescription("Build component").assert(SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.StateDescription,"Actions revealed"))
+        compose.waitUntil(5000){compose.onAllNodesWithText("Archive").fetchSemanticsNodes().isNotEmpty()}
+        compose.onNodeWithText("Archive").assertIsDisplayed().performTouchInput{click()}
         compose.onNodeWithText("Archive Build component tap").assertExists()
     }
 
@@ -79,6 +81,7 @@ class BeuiGestureControlsTest {
             up()
         }
         compose.waitForIdle()
+        compose.onRoot().printToLog("ActualMeasuredSort")
         compose.onNodeWithText("Build component,Verify behavior,Inspect data flow").assertExists()
         compose.onNodeWithText("Undo reorder").performClick()
         compose.onNodeWithText("Inspect data flow,Build component,Verify behavior").assertExists()

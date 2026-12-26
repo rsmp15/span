@@ -236,7 +236,7 @@ data class MotionSwipeRow(val id:String,val title:String,val description:String?
                         sideActions.forEachIndexed{i,a->
                             val normal=1f/sideActions.size;val weight=if(armed&&sideActions.size>1){if(i==outer).82f else .18f/(sideActions.size-1)}else normal
                             val tone=when(a.tone){MotionSwipeTone.Neutral->c.muted;MotionSwipeTone.Primary->c.primary;MotionSwipeTone.Success->c.success;MotionSwipeTone.Warning->c.warning;MotionSwipeTone.Danger->c.destructive}
-                            val isOpen=opened?.first==item.id&&!dragging&&!busy
+                            val isOpen=opened?.first==item.id&&!dragging
                             Box(Modifier.weight(weight).fillMaxHeight().background(tone)
                                 .then(if(isOpen)Modifier.clickable(enabled=a.enabled,role=Role.Button){commit(a,side,0f,false)}else Modifier.clearAndSetSemantics{}),
                                 contentAlignment=Alignment.Center){
@@ -251,7 +251,7 @@ data class MotionSwipeRow(val id:String,val title:String,val description:String?
                 val source=remember{MutableInteractionSource()};val pressed by source.collectIsPressedAsState()
                 val highlight by animateFloatAsState(if(pressed).05f else 0f,tween(if(no)0 else if(pressed)80 else 200),label="row highlight")
                 Row(Modifier.fillMaxSize().graphicsLayer{translationX=dx}.clip(shape).background(c.surface).border(1.dp,c.border,shape)
-                    .semantics{contentDescription=item.title;if(!item.enabled)disabled();customActions=(left+right).filter{it.enabled}.map{a->CustomAccessibilityAction(a.label){callback(item,a,false);true}}}
+                    .semantics{contentDescription=item.title;stateDescription=if(opened?.first==item.id)"Actions revealed"else"Closed";if(!item.enabled)disabled();customActions=(left+right).filter{it.enabled}.map{a->CustomAccessibilityAction(a.label){callback(item,a,false);true}}}
                     .clickable(enabled=item.enabled,interactionSource=source,indication=null){if(dx!=0f)close()else itemPress?.invoke(item)}
                     .pointerInput(item,fullSwipe,no){
                         if(item.enabled)detectHorizontalDragGestures(onDragStart={if(!busy){dragging=true;from=dx;tracker.resetTracking();if(opened?.first!=item.id)opened=null}},
@@ -306,15 +306,17 @@ data class MotionSortItem(val id:String,val label:String)
     fun move(id:String,amount:Float){
         if(dragging!=id)return
         dragY=(dragY+amount).coerceIn(-startTop-rubber,total(working)-height(id)-startTop+rubber)
-        val mid=startTop+dragY+height(id)/2
-        var remaining=working.size
-        while(remaining-- > 0){
-            val current=working.indexOf(id);var target=current
-            if(current<working.lastIndex){val next=working[current+1];if(mid>top(working,next)+height(next)/2)target=current+1}
-            if(current>0){val before=working[current-1];if(mid<top(working,before)+height(before)/2)target=current-1}
-            if(target==current)break
-            working=working.toMutableList().also{it.add(target,it.removeAt(current))}
+        // The pinned source compares the dragged TOP to halfway between the two insertion slots,
+        // with the dragged row removed, so boundaries never move during a reorder.
+        val y=startTop+dragY
+        val others=working.filter{it!=id}
+        var offset=0f;var target=0
+        for(other in others){
+            val step=height(other)+gapPx
+            if(y>offset+step/2f)target++
+            offset+=step
         }
+        if(target!=working.indexOf(id))working=others.toMutableList().also{it.add(target,id)}
     }
     fun commit(next:List<String>,before:List<String>){if(next==before)return;previous=before;callback(next.mapNotNull{itemMap[it]})}
     fun finish(id:String,save:Boolean){
