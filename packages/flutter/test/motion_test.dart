@@ -27,7 +27,6 @@ void main() {
   }
   testWidgets('cart has a working quantity stepper; decrement restores the pill',(tester) async {
     final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
     await tester.pumpWidget(const MaterialApp(home:Scaffold(body:SpanMotionAddToCart())));
     await tester.tap(find.text('Add to cart'));
     await tester.pumpAndSettle();
@@ -40,6 +39,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Remove from cart'));
     await tester.pumpAndSettle();
     expect(find.text('Add to cart'),findsOneWidget);
+    semantics.dispose();
   });
   testWidgets('all seventeen loader painters render and text variants complete',(tester) async {
     expect(SpanMotionLoaderVariant.values.length,17);
