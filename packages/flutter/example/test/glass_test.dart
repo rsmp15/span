@@ -127,10 +127,12 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('glass-quality')));
     await tester.pump(const Duration(milliseconds:400));
     await tester.tap(find.text('Open sheet'));
-    await tester.pump(const Duration(milliseconds:600));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds:700));
     expect(find.ancestor(of:find.byType(SpanGlassSheet),matching:find.byType(GlassQualityScope)),findsOneWidget);
     await tester.ensureVisible(find.text('Dark'));
     await tester.tap(find.text('Dark'));
+    await tester.pump();
     await tester.pumpAndSettle();
     expect(find.byType(SpanGlassSheet),findsNothing);
     expect(find.text('Dark'),findsOneWidget);
