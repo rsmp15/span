@@ -1,0 +1,84 @@
+name: Span Flutter Motion CI
+on:
+  push:
+    branches: [codex/span-motion-flutter]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: span-flutter-motion-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  widget:
+    name: Analyze and widget tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Library analysis and tests
+        working-directory: packages/flutter
+        run: |
+          flutter pub get
+          flutter analyze lib test --no-fatal-infos
+          flutter test --reporter expanded
+      - name: Gallery analysis and tests
+        working-directory: packages/flutter/example
+        run: |
+          flutter pub get
+          flutter analyze lib test integration_test --no-fatal-infos
+          flutter test --reporter expanded
+  android:
+    name: Android emulator - individual component tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Enable KVM group access
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Resolve gallery dependencies
+        working-directory: packages/flutter/example
+        run: flutter pub get
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: cd packages/flutter/example && flutter test integration_test/gallery_test.dart -d emulator-5554 --reporter expanded
+  ios:
+    name: iOS simulator - individual component tests
+    runs-on: macos-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Boot an available iPhone simulator
+        shell: bash
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin); devices=[d for k,v in data["devices"].items() if "iOS" in k for d in v if d.get("isAvailable") and d["name"].startswith("iPhone")]; assert devices, "No available iPhone simulator"; print(devices[-1]["udid"])')
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
+      - name: Run component gallery on iOS
+        working-directory: packages/flutter/example
+        run: |
+          flutter pub get
+          flutter test integration_test/gallery_test.dart -d "$SIMULATOR_UDID" --reporter expanded

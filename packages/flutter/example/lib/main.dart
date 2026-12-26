@@ -12,6 +12,8 @@ final componentDemos = <String, WidgetBuilder>{
   ...controlsDemos(),
   ...containersDemos(),
   ...overlaysDemos(),
+  for (final family in spanMotionFamilies)
+    'motion-$family': (_) => SpanMotionFamily(family: family),
 };
 
 String componentTitle(String name) => name.split('-').map((word) =>

@@ -6,3 +6,4 @@ export 'src/fields.dart';
 export 'src/controls.dart';
 export 'src/containers.dart';
 export 'src/overlays.dart';
+export 'src/motion.dart';
