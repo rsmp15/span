@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
 import 'tokens.dart';
+import 'popup_motion.dart';
 
 /// Flutter overlay components adapted from upstream commit 13a45304; see NOTICE.
 enum SpanStatus { normal, accent, success, warning, danger }
@@ -236,55 +236,23 @@ class SpanDialog {
     required WidgetBuilder builder,
     bool dismissible = true,
     bool blur = false,
-  }) {
-    final navigator = Navigator.of(context, rootNavigator: true);
-    return showGeneralDialog<T>(
-      context: context,
-      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-      barrierDismissible: dismissible,
-      barrierColor: blur
-          ? Colors.transparent
-          : Colors.black.withValues(alpha: .2),
-      transitionDuration: const Duration(milliseconds: 200),
-      pageBuilder: (ctx, _, _) => Stack(
-        children: [
-          if (blur)
-            Positioned.fill(
-              child: GestureDetector(
-                onTap: dismissible ? () => navigator.pop() : null,
-                child: BackdropFilter(
-                  filter: ui.ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-                  child: ColoredBox(color: Colors.black.withValues(alpha: .1)),
-                ),
-              ),
-            ),
-          SafeArea(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Material(
-                  type: MaterialType.transparency,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 420),
-                    child: _Panel(
-                      child: SingleChildScrollView(child: builder(ctx)),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+    bool swipeable = true,
+  }) => showSpanPopupRoute<T>(
+    context, dismissible: dismissible,
+    pageBuilder: (ctx, animation, secondary) => SpanDialogMotion(
+      animation: animation, dismissible: dismissible, swipeable: swipeable, blur: blur,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Material(
+          type: MaterialType.transparency,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: _Panel(child: SingleChildScrollView(child: builder(ctx))),
           ),
-        ],
-      ),
-      transitionBuilder: (_, animation, _, child) => FadeTransition(
-        opacity: animation,
-        child: ScaleTransition(
-          scale: Tween(begin: .97, end: 1.0).animate(animation),
-          child: child,
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// Menu item with optional icon, description, dangerous and disabled states.
@@ -416,19 +384,22 @@ class SpanPopover {
               : origin.dy + size.height + 8);
     x = x.clamp(12.0, viewport.width - w - 12).toDouble();
     y = y.clamp(safe.top + 8, viewport.height - safe.bottom - h - 8).toDouble();
-    return showGeneralDialog<T>(
-      context: anchor,
-      barrierLabel: MaterialLocalizations.of(anchor).modalBarrierDismissLabel,
-      barrierColor: Colors.transparent,
-      barrierDismissible: true,
-      transitionDuration: const Duration(milliseconds: 160),
-      pageBuilder: (ctx, _, _) => Stack(
+    final toward = switch(actual) {
+      SpanPlacement.top => const Offset(0, 8),
+      SpanPlacement.bottom => const Offset(0, -8),
+      SpanPlacement.left => const Offset(8, 0),
+      SpanPlacement.right => const Offset(-8, 0),
+    };
+    return showSpanPopupRoute<T>(
+      anchor,
+      pageBuilder: (ctx, animation, secondary) => Stack(
         children: [
           Positioned(
             left: x,
             top: y,
             width: w,
-            child: Material(
+            child: SpanPopupMotion(animation: animation, towardTrigger: toward,
+              child: Material(
               type: MaterialType.transparency,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -457,12 +428,10 @@ class SpanPopover {
                     ),
                 ],
               ),
-            ),
+            )),
           ),
         ],
       ),
-      transitionBuilder: (_, a, _, child) =>
-          FadeTransition(opacity: a, child: child),
     );
   }
 }
@@ -526,11 +495,9 @@ class SpanMenu {
                   ),
                 ),
               ],
-              InkWell(
-                borderRadius: BorderRadius.circular(16),
-                onTap: items[i].enabled
-                    ? () => Navigator.of(ctx).pop(items[i].value)
-                    : null,
+              SpanMenuPress(
+                pressColor: items[i].danger ? t.danger.withValues(alpha: .1) : t.defaultColor,
+                onTap: items[i].enabled ? () => Navigator.of(ctx).pop(items[i].value) : null,
                 child: _MenuItemView(items[i]),
               ),
             ],
@@ -566,7 +533,7 @@ class _SpanSubMenuState<T> extends State<SpanSubMenu<T>> {
   Widget build(BuildContext context) {
     final t = SpanTokens.of(context);
     return AnimatedSize(
-      duration: const Duration(milliseconds: 200),
+      duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 200),
       alignment: Alignment.topCenter,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -575,9 +542,9 @@ class _SpanSubMenuState<T> extends State<SpanSubMenu<T>> {
             button: true,
             expanded: open,
             enabled: widget.enabled,
-            child: InkWell(
+            child: SpanMenuPress(
+              pressColor: t.defaultColor,
               onTap: widget.enabled ? () => setState(() => open = !open) : null,
-              borderRadius: BorderRadius.circular(16),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -614,11 +581,10 @@ class _SpanSubMenuState<T> extends State<SpanSubMenu<T>> {
             for (final item in widget.items)
               Padding(
                 padding: const EdgeInsets.only(left: 12),
-                child: InkWell(
-                  onTap: item.enabled
-                      ? () => widget.onSelected(item.value)
-                      : null,
-                  borderRadius: BorderRadius.circular(16),
+                child: SpanMenuPress(
+                  scale: false,
+                  pressColor: item.danger ? t.danger.withValues(alpha: .1) : t.defaultColor,
+                  onTap: item.enabled ? () => widget.onSelected(item.value) : null,
                   child: _MenuItemView(item),
                 ),
               ),

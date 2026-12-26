@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'tokens.dart';
 import 'source_motion.dart';
+import 'popup_motion.dart';
 
 /// Span control variants.
 enum SpanControlVariant { primary, secondary }
@@ -374,8 +375,9 @@ class SpanRadio extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = SpanTokens.of(context);
-    final indicator = AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    final indicator = Container(
+      clipBehavior: Clip.antiAlias,
       width: 24,
       height: 24,
       alignment: Alignment.center,
@@ -394,9 +396,13 @@ class SpanRadio extends StatelessWidget {
             ? _fieldShadow(t)
             : null,
       ),
-      child: AnimatedScale(
-        scale: isSelected ? 1 : 0,
-        duration: const Duration(milliseconds: 180),
+      child: Opacity(
+        opacity: isSelected ? 1 : 0,
+        child: AnimatedScale(
+        key: const ValueKey('span-radio-thumb-scale'),
+        scale: isSelected || reduce ? 1 : 1.5,
+        duration: reduce ? Duration.zero : const Duration(milliseconds: 300),
+        curve: const Cubic(0, 0, .58, 1),
         child: Container(
           width: 10,
           height: 10,
@@ -406,7 +412,7 @@ class SpanRadio extends StatelessWidget {
             boxShadow: _fieldShadow(t),
           ),
         ),
-      ),
+      )),
     );
     return _ControlTap(
       label: label,
@@ -1154,22 +1160,21 @@ class _SpanSelectState<T> extends State<SpanSelect<T>> with SingleTickerProvider
           builder: (c) => SafeArea(child: inner(c)),
         );
       } else if (widget.presentation == SpanSelectPresentation.dialog) {
-        await showDialog<void>(
-          context: context,
-          builder: (c) => Dialog(backgroundColor: t.overlay, child: inner(c)),
+        await showSpanPopupRoute<void>(context, pageBuilder: (c, animation, secondary) =>
+          SpanDialogMotion(animation: animation,
+            child: Padding(padding: const EdgeInsets.all(20),child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth:420),child: inner(c),
+            )),
+          ),
         );
       } else {
         final box = _anchor.currentContext?.findRenderObject() as RenderBox?;
         final offset = box?.localToGlobal(Offset.zero) ?? Offset.zero;
         final width = box?.size.width ?? 240;
         final bottom = offset.dy + (box?.size.height ?? 48);
-        await showGeneralDialog<void>(
-          context: context,
-          barrierDismissible: true,
-          barrierLabel: 'Dismiss options',
-          barrierColor: Colors.transparent,
-          transitionDuration: _reduce ? Duration.zero : const Duration(milliseconds: 180),
-          pageBuilder: (c, _, _) => LayoutBuilder(
+        await showSpanPopupRoute<void>(
+          context, barrierLabel: 'Dismiss options',
+          pageBuilder: (c, animation, secondary) => LayoutBuilder(
             builder: (c, bounds) {
               final y = bottom + 8 + 350 > bounds.maxHeight
                   ? (offset.dy - 358).clamp(12.0, bounds.maxHeight - 48)
@@ -1183,7 +1188,11 @@ class _SpanSelectState<T> extends State<SpanSelect<T>> with SingleTickerProvider
                     ),
                     top: y.toDouble(),
                     width: width.clamp(100.0, bounds.maxWidth - 16),
-                    child: inner(c),
+                    child: SpanPopupMotion(
+                      animation: animation,
+                      towardTrigger: y < offset.dy ? const Offset(0,8) : const Offset(0,-8),
+                      child: inner(c),
+                    ),
                   ),
                 ],
               );
