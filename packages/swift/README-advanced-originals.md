@@ -73,3 +73,19 @@ wrapper Other instead of the actual Button. The native source now keeps
 that Button's semantics and hides the invisible rotating face. The runtime
 check asserts the actual button role, label and bound value in both directions,
 with screenshots only after the real flip settles.
+
+## Actual native recordings (source-specific only)
+
+The original native Advanced implementation is independently verified exact
+`2836604256980b4cde8aea6b16beffbd0b08e052` run 52009628101. The source-specific
+recording update changes only the XCTest harness, recording script and workflow
+(not the library or native catalog implementation). The dedicated workflow
+rechecks that exact implementation file diff, runs actual native tests, and
+then records 15 real native gestures at original native simctl PTS. The
+native Files clip really opens and cancels the system importer, then adds the
+original generated local sample; no external file was selected or uploaded.
+No aggregate release is implied. Raw MOV and after/before source screenshots
+retain hashes and both implementation and capture commit identities.
+The H264 MP4 preview preserves source speed; CFR may repeat/drop original
+frames and any final held recorded frame is labeled. No synthetic animation,
+cadence marker, route-settle effect, music or interpolated frame is added.

@@ -12,16 +12,26 @@ concurrency:
 jobs:
   native:
     runs-on: macos-15
-    timeout-minutes: 65
+    timeout-minutes: 95
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
       - name: Package and original inventory tests
         run: |
           xcodebuild -version
+          git diff --exit-code 2836604256980b4cde8aea6b16beffbd0b08e052 HEAD -- packages/swift/Sources/SpanUI packages/swift/Package.swift
           swift test --package-path packages/swift
+          command -v ffmpeg || brew install ffmpeg
+          python3 -m py_compile packages/swift/scripts/record_advanced_native_families.py
       - name: Boot actual iPhone simulator
         run: |
-          DEVICE="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=json.load(sys.stdin)["devices"]; rows=[d for k,v in reversed(list(ds.items())) if "iOS" in k for d in v if d.get("isAvailable") and d["name"].startswith("iPhone")]; preferred=[d for d in rows if d["name"] in ("iPhone 16 Pro","iPhone 16")]; print((preferred or rows)[0]["udid"])')"
+          RUNTIME=com.apple.CoreSimulator.SimRuntime.iOS-26-2
+          xcrun simctl list runtimes available -j | python3 -c 'import json,sys; assert any(r["identifier"]=="com.apple.CoreSimulator.SimRuntime.iOS-26-2" and r.get("isAvailable") for r in json.load(sys.stdin)["runtimes"]),"Actual iOS26.2 simulator runtime required"'
+          DEVICE="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; rows=json.load(sys.stdin)["devices"].get("com.apple.CoreSimulator.SimRuntime.iOS-26-2",[]); print(next((d["udid"] for d in rows if d.get("isAvailable") and d["name"]=="iPhone 16 Pro"),""))')"
+          if [ -z "$DEVICE" ]; then
+            DEVICE="$(xcrun simctl create "iPhone 16 Pro" com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro "$RUNTIME")"
+          fi
           echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
           xcrun simctl boot "$DEVICE" || true
           xcrun simctl bootstatus "$DEVICE" -b
@@ -61,3 +71,24 @@ jobs:
         with:
           name: SpanCatalog-advanced-ios-simulator
           path: ${{ runner.temp }}/SpanCatalog-advanced-ios-simulator.zip
+
+      - name: Build actual Advanced recording XCTest after native source gate
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/swift-advanced-recording-debug"
+          xcodebuild build-for-testing -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/swift-advanced-derived" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/swift-advanced-recording-debug/build.log"
+      - name: Record all 15 actual Advanced native interactions
+        run: |
+          python3 packages/swift/scripts/record_advanced_native_families.py --device "$DEVICE" --derived "$RUNNER_TEMP/swift-advanced-derived" --output "$RUNNER_TEMP/swift-advanced-real-videos" --scratch "$RUNNER_TEMP/swift-advanced-recording-debug" --max-display-ms 18000
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SwiftUI-advanced-15-real-native-recordings
+          path: ${{ runner.temp }}/swift-advanced-real-videos/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: SwiftUI-advanced-real-native-recording-diagnostics
+          path: ${{ runner.temp }}/swift-advanced-recording-debug/
+          if-no-files-found: ignore
