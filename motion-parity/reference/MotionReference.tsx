@@ -27,7 +27,7 @@ function MotionReference() {
               </Accordion.Trigger>
               <Accordion.Content>
                 {/* Probe tile changes only content pixels, not component animation. */}
-                <View style={{height:96,backgroundColor:'#d600a6',borderRadius:0}} />
+                <View accessible accessibilityLabel="motion content visible" style={{height:96,backgroundColor:'#d600a6',borderRadius:0}} />
               </Accordion.Content>
             </Accordion.Item>
             <Accordion.Item value="two">
@@ -41,7 +41,7 @@ function MotionReference() {
           </Accordion>
           <View style={{position:'absolute',left:20,right:20,bottom:130}}>
             <Text style={{fontSize:18,color:'#111',marginBottom:20}}>Checkbox · normal motion</Text>
-            <Checkbox accessibilityLabel="motion checkbox" isSelected={checked}
+            <Checkbox accessibilityLabel="motion checkbox" accessibilityValue={{text:checked ? "selected" : "unselected"}} isSelected={checked}
               onSelectedChange={setChecked} />
           </View>
         </View>
