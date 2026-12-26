@@ -1,30 +1,26 @@
 {
   "comparisons": [
     {
-      "name": "kotlin-toast-native-source-green",
+      "name": "flutter-beui-native-original-profile-baseline",
       "clips": [
-        "toast-show-first",
-        "toast-stack-second",
-        "toast-stack-third",
-        "toast-short-return",
-        "toast-swipe-dismiss",
-        "toast-action-dismiss-second",
-        "toast-action-dismiss-first",
-        "toast-auto-dismiss"
+        "motion-swipe-deck",
+        "motion-swipeable-list",
+        "motion-sortable-stack",
+        "motion-card"
       ],
       "reference": {
-        "artifactId": 17940750230,
-        "runId": 52019878585,
-        "workflowHead": "14a7134dcb281fb837d743932386a3274aa2d451",
-        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:3cc42e0412dd9c30d2fe526d555e8006de91999604b00d322fb06d4423e3ff86"
+        "artifactId": 17939432646,
+        "runId": 52015589892,
+        "workflowHead": "8365fd51182f25262b9df4fa0c6f4ea31d9f19a9",
+        "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
+        "digest": "sha256:5012e61e0d418e9997d708d1ea37748bf78c18ba737533c1c6f586c224c03488"
       },
       "candidate": {
-        "artifactId": 17938303854,
-        "runId": 52015693836,
-        "workflowHead": "c898693029e4da9fc2876eb0f3b630350ac29d45",
-        "captureSourceCommit": "c898693029e4da9fc2876eb0f3b630350ac29d45",
-        "digest": "sha256:055de7c79dff1c50bb9fb46810525e98af94bfbfab09e4698b56ba9fb57dadcf"
+        "artifactId": 17940721683,
+        "runId": 52016685709,
+        "workflowHead": "b23ed6cab0fe506788d9faa1792f0b7a7cb63702",
+        "captureSourceCommit": "b23ed6cab0fe506788d9faa1792f0b7a7cb63702",
+        "digest": "sha256:0625f572f5e7472facc24db694524e45aa223c48c2d5220105ad64c1f47cdb0f"
       }
     }
   ]

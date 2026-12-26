@@ -44,6 +44,20 @@ def geometry(m):
     return {"left":x1/d,"top":y1/d,"width":(x2-x1)/d,"height":(y2-y1)/d,
             "screenWidth":m["widthPx"]/d,"screenHeight":m["heightPx"]/d}
 
+def gesture_travel(m):
+    """Observed native input displacement only, not inferred from final state."""
+    a,b=m.get("gestureStartPx"),m.get("gestureEndPx")
+    d=density(m)
+    if a is None or b is None:
+        a,b=m.get("gestureStartNativePx"),m.get("gestureEndNativePx")
+        d=m.get("nativeDensity")
+        if not isinstance(d,(float,int)):
+            parsed=re.search(r"(?:Physical|Override) density:\s*(\d+)",str(m.get("nativeDensityInfo",m.get("density",""))))
+            d=float(parsed.group(1))/160 if parsed else None
+    if not isinstance(d,(int,float)) or d<=0 or not a or not b or len(a)!=2 or len(b)!=2:return None
+    return {"startXDp":a[0]/d,"startYDp":a[1]/d,"endXDp":b[0]/d,"endYDp":b[1]/d,
+            "deltaXDp":(b[0]-a[0])/d,"deltaYDp":(b[1]-a[1])/d}
+
 def logical_markers(rows,meta,roi):
     d=density(meta)
     if not d:return
@@ -328,6 +342,14 @@ def main():
             if rm.get(key)!=cm.get(key):report["metadataMismatch"].append(key)
         if rm.get("transition")=="auto-dismiss" and not (rm.get("timedVisibleNativeLabelObserved") is True and cm.get("timedVisibleNativeLabelObserved") is True):
             report["metadataMismatch"].append("timedVisibleNativeLabelObserved")
+    if rm.get("gesture") in ("drag","vertical-drag","right","left","down") and rm.get("fixture") in ("beui-gesture-reference-v1","beui-control-source-v1","motion-reference-v2","motion-popup-source-v1","motion-toast-source-v1"):
+        rg,cg=gesture_travel(rm),gesture_travel(cm)
+        report["gestureTravelLogical"]={"reference":rg,"candidate":cg,"toleranceDp":4.0}
+        if rg is None or cg is None:report["metadataMismatch"].append("actualGestureTravelUnavailable")
+        else:
+            delta={k:abs(rg[k]-cg[k]) for k in ("deltaXDp","deltaYDp")}
+            report["gestureTravelLogical"]["absoluteDeltaDifferenceDp"]=delta
+            if any(x>4 for x in delta.values()):report["metadataMismatch"].append("actualGestureDisplacement")
     if rm.get("fixture")=="beui-gesture-reference-v1" and rm.get("componentId")=="motion-sortable-stack":
         ro=rm.get("actualFinalRowOrder");co=cm.get("actualFinalRowOrder") or cm.get("actualAfterOrder")
         if not ro or ro!=co:report["metadataMismatch"].append("actualFinalNativeRowOrder")
