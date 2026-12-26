@@ -5,6 +5,7 @@ import 'fields_demo.dart';
 import 'controls_demo.dart';
 import 'containers_demo.dart';
 import 'overlays_demo.dart';
+import 'advanced_demo.dart';
 
 final componentDemos = <String, WidgetBuilder>{
   ...actionsDemos(),
@@ -12,6 +13,7 @@ final componentDemos = <String, WidgetBuilder>{
   ...controlsDemos(),
   ...containersDemos(),
   ...overlaysDemos(),
+  ...advancedDemos(),
   for (final family in spanMotionFamilies)
     'motion-$family': (_) => SpanMotionFamily(family: family),
 };

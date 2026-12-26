@@ -9,3 +9,6 @@ export 'src/overlays.dart';
 export 'src/motion.dart';
 
 export 'src/motion_effects.dart';
+
+export 'src/advanced.dart';
+export 'src/advanced_motion.dart';
