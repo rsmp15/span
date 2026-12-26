@@ -41,16 +41,26 @@ def vertical(name,delta_dp,after):
           'captureMethod':'original native Android screenrecord'}
     (ROOT/(name+'.json')).write_text(json.dumps(meta,indent=2));return meta
 adb('shell','cmd','uimode','night','no')
+known='com.google.android.apps.nexuslauncher'
+if 'package:'+known in adb('shell','pm','list','packages',known).splitlines():adb('shell','am','force-stop',known)
+adb('shell','am','force-stop','com.example.span_example')
+adb('shell','input','keyevent','KEYCODE_WAKEUP');adb('shell','wm','dismiss-keyguard')
 adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
-wait_state(['Radio state: A'])
-videos=[
-    simple('radio-select','radio b','Radio state: A','Radio state: B','radio','select'),
-    simple('popover-open','Open popover','Popover state: Closed','Popover content','popover','open'),
-    simple('popover-dismiss','Close popover','Popover content','Popover state: Closed','popover','dismiss'),
-    simple('menu-open','Open menu','Menu state: Closed','Second option','menu','open'),
-    simple('menu-select','Second option','Second option','Menu state: Second','menu','select'),
-    simple('dialog-open','Open dialog','Dialog state: Closed','Dialog surface','dialog','open'),
-    vertical('dialog-short-return',20,'Dialog surface'),
-    vertical('dialog-long-dismiss',120,'Dialog state: Closed'),
-]
-(ROOT/'manifest.json').write_text(json.dumps({'fixture':FIXTURE,'videos':videos},indent=2))
+videos=[]
+try:
+    xml,_=wait_state(['Dialog state: Closed'],timeout=40)
+    (ROOT/'startup.xml').write_text(xml);screen(ROOT/'startup.png')
+    for action in [
+        lambda:simple('dialog-open','Open dialog','Dialog state: Closed','Dialog surface','dialog','open'),
+        lambda:vertical('dialog-short-return',20,'Dialog surface'),
+        lambda:vertical('dialog-long-dismiss',120,'Dialog state: Closed'),
+    ]:
+        videos.append(action())
+        (ROOT/'manifest.json').write_text(json.dumps({'fixture':FIXTURE,'videos':videos},indent=2))
+except Exception:
+    for name,fn in [('failure.xml',snapshot),('failure-logcat.txt',lambda:adb('logcat','-d','-s','flutter:I','ActivityTaskManager:I')),('failure-focus.txt',lambda:adb('shell','dumpsys','activity','activities'))]:
+        try:(ROOT/name).write_text(fn())
+        except Exception:pass
+    try:screen(ROOT/'failure.png')
+    except Exception:pass
+    raise
