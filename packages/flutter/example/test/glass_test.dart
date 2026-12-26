@@ -4,12 +4,13 @@ import 'package:span/span.dart';
 import 'package:span_example/glass_demo.dart';
 import 'package:span_example/main.dart';
 
-Future<void> verifyGlassInteractions(WidgetTester tester) async {
+Future<void> verifyGlassInteractions(WidgetTester tester,{Future<void> Function(String family)? onOpen,Future<void> Function(String family)? onAfter}) async {
   Future<void> open(String family) async {
     await tester.pumpWidget(GalleryApp(
       key: ValueKey(family), initialComponent: 'glass-$family',
     ));
     await tester.pump(const Duration(milliseconds: 500));
+    await onOpen?.call(family);
   }
 
   Future<void> activate(Finder finder) async {
@@ -28,42 +29,51 @@ Future<void> verifyGlassInteractions(WidgetTester tester) async {
   await open('button');
   await activate(find.text('Continue'));
   status('Pressed');
+  await onAfter?.call('button');
 
   await open('toolbar');
   await activate(find.text('Like'));
   status('Liked');
+  await onAfter?.call('toolbar');
 
   await open('tab-bar');
   await activate(find.text('Explore').first);
   status('Explore');
+  await onAfter?.call('tab-bar');
 
   await open('navigation-bar');
   await activate(find.byIcon(Icons.more_horiz).first);
   status('More');
+  await onAfter?.call('navigation-bar');
 
   await open('morphing-controls');
   await activate(find.byTooltip('Join glass controls'));
   status('Joined');
+  await onAfter?.call('morphing-controls-joined');
   await activate(find.byTooltip('Separate glass controls'));
   status('Separated');
+  await onAfter?.call('morphing-controls');
 
   await open('sheet');
   await activate(find.text('Open sheet'));
   expect(find.text('Choose appearance'), findsOneWidget);
   await activate(find.text('Dark').first);
   status('Dark');
+  await onAfter?.call('sheet');
 
   await open('search-bar');
   final editing = find.byType(EditableText).first;
   await tester.enterText(editing, 'Mountains');
   await tester.pump(const Duration(milliseconds: 400));
   status('Search: Mountains');
+  await onAfter?.call('search-bar');
   tester.testTextInput.hide();
   await tester.pump();
 
   await open('segmented-control');
   await activate(find.text('Saved').first);
   status('Saved');
+  await onAfter?.call('segmented-control');
 
   await open('slider');
   final slider = find.byType(SpanGlassSlider);
@@ -73,19 +83,23 @@ Future<void> verifyGlassInteractions(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 600));
   expect(tester.widget<SpanGlassSlider>(slider).value, greaterThan(.35));
   expect(tester.takeException(), isNull);
+  await onAfter?.call('slider');
 
   await open('switch');
   await activate(find.byType(SpanGlassSwitch));
   status('On');
+  await onAfter?.call('switch');
 
   await open('menu');
   await activate(find.text('Actions'));
   await activate(find.text('Rename').first);
   status('Rename');
+  await onAfter?.call('menu');
 
   await open('card');
   await activate(find.text('Save collection'));
   status('Saved');
+  await onAfter?.call('card');
 }
 
 void main() {

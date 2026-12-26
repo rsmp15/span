@@ -1,0 +1,66 @@
+name: Span Flutter iOS Optical Glass
+on:
+  push:
+    branches: [codex/span-flutter-glass-ios]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: span-flutter-glass-ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ios:
+    name: Actual iOS simulator optical glass and native widget interactions
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Select and boot actual iPhone simulator
+        run: |
+          set -euo pipefail
+          mkdir -p "${{ runner.temp }}/span-flutter-glass-ios"
+          xcodebuild -version > "${{ runner.temp }}/span-flutter-glass-ios/xcode.txt"
+          xcrun simctl list -j devices available > "${{ runner.temp }}/span-flutter-glass-ios/device-list.json"
+          UDID=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; a=[v for k,vs in sorted(d.items(),reverse=True) if "iOS" in k for v in vs if "iPhone" in v["name"] and v["isAvailable"]]; assert a,"No available iPhone simulator"; preferred=next((v for v in a if v["name"]=="iPhone 16 Pro"),a[0]); print(preferred["udid"])' "${{ runner.temp }}/span-flutter-glass-ios/device-list.json")
+          echo "SPAN_SIM_UDID=$UDID" >> "$GITHUB_ENV"
+          echo "SPAN_IOS_GLASS_OUT=${{ runner.temp }}/span-flutter-glass-ios" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100 || true
+          xcrun simctl list -j devices booted > "${{ runner.temp }}/span-flutter-glass-ios/booted-device.json"
+          flutter devices
+      - name: Analyze exact package and build optical native iOS integration application
+        working-directory: packages/flutter/example
+        run: |
+          set -euo pipefail
+          flutter pub get
+          flutter analyze lib test integration_test test_driver --no-fatal-infos
+          flutter build ios --simulator --debug --target integration_test/glass_ios_integration_test.dart --dart-define=SPAN_GLASS_CAPTURE_LIQUID=true
+          test -d build/ios/iphonesimulator/Runner.app
+      - name: Real optical renderer, actual native app interaction and PNG/video evidence
+        working-directory: packages/flutter/example
+        run: |
+          set -uo pipefail
+          xcrun simctl io "$SPAN_SIM_UDID" recordVideo --codec=h264 "$SPAN_IOS_GLASS_OUT/native-simulator.mp4" > "$SPAN_IOS_GLASS_OUT/simctl-record.log" 2>&1 &
+          REC=$!
+          flutter drive -v -d "$SPAN_SIM_UDID" --driver=test_driver/glass_ios_driver.dart --target=integration_test/glass_ios_integration_test.dart --use-application-binary=build/ios/iphonesimulator/Runner.app --dart-define=SPAN_GLASS_CAPTURE_LIQUID=true > "$SPAN_IOS_GLASS_OUT/drive.log" 2>&1
+          RESULT=$?
+          kill -INT "$REC" 2>/dev/null || true
+          wait "$REC" || true
+          xcrun simctl spawn "$SPAN_SIM_UDID" log show --last 20m --predicate 'process == "Runner" AND (eventMessage CONTAINS[c] "Impeller" OR eventMessage CONTAINS[c] "Metal")' --style compact > "$SPAN_IOS_GLASS_OUT/backend.log" 2>&1 || true
+          tail -n 70 "$SPAN_IOS_GLASS_OUT/drive.log"
+          test "$RESULT" -eq 0 || exit "$RESULT"
+          python3 tool/verify_ios_glass.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-flutter-ios-optical-glass
+          path: ${{ runner.temp }}/span-flutter-glass-ios
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

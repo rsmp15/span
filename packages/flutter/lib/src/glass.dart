@@ -8,6 +8,11 @@ export 'package:fluid_glass/fluid_glass.dart'
 /// Optional first-frame shader preload for native showcase apps.
 Future<void> initializeSpanGlass() => fg.FluidGlass.ensureInitialized();
 
+/// True only when the running native renderer supports shader image filters.
+bool spanGlassShaderSupported() => fg.isRuntimeShaderSupported();
+/// All seven exact FluidGlass shader programs were loaded on this renderer.
+bool spanGlassShadersReady() => fg.FluidGlass.isReady;
+
 /// The device selects the blur fallback automatically on unsupported/slow GPUs.
 fg.GlassQuality spanGlassQuality({bool forceLiquid = false}) =>
     forceLiquid ? fg.GlassDeviceTier.instance.ceiling : fg.GlassDeviceTier.instance.quality;
