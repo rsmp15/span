@@ -4,7 +4,7 @@ No component mutation; all input injected through SDK MotionEvent at actual
 observed control bounds. Each attempt publishes original bytes, gesture receipt
 and verified embedded elapsed clock. No resampling or fake PTS.
 """
-import hashlib,json,os,pathlib,re,subprocess,sys,time,xml.etree.ElementTree as ET
+import hashlib,json,os,pathlib,re,select,subprocess,sys,time,xml.etree.ElementTree as ET
 import capture_v2 as base
 P=pathlib.Path;ROOT=base.ROOT
 sys.path.insert(0,str(P(__file__).resolve().parents[1]))
@@ -25,6 +25,40 @@ def sdk(action,**extras):
     if 'span_capture_error' in result or 'INSTRUMENTATION_CODE: -1' not in output:
         raise RuntimeError('Actual SDK '+action+' failed: '+str(result)+' '+output[-900:])
     return result
+def prearm(name,gesture,duration,x,y,x2,y2):
+    args=['adb','shell','am','instrument','-w','-r','-e','action','scheduled','-e','gate',name,'-e','gesture',gesture]
+    extras={'x':x,'y':y,'x2':x2,'y2':y2,'duration':duration,'async':'true','finalDwell':50 if gesture=='drag' else 8}
+    for k,v in extras.items():args+=['-e',k,str(v)]
+    proc=subprocess.Popen(args+['dev.span.nativecapture/.CaptureInstrumentation'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0)
+    buf=b'';needle=('INSTRUMENTATION_STATUS: span_ready='+name).encode();until=time.monotonic()+45
+    try:
+        while needle not in buf:
+            left=until-time.monotonic()
+            if left<=0:raise RuntimeError('Actual SDK prearm readiness timeout')
+            available,_,_=select.select([proc.stdout],[],[],left)
+            if not available:raise RuntimeError('Actual SDK prearm readiness timeout')
+            data=os.read(proc.stdout.fileno(),4096)
+            if not data:raise RuntimeError('Actual SDK prearm exited before readiness: '+buf.decode(errors='replace')[-1000:])
+            buf+=data
+        return proc,buf
+    except Exception:
+        if proc.poll() is None:proc.terminate()
+        raise
+def finish_armed(name,armed):
+    proc,initial=armed
+    # Signal only the exact prearmed fixture action in helper-private storage.
+    base.adb('shell','run-as','dev.span.nativecapture','touch','files/native-gates/'+name)
+    rest,_=proc.communicate(timeout=45)
+    output=(initial+rest).decode(errors='replace')
+    result={}
+    for line in output.splitlines():
+        if line.startswith('INSTRUMENTATION_RESULT: '):
+            k,sep,v=line[len('INSTRUMENTATION_RESULT: '):].partition('=')
+            if sep and k.startswith('span_'):result[k]=v
+    if 'span_capture_error' in result or 'INSTRUMENTATION_CODE: -1' not in output:
+        raise RuntimeError('Actual prearmed native gesture failed '+str(result)+' '+output[-1000:])
+    return result
+
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def target_node(xml,label):
     found=base.find_node(xml,label)
@@ -93,18 +127,30 @@ def capture(case,codec,codec_list):
     base.adb('shell','rm','-f',remote)
     args=['adb','shell','screenrecord','--verbose','--size',str(w)+'x'+str(h),'--bit-rate',bitrate,'--time-limit','8']
     if codec!='default':args+=['--codec-name',codec]
-    started=time.monotonic();receipt=None
+    receipt=None;armed=prearm(name,gesture,duration,x,y,x2,y2) if GESTURE_MODE=='prearmed' else None
+    started=time.monotonic()
     with (ROOT/(name+'-screenrecord.log')).open('w') as log:
         rec=subprocess.Popen(args+[remote],stdout=log,stderr=subprocess.STDOUT,text=True)
         try:
-            time.sleep(.6)
+            time.sleep(.25 if armed else .6)
+            if armed:
+                # Wait briefly for actual encoder output bytes, not a fake
+                # timer-based frame. Native Winscope checks final bracketing.
+                until=time.monotonic()+1.5
+                while rec.poll() is None and time.monotonic()<until:
+                    try:
+                        size=int(base.adb('shell','stat','-c','%s',remote))
+                        if size>4096:break
+                    except (subprocess.SubprocessError,ValueError):pass
+                    time.sleep(.1)
             if rec.poll() is not None:raise RuntimeError('Actual screen recorder exited before SDK input')
             dispatch=time.monotonic()-started
-            receipt=sdk(gesture,x=x,y=y,x2=x2,y2=y2,duration=duration,**{'async':'true' if GESTURE_MODE=='async' else 'false','finalDwell':50 if GESTURE_MODE=='async' and gesture=='drag' else 8})
+            receipt=finish_armed(name,armed) if armed else sdk(gesture,x=x,y=y,x2=x2,y2=y2,duration=duration,**{'async':'true' if GESTURE_MODE=='async' else 'false','finalDwell':50 if GESTURE_MODE=='async' and gesture=='drag' else 8})
             (ROOT/(name+'-sdk-touch.json')).write_text(json.dumps(receipt,indent=2))
             rec.wait(timeout=22)
         finally:
             if rec.poll() is None:rec.terminate();rec.wait(timeout=5)
+            if armed and armed[0].poll() is None:armed[0].terminate();armed[0].wait(timeout=5)
     if rec.returncode:raise RuntimeError('Actual screen recorder failed; see log')
     base.adb('pull',remote,local)
     after_xml,after_state,state_ok=wait_state(name,after_states,10)
@@ -126,8 +172,10 @@ def capture(case,codec,codec_list):
     meta={'clip':local.name,'sha256':digest(local),'componentId':name.split('-')[0],'variant':variant,
           'theme':'light','reducedMotion':False,'gesture':gesture,'transition':name.split('-',1)[1],
           'gestureDurationMs':duration,'gestureActualElapsedMs':int(receipt['span_touch_elapsed_ms']),
-          'gestureInputMethod':'Actual Android SDK MotionEvent DOWN/MOVE/UP with elapsedRealtime acceptance bounds' if GESTURE_MODE=='async' else 'Actual Android SDK MotionEvent DOWN/MOVE/UP with elapsedRealtime delivery bounds',
+          'gestureInputMethod':'Actual Android SDK prearmed asynchronous MotionEvent DOWN/MOVE/UP with elapsedRealtime acceptance bounds' if GESTURE_MODE=='prearmed' else ('Actual Android SDK MotionEvent DOWN/MOVE/UP with elapsedRealtime acceptance bounds' if GESTURE_MODE=='async' else 'Actual Android SDK MotionEvent DOWN/MOVE/UP with elapsedRealtime delivery bounds'),
           'nativeInputDispatchMode':receipt['span_input_dispatch_mode'],'nativeDragFinalDwellMs':int(receipt['span_drag_final_dwell_ms']),
+          'nativePrearmReadyElapsedNs':int(receipt['span_gate_ready_elapsed_ns']) if 'span_gate_ready_elapsed_ns' in receipt else None,
+          'nativePrearmObservedGateElapsedNs':int(receipt['span_gate_observed_elapsed_ns']) if 'span_gate_observed_elapsed_ns' in receipt else None,
           'gestureDownElapsedNs':down,'gestureDownDeliveryEndElapsedNs':down_end,'gestureUpElapsedNs':up,'gestureUpDeliveryEndElapsedNs':up_end,
           'gestureNativeMoveCount':int(receipt['span_touch_move_count']),'gestureDispatchSecondsAfterHostRecordStart':dispatch,
           'sourceRun':os.environ['GITHUB_RUN_ID'],'sourceCommit':'13a45304e1996711ab0dc15f700d24d2027a5b6a',
@@ -145,7 +193,7 @@ def capture(case,codec,codec_list):
           'actualStateEndpointsPassed':state_ok,'rawFrames':len(pts),'nativeFirstPts':pts[0] if pts else None,'nativeLastPts':pts[-1] if pts else None,
           'avgFrameRate':stream['avg_frame_rate'],'rFrameRate':stream['r_frame_rate'],'nativeFrameClockStatus':clock['status'],
           'actualFrameClockBracketsInput':bracket,'rawSampleQualityGate':quality,
-          'nativeInputClockNote':'Asynchronous injection acceptance interval, not observed application processing completion' if GESTURE_MODE=='async' else 'Synchronous SDK input invocation through processing return interval',
+          'nativeInputClockNote':'Asynchronous injection acceptance interval, not observed application processing completion' if GESTURE_MODE in ('async','prearmed') else 'Synchronous SDK input invocation through processing return interval',
           'captureMethod':'Actual native Android screenrecord MP4 VFR with original Winscope metadata track. No held, interpolated or retimed frames.'}
     if MODE=='core':
         marker=[round(native_w-16*native_density),round(native_h-16*native_density),round(native_w-8*native_density),round(native_h-8*native_density)]
@@ -159,6 +207,10 @@ def main():
     base.adb('shell','wm','dismiss-keyguard')
     base.adb('shell','settings','put','global','stay_on_while_plugged_in','7')
     base.adb('shell','cmd','uimode','night','no')
+    # Prior actual emulator screenshot showed this specific launcher ANR.
+    # Stop infrastructure before actual app launch, not the source app's ANR.
+    if 'package:com.google.android.apps.nexuslauncher' in base.adb('shell','pm','list','packages','com.google.android.apps.nexuslauncher'):
+        base.adb('shell','am','force-stop','com.google.android.apps.nexuslauncher')
     print('Native launch:',base.adb('shell','am','start','-W','-n','dev.span.motionref/.MainActivity'),flush=True)
     codec_list=sdk('codecs')['span_avc_encoders'].split(';')
     codec='default'

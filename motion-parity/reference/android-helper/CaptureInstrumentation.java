@@ -76,6 +76,8 @@ public final class CaptureInstrumentation extends Instrumentation {
           }
         }
         result.putString("span_avc_encoders",list.toString());
+      } else if("scheduled".equals(action)) {
+        scheduledGesture(automation,result);
       } else if("sample".equals(action)) {
         sampleGesture(automation,result);
       } else throw new IllegalArgumentException("Unsupported debug fixture action");
@@ -84,6 +86,35 @@ public final class CaptureInstrumentation extends Instrumentation {
       result.putString("span_capture_error",error.getClass().getSimpleName()+": "+error.getMessage());
       finish(Activity.RESULT_CANCELED,result);
     }
+  }
+
+  /** Arm actual SDK input before starting screenrecord. Host signals a file
+   * in this disposable helper's private directory only after encoder startup.
+   * Avoid am instrument startup latency inside the movie. Real MotionEvents
+   * and native enqueue intervals remain unchanged and independently logged.
+   */
+  private void scheduledGesture(UiAutomation automation,Bundle result) throws Exception {
+    String id=args.getString("gate","");
+    if(!id.matches("[a-z0-9-]{1,80}"))throw new IllegalArgumentException("Invalid fixture gate name");
+    String gesture=args.getString("gesture","tap");
+    if(!gesture.matches("tap|hold|drag|vertical-drag"))throw new IllegalArgumentException("Invalid fixture gesture");
+    File dir=new File(getTargetContext().getFilesDir(),"native-gates");
+    if(!dir.exists()&&!dir.mkdirs())throw new IllegalStateException("Cannot create native gesture gate directory");
+    File gate=new File(dir,id);
+    if(gate.exists()&&!gate.delete())throw new IllegalStateException("Cannot clear prior native gate");
+    long readyNs=SystemClock.elapsedRealtimeNanos();
+    Bundle ready=new Bundle();
+    ready.putString("span_ready",id);
+    ready.putString("span_ready_elapsed_ns",Long.toString(readyNs));
+    sendStatus(1,ready);
+    long until=SystemClock.elapsedRealtime()+45000;
+    while(!gate.exists()&&SystemClock.elapsedRealtime()<until)SystemClock.sleep(10);
+    if(!gate.exists())throw new IllegalStateException("Actual gesture start gate not observed");
+    long observedNs=SystemClock.elapsedRealtimeNanos();
+    if(!gate.delete())throw new IllegalStateException("Cannot consume actual native gesture gate");
+    performTouch(automation,result,gesture);
+    result.putString("span_gate_ready_elapsed_ns",Long.toString(readyNs));
+    result.putString("span_gate_observed_elapsed_ns",Long.toString(observedNs));
   }
 
   private void performTouch(UiAutomation automation, Bundle result, String gesture) throws Exception {
