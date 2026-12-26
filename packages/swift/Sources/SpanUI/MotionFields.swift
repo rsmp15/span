@@ -173,8 +173,8 @@ public struct SpanMotionMultiSelect: View {
     public init(options:[String], selection:Binding<Set<String>>) { self.options = options; _selection = selection }
     public var body:some View {
         VStack(alignment:.leading) {
-            SpanFlowLayout { ForEach(selection.sorted(),id:\.self) { item in
-                SpanMotionButton(item,icon:"xmark",variant:.outline) { withAnimation(reduced ? nil : SpanMotion.layout) { selection.remove(item) } }
+            SpanFlowLayout { ForEach(Array(selection).sorted(),id:\.self) { (item:String) in
+                SpanMotionButton(item,icon:"xmark",variant:.outline) { withAnimation(reduced ? nil : SpanMotion.layout) { _ = selection.remove(item) } }
             } }
             TextField("Search options",text:$query).textFieldStyle(.roundedBorder)
             ForEach(options.filter { query.isEmpty || $0.localizedCaseInsensitiveContains(query) },id:\.self) { item in
