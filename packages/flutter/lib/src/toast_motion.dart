@@ -237,7 +237,7 @@ class _ToastCardState extends State<_ToastCard> with TickerProviderStateMixin{
         final e=_exitCurve.transform(_exit.value),position=_stack.value;
         final panel=_heightFree?content:ClipRect(child:SizedBox(height:math.max(0.0,_height.position),
           child:OverflowBox(alignment:widget.top?Alignment.topCenter:Alignment.bottomCenter,minHeight:0,maxHeight:double.infinity,
-            child:content))));
+            child:content)));
         return IgnorePointer(ignoring:!widget.front||widget.record.closing,
           child:ExcludeSemantics(excluding:!widget.front,child:Listener(
             onPointerDown:_pointerDown,onPointerUp:_pointerUp,onPointerCancel:_pointerUp,
