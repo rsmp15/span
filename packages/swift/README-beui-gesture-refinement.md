@@ -40,3 +40,12 @@ tap/full swipe, and visible card selection state.
 
 The new physical accordion correction and advanced components are
 independent branches; preserve each exact tested source when integrating.
+
+Actual native interaction run 52005901375 confirmed card selection, like/pass,
+undo, sortable reorder and undo, and contextual/full swipe. Independent review
+of genuine screenshots exposed a default art issue: transparent native gradient
+cards allowed lower labels to show through. This source refinement adds an
+opaque theme-appropriate backing to default cards without touching caller art
+or swipe behavior. A real settled screenshot gate verifies single visible
+front-card label ink after actual like, pass and undo. Previous real screenshots
+fail that check, not just a source-based approximation.

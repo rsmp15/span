@@ -39,6 +39,10 @@ jobs:
           if [ -d "$RUNNER_TEMP/swift-beui-gesture-evidence/beui-gesture.xcresult" ]; then
             xcrun xcresulttool export attachments --path "$RUNNER_TEMP/swift-beui-gesture-evidence/beui-gesture.xcresult" --output-path "$RUNNER_TEMP/swift-beui-gesture-evidence/screenshots" || true
           fi
+      - name: Verify real front-card label isolation
+        run: |
+          command -v ffmpeg >/dev/null || brew install ffmpeg
+          python3 packages/swift/scripts/verify_native_deck_visuals.py "$RUNNER_TEMP/swift-beui-gesture-evidence/screenshots" --report "$RUNNER_TEMP/swift-beui-gesture-evidence/deck-visual-endpoints.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -48,6 +52,7 @@ jobs:
             ${{ runner.temp }}/swift-beui-gesture-evidence/screenshots/manifest.json
             ${{ runner.temp }}/swift-beui-gesture-evidence/device.json
             ${{ runner.temp }}/swift-beui-gesture-evidence/xcode.log
+            ${{ runner.temp }}/swift-beui-gesture-evidence/deck-visual-endpoints.json
           if-no-files-found: ignore
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()

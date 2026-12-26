@@ -192,7 +192,7 @@ final class SpanCatalogUITests: XCTestCase {
     }
 
     private func gestureEvidence(_ title:String,_ app:XCUIApplication){
-        Thread.sleep(forTimeInterval:0.4)
+        Thread.sleep(forTimeInterval:0.9)
         let a=XCTAttachment(screenshot:app.screenshot());a.name="Span-beui-"+title
         a.lifetime = .keepAlways;add(a)
     }

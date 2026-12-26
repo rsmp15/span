@@ -310,6 +310,7 @@ public struct SpanMotionSwipeDeck: View {
     @State private var width:CGFloat=300
     @State private var restore:CGSize = .zero
     @Environment(\.accessibilityReduceMotion) private var reduced
+    @Environment(\.colorScheme) private var scheme
     let threshold:CGFloat
     let visible:Int
     let aspectRatio:CGFloat
@@ -336,6 +337,10 @@ public struct SpanMotionSwipeDeck: View {
             RoundedRectangle(cornerRadius:16,style:.continuous)
                 .fill(LinearGradient(colors:[Color.accentColor.opacity(0.22+Double(min(depth,2))*0.05),Color.accentColor.opacity(0.45)],
                     startPoint:.topLeading,endPoint:.bottomTrailing))
+                // A native default card is opaque; tinting the entire stack
+                // must never expose text on cards behind the front card.
+                .background(SpanPalette(dark:scheme == .dark).surface,
+                            in:RoundedRectangle(cornerRadius:16,style:.continuous))
                 .overlay(Text(item).font(.title.weight(.semibold)))
                 .overlay(RoundedRectangle(cornerRadius:16).stroke(.primary.opacity(0.1),lineWidth:1))
         }
