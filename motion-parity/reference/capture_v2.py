@@ -141,6 +141,7 @@ def main():
         videos.append(capture(*button_hold))
         hold_outcome='actual hold activated once'
     except RuntimeError:
+        if not (ROOT/'button-press.mp4').is_file():raise
         # A prior real RN hold left Count 0 unchanged. Re-assert the actual
         # state before a distinct tap. Never label a tap as a matching hold.
         wait_state(['Button state: Count 0'])
@@ -149,6 +150,9 @@ def main():
             file.rename(file.with_name(file.name.replace('button-press-','button-hold-no-activation-',1)))
         raw=ROOT/'button-press.mp4'
         if raw.exists():raw.rename(ROOT/'button-hold-no-activation.mp4')
+        for suffix in ('state.xml','screen.png'):
+            diagnostic=ROOT/('failure-'+suffix)
+            if diagnostic.exists():diagnostic.rename(ROOT/('button-hold-no-activation-'+suffix))
         videos.append(capture('button-press','motion button','tap',0,['Button state: Count 0'],['Button state: Count 1'],'primary'))
     plan=[
       ('switch-select','motion switch','hold',350,['Switch state: Off'],['Switch state: On'],'default',None),
