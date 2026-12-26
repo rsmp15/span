@@ -62,8 +62,9 @@ jobs:
           script: adb install -r upstream/example/android/app/build/outputs/apk/release/app-release.apk && python motion-parity/reference/capture.py
       - name: Analyze real reference frames
         run: |
-          for clip in accordion-expand accordion-collapse; do
-            python motion-parity/compare.py --reference motion-parity/evidence/$clip.json --regions motion-parity/reference/regions-accordion.json --out motion-parity/evidence/$clip-analysis
+          for clip in accordion-expand accordion-collapse checkbox-select checkbox-deselect; do
+            python motion-parity/calibrate.py --reference motion-parity/evidence/$clip.json --out motion-parity/evidence/$clip-regions.json
+            python motion-parity/compare.py --reference motion-parity/evidence/$clip.json --regions motion-parity/evidence/$clip-regions.json --out motion-parity/evidence/$clip-analysis
           done
       - uses: actions/upload-artifact@v4
         if: always()
