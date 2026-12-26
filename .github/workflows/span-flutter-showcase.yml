@@ -1,0 +1,63 @@
+name: Span Flutter showcase
+on:
+  push:
+    branches: [codex/span-flutter-showcase]
+    paths: ['apps/flutter/**','packages/flutter/**','packages/docs-web/src/snippets.json','.github/workflows/span-flutter-showcase.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: span-flutter-showcase-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: true
+      - name: Generate platform project and shared source assets
+        run: |
+          cd apps/flutter
+          flutter create --platforms=android,ios --org dev.span --project-name span_showcase --no-pub .
+          python3 tool/prepare.py
+          # Network permission required for publicly verified recordings only.
+          sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET"/>' android/app/src/main/AndroidManifest.xml
+          flutter pub get
+      - name: Analyze and build Android APK
+        working-directory: apps/flutter
+        run: |
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: span-flutter-showcase-apk
+          path: apps/flutter/build/app/outputs/flutter-apk/app-release.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Real device test and screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: true
+          script: cd apps/flutter && flutter drive --driver=test_driver/integration_test.dart --target=integration_test/showcase_test.dart -d emulator-5554
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: span-flutter-showcase-screenshots
+          path: apps/flutter/artifacts/screenshots/
+          if-no-files-found: warn
