@@ -392,8 +392,15 @@ try{
   const stage=gp.locator('.native-landscape-stage'),video=gp.locator('#native-preview-panel video');
   await video.scrollIntoViewIfNeeded();await expect(stage).toHaveAttribute('data-native-presentation','true');
   await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(1);
-  await video.evaluate((v,t)=>{v.pause();v.currentTime=t},event.responseMs/1000);
-  await expect.poll(()=>stage.evaluate(el=>Number(getComputedStyle(el).getPropertyValue('--native-presentation-scale')))).toBeGreaterThan(1.3);
+  // Pause via the visible player control. Wait for native playback state, then seek to the recorded response. Avoid a racing browser autoplay request undoing a test-only media.pause().
+  if(await gp.getByRole("button",{name:"Play recording",exact:true}).isVisible())await gp.getByRole("button",{name:"Play recording",exact:true}).click();
+  await expect(gp.getByRole("button",{name:"Pause recording",exact:true})).toBeVisible();
+  await gp.getByRole("button",{name:"Pause recording",exact:true}).click();
+  await expect.poll(()=>video.evaluate(v=>v.paused)).toBe(true);
+  await video.evaluate((v,t)=>{v.currentTime=t},event.responseMs/1000);
+  await expect.poll(()=>video.evaluate((v,t)=>v.paused&&!v.seeking&&Math.abs(v.currentTime-t)<0.08,event.responseMs/1000)).toBe(true);
+  await expect(stage).toHaveAttribute("data-native-presentation","true");
+  await expect.poll(async()=>stage.evaluate(el=>Number(getComputedStyle(el).getPropertyValue("--native-presentation-scale"))),{message:"Guided focus must follow decoded media clock: "+event.framework+" "+event.componentId}).toBeGreaterThan(1.3);
   await expect(gp.locator('.native-presentation-pointer')).toBeVisible();
   if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:'test-output/guided-'+event.framework+'-'+event.componentId+'.png'});
   await gp.getByRole('button',{name:'Hide guided motion'}).click();await expect(stage).toHaveAttribute('data-native-presentation','false');

@@ -109,8 +109,11 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
       if(!media.paused)frame=requestAnimationFrame(paint);
     };
     const refresh=()=>{cancelAnimationFrame(frame);paint();};
-    media.addEventListener("play",refresh);media.addEventListener("pause",refresh);media.addEventListener("seeked",refresh);paint();
-    return ()=>{cancelAnimationFrame(frame);media.removeEventListener("play",refresh);media.removeEventListener("pause",refresh);media.removeEventListener("seeked",refresh);for(const name of ["x","y","opacity","pulse","scale","origin-x","origin-y"])node.style.removeProperty("--native-presentation-"+name);};
+    // Treat the decoded media clock as authoritative even during manual scrubbing, discrete video frame updates, or a paused seek. Use a single playback controller above, without a second HTML autoplay request racing pause.
+    const mediaEvents=["play","pause","seeking","seeked","timeupdate","loadedmetadata"] as const;
+    for(const event of mediaEvents)media.addEventListener(event,refresh);
+    paint();
+    return ()=>{cancelAnimationFrame(frame);for(const event of mediaEvents)media.removeEventListener(event,refresh);for(const name of ["x","y","opacity","pulse","scale","origin-x","origin-y"])node.style.removeProperty("--native-presentation-"+name);};
   },[annotation,effectActive,suppliedBezel]);
   const playerLabel=nativeFrameworkLabels[entry.framework]+" native recording of "+title;
   function toggle(){
@@ -141,10 +144,9 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
         muted
         playsInline
         loop={prefKnown&&!reduced}
-        autoPlay={hasEntered&&visible&&prefKnown&&!reduced&&!manualPaused}
         controls
         onError={()=>{if(preferWebM){setPreferWebM(false);return;}onFailure();}}
-        onPlay={()=>{setPlaying(true);setPlayDenied(false);setManualPaused(false);}}
+        onPlay={()=>{if(!video.current?.paused){setPlaying(true);setPlayDenied(false);setManualPaused(false);}}}
         onPause={()=>{setPlaying(false);if(programmaticPause.current){programmaticPause.current=false;}else if(visible){setManualPaused(true);}}}
         onEnded={()=>{setPlaying(false);if(reduced)setManualPaused(true);}}
       />
