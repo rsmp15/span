@@ -26,7 +26,7 @@ public struct SpanAccordion<Content: View>: View {
     public var body: some View {
         SpanSurface { VStack(alignment:.leading,spacing:8) {
             Button { withAnimation(.easeInOut(duration:0.2)) { expanded.toggle() } } label: {
-                HStack { SpanText(title,weight:.medium); Spacer(); Image(systemName:"chevron.down").rotationEffect(.degrees(expanded ? 180 : 0)) }
+                HStack { SpanText(title,weight:.medium); Spacer(); Image(systemName:"chevron.down").rotationEffect(.degrees(expanded ? 180 : 0)) }.contentShape(Rectangle())
             }.buttonStyle(.plain).accessibilityValue(expanded ? "Expanded" : "Collapsed")
             if expanded { content }
         } }
@@ -40,7 +40,7 @@ public struct SpanListGroup<Content: View>: View {
 public struct SpanListRow: View {
     let title: String; let icon: String?; let action: ()->Void
     public init(_ title:String, icon:String? = nil, action:@escaping ()->Void) { self.title = title; self.icon = icon; self.action = action }
-    public var body: some View { Button(action:action) { HStack { if let icon { Image(systemName:icon) }; SpanText(title); Spacer(); Image(systemName:"chevron.right").font(.caption) }.padding(.vertical,12) }.buttonStyle(.plain) }
+    public var body: some View { Button(action:action) { HStack { if let icon { Image(systemName:icon) }; SpanText(title); Spacer(); Image(systemName:"chevron.right").font(.caption) }.padding(.vertical,12).contentShape(Rectangle()) }.buttonStyle(.plain) }
 }
 public struct SpanSeparator: View {
     @Environment(\.colorScheme) var scheme
