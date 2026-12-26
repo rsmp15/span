@@ -21,7 +21,7 @@ def read_nodes():
     return list(ET.fromstring(adb('shell','cat','/sdcard/glass.xml')).iter('node'))
 
 def locate(label, nodes=None):
-    for node in nodes if nodes is not None else read_nodes():
+    for node in sorted(nodes if nodes is not None else read_nodes(), key=lambda n:n.get('clickable')!='true'):
         if any(label in (field or '').splitlines() for field in (node.get('text'),node.get('content-desc'))):
             b=list(map(int, re.findall(r'\d+',node.get('bounds',''))))
             if len(b)==4 and b[2]>b[0] and b[3]>b[1]:
@@ -49,9 +49,26 @@ def await_label(label):
             time.sleep(.4)
     raise RuntimeError('Native page not reached: '+label)
 
+def diagnostic(name):
+    try:
+        (out/(name+'.xml')).write_text(adb('shell','cat','/sdcard/glass.xml'))
+        (out/(name+'-logcat.txt')).write_text(adb('logcat','-d','-s','flutter:I'))
+        screenshot(name)
+    except Exception as error: print('Diagnostic:',error,flush=True)
+
+def restart():
+    adb('shell','am','force-stop','com.example.span_example')
+    adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
+    await_label('glass-button')
+
+def navigate(index):
+    restart()
+    for j in range(index):
+        tap('Next glass demo')
+        await_label('glass-'+families[j+1])
+
 adb('shell','cmd','uimode','night','no')
-adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
-await_label('glass-button')
+restart()
 manifest=[]
 for index, family in enumerate(families):
     component='glass-'+family
@@ -61,6 +78,7 @@ for index, family in enumerate(families):
     labels={node.get('text') or node.get('content-desc') for node in nodes}
     tier='liquid' if 'Optical glass' in labels else 'plain' if 'Translucent fallback' in labels else None
     if not tier:
+        diagnostic(component+'-tier-missing')
         raise RuntimeError('Renderer capability label absent: '+component)
     entry={
         'id':component,'tier':tier,'sourceCommit':os.environ['GITHUB_SHA'],
@@ -68,36 +86,57 @@ for index, family in enumerate(families):
         'screen':adb('shell','wm','size'),'density':adb('shell','wm','density'),
         'screenshot':screenshot(component),
     }
-    # Capture real representative touch input with observable response.
-    interactions={
-        'button':('Continue','Pressed'),
-        'morphing-controls':('Join glass controls','Joined'),
-        'card':('Save collection','Saved'),
-    }
-    if family in interactions:
-        target, result=interactions[family]
-        remote='/sdcard/'+component+'.mp4'
-        local=out/(component+'.mp4')
-        b=locate(target)
-        adb('shell','rm','-f',remote)
-        proc=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','5',remote])
-        time.sleep(1.3)
-        adb('shell','input','tap',(b[0]+b[2])//2,(b[1]+b[3])//2)
-        proc.wait(timeout=15)
-        if proc.returncode: raise RuntimeError('Native screen recording failed')
-        await_label(result)
-        adb('pull',remote,local)
-        meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(local)]))['streams'][0]
-        entry['interaction']={
-            'target':target,'result':result,'gestureBoundsPx':b,
-            'video':local.name,'sha256':hashlib.sha256(local.read_bytes()).hexdigest(),
-            'widthPx':meta['width'],'heightPx':meta['height'],'avgFrameRate':meta['avg_frame_rate'],
-            'after':screenshot(component+'-after'),
-        }
+    (out/(component+'-baseline.xml')).write_text(adb('shell','cat','/sdcard/glass.xml'))
     manifest.append(entry)
-    if index+1 < len(families):
-        tap('Next glass demo')
+    if index+1 < len(families): tap('Next glass demo')
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
-assert len(manifest)==12
+
+# Attempt independent native interactions only after all baseline screenshots.
+# Keep failed footage and final UI hierarchy for diagnosis, never count it as
+# accepted evidence unless the expected real response is observed.
+interactions={
+    'button':(['Continue','Glass action'],'Pressed'),
+    'morphing-controls':(['Join glass controls'],'Joined'),
+    'card':(['Save collection'],'Saved'),
+}
+errors=[]
+for family,(targets,result) in interactions.items():
+    component='glass-'+family
+    entry=manifest[families.index(family)]
+    for attempt,target in enumerate(targets):
+        try:
+            navigate(families.index(family))
+            time.sleep(1.5)
+            b=locate(target)
+            x,y=(b[0]+b[2])//2,(b[1]+b[3])//2
+            remote='/sdcard/'+component+'.mp4'
+            local=out/(component+('-attempt-'+str(attempt+1) if attempt else '')+'.mp4')
+            adb('shell','rm','-f',remote)
+            proc=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','5',remote])
+            time.sleep(1.3)
+            adb('shell','input','tap',x,y)
+            proc.wait(timeout=15)
+            if proc.returncode: raise RuntimeError('Native screen recording failed')
+            adb('pull',remote,local)
+            try:
+                await_label(result)
+            except Exception:
+                diagnostic(component+'-failed-'+str(attempt+1))
+                raise
+            meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(local)]))['streams'][0]
+            entry['interaction']={
+                'target':target,'result':result,'gestureBoundsPx':b,
+                'video':local.name,'sha256':hashlib.sha256(local.read_bytes()).hexdigest(),
+                'widthPx':meta['width'],'heightPx':meta['height'],'avgFrameRate':meta['avg_frame_rate'],
+                'after':screenshot(component+'-after'),
+            }
+            break
+        except Exception as error:
+            diagnostic(component+'-diagnostic-'+str(attempt+1))
+            print(component,'attempt',attempt+1,error,flush=True)
+    if 'interaction' not in entry: errors.append(component)
+    (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
 print(json.dumps({'glassScreens':len(manifest),'tiers':sorted({m['tier'] for m in manifest}),
-                  'recordings':sum('interaction' in m for m in manifest)}))
+    'recordings':sum('interaction' in m for m in manifest),'unverifiedInteractions':errors}))
+if errors: raise RuntimeError('Native interactions unverified: '+', '.join(errors))
+assert len(manifest)==12

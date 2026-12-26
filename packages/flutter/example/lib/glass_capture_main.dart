@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:span/span.dart';
 import 'glass_demo.dart';
 
-void main() => runApp(const MaterialApp(
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeSpanGlass();
+  runApp(const MaterialApp(
   debugShowCheckedModeBanner: false,
   home: _Capture(),
 ));
+}
 
 class _Capture extends StatefulWidget {
   const _Capture();

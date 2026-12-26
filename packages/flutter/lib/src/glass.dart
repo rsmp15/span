@@ -5,6 +5,9 @@ export 'package:fluid_glass/fluid_glass.dart'
     show Backdrop, GlassQuality, GlassQualityScope, LayerBackdrop,
         LiquidGroupAction, LiquidMenuItem, LiquidSheetItem;
 
+/// Optional first-frame shader preload for native showcase apps.
+Future<void> initializeSpanGlass() => fg.FluidGlass.ensureInitialized();
+
 /// The device selects the blur fallback automatically on unsupported/slow GPUs.
 fg.GlassQuality spanGlassQuality({bool forceLiquid = false}) =>
     forceLiquid ? fg.GlassDeviceTier.instance.ceiling : fg.GlassDeviceTier.instance.quality;
