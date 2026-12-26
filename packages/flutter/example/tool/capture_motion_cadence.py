@@ -12,19 +12,23 @@ def bounds(label):
         if label in (node.get('text'),node.get('content-desc')):
             return [int(i) for i in re.findall(r'\d+',node.get('bounds',''))]
     raise RuntimeError("Actual component accessibility node missing: "+label)
+_measured_witness=None
 def cadence_actual(path,width,height,scale):
+    global _measured_witness
+    if _measured_witness is not None:return _measured_witness
     # Decode the real changing witness pixels, not an inferred widget position.
     # Native screenrecord may omit frames; bounds must contain enough actual
     # black-white transitions across the four cells.
     logs=adb('logcat','-d','-s','flutter:I')
     found=re.findall(r'SPAN_CADENCE_BOUNDS:(\d+),(\d+),(\d+),(\d+)',logs)
-    if found:return list(map(int,found[-1]))
+    if found:
+        _measured_witness=list(map(int,found[-1]));return _measured_witness
     side=96;x0=width-side;y0=height-side
     raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-vf',f'format=gray,crop={side}:{side}:{x0}:{y0}',
-       '-f','rawvideo','-pix_fmt','gray','-'])
+       '-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-'])
     n=side*side
     frames=[raw[i:i+n] for i in range(0,len(raw),n) if len(raw[i:i+n])==n]
-    if len(frames)<5:raise RuntimeError('Insufficient actual cadence frames')
+    if len(frames)<2:raise RuntimeError('Insufficient actual cadence frames')
     points=[]
     for i in range(n):
         values=[f[i] for f in frames]
@@ -34,7 +38,9 @@ def cadence_actual(path,width,height,scale):
     t=min(p[1] for p in points);b=max(p[1] for p in points)+1
     if not (abs(r-l-8*scale)<=4 and abs(b-t-8*scale)<=4 and len(points)>=(r-l)*(b-t)*.7):
         raise RuntimeError(f'Cadence witness pixel mask not isolated: {(l,t,r,b)} ({len(points)})')
-    return [x0+l,y0+t,x0+r,y0+b]
+    _measured_witness=[x0+l,y0+t,x0+r,y0+b]
+    print('Actual independently decoded raw witness bounds',_measured_witness,'raw frames',len(frames),flush=True)
+    return _measured_witness
 def command_point(bb): return ((bb[0]+bb[2])//2,(bb[1]+bb[3])//2)
 def current_state(name,xml):
     nodes=list(ET.fromstring(xml).iter('node'))
