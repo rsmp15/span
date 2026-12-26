@@ -1,7 +1,7 @@
 name: Span original-source Next.js docs
 on:
   push:
-    branches: ['main', 'codex/span-heroui-source-docs']
+    branches: ['main', 'codex/span-heroui-source-docs', 'codex/span-motion-docs']
     paths: ['packages/docs-web/**', '.github/workflows/span-react-docs.yml']
   workflow_dispatch:
 permissions:
@@ -36,7 +36,7 @@ jobs:
           trap 'kill "$server"' EXIT
           for _ in {1..20}; do curl -fs http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
           SPAN_SKIP_THUMBNAILS=1 npm test
-      - name: Capture 88 actual React component web previews
+      - name: Capture 212 actual React component web previews
         working-directory: packages/docs-web
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory out >/tmp/span-preview-server.log 2>&1 &
@@ -44,7 +44,7 @@ jobs:
           trap 'kill "$server"' EXIT
           for _ in {1..20}; do curl -fs http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           npm run previews
-          test "$(find out/previews -name '*.png' | wc -l)" -eq 88
+          test "$(find out/previews -name '*.png' | wc -l)" -eq 212
       - name: Browser verify exact website
         working-directory: packages/docs-web
         run: |
