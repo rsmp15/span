@@ -1,0 +1,206 @@
+[
+  {
+    "componentId": "glass-card",
+    "archiveFile": "screenshots/CDEB6AC5-E476-4157-9D47-A1AC4581E48A.png",
+    "bytes": 497626,
+    "sha256": "82ddc1b2117e8a4e5bb81525ebd13305a8231e5f735e916ce93668abbdc48788",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "CDEB6AC5-E476-4157-9D47-A1AC4581E48A.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-card_0_3CFD7C82-1EAA-46C8-B58B-D3A77F425399.png",
+      "timestamp": 1798326587.96
+    }
+  },
+  {
+    "componentId": "glass-menu",
+    "archiveFile": "screenshots/8C1C3E0C-9F13-4086-9884-54C1E1C024DC.png",
+    "bytes": 122692,
+    "sha256": "ed058b29e718f33bec9131b8eafd4906dc89320b25a423835915911c81d254f1",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "8C1C3E0C-9F13-4086-9884-54C1E1C024DC.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-menu_0_69762171-7F10-45B2-A52E-594CA35DBF68.png",
+      "timestamp": 1798326563.626
+    }
+  },
+  {
+    "componentId": "glass-switch",
+    "archiveFile": "screenshots/C124DF84-556E-40EB-A1FE-3A0F9AA805B2.png",
+    "bytes": 115969,
+    "sha256": "70f2304e31844afa5bf34ee52e03a3ab198c1c0df299e74466724d9edde15386",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "C124DF84-556E-40EB-A1FE-3A0F9AA805B2.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-switch_0_5856B691-EE0C-4D88-B77B-5D6E07E01D31.png",
+      "timestamp": 1798326534.81
+    }
+  },
+  {
+    "componentId": "glass-slider",
+    "archiveFile": "screenshots/51960628-2898-445F-82EA-A0365730D4E0.png",
+    "bytes": 121375,
+    "sha256": "0974c36ce010fe2448ebd227b928b6247ee51e6d95df9fa12914a1867801ffbe",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "51960628-2898-445F-82EA-A0365730D4E0.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-slider_0_03E5943C-69E7-42CA-838B-2C8D641E823B.png",
+      "timestamp": 1798326501.299
+    }
+  },
+  {
+    "componentId": "glass-segmented-control",
+    "archiveFile": "screenshots/9982DAF6-9456-467C-9A4C-DF7A94C7824A.png",
+    "bytes": 128920,
+    "sha256": "9910a0b84189019367d497774d609b92b8467e77379fdf1e96caacd97ce4b2b8",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "9982DAF6-9456-467C-9A4C-DF7A94C7824A.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-segmented-control_0_BB125131-4EEE-4ABA-949C-9DE66162DDA1.png",
+      "timestamp": 1798326473.791
+    }
+  },
+  {
+    "componentId": "glass-search-bar",
+    "archiveFile": "screenshots/36C25D9B-B254-4B57-8BEB-FE9D4EF53FE5.png",
+    "bytes": 163826,
+    "sha256": "d168d29789a983668f8ee112ceb871404f89e12ad66b9be6e53526d31833ebd4",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "36C25D9B-B254-4B57-8BEB-FE9D4EF53FE5.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-search-bar_0_9BDC60D3-B19C-4778-ADF3-8FA52F37808F.png",
+      "timestamp": 1798326443.638
+    }
+  },
+  {
+    "componentId": "glass-sheet",
+    "archiveFile": "screenshots/EBAA9F85-6A10-46E9-A41F-CC8D19ED5462.png",
+    "bytes": 119296,
+    "sha256": "6e6074987bcfc436afd2608b45e136e325632e585b6085443324cb49e42e1c1e",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "EBAA9F85-6A10-46E9-A41F-CC8D19ED5462.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-sheet_0_030B8419-735F-4E60-991D-A6B6DEBC48DE.png",
+      "timestamp": 1798326417.124
+    }
+  },
+  {
+    "componentId": "glass-morphing-controls",
+    "archiveFile": "screenshots/EAA91037-611F-4703-9708-043434E1ADA9.png",
+    "bytes": 642451,
+    "sha256": "fd516c0d3d7bbcbefd3654affd5e797bcd4baadb6a34c6eea0646d698a810d6a",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "EAA91037-611F-4703-9708-043434E1ADA9.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-morphing-controls_0_697B7DEA-B431-4E36-A692-9A1C4894E122.png",
+      "timestamp": 1798326385.969
+    }
+  },
+  {
+    "componentId": "glass-navigation-bar",
+    "archiveFile": "screenshots/1495B116-9B04-44E3-9447-22409679CA58.png",
+    "bytes": 177448,
+    "sha256": "1928689385cc9f1e25d7a13e8042458c41479ec638b4333e1cc7c4b406039cf8",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "1495B116-9B04-44E3-9447-22409679CA58.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-navigation-bar_0_95B1D58B-0113-4BE8-81BB-BABB6C3F6C33.png",
+      "timestamp": 1798326357.515
+    }
+  },
+  {
+    "componentId": "glass-tab-bar",
+    "archiveFile": "screenshots/67C93CCC-D9F1-47BA-8C62-44AF5938329B.png",
+    "bytes": 179930,
+    "sha256": "69be71491cc44f929f6bf04180102b29b418304f6ba90a3aae68ddad6ef604b5",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "67C93CCC-D9F1-47BA-8C62-44AF5938329B.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-tab-bar_0_A7E100FF-CBB3-4BDB-BF49-CEA04B22288A.png",
+      "timestamp": 1798326335.434
+    }
+  },
+  {
+    "componentId": "glass-toolbar",
+    "archiveFile": "screenshots/56EBA634-3ADB-4D38-9431-B0C42D19BAE1.png",
+    "bytes": 750452,
+    "sha256": "67ce90acc8701532680eb519a4632271b0a0a90cae9298549858f6006c502694",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "56EBA634-3ADB-4D38-9431-B0C42D19BAE1.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-toolbar_0_15706914-17A3-4F17-8128-9E1EAB66B540.png",
+      "timestamp": 1798326233.852
+    }
+  },
+  {
+    "componentId": "glass-button",
+    "archiveFile": "screenshots/C8E69E7A-EB7B-4C2E-9AC2-15CC81AEB039.png",
+    "bytes": 669569,
+    "sha256": "6c0c4a30c75404318f26b20859ec37089d8ce71bd442f5d16e5fd6ebac1e5acc",
+    "width": 1206,
+    "height": 2622,
+    "attachment": {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "08EE5172-83E4-4161-AB10-EE92FD41286F",
+      "deviceName": "iPhone 16 Pro",
+      "exportedFileName": "C8E69E7A-EB7B-4C2E-9AC2-15CC81AEB039.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Span-glass-button_0_0B003826-449F-48CE-BE75-AFD0D45FD23A.png",
+      "timestamp": 1798326192.988
+    }
+  }
+]
