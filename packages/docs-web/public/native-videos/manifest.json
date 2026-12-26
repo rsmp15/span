@@ -19990,6 +19990,350 @@
           "maxTimestampDeltaUs": 0
         }
       }
+    },
+    {
+      "componentId": "motion-parallax-carousel",
+      "framework": "flutter",
+      "file": "flutter/motion-parallax-carousel.mp4",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "interaction": "Actual native physical left swipe: Highland \u2192 Coastline, Card 2.",
+      "durationMs": 2427,
+      "width": 540,
+      "height": 1200,
+      "bytes": 138039,
+      "sha256": "8c059a3a650ec804bf2c444ccad974d167de5bff02d8dc77d14b8aa5d098017a",
+      "theme": "light",
+      "implementationCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "captureNote": "Actual Android emulator screenrecord, raw H.264 capture bytes; no re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 2427 ms; delivered 2427 ms; timeline scale 1; 18 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Visible native target: Highland",
+        "assertedAfter": "Visible native result: Card 2",
+        "beforeSha256": "db5a1bfea3ea538aadcf803e345dce44864321de183e7fac239d0592d1f929db",
+        "afterSha256": "9d0d6f6cb7278401cfc63a19d8cca88b4094f10fcae2159cabc734d8b3497c30",
+        "gesturePathDevicePx": [
+          810,
+          614,
+          216,
+          614
+        ],
+        "gestureDeviceSizePx": [
+          1080,
+          2400
+        ],
+        "recording": {
+          "method": "Actual Android emulator screenrecord, raw H.264 capture bytes; no re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 2427,
+          "timelineScale": 1,
+          "normalizedDurationMs": 2427,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 18
+        },
+        "artifactId": 17936914301,
+        "artifactSha256": "f2caa38485ecf76405ae6cf73e1e171a694f4c89a0e789501e2d715f42a77261",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52013642768/artifacts/17936914301",
+        "originalArtifactId": 17937715935,
+        "originalArtifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/motion-parallax-carousel.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 3204,
+          "sha256": "3259c06f80dba4db1c033726e39bf8dfb181f6e14db52fc9feb19393e518f0e4"
+        },
+        "animation": {
+          "file": "flutter/motion-parallax-carousel.animated.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 21836,
+          "sha256": "bed0f184d13690d8b74ef112c45dd2920a3519d05c6d00a1770718e66ed01ff3"
+        },
+        "durationMs": 2375,
+        "sourceSha256": "8c059a3a650ec804bf2c444ccad974d167de5bff02d8dc77d14b8aa5d098017a"
+      },
+      "webm": {
+        "file": "flutter/motion-parallax-carousel.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 2427,
+        "bytes": 50043,
+        "sha256": "acd41168932dc0dcd86b06d032722ee84fd49ccde2dd17fdd789224ba6614c28",
+        "sourceSha256": "8c059a3a650ec804bf2c444ccad974d167de5bff02d8dc77d14b8aa5d098017a",
+        "ssim": 0.9879023333333333,
+        "timelineVerification": {
+          "frameCount": 18,
+          "maxTimestampDeltaUs": 489
+        }
+      }
+    },
+    {
+      "componentId": "motion-stack-carousel",
+      "framework": "flutter",
+      "file": "flutter/motion-stack-carousel.mp4",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "interaction": "Actual native physical left swipe: Highland \u2192 Coastline, Card 2.",
+      "durationMs": 2325,
+      "width": 540,
+      "height": 1200,
+      "bytes": 86910,
+      "sha256": "e7c6d69e1614406de70f51da774df8886bad6b6569ba592af1dacfb8bea2d2fd",
+      "theme": "light",
+      "implementationCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "captureNote": "Actual Android emulator screenrecord, raw H.264 capture bytes; no re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 2325 ms; delivered 2325 ms; timeline scale 1; 12 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Visible native target: Highland",
+        "assertedAfter": "Visible native result: Card 2",
+        "beforeSha256": "c6969537c465ac813b6af331fb0f15f58a30d3043165c3c13a1d91128a47e29c",
+        "afterSha256": "e6271aed983727a9185e500cf02d3cceeb6c78d82c7c0d25b52f0bfb90fcb9b3",
+        "gesturePathDevicePx": [
+          810,
+          645,
+          216,
+          645
+        ],
+        "gestureDeviceSizePx": [
+          1080,
+          2400
+        ],
+        "recording": {
+          "method": "Actual Android emulator screenrecord, raw H.264 capture bytes; no re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 2325,
+          "timelineScale": 1,
+          "normalizedDurationMs": 2325,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 12
+        },
+        "artifactId": 17936914301,
+        "artifactSha256": "f2caa38485ecf76405ae6cf73e1e171a694f4c89a0e789501e2d715f42a77261",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52013642768/artifacts/17936914301",
+        "originalArtifactId": 17937715935,
+        "originalArtifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/motion-stack-carousel.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 2990,
+          "sha256": "38d0e62ee5a7f6f9b9e89855ded207e2425cf16d96ce3988feb4b6adf24b263a"
+        },
+        "animation": {
+          "file": "flutter/motion-stack-carousel.animated.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 12142,
+          "sha256": "242561dbc4602fe56c697ec49a9d50353ed8294934f42157ecab86dad50bb067"
+        },
+        "durationMs": 2375,
+        "sourceSha256": "e7c6d69e1614406de70f51da774df8886bad6b6569ba592af1dacfb8bea2d2fd"
+      },
+      "webm": {
+        "file": "flutter/motion-stack-carousel.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 2324,
+        "bytes": 33137,
+        "sha256": "97ce15bcb1e54881dded7a1863b3ff77db93c985d26b663f37057212116a1fea",
+        "sourceSha256": "e7c6d69e1614406de70f51da774df8886bad6b6569ba592af1dacfb8bea2d2fd",
+        "ssim": 0.9905155833333333,
+        "timelineVerification": {
+          "frameCount": 12,
+          "maxTimestampDeltaUs": 478
+        }
+      }
+    },
+    {
+      "componentId": "motion-swipe-actions",
+      "framework": "flutter",
+      "file": "flutter/motion-swipe-actions.mp4",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "interaction": "Actual native physical left swipe on Design review reveals Pin and Archive. The later Archive action is separately verified by a still; not shown in this clip.",
+      "durationMs": 1734,
+      "width": 540,
+      "height": 1200,
+      "bytes": 27068,
+      "sha256": "eb2ebd94a1b10270d09985fe2c883e4542f7eea2306dcfb7ff2bf1a407751694",
+      "theme": "light",
+      "implementationCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "captureNote": "Actual Android emulator screenrecord, raw H.264 capture bytes; no re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 1734 ms; delivered 1734 ms; timeline scale 1; 10 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Visible native target: Design review",
+        "assertedAfter": "Native Pin/Archive actions visible; no archive execution in the clip.",
+        "beforeSha256": "81719a19df79d0191d381afff1d22ad8433e58be95c997461ec2fd0017b9d094",
+        "afterSha256": "6fea685d9c50c961275f9929632661b80bb3786a2f896d590beb7119c0176273",
+        "gesturePathDevicePx": [
+          810,
+          425,
+          216,
+          425
+        ],
+        "gestureDeviceSizePx": [
+          1080,
+          2400
+        ],
+        "recording": {
+          "method": "Actual Android emulator screenrecord, raw H.264 capture bytes; no re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 1734,
+          "timelineScale": 1,
+          "normalizedDurationMs": 1734,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 10
+        },
+        "artifactId": 17936914301,
+        "artifactSha256": "f2caa38485ecf76405ae6cf73e1e171a694f4c89a0e789501e2d715f42a77261",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52013642768/artifacts/17936914301",
+        "originalArtifactId": 17937715935,
+        "originalArtifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/motion-swipe-actions.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 1920,
+          "sha256": "a6f4b8655fe1e1449d0ebd83a6fa86f6e17a5912a64e3a28a1f70204cf3c2a67"
+        },
+        "animation": {
+          "file": "flutter/motion-swipe-actions.animated.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 5320,
+          "sha256": "b8eb204c26781979f51d43c59e771d122cd01f70d52e2017ee2bcb0ef3800e75"
+        },
+        "durationMs": 1750,
+        "sourceSha256": "eb2ebd94a1b10270d09985fe2c883e4542f7eea2306dcfb7ff2bf1a407751694"
+      },
+      "webm": {
+        "file": "flutter/motion-swipe-actions.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 1734,
+        "bytes": 12197,
+        "sha256": "b8165e305d71205559571a180899a2380c139d8bcf9d869adab9c2211b82997d",
+        "sourceSha256": "eb2ebd94a1b10270d09985fe2c883e4542f7eea2306dcfb7ff2bf1a407751694",
+        "ssim": 0.9981070000000001,
+        "timelineVerification": {
+          "frameCount": 11,
+          "maxTimestampDeltaUs": 467
+        }
+      }
+    },
+    {
+      "componentId": "motion-draggable-card",
+      "framework": "flutter",
+      "file": "flutter/motion-draggable-card.mp4",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011293833",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 36)",
+        "osVersion": "16 (API 36)",
+        "simulator": true
+      },
+      "interaction": "Actual native physical right drag: Drag me card moves to Right dock.",
+      "durationMs": 1923,
+      "width": 540,
+      "height": 1200,
+      "bytes": 70192,
+      "sha256": "967665c152662dcf35e5cf14419c7ce98daedd4c06ed69eaa3d7935399137557",
+      "theme": "light",
+      "implementationCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "captureNote": "Actual Android emulator screenrecord, raw H.264 capture bytes; no re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 1923 ms; delivered 1923 ms; timeline scale 1; 14 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Visible native target: Drag me",
+        "assertedAfter": "Visible native result: Right dock",
+        "beforeSha256": "3c8f2ee5d0bd6b08b4a2e3aac72877aec4d66426f764e2124fa89a568387e254",
+        "afterSha256": "d90110f7ffc6c922457a0d4db0c9fb1028a1c037c9802e55c98a3f6989177ee2",
+        "gesturePathDevicePx": [
+          254,
+          564,
+          896,
+          564
+        ],
+        "gestureDeviceSizePx": [
+          1080,
+          2400
+        ],
+        "recording": {
+          "method": "Actual Android emulator screenrecord, raw H.264 capture bytes; no re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 1923,
+          "timelineScale": 1,
+          "normalizedDurationMs": 1923,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 14
+        },
+        "artifactId": 17936914301,
+        "artifactSha256": "f2caa38485ecf76405ae6cf73e1e171a694f4c89a0e789501e2d715f42a77261",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52013642768/artifacts/17936914301",
+        "originalArtifactId": 17937715935,
+        "originalArtifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011293833/artifacts/17937715935"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/motion-draggable-card.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 2566,
+          "sha256": "de2c5973ba8f8c86d48d6f40ac1c8a447fc56cce4dfaf9f74786060954a4fc78"
+        },
+        "animation": {
+          "file": "flutter/motion-draggable-card.animated.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 9976,
+          "sha256": "ebb962a9aa096de881c0b087a10c19f9f25cadc0701b0a99d0c43dc4b6f03e6a"
+        },
+        "durationMs": 1875,
+        "sourceSha256": "967665c152662dcf35e5cf14419c7ce98daedd4c06ed69eaa3d7935399137557"
+      },
+      "webm": {
+        "file": "flutter/motion-draggable-card.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 1924,
+        "bytes": 25174,
+        "sha256": "5b4486d90a1b469ba11fdd4d97d4755d6fee3c23dcf35891e1d0dc75a073a48d",
+        "sourceSha256": "967665c152662dcf35e5cf14419c7ce98daedd4c06ed69eaa3d7935399137557",
+        "ssim": 0.9973259333333334,
+        "timelineVerification": {
+          "frameCount": 14,
+          "maxTimestampDeltaUs": 367
+        }
+      }
     }
   ]
 }
