@@ -2,8 +2,9 @@ import {chromium} from '@playwright/test';
 import {mkdir,readFile,stat} from 'node:fs/promises';
 const data=JSON.parse(await readFile(new URL('../src/snippets.json',import.meta.url),'utf8'));
 const modes=['dark','light'];
-const names=Object.keys(data);
-if(names.length!==106) throw Error('Expected 106 web reference families');
+const metadata=JSON.parse(await readFile(new URL('../../../catalog/components.json',import.meta.url),'utf8'));
+const names=metadata.components.filter(c=>['core','motion'].includes(c.family)).map(c=>c.id);
+if(names.length!==106||names.some(name=>!data[name])) throw Error('Expected 106 baseline web reference families');
 await mkdir(new URL('../out/previews/',import.meta.url),{recursive:true});
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try{

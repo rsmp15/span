@@ -30,7 +30,7 @@ const licenseFiles=[
 for(const [target,p] of licenseFiles) files.set('docs/'+target,await readFile(path.join(repoRoot,p)));
 const metadata={
   schemaVersion:1,docsRevision:snapshot.docsRevision,catalogSha256:snapshot.catalogSha256,snippetsSha256:snapshot.snippetsSha256,
-  counts:{families:106,examples:318,core:44,motion:62},upstream:snapshot.upstream,frameworks:snapshot.frameworks,
+  counts:snapshot.counts,upstream:snapshot.upstream,frameworks:snapshot.frameworks,
   scope:snapshot.scope,
   licenseDistribution:'Root Apache-2.0 and complete applicable MIT notices included. The export contains documentation and source-backed native examples only, not upstream videos, Pro material, user-supplied assets, device bezels, commercial content, or runtime library dependencies. No assertion about ownership or license of any user-provided asset.',
   licenseFiles:licenseFiles.map(([p,sourcePath])=>({path:'/docs/'+p,sourcePath,sha256:hash(files.get('docs/'+p))})),
@@ -64,6 +64,7 @@ for(const [f,meta] of Object.entries(snapshot.frameworks)){
   fullSections.push(start,impl);
   for(const c of snapshot.components){
     const ex=c.examples[f];
+    if(!ex)continue;
     const md=[
       '# '+c.title+' — '+meta.title,
       'Component ID: `'+c.id+'` · Family: '+c.family+' · Verification: `'+ex.verification+'`',
@@ -74,8 +75,9 @@ for(const [f,meta] of Object.entries(snapshot.frameworks)){
       '- Example source: '+ex.source,
       ...(ex.implementation?['- Implementation source: '+ex.implementation]:[]),
       '- Example SHA-256: `'+ex.sha256+'`',
-      '- Reference: '+c.upstream.repository+'/tree/'+c.upstream.commit+' ('+c.upstream.license+')',
-      '- Setup: '+meta.install,
+      '- Reference: '+c.upstream.repository+(c.upstream.commit?'/tree/'+c.upstream.commit:'')+' ('+c.upstream.license+')',
+      ...(ex.verifiedRun?['- Exact verification run: '+ex.verifiedRun,'- Verification scope: '+ex.verifiedStatus,'- Pinned package source: '+ex.packageSource]:[]),
+      '- Setup: '+(ex.setup??meta.install),
       snapshot.scope,licenseNote
     ].join('\n\n');
     docs('docs/'+f+'/'+c.id+'.md',md);
@@ -83,9 +85,9 @@ for(const [f,meta] of Object.entries(snapshot.frameworks)){
   }
 }
 const fwLinks=Object.entries(snapshot.frameworks).map(([f,m])=>'- ['+m.title+' setup](/docs/'+f+'/getting-started.md) · [Implementation](/docs/'+f+'/implementation.md)');
-const index=['# Span developer documentation','> Native Flutter, SwiftUI and Kotlin Compose component source. 106 families, 318 source-backed examples.','## Framework setup',...fwLinks,'## Machine-readable documentation','- [All component links](/llms-components.txt)','- [All full examples](/llms-full.txt)','- [Usage patterns](/llms-patterns.txt)','- [Design tokens and principles](/DESIGN.md)','- [Manifest and attribution](/docs/manifest.json)','- [Read-only local MCP server ZIP](/mcp/span-mcp.zip)','- [Root license](/docs/LICENSE) · [NOTICE](/docs/NOTICE)',snapshot.scope].join('\n\n');
+const index=['# Span developer documentation','> Native Flutter, SwiftUI and Kotlin Compose component source. '+snapshot.counts.families+' families, '+snapshot.counts.examples+' source-backed examples.','## Framework setup',...fwLinks,'## Machine-readable documentation','- [All component links](/llms-components.txt)','- [All full examples](/llms-full.txt)','- [Usage patterns](/llms-patterns.txt)','- [Design tokens and principles](/DESIGN.md)','- [Manifest and attribution](/docs/manifest.json)','- [Read-only local MCP server ZIP](/mcp/span-mcp.zip)','- [Root license](/docs/LICENSE) · [NOTICE](/docs/NOTICE)',snapshot.scope].join('\n\n');
 docs('llms.txt',index);
-docs('llms-components.txt',['# Span component index','106 distinct native families. Every linked file contains its exact source-backed snippet and verification/provenance.','| Component | Family | Flutter | SwiftUI | Kotlin |','|---|---|---|---|---|',...snapshot.components.map(c=>'| '+esc(c.id)+' | '+c.family+' | '+Object.keys(snapshot.frameworks).map(f=>'['+snapshot.frameworks[f].title+'](/docs/'+f+'/'+c.id+'.md)').join(' | ')+' |'),snapshot.scope].join('\n'));
+docs('llms-components.txt',['# Span component index',snapshot.counts.families+' distinct native families. Every linked file contains its exact source-backed snippet and verification/provenance. Unavailable framework examples are not linked.','| Component | Family | Flutter | SwiftUI | Kotlin |','|---|---|---|---|---|',...snapshot.components.map(c=>'| '+esc(c.id)+' | '+c.family+' | '+Object.keys(snapshot.frameworks).map(f=>c.examples[f]?'['+snapshot.frameworks[f].title+'](/docs/'+f+'/'+c.id+'.md)':'Not available').join(' | ')+' |'),snapshot.scope].join('\n'));
 const patterns=[
  ['Theme and semantic color',['button','surface','chip']],
  ['State and controlled forms',['checkbox','switch','text-field','radio-group','input-otp']],
@@ -135,4 +137,4 @@ files.set('mcp/span-mcp.zip',zip(bundle));
 for(const [rel,data] of files){
   const target=path.join(out,rel);await mkdir(path.dirname(target),{recursive:true});await writeFile(target,data);
 }
-console.log(JSON.stringify({out,files:files.size,components:snapshot.components.length,examples:318,bundleBytes:files.get('mcp/span-mcp.zip').length,docsRevision:snapshot.docsRevision}));
+console.log(JSON.stringify({out,files:files.size,components:snapshot.components.length,examples:snapshot.counts.examples,bundleBytes:files.get('mcp/span-mcp.zip').length,docsRevision:snapshot.docsRevision}));

@@ -23,7 +23,8 @@ const languages: {id:Framework;name:string;setup:string;status:string;url:string
   {id:"swift",name:"SwiftUI",setup:"For iOS 16+, add the local packages/swift package to your Xcode project, link SpanUI and display ExampleView().",status:"Verified at a0aa81b4: all 106 catalog entries traversed, 4 iOS simulator UI tests and 5 Swift package unit tests passed; 62 motion screenshot attachments exported. The web preview is React, not SwiftUI.",url:"https://github.com/rsmp15/span/tree/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift",run:"https://github.com/rsmp15/span/actions/runs/51960355599"},
   {id:"kotlin",name:"Kotlin",setup:"Use JDK 17, Android SDK 35 and Gradle 8.9. Include packages/kotlin :span as an implementation dependency. Call Example() from setContent.",status:"Verified at e4fbf9b5: all 106 catalog navigations and 8 Android API 35 emulator tests passed, with build and unit checks. The web preview is React, not Kotlin.",url:"https://github.com/rsmp15/span/tree/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin",run:"https://github.com/rsmp15/span/actions/runs/51959705693"},
 ];
-const data = snippets as Record<string, Record<Framework,{code:string;source:string;implementation?:string}>>;
+type ExampleSnippet={code:string;source:string;implementation?:string;verification?:{status:string;setup:string;packageSource:string;run:string}};
+const data = snippets as Record<string,Partial<Record<Framework,ExampleSnippet>>>;
 const docsRoot="https://github.com/rsmp15/span";
 const items = catalog.categories.flatMap(category=>category.items);
 const componentIds = new Set(items.map(item=>item.name));
@@ -37,7 +38,7 @@ function Brand(){return <a className="span-brand" href="./"><svg className="span
 function SidebarHeader(){return <><Brand/><div className="docs-pill flex items-center gap-2 h-9 px-3 text-[13px]"><span>Native components</span><span className="ms-auto text-xs">{items.length}</span></div><div className="flex items-center flex-wrap gap-1 text-xs text-(--docs-fg-muted)"><span>Flutter</span><span>·</span><span>SwiftUI</span><span>·</span><span>Kotlin</span></div></>}
 function Setup(){return <section className="mt-12" id="setup"><h2 className="scroll-m-28 text-xl font-semibold mb-4">Quick Start</h2><div className="grid gap-3">{languages.map(lang=><article className="rounded-xl bg-(--docs-card) p-4" key={lang.id}><h3 className="font-semibold">{lang.name}</h3><p className="span-setup mt-2">{lang.setup}</p><a className="span-source text-sm mt-2 inline-block" href={lang.url}>Package source ↗</a></article>)}</div></section>}
 function Attribution(){return <p className="text-[13px] leading-6 text-(--docs-fg-muted) mt-10" id="attribution">Span is an independent adaptation of HeroUI Native (Apache-2.0) and public beUI Native motion families (MIT). The docs layout uses adapted open-source HeroUI docs code; selected motion web demos reuse MIT beUI React source. <a className="span-source" href="?guide=licenses">NOTICE</a> · <a className="span-source" href="./LICENSE">License</a>.</p>}
-function Overview(){return <><LandingIntro/><DocsTitle id="components">All Components</DocsTitle><DocsDescription>Explore all 106 Span families: 44 core and 62 motion components, with native Flutter, SwiftUI and Kotlin Compose usage examples.</DocsDescription><DocsBody className="mt-2"><PageActions title="All Components" framework="native" markdown="./llms-components.txt"/><ComponentsIndex/><Setup/><Attribution/></DocsBody></>}
+function Overview(){return <><LandingIntro/><DocsTitle id="components">All Components</DocsTitle><DocsDescription>Explore all {items.length} Span families: 44 core, 62 motion{items.length>106?", and "+(items.length-106)+" new native families":""}. Browse available Flutter, SwiftUI and Kotlin Compose source examples.</DocsDescription><DocsBody className="mt-2"><PageActions title="All Components" framework="native" markdown="./llms-components.txt"/><ComponentsIndex/><Setup/><Attribution/></DocsBody></>}
 function PreviewTabs({label,prefix,panel,options,value,onChange}:{label:string;prefix:string;panel:string;options:{id:string;label:string}[];value:string;onChange:(value:string)=>void}){
   function move(event:React.KeyboardEvent<HTMLButtonElement>,index:number){
     const count=options.length;
@@ -57,35 +58,43 @@ function PreviewTabs({label,prefix,panel,options,value,onChange}:{label:string;p
   </div>;
 }
 function Detail({component,mode}: {component:string;mode:Mode}) {
-  const [language,setLanguage]=useState<Framework>("flutter");
+  const [language,setLanguage]=useState<Framework>(()=>data[component].flutter?"flutter":data[component].swift?"swift":"kotlin");
   useEffect(()=>{const selected=new URLSearchParams(location.search).get("framework");if(selected==="flutter"||selected==="kotlin"||selected==="swiftui")setLanguage(selected==="swiftui"?"swift":selected);},[]);
+  function selectFramework(value:string){
+    const next=value as Framework;
+    setLanguage(next);setFeedback("");
+    const url=new URL(location.href);url.searchParams.set("framework",videoFramework[next]);
+    window.history.replaceState(null,"",url);
+  }
   const [feedback,setFeedback]=useState("");
   const [previewMode,setPreviewMode]=useState<"native"|"web">("native");
   const recording=useNativeRecording(component,videoFramework[language],componentIds);
   const item=items.find(i=>i.name===component)!;
   const snippet=data[component][language];
-  const isMotion=component.startsWith("motion-");
-  const meta=isMotion ? motionLanguages[language] : languages.find(l=>l.id===language)!;
-  const demoSource=getDemoSource(component);
-  async function copy(){try{await navigator.clipboard.writeText(snippet.code);setFeedback("Copied");}catch{setFeedback("Select code to copy");}}
-  const webReference=<>
+  const hasWebReference=!item.nativeOnly;
+  const isMotion=hasWebReference&&component.startsWith("motion-");
+  const meta=snippet?.verification ? {setup:snippet.verification.setup,status:snippet.verification.status,url:snippet.verification.packageSource,run:snippet.verification.run} : isMotion ? motionLanguages[language] : languages.find(l=>l.id===language)!;
+  const demoSource=hasWebReference?getDemoSource(component):null;
+  async function copy(){if(!snippet)return;try{await navigator.clipboard.writeText(snippet.code);setFeedback("Copied");}catch{setFeedback("Select code to copy");}}
+  const webReference=hasWebReference ? <>
     <ComponentPreviewContainer name={component}><WebDemo id={component}/></ComponentPreviewContainer>
     <p className="span-setup mt-3">{isMotion ? (demoSource?"Actual MIT beUI React web source adapted for Span.":"Independent React web visual reference based on public beUI Native behavior (MIT).") : (demoSource?"Actual open-source HeroUI React demo adapted for Span.":"Independent React web visual reference for this native-only component.")} This interactive web example is not native device footage. {demoSource?<a href={demoSource} className="span-source">Web demo source ↗</a>:null}</p>
-  </>;
-  return <><DocsTitle>{item.title}</DocsTitle><DocsDescription>Native screen recordings when available, interactive React reference, and source-backed examples for each native framework.</DocsDescription>
-    <PageActions title={item.title} framework={languages.find(l=>l.id===language)!.name} markdown={"./docs/"+videoFramework[language]+"/"+component+".md"}/>
+  </> : <div className="native-video-notice" role="status">No interactive React reference for this native-only family. Use the verified native source and recordings where available.</div>;
+  return <><DocsTitle>{item.title}</DocsTitle><DocsDescription>Native screen recordings and source-backed examples where verified{hasWebReference?", plus a separate interactive React reference":""}.</DocsDescription>
+    {snippet&&<PageActions key={language} title={item.title} framework={languages.find(l=>l.id===language)!.name} markdown={"./docs/"+videoFramework[language]+"/"+component+".md"}/>} 
     <DocsBody className="mt-4">
       <section id="preview"><h2 className="scroll-m-28 text-xl font-semibold mb-3">Preview</h2>
         <div className="native-preview-toolbar">
-          <PreviewTabs label="Framework" prefix="native-framework-" panel="native-usage-panel" options={languages.map(lang=>({id:lang.id,label:lang.name}))} value={language} onChange={value=>{setLanguage(value as Framework);setFeedback("");}}/>
-          <PreviewTabs label="Preview type" prefix="preview-" panel="native-preview-panel" options={[{id:"native",label:"Native video"},{id:"web",label:"Interactive web preview"}]} value={previewMode} onChange={value=>setPreviewMode(value as "native"|"web")}/>
+          <PreviewTabs label="Framework" prefix="native-framework-" panel="native-usage-panel" options={languages.map(lang=>({id:lang.id,label:lang.name}))} value={language} onChange={selectFramework}/>
+          <PreviewTabs label="Preview type" prefix="preview-" panel="native-preview-panel" options={hasWebReference?[{id:"native",label:"Native video"},{id:"web",label:"Interactive web preview"}]:[{id:"native",label:"Native video"}]} value={previewMode} onChange={value=>setPreviewMode(value as "native"|"web")}/>
         </div>
+        {item.nativeOnly&&<p className="span-setup mt-2">Verified source: {languages.filter(lang=>data[component][lang.id]).map(lang=>lang.name).join(" · ")}</p>}
         <div role="tabpanel" aria-labelledby={"preview-"+previewMode} id="native-preview-panel">
-          {previewMode==="native" ? <NativeVideoPreview key={component+"/"+language} recording={recording} title={item.title} fallback={webReference}/> : webReference}
+          {!snippet?<div className="native-video-notice" role="status">No verified {languages.find(l=>l.id===language)!.name} source or recording is available for {item.title} yet.</div>:previewMode==="native" ? <NativeVideoPreview key={component+"/"+language} recording={recording} title={item.title} fallback={webReference} hasWebReference={hasWebReference}/> : webReference}
         </div>
       </section>
       <section id="usage" className="mt-10"><h2 className="scroll-m-28 text-xl font-semibold mb-3">Usage</h2>
-        <div className="span-code overflow-hidden">
+      {snippet?<><div className="span-code overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 px-3 pt-3">
             <span className="text-sm font-medium">{languages.find(lang=>lang.id===language)?.name} source example</span>
             <a href="#preview" className="span-source text-xs">Change framework</a>
@@ -94,7 +103,7 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
           <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><pre><code>{snippet.code}</code></pre></div>
         </div>
         <p className="span-setup mt-4">{meta.setup}</p><p className="span-setup mt-2">{meta.status} Simulator evidence does not establish every variant, physical-device behavior, pixel-perfect fidelity, or exact upstream motion parity.</p>
-        <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={meta.url}>Package setup ↗</a><a className="span-source" href={meta.run}>Verification run ↗</a></div>
+        <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={meta.url}>Package setup ↗</a><a className="span-source" href={meta.run}>Verification run ↗</a></div></>: <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><p className="span-setup">No verified source-backed example for this framework. Choose {languages.filter(lang=>data[component][lang.id]).map(lang=>lang.name).join(" or ")}.</p></div>}
       </section>
       <Attribution/>
     </DocsBody></>
@@ -110,7 +119,7 @@ export default function App(){
     const requested=params.get("component"), capture=params.get("preview");
     setComponent(requested && data[requested]?requested:null);
     const requestedGuide=params.get("guide");setGuide(requestedGuide&&guideIds.has(requestedGuide)?requestedGuide as GuideId:null);
-    setPreview(capture && data[capture]?capture:null);
+    setPreview(capture && items.some(item=>item.name===capture&&!item.nativeOnly)?capture:null);
     setMode(params.get("theme")==="light" || (!params.has("theme") && localStorage.getItem("span-mode")==="light")?"light":"dark");
     setReady(true);
     if(params.get("search")==="1") requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('input[aria-label="Search components"]')?.focus());

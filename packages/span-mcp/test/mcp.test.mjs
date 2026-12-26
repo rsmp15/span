@@ -20,7 +20,7 @@ test('official SDK client performs MCP stdio handshake, lists and invokes read-o
       return JSON.parse(result.content[0].text);
     };
     const full=await call('span_list_components');
-    assert.equal(full.count,106);
+    assert.equal(full.count,snapshot.counts.families);
     assert.equal((await call('span_list_components',{family:'motion'})).count,62);
     const search=await call('span_search_components',{query:'motion checkbox',limit:10});
     assert.equal(search.components[0].id,'motion-checkbox');
@@ -32,6 +32,10 @@ test('official SDK client performs MCP stdio handshake, lists and invokes read-o
       assert.equal(got.example.sha256,expected.sha256);
       assert.equal((await call('span_get_setup',{framework})).framework,framework);
     }
+    for(const c of snapshot.components.filter(c=>!['core','motion'].includes(c.family))){for(const framework of ['flutter','swiftui','kotlin']){
+      if(c.examples[framework]){const got=await call('span_get_component',{id:c.id,framework});assert.equal(got.example.source,c.examples[framework].source);assert.equal(got.example.verifiedRun,c.examples[framework].verifiedRun);}
+      else {const err=await client.callTool({name:'span_get_component',arguments:{id:c.id,framework}});assert.equal(err.isError,true);assert.match(err.content[0].text,/no verified/);}
+    }}
     assert.equal((await call('span_get_design')).upstream.beui.license,'MIT');
     for (const args of [{id:'../LICENSE',framework:'flutter'},{id:'button',framework:'react'},{id:'button',framework:'flutter',path:'/etc/passwd'},{framework:'flutter'}]) {
       const err=await client.callTool({name:'span_get_component',arguments:args});

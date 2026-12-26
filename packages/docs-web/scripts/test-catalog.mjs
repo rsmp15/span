@@ -4,12 +4,17 @@ import {readFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const data=JSON.parse(await readFile(new URL('../src/snippets.json',import.meta.url),'utf8'));
 const nativeManifest=JSON.parse(await readFile(new URL('../public/native-videos/manifest.json',import.meta.url),'utf8'));
+const catalogMetadata=JSON.parse(await readFile(new URL('../../../catalog/components.json',import.meta.url),'utf8')).components;
+const baseline=catalogMetadata.filter(c=>['core','motion'].includes(c.family));
+const motionIds=baseline.filter(c=>c.family==='motion').map(c=>c.id);
+const expanded=catalogMetadata.filter(c=>!['core','motion'].includes(c.family));
 const frameworkLabels={flutter:'Flutter',swiftui:'SwiftUI',kotlin:'Kotlin'};
-assert.equal(Object.keys(data).length,106);
-assert.equal(Object.keys(data).filter(id=>id.startsWith("motion-")).length,62);
-for(const [name,examples] of Object.entries(data)){assert.equal(Object.keys(examples).length,3,name);for(const s of Object.values(examples)){assert.match(s.code,/Span|Motion|dev\.span/);assert.match(s.source,/github\.com\/rsmp15\/span\/blob\//);}}
+assert.equal(Object.keys(data).length,catalogMetadata.length);
+assert.equal(baseline.length,106);
+assert.equal(motionIds.length,62);
+for(const c of catalogMetadata){const examples=data[c.id];assert.ok(examples,c.id);assert.ok(Object.keys(examples).length>0&&Object.keys(examples).length<=3,c.id);if(baseline.includes(c))assert.equal(Object.keys(examples).length,3,c.id);for(const s of Object.values(examples)){assert.match(s.code,/Span|Motion|dev\.span/);assert.match(s.source,/github\.com\/rsmp15\/span\/blob\//);if(!baseline.includes(c))assert.ok(s.verification?.run&&s.verification?.packageSource,c.id);}}
 const finalPins={"kotlin":"e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc","flutter":"2d5d427a7bc587415ce110f95c92d09b62fc4003","swift":"a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da"};
-for(const [id,examples] of Object.entries(data)) if(id.startsWith('motion-')) for(const [lang,pin] of Object.entries(finalPins)) assert.ok(examples[lang].source.includes('/blob/'+pin+'/'),id+' '+lang+' source must use exact verified pin');
+for(const [id,examples] of Object.entries(data)) if(motionIds.includes(id)) for(const [lang,pin] of Object.entries(finalPins)) assert.ok(examples[lang].source.includes('/blob/'+pin+'/'),id+' '+lang+' source must use exact verified pin');
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  const context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
@@ -18,7 +23,7 @@ try{
  const pageErrors=[],overviewMP4Requests=[];page.on('pageerror',e=>pageErrors.push(String(e)));page.on("request",r=>{if(/\/native-videos\/.*\.(mp4|webm)(\?|$)/.test(r.url()))overviewMP4Requests.push(r.url());});
  await page.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
  await page.getByRole('heading',{name:'All Components',exact:true}).waitFor();
- assert.equal(await page.locator('a[href^="?component="]').count(),212);
+ assert.equal(await page.locator('a[href^="?component="]').count(),catalogMetadata.length*2);
  await page.locator('#nd-toc').waitFor({state:'visible'});
  if(!process.env.SPAN_SKIP_THUMBNAILS&&!nativeManifest.videos.some(v=>v.componentId==="button"&&v.framework==="flutter"&&v.thumbnail)){
    await page.locator('img[src="./previews/button-dark.png"]').waitFor({state:'visible'});
@@ -70,6 +75,10 @@ try{
  }
  await page.getByRole('tab',{name:'Flutter',exact:true}).click();
  await page.getByRole('tab',{name:'Flutter',exact:true}).press('ArrowRight');
+ await expect(page.getByRole('tab',{name:'SwiftUI',exact:true})).toHaveAttribute('aria-selected','true');
+ await expect(page.locator('#native-usage-panel pre')).toHaveText(data.button.swift.code);
+ assert.equal(new URL(page.url()).searchParams.get('framework'),'swiftui');
+ await page.reload({waitUntil:'domcontentloaded'});
  await expect(page.getByRole('tab',{name:'SwiftUI',exact:true})).toHaveAttribute('aria-selected','true');
  await expect(page.locator('#native-usage-panel pre')).toHaveText(data.button.swift.code);
  await page.getByRole('tab',{name:'Flutter',exact:true}).click();
@@ -280,7 +289,6 @@ try{
  });
 
  // Every motion family renders its own live reference and changes observable state via a real input or action.
- const motionIds=Object.keys(data).filter(id=>id.startsWith("motion-"));
  for(const id of motionIds) await runCase(id,async()=>{
    const demo=await openDemo(id);
    const reference=demo.locator('[data-motion-family]');
@@ -339,6 +347,26 @@ try{
    await expect(page.getByRole('link',{name:'Verification run ↗'})).toHaveAttribute('href','https://github.com/rsmp15/span/actions/runs/'+run);
  }
  console.log('PASS: all 186 motion snippet source pins and each final native verification link.');
+ for(const c of expanded){
+   await page.goto('http://127.0.0.1:8766/?component='+c.id,{waitUntil:'domcontentloaded'});
+   await expect(page.getByRole('tab',{name:'Interactive web preview',exact:true})).toHaveCount(0);
+   for(const [framework,key] of [['flutter','flutter'],['swiftui','swift'],['kotlin','kotlin']]){
+     await page.getByRole('tab',{name:frameworkLabels[framework],exact:true}).click();
+     const snippet=data[c.id][key];
+     if(snippet){
+       await expect(page.locator('#native-usage-panel pre')).toHaveText(snippet.code);
+       await expect(page.getByRole('link',{name:'Verification run ↗'})).toHaveAttribute('href',snippet.verification.run);
+       const md=await page.request.get('http://127.0.0.1:8766/docs/'+framework+'/'+c.id+'.md');
+       assert.equal(md.status(),200);assert.match(await md.text(),/Verification scope/);
+     }else{
+       await expect(page.locator('#native-usage-panel')).toContainText('No verified source-backed example');
+       await expect(page.getByRole('button',{name:'Copy code',exact:true})).toHaveCount(0);
+       await expect(page.locator('#native-preview-panel video')).toHaveCount(0);
+       await expect(page.getByRole('link',{name:'Download MD',exact:true})).toHaveCount(0);
+     }
+   }
+   console.log('PASS verified native-only family/source availability:',c.id);
+ }
 
  assert.deepEqual(failures,[], "One or more demo interactions failed");
  console.log('PASS: real pointer/keyboard interaction and observable state across button, controls, overlays, action menus, links, and input examples.');
@@ -452,5 +480,5 @@ try{
   for(const file of ['LICENSE','NOTICE','THIRD_PARTY_NOTICES.txt','MOTION-LICENSE','llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','mcp/span-mcp.zip','docs/flutter/checkbox.md','docs/swiftui/checkbox.md','docs/kotlin/checkbox.md']){const response=await p.request.get('http://127.0.0.1:8766/'+file);assert.equal(response.status(),200,file);assert.ok((await response.body()).length>100,file);}
   await c.close();console.log('PASS: real mobile '+width+'px navigation, clipboard, framework tabs, bezel, focus, search, Markdown and developer downloads.');
  }
- console.log('PASS: 318 source references; 106 overview cards; search; native tabs; clipboard; live React example and no iframe; mobile menu.');
+ console.log('PASS: '+Object.values(data).reduce((n,v)=>n+Object.keys(v).length,0)+' available source references; '+catalogMetadata.length+' overview cards; search; native tabs; clipboard; live React example and no iframe; mobile menu.');
 }finally{await browser.close();}

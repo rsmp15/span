@@ -35,6 +35,10 @@ export const upstream = {
   heroWeb: { repository:'https://github.com/heroui-inc/heroui', version:'v3 source', commit:'ce26c59bbf674e0c54ae48342c4068bc4c158d49', license:'Apache-2.0' },
   beuiWeb: { repository:'https://github.com/starc007/ui-components', version:'pinned public source', commit:'0820a358bf817735809e2574f9477344df14665a', license:'MIT' }
 };
+export const baselineFamilies=Object.freeze({core:44,motion:62});
+export const optionalFamilies=Object.freeze(["glass","advanced"]);
+export const familyNames=Object.freeze([...Object.keys(baselineFamilies),...optionalFamilies]);
+const own=(object,key)=>Object.hasOwn(object,key);
 export const scope = 'Source-backed examples from the Span catalog; independent native adaptations. Source distribution only: not published to pub.dev, Swift package registry, Maven Central or npm. Catalog rendering and representative interactions do not establish exhaustive API, variant, pixel, frame, accessibility, or production parity.';
 export const hash = value => createHash('sha256').update(value).digest('hex');
 export const readJson = async file => JSON.parse(await readFile(file, 'utf8'));
@@ -47,25 +51,37 @@ export async function buildSnapshot(root = repoRoot) {
   const seen = new Set();
   const components = raw.components.map(c => {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.id) || seen.has(c.id)) throw Error('Invalid/duplicate catalog ID: '+c.id);
-    if (!['core','motion'].includes(c.family)) throw Error('Unknown family: '+c.family);
+    if (!familyNames.includes(c.family)) throw Error('Unknown family: '+c.family);
     seen.add(c.id);
     const examples = {};
+    if(Object.keys(snippets[c.id]??{}).some(key=>!Object.values(frameworks).some(meta=>meta.snippetKey===key)))throw Error('Unknown framework example: '+c.id);
     for (const [f, meta] of Object.entries(frameworks)) {
       const item = snippets[c.id]?.[meta.snippetKey];
-      if (!item || typeof item.code !== 'string' || !item.code.trim() || !sourceUrl.test(item.source)) throw Error('Missing source-backed '+f+' example: '+c.id);
+      if(!item){
+        if(own(baselineFamilies,c.family)||c[meta.catalogKey])throw Error('Missing source-backed '+f+' example: '+c.id);
+        continue;
+      }
+      const nativePath=f==="swiftui"?"swift":f;
+      if (typeof item.code !== 'string' || !item.code.trim() || !sourceUrl.test(item.source)||!item.source.includes('/packages/'+nativePath+'/')) throw Error('Invalid source-backed '+f+' example: '+c.id);
+      if(!own(baselineFamilies,c.family)){
+        const v=item.verification;
+        if(typeof c[meta.catalogKey]!=="string"||!c[meta.catalogKey].trim()||!v||typeof v.status!=="string"||!v.status.trim()||!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/.test(v.run)||!/^https:\/\/github\.com\/rsmp15\/span\/tree\/[a-f0-9]{40}\/packages\/(flutter|swift|kotlin)$/.test(v.packageSource)||!v.packageSource.includes('/tree/'+item.source.split('/blob/')[1].split('/')[0]+'/packages/'+nativePath)||typeof v.setup!=="string"||!v.setup.trim())throw Error('New '+f+' example lacks verified run, setup, or immutable package source: '+c.id);
+      }
       if (item.implementation && !sourceUrl.test(item.implementation)) throw Error('Invalid implementation source: '+c.id);
       examples[f] = { code:item.code, source:item.source, ...(item.implementation?{implementation:item.implementation}:{}), language:meta.language,
-        verification:c[meta.catalogKey]??'not recorded', sha256:hash(item.code) };
+        verification:c[meta.catalogKey]??'not recorded', ...(item.verification?{verifiedRun:item.verification.run,verifiedStatus:item.verification.status,packageSource:item.verification.packageSource,setup:item.verification.setup}:{}), sha256:hash(item.code) };
     }
-    return { id:c.id,title:title(c.id),family:c.family,upstream:c.family==='motion'?upstream.beui:upstream.hero,examples };
+    if(Object.keys(examples).length===0)throw Error('No verified source available for '+c.id);
+    const provenance=c.family==='motion'?upstream.beui:c.family==='core'?upstream.hero:{repository:'https://github.com/rsmp15/span',version:'Original Span native implementation',license:'Apache-2.0'};
+    return { id:c.id,title:c.title??title(c.id),family:c.family,upstream:provenance,examples };
   });
-  if (components.length !== 106 || components.filter(c=>c.family==='core').length!==44 || components.filter(c=>c.family==='motion').length!==62)
-    throw Error('Expected exact 44 core and 62 motion component families.');
+  for(const [family,number] of Object.entries(baselineFamilies))if(components.filter(c=>c.family===family).length!==number)throw Error('Baseline family count changed: '+family);
+  if(Object.keys(snippets).length!==components.length||Object.keys(snippets).some(id=>!seen.has(id)))throw Error('Catalog and native source IDs differ.');
   let docsRevision;
   try { docsRevision=execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(); } catch { docsRevision=null; }
   return { schemaVersion:1,docsRevision,catalogSha256:hash(await readFile(path.join(root,'catalog/components.json'))),
     snippetsSha256:hash(await readFile(path.join(root,'packages/docs-web/src/snippets.json'))),
-    scope,upstream,frameworks,components };
+    scope,upstream,frameworks,components,counts:{families:components.length,examples:components.reduce((n,c)=>n+Object.keys(c.examples).length,0),...Object.fromEntries(familyNames.map(f=>[f,components.filter(c=>c.family===f).length]))} };
 }
 export async function loadSnapshot() {
   // Bundled offline snapshot wins; in an actual repository read only the two
