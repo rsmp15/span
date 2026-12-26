@@ -1,0 +1,7 @@
+{
+  "fixture": "motion-reference-v2",
+  "upstream": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+  "device": "iPhone 16 Pro iOS26.2",
+  "cases": 9,
+  "reference": "actual pinned HeroUI Native Expo app, raw simulator PTS and XCUI asserted state"
+}
