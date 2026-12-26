@@ -60,7 +60,8 @@ public final class CaptureInstrumentation extends Instrumentation {
         boolean began=automation.injectInputEvent(press,true);
         press.recycle();
         if(!began)throw new IllegalStateException("Real native touch DOWN rejected");
-        SystemClock.sleep(duration);
+        long remaining=down+duration-SystemClock.uptimeMillis();
+        if(remaining>0)SystemClock.sleep(remaining);
         long up=SystemClock.uptimeMillis();
         MotionEvent release=MotionEvent.obtain(down,up,MotionEvent.ACTION_UP,x,y,0);
         release.setSource(InputDevice.SOURCE_TOUCHSCREEN);
