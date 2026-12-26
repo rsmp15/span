@@ -68,3 +68,11 @@ packages/swift/LICENSE-beui-MIT.txt and packages/kotlin/LICENSE.beui-MIT.
 Span's native implementations are adaptations with independent application
 code, platform controls and animations; they are not upstream React Native
 packages and are not claimed to match every upstream gesture or frame.
+
+User-supplied preview frame:
+packages/docs-web/public/frames/user-iphone-bezel.png is an exact owner-supplied
+transparent presentation asset authorized for the Span website showcase.
+SHA-256: 58e2ab0318adbf6dc5bed2e234383ed2bb2fa257ce0c93cea20a86c595fb5f16.
+It is not part of the Apache-2.0 or MIT code licenses; no independent public
+redistribution permission or Apple affiliation is asserted. Native screen
+recordings retain their original device/platform provenance and pixels.

@@ -83,6 +83,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
       video.current.pause();
     }
   },[reduced]);
+  const suppliedBezel=entry.device.platform==="ios";
   const playerLabel=nativeFrameworkLabels[entry.framework]+" native recording of "+title;
   function toggle(){
     const media=video.current;
@@ -97,10 +98,11 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     }
   }
   return <div className="native-recording">
-    {/* Actual Apache-2.0 HeroUI DemoFrame is around the video stage. The phone bezel is original presentation; upstream bezel is baked into its CDN media. */}
+    {/* Actual Apache-2.0 HeroUI DemoFrame is around the video stage. The iOS showcase bezel was supplied by the Span owner; the native screen bytes are unmodified. */}
     <DemoFrame className="w-full" size="md" stageClassName="native-landscape-shell">
     <div ref={stage} className="native-landscape-stage" data-device-platform={entry.device.platform} data-focus={focused?"true":"false"}>
-      <div className="native-phone-frame" style={{aspectRatio:entry.width+"/"+entry.height}}>
+      <div className="native-phone-frame" data-supplied-bezel={suppliedBezel?"true":undefined} style={{aspectRatio:suppliedBezel?"1350/2760":entry.width+"/"+entry.height}}>
+      <div className="native-device-screen">
       <video
         ref={video}
         aria-label={playerLabel}
@@ -118,6 +120,8 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
         onPause={()=>{setPlaying(false);if(programmaticPause.current){programmaticPause.current=false;}else if(visible){setManualPaused(true);}}}
         onEnded={()=>{setPlaying(false);if(reduced)setManualPaused(true);}}
       />
+      </div>
+      {suppliedBezel&&<img className="native-device-bezel" src="./frames/user-iphone-bezel.png" alt="" aria-hidden="true" decoding="async"/>}
       {!hasEntered&&<div className="native-video-wait" role="status">Recording loads when visible</div>}
       </div>
     </div>
@@ -130,7 +134,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     {focused&&<p className="span-setup text-center">Magnified center of the actual recording. The top and bottom of the device may be cropped.</p>}
     {playDenied&&<p className="span-setup text-center" role="status">Autoplay is unavailable. Press Play recording.</p>}
     <div className="native-video-evidence">
-      <b>{nativeFrameworkLabels[entry.framework]} · Native screen recording</b>
+      <b>{nativeFrameworkLabels[entry.framework]} · Native screen recording</b>{suppliedBezel&&<p className="span-setup">User-supplied iPhone showcase bezel; capture pixels unchanged.</p>}
       <p className="span-setup">{entry.device.name} · {entry.device.platform==="ios"?"iOS":"Android"} {entry.device.osVersion} · {entry.device.simulator?(entry.device.platform==="android"?"Emulator":"Simulator"):"Physical device"}{entry.theme?" · "+entry.theme+" theme":""}</p>
       <p id="native-recording-interaction" className="span-setup"><b>Observed interaction:</b> {entry.interaction}</p>
       <div className="flex flex-wrap gap-3 text-sm">

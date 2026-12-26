@@ -1,7 +1,7 @@
 name: Span original-source Next.js docs
 on:
   push:
-    branches: ['main', 'codex/span-heroui-source-docs', 'codex/span-motion-docs', 'codex/span-native-video-docs']
+    branches: ['main', 'codex/span-heroui-source-docs', 'codex/span-motion-docs', 'codex/span-native-video-docs', 'codex/span-docs-experience']
     paths: ['packages/docs-web/**', '.github/workflows/span-react-docs.yml']
   workflow_dispatch:
 permissions:

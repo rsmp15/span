@@ -59,8 +59,8 @@ export function ComponentTile({item,entry}: {item: CatalogItem;entry?:NativeVide
       >
         {useNative&&entry&&media ? <>
           <div className="native-thumbnail-stage" data-device-platform={entry.device.platform}>
-            <div className="native-thumbnail-phone" style={{aspectRatio:media.width+"/"+media.height}}>
-              {visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}
+            <div className="native-thumbnail-phone" data-supplied-bezel={entry.device.platform==="ios"?"true":undefined} style={{aspectRatio:entry.device.platform==="ios"?"1350/2760":media.width+"/"+media.height}}>
+              <div className="native-device-screen">{visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}</div>{visible&&entry.device.platform==="ios"&&<img className="native-device-bezel" src="./frames/user-iphone-bezel.png" alt="" aria-hidden="true" loading="lazy" decoding="async"/>}
             </div>
           </div>
           <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} native recording{animate?" · animated":""}</span>
