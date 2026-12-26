@@ -1,5 +1,5 @@
 {
-  "fixtureKind": "heroui-v2",
+  "fixtureKind": "heroui-v2-sampling",
   "artifactId": 17934675031,
   "runId": 52002038721,
   "workflowHead": "4a33dff7a3aa59ffa9afc512f4146d00f3373441",
@@ -7,5 +7,5 @@
   "jobName": "reference-v2",
   "buildStep": "Build actual pinned native RN fixture",
   "sdkHelper": true,
-  "retry": "sdk-capture-parser-syntax-verified"
+  "retry": "actual-sdk-screenshot-samples-and-native-timed-drag"
 }
