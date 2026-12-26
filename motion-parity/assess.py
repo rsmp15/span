@@ -169,6 +169,79 @@ def errors(rr,cr,pairs):
                      "tolerance":tol,"withinTolerance":float(np.mean(vals))<=tol}
     return table,result
 
+def clock_context(meta,rows):
+    clock=meta.get("nativeFrameClock") or {}
+    if clock.get("status")!="VERIFIED_NATIVE_ABSOLUTE_FRAME_CLOCK":return {"status":"NO_VERIFIED_NATIVE_FRAME_CLOCK"}
+    keys=("gestureDownElapsedNs","gestureDownDeliveryEndElapsedNs","gestureUpElapsedNs","gestureUpDeliveryEndElapsedNs")
+    if any(k not in meta for k in keys):return {"status":"NO_ACTUAL_SDK_GESTURE_CLOCK","frameCount":clock.get("nativeFrameCount")}
+    down,de,up,ue=(int(meta[k]) for k in keys)
+    ns=clock.get("uniqueFrameElapsedNs",[])
+    if len(ns)!=len(rows) or any(b<=a for a,b in zip(ns,ns[1:])) or not (down<=de<=up<=ue):
+        return {"status":"INVALID_NATIVE_CLOCK_OR_INPUT_INTERVAL"}
+    intervals=[[(n-de)/1e6,(n-down)/1e6] for n in ns]
+    return {"status":"VERIFIED_NATIVE_FRAME_AND_SDK_INPUT_CLOCK","nativeFrameCount":len(ns),
+            "relativePtsAgreementMaxNs":clock.get("relativePtsAgreementMaxNs"),
+            "downDeliveryDurationMs":(de-down)/1e6,"upDeliveryDurationMs":(ue-up)/1e6,
+            "actualGestureInvocationDurationMs":(up-down)/1e6,"absoluteFrameElapsedNs":ns,
+            "frameRelativeToDownInvocationMs":[v[1] for v in intervals],
+            "relativeToDownDeliveryIntervalMs":intervals,
+            "bracketsActualInput":bool(ns[0]<down and ns[-1]>ue)}
+
+def direct_clock_compare(rm,cm,rr,cr,out):
+    # Distinct actual native clock timeline. Never infer physical input time
+    # from host process start or assume frame zero is gesture zero.
+    key=next(iter(rr))
+    r,c=clock_context(rm,rr[key]),clock_context(cm,cr[key])
+    result={"status":"NO_MATCHED_NATIVE_SDK_CLOCK_ALIGNMENT","reference":r,"candidate":c,
+       "method":"Original embedded native elapsed frame clocks relative to actual SDK DOWN injection; delivery interval propagated; no host-origin approximation."}
+    if r["status"]!="VERIFIED_NATIVE_FRAME_AND_SDK_INPUT_CLOCK" or c["status"]!="VERIFIED_NATIVE_FRAME_AND_SDK_INPUT_CLOCK":return result
+    if rm.get("gestureInputMethod")!=cm.get("gestureInputMethod"):
+        result["status"]="ACTUAL_GESTURE_INPUT_METHOD_MISMATCH";return result
+    if abs(r["actualGestureInvocationDurationMs"]-c["actualGestureInvocationDurationMs"])>35:
+        result["status"]="ACTUAL_NATIVE_INPUT_DURATION_MISMATCH";return result
+    if not (r["bracketsActualInput"] and c["bracketsActualInput"]):
+        result["status"]="REAL_CAPTURE_DOES_NOT_BRACKET_ACTUAL_INPUT";return result
+    end=max(r["actualGestureInvocationDurationMs"],c["actualGestureInvocationDurationMs"])+400
+    R=[(i,a) for i,a in enumerate(r["relativeToDownDeliveryIntervalMs"]) if a[1]>=0 and a[0]<=end]
+    C=[(i,a) for i,a in enumerate(c["relativeToDownDeliveryIntervalMs"]) if a[1]>=0 and a[0]<=end]
+    pairs=[];j=0
+    for ri,rt in R:
+        while j<len(C) and C[j][1][1]<rt[0]-MAX_PAIR_GAP_MS:j+=1
+        choices=[]
+        for k in range(j,len(C)):
+            ci,ct=C[k]
+            if ct[0]>rt[1]+MAX_PAIR_GAP_MS:break
+            worst=max(abs(rt[0]-ct[1]),abs(rt[1]-ct[0]))
+            if worst<=MAX_PAIR_GAP_MS:choices.append((worst,abs(rt[1]-ct[1]),k))
+        if not choices:continue
+        worst,_,k=min(choices);ci,ct=C[k];j=k+1
+        pairs.append((ri,ci,worst))
+    coverage=len(pairs)/max(1,len(R),len(C))
+    def max_gap(rows):
+        times=sorted(max(0,min(end,a[1])) for _,a in rows)
+        return float(max(np.diff([0.]+times+[end])))
+    gap_r,gap_c=max_gap(R),max_gap(C)
+    reliable=len(pairs)>=MIN_ACTIVE_PAIRS and coverage>=MIN_COVERAGE and max(gap_r,gap_c)<=MAX_ACTIVE_GAP_MS
+    result.update(status="DIRECT_NATIVE_CLOCK_METRICS_ONLY_NOT_PARITY_CERTIFIED" if reliable else "DIRECT_NATIVE_CLOCK_SPARSE_NO_PARITY_SCORE",
+        uniquePairs=len(pairs),referenceActiveFrames=len(R),candidateActiveFrames=len(C),minimumCoverage=coverage,
+        referenceMaxActiveGapMs=gap_r,candidateMaxActiveGapMs=gap_c,
+        worstAllowedTimeSeparationMs=MAX_PAIR_GAP_MS,features={})
+    for k,rows in rr.items():
+        candidate=cr[k]
+        detail=[(ri,rows[ri],r["frameRelativeToDownInvocationMs"][ri],ci,candidate[ci],c["frameRelativeToDownInvocationMs"][ci]) for ri,ci,_ in pairs]
+        table,metrics=errors(rows,candidate,detail)
+        for row,(ri,ci,worst) in zip(table,pairs):
+            row["referenceFrameRelativeToSdkDownMs"]=row.pop("referencePTSRelativeMs")
+            row["candidateFrameRelativeToSdkDownMs"]=row.pop("candidatePTSRelativeMs")
+            row["referenceFrameElapsedNs"]=r["absoluteFrameElapsedNs"][ri]
+            row["candidateFrameElapsedNs"]=c["absoluteFrameElapsedNs"][ci]
+            row["worstTimeSeparationWithDeliveryBoundsMs"]=worst
+        if not reliable:
+            for metric in metrics.values():metric.pop("withinTolerance",None)
+        write_csv(out/f"native-clock-paired-{k}.csv",table)
+        result["features"][k]={"metrics":metrics}
+    return result
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--reference",required=True);p.add_argument("--candidate",required=True)
@@ -187,7 +260,7 @@ def main():
             "referenceOnlyRegions":config.get("referenceOnlyRegions",[]),"candidateOnlyRegions":config.get("candidateOnlyRegions",[])}
     if rm.get("fixture")=="motion-reference-v1-cadence" and not (rm.get("captureCadenceMarker") and cm.get("captureCadenceMarker")):
         report["metadataMismatch"].append("captureCadenceMarker")
-    if rm.get("fixture") in ("motion-reference-v2","beui-motion-reference-v1"):
+    if rm.get("fixture") in ("motion-reference-v2","beui-motion-reference-v1","motion-popup-source-v1"):
         for key in ("assertedBefore","assertedAfter"):
             if key not in rm or key not in cm or rm[key]!=cm[key]:
                 report["metadataMismatch"].append(key)
@@ -205,6 +278,7 @@ def main():
         for k,config_feature in config["features"].items():
             logical_markers(rr[k],rm,config_feature["reference"])
             logical_markers(cr[k],cm,config_feature["candidate"])
+        report['nativeClockAlignment']=direct_clock_compare(rm,cm,rr,cr,out)
         rtime,ctime=timeline(rr),timeline(cr)
         report.update(referenceTimeline=rtime,candidateTimeline=ctime)
         for k in rr:

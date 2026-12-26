@@ -93,6 +93,8 @@ def main():
                 "referenceSampleStats":evidence["referenceSampleStats"],"candidateSampleStats":evidence["candidateSampleStats"],
                 "referenceNativePtsDiagnostics":evidence["referenceMetadata"].get("nativePtsDiagnostics"),
                 "candidateNativePtsDiagnostics":evidence["candidateMetadata"].get("nativePtsDiagnostics"),
+                "nativeClockAlignmentStatus":(evidence.get("nativeClockAlignment") or {}).get("status"),
+                "nativeClockAlignmentUniquePairs":(evidence.get("nativeClockAlignment") or {}).get("uniquePairs"),
                 "globalSettleDifferenceMs":evidence.get("globalSettleDifferenceMs"),"gestureGeometryLogical":evidence.get("gestureGeometryLogical"),
                 "metadataMismatch":evidence.get("metadataMismatch"),"referenceOnlyRegions":evidence.get("referenceOnlyRegions"),
                 "referenceCadenceWitness":{k:v for k,v in (evidence.get("referenceCadenceWitness") or {}).items() if k!="rows"},
