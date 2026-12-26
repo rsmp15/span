@@ -76,7 +76,7 @@ final class MotionReferenceUITests: XCTestCase {
             let origin=app.coordinate(withNormalizedOffset:CGVector(dx:0,dy:0))
             let a=origin.withOffset(CGVector(dx:start.x-screen.minX,dy:start.y-screen.minY))
             let b=origin.withOffset(CGVector(dx:end.x-screen.minX,dy:end.y-screen.minY))
-            let velocity=XCUIGestureVelocity(rawValue:Double(abs(end.x-start.x))/(Double(duration)/1000))
+            let velocity=XCUIGestureVelocity(abs(end.x-start.x)/(CGFloat(duration)/1000))
             a.press(forDuration:0.05,thenDragTo:b,withVelocity:velocity,thenHoldForDuration:0)
         } else {target.tap()}
         let returned=Date().timeIntervalSince1970
