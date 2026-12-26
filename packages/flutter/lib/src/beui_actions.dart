@@ -92,12 +92,15 @@ class _PressSurfaceState extends State<_PressSurface> with SingleTickerProviderS
 }
 
 class _RollLabel extends StatefulWidget{
-  const _RollLabel(this.text,{required this.color,this.direction=1,this.weight=FontWeight.w500,this.reduce=false});
+  const _RollLabel(this.text,{required this.color,this.direction=1,this.weight=FontWeight.w500,this.reduce=false,
+    this.fontSize=14,this.lineHeight=20});
   final String text;
   final Color color;
   final int direction;
   final FontWeight weight;
   final bool reduce;
+  final double fontSize;
+  final double? lineHeight;
   @override State<_RollLabel> createState()=>_RollLabelState();
 }
 class _RollLabelState extends State<_RollLabel> with TickerProviderStateMixin{
@@ -113,7 +116,7 @@ class _RollLabelState extends State<_RollLabel> with TickerProviderStateMixin{
   }
   @override void dispose(){_in.dispose();_outgoing.dispose();super.dispose();}
   @override Widget build(BuildContext context){
-    final style=TextStyle(fontSize:14,height:20/14,fontWeight:widget.weight,color:widget.color);
+    final style=TextStyle(fontSize:widget.fontSize,height:widget.lineHeight==null?null:widget.lineHeight!/widget.fontSize,fontWeight:widget.weight,color:widget.color);
     Widget layer(String text,double p)=>Opacity(opacity:_clamp(p<=1?p:2-p),
       child:FractionalTranslation(translation:Offset(0,(1-p)*.9*widget.direction),child:Text(text,maxLines:1,style:style)));
     if(widget.reduce)return Text(widget.text,style:style,maxLines:1);
@@ -518,13 +521,13 @@ class _BellState extends State<SpanBeUiNotificationBell> with TickerProviderStat
               canvas.translate(_keyframe(_ring.value,[0,.2,.4,.6,.8,1],[0,-2.5,2.2,-1.4,.8,0]),0);
               canvas.drawPath(Path()..moveTo(10.3,21)..quadraticBezierTo(12,23,13.7,21),_stroke(ink));
             })),
-          if(b>0)Positioned(top:-3,right:-3,child:IgnorePointer(child:Transform.translate(
+          if(b>0)Positioned(top:-3,right:-3,child:IgnorePointer(child:Opacity(opacity:_clamp(b*2),child:Transform.translate(
             offset:Offset((1-b)*-6,(1-b)*6),child:Transform.scale(alignment:Alignment.bottomLeft,
               scale:math.max(0.0,b*(1+.25*_beat(_bump.value,_out))),
-              child:Container(height:20,constraints:const BoxConstraints(minWidth:20),padding:const EdgeInsets.symmetric(horizontal:4),
-                alignment:Alignment.center,decoration:BoxDecoration(color:const Color(0xffef4444),borderRadius:BorderRadius.circular(10),border:Border.all(color:_bg(c),width:2)),
-                child:Text(shown,style:const TextStyle(color:Colors.white,fontSize:11,fontWeight:FontWeight.w600))),
-            )))),
+              child:Container(key:const ValueKey('beui-notification-badge'),height:20,constraints:const BoxConstraints(minWidth:20),padding:const EdgeInsets.symmetric(horizontal:5),
+                alignment:Alignment.center,decoration:BoxDecoration(color:Theme.of(c).brightness==Brightness.dark?const Color(0xfff87171):const Color(0xffdc2626),borderRadius:BorderRadius.circular(10),border:Border.all(color:_bg(c),width:2)),
+                child:_RollLabel(shown,color:Colors.white,fontSize:11,lineHeight:null,weight:FontWeight.w600,reduce:_reduce)),
+            ))))),
         ]);
       }));
   }

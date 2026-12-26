@@ -72,7 +72,7 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
     remote='/sdcard/'+name+'.mp4';local=ROOT/(name+'.mp4')
     adb('shell','rm','-f',remote)
     profile=os.getenv('SPAN_PARITY_CAPTURE_SIZE')
-    options=['--size',profile,'--bit-rate','6000000'] if profile else ['--bit-rate','18000000']
+    options=['--size',profile,'--bit-rate','6000000'] if profile else ['--bit-rate',os.getenv('SPAN_PARITY_FULL_BITRATE','18000000')]
     start=time.monotonic();rec=subprocess.Popen(['adb','shell','screenrecord',*options,'--time-limit','5',remote])
     try:
         time.sleep(1.2)
