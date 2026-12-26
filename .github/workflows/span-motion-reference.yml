@@ -1,13 +1,13 @@
-name: Span RN motion reference
+name: Span RN Android cadence-witness reference
 on:
   push:
-    branches: [codex/span-motion-reference]
-    paths: ['motion-parity/**','.github/workflows/span-motion-reference.yml']
+    branches: [codex/span-motion-reference-cadence]
+    paths: ['motion-parity/reference/cadence-android-build.json']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: span-motion-reference-${{ github.ref }}
+  group: span-motion-cadence-android-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   reference-android:
@@ -43,7 +43,7 @@ jobs:
           ./gradlew assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: rn-motion-reference-apk
+          name: rn-motion-reference-android-cadence-apk
           path: upstream/example/android/app/build/outputs/apk/release/*.apk
       - name: Enable KVM and media tooling
         run: |
@@ -69,6 +69,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rn-motion-reference-evidence
+          name: rn-motion-reference-android-cadence-evidence
           path: motion-parity/evidence/
           if-no-files-found: warn
