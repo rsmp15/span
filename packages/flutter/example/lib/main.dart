@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'catalog_usage.dart';
+import 'catalog_web.dart';
 import 'package:span/span.dart';
 import 'actions_demo.dart';
 import 'fields_demo.dart';
@@ -38,7 +39,7 @@ class _GalleryAppState extends State<GalleryApp> {
     theme: spanTheme(),
     darkTheme: spanTheme(brightness: Brightness.dark),
     themeMode: _dark ? ThemeMode.dark : ThemeMode.light,
-    home: widget.initialComponent == null
+    home: kIsWeb ? CatalogWeb(demos: componentDemos, title: componentTitle, initialComponent: widget.initialComponent) : widget.initialComponent == null
       ? GalleryHome(dark: _dark, toggle: () => setState(() => _dark = !_dark))
       : ComponentPage(name: widget.initialComponent!),
   );
