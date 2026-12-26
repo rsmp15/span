@@ -1,0 +1,66 @@
+name: Verify browser presentation timestamps for reviewed Android MP4
+on:
+  push:
+    branches: ['codex/span-native-vfr-timeline-diagnostic']
+    paths: ['.github/workflows/span-native-vfr-timeline-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download exact independently reviewed artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/span-vfr
+          cd /tmp/span-vfr
+          gh api repos/rsmp15/span/actions/artifacts/17935416876/zip > evidence.zip
+          echo "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98  evidence.zip" | sha256sum -c
+          unzip -q evidence.zip 'manifest.json' 'kotlin/*.mp4'
+          npm init -y
+          npm install --no-audit --no-fund @playwright/test@1.52.0
+          npx playwright install --with-deps chromium
+      - name: Decode actual Chromium source video presentation and screenshot final frame
+        run: |
+          cd /tmp/span-vfr
+          mkdir -p /tmp/span-vfr-output
+          node --input-type=module <<'JS'
+          import { chromium } from '@playwright/test';
+          import fs from 'node:fs';
+          import {pathToFileURL} from 'node:url';
+          import {createHash} from 'node:crypto';
+          const ids=['glass-button','glass-morphing-controls','glass-navigation-bar','glass-sheet','glass-tab-bar'];
+          const manifest=JSON.parse(fs.readFileSync('manifest.json','utf8'));
+          const browser=await chromium.launch({headless:true});
+          const page=await browser.newPage({viewport:{width:768,height:1360}});
+          const results=[];
+          for(const id of ids){
+            const entry=manifest.videos.find(v=>v.componentId===id);
+            const bytes=fs.readFileSync(entry.file);
+            if(createHash('sha256').update(bytes).digest('hex')!==entry.sha256) throw Error(id+' digest');
+            await page.goto(pathToFileURL(process.cwd()+'/'+entry.file).href);
+            const v=page.locator('video');
+            await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2);
+            await v.evaluate(v=>{v.pause();v.controls=false;v.style.cssText='width:720px;height:1280px;position:fixed;top:0;left:0;object-fit:contain;background:white';});
+            const duration=await v.evaluate(v=>v.duration);
+            const frames=[];
+            for(const [name,time] of [['first',0],['declared-end',Math.max(0,entry.durationMs/1000-.10)],['browser-end',Math.max(0,duration-.10)]]){
+              const observed=await v.evaluate(async (v,time)=>{const t=Math.min(time,v.duration-.025);if(Math.abs(v.currentTime-t)>.01){await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('seek timeout')),5000);v.addEventListener('seeked',()=>{clearTimeout(timer);resolve();},{once:true});v.currentTime=t;});}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {time:v.currentTime,duration:v.duration,ready:v.readyState,decoded:v.getVideoPlaybackQuality().totalVideoFrames,seekable:v.seekable.length?v.seekable.end(v.seekable.length-1):null};},time);
+              await v.screenshot({path:'/tmp/span-vfr-output/'+id+'-'+name+'.png'});
+              frames.push({name,requested:time,...observed});
+            }
+            const result={id,sha256:entry.sha256,manifestDurationMs:entry.durationMs,browserDurationMs:Math.round(duration*1000),frames};
+            results.push(result);console.log(JSON.stringify(result));
+          }
+          fs.writeFileSync('/tmp/span-vfr-output/results.json',JSON.stringify(results,null,2)+'\n');await browser.close();
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-native-vfr-browser-evidence
+          path: /tmp/span-vfr-output/
+          if-no-files-found: error
+          retention-days: 14
