@@ -11,15 +11,22 @@ def digest(data):
 for source in sources:
     framework=source["framework"]
     assert framework in ("flutter","swiftui","kotlin")
-    assert any(pin["captureCommit"]==source["captureCommit"] and pin["implementationCommit"]==source["implementationCommit"] and pin["sourceRun"]==source["sourceRun"] for pin in pins[framework])
+    def expected(cid):
+        return source.get("entries",{}).get(cid,source)
+    def matches(entry):
+        pin=expected(entry["componentId"])
+        return entry["sourceCommit"]==pin["captureCommit"] and entry["sourceRun"]==pin["sourceRun"] and ("sha256" not in pin or entry["sha256"]==pin["sha256"])
+    for cid in source["componentIds"]:
+        target=expected(cid)
+        assert any(pin["captureCommit"]==target["captureCommit"] and pin["implementationCommit"]==source["implementationCommit"] and pin["sourceRun"]==target["sourceRun"] for pin in pins[framework])
     persisted=[e for e in manifest['videos'] if e['framework']==framework and e['componentId'] in source['componentIds']]
-    if len(persisted)==len(source['componentIds']):
+    if len(persisted)==len(source['componentIds']) and all(matches(entry) for entry in persisted):
         for entry in persisted:
-            assert entry['sourceCommit']==source['captureCommit'] and entry['implementationCommit']==source['implementationCommit'] and entry['sourceRun']==source['sourceRun']
+            assert matches(entry) and entry['implementationCommit']==source['implementationCommit']
             assert digest((root/entry['file']).read_bytes())==entry['sha256']
         print(f"Using {len(persisted)} durably persisted verified {framework} MP4s; capture artifact not required")
         continue
-    assert not persisted, 'Partial durable media snapshot: explicitly repair before importing'
+    assert not persisted or source.get('replaceExisting',False), 'Partial durable media snapshot: explicitly repair before importing'
     aid=int(source["artifactId"])
     with tempfile.TemporaryDirectory() as temp:
         archive=pathlib.Path(temp)/"capture.zip"
@@ -33,12 +40,27 @@ for source in sources:
                 actual=[entry for entry in actual if entry["componentId"] in source["componentIds"]]
             assert set(e["componentId"] for e in actual)==set(source["componentIds"])
             assert len(actual)==len(source["componentIds"])
+            # Verify all replacement entries before touching any previously approved files.
+            for entry in actual:
+                cid=entry["componentId"]
+                assert matches(entry)
+                path=f"{framework}/{cid}.mp4"
+                assert entry["file"]==path
+                mp4=z.read(path)
+                assert len(mp4)==entry["bytes"] and digest(mp4)==entry["sha256"]
+            for prior in persisted:
+                assert source.get("replaceExisting",False)
+                cid=prior["componentId"]
+                assert prior["file"]==f"{framework}/{cid}.mp4"
+                for suffix in (".poster.webp",".animated.webp",".webm"):
+                    (root/f"{framework}/{cid}{suffix}").unlink(missing_ok=True)
+                manifest["videos"].remove(prior)
+                seen.remove((framework,cid))
             for entry in actual:
                 cid=entry["componentId"]
                 assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",cid)
                 assert (framework,cid) not in seen
-                assert entry["sourceCommit"]==source["captureCommit"]
-                assert entry["sourceRun"]==source["sourceRun"]
+                assert matches(entry)
                 path=f"{framework}/{cid}.mp4"
                 assert entry["file"]==path
                 mp4=z.read(path)
