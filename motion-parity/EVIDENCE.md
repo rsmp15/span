@@ -801,3 +801,18 @@ fixture text/section geometry, not popup anchor/offset. Prior old Kotlin
 missing12dp content vertical inset repaired. Actual static PNG/XML/state
 endpoint comparison only, source broad v2 failure retained, not a raw frame
 score and not included in green matched count. Native gallery separate.
+
+Revised Kotlin native Toast product exact9a19cbaec2e3d898142605778bc72fe941c72581
+run52023290909 all8 native states GREEN, raw artifact17941039420 SHA
+`7f36ea6e033bcb178331fe89435f7aabac5142378c0a2573accab833b44f2162`.
+Independent all24 raw/PNG hashes, original raw29/21/24/16/19/6/6/25 PTS.
+Actual source/new third-stack static native screenshot median luminance strip
+x515..564, y..y+3: y370 246/253, y400 243/253, y420 241/252, y450 248/255,
+y480 252/255. New actual three distinct rear shadow dips, unlike old two;
+geometry source-backed progressive depth repaired. Current native shadow
+approximation now too faint and short spread vs source, no pixel-perfect
+claim. Actual native source/new selected action dominant background RGB
+(235,235,236) and glyph(24,24,27) exact both, old bright blue fixed. Source
+CSS multilayer shadow and native elevation differ; no sparse timing tune.
+Actual same full raster/state comparison queued, long duration mismatch
+still explicitly not scored.
