@@ -53,8 +53,6 @@ class _CatalogWebState extends State<CatalogWeb> {
   void _choose(String? value) {
     setState(() => component = value);
     _resetScroll();
-    final scaffold = Scaffold.maybeOf(context);
-    if (scaffold?.isDrawerOpen ?? false) Navigator.pop(context);
   }
   void _setSection(String value) {
     setState(() { section = value; component = null; });
@@ -209,6 +207,7 @@ class _CatalogWebState extends State<CatalogWeb> {
           final count = bounds.maxWidth >= 650 ? 3 : bounds.maxWidth >= 390 ? 2 : 1;
           return GridView.builder(
             shrinkWrap: true,
+            primary: false,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: names.length,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: count, mainAxisSpacing: 16, crossAxisSpacing: 16, mainAxisExtent: 278),
@@ -236,7 +235,7 @@ class _CatalogWebState extends State<CatalogWeb> {
               color: lightPreview ? const Color(0xffe4e4e7) : const Color(0xff19191c),
               child: Center(child: FittedBox(
                 fit: BoxFit.contain,
-                child: SizedBox(width: 320, height: 560, child: IgnorePointer(
+                child: SizedBox(width: 440, height: 720, child: IgnorePointer(
                   child: TickerMode(enabled: false, child: Theme(
                     data: _previewTheme,
                     child: Builder(builder: (context) => Material(
@@ -283,16 +282,21 @@ class _CatalogWebState extends State<CatalogWeb> {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(color: _panel, border: Border.all(color: _border), borderRadius: BorderRadius.circular(12)),
         alignment: Alignment.center,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440, maxHeight: 560),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Theme(data: _previewTheme, child: Builder(builder: (context) => Material(
-              color: SpanTokens.of(context).background,
-              child: SingleChildScrollView(padding: const EdgeInsets.all(18), child: Builder(builder: demo)),
-            ))),
-          ),
-        ),
+        child: LayoutBuilder(builder: (context, bounds) {
+          final preview = SizedBox(width: 440, child: ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 560),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Theme(data: _previewTheme, child: Builder(builder: (context) => Material(
+                color: SpanTokens.of(context).background,
+                child: SingleChildScrollView(padding: const EdgeInsets.all(18), child: Builder(builder: demo)),
+              ))),
+            ),
+          ));
+          return bounds.maxWidth < 440
+              ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: preview)
+              : preview;
+        }),
       ),
       const SizedBox(height: 32),
       KeyedSubtree(key: _anchor('Usage'), child: CatalogUsage(key: ValueKey('usage/$id'), component: id)),
