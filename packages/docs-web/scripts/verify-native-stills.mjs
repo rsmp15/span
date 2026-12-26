@@ -19,6 +19,8 @@ for(const s of data.stills){
  assert.match(s.artifactSha256,/^[a-f0-9]{64}$/);
  assert.ok(Number.isSafeInteger(s.artifactId));
  assert.ok(s.device&&["android","ios"].includes(s.device.platform)&&typeof s.device.name==="string"&&typeof s.device.simulator==="boolean");
+ assert.ok(s.framework!=="swiftui"||s.device.platform==="ios");
+ assert.ok(s.framework!=="kotlin"||s.device.platform==="android");
  assert.ok(typeof s.caption==="string"&&s.caption.trim().length>5);
  assert.equal(s.file,s.framework+"/"+s.componentId+".png");
  assert.ok(!seen.has(s.file));seen.add(s.file);

@@ -64,10 +64,10 @@ export function ComponentTile({item,entry,framework,still}: {item: CatalogItem;e
               <div className="native-device-screen">{visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}</div>{visible&&entry.device.platform==="ios"&&<img className="native-device-bezel" src="./frames/user-iphone-bezel.png" alt="" aria-hidden="true" loading="lazy" decoding="async"/>}
             </div>
           </div>
-          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} native recording{animate?" · animated":""}</span>
+          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} {entry.interaction.startsWith("Native example presentation")?"native presentation":"native recording"}{animate?" · animated thumbnail":""}</span>
         </> : still ? <div className="native-thumbnail-stage" data-device-platform={still.device.platform}>
-          <div className="native-thumbnail-phone" style={{aspectRatio:still.width+"/"+still.height}}>
-            <div className="native-device-screen">{visible&&<img alt="" data-native-still-thumbnail className="block size-full object-contain" width={still.width} height={still.height} loading="lazy" decoding="async" src={"./native-stills/"+still.file}/>}</div>
+          <div className="native-thumbnail-phone" data-supplied-bezel={still.device.platform==="ios"?"true":undefined} style={{aspectRatio:still.device.platform==="ios"?"1350/2760":still.width+"/"+still.height}}>
+            <div className="native-device-screen">{visible&&<img alt="" data-native-still-thumbnail className="block size-full object-contain" width={still.width} height={still.height} loading="lazy" decoding="async" src={"./native-stills/"+still.file}/>}</div>{visible&&still.device.platform==="ios"&&<img className="native-device-bezel" src="./frames/user-iphone-bezel.png" alt="" aria-hidden="true" loading="lazy" decoding="async"/>}
           </div><span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[framework]} native screenshot</span>
         </div> : item.media ? <>
         <img
