@@ -1,0 +1,76 @@
+name: Audit source-pinned native copy examples using actual SDKs
+on:
+  push:
+    branches: ['codex/span-original-example-copy-audit']
+    paths: ['.github/workflows/span-original-copy-audit.yml','media-packaging/original-copy-audit/**']
+permissions:
+  contents: read
+jobs:
+  flutter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {path: audit, sparse-checkout: media-packaging/original-copy-audit}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {path: native-core, ref: '49c1c07162b5ba9a51beff1eb215a7f547bdcde4', sparse-checkout: packages/flutter}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {path: native-motion, ref: '2d5d427a7bc587415ce110f95c92d09b62fc4003', sparse-checkout: packages/flutter}
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with: {flutter-version: '3.47.0', channel: stable, cache: false}
+      - name: Analyze 106 existing copyable examples against their own exact Flutter SDK-only source
+        run: |
+          python3 audit/media-packaging/original-copy-audit/materialize.py flutter
+          failed=0
+          for group in core motion; do
+            echo "::group::Flutter $group"
+            (cd "/tmp/span-copy-flutter-$group" && flutter pub get && flutter analyze lib --no-fatal-infos --no-fatal-warnings) || failed=1
+            echo "::endgroup::"
+          done
+          exit "$failed"
+  kotlin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {path: audit, sparse-checkout: media-packaging/original-copy-audit}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {path: native-core, ref: '05d123aacba86b45642bd6fe6e330b0f720cea2f', sparse-checkout: packages/kotlin}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {path: native-motion, ref: 'e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc', sparse-checkout: packages/kotlin}
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with: {gradle-version: '8.9', cache-disabled: true}
+      - name: Compile 84 exact original copies with actual pinned Compose and Android SDK
+        run: |
+          python3 audit/media-packaging/original-copy-audit/materialize.py kotlin
+          failed=0
+          for group in core motion; do
+            echo "::group::Kotlin $group"
+            (cd "native-$group/packages/kotlin" && gradle --no-daemon :catalog:compileDebugKotlin) || failed=1
+            echo "::endgroup::"
+          done
+          exit "$failed"
+  swiftui:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {path: audit, sparse-checkout: media-packaging/original-copy-audit}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {path: native-core, ref: '84109813a76757ff8d9eff78f353da96efe3433d', sparse-checkout: packages/swift}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {path: native-motion, ref: 'a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da', sparse-checkout: packages/swift}
+      - name: Compile 106 exact SwiftUI examples against their actual source packages and iOS SDK
+        run: |
+          python3 audit/media-packaging/original-copy-audit/materialize.py swift
+          xcodebuild -version
+          uname -m
+          failed=0
+          for group in core motion; do
+            echo "::group::SwiftUI $group"
+            (cd "native-$group/packages/swift/DocsCopyExamples" && xcodebuild -scheme SpanDocsExamples -destination 'generic/platform=iOS Simulator' -configuration Debug CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" build) || failed=1
+            echo "::endgroup::"
+          done
+          exit "$failed"
