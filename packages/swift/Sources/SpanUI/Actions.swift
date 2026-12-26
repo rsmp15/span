@@ -48,12 +48,17 @@ public enum SpanFeedback: String, CaseIterable { case scaleHighlight, scaleRippl
 public struct SpanPressStyle: ButtonStyle {
     let feedback: SpanFeedback
     let radius: CGFloat
-    public init(feedback: SpanFeedback = .scaleHighlight, radius: CGFloat = 24) { self.feedback = feedback; self.radius = radius }
+    let surface: Color?
+    let border: Color?
+    let highlight: Color?
+    public init(feedback: SpanFeedback = .scaleHighlight, radius: CGFloat = 24,
+                surface: Color? = nil, border: Color? = nil, highlight: Color? = nil) {
+        self.feedback = feedback; self.radius = radius
+        self.surface=surface; self.border=border; self.highlight=highlight
+    }
     public func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .overlay(RoundedRectangle(cornerRadius: radius).fill(Color.primary.opacity(configuration.isPressed && (feedback == .scaleHighlight || feedback == .scaleRipple) ? 0.08 : 0)).allowsHitTesting(false))
-            .scaleEffect(configuration.isPressed && feedback != .none ? 0.985 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+        SpanSourcePressPresentation(pressed:configuration.isPressed,feedback:feedback,radius:radius,
+                                    surface:surface,border:border,highlight:highlight,label:configuration.label)
     }
 }
 public struct SpanPressableFeedback<Content: View>: View {
@@ -76,7 +81,17 @@ public struct SpanButton<Label: View>: View {
         switch variant { case .primary: return palette.accent; case .secondary, .tertiary: return palette.neutral; case .danger: return palette.danger; case .dangerSoft: return palette.danger.opacity(0.15); default: return .clear }
     }
     var foreground: Color {
-        switch variant { case .primary, .danger: return palette.snow; case .secondary: return palette.accent; case .dangerSoft: return palette.danger; default: return palette.foreground }
+        switch variant { case .primary, .danger: return palette.snow; case .secondary: return Color(spanRGB:scheme == .dark ? 0x509FFA : 0x1A6EC6); case .dangerSoft: return palette.danger; default: return palette.foreground }
+    }
+    private var hoverColor: Color {
+        let defaultHover=Color(spanRGB:scheme == .dark ? 0x2E2E31 : 0xE1E1E2)
+        switch variant {
+        case .primary: return Color(spanRGB:0x3592F9)
+        case .secondary,.tertiary: return defaultHover
+        case .outline,.ghost: return defaultHover.opacity(0.3)
+        case .danger: return Color(spanRGB:scheme == .dark ? 0xE15451 : 0xFF5551)
+        case .dangerSoft: return palette.danger.opacity(0.2)
+        }
     }
     public var body: some View {
         let radius = size.choose(24,24,32)
@@ -85,9 +100,9 @@ public struct SpanButton<Label: View>: View {
                 .padding(.horizontal, iconOnly ? 0 : size.choose(14,16,20))
                 .frame(width: iconOnly ? size.buttonHeight : nil, height: size.buttonHeight)
                 .frame(maxWidth: fullWidth ? .infinity : nil)
-                .background(background, in: RoundedRectangle(cornerRadius: radius))
-                .overlay(RoundedRectangle(cornerRadius: radius).stroke(variant == .outline ? palette.border : .clear, lineWidth: 1))
-        }.buttonStyle(SpanPressStyle(feedback: feedback, radius: radius)).opacity(enabled ? 1 : 0.5)
+                .contentShape(Rectangle())
+        }.buttonStyle(SpanPressStyle(feedback:feedback,radius:radius,surface:background,
+                       border:variant == .outline ? palette.border : nil,highlight:hoverColor)).opacity(enabled ? 1 : 0.5)
     }
 }
 public extension SpanButton where Label == Text {

@@ -302,38 +302,64 @@ public struct SpanRadioGroup: View {
     public var body: some View { VStack(alignment:.leading,spacing:12) { ForEach(options,id:\.self) { option in SpanRadio(option,selected:selection == option) { selection = option } } } }
 }
 public struct SpanSwitch: View {
-    @Environment(\.colorScheme) var scheme
-    @Binding var value: Bool; let title: String
-    public init(_ title: String = "", value: Binding<Bool>) { self.title = title; self._value = value }
-    public var body: some View { Toggle(title,isOn:$value).toggleStyle(.switch).tint(SpanPalette(dark:scheme == .dark).accent) }
+    @Binding var value: Bool
+    let title: String
+    let animationEnabled:Bool
+    let accessibilityTitle:String?
+    public init(_ title: String = "", value: Binding<Bool>, animationEnabled:Bool = true,
+                accessibilityTitle:String? = nil) {
+        self.title=title; self._value=value; self.animationEnabled=animationEnabled; self.accessibilityTitle=accessibilityTitle
+    }
+    public var body: some View {
+        Toggle(title,isOn:$value).toggleStyle(SpanSourceToggleStyle(showLabel:!title.isEmpty,
+            animationEnabled:animationEnabled,accessibilityTitle:accessibilityTitle ?? (title.isEmpty ? "Switch" : title)))
+    }
 }
 public struct SpanSlider: View {
-    @Environment(\.colorScheme) var scheme
-    @Binding var value: Double; let range: ClosedRange<Double>; let step: Double
-    public init(value: Binding<Double>, range: ClosedRange<Double> = 0...100, step: Double = 1) { self._value = value; self.range = range; self.step = step }
-    public var body: some View { Slider(value:$value,in:range,step:step > 0 ? step : 1).tint(SpanPalette(dark:scheme == .dark).accent) }
+    @Binding var value: Double
+    let range: ClosedRange<Double>
+    let step: Double
+    let animationEnabled:Bool
+    let accessibilityTitle:String
+    public init(value: Binding<Double>, range: ClosedRange<Double> = 0...100, step: Double = 1,
+                animationEnabled:Bool = true, accessibilityTitle:String = "Slider") {
+        self._value=value;self.range=range;self.step=step>0 ? step : 1
+        self.animationEnabled=animationEnabled;self.accessibilityTitle=accessibilityTitle
+    }
+    public var body: some View {
+        SpanSourceSlider(value:$value,range:range,step:step,animationEnabled:animationEnabled,accessibilityTitle:accessibilityTitle)
+    }
 }
 public struct SpanSelect: View {
-    @Environment(\.colorScheme) var scheme
-    @Binding var selection: String; let options: [String]; let placeholder: String
-    public init(options:[String],selection:Binding<String>,placeholder:String = "Select an option") { self.options = options; self._selection = selection; self.placeholder = placeholder }
+    @Binding var selection: String
+    let options:[String]
+    let placeholder:String
+    let animationEnabled:Bool
+    let accessibilityTitle:String?
+    let optionAccessibilityTitles:[String:String]
+    private let externalOpen:Binding<Bool>?
+    @State private var internalOpen=false
+    public init(options:[String],selection:Binding<String>,placeholder:String = "Select an option",
+                isOpen:Binding<Bool>? = nil, animationEnabled:Bool = true,
+                accessibilityTitle:String? = nil, optionAccessibilityTitles:[String:String] = [:]) {
+        self.options=options; self._selection=selection; self.placeholder=placeholder
+        self.externalOpen=isOpen; self.animationEnabled=animationEnabled
+        self.accessibilityTitle=accessibilityTitle; self.optionAccessibilityTitles=optionAccessibilityTitles
+    }
     public var body: some View {
-        let p = SpanPalette(dark:scheme == .dark)
-        Menu {
-            ForEach(options,id:\.self) { option in Button { selection = option } label: { if selection == option { Label(option,systemImage:"checkmark") } else { Text(option) } } }
-        } label: {
-            HStack { Text(selection.isEmpty ? placeholder : selection).foregroundStyle(selection.isEmpty ? p.muted : p.foreground); Spacer(); Image(systemName:"chevron.down").foregroundStyle(p.muted) }
-                .padding(.horizontal,12).frame(minHeight:48).background(p.surface,in:RoundedRectangle(cornerRadius:14))
-        }.buttonStyle(.plain)
+        SpanSourceSelect(selection:$selection,isOpen:externalOpen ?? $internalOpen,options:options,placeholder:placeholder,
+                   animationEnabled:animationEnabled,accessibilityTitle:accessibilityTitle,optionAccessibilityTitles:optionAccessibilityTitles)
     }
 }
 public struct SpanTabs: View {
-    @Environment(\.colorScheme) var scheme
-    @Binding var selected: String; let tabs: [String]
-    public init(tabs:[String],selected:Binding<String>) { self.tabs = tabs; self._selected = selected }
+    @Binding var selected:String
+    let tabs:[String]
+    let animationEnabled:Bool
+    let accessibilityTitles:[String:String]
+    public init(tabs:[String],selected:Binding<String>,animationEnabled:Bool = true,accessibilityTitles:[String:String] = [:]) {
+        self.tabs=tabs;self._selected=selected;self.animationEnabled=animationEnabled;self.accessibilityTitles=accessibilityTitles
+    }
     public var body: some View {
-        let p = SpanPalette(dark:scheme == .dark)
-        HStack(spacing:4) { ForEach(tabs,id:\.self) { tab in Button { selected = tab } label: { Text(tab).font(.system(size:14,weight:.medium)).foregroundStyle(selected == tab ? p.foreground : p.muted).padding(.vertical,8).frame(maxWidth:.infinity).background(selected == tab ? p.surface : .clear,in:RoundedRectangle(cornerRadius:12)) }.buttonStyle(.plain).accessibilityAddTraits(selected == tab ? .isSelected : []) } }
-            .padding(4).background(p.fill,in:RoundedRectangle(cornerRadius:16))
+        SpanSourceTabs(selected:$selected,tabs:tabs,animationEnabled:animationEnabled,accessibilityTitles:accessibilityTitles)
     }
 }

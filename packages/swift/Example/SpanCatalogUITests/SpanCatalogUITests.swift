@@ -190,4 +190,96 @@ final class SpanCatalogUITests: XCTestCase {
             try waitMotionPhase("finished", token: token)
         }
     }
+
+    func testMotionParityV2Recording() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["SPAN_RECORDING_ENABLED"] == "1",
+                         "Dedicated native motion v2 workflow only")
+        let app=XCUIApplication()
+        app.launchArguments=["--span-motion-parity-v2"]
+        app.launch()
+        let button=app.buttons["motion button"]
+        let toggle=app.switches["motion switch"]
+        let track=app.sliders["motion slider track"]
+        let short=app.buttons["motion tab short"], long=app.buttons["motion tab long"]
+        let select=app.buttons["motion select"], optionTwo=app.buttons["motion option two"]
+        XCTAssertTrue(button.waitForExistence(timeout:12),app.debugDescription)
+        XCTAssertTrue(toggle.exists,app.debugDescription); XCTAssertTrue(track.exists,app.debugDescription)
+        XCTAssertTrue(short.exists); XCTAssertTrue(long.exists); XCTAssertTrue(select.exists)
+        typealias Plan = (id:String,target:XCUIElement,section:String,phase:String,before:[String],after:[String],hold:Double)
+        let plan:[Plan]=[
+            ("button-press",button,"button","hold",["Button state: Count 0"],["Button state: Count 1"],0.35),
+            ("switch-select",toggle,"switch","hold",["Switch state: Off"],["Switch state: On"],0.35),
+            ("switch-deselect",toggle,"switch","hold",["Switch state: On"],["Switch state: Off"],0.35),
+            ("slider-increase",track,"slider","drag",["Slider state: 25"],["Slider state: 74","Slider state: 75","Slider state: 76"],0),
+            ("slider-decrease",track,"slider","drag",["Slider state: 74","Slider state: 75","Slider state: 76"],["Slider state: 24","Slider state: 25","Slider state: 26"],0),
+            ("tabs-long",long,"tabs","tap",["Tabs state: Short"],["Tabs state: Longer label"],0),
+            ("tabs-short",short,"tabs","tap",["Tabs state: Longer label"],["Tabs state: Short"],0),
+            ("select-open",select,"select","tap",["Select state: Closed One"],["motion option two"],0),
+            ("select-choose",optionTwo,"select","tap",["motion option two"],["Select state: Closed Two"],0),
+        ]
+        func nativeState(_ allowed:[String], section:String)->String {
+            if allowed.contains("motion option two") && optionTwo.exists { return optionTwo.label }
+            let state=app.staticTexts["motion-state-"+section]
+            return state.exists ? state.label : "Missing actual state label"
+        }
+        func awaitState(_ allowed:[String],section:String)->String {
+            let deadline=Date().addingTimeInterval(5)
+            repeat {
+                let value=nativeState(allowed,section:section)
+                if allowed.contains(value) {return value}
+                Thread.sleep(forTimeInterval:0.1)
+            } while Date()<deadline
+            return nativeState(allowed,section:section)
+        }
+        func sliderValue(_ state:String)->Double? { Double(state.split(separator:" ").last ?? "") }
+        func thumbFrame(value:Double)->CGRect {
+            let frame=track.frame,width:CGFloat=28
+            return CGRect(x:frame.minX+CGFloat(value/100)*(frame.width-width),y:frame.midY-10,width:width,height:20)
+        }
+        func screenCoordinate(_ point:CGPoint)->XCUICoordinate {
+            app.coordinate(withNormalizedOffset:.zero).withOffset(CGVector(dx:point.x-app.frame.minX,dy:point.y-app.frame.minY))
+        }
+
+        for casePlan in plan {
+            let before=awaitState(casePlan.before,section:casePlan.section)
+            XCTAssertTrue(casePlan.before.contains(before),casePlan.id+" unexpected actual before: "+before)
+            XCTAssertTrue(casePlan.target.isHittable,casePlan.id+" "+app.debugDescription)
+            let startFrame=casePlan.phase=="drag" ? thumbFrame(value:sliderValue(before) ?? 25) : casePlan.target.frame
+            let start=CGPoint(x:startFrame.midX,y:startFrame.midY)
+            let finish=casePlan.phase=="drag" ? CGPoint(x:start.x+(track.frame.width-28)*(casePlan.id=="slider-increase" ? 0.5 : -0.5),y:start.y) : start
+            let token=UUID().uuidString
+            try motionMarker("span-motion-ready.json",payload:[
+                "id":casePlan.id,"token":token,"appFrame":motionRect(app.frame),
+                "targetFrame":motionRect(startFrame),
+                "trackFrame":casePlan.phase=="drag" ? motionRect(track.frame) : [:],
+                "gestureStart":["x":Double(start.x),"y":Double(start.y)],
+                "gestureEnd":["x":Double(finish.x),"y":Double(finish.y)],
+                "expectedBefore":before,"expectedAfterAny":casePlan.after,
+            ])
+            try waitMotionPhase("perform",token:token)
+            Thread.sleep(forTimeInterval:0.3)
+            let invoked=Date().timeIntervalSince1970
+            print("SPAN_MOTION_GESTURE_START|\(casePlan.id)|\(invoked)")
+            if casePlan.phase=="drag" {
+                let velocity=XCUIGestureVelocity(abs(finish.x-start.x)/0.4)
+                screenCoordinate(start).press(forDuration:0.05,thenDragTo:screenCoordinate(finish),
+                    withVelocity:velocity,thenHoldForDuration:0)
+            } else if casePlan.hold>0 {
+                casePlan.target.press(forDuration:casePlan.hold)
+            } else {
+                casePlan.target.tap()
+            }
+            print("SPAN_MOTION_GESTURE_DONE|\(casePlan.id)|\(Date().timeIntervalSince1970)")
+            let after=awaitState(casePlan.after,section:casePlan.section)
+            XCTAssertTrue(casePlan.after.contains(after),casePlan.id+" unexpected actual after: "+after)
+            Thread.sleep(forTimeInterval:0.65)
+            let finalFrame=casePlan.phase=="drag" ? thumbFrame(value:sliderValue(after) ?? 25)
+                : casePlan.id=="select-choose" ? select.frame : casePlan.id=="select-open" ? optionTwo.frame : casePlan.target.frame
+            try motionMarker("span-motion-done.json",payload:[
+                "id":casePlan.id,"token":token,"actualBefore":before,"actualAfter":after,
+                "targetFrameAfter":motionRect(finalFrame),"targetAfterKind":casePlan.id=="select-open" ? "option two" : casePlan.id=="select-choose" ? "select trigger" : "same control","gestureInvokedEpoch":invoked,
+            ])
+            try waitMotionPhase("finished",token:token)
+        }
+    }
 }

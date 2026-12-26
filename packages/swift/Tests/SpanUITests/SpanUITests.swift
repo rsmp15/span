@@ -83,4 +83,22 @@ final class SpanUITests: XCTestCase {
         XCTAssertEqual(SpanNativeMotion.accordionDamping, 140)
         XCTAssertEqual(SpanNativeMotion.accordionFadeDuration, 0.2)
     }
+
+    func testSourceControlGeometryAndTiming() {
+        XCTAssertEqual(SpanCoreControlMotion.pressedScale(width:300),0.985,accuracy:0.000001)
+        XCTAssertEqual(SpanCoreControlMotion.pressedScale(width:150),0.97,accuracy:0.000001)
+        XCTAssertEqual(SpanCoreControlMotion.pressDuration,0.3)
+        XCTAssertEqual(SpanCoreControlMotion.highlightDuration,0.2)
+        XCTAssertEqual(SpanCoreControlMotion.switchWidth,48)
+        XCTAssertEqual(SpanCoreControlMotion.switchHeight,24)
+        XCTAssertEqual(SpanCoreControlMotion.switchThumbWidth,28)
+        XCTAssertEqual(SpanCoreControlMotion.switchThumbHeight,20)
+        XCTAssertEqual(SpanCoreControlMotion.switchInset,2)
+        XCTAssertEqual(SpanCoreControlMotion.switchColorDuration,0.175)
+        XCTAssertEqual(SpanCoreControlMotion.switchPressDuration,0.15)
+        XCTAssertEqual(SpanCoreControlMotion.normalizedSliderValue(at:14,width:300,minimum:0,maximum:100,step:1),0)
+        XCTAssertEqual(SpanCoreControlMotion.normalizedSliderValue(at:82,width:300,minimum:0,maximum:100,step:1),25)
+        XCTAssertEqual(SpanCoreControlMotion.normalizedSliderValue(at:218,width:300,minimum:0,maximum:100,step:1),75)
+        XCTAssertEqual(SpanCoreControlMotion.normalizedSliderValue(at:286,width:300,minimum:0,maximum:100,step:1),100)
+    }
 }
