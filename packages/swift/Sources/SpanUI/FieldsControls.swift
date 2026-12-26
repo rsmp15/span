@@ -98,20 +98,189 @@ public struct SpanInputOTP: View {
         }.contentShape(Rectangle()).onTapGesture { focused = true }.accessibilityLabel("Verification code")
     }
 }
+public enum SpanCheckboxVariant: String, CaseIterable { case primary, secondary }
+
+/// The actual upstream animated SVG is an 18-unit path with dash length 18.
+/// Its visible length is shorter than the dash, so we convert progress to a
+/// path-length fraction rather than drawing a generic system checkmark.
+private struct SpanCheckboxCheckPath: Shape {
+    func path(in rect: CGRect) -> Path {
+        let x = rect.width / 18, y = rect.height / 18
+        var p = Path()
+        p.move(to: CGPoint(x: 4*x, y: 9.5*y))
+        p.addLine(to: CGPoint(x: 8*x, y: 13*y))
+        p.addLine(to: CGPoint(x: 14*x, y: 6*y))
+        return p
+    }
+    static let length = sqrt(4.0*4.0 + 3.5*3.5) + sqrt(6.0*6.0 + 7.0*7.0)
+}
+
+/// Static 24-unit check outline for the animation-disabled presentation.
+private struct SpanCheckboxStaticCheck: Shape {
+    func path(in rect: CGRect) -> Path {
+        let x = rect.width / 24, y = rect.height / 24
+        var p = Path()
+        p.move(to: CGPoint(x: 4.64*x, y: 10.91*y))
+        p.addLine(to: CGPoint(x: 9.9*x, y: 16.16*y))
+        p.addLine(to: CGPoint(x: 19.59*x, y: 5.82*y))
+        return p
+    }
+}
+
+private struct SpanCheckboxVisual: View {
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.displayScale) private var displayScale
+    let active: Bool
+    let indeterminate: Bool
+    let pressed: Bool
+    let variant: SpanCheckboxVariant
+    let invalid: Bool
+    let animationEnabled: Bool
+    @State private var model: SpanCheckboxMotion
+    @State private var animating = false
+
+    init(active: Bool, indeterminate: Bool, pressed: Bool, variant: SpanCheckboxVariant,
+         invalid: Bool, animationEnabled: Bool) {
+        self.active = active; self.indeterminate = indeterminate; self.pressed = pressed
+        self.variant = variant; self.invalid = invalid; self.animationEnabled = animationEnabled
+        self._model = State(initialValue: SpanCheckboxMotion(selected: active, pressed: pressed))
+    }
+
+    private var motion: Bool { animationEnabled && !reduceMotion }
+
+    private func foreground(palette: SpanPalette, progress: Double) -> some View {
+        let fraction = CGFloat(min(1, max(0, progress) * 18 / SpanCheckboxCheckPath.length))
+        return Group {
+            if indeterminate {
+                Capsule().fill(palette.snow).frame(width: 12, height: 2.5)
+            } else if motion {
+                SpanCheckboxCheckPath()
+                    .trim(from: 0, to: fraction)
+                    .stroke(palette.snow, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                    .frame(width: 18, height: 18)
+                    .opacity(fraction > 0 ? 1 : 0)
+            } else {
+                SpanCheckboxStaticCheck()
+                    .stroke(palette.snow, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+                    .frame(width: 16, height: 16)
+                    .offset(y: 1 / max(1, displayScale))
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func visual(at time: Date) -> some View {
+        let palette = SpanPalette(dark: scheme == .dark)
+        let root = RoundedRectangle(cornerRadius: 8, style: .continuous)
+        let selection = motion ? model.indicator.value(at: time) : (active ? 1.0 : 0.0)
+        let radius = motion ? model.radius.value(at: time) : (active ? 0.0 : 8.0)
+        let draw = motion ? model.check.value(at: time) : (active ? 1.0 : 0.0)
+        let rootScale = motion ? model.press.value(at: time) : 1
+        let rootFill: Color = (invalid && !active) ? .clear : (variant == .primary ? palette.surface : palette.neutral)
+        return ZStack {
+            root.fill(rootFill)
+            ZStack {
+                RoundedRectangle(cornerRadius: CGFloat(max(0, radius)), style: .continuous)
+                    .fill(invalid ? palette.danger : palette.accent)
+                foreground(palette: palette, progress: draw)
+            }
+            .frame(width: 24, height: 24)
+            .scaleEffect(CGFloat(0.8 + 0.2 * selection))
+            .offset(x: CGFloat(-4 + 4 * selection))
+            .opacity(selection)
+        }
+        .frame(width: 24, height: 24)
+        .clipShape(root)
+        .overlay(root.strokeBorder(invalid ? palette.danger : Color.clear, lineWidth: invalid ? 1 : 0))
+        .background {
+            if variant == .primary {
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .strokeBorder((scheme == .dark ? Color.white : Color.black)
+                        .opacity(scheme == .dark ? 0.14 : 0.04), lineWidth: 1)
+                    .padding(-1)
+            }
+        }
+        .shadow(color: Color.black.opacity(variant == .primary ? (scheme == .dark ? 0.4 : 0.04) : 0),
+                radius: 1, x: 0, y: 1)
+        .scaleEffect(CGFloat(rootScale))
+        .accessibilityHidden(true)
+        .transaction { $0.animation = nil }
+    }
+
+    var body: some View {
+        TimelineView(.animation(paused: !animating || !motion)) { timeline in
+            visual(at: timeline.date)
+        }
+        .onChange(of: active) { value in
+            if motion { model.select(value, at: Date()); animating = true }
+            else { model = SpanCheckboxMotion(selected: value, pressed: pressed); animating = false }
+        }
+        .onChange(of: pressed) { value in
+            if motion { model.setPressed(value, at: Date()); animating = true }
+            else { model = SpanCheckboxMotion(selected: active, pressed: value); animating = false }
+        }
+        .onChange(of: motion) { _ in
+            model = SpanCheckboxMotion(selected: active, pressed: pressed); animating = false
+        }
+        .task(id: model.revision) {
+            guard motion && animating else { return }
+            let seconds = max(0, model.deadline.timeIntervalSinceNow + 0.04)
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+            if !Task.isCancelled { animating = false }
+        }
+    }
+}
+
+private struct SpanCheckboxButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var enabled
+    let active: Bool
+    let indeterminate: Bool
+    let title: String
+    let variant: SpanCheckboxVariant
+    let invalid: Bool
+    let animationEnabled: Bool
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 8) {
+            SpanCheckboxVisual(active: active, indeterminate: indeterminate,
+                               pressed: enabled && configuration.isPressed, variant: variant,
+                               invalid: invalid, animationEnabled: animationEnabled)
+            if !title.isEmpty { configuration.label }
+        }
+        .contentShape(Rectangle().inset(by: -6))
+        .opacity(enabled ? 1 : 0.5)
+    }
+}
+
 public struct SpanCheckbox: View {
     @Environment(\.colorScheme) var scheme
-    @Environment(\.isEnabled) var enabled
-    @Binding var checked: Bool; let title: String; let indeterminate: Bool
-    public init(_ title: String = "", checked: Binding<Bool>, indeterminate: Bool = false) { self.title = title; self._checked = checked; self.indeterminate = indeterminate }
+    @Binding var checked: Bool
+    let title: String
+    let indeterminate: Bool
+    let variant: SpanCheckboxVariant
+    let invalid: Bool
+    let animationEnabled: Bool
+    let accessibilityTitle: String?
+
+    public init(_ title: String = "", checked: Binding<Bool>, indeterminate: Bool = false,
+                variant: SpanCheckboxVariant = .primary, invalid: Bool = false,
+                animationEnabled: Bool = true, accessibilityTitle: String? = nil) {
+        self.title = title; self._checked = checked; self.indeterminate = indeterminate
+        self.variant = variant; self.invalid = invalid
+        self.animationEnabled = animationEnabled; self.accessibilityTitle = accessibilityTitle
+    }
+
     public var body: some View {
-        let p = SpanPalette(dark:scheme == .dark); let active = checked || indeterminate
+        let palette = SpanPalette(dark: scheme == .dark)
         Button { checked.toggle() } label: {
-            HStack(spacing:8) { ZStack {
-                RoundedRectangle(cornerRadius:6).fill(active ? p.accent : p.neutral)
-                RoundedRectangle(cornerRadius:6).stroke(active ? p.accent : p.border,lineWidth:1)
-                if active { Image(systemName:indeterminate ? "minus" : "checkmark").font(.system(size:12,weight:.bold)).foregroundStyle(p.snow) }
-            }.frame(width:24,height:24); if !title.isEmpty { Text(title).foregroundStyle(p.foreground) } }
-        }.buttonStyle(.plain).opacity(enabled ? 1 : 0.5).accessibilityLabel(title).accessibilityValue(indeterminate ? "Mixed" : checked ? "Checked" : "Unchecked")
+            Text(title).font(.system(size: 16)).foregroundStyle(palette.foreground)
+        }
+        .buttonStyle(SpanCheckboxButtonStyle(active: checked || indeterminate,
+            indeterminate: indeterminate, title: title, variant: variant, invalid: invalid,
+            animationEnabled: animationEnabled))
+        .accessibilityLabel(accessibilityTitle ?? (title.isEmpty ? "Checkbox" : title))
+        .accessibilityValue(indeterminate ? "Mixed" : checked ? "Checked" : "Unchecked")
+        .accessibilityAddTraits(checked || indeterminate ? .isSelected : [])
     }
 }
 public struct SpanRadio: View {

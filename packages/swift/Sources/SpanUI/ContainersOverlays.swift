@@ -20,16 +20,166 @@ public struct SpanCard<Content: View>: View {
         } }
     }
 }
-public struct SpanAccordion<Content: View>: View {
-    @Binding var expanded: Bool; let title: String; let content: Content
-    public init(_ title: String, expanded: Binding<Bool>, @ViewBuilder content: ()->Content) { self.title = title; self._expanded = expanded; self.content = content() }
+/// The upstream default is transparent; the surface variant renders one
+/// continuous 24pt panel around its items.
+public enum SpanAccordionVariant: String, CaseIterable { case standard, surface }
+
+private struct SpanAccordionGroupContext {
+    let variant: SpanAccordionVariant
+    let animationEnabled: Bool
+}
+private struct SpanAccordionGroupKey: EnvironmentKey {
+    static let defaultValue: SpanAccordionGroupContext? = nil
+}
+private extension EnvironmentValues {
+    var spanAccordionGroup: SpanAccordionGroupContext? {
+        get { self[SpanAccordionGroupKey.self] }
+        set { self[SpanAccordionGroupKey.self] = newValue }
+    }
+}
+
+private struct SpanAccordionSurface<Content: View>: View {
+    @Environment(\.colorScheme) private var scheme
+    let content: Content
+    init(@ViewBuilder content: () -> Content) { self.content = content() }
+    var body: some View {
+        let palette = SpanPalette(dark: scheme == .dark)
+        content
+            .background(palette.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .strokeBorder(palette.surface, lineWidth: 1).allowsHitTesting(false))
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .shadow(color: (scheme == .dark ? Color.white : Color.black).opacity(scheme == .dark ? 0.14 : 0.04), radius: 0, x: 0, y: 0)
+            .shadow(color: Color.black.opacity(scheme == .dark ? 0.4 : 0.04), radius: 1, x: 0, y: 1)
+    }
+}
+
+/// Group items in a single native layout, with optional surface styling.
+/// Provide controlled expansion bindings to each row and insert a
+/// SpanAccordionSeparator between rows when requested.
+public struct SpanAccordionGroup<Content: View>: View {
+    let variant: SpanAccordionVariant
+    let animationEnabled: Bool
+    let content: Content
+    public init(variant: SpanAccordionVariant = .standard, animationEnabled: Bool = true,
+                @ViewBuilder content: () -> Content) {
+        self.variant = variant; self.animationEnabled = animationEnabled; self.content = content()
+    }
     public var body: some View {
-        SpanSurface { VStack(alignment:.leading,spacing:8) {
-            Button { withAnimation(.easeInOut(duration:0.2)) { expanded.toggle() } } label: {
-                HStack { SpanText(title,weight:.medium); Spacer(); Image(systemName:"chevron.down").rotationEffect(.degrees(expanded ? 180 : 0)) }.contentShape(Rectangle())
-            }.buttonStyle(.plain).accessibilityValue(expanded ? "Expanded" : "Collapsed")
-            if expanded { content }
-        } }
+        let rows = VStack(alignment: .leading, spacing: 0) { content }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .environment(\.spanAccordionGroup, SpanAccordionGroupContext(
+                variant: variant, animationEnabled: animationEnabled))
+        if variant == .surface { SpanAccordionSurface { rows } }
+        else { rows }
+    }
+}
+
+public struct SpanAccordionSeparator: View {
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.displayScale) private var displayScale
+    @Environment(\.spanAccordionGroup) private var group
+    public init() {}
+    public var body: some View {
+        Rectangle()
+            .fill(SpanPalette(dark: scheme == .dark).separator)
+            .frame(height: 1 / max(1, displayScale))
+            .padding(.horizontal, group?.variant == .surface ? 12 : 0)
+            .accessibilityHidden(true)
+    }
+}
+
+private struct SpanAccordionContentHeight: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+/// Rounded 24-unit chevron outline used by the 16pt reference indicator.
+/// The stroked center line reproduces the upstream rounded SVG geometry.
+private struct SpanAccordionChevron: Shape {
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width / 24, h = rect.height / 24
+        var result = Path()
+        result.move(to: CGPoint(x: 5.25 * w, y: 9 * h))
+        result.addLine(to: CGPoint(x: 12 * w, y: 15.75 * h))
+        result.addLine(to: CGPoint(x: 18.75 * w, y: 9 * h))
+        return result
+    }
+}
+
+public struct SpanAccordion<Content: View>: View {
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.spanAccordionGroup) private var group
+    @Binding var expanded: Bool
+    @State private var measuredHeight: CGFloat = 0
+    let title: String
+    let variant: SpanAccordionVariant
+    let animationEnabled: Bool
+    let leading: AnyView?
+    let titleColor: Color?
+    let accessibilityTitle: String?
+    let content: Content
+
+    public init(_ title: String, expanded: Binding<Bool>,
+                variant: SpanAccordionVariant = .standard, animationEnabled: Bool = true,
+                leading: AnyView? = nil, titleColor: Color? = nil, accessibilityTitle: String? = nil,
+                @ViewBuilder content: () -> Content) {
+        self.title = title; self._expanded = expanded; self.variant = variant
+        self.animationEnabled = animationEnabled; self.leading = leading
+        self.titleColor = titleColor; self.accessibilityTitle = accessibilityTitle; self.content = content()
+    }
+
+    private var effectiveVariant: SpanAccordionVariant { group?.variant ?? variant }
+    private var motion: Bool { animationEnabled && (group?.animationEnabled ?? true) && !reduceMotion }
+    private var inset: CGFloat { effectiveVariant == .surface ? 20 : 12 }
+
+    private var row: some View {
+        let palette = SpanPalette(dark: scheme == .dark)
+        return VStack(alignment: .leading, spacing: 0) {
+            Button { expanded.toggle() } label: {
+                HStack(alignment: .center, spacing: 16) {
+                    if let leading { leading }
+                    Text(title).font(.system(size: 16, weight: .regular))
+                        .foregroundStyle(titleColor ?? palette.foreground)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    SpanAccordionChevron()
+                        .stroke(palette.foreground, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+                        .frame(width: 16, height: 16)
+                        .rotationEffect(.degrees(expanded ? -180 : 0))
+                        .animation(motion ? SpanNativeMotion.accordionIndicator : nil, value: expanded)
+                        .accessibilityHidden(true)
+                }
+                .padding(.horizontal, inset)
+                .padding(.vertical, 16)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(accessibilityTitle ?? title)
+            .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+            .accessibilityAddTraits(expanded ? .isSelected : [])
+            content
+                .padding(.horizontal, inset)
+                .padding(.bottom, 16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .background(GeometryReader { geometry in
+                    Color.clear.preference(key: SpanAccordionContentHeight.self, value: geometry.size.height)
+                })
+                .opacity(expanded ? 1 : 0)
+                .animation(motion ? SpanNativeMotion.accordionFade(expanding: expanded) : nil, value: expanded)
+                .frame(height: expanded ? (measuredHeight > 0 ? measuredHeight : nil) : 0, alignment: .top)
+                .animation(motion ? SpanNativeMotion.accordionLayout : nil, value: expanded)
+                .clipped()
+                .allowsHitTesting(expanded)
+                .accessibilityHidden(!expanded)
+        }
+        .onPreferenceChange(SpanAccordionContentHeight.self) { measuredHeight = $0 }
+    }
+
+    public var body: some View {
+        if group == nil && effectiveVariant == .surface { SpanAccordionSurface { row } }
+        else { row }
     }
 }
 public struct SpanListGroup<Content: View>: View {
