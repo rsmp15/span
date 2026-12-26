@@ -33,7 +33,7 @@ import dev.span.ui.motion.MotionTheme
 
 internal enum class GalleryGroup(val label:String,val glyph:String){
     Actions("Actions","↗"), Forms("Forms","✓"), Layout("Layout","▦"), Overlays("Overlays","▤"),
-    Display("Display","◐"), Motion("Motion","≈"), Agents("AI & Chat","✳")
+    Glass("Glass","◇"), Display("Display","◐"), Motion("Motion","≈"), Agents("AI & Chat","✳")
 }
 internal data class GalleryEntry(val id:String,val title:String,val group:GalleryGroup,val motion:Boolean,val summary:String)
 private val groupsBySlug=mapOf(
@@ -78,9 +78,9 @@ private val summaries=mapOf(
     "voice-orb" to "Voice activity", "wheel-picker" to "Scrollable choices"
 )
 private fun galleryTitle(slug:String)=slug.split("-").joinToString(" "){if(it=="otp")"OTP" else it.replaceFirstChar(Char::uppercase)}
-internal val galleryEntries=(componentIds+motionComponentIds).map{id->
+internal val galleryEntries=(componentIds+motionComponentIds+glassComponentIds).map{id->
     val slug=id.removePrefix("motion-")
-    GalleryEntry(id,galleryTitle(slug),groupsBySlug.entries.firstOrNull{slug in it.value}?.key?:GalleryGroup.Display,id.startsWith("motion-"),summaries[slug]?:"Native component")
+    GalleryEntry(id,galleryTitle(slug),if(id in glassComponentIds)GalleryGroup.Glass else groupsBySlug.entries.firstOrNull{slug in it.value}?.key?:GalleryGroup.Display,id.startsWith("motion-"),summaries[slug]?:"Native component")
 }
 private val galleryAccent=Color(0xFF166BDA)
 @Composable private fun LibraryPill(label:String,motion:Boolean,modifier:Modifier=Modifier){
@@ -124,7 +124,7 @@ private fun SpanColors.darkMode()=background.red<.25f
             GalleryThumbnail(entry,Modifier.width(62.dp))
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)){
                 Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
-                    LibraryPill(if(entry.motion)"MOTION"else"CORE",entry.motion)
+                    LibraryPill(if(entry.group==GalleryGroup.Glass)"GLASS"else if(entry.motion)"MOTION"else"CORE",entry.motion)
                     Text(entry.title,color=c.foreground,fontSize=14.sp,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
                 }
                 Text(entry.summary,color=c.muted,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
@@ -133,7 +133,7 @@ private fun SpanColors.darkMode()=background.red<.25f
         }
     }else Column(outer,verticalArrangement=Arrangement.spacedBy(7.dp)){
         GalleryThumbnail(entry)
-        LibraryPill(if(entry.motion)"MOTION"else"CORE",entry.motion)
+        LibraryPill(if(entry.group==GalleryGroup.Glass)"GLASS"else if(entry.motion)"MOTION"else"CORE",entry.motion)
         Text(entry.title,color=c.foreground,fontSize=15.sp,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
         Text(entry.summary,color=c.muted,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
         OpenExampleAction(onOpen)
@@ -180,7 +180,7 @@ private fun SpanColors.darkMode()=background.red<.25f
         }){padding->
             if(selected==null){
                 val results=remember(query,group,library){galleryEntries.filter{entry->
-                    (library=="All"||((library=="Motion")==entry.motion))&&(group==null||group==entry.group)&&
+                    (library=="All"||(library=="Glass"&&entry.group==GalleryGroup.Glass)||(library=="Motion"&&entry.motion)||(library=="Core"&&!entry.motion&&entry.group!=GalleryGroup.Glass))&&(group==null||group==entry.group)&&
                     (query.isBlank()||listOf(entry.title,entry.id,entry.summary,entry.group.label).any{it.contains(query.trim(),ignoreCase=true)})
                 }}
                 Box(Modifier.padding(padding).fillMaxSize()){
@@ -191,13 +191,13 @@ private fun SpanColors.darkMode()=background.red<.25f
                             Column(Modifier.padding(top=14.dp,bottom=1.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
                                 Text("Explore components",fontSize=27.sp,lineHeight=32.sp,fontWeight=FontWeight.Bold,color=c.foreground)
                                 Text("Native Android · Jetpack Compose",fontSize=14.sp,color=c.muted)
-                                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){LibraryPill("44 CORE",false);LibraryPill("62 MOTION",true)}
+                                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){LibraryPill("44 CORE",false);LibraryPill("62 MOTION",true);LibraryPill("12 GLASS",false)}
                             }
                         }
-                        item("search"){OutlinedTextField(query,{query=it},Modifier.fillMaxWidth().testTag("catalog-search"),singleLine=true,placeholder={Text("Search 106 components",fontSize=14.sp)},leadingIcon={Text("⌕",fontSize=22.sp,color=c.muted)},trailingIcon={if(query.isNotEmpty())TextButton({query=""}){Text("Clear")}},shape=RoundedCornerShape(13.dp),colors=OutlinedTextFieldDefaults.colors(focusedContainerColor=c.surface,unfocusedContainerColor=c.surface,focusedBorderColor=galleryAccent,unfocusedBorderColor=c.border))}
+                        item("search"){OutlinedTextField(query,{query=it},Modifier.fillMaxWidth().testTag("catalog-search"),singleLine=true,placeholder={Text("Search 118 components",fontSize=14.sp)},leadingIcon={Text("⌕",fontSize=22.sp,color=c.muted)},trailingIcon={if(query.isNotEmpty())TextButton({query=""}){Text("Clear")}},shape=RoundedCornerShape(13.dp),colors=OutlinedTextFieldDefaults.colors(focusedContainerColor=c.surface,unfocusedContainerColor=c.surface,focusedBorderColor=galleryAccent,unfocusedBorderColor=c.border))}
                         item("library"){
                             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.surface).border(1.dp,c.border,RoundedCornerShape(12.dp)).padding(4.dp),horizontalArrangement=Arrangement.spacedBy(4.dp)){
-                                listOf("All","Core","Motion").forEach{value->val chosen=library==value
+                                listOf("All","Core","Motion","Glass").forEach{value->val chosen=library==value
                                     Box(Modifier.weight(1f).heightIn(min=40.dp).testTag("library-${value.lowercase()}").clip(RoundedCornerShape(9.dp)).background(if(chosen)c.foreground else Color.Transparent).clickable(role=Role.Tab){focus.clearFocus();keyboard?.hide();library=value},contentAlignment=Alignment.Center){Text(value,color=if(chosen)c.background else c.muted,fontWeight=if(chosen)FontWeight.SemiBold else FontWeight.Medium,fontSize=13.sp)}
                                 }
                             }
@@ -225,7 +225,7 @@ private fun SpanColors.darkMode()=background.red<.25f
             }else key(selected.id){
                 Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal=16.dp,vertical=20.dp).testTag("example-"+selected.id),verticalArrangement=Arrangement.spacedBy(16.dp)){
                     Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-                        LibraryPill(if(selected.motion)"MOTION COMPONENT"else"CORE COMPONENT",selected.motion)
+                        LibraryPill(if(selected.group==GalleryGroup.Glass)"GLASS COMPONENT"else if(selected.motion)"MOTION COMPONENT"else"CORE COMPONENT",selected.motion)
                         Text(selected.title,fontSize=28.sp,fontWeight=FontWeight.Bold,color=c.foreground)
                         Text(selected.summary+".",fontSize=14.sp,color=c.muted)
                     }
@@ -236,7 +236,7 @@ private fun SpanColors.darkMode()=background.red<.25f
                     val shape=RoundedCornerShape(18.dp)
                     // Preview framing only; original core and motion demo contents remain untouched.
                     Column(Modifier.fillMaxWidth().clip(shape).background(c.surface).border(1.dp,c.border,shape).padding(15.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
-                        key(reset){if(selected.motion)MotionTheme(dark){MotionExample(selected.id.removePrefix("motion-"))}else ComponentExample(selected.id)}
+                        key(reset){if(selected.motion)MotionTheme(dark){MotionExample(selected.id.removePrefix("motion-"))}else if(selected.group==GalleryGroup.Glass)GlassExample(selected.id)else ComponentExample(selected.id)}
                     }
                     Text(if(selected.motion)"Motion design · beUI Native adaptation"else"Core design · HeroUI Native adaptation",fontSize=11.sp,color=c.muted)
                 }
