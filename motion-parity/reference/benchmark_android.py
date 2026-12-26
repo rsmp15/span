@@ -20,14 +20,36 @@ CASES=[('accordion-expand','motion accordion','tap',0),('accordion-collapse','mo
        ('checkbox-select','motion checkbox','hold',350),('checkbox-deselect','motion checkbox','hold',350)]
 
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
-def launch():
-    adb('shell','am','force-stop','dev.span.motionref')
+def launch(reset=True):
+    # Reuse the exact app package and activity from the successful reference
+    # run. Keep concrete diagnostics if an emulator presents another screen.
+    package='dev.span.motionref'
+    if reset:adb('shell','am','force-stop',package)
+    adb('shell','input','keyevent','KEYCODE_WAKEUP')
+    adb('shell','wm','dismiss-keyguard')
     adb('shell','cmd','uimode','night','no')
-    adb('shell','am','start','-W','-n','dev.span.motionref/.MainActivity')
-    for _ in range(30):
-        try:return bounds(snapshot(),'motion accordion')
-        except Exception:time.sleep(.5)
-    raise RuntimeError('Actual reference screen did not launch')
+    package_path=adb('shell','pm','path',package)
+    if 'package:' not in package_path:raise RuntimeError('Expected reference package was not installed')
+    result=adb('shell','am','start','-W','-n',package+'/.MainActivity')
+    print('Reference launch:',result,flush=True)
+    if 'Error' in result:
+        result=adb('shell','monkey','-p',package,'-c','android.intent.category.LAUNCHER','1')
+        print('Reference launcher fallback:',result,flush=True)
+    last_xml='';last_error=''
+    for _ in range(20):
+        try:
+            last_xml=snapshot()
+            return bounds(last_xml,'motion accordion')
+        except Exception as error:
+            last_error=type(error).__name__+': '+str(error)
+            time.sleep(.5)
+    (OUT/'launch-ui.xml').write_text(last_xml)
+    (OUT/'launch-error.txt').write_text(last_error)
+    screen(OUT/'launch-screen.png')
+    logs=subprocess.check_output(['adb','logcat','-d','-t','500','AndroidRuntime:E','ReactNativeJS:V','ActivityTaskManager:I','*:S'],text=True)
+    (OUT/'launch-logcat.txt').write_text(logs)
+    print('Reference launch diagnostics:',last_error,logs[-2500:],flush=True)
+    raise RuntimeError('Actual reference screen did not launch: '+last_error)
 def gesture(label_box,kind,duration):
     x,y=center(label_box)
     if kind=='hold':adb('shell','input','swipe',x,y,x,y,duration)
@@ -137,10 +159,11 @@ def record_stream(display,case):
     return analyze(dest,meta,pts,frames)
 def main():
     summary={'sourceRun':'51998128728','sourceCommit':SOURCE,'methods':{},'limits':'Real original native samples only. No method may prove undisplayed frames or hidden input latency.'}
+    launch(reset=False)
     for strategy,size,bitrate in [('screenrecord-native',None,18000000),('screenrecord-half','540x1200',8000000)]:
         reports={}
         try:
-            launch()
+            if strategy!='screenrecord-native':launch()
             for case in CASES:reports[case[0]]=record_video(strategy,case,size,bitrate)
         except Exception as e:reports['error']=type(e).__name__+': '+str(e)
         summary['methods'][strategy]=reports
