@@ -12,28 +12,29 @@ public struct SpanCatalog: View {
     public init() {}
     public var body: some View {
         let p = SpanPalette(dark:scheme == .dark)
+        let baseResults = SpanComponent.allCases.filter { query.isEmpty || $0.rawValue.localizedCaseInsensitiveContains(query) }
+        let motionResults = SpanMotionComponent.allCases.filter { query.isEmpty || $0.rawValue.localizedCaseInsensitiveContains(query) }
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment:.leading,spacing:16) {
-                    SpanText("Span",type:.h1)
-                    SpanDescription("106 native SwiftUI component families")
+                    if query.isEmpty { SpanText("Span",type:.h1); SpanDescription("106 native SwiftUI component families") }
                     SpanSearchField(text:$query)
-                    SpanListGroup {
-                        ForEach(SpanComponent.allCases.filter { query.isEmpty || $0.rawValue.localizedCaseInsensitiveContains(query) }) { item in
+                    if !baseResults.isEmpty { SpanListGroup {
+                        ForEach(baseResults) { item in
                             Button { path.append(item) } label: { HStack { SpanText(item.rawValue); Spacer(); Image(systemName:"chevron.right").foregroundStyle(p.muted).font(.caption) }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical,12).contentShape(Rectangle()) }
                                 .buttonStyle(.plain).accessibilityIdentifier("catalog-" + item.rawValue)
                             SpanSeparator()
                         }
-                    }
-                    SpanText("Motion",type:.h2)
+                    } }
+                    if !motionResults.isEmpty { if query.isEmpty { SpanText("Motion",type:.h2) }
                     SpanListGroup {
-                        ForEach(SpanMotionComponent.allCases.filter { query.isEmpty || $0.rawValue.localizedCaseInsensitiveContains(query) }) { item in
+                        ForEach(motionResults) { item in
                             Button { path.append(item) } label: { HStack { SpanText(item.rawValue); Spacer(); Image(systemName:"chevron.right").foregroundStyle(p.muted).font(.caption) }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,12).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityIdentifier("catalog-" + item.rawValue)
                             SpanSeparator()
                         }
-                    }
+                    } }
                 }.padding(20)
-            }.background(p.background)
+            }.scrollDismissesKeyboard(.interactively).background(p.background)
              .navigationTitle("Components").navigationDestination(for:SpanComponent.self) { component in SpanComponentExample(component) }
              .navigationDestination(for:SpanMotionComponent.self) { component in SpanMotionComponentExample(component) }
         }
