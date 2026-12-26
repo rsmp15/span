@@ -27,6 +27,14 @@ jobs:
           npm run build
           test -s out/index.html
           test -z "$(find out -name flutter_bootstrap.js -o -name main.dart.js)"
+      - name: Verify live React interactions before capturing thumbnails
+        working-directory: packages/docs-web
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory out >/tmp/span-docs-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for _ in {1..20}; do curl -fs http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          SPAN_SKIP_THUMBNAILS=1 npm test
       - name: Capture 88 actual React component web previews
         working-directory: packages/docs-web
         run: |
