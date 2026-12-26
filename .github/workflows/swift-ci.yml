@@ -1,7 +1,7 @@
 name: SwiftUI native catalog
 on:
   push:
-    branches: [main, "codex/swiftui-span"]
+    branches: [main, "codex/swiftui-span", "codex/swiftui-motion"]
     paths: ["packages/swift/**", ".github/workflows/swift-ci.yml"]
   pull_request:
     paths: ["packages/swift/**", ".github/workflows/swift-ci.yml"]
@@ -11,7 +11,7 @@ permissions:
 jobs:
   ios:
     runs-on: macos-15
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Xcode and package unit tests
