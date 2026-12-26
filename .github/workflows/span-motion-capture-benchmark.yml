@@ -1,0 +1,59 @@
+name: Span actual Android capture density benchmark
+on:
+  push:
+    branches: [codex/span-motion-comparison]
+    paths: ['motion-parity/reference/benchmark-input.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: span-capture-density
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch original exact verified native RN APK without rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import sys,json,pathlib
+          sys.path.insert(0,'motion-parity')
+          from run_assessment import fetch
+          fetch(json.load(open('motion-parity/reference/benchmark-input.json')),pathlib.Path('benchmark-apk'))
+          PY
+      - name: Enable KVM and inspect actual SDK screenshot protocol
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install opencv-python-headless numpy Pillow grpcio grpcio-tools PyJWT cryptography
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: false
+          script: |
+            set -euo pipefail
+            mkdir -p /tmp/span-grpc-sdk
+            SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}/emulator/lib"
+            GRPC_INCLUDE="$(python -c 'import pathlib,grpc_tools;print(pathlib.Path(grpc_tools.__file__).parent/"_proto")')"
+            if [ -f "$SDK/emulator_controller.proto" ]; then python -m grpc_tools.protoc -I "$SDK" -I "$GRPC_INCLUDE" --python_out=/tmp/span-grpc-sdk --grpc_python_out=/tmp/span-grpc-sdk "$SDK/emulator_controller.proto" || true; fi
+            export PYTHONPATH="/tmp/span-grpc-sdk:${PYTHONPATH:-}"
+            apk="$(find benchmark-apk -type f -name '*.apk' -print)"
+            test -f "$apk"
+            adb install -r "$apk"
+            python motion-parity/reference/benchmark_android.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: span-native-capture-density-benchmark
+          path: motion-parity/capture-benchmark/
+          if-no-files-found: warn
