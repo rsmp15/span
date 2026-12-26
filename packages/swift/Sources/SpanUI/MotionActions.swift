@@ -25,7 +25,7 @@ private struct MotionPressStyle: ButtonStyle {
     }
 }
 public struct SpanMotionButton: View {
-    public enum Variant: CaseIterable { case filled, outline, ghost, destructive }
+    public enum Variant: CaseIterable { case filled, secondary, outline, ghost, destructive }
     let title: String, icon: String?, variant: Variant, disabledAnimation: Bool, action: () -> Void
     @Environment(\.colorScheme) private var scheme
     @Environment(\.isEnabled) private var enabled
@@ -34,7 +34,7 @@ public struct SpanMotionButton: View {
     }
     public var body: some View {
         let foreground: Color = variant == .filled || variant == .destructive ? .white : .primary
-        let fill: Color = variant == .filled ? .primary : variant == .destructive ? .red : .clear
+        let fill: Color = variant == .filled ? .primary : variant == .destructive ? .red : variant == .secondary ? .secondary.opacity(0.15) : .clear
         Button(action: action) {
             HStack(spacing: 8) { if let icon { Image(systemName: icon) }; Text(title).fontWeight(.semibold) }
                 .foregroundStyle(variant == .filled && scheme == .dark ? .black : foreground)
@@ -75,7 +75,7 @@ public struct SpanMotionAddToCart: View {
             if quantity == 0 {
                 SpanMotionButton("Add to cart", icon: "cart.badge.plus") { withAnimation(reduced ? nil : SpanMotion.layout) { quantity = 1 } }
             } else {
-                SpanMotionButton("−", variant: .outline) { withAnimation(reduced ? nil : SpanMotion.layout) { quantity = max(0, quantity - 1) } }.accessibilityLabel("Remove one")
+                SpanMotionButton(quantity == 1 ? "Remove" : "−", icon: quantity == 1 ? "trash" : nil, variant: .outline) { withAnimation(reduced ? nil : SpanMotion.layout) { quantity = max(0, quantity - 1) } }.accessibilityLabel("Remove one")
                 Text(String(quantity)).monospacedDigit().font(.headline).accessibilityIdentifier("motion-quantity")
                 SpanMotionButton("+", variant: .outline) { withAnimation(reduced ? nil : SpanMotion.layout) { quantity += 1 } }.accessibilityLabel("Add one")
             }
@@ -108,9 +108,25 @@ public struct SpanMotionMuteToggle: View {
     public var body: some View { SpanMotionToggle("Sound on", on:"Muted", offIcon:"speaker.wave.2", onIcon:"speaker.slash.fill", selected:$selected) }
 }
 public struct SpanMotionNotificationBell: View {
-    @Binding var selected: Bool
-    public init(enabled: Binding<Bool>) { _selected = enabled }
-    public var body: some View { SpanMotionToggle("Notify", on:"Notifications on", offIcon:"bell", onIcon:"bell.badge.fill", selected:$selected, tint:.orange) }
+    @Binding var count:Int
+    @State private var rotation = 0.0
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    public init(count:Binding<Int>) { _count = count }
+    public var body:some View {
+        Button { count = 0 } label: {
+            ZStack(alignment:.topTrailing) {
+                Image(systemName:"bell").font(.system(size:30)).rotationEffect(.degrees(rotation),anchor:.top)
+                    .frame(width:52,height:52)
+                if count > 0 { Text(count > 9 ? "9+" : String(count)).font(.caption2.weight(.bold)).foregroundStyle(.white).padding(5).background(.red,in:Circle()).transition(.scale) }
+            }.contentShape(Rectangle())
+        }.buttonStyle(MotionPressStyle(disabledAnimation:false)).accessibilityLabel("Notifications").accessibilityValue("\(count) unread")
+            .animation(reduced ? nil : SpanMotion.swap,value:count)
+            .onChange(of:count) { _ in
+                guard count > 0 && !reduced else { return }
+                withAnimation(.easeInOut(duration:0.07).repeatCount(5,autoreverses:true)) { rotation = 15 }
+                Task { try? await Task.sleep(nanoseconds:700_000_000);withAnimation(SpanMotion.press) { rotation = 0 } }
+            }
+    }
 }
 public struct SpanMotionUpvoteButton: View {
     @Binding var selected: Bool
@@ -132,7 +148,7 @@ public struct SpanMotionCopyButton: View {
             NSPasteboard.general.setString(value, forType:.string)
             #endif
             withAnimation(reduced ? nil : SpanMotion.swap) { copied = true }
-            Task { try? await Task.sleep(nanoseconds:1_500_000_000); withAnimation(reduced ? nil : SpanMotion.swap) { copied = false } }
+            Task { try? await Task.sleep(nanoseconds:1_600_000_000); withAnimation(reduced ? nil : SpanMotion.swap) { copied = false } }
         }
     }
 }
@@ -177,6 +193,6 @@ public struct SpanMotionSlideButton: View {
                         withAnimation(reduced ? nil : SpanMotion.glide) { x = 0 }
                     })
             }
-        }.frame(height:52).accessibilityElement(children:.ignore).accessibilityLabel(title).accessibilityAddTraits(.isButton).accessibilityAction(action)
+        }.frame(height:52).accessibilityElement(children:.ignore).accessibilityLabel(title).accessibilityAddTraits(.isButton).accessibilityAction { action() }
     }
 }
