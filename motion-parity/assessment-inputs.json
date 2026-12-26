@@ -1,39 +1,75 @@
 {
   "comparisons": [
     {
-      "name": "flutter-android",
+      "name": "swiftui-ios-original",
       "reference": {
-        "artifactId": 17933406153,
-        "runId": 51998128728,
-        "workflowHead": "784ce92827a271578c1c28b447c6e722d4bbc712",
+        "artifactId": 17934616061,
+        "runId": 52002794109,
+        "workflowHead": "645cc3d03142d868f3150715646fb3f216558a56",
         "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:cec49daf23df97af4c0d2cff20764598e9dac3eea20ce79e2817e705e7309a43"
+        "digest": "sha256:a42349ce9f71c2c5a67b9bfcb8e0d9c30f5ec44818c2db006aa1b37d58b41197"
       },
       "candidate": {
-        "artifactId": 17932265643,
-        "runId": 51998515303,
-        "workflowHead": "a28dafcfdf013d580189f100155bb2fe0783a054",
-        "captureSourceCommit": "a28dafcfdf013d580189f100155bb2fe0783a054",
-        "digest": "sha256:9355db6eea8b18f660ca67778a7aa50db06d5126bbc349a56d3f3ba95f7b78b3"
+        "artifactId": 17932985913,
+        "runId": 51998541644,
+        "workflowHead": "a9365dac5e23ea0fc6cdf134cfb198af44a59c9f",
+        "captureSourceCommit": "a9365dac5e23ea0fc6cdf134cfb198af44a59c9f",
+        "digest": "sha256:db04511a047d594ba3d5a4adb174c05ea65d2e1a35ae48a4153aa58991f7deed"
       }
     },
     {
-      "name": "kotlin-android",
+      "name": "flutter-beui-android",
+      "clips": [
+        "motion-checkbox-select",
+        "motion-checkbox-deselect",
+        "motion-bouncy-accordion-expand",
+        "motion-bouncy-accordion-collapse",
+        "motion-add-to-cart-add",
+        "motion-add-to-cart-increment",
+        "motion-add-to-cart-decrement",
+        "motion-add-to-cart-remove"
+      ],
       "reference": {
-        "artifactId": 17933406153,
-        "runId": 51998128728,
-        "workflowHead": "784ce92827a271578c1c28b447c6e722d4bbc712",
-        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:cec49daf23df97af4c0d2cff20764598e9dac3eea20ce79e2817e705e7309a43"
+        "artifactId": 17934137573,
+        "runId": 52005417030,
+        "workflowHead": "f2a877d291a91595f17d5060bcd040a08cbc3497",
+        "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
+        "digest": "sha256:32b3cb4d8d2438dc6d05ba3d2955f9b097ec31da6f6858f408c35d505a3b5b43"
       },
       "candidate": {
-        "artifactId": 17931557202,
-        "runId": 51998655937,
-        "workflowHead": "c34e7943c63f4df9787bb3eae95d6ccf00dbe309",
-        "captureSourceCommit": "c34e7943c63f4df9787bb3eae95d6ccf00dbe309",
-        "digest": "sha256:933e1433a7dc5b486b2e2ec751d80b8cfda3c2382dc3c7d3b460bbda7738b825"
+        "artifactId": 17933298197,
+        "runId": 52003784833,
+        "workflowHead": "9901f34df726e05ac380953b5d779c41d6debd95",
+        "captureSourceCommit": "9901f34df726e05ac380953b5d779c41d6debd95",
+        "digest": "sha256:3019ee6052636c6ff1dc74b8a0fd6f7baca29296cacae0572ae9d3dcdcc47140"
+      }
+    },
+    {
+      "name": "kotlin-beui-android",
+      "clips": [
+        "motion-checkbox-select",
+        "motion-checkbox-deselect",
+        "motion-bouncy-accordion-expand",
+        "motion-bouncy-accordion-collapse",
+        "motion-add-to-cart-add",
+        "motion-add-to-cart-increment",
+        "motion-add-to-cart-decrement",
+        "motion-add-to-cart-remove"
+      ],
+      "reference": {
+        "artifactId": 17934137573,
+        "runId": 52005417030,
+        "workflowHead": "f2a877d291a91595f17d5060bcd040a08cbc3497",
+        "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
+        "digest": "sha256:32b3cb4d8d2438dc6d05ba3d2955f9b097ec31da6f6858f408c35d505a3b5b43"
+      },
+      "candidate": {
+        "artifactId": 17934441665,
+        "runId": 52005200534,
+        "workflowHead": "8de8cbc625c49d4f3e55d9e8d52cf17471a46ab5",
+        "captureSourceCommit": "a2ccaeaa7a57983ac3f94720158387ab37b043ed",
+        "digest": "sha256:fb81c7d7fb24312b5a9a7566a989b6a507babcc2684a9c930c04374b3bfb7c8f"
       }
     }
-  ],
-  "analysisRevision": "connected-color-markers-and-logical-visual-geometry"
+  ]
 }
