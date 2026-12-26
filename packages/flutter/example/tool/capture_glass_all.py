@@ -51,7 +51,7 @@ def restart():
     adb('shell','am','force-stop','com.example.span_example')
     adb('shell','input','keyevent','KEYCODE_WAKEUP')
     adb('shell','wm','dismiss-keyguard')
-    adb('shell','am','start','-W','--activity-new-task','--activity-clear-task','-n','com.example.span_example/.MainActivity')
+    adb('shell','am','start','-W','-f','0x10008000','-n','com.example.span_example/.MainActivity')
     try:wait('glass-button')
     except Exception:diagnostic('startup-failed');raise
 def navigate(i):
