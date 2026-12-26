@@ -1,6 +1,8 @@
 package dev.span.catalog
 
 import androidx.activity.compose.BackHandler
+import android.app.Activity
+import androidx.core.view.WindowCompat
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -19,6 +21,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,7 +45,7 @@ private val groupsBySlug=mapOf(
     GalleryGroup.Agents to setOf("agent-activity","approval-card","citations","code-block","file-diff","image-generation","loading-states","message","message-bubble","message-scroller","prompt-input","streaming-response","todo-list","tool-approval","tool-result","voice-orb")
 )
 private val summaries=mapOf(
-    "add-to-cart" to "Quantity stepper", "agent-activity" to "Live activity log", "alert" to "Status feedback",
+    "accordion" to "Expandable sections", "add-to-cart" to "Quantity stepper", "agent-activity" to "Live activity log", "alert" to "Status feedback",
     "animated-badge" to "Animated status pill", "approval-card" to "Decision flow", "avatar" to "Profile identity",
     "avatar-group" to "Overlapping members", "before-after" to "Draggable comparison", "bookmark-button" to "Save and unsave",
     "bottom-sheet" to "Bottom-edge overlay", "bouncy-accordion" to "Spring disclosure", "button" to "Interactive action",
@@ -86,12 +90,12 @@ private val galleryAccent=Color(0xFF166BDA)
     }
 }
 private fun SpanColors.darkMode()=background.red<.25f
-@Composable private fun GalleryThumbnail(entry:GalleryEntry){
+@Composable private fun GalleryThumbnail(entry:GalleryEntry,modifier:Modifier=Modifier.fillMaxWidth()){
     val c=SpanTheme.colors
     val tone=if(entry.motion)Color(0xFF8963D1)else galleryAccent
     val slug=entry.id.removePrefix("motion-")
     val panel=if(c.darkMode())Color(0xFF24252A)else Color(0xFFF1F4F8)
-    Box(Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(10.dp)).background(panel),contentAlignment=Alignment.Center){
+    Box(modifier.height(56.dp).clip(RoundedCornerShape(10.dp)).background(panel),contentAlignment=Alignment.Center){
         when(slug){
             "button","add-to-cart","follow-button","slide-button","copy-button" -> Box(Modifier.clip(RoundedCornerShape(16.dp)).background(tone).padding(horizontal=14.dp,vertical=7.dp)){Text(if(slug=="add-to-cart")"＋ Add"else if(slug=="slide-button")"→ Slide"else"Action",color=Color.White,fontSize=12.sp,fontWeight=FontWeight.Medium)}
             "checkbox","radio","radio-group" -> Row(horizontalArrangement=Arrangement.spacedBy(7.dp),verticalAlignment=Alignment.CenterVertically){
@@ -112,18 +116,34 @@ private fun SpanColors.darkMode()=background.red<.25f
         }
     }
 }
-@Composable private fun EntryCard(entry:GalleryEntry,onOpen:()->Unit,modifier:Modifier=Modifier){
+@Composable private fun EntryCard(entry:GalleryEntry,onOpen:()->Unit,modifier:Modifier=Modifier,compact:Boolean=false){
     val c=SpanTheme.colors;val shape=RoundedCornerShape(15.dp)
-    Column(modifier.testTag("catalog-${entry.id}").clip(shape).background(c.surface).border(1.dp,c.border,shape).padding(10.dp),verticalArrangement=Arrangement.spacedBy(7.dp)){
+    val outer=modifier.testTag("catalog-${entry.id}").clip(shape).background(c.surface).border(1.dp,c.border,shape).padding(10.dp)
+    if(compact){
+        Row(outer,verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
+            GalleryThumbnail(entry,Modifier.width(62.dp))
+            Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)){
+                Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
+                    LibraryPill(if(entry.motion)"MOTION"else"CORE",entry.motion)
+                    Text(entry.title,color=c.foreground,fontSize=14.sp,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
+                }
+                Text(entry.summary,color=c.muted,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
+                OpenExampleAction(onOpen)
+            }
+        }
+    }else Column(outer,verticalArrangement=Arrangement.spacedBy(7.dp)){
         GalleryThumbnail(entry)
         LibraryPill(if(entry.motion)"MOTION"else"CORE",entry.motion)
         Text(entry.title,color=c.foreground,fontSize=15.sp,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
         Text(entry.summary,color=c.muted,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
-        // Explicit action retains clear semantics and remains easy to target during catalog navigation tests.
-        Row(Modifier.fillMaxWidth().heightIn(min=36.dp).clip(RoundedCornerShape(8.dp)).clickable(role=Role.Button,onClick=onOpen),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
-            Text("Open example",fontSize=12.sp,color=if(c.darkMode())Color(0xFF91BFFF)else galleryAccent,fontWeight=FontWeight.Medium)
-            Text("›",fontSize=20.sp,color=c.muted)
-        }
+        OpenExampleAction(onOpen)
+    }
+}
+@Composable private fun OpenExampleAction(onOpen:()->Unit){
+    val c=SpanTheme.colors
+    Row(Modifier.fillMaxWidth().heightIn(min=36.dp).clip(RoundedCornerShape(8.dp)).clickable(role=Role.Button,onClick=onOpen),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
+        Text("Open example",fontSize=12.sp,color=if(c.darkMode())Color(0xFF91BFFF)else galleryAccent,fontWeight=FontWeight.Medium)
+        Text("›",fontSize=20.sp,color=c.muted)
     }
 }
 @OptIn(ExperimentalMaterial3Api::class)
@@ -139,6 +159,15 @@ private fun SpanColors.darkMode()=background.red<.25f
     SpanTheme(dark){
         val c=SpanTheme.colors
         val focus=LocalFocusManager.current
+        val keyboard=LocalSoftwareKeyboardController.current
+        val view=LocalView.current
+        SideEffect {
+            (view.context as? Activity)?.window?.let{window->
+                val bars=WindowCompat.getInsetsController(window,view)
+                bars.isAppearanceLightStatusBars=!dark
+                bars.isAppearanceLightNavigationBars=!dark
+            }
+        }
         val selected=galleryEntries.find{it.id==current}
         Scaffold(containerColor=c.background,topBar={
             TopAppBar(colors=TopAppBarDefaults.topAppBarColors(containerColor=c.surface,titleContentColor=c.foreground),
@@ -157,9 +186,9 @@ private fun SpanColors.darkMode()=background.red<.25f
                 Box(Modifier.padding(padding).fillMaxSize()){
                     val availableWidth=LocalConfiguration.current.screenWidthDp
                     val columns=if(availableWidth>=840)4 else if(availableWidth>=600)3 else if(availableWidth>=340)2 else 1
-                    LazyColumn(Modifier.testTag("catalog-list").fillMaxSize().padding(horizontal=16.dp),state=listState,verticalArrangement=Arrangement.spacedBy(11.dp),contentPadding=PaddingValues(bottom=24.dp)){
+                    LazyColumn(Modifier.testTag("catalog-list").fillMaxSize().padding(horizontal=16.dp),state=listState,verticalArrangement=Arrangement.spacedBy(8.dp),contentPadding=PaddingValues(bottom=24.dp)){
                         item("intro"){
-                            Column(Modifier.padding(top=20.dp,bottom=3.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+                            Column(Modifier.padding(top=14.dp,bottom=1.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
                                 Text("Explore components",fontSize=27.sp,lineHeight=32.sp,fontWeight=FontWeight.Bold,color=c.foreground)
                                 Text("Native Android · Jetpack Compose",fontSize=14.sp,color=c.muted)
                                 Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){LibraryPill("44 CORE",false);LibraryPill("62 MOTION",true)}
@@ -169,14 +198,14 @@ private fun SpanColors.darkMode()=background.red<.25f
                         item("library"){
                             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.surface).border(1.dp,c.border,RoundedCornerShape(12.dp)).padding(4.dp),horizontalArrangement=Arrangement.spacedBy(4.dp)){
                                 listOf("All","Core","Motion").forEach{value->val chosen=library==value
-                                    Box(Modifier.weight(1f).heightIn(min=40.dp).testTag("library-${value.lowercase()}").clip(RoundedCornerShape(9.dp)).background(if(chosen)c.foreground else Color.Transparent).clickable(role=Role.Tab){focus.clearFocus();library=value},contentAlignment=Alignment.Center){Text(value,color=if(chosen)c.background else c.muted,fontWeight=if(chosen)FontWeight.SemiBold else FontWeight.Medium,fontSize=13.sp)}
+                                    Box(Modifier.weight(1f).heightIn(min=40.dp).testTag("library-${value.lowercase()}").clip(RoundedCornerShape(9.dp)).background(if(chosen)c.foreground else Color.Transparent).clickable(role=Role.Tab){focus.clearFocus();keyboard?.hide();library=value},contentAlignment=Alignment.Center){Text(value,color=if(chosen)c.background else c.muted,fontWeight=if(chosen)FontWeight.SemiBold else FontWeight.Medium,fontSize=13.sp)}
                                 }
                             }
                         }
                         item("filters"){
                             Column(verticalArrangement=Arrangement.spacedBy(9.dp)){
                                 Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(7.dp)){
-                                    (listOf<GalleryGroup?>(null)+GalleryGroup.entries).forEach{entry->FilterChip(selected=group==entry,onClick={focus.clearFocus();group=entry},label={Text(entry?.label?:"All categories",fontSize=12.sp)})}
+                                    (listOf<GalleryGroup?>(null)+GalleryGroup.entries).forEach{entry->FilterChip(selected=group==entry,onClick={focus.clearFocus();keyboard?.hide();group=entry},label={Text(entry?.label?:"All categories",fontSize=12.sp)})}
                                 }
                                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
                                     Text("${results.size} component" + if(results.size==1) "" else "s",fontSize=13.sp,fontWeight=FontWeight.SemiBold,color=c.foreground)
@@ -187,7 +216,7 @@ private fun SpanColors.darkMode()=background.red<.25f
                         if(results.isEmpty())item("empty"){Column(Modifier.fillMaxWidth().padding(vertical=36.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){Text("No components found",fontWeight=FontWeight.SemiBold,color=c.foreground);Text("Try a different search or reset your filters.",fontSize=13.sp,color=c.muted);TextButton({query="";group=null;library="All"}){Text("Reset filters")}}}
                         items(results.chunked(columns),key={row->row.joinToString("|"){it.id}}){row->
                             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)){
-                                row.forEach{entry->EntryCard(entry,{focus.clearFocus();current=entry.id;reset=0},Modifier.weight(1f))}
+                                row.forEach{entry->EntryCard(entry,{focus.clearFocus();keyboard?.hide();current=entry.id;reset=0},Modifier.weight(1f),compact=columns==1)}
                                 repeat(columns-row.size){Spacer(Modifier.weight(1f))}
                             }
                         }
