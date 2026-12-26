@@ -56,6 +56,7 @@ jobs:
         run: |
           flutter pub get
           flutter build apk --debug --target lib/advanced_capture_main.dart
+          cp build/app/outputs/flutter-apk/app-debug.apk "${{ runner.temp }}/span-advanced-capture.apk"
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
           api-level: 36
@@ -64,9 +65,12 @@ jobs:
           profile: pixel_7
           disable-animations: false
           script: |
-            adb install -r packages/flutter/example/build/app/outputs/flutter-apk/app-debug.apk
+            mkdir -p "${{ runner.temp }}/span-advanced"
+            (cd packages/flutter/example && flutter test integration_test/advanced_integration_test.dart -d emulator-5554 --reporter expanded > "${{ runner.temp }}/span-advanced/device-test.log" 2>&1) || touch "${{ runner.temp }}/span-advanced/device-test-failed"
+            cat "${{ runner.temp }}/span-advanced/device-test.log"
+            adb install -r "${{ runner.temp }}/span-advanced-capture.apk"
             SPAN_ADVANCED_OUT="${{ runner.temp }}/span-advanced" python3 -u packages/flutter/example/tool/capture_advanced.py
-            cd packages/flutter/example && flutter test integration_test/advanced_integration_test.dart -d emulator-5554 --reporter expanded
+            test ! -e "${{ runner.temp }}/span-advanced/device-test-failed"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

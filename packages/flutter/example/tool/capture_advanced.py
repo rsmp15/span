@@ -18,11 +18,18 @@ def adb(*args):
     return subprocess.check_output(['adb',*map(str,args)],text=True).strip()
 
 def nodes():
-    adb('shell','uiautomator','dump','/sdcard/advanced.xml')
-    return list(ET.fromstring(adb('shell','cat','/sdcard/advanced.xml')).iter('node'))
+    last=None
+    for _ in range(5):
+        try:
+            adb('shell','rm','-f','/sdcard/advanced.xml')
+            adb('shell','uiautomator','dump','/sdcard/advanced.xml')
+            return list(ET.fromstring(adb('shell','cat','/sdcard/advanced.xml')).iter('node'))
+        except (ET.ParseError,subprocess.CalledProcessError) as error:
+            last=error; time.sleep(.6)
+    raise RuntimeError('Native accessibility hierarchy unavailable: '+str(last))
 
 def locate(label, tree=None):
-    for node in tree if tree is not None else nodes():
+    for node in sorted(tree if tree is not None else nodes(),key=lambda n:n.get('clickable')!='true'):
         if any(label in (v or '').splitlines() for v in (node.get('text'),node.get('content-desc'))):
             b=list(map(int,re.findall(r'\d+',node.get('bounds',''))))
             if len(b)==4 and b[2]>b[0] and b[3]>b[1]:
@@ -34,7 +41,7 @@ def require(label, attempts=9):
         try:
             b=locate(label)
             if b: return b
-        except (ET.ParseError,subprocess.CalledProcessError):
+        except (ET.ParseError,subprocess.CalledProcessError,RuntimeError):
             pass
         time.sleep(.5)
     raise RuntimeError('Visible accessible node is missing: '+label)
@@ -67,8 +74,9 @@ def record_gesture(component,target,result,direction):
     adb('shell','input','swipe',start,y,end,y,450)
     rec.wait(timeout=15)
     if rec.returncode: raise RuntimeError('Screenrecord failed')
-    require(result)
     adb('pull',remote,f)
+    screenshot(component+'-result-unreviewed')
+    require(result)
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(f)]))['streams'][0]
     return {'video':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),
             'gesture':'swipe','touchPx':[start,y,end,y],'target':target,'result':result,
@@ -81,47 +89,107 @@ fixture.write_text('Span showcase attachment validation\n')
 adb('shell','mkdir','-p','/sdcard/Download')
 adb('push',fixture,'/sdcard/Download/Span-demo.txt')
 adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d','file:///sdcard/Download/Span-demo.txt')
-adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
-manifest=[]
+def restart():
+    adb('shell','am','force-stop','com.example.span_example')
+    adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
+    require(families[0])
+
+def navigate(index):
+    restart()
+    for i in range(index):
+        tap('Next advanced demo')
+        require(families[i+1])
+
+def dump_state(name):
+    try:
+        tree=nodes()
+        (out/(name+'.json')).write_text(json.dumps([n.attrib for n in tree],indent=2))
+    except Exception as error: print('UI inspection failed:',error,flush=True)
+    try: screenshot(name)
+    except Exception: pass
+    try:
+        (out/(name+'-focus.txt')).write_text(adb('shell','dumpsys','activity','activities'))
+        (out/(name+'-flutter-log.txt')).write_text(adb('logcat','-d','-s','flutter:I','ActivityTaskManager:I'))
+    except Exception: pass
+
+def candidate(tree, words, *, include_id=False):
+    for n in sorted(tree,key=lambda node:node.get('clickable')!='true'):
+        fields=[n.get('text') or '',n.get('content-desc') or '']
+        if include_id: fields.append(n.get('resource-id') or '')
+        if any(word.lower() in field.lower() for word in words for field in fields):
+            b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
+            if len(b)==4 and b[2]>b[0] and b[3]>b[1]: return b
+    return None
+
+def tap_bounds(b):adb('shell','input','tap',(b[0]+b[2])//2,(b[1]+b[3])//2)
 
 def picker():
     tap('Add attachment')
-    time.sleep(1.5)
-    file='Span-demo.txt'
-    tree=nodes()
-    if not locate(file,tree):
-        for label in ('Downloads','Download'):
-            if locate(label,tree):
-                tap(label); break
-        else:
-            for label in ('Show roots','Open navigation drawer','Show navigation drawer'):
-                if locate(label,tree):
-                    tap(label); time.sleep(.5); break
-            # Emulator DocumentsUI always provides Downloads in its roots.
-            tap('Downloads')
-    tap(file)
+    time.sleep(2)
+    dump_state('picker-open')
+    filename='Span-demo.txt'
+    selected=False
+    for turn in range(10):
+        try:
+            tree=nodes()
+        except RuntimeError:
+            time.sleep(.8);continue
+        item=candidate(tree,[filename])
+        if item:
+            tap_bounds(item);selected=True;break
+        # Only act on observed document-picker nodes; on current Android the
+        # hamburger may be labelled Show roots or use a toolbar navigation ID.
+        root=candidate(tree,['downloads'])
+        if root:
+            tap_bounds(root);time.sleep(.7);continue
+        nav=candidate(tree,['show roots','open navigation drawer','show navigation drawer','toolbar_navigation','navigation_button'],include_id=True)
+        if nav:
+            tap_bounds(nav);time.sleep(.7);continue
+        internal=candidate(tree,['internal storage','pixel','emulated'])
+        if internal:
+            tap_bounds(internal);time.sleep(.7);continue
+        download=candidate(tree,['download'])
+        if download:
+            tap_bounds(download);time.sleep(.7);continue
+        time.sleep(.8)
+    if not selected:
+        dump_state('picker-file-not-found')
+        raise RuntimeError('Native Android picker did not expose the seeded file')
     time.sleep(.8)
     tree=nodes()
-    for action in ('Open','OPEN','Select','SELECT'):
-        if locate(action,tree):
-            tap(action); break
+    if not locate('1 attached',tree):
+        for label in ('Open','OPEN','Select','SELECT','Done','DONE'):
+            action=locate(label,tree)
+            if action:tap_bounds(action);break
     require('1 attached')
-    require(file)
+    require(filename)
     return screenshot('chat-attachment-after')
 
+restart()
+manifest=[]
 for index,component in enumerate(families):
     require(component)
     time.sleep(.9)
     entry={'id':component,'sourceCommit':os.environ['GITHUB_SHA'],'sourceRun':os.environ['GITHUB_RUN_ID'],
            'device':adb('shell','wm','size'),'screenshot':screenshot(component)}
-    if component=='chat-attachment':
-        entry['picker']=picker()
-    elif component in ('motion-parallax-carousel','motion-stack-carousel'):
-        entry['interaction']=record_gesture(component,'Highland','Card 2','left')
-    elif component=='motion-draggable-card':
-        entry['interaction']=record_gesture(component,'Drag me','Right dock','right')
+    (out/(component+'-baseline.json')).write_text(json.dumps([n.attrib for n in nodes()],indent=2))
     manifest.append(entry)
     if index+1<len(families): tap('Next advanced demo')
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
-print('Captured',len(manifest),'actual component screens')
+errors=[]
+for component in ('chat-attachment','motion-parallax-carousel','motion-stack-carousel','motion-draggable-card'):
+    try:
+        index=families.index(component); navigate(index)
+        entry=manifest[index]
+        if component=='chat-attachment': entry['picker']=picker()
+        elif component in ('motion-parallax-carousel','motion-stack-carousel'):
+            entry['interaction']=record_gesture(component,'Highland','Card 2','left')
+        else:
+            entry['interaction']=record_gesture(component,'Drag me','Right dock','right')
+    except Exception as error:
+        errors.append(component);dump_state(component+'-failed')
+        print(component,error,flush=True)
+    (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
+print('Actual component screenshots',len(manifest),'unverified interactions',errors,flush=True)
+if errors:raise RuntimeError('Native verification incomplete: '+', '.join(errors))
 assert len(manifest)==15
