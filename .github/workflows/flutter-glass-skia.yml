@@ -1,0 +1,65 @@
+name: Span Flutter Glass Android Skia Plain Exact APK
+on:
+  push:
+    branches: [codex/span-flutter-glass-skia]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recapture:
+    name: Exact native plain APK Skia fallback ${{ matrix.family }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        family: [search-bar, slider, switch, menu, card]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: rsmp15/span
+          ref: f71df19af8ead1915cc4847e670b5df7f9714a6d
+          path: reference-helper
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: span-flutter-glass-apk-plain
+          run-id: 52011198987
+          github-token: ${{ github.token }}
+          repository: rsmp15/span
+          path: ${{ runner.temp }}/apk
+      - name: Verify original native APK payload digest from exact successful build
+        run: |
+          mkdir -p "${{ runner.temp }}/span-glass"
+          echo "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce  ${{ runner.temp }}/apk/app-debug.apk" | sha256sum -c -
+          sha256sum "${{ runner.temp }}/apk/app-debug.apk" > "${{ runner.temp }}/span-glass/apk-sha256.txt"
+          free -h > "${{ runner.temp }}/span-glass/host-memory-before.txt"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          script: |
+            adb shell wm size 540x1200
+            adb shell wm density 210
+            adb shell wm size > "${{ runner.temp }}/span-glass/native-device-profile.txt"
+            adb shell wm density >> "${{ runner.temp }}/span-glass/native-device-profile.txt"
+            adb install -r "${{ runner.temp }}/apk/app-debug.apk"
+            (cd reference-helper && bash motion-parity/reference/android-helper/install.sh)
+            SPAN_APK_SOURCE_SHA=7325d052d5aacc8fddd6694e2569d80f95f0abf5 SPAN_APK_SOURCE_RUN=52011198987 SPAN_GLASS_OUT="${{ runner.temp }}/span-glass" SPAN_GLASS_PROFILE=plain SPAN_GLASS_FAMILY="${{ matrix.family }}" python3 -u packages/flutter/example/tool/capture_glass_skia.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-flutter-glass-skia-${{ matrix.family }}
+          path: ${{ runner.temp }}/span-glass
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
