@@ -12,11 +12,29 @@ def bounds(label):
         if label in (node.get('text'),node.get('content-desc')):
             return [int(i) for i in re.findall(r'\d+',node.get('bounds',''))]
     raise RuntimeError("Actual component accessibility node missing: "+label)
-def cadence_actual():
+def cadence_actual(path,width,height,scale):
+    # Decode the real changing witness pixels, not an inferred widget position.
+    # Native screenrecord may omit frames; bounds must contain enough actual
+    # black-white transitions across the four cells.
     logs=adb('logcat','-d','-s','flutter:I')
     found=re.findall(r'SPAN_CADENCE_BOUNDS:(\d+),(\d+),(\d+),(\d+)',logs)
-    if not found: raise RuntimeError('Flutter cadence witness actual bounds missing')
-    return list(map(int,found[-1]))
+    if found:return list(map(int,found[-1]))
+    side=96;x0=width-side;y0=height-side
+    raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-vf',f'format=gray,crop={side}:{side}:{x0}:{y0}',
+       '-f','rawvideo','-pix_fmt','gray','-'])
+    n=side*side
+    frames=[raw[i:i+n] for i in range(0,len(raw),n) if len(raw[i:i+n])==n]
+    if len(frames)<5:raise RuntimeError('Insufficient actual cadence frames')
+    points=[]
+    for i in range(n):
+        values=[f[i] for f in frames]
+        if max(values)>210 and min(values)<40:points.append((i%side,i//side))
+    if not points:raise RuntimeError('Actual cadence witness pixels absent in decoded video')
+    l=min(p[0] for p in points);r=max(p[0] for p in points)+1
+    t=min(p[1] for p in points);b=max(p[1] for p in points)+1
+    if not (abs(r-l-8*scale)<=4 and abs(b-t-8*scale)<=4 and len(points)>=(r-l)*(b-t)*.7):
+        raise RuntimeError(f'Cadence witness pixel mask not isolated: {(l,t,r,b)} ({len(points)})')
+    return [x0+l,y0+t,x0+r,y0+b]
 def command_point(bb): return ((bb[0]+bb[2])//2,(bb[1]+bb[3])//2)
 def current_state(name,xml):
     nodes=list(ET.fromstring(xml).iter('node'))
@@ -68,7 +86,7 @@ def capture(name,label,gesture='tap'):
           'fixture':'motion-reference-v1-cadence','platform':'android-emulator',
           'density':density,'sdk':adb('shell','getprop','ro.build.version.sdk'),
           'captureCadenceMarker':True,'cadenceWitnessNominalBoundsPx':[round(width-16*scale),round(height-16*scale),round(width-8*scale),round(height-8*scale)],
-          'cadenceWitnessActualBoundsPx':cadence_actual(),
+          'cadenceWitnessActualBoundsPx':cadence_actual(local,width,height,scale),
           'cadenceWitnessNote':'Four 4dp binary cells, capture harness only outside component regions',
           'fixtureTextLineHeightDp':{'heading':24.84,'title':21.712},
           'assertedBefore':beforestate,'assertedAfter':afterstate,'before':before.name,'after':after.name,
