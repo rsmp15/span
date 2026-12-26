@@ -46,3 +46,16 @@ show source-backed native-language tabs, and use neutral local styling as needed
 Native-only web reference demos are independent. Web component demos use the
 public open-source HeroUI React package; no native runtime is included.
 Original sources and license: https://github.com/heroui-inc/heroui/tree/ce26c59bbf674e0c54ae48342c4068bc4c158d49
+
+Public motion family sources:
+beUI Native, starc007/beui-native at 2398ef944a08417486b57e2882cb7d887a8b1c3e, MIT Copyright (c) 2026 beUI and Saurabh.
+62 public motion component family names and behavior references; native examples
+link immutable Span implementation revisions. Complete MIT notice included in
+packages/docs-web/MOTION-LICENSE. No Pro or private material used.
+
+Selected directly adapted MIT web counterparts, starc007/ui-components
+at 0820a358bf817735809e2574f9477344df14665a, Copyright (c) 2026 Saurabh Chauhan.
+Source files under packages/docs-web/src/demos/motion-upstream include exact
+source-path headers and full MIT license; the remaining motion previews are
+independent React web references. No upstream videos, logos, audio or external
+media are included. Native source examples do not run in the web preview.

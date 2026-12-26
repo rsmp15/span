@@ -19,7 +19,7 @@ type License = "all" | "interactive" | "display";
 
 const LICENSES: License[] = ["all", "interactive", "display"];
 const FILTER_LABELS = {all:"All", interactive:"Interactive", display:"Display & Layout"};
-const INTERACTIVE = new Set(["buttons","forms","navigation","overlays","collections","controls"]);
+const INTERACTIVE = new Set(["buttons","forms","navigation","overlays","collections","controls","motion-actions","motion-fields","motion-layouts","motion-agents-and-feedback"]);
 
 function matchesQuery(item: CatalogItem, query: string) {
   if (!query) return true;
