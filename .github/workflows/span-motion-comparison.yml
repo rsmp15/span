@@ -1,0 +1,32 @@
+name: Span native motion frame assessment
+on:
+  push:
+    branches: [codex/span-motion-comparison]
+    paths: ['motion-parity/assessment-inputs.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: span-motion-comparison-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install frame inspection dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install opencv-python-headless numpy
+      - name: Compare approved exact artifacts at original PTS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python motion-parity/run_assessment.py motion-parity/assessment-inputs.json motion-parity-comparison-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: span-native-motion-frame-assessment
+          path: motion-parity-comparison-evidence/
+          if-no-files-found: warn
