@@ -1,0 +1,62 @@
+name: Span Flutter Aggregate Exact Native Recapture
+on:
+  push:
+    branches: [codex/span-flutter-aggregate-native-recapture]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recapture:
+    name: Exact aggregate native gallery ${{ matrix.group }} interaction proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [controls, glass]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: rsmp15/span
+          ref: f71df19af8ead1915cc4847e670b5df7f9714a6d
+          path: reference-helper
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: span-flutter-aggregate-apk
+          run-id: 52014904377
+          github-token: ${{ github.token }}
+          repository: rsmp15/span
+          path: ${{ runner.temp }}/apk
+      - name: Verify actual native APK and dependency lock SHA from original build
+        run: |
+          mkdir -p "${{ runner.temp }}/native-evidence"
+          echo "c2f624668bdd842c499154eb81b40ed85942a97fffcccccf943a40701ff91342  ${{ runner.temp }}/apk/app-debug.apk" | sha256sum -c -
+          echo "4f08c60af0493167cab29f084c6f5a0258d3cf64beb542fb90a1084215087634  ${{ runner.temp }}/apk/pubspec.lock" | sha256sum -c -
+          cp "${{ runner.temp }}/apk/build-sha256.txt" "${{ runner.temp }}/apk/pubspec.lock" "${{ runner.temp }}/apk/flutter-version.txt" "${{ runner.temp }}/native-evidence/"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          script: |
+            adb shell wm size 540x1200
+            adb shell wm density 210
+            adb install -r "${{ runner.temp }}/apk/app-debug.apk"
+            (cd reference-helper && bash motion-parity/reference/android-helper/install.sh)
+            SPAN_AGGREGATE_SOURCE_SHA=058aa35bd1ae310e975cb6a30f1902db1f27eb3b SPAN_AGGREGATE_SOURCE_RUN=52014904377 SPAN_AGGREGATE_OUT="${{ runner.temp }}/native-evidence" SPAN_AGGREGATE_GROUP="${{ matrix.group }}" python3 -u packages/flutter/example/tool/capture_aggregate_exact.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-flutter-aggregate-exact-${{ matrix.group }}
+          path: ${{ runner.temp }}/native-evidence
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
