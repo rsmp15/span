@@ -1,0 +1,42 @@
+name: Span pinned RN Toast existing native APK recapture
+on:
+  push:
+    branches: [codex/span-motion-reference-toast]
+    paths: ['motion-parity/reference/toast-recapture.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: span-rn-toast-existing-apk-recapture
+  cancel-in-progress: false
+jobs:
+  recapture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact existing source APK and actual assembly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python motion-parity/reference/recapture_apk.py motion-parity/reference/toast-recapture.json recapture-apk
+      - name: Enable KVM and actual native media tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: false
+          script: adb install -r recapture-apk/reference.apk && bash motion-parity/reference/android-helper/install.sh && mkdir -p motion-parity/evidence-toast-step && cp recapture-apk/provenance.json motion-parity/evidence-toast-step/apk-provenance.json && SPAN_NATIVE_SDK_DUMP=1 SPAN_REFERENCE_OUT=motion-parity/evidence-toast-step python motion-parity/reference/capture_toast_step.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rn-motion-reference-toast-step-evidence
+          path: motion-parity/evidence-toast-step/
+          if-no-files-found: warn
