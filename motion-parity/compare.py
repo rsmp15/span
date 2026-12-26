@@ -61,7 +61,7 @@ def process(pts,frames,regions,side,tracking_frame=None):
         xa,ya,xb,yb=round(x*w),round(y*h),round((x+rw)*w),round((y+rh)*h)
         if xb<=xa or yb<=ya: raise ValueError('empty ROI')
         baseline=frames[0][ya:yb,xa:xb].astype(np.float32)
-        targets=config.get('target'); bg=config.get('background')
+        targets=config.get(side+'Target',config.get('target')); bg=config.get(side+'Background',config.get('background'))
         tracker=None
         if config.get('trackingTemplate') and tracking_frame is not None:
             tx,ty,tw,th=config[side+'Template']

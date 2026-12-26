@@ -177,3 +177,76 @@ reports (8 core Android +20 initial iOS/beUI +8 revised Flutter +8 revised
 Kotlin), 40 measured partial and 4 lacking reliable response/settle, **zero
 certified motion parity**. These are attempts across revisions, not 44
 distinct component families.
+
+## Actual popup and v2 partial-source diagnostics
+
+Actual pinned RN Popup reference APK build2226540 then exact recapture
+`b13d07c59d97f6855da553d926b616f088df8021` run
+[52011719909](https://github.com/rsmp15/span/actions/runs/52011719909),
+artifact17936184549 SHA `3ef23d69fa5d3929962fcffc2c0590666997c085f915215b503666f6e8e1392f`.
+All eight actual state transitions and 24 media hashes verified; raw unique
+PTS23/16/7/14/6/12/21/19. Initial emulator failure was actual Pixel Launcher
+ANR over correctly launched source fixture, not source product defect.
+
+Strict assessment exact `83ecdc14819a977cab64e544a7fa9e6d6502c061` run
+[52013524269](https://github.com/rsmp15/span/actions/runs/52013524269),
+artifact17937806804 SHA `ddc808447e38be310371b6386286ef9d70b6d796861557fb8058eb3a788e5ecc`.
+Six popup ordinary tap pairs with actual Flutter4b8b8fc artifact17934821640;
+four measured partial, two no reliable sustained response. Remaining two
+dialog drag clips have actual native states and raw media but incomplete
+candidate per-case metadata, so not scored. Corrected actual candidate recapture
+requested with true panel wrapper gesture target and complete metadata.
+Visual selected radio B extent24×23.62dp RN vs23.62×23.62 Flutter, center
+Y +1.32dp; button trigger sizes ~371×48dp both.
+
+Actual native endpoint dialog panels: RN [53,980,1028,1421] from accessible
+wrapper and independent bright PNG pixels; Flutter [54,1016,1026,1457] from
+actual bright panel segmentation. Same168dp height; Flutter center +13.71dp
+lower. Previous ROI crop at x54 excluded one pixel of source wrapper; corrected
+independent calibration uses 2%/98% viewport margins and up to2 raster pixels
+of anchor segmentation tolerance. Backdrop correction: actual identical blank
+ROI before/after RGB RN255→204, Flutter245→196, **both exactly20% darkening
+relative to their own actual background**. Fixed-white earlier projected mass
+difference was a background calibration issue, not a source backdrop opacity
+defect. Per-side actual closed screenshot baseline added; no change to native
+product opacity recommended.
+
+Explicit partial source run only: actual iOS RN v2 exact7f8f373e run52004617177
+artifact17937570042 SHA `a587fe37b4422e94bdda30685b9f1384a77ba20e83037c23c36e9f32573c8a23`.
+First three holds actual before/after state and 9 media hashes verified,
+37/23/23 native unique PTS. Later actual slider native footage visibly reaches72
+rather than required75 and remains until XCTest teardown. Source run failed;
+do not invent endpoint. Partial diagnostics against corrected Swift02ceb28
+run52007002434 artifact17935048876, same actual iPhone16Pro/iOS26.2: button
+endpoint362×47.67pt exactly but no reliable sustained response; switch visual
+48×24pt both, touch bounds +12pt Swift preserve. 13/10 unique switch active pairs,
+sampled settle differences65/53ms, not exact timing certification. Rebuild
+source with required safe-area context, seven independent gestures first;
+separately declared 50ms final native slider hold to improve endpoint delivery,
+not matched to old slider gesture.
+
+Flutter sync software half actual candidate32259fe run52012131020 artifact
+17937466783 SHA `8a69ebf7dd783002c2fc5c7a7c02674e7727688a7480187b8e9a47d817f59f60`.
+All four native state/clip hashes passed; one expand actual Winscope-vs-coded
+relative PTS residual102µs exceeds declared100µs and run failed strict gate,
+not retroactively widened. Three accepted per-case clock/PTS/bracket clips
+compared as partial diagnostics only against RN f71df19 actual source. Native
+actual input duration mismatch collapse138/222ms and checkbox deselect351/408ms
+blocks direct alignment. Checkbox select direct native clock had9/7 active real
+frames and zero acceptable unique worst-case≤25ms pairs because SDK delivery
+intervals74/128ms. No exact absolute gesture latency or parity.
+
+Prearmed RN native core benchmark exact `3e4a41b632bcfe758d91c24faacd5b2b95488fb3`
+run52011900703 artifact17937615313 SHA
+`170f3041e1d980a2db0356107f68c5848ad149b3a4ea9b006633ac5272681ea7`.
+Actual SDK ready before recorder; actual gate→DOWN0.46–11.97ms. All4
+genuine state and strict native clock/PTS brackets, raw36/58/58/80 spans
+5.10/7.10/6.40/7.09s. Native active samples only6/3/4/5 and SDK enqueue
+acceptance intervals51–350ms, so no dense timing or parity. Prearmed,
+direct async and sync are separate actual input profiles.
+
+Totals across exact comparison reports: 50 case-pair attempts from fully green
+source/candidate capture runs (44 measured partial, 6 no sustained response),
+plus6 explicitly partial-run diagnostic pairs (5 measured partial,1 no
+sustained response). No certified frame parity; counts are repeated exact
+revisions/cases, not distinct families.

@@ -47,7 +47,7 @@ def actual_dialog_rect(meta_path,m,side,anchor):
     if (w,h)!=(m['widthPx'],m['heightPx']):return None
     # Light fixture actual modal panel is bright; backdrop substantially
     # darkens the surrounding app. Do not assert a panel when inseparable.
-    x1,y1,x2,y2=round(.05*w),round(.13*h),round(.95*w),round(.87*h)
+    x1,y1,x2,y2=round(.02*w),round(.10*h),round(.98*w),round(.90*h)
     crop=pixels[y1:y2,x1:x2]
     mask=(crop.min(axis=2)>238).astype(np.uint8)
     count,labels,stats,_=cv2.connectedComponentsWithStats(mask,connectivity=8)
@@ -57,7 +57,9 @@ def actual_dialog_rect(meta_path,m,side,anchor):
         x,y,cw,ch,area=stats[l]
         b=[int(x+x1),int(y+y1),int(x+x1+cw),int(y+y1+ch)]
         if cw<.30*w or ch<.06*h or area<.03*w*h:continue
-        if b[0]>ax1 or b[1]>ay1 or b[2]<ax2 or b[3]<ay2:continue
+        # Native rounded panel edge and accessible wrapper can differ by
+        # 1–2 raster pixels; allow only that independent segmentation margin.
+        if b[0]>ax1+2 or b[1]>ay1+2 or b[2]<ax2-2 or b[3]<ay2-2:continue
         if cw>=crop.shape[1]*.98 and ch>=crop.shape[0]*.98:continue
         options.append((area,b))
     return max(options)[1] if options else None
@@ -99,6 +101,19 @@ def regions(path,m):
         # and system nav. This measures actual backdrop darkening only.
         h=m['heightPx'];out['dialogBackdrop']=norm(m,[24*s,h-150*s,48*s,h-126*s])
     return out,notes
+def closed_backdrop_rgb(path,m,roi):
+    # Same exact fixture's actual modal-closed PNG, not assumed pure white.
+    # Flutter Scaffold may have #f5f5f5 while RN fixture root is white.
+    f=P(path).parent/"dialog-open-before.png"
+    if not f.is_file():return None
+    img=cv2.imread(str(f))
+    if img is None or img.shape[:2]!=(m['heightPx'],m['widthPx']):return None
+    x,y,rw,rh=roi;w,h=m['widthPx'],m['heightPx']
+    patch=img[round(y*h):round((y+rh)*h),round(x*w):round((x+rw)*w)]
+    if not patch.size:return None
+    color=np.median(patch.reshape(-1,3),axis=0)[::-1]
+    if np.max(color)-np.min(color)>20:return None
+    return [float(v) for v in color]
 def main():
     p=argparse.ArgumentParser();p.add_argument('--reference',required=True);p.add_argument('--candidate',required=True);p.add_argument('--out',required=True)
     a=p.parse_args();rm=json.loads(P(a.reference).read_text());cm=json.loads(P(a.candidate).read_text())
@@ -108,7 +123,11 @@ def main():
         if k in ('radioA','radioB','popoverTrigger','menuTrigger','dialogTrigger'):
             f.update(target=[4,133,247],background=[255,255,255],colorClass='blue')
         if k=='dialogPanel':f.update(target=[255,255,255],background=[80,80,80],colorClass='white')
-        if k=='dialogBackdrop':f.update(target=[0,0,0],background=[255,255,255])
+        if k=='dialogBackdrop':
+            rb=closed_backdrop_rgb(a.reference,rm,rr[k]);cb=closed_backdrop_rgb(a.candidate,cm,cr[k])
+            rn['actualClosedBackdropBackgroundRGB']=rb;cn['actualClosedBackdropBackgroundRGB']=cb
+            if rb is not None and cb is not None:f.update(target=[0,0,0],referenceBackground=rb,candidateBackground=cb)
+            else:rn['backdropNote']='No verified per-side actual closed background; mean pixel delta only.'
         features[k]=f
     if not features:raise ValueError('No matched actual popup feature windows')
     P(a.out).write_text(json.dumps({'features':features,'referenceOnlyRegions':sorted(set(rr)-set(cr)),
