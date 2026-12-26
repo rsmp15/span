@@ -4,6 +4,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'motion_effects.dart';
 
 /// Independently named native Flutter motion families in the public source tree.
 const spanMotionFamilies = <String>[
@@ -298,7 +299,7 @@ class _FamilyState extends State<SpanMotionFamily> {
     case 'keypad':return col([Text(text.isEmpty?'0':text,style:const TextStyle(fontSize:32)),Wrap(spacing:8,runSpacing:8,children:[for(final key in ['1','2','3','4','5','6','7','8','9','.','0','⌫'])SizedBox(width:70,child:OutlinedButton(onPressed:()=>change('Key $key',()=>text=key=='⌫'?(text.isEmpty?'':text.substring(0,text.length-1)):text+key),child:Text(key)))]),action('Clear',()=>change('Cleared',()=>text=''))]);
     case 'like-button':return col([toggle('Like','Liked',Icons.favorite_border,Icons.favorite),SpanMotionNumber(value:128+(selected?1:0))]);
     case 'line-chart':return chart('line-chart');
-    case 'loader':return stage('loader','loader');
+    case 'loader':return col([Center(child:SpanMotionLoaderEffect(variant:SpanMotionLoaderVariant.values[index%SpanMotionLoaderVariant.values.length],active:busy,size:48)),Text(SpanMotionLoaderVariant.values[index%SpanMotionLoaderVariant.values.length].name),action('Next loader',()=>change('Loader changed',(){index=(index+1)%SpanMotionLoaderVariant.values.length;busy=true;}),icon:Icons.refresh)]);
     case 'loading-states':return col([stage('loading-states','thinking'),progress('Reasoning')]);
     case 'lock-toggle':return toggle('Unlocked','Locked',Icons.lock_open,Icons.lock);
     case 'menu':return disclosure('Actions',col([TextButton(onPressed:()=>change('Edit'),child:const Text('Edit')),TextButton(onPressed:()=>change('Duplicate'),child:const Text('Duplicate'))]));
@@ -310,7 +311,7 @@ class _FamilyState extends State<SpanMotionFamily> {
     case 'mute-toggle':return toggle('Sound on','Muted',Icons.volume_up,Icons.volume_off);
     case 'notification-bell':return col([Row(mainAxisAlignment:MainAxisAlignment.center,children:[const Icon(Icons.notifications,size:36),SpanMotionNumber(value:count)]),action('New notification',()=>change('Unread ${count+1}',()=>count++)),TextButton(onPressed:()=>change('Cleared',()=>count=0),child:const Text('Clear notifications'))]);
     case 'number':return roll('Rolling number');
-    case 'otp-input':return input(hint:'Verification code',digits:6);
+    case 'otp-input':return col([SpanMotionOtpSlots(controller:controller,invalid:state=='Invalid',success:state=='Success',onChanged:(v)=>change(v.isEmpty?'Ready':v,()=>text=v)),action('Validate',()=>change(text.length==6?'Success':'Invalid',()=>selected=text.length==6),icon:Icons.check)]);
     case 'prompt-input':return input(hint:'Ask anything',prompt:true);
     case 'radio':return choices(radio:true);
     case 'range-slider':return col([SpanMotionNumber(value:(position*100).round()),Slider(value:position,divisions:10,onChanged:(v)=>change('Value ${(v*100).round()}',()=>position=v)),action('Next step',()=>change('Value changed',()=>position=(position+.1)%1))]);
@@ -324,7 +325,7 @@ class _FamilyState extends State<SpanMotionFamily> {
     case 'swipeable-list':return swipeList();
     case 'switch':return col([SwitchListTile(value:selected,onChanged:(v)=>change(v?'Enabled':'Disabled',()=>selected=v),title:const Text('Enable notifications')),toggle('Enable','Enabled',Icons.toggle_off,Icons.toggle_on)]);
     case 'tabs':return choices(tabs:true);
-    case 'text-animation':return col([AnimatedSwitcher(duration:const Duration(milliseconds:550),transitionBuilder:(c,a)=>SlideTransition(position:Tween(begin:const Offset(0,.3),end:Offset.zero).animate(a),child:FadeTransition(opacity:a,child:c)),child:Text(selected?'Build something beautiful.':'Motion belongs in context.',key:ValueKey(selected),style:const TextStyle(fontSize:24,fontWeight:FontWeight.w600))),toggle('Reveal text','Replay',Icons.play_arrow,Icons.replay)]);
+    case 'text-animation':return col([SpanMotionTextEffect(text:'Motion belongs in context.',variant:SpanMotionTextVariant.values[index%SpanMotionTextVariant.values.length]),Text(SpanMotionTextVariant.values[index%SpanMotionTextVariant.values.length].name),action('Next text treatment',()=>change('Text treatment changed',()=>index=(index+1)%SpanMotionTextVariant.values.length),icon:Icons.replay)]);
     case 'toast':return toast();
     case 'todo-list':return col([for(var i=0;i<items.length;i++)CheckboxListTile(value:i<index,onChanged:(_)=>change('Completed ${i+1}',()=>index=i+1),title:Text(items[i])),action('Complete next',()=>change('Completed',()=>index=math.min(index+1,items.length)))]);
     case 'tool-approval':return approval('Run the test suite?');

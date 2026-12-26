@@ -39,4 +39,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Add to cart'),findsOneWidget);
   });
+  testWidgets('all seventeen loader painters render and text variants complete',(tester) async {
+    expect(SpanMotionLoaderVariant.values.length,17);
+    for(final variant in SpanMotionLoaderVariant.values){
+      await tester.pumpWidget(MaterialApp(home:Scaffold(body:SpanMotionLoaderEffect(variant:variant))));
+      await tester.pump(const Duration(milliseconds:310));
+      expect(tester.takeException(),isNull);
+    }
+    for(final variant in SpanMotionTextVariant.values){
+      await tester.pumpWidget(MaterialApp(home:Scaffold(body:SpanMotionTextEffect(text:'Hello',variant:variant))));
+      await tester.pump(const Duration(milliseconds:900));
+      expect(tester.takeException(),isNull);
+    }
+  });
+  testWidgets('OTP slots accept digits via a single native input and show success',(tester) async {
+    await tester.pumpWidget(const MaterialApp(home:Scaffold(body:SpanMotionOtpInput())));
+    await tester.enterText(find.byType(TextField),'123456');
+    await tester.pump(const Duration(milliseconds:250));
+    await tester.tap(find.text('Validate'));
+    await tester.pump(const Duration(milliseconds:300));
+    expect(find.text('Success'),findsOneWidget);
+  });
 }
