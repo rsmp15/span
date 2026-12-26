@@ -33,9 +33,10 @@ def fetch(spec, cache):
         token=os.environ["GH_TOKEN"]
         # Curl drops authorization on a cross-host redirect by default;
         # never use --location-trusted.
-        run("curl","--fail","--silent","--show-error","--location","--retry","2",
-            "-H",f"Authorization: Bearer {token}","-H","Accept: application/vnd.github+json",
-            f"{BASE}/repos/{REPO}/actions/artifacts/{artifact_id}/zip","--output",archive)
+        subprocess.run(["curl","--fail","--silent","--show-error","--location","--retry","2",
+            "--config","-","-H","Accept: application/vnd.github+json",
+            f"{BASE}/repos/{REPO}/actions/artifacts/{artifact_id}/zip","--output",str(archive)],
+            input=f'header = "Authorization: Bearer {token}"\n',text=True,check=True)
     digest="sha256:"+hashlib.sha256(archive.read_bytes()).hexdigest()
     assert digest==spec["digest"],f"Downloaded archive digest mismatch {artifact_id}"
     extracted=target/"files";extracted.mkdir(exist_ok=True)
