@@ -5,6 +5,9 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
@@ -225,7 +228,29 @@ data class MotionSwipeRow(val id:String,val title:String,val description:String?
                 }}else{settle(0f);callback(item,action,false)}
             }
             LaunchedEffect(opened){if(!dragging&&!busy&&opened?.first!=item.id&&dx!=0f)settle(0f)}
-            Box(Modifier.fillMaxWidth().height(if(compact)54.dp else 72.dp).clip(shape).onSizeChanged{rowWidth=it.width.toFloat()}){
+            // Detect horizontal movement in a stationary row frame, not the translated surface.
+            Box(Modifier.fillMaxWidth().height(if(compact)54.dp else 72.dp).clip(shape).onSizeChanged{rowWidth=it.width.toFloat()}
+                .pointerInput(item,fullSwipe,no){
+                        if(item.enabled)detectHorizontalDragGestures(onDragStart={if(!busy){dragging=true;from=dx;tracker.resetTracking();if(opened?.first!=item.id)opened=null}},
+                            onDragCancel={dragging=false;settle(if(opened?.first==item.id)opened!!.second*span(opened!!.second)else 0f)},
+                            onDragEnd={
+                                dragging=false
+                                if(!busy){
+                                    val v=tracker.calculateVelocity().x;val s=if(dx<0f)-1 else 1;val side=actions(s);val planned=span(s)
+                                    val outer=if(s>0)side.firstOrNull()else side.lastOrNull()
+                                    val commitAt=max(planned+overflow,rowWidth*.55f)
+                                    if(fullSwipe&&abs(dx)>=commitAt&&outer?.enabled==true)commit(outer,s,v,true)
+                                    else{
+                                        val wasOpen=opened?.first==item.id
+                                        val keep=side.isNotEmpty()&&if(!wasOpen)(abs(dx)>=planned*.4f||(abs(v)>fast&&abs(dx-from)>minDrift))else
+                                            (abs(dx)>=planned*.6f&&!(abs(v)>reverse&&sign(v)!=s.toFloat()))
+                                        opened=if(keep)item.id to s else null;settle(if(keep)s*planned else 0f,v)
+                                    }
+                                }
+                            }){change,amount->
+                            if(!busy){dx=(dx+amount).coerceIn(if(right.isEmpty())0f else -size.width.toFloat(),if(left.isEmpty())0f else size.width.toFloat());tracker.addPosition(change.uptimeMillis,change.position);change.consume()}
+                        }
+                    }){
                 val side=if(dx>0f)1 else -1;val sideActions=actions(side)
                 val revealed=abs(dx).coerceAtMost(rowWidth)
                 if(sideActions.isNotEmpty()&&revealed>0f){
@@ -253,27 +278,7 @@ data class MotionSwipeRow(val id:String,val title:String,val description:String?
                 Row(Modifier.fillMaxSize().graphicsLayer{translationX=dx}.clip(shape).background(c.surface).border(1.dp,c.border,shape)
                     .semantics{contentDescription=item.title;stateDescription=if(opened?.first==item.id)"Actions revealed"else"Closed";if(!item.enabled)disabled();customActions=(left+right).filter{it.enabled}.map{a->CustomAccessibilityAction(a.label){callback(item,a,false);true}}}
                     .clickable(enabled=item.enabled,interactionSource=source,indication=null){if(dx!=0f)close()else itemPress?.invoke(item)}
-                    .pointerInput(item,fullSwipe,no){
-                        if(item.enabled)detectHorizontalDragGestures(onDragStart={if(!busy){dragging=true;from=dx;tracker.resetTracking();if(opened?.first!=item.id)opened=null}},
-                            onDragCancel={dragging=false;settle(if(opened?.first==item.id)opened!!.second*span(opened!!.second)else 0f)},
-                            onDragEnd={
-                                dragging=false
-                                if(!busy){
-                                    val v=tracker.calculateVelocity().x;val s=if(dx<0f)-1 else 1;val side=actions(s);val planned=span(s)
-                                    val outer=if(s>0)side.firstOrNull()else side.lastOrNull()
-                                    val commitAt=max(planned+overflow,rowWidth*.55f)
-                                    if(fullSwipe&&abs(dx)>=commitAt&&outer?.enabled==true)commit(outer,s,v,true)
-                                    else{
-                                        val wasOpen=opened?.first==item.id
-                                        val keep=side.isNotEmpty()&&if(!wasOpen)(abs(dx)>=planned*.4f||(abs(v)>fast&&abs(dx-from)>minDrift))else
-                                            (abs(dx)>=planned*.6f&&!(abs(v)>reverse&&sign(v)!=s.toFloat()))
-                                        opened=if(keep)item.id to s else null;settle(if(keep)s*planned else 0f,v)
-                                    }
-                                }
-                            }){change,amount->
-                            if(!busy){dx=(dx+amount).coerceIn(if(right.isEmpty())0f else -size.width.toFloat(),if(left.isEmpty())0f else size.width.toFloat());tracker.addPosition(change.uptimeMillis,change.position);change.consume()}
-                        }
-                    }.background(c.foreground.copy(alpha=highlight)).padding(horizontal=if(compact)12.dp else 16.dp),
+                    .background(c.foreground.copy(alpha=highlight)).padding(horizontal=if(compact)12.dp else 16.dp),
                     verticalAlignment=Alignment.CenterVertically){
                     Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)){
                         GestureText(item.title,14,FontWeight.Medium)
@@ -331,7 +336,42 @@ data class MotionSortItem(val id:String,val label:String)
     val listHeight=with(density){total(working).toDp()}
     CompositionLocalProvider(LocalViewConfiguration provides shortHold){
         Column(modifier.fillMaxWidth()){
-            Box(Modifier.fillMaxWidth().height(listHeight)){
+            Box(Modifier.fillMaxWidth().height(listHeight).pointerInput(enabled,ids.toSet(),gapPx){
+                if(enabled)awaitEachGesture{
+                    // Input is measured in the stationary list's coordinate system. Moving rows
+                    // cannot subtract their own translation from the user's finger trajectory.
+                    val down=awaitFirstDown(requireUnconsumed=false)
+                    val id=working.firstOrNull{candidate->val y=top(working,candidate);down.position.y>=y&&down.position.y<y+height(candidate)}
+                    if(id!=null){
+                        val grip=down.position.x>=0f&&down.position.x<=48.dp.toPx()
+                        var starting:androidx.compose.ui.input.pointer.PointerInputChange?=null
+                        if(grip){
+                            var change=down;var blocked=false
+                            while(change.pressed&&abs(change.position.y-down.position.y)<=4.dp.toPx()&&!blocked){
+                                val next=awaitPointerEvent().changes.firstOrNull{it.id==down.id}
+                                if(next==null){blocked=true}else{change=next;if(change.isConsumed)blocked=true}
+                            }
+                            if(!blocked&&change.pressed)starting=change
+                        }else starting=awaitLongPressOrCancellation(down.id)
+                        val first=starting
+                        if(first!=null){
+                            begin(id)
+                            var committed=false
+                            try{
+                                move(id,first.position.y-down.position.y);first.consume()
+                                var previous=first
+                                var tracking=true
+                                while(tracking){
+                                    val next=awaitPointerEvent().changes.firstOrNull{it.id==down.id}
+                                    if(next==null||next.isConsumed){tracking=false}
+                                    else if(!next.pressed){move(id,next.position.y-previous.position.y);committed=true;tracking=false}
+                                    else{move(id,next.position.y-previous.position.y);next.consume();previous=next}
+                                }
+                            }finally{finish(id,committed)}
+                        }
+                    }
+                }
+            }){
                 working.forEachIndexed{i,id->key(id){
                     val item=itemMap[id]
                     if(item!=null){val active=dragging==id
@@ -346,10 +386,8 @@ data class MotionSortItem(val id:String,val label:String)
                             if(i>0)CustomAccessibilityAction("Move to top"){accessibleMove(id,0)}else null,
                             if(i<working.lastIndex)CustomAccessibilityAction("Move down"){accessibleMove(id,i+1)}else null,
                             if(i<working.lastIndex)CustomAccessibilityAction("Move to bottom"){accessibleMove(id,working.lastIndex)}else null)}
-                        .pointerInput(id,enabled){if(enabled)detectDragGesturesAfterLongPress(onDragStart={begin(id)},onDragEnd={finish(id,true)},onDragCancel={finish(id,false)}){change,amount->move(id,amount.y);change.consume()}}
                         .padding(start=4.dp,end=12.dp,top=8.dp,bottom=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)){
-                        Box(Modifier.size(44.dp).semantics{contentDescription="Reorder ${item.label}"}
-                            .pointerInput(id,enabled){if(enabled)detectVerticalDragGestures(onDragStart={begin(id)},onDragEnd={finish(id,true)},onDragCancel={finish(id,false)}){change,amount->move(id,amount);change.consume()}},contentAlignment=Alignment.Center){GestureGlyph("Grip",c.muted,20.dp)}
+                        Box(Modifier.size(44.dp).semantics{contentDescription="Reorder ${item.label}"},contentAlignment=Alignment.Center){GestureGlyph("Grip",c.muted,20.dp)}
                         Row(Modifier.weight(1f),verticalAlignment=Alignment.CenterVertically,content={renderItem(item)})
                     }
                     }
