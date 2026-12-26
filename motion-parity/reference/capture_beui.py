@@ -6,8 +6,10 @@ from capture_v2 import ROOT, adb, capture, wait_state
 SOURCE='2398ef944a08417486b57e2882cb7d887a8b1c3e'
 FIXTURE='beui-motion-reference-v1'
 def main():
+    adb('shell','input','keyevent','KEYCODE_WAKEUP')
+    adb('shell','wm','dismiss-keyguard')
     adb('shell','cmd','uimode','night','no')
-    adb('shell','am','start','-W','-n','dev.span.motionref/.MainActivity')
+    print('Native launch:',adb('shell','am','start','-W','-n','dev.span.motionref/.MainActivity'),flush=True)
     wait_state(['Checkbox state: Unselected'])
     plan=[
       ('motion-checkbox','select','motion beui checkbox','hold',350,['Checkbox state: Unselected'],['Checkbox state: Selected'],'default'),
