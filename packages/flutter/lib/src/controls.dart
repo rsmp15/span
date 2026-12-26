@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -14,11 +17,13 @@ class _ControlTap extends StatelessWidget {
     this.selected,
     this.toggled,
     this.label,
+    this.onPressedChanged,
   });
   final Widget child;
   final VoidCallback? onTap;
   final bool? checked, selected, toggled;
   final String? label;
+  final ValueChanged<bool>? onPressedChanged;
   @override
   Widget build(BuildContext context) {
     return Semantics(
@@ -43,10 +48,18 @@ class _ControlTap extends StatelessWidget {
             },
           ),
         },
-        child: GestureDetector(
-          onTap: onTap,
+        child: Listener(
           behavior: HitTestBehavior.opaque,
-          child: Opacity(opacity: onTap == null ? .5 : 1, child: child),
+          onPointerDown: onTap == null || onPressedChanged == null
+              ? null : (_) => onPressedChanged!(true),
+          onPointerUp: onPressedChanged == null ? null : (_) => onPressedChanged!(false),
+          onPointerCancel: onPressedChanged == null ? null : (_) => onPressedChanged!(false),
+          child: GestureDetector(
+            onTap: onTap,
+            onTapCancel: onPressedChanged == null ? null : () => onPressedChanged!(false),
+            behavior: HitTestBehavior.opaque,
+            child: Opacity(opacity: onTap == null ? .5 : 1, child: child),
+          ),
         ),
       ),
     );
@@ -67,8 +80,21 @@ List<BoxShadow> _fieldShadow(SpanTokens t) => [
   ),
 ];
 
-/// 24 logical pixel checkbox, corresponding to checkbox.css.
-class SpanCheckbox extends StatelessWidget {
+/// Native checkbox based on the pinned Apache-2.0 upstream
+/// src/components/checkbox/{checkbox.animation.ts,checkbox.tsx} and CSS.
+/// Reanimated 4.7.1 defaults to exact Easing.inOut(Easing.quad).
+class _CheckboxTimingCurve extends Curve {
+  const _CheckboxTimingCurve();
+  @override
+  double transformInternal(double t) =>
+      t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
+}
+const _checkboxTiming = _CheckboxTimingCurve();
+const _checkEnterCurve = Cubic(0, 0, .58, 1);
+
+/// Controlled, 24 logical pixel checkbox with independent root, indicator,
+/// and delayed stroke drawing animations.
+class SpanCheckbox extends StatefulWidget {
   const SpanCheckbox({
     super.key,
     required this.isSelected,
@@ -79,61 +105,252 @@ class SpanCheckbox extends StatelessWidget {
     this.label,
     this.indicator,
     this.background,
-  });
-  final bool isSelected, isDisabled, isInvalid;
+    this.animated = true,
+    this.size = 24,
+    this.radius = 8,
+    this.backgroundColor,
+    this.indicatorColor,
+    this.checkColor,
+    this.checkSize = 18,
+    this.checkStrokeWidth = 2.5,
+    this.checkEnterDuration = const Duration(milliseconds: 150),
+    this.checkExitDuration = const Duration(milliseconds: 150),
+    this.indicatorOffset = const Offset(-4, 0),
+    this.selectedIndicatorOffset = Offset.zero,
+    this.clipBehavior = Clip.antiAlias,
+    this.contentBuilder,
+  }) : assert(size > 0), assert(radius >= 0), assert(checkSize > 0),
+       assert(checkStrokeWidth > 0);
+  final bool isSelected, isDisabled, isInvalid, animated;
   final ValueChanged<bool>? onSelectedChange;
   final SpanControlVariant variant;
   final String? label;
+  /// Custom indicator rendered within the animated indicator layer.
   final Widget? indicator, background;
+  /// Optional full custom content instead of the animated indicator.
+  final Widget Function(bool selected, bool pressed)? contentBuilder;
+  final double size, radius, checkSize, checkStrokeWidth;
+  final Color? backgroundColor, indicatorColor, checkColor;
+  final Duration checkEnterDuration, checkExitDuration;
+  final Offset indicatorOffset, selectedIndicatorOffset;
+  final Clip clipBehavior;
+
+  @override
+  State<SpanCheckbox> createState() => _SpanCheckboxState();
+}
+
+class _SpanCheckboxState extends State<SpanCheckbox>
+    with TickerProviderStateMixin {
+  late final AnimationController _press = AnimationController(vsync: this);
+  late final AnimationController _indicator = AnimationController(
+    vsync: this, value: widget.isSelected ? 1 : 0,
+  );
+  late final AnimationController _radius = AnimationController(
+    vsync: this, value: widget.isSelected ? 1 : 0,
+  );
+  late final AnimationController _check = AnimationController(
+    vsync: this, value: widget.isSelected ? 1 : 0,
+  );
+  Timer? _checkDelay;
+  bool _pressed = false;
+  bool _reduceMotion = false;
+  bool get _animate => widget.animated && !_reduceMotion;
+  double get _target => widget.isSelected ? 1 : 0;
+  static const _duration100 = Duration(milliseconds: 100);
+  static const _duration50 = Duration(milliseconds: 50);
+  static const _duration150 = Duration(milliseconds: 150);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    if (reduced != _reduceMotion) {
+      _reduceMotion = reduced;
+      if (!_animate) _snap();
+    }
+  }
+
+  @override
+  void didUpdateWidget(SpanCheckbox oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_animate) {
+      _snap();
+      return;
+    }
+    if (oldWidget.isSelected != widget.isSelected) {
+      _indicator.animateTo(_target, duration: _duration100, curve: _checkboxTiming);
+      _radius.animateTo(_target, duration: _duration50, curve: _checkboxTiming);
+      _checkDelay?.cancel();
+      if (widget.isSelected) {
+        // AnimatedCheckIcon holds an exact 100ms delay before its 150ms stroke.
+        _check.stop();
+        _checkDelay = Timer(_duration100, () {
+          if (mounted && widget.isSelected && _animate) {
+            _check.animateTo(1, duration: widget.checkEnterDuration, curve: _checkEnterCurve);
+          }
+        });
+      } else {
+        _check.animateTo(0, duration: widget.checkExitDuration, curve: _checkboxTiming);
+      }
+    }
+    if (widget.isDisabled && !oldWidget.isDisabled) _setPressed(false);
+  }
+
+  void _snap() {
+    _checkDelay?.cancel();
+    _press.value = 0;
+    _indicator.value = _target;
+    _radius.value = _target;
+    _check.value = _target;
+  }
+
+  void _setPressed(bool value) {
+    if (value && widget.isDisabled) return;
+    if (_pressed == value) return;
+    setState(() => _pressed = value);
+    if (_animate) {
+      _press.animateTo(value ? 1 : 0, duration: _duration150, curve: _checkboxTiming);
+    } else {
+      _press.value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _checkDelay?.cancel();
+    _press.dispose();
+    _indicator.dispose();
+    _radius.dispose();
+    _check.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = SpanTokens.of(context);
+    final rootFill = widget.backgroundColor ??
+        (widget.isInvalid && !widget.isSelected
+          ? Colors.transparent
+          : widget.variant == SpanControlVariant.primary ? t.field : t.defaultColor);
+    final layerColor = widget.indicatorColor ?? (widget.isInvalid ? t.danger : t.accent);
+    final iconColor = widget.checkColor ?? t.accentForeground;
+    final rootRadius = BorderRadius.circular(widget.radius);
     return _ControlTap(
-      label: label,
-      checked: isSelected,
-      onTap: isDisabled || onSelectedChange == null
-          ? null
-          : () => onSelectedChange!(!isSelected),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        width: 24,
-        height: 24,
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: isSelected
-              ? (isInvalid ? t.danger : t.accent)
-              : isInvalid
-              ? Colors.transparent
-              : variant == SpanControlVariant.primary
-              ? t.field
-              : t.defaultColor,
-          borderRadius: BorderRadius.circular(8),
-          border: isInvalid ? Border.all(color: t.danger) : null,
-          boxShadow:
-              !isSelected && !isInvalid && variant == SpanControlVariant.primary
-              ? _fieldShadow(t)
-              : null,
-        ),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            if (background != null) Positioned.fill(child: background!),
-            AnimatedScale(
-              scale: isSelected ? 1 : 0,
-              duration: const Duration(milliseconds: 180),
-              child:
-                  indicator ??
-                  Icon(
-                    Icons.check_rounded,
-                    size: 18,
-                    color: t.accentForeground,
+      label: widget.label,
+      checked: widget.isSelected,
+      onTap: widget.isDisabled ? null : () => widget.onSelectedChange?.call(!widget.isSelected),
+      onPressedChanged: _setPressed,
+      child: AnimatedBuilder(
+        animation: Listenable.merge([_press, _indicator, _radius, _check]),
+        builder: (context, _) {
+          final selection = _indicator.value;
+          final check = widget.indicator ??
+              Transform.translate(
+                offset: _animate ? Offset.zero : const Offset(0, 1),
+                child: CustomPaint(
+                  key: const ValueKey('span-checkbox-check-path'),
+                  size: Size.square(_animate ? widget.checkSize : (widget.checkSize == 18 ? 16 : widget.checkSize)),
+                  painter: _SpanCheckboxCheckPainter(
+                    progress: _animate ? _check.value : 1,
+                    color: iconColor,
+                    strokeWidth: widget.checkStrokeWidth,
+                    animated: _animate,
                   ),
+                ),
+              );
+          final layer = Transform.translate(
+            key: const ValueKey('span-checkbox-indicator-offset'),
+            offset: Offset.lerp(widget.indicatorOffset, widget.selectedIndicatorOffset, selection)!,
+            child: Transform.scale(
+              key: const ValueKey('span-checkbox-indicator-scale'),
+              scale: .8 + .2 * selection,
+              child: Opacity(
+                key: const ValueKey('span-checkbox-indicator-opacity'),
+                opacity: selection,
+                child: DecoratedBox(
+                  key: const ValueKey('span-checkbox-indicator-background'),
+                  decoration: BoxDecoration(
+                    color: layerColor,
+                    borderRadius: BorderRadius.circular(8 * (1 - _radius.value)),
+                  ),
+                  child: Center(child: check),
+                ),
+              ),
             ),
-          ],
-        ),
+          );
+          final content = Stack(
+            clipBehavior: Clip.none,
+            fit: StackFit.expand,
+            children: [
+              if (widget.background != null) Positioned.fill(child: widget.background!),
+              if (widget.contentBuilder != null)
+                widget.contentBuilder!(widget.isSelected, _pressed)
+              else
+                Positioned.fill(child: layer),
+            ],
+          );
+          return Transform.scale(
+            key: const ValueKey('span-checkbox-press-scale'),
+            scale: 1 - .04 * _press.value,
+            child: SizedBox.square(
+              dimension: widget.size,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: rootFill,
+                  borderRadius: rootRadius,
+                  border: widget.isInvalid ? Border.all(color: t.danger) : null,
+                  // The primary CSS shadow remains on the root in every state.
+                  boxShadow: widget.variant == SpanControlVariant.primary ? _fieldShadow(t) : null,
+                ),
+                child: widget.clipBehavior == Clip.none
+                    ? content
+                    : ClipRRect(
+                        borderRadius: rootRadius,
+                        clipBehavior: widget.clipBehavior,
+                        child: content,
+                      ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
+}
+
+/// Exact animated stroke from the upstream AnimatedCheckIcon SVG viewBox.
+/// Dasharray 18, dashoffset 18*(1-progress), round caps and joins.
+class _SpanCheckboxCheckPainter extends CustomPainter {
+  const _SpanCheckboxCheckPainter({
+    required this.progress, required this.color, required this.strokeWidth,
+    required this.animated,
+  });
+  final double progress, strokeWidth;
+  final Color color;
+  final bool animated;
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress <= 0) return;
+    final box = animated ? 18.0 : 24.0;
+    canvas.save();
+    canvas.scale(size.width / box, size.height / box);
+    final path = animated
+      ? (Path()..moveTo(4, 9.5)..lineTo(8, 13)..lineTo(14, 6))
+      : (Path()..moveTo(5.81, 11.04)..lineTo(11.06, 16.29)..lineTo(20.06, 5.79));
+    final metric = path.computeMetrics().first;
+    final visible = animated ? metric.extractPath(0, math.min(18 * progress, metric.length)) : path;
+    canvas.drawPath(visible, Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = animated ? strokeWidth : 3
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round);
+    canvas.restore();
+  }
+  @override
+  bool shouldRepaint(_SpanCheckboxCheckPainter oldDelegate) =>
+      oldDelegate.progress != progress || oldDelegate.color != color ||
+      oldDelegate.strokeWidth != strokeWidth || oldDelegate.animated != animated;
 }
 
 class SpanRadio extends StatelessWidget {
