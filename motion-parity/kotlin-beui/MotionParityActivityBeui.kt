@@ -53,14 +53,12 @@ class MotionParityActivity : ComponentActivity() {
                 MotionCheckbox(checked,{checked=it},"Accept",Modifier.semantics{contentDescription="motion beui checkbox"})
             }
             Section("Accordion",if(expanded=="probe")"Expanded"else"Collapsed"){
-                Column(verticalArrangement=Arrangement.spacedBy(12.dp)){
-                    MotionBouncyAccordion("Motion accordion probe",expanded=="probe",{expanded=if(it)"probe"else null}){
+                MotionBouncyAccordionGroup(listOf(
+                    MotionAccordionEntry("probe","Motion accordion probe"){
                         Box(Modifier.fillMaxWidth().height(96.dp).background(Color(0xFFD600A6)))
-                    }
-                    MotionBouncyAccordion("Motion follower",expanded=="follower",{expanded=if(it)"follower"else null}){
-                        FText("Follower content")
-                    }
-                }
+                    },
+                    MotionAccordionEntry("follower","Motion follower"){FText("Follower content")}
+                ),expanded,{expanded=it})
             }
             Section("Cart",quantity.toString()){MotionAddToCart(quantity,{quantity=it})}
         }

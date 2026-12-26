@@ -120,11 +120,14 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
     return meta
 
 def main():
+    adb('shell','input','keyevent','KEYCODE_WAKEUP')
+    adb('shell','wm','dismiss-keyguard')
+    adb('shell','svc','power','stayon','true')
     adb('shell','cmd','uimode','night','no')
     adb('shell','am','force-stop','dev.span.catalog')
     adb('shell','am','start','-W','-n','dev.span.catalog/.MotionParityActivity')
     wait_state(['Checkbox state: Unselected'])
-    source='a2ccaeaa7a57983ac3f94720158387ab37b043ed'
+    source='26abe0b5f903805bc54c7dada2cc3f8367ab9bb9'
     fixture='beui-motion-reference-v1'
     plan=[
       ('motion-checkbox','select','motion beui checkbox','hold',350,['Checkbox state: Unselected'],['Checkbox state: Selected'],'default'),
