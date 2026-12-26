@@ -70,7 +70,7 @@ def process(pts,frames,regions,side):
                     elif color_class=='blue':hue=(blue-red>18)&(blue-green>8)
                     else:raise ValueError(f'Unknown marker color class {color_class}')
                     alpha=np.where(hue,alpha,0)
-                    count,labels,stats,_=cv2.connectedComponentsWithStats((alpha>.12).astype(np.uint8),8)
+                    count,labels,stats,_=cv2.connectedComponentsWithStats((alpha>.12).astype(np.uint8),connectivity=8)
                     if count>1:
                         largest=1+int(np.argmax(stats[1:,cv2.CC_STAT_AREA]))
                         alpha=np.where(labels==largest,alpha,0)
