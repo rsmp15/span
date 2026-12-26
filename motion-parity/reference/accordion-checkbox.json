@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "repository": "rsmp15/heroui-native",
+    "commit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+    "license": "Apache-2.0",
+    "reanimated": "4.7.1"
+  },
+  "components": {
+    "accordion": {
+      "scope": "default built-in indicator; normal motion; separate surface/multiple/custom examples need independent captures",
+      "source": [
+        "src/components/accordion/accordion.constants.ts",
+        "src/components/accordion/accordion.animation.ts",
+        "src/components/accordion/accordion.tsx"
+      ],
+      "layout": {
+        "kind": "spring",
+        "mass": 4,
+        "damping": 140,
+        "stiffness": 1600
+      },
+      "indicator": {
+        "kind": "spring",
+        "mass": 4,
+        "damping": 140,
+        "stiffness": 1000,
+        "rotationDegrees": [
+          0,
+          -180
+        ],
+        "sizeDp": 16
+      },
+      "content": {
+        "expand": {
+          "durationMs": 200,
+          "easing": "Easing.out(Easing.ease)",
+          "opacity": [
+            0,
+            1
+          ]
+        },
+        "collapse": {
+          "durationMs": 200,
+          "easing": "Easing.in(Easing.ease)",
+          "opacity": [
+            1,
+            0
+          ]
+        },
+        "mount": "conditional, exit animation retained by Reanimated"
+      },
+      "disabled": "layout/enter/exit omitted; rotation snaps"
+    },
+    "checkbox": {
+      "scope": "primary/secondary default indicator; normal motion; custom animation/invalid/disabled separate variants",
+      "source": [
+        "src/components/checkbox/checkbox.animation.ts",
+        "src/components/checkbox/checkbox.tsx",
+        "src/helpers/internal/components/animated-check-icon.tsx"
+      ],
+      "rootPress": {
+        "durationMs": 150,
+        "scale": [
+          1,
+          0.96
+        ],
+        "easing": "Reanimated withTiming default (not overridden)"
+      },
+      "indicator": {
+        "opacity": {
+          "from": 0,
+          "to": 1,
+          "durationMs": 100
+        },
+        "borderRadiusDp": {
+          "from": 8,
+          "to": 0,
+          "durationMs": 50
+        },
+        "translateXDp": {
+          "from": -4,
+          "to": 0,
+          "durationMs": 100
+        },
+        "scale": {
+          "from": 0.8,
+          "to": 1,
+          "durationMs": 100
+        },
+        "easing": "Reanimated withTiming default (not overridden)"
+      },
+      "checkStroke": {
+        "path": "M4 9.5L8 13L14 6",
+        "viewport": [
+          18,
+          18
+        ],
+        "sizeDp": 18,
+        "strokeWidthDp": 2.5,
+        "strokeCap": "round",
+        "strokeJoin": "round",
+        "dashArray": "size",
+        "dashOffset": "size*(1-progress)",
+        "select": {
+          "delayMs": 100,
+          "durationMs": 150,
+          "easing": "Easing.out(Easing.ease)"
+        },
+        "deselect": {
+          "delayMs": 0,
+          "durationMs": 150,
+          "easing": "Reanimated withTiming default (not overridden)"
+        }
+      },
+      "disabled": "no press transform; direct selected indicator values; static CheckIcon default size 16dp"
+    }
+  }
+}
