@@ -14,6 +14,14 @@ for source in sources:
     assert pins[framework]["captureCommit"]==source["captureCommit"]
     assert pins[framework]["implementationCommit"]==source["implementationCommit"]
     assert pins[framework]["sourceRun"]==source["sourceRun"]
+    persisted=[e for e in manifest['videos'] if e['framework']==framework and e['componentId'] in source['componentIds']]
+    if len(persisted)==len(source['componentIds']):
+        for entry in persisted:
+            assert entry['sourceCommit']==source['captureCommit'] and entry['implementationCommit']==source['implementationCommit'] and entry['sourceRun']==source['sourceRun']
+            assert digest((root/entry['file']).read_bytes())==entry['sha256']
+        print(f"Using {len(persisted)} durably persisted verified {framework} MP4s; capture artifact not required")
+        continue
+    assert not persisted, 'Partial durable media snapshot: explicitly repair before importing'
     aid=int(source["artifactId"])
     with tempfile.TemporaryDirectory() as temp:
         archive=pathlib.Path(temp)/"capture.zip"
