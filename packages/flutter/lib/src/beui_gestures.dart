@@ -448,7 +448,7 @@ class _BeSwipeRowState extends State<_BeSwipeRow> with TickerProviderStateMixin{
               child:Row(children:[
                 if(widget.item.leading!=null)...[widget.item.leading!,const SizedBox(width:12)],
                 Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.start,children:[
-                  Text(widget.item.title,style:TextStyle(color:ink,fontWeight:FontWeight.w500,fontSize:14,height:20/14)),
+                  Text(widget.item.title,maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(color:ink,fontWeight:FontWeight.w500,fontSize:14,height:20/14)),
                   if(widget.item.description!=null)...[const SizedBox(height:2),Text(widget.item.description!,maxLines:1,overflow:TextOverflow.ellipsis,
                     style:TextStyle(color:muted,fontSize:12,height:16/12))],
                 ])),

@@ -27,6 +27,16 @@ def capture(component,label,result,kind):
     require('Ready')
     xml,b=require(label)
     (ROOT/(component+'-before.xml')).write_text(xml)
+    before_order=None
+    if kind=='down':
+        expected_before=['Inspect data flow','Build component','Verify behavior']
+        actual_rows=[]
+        for name in expected_before:
+            rect=bounds(xml,'Drag item '+name)
+            if not rect:raise RuntimeError('Actual initial row absent: '+name)
+            actual_rows.append((rect[1],name))
+        before_order=[name for _,name in sorted(actual_rows)]
+        if before_order!=expected_before:raise RuntimeError('Actual initial order differs: '+str(before_order))
     before=screen(component+'-before.png')
     size=adb('shell','wm','size');w,h=map(int,re.findall(r'(\d+)x(\d+)',size)[-1])
     x,y=(b[0]+b[2])//2,(b[1]+b[3])//2
@@ -83,7 +93,7 @@ def capture(component,label,result,kind):
             'gestureMethod':'ADB motionevent actual DOWN/MOVE/UP' if kind=='down' else 'ADB input actual tap/swipe',
             'gestureBoundsPx':b,'startPx':[x,y],'endPx':[x2,y2],'gestureStartPx':[x,y],'gestureEndPx':[x2,y2],
             'assertedBefore':'Ready','assertedAfter':result,
-            'assertedBeforeOrder':['Inspect data flow','Build component','Verify behavior'] if kind=='down' else None,
+            'assertedBeforeOrder':before_order,
             'assertedAfterOrder':expected if kind=='down' else None,
             'video':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'widthPx':meta['width'],'heightPx':meta['height'],
             'before':before,'after':after,'captureMethod':'original native Android screenrecord, no normalized frames'}
