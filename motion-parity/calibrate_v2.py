@@ -41,7 +41,12 @@ def regions(m):
         out['switchTrack']=norm(m,pad(root,s*2))
         # Central strip avoids the white page immediately outside the capsule.
         x1,y1,x2,y2=root
-        out['switchThumb']=norm(m,[x1+s*4,y1+s*6,x2-s*4,y2-s*6])
+        cx,cy=(x1+x2)/2,(y1+y2)/2
+        # Actual pinned root is 48x24dp; accessibility hitbox can be taller.
+        # Restrict white-knob probe to the central visual band, not surrounding
+        # white page in an enlarged touch target. Accent ROI remains generous
+        # to detect actual off-spec visual dimensions.
+        out['switchThumb']=norm(m,[cx-20*s,cy-6*s,cx+20*s,cy+6*s])
     elif cid=='slider':
         track=m.get('sliderVisualTrackBoundsPx')
         if track is None:
@@ -64,7 +69,9 @@ def regions(m):
         out['sliderThumb']=norm(m,[x1+s*2,y1+s*4,x2-s*2,y2-s*4])
     elif cid=='tabs':
         tabs=union(related(m,'motion tab short'),related(m,'motion tab long'))
-        if tabs:out['tabsIndicator']=norm(m,pad(tabs,s*3))
+        if tabs:
+            x1,y1,x2,y2=tabs
+            out['tabsIndicator']=norm(m,[x1,y1+s*2,x2,y2-s*2])
     elif cid=='select':
         trigger=related(m,'motion select')
         if m['transition']=='open':trigger=trigger or b
