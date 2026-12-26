@@ -1,0 +1,8 @@
+{
+  "fixture": "beui-motion-reference-v1",
+  "referenceSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
+  "source": "beUI Native public MIT",
+  "cases": 8,
+  "device": "Pixel 7 API35",
+  "capture": "raw native screenrecord with state assertions"
+}
