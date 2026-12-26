@@ -89,14 +89,23 @@ def regions(m):
         first=related(m,'Motion accordion probe') or b
         follower=related(m,'Motion follower')
         region=union(first,follower)
-        if region:out['content']=norm(m,pad(region,s*4))
-        x1,y1,x2,y2=first
-        out['chevron']=norm(m,[max(x1,x2-40*s),y1,x2,y2])
+        # The fixture row is full width, but on some native ports the
+        # accessible title maps only to an inner text node. Use explicit
+        # fixture 20dp edges and observed vertical neighbor motion.
+        left,right=20*s,m['widthPx']-20*s
+        if region:out['content']=norm(m,[left,region[1]-12*s,right,region[3]+12*s])
+        cy=(first[1]+first[3])/2
+        out['chevron']=norm(m,[right-40*s,cy-27*s,right,cy+27*s])
     elif cid=='motion-add-to-cart':
         # Union measured add and all step-button rectangles from before and
         # after native state. The 32dp count sits between both buttons.
         region=union(b,*(related(m,x) for x in ('Add to cart','Add one','Remove one','Remove from cart')))
-        if region:out['cartPill']=norm(m,pad(region,4*s))
+        if region:
+            # Whole blue pill starts at known fixture leading edge. A
+            # native semantic label can be only text, not the drawn surface.
+            left=20*s
+            out['cartPill']=norm(m,[max(0,left-4*s),region[1]-10*s,
+                max(region[2]+12*s,left+180*s),region[3]+10*s])
     return out
 
 def main():
