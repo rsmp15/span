@@ -28,13 +28,13 @@ def exact_xml_bounds(path,m,labels):
 LABELS={
 'motion-button':('Save changes','Saved'),
 'motion-bookmark-button':('Save','Saved'),
-'motion-like-button':('128, Like','129, Like','Like'),
+'motion-like-button':('128, Like','129, Like','128, Like, 128','129, Like, 129','Like'),
 'motion-follow-button':('Follow','Following'),
 'motion-lock-toggle':('Lock','Locked','Unlocked'),
 'motion-mute-toggle':('Mute','Unmute'),
 'motion-notification-bell':('2 unread notifications','3 unread notifications','Notifications, 2 unread','Notifications, 3 unread','Notifications'),
 'motion-copy-button':('Copy','Copied'),
-'motion-upvote-button':('412, Upvote','413, Upvote','Upvote')}
+'motion-upvote-button':('412, Upvote','413, Upvote','412, Upvote, 412','413, Upvote, 413','Upvote')}
 def features(path,m):
     cid=m['componentId'];s=density(m);gesture=m['gestureBoundsPx']
     observed=exact_xml_bounds(path,m,LABELS[cid])
