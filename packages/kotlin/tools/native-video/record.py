@@ -95,7 +95,7 @@ TAPS = {
     "motion-tabs": ("flutter", "Switch tabs"),
     "motion-text-animation": ("Change text", "Change animation text"),
     "motion-toast": ("Show toast", "Add toast"),
-    "motion-todo-list": ("Complete build", "Complete build task"),
+    "motion-todo-list": ("Complete build", "Complete build task and collapse checklist", "Tasks · 2 of 3", "Tasks · 2 of 3"),
     "motion-tool-approval": ("Deny", "Deny tool approval"),
     "motion-tool-result": ("Complete", "Complete tool output"),
     "motion-upvote-button": ("Upvote", "Toggle vote"),
@@ -354,12 +354,20 @@ def prepare(component, strict):
                 elif component == "motion-swipeable-list":
                     shell("input", "swipe", x,y,max(10,x-260),y,450)
                 elif component == "motion-sortable-stack":
-                    shell("input", "swipe", x,y,x,min(SCREEN[1]-40,y+200),1100)
+                    # Gesture detector requires a stationary long press before
+                    # moving past touch slop; a slow swipe is not equivalent.
+                    target=min(SCREEN[1]-40,y+200)
+                    commands=[f"input motionevent DOWN {x} {y}","sleep 0.8"]
+                    for step in range(1,9):
+                        pos=round(y+(target-y)*step/8)
+                        commands.extend([f"input motionevent MOVE {x} {pos}","sleep 0.06"])
+                    commands.append(f"input motionevent UP {x} {target}")
+                    shell("; ".join(commands),timeout=10)
                 elif component == "scroll-shadow":
                     shell("input", "swipe", x,y+100,x,y-110,500)
                 else:
                     shell("input", "swipe", x,y,max(x1+5,x2-12),y,550)
-            return action, description, None, True
+            return action, description, "reordered" if component=="motion-sortable-stack" else None, True
         return lambda: None, AUTONOMOUS.get(component, "Static native view"), None, False
     except (subprocess.SubprocessError, ET.ParseError, ValueError, RuntimeError) as exc:
         if strict or not route_ok:
@@ -452,7 +460,12 @@ def capture(component, output, strict, sampled=False):
             root = hierarchy()
             if strict:
                 (output / "diagnostics" / f"{component}-after.xml").write_text(ET.tostring(root, encoding="unicode"))
-            outcome = checked_present(root) if expected == "checked" else text_present(root, expected)
+            if expected=="reordered":
+                first=bounds(find(root,"First"))
+                second=bounds(find(root,"Second"))
+                outcome=first[1]>second[1]
+            else:
+                outcome = checked_present(root) if expected == "checked" else text_present(root, expected)
             if not outcome:
                 raise RuntimeError(f"Expected state {expected!r} not observed for {component}")
             description += f"; verified {'checked state' if expected == 'checked' else expected}"
@@ -488,13 +501,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--catalog", type=Path, default=Path("catalog/components.json"))
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--mode", choices=["pilot", "shard"], required=True)
+    parser.add_argument("--mode", choices=["pilot", "shard", "repair"], required=True)
+    parser.add_argument("--repair", nargs="+", default=[])
     parser.add_argument("--shards", type=int, default=4)
     parser.add_argument("--shard", type=int, default=0)
     args = parser.parse_args()
     ids = [x["id"] for x in json.loads(args.catalog.read_text())["components"]]
     assert len(ids) == len(set(ids)) == 106
-    selected = list(PILOT) if args.mode == "pilot" else [
+    selected = list(PILOT) if args.mode == "pilot" else args.repair if args.mode == "repair" else [
         x for n, x in enumerate([i for i in ids if i not in PILOT]) if n % args.shards == args.shard]
     assert all(i in ids for i in selected)
     args.output.mkdir(parents=True, exist_ok=True)
@@ -515,8 +529,8 @@ def main():
             failures=[]
             for attempt in range(1,4):
                 try:
-                    entry = capture(component, args.output, args.mode == "pilot",
-                                    sampled=(attempt>1 or component in ("button","motion-add-to-cart")))
+                    entry = capture(component, args.output, args.mode in ("pilot","repair"),
+                                    sampled=(attempt>1 or component in ("button","motion-add-to-cart","motion-sortable-stack","motion-todo-list")))
                     break
                 except Exception as exc:
                     failures.append(repr(exc))
