@@ -223,11 +223,11 @@ def main():
                                    "-only-testing:SpanCatalogUITests/SpanCatalogUITests/testMotionParityV2Recording",
                                    "-resultBundlePath", str(scratch / "motion.xcresult"), "CODE_SIGNING_ALLOWED=NO"],
                                   stdout=log, stderr=subprocess.STDOUT)
-        deadline = time.monotonic() + 180
+        deadline = time.monotonic() + 600  # Cold XCTest runner launch on a shared simulator may exceed 3 minutes.
         try:
             while tester.poll() is None:
                 if time.monotonic() > deadline:
-                    raise RuntimeError("No new token-specific XCTest marker in 180 seconds")
+                    raise RuntimeError("No token-specific XCTest marker before the permitted initial launch or per-gesture deadline")
                 if runner_docs is None or ready is None or not ready.exists():
                     try:
                         runner_docs = Path(output("xcrun", "simctl", "get_app_container",
