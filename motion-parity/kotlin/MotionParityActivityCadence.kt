@@ -23,6 +23,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -66,7 +68,7 @@ class MotionParityActivity : ComponentActivity(){
             SpanAccordionGroup(
                 entries=listOf(
                     SpanAccordionEntry("one","Motion probe",titleContent={FixtureText("Motion probe",it)},accessibilityLabel="motion accordion"){
-                        Box(Modifier.fillMaxWidth().height(96.dp).background(Color(0xFFD600A6)))
+                        Box(Modifier.fillMaxWidth().height(96.dp).background(Color(0xFFD600A6)).semantics{contentDescription="motion content visible"})
                     },
                     SpanAccordionEntry("two","Follower",leading={Box(Modifier.size(24.dp,12.dp).background(Color(0xFF00A050)))},
                         leadingSpacing=24.dp,titleContent={FixtureText("Follower",it)},accessibilityLabel="motion follower"){
