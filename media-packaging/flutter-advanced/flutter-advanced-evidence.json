@@ -1,0 +1,297 @@
+{
+  "artifactId": 17937715935,
+  "artifactSha256": "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98",
+  "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+  "sourceRun": "52011293833",
+  "rows": [
+    {
+      "id": "autocomplete",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "autocomplete.png",
+        "sha256": "2d64e1b398c845c88f76d77fca72cbbcb9f6f5ee50ec641f4d100151fa0f2956"
+      }
+    },
+    {
+      "id": "combo-box",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "combo-box.png",
+        "sha256": "0389c494dca99130328240dd9c69826d64b820aa1720895dd5cbed1a62a1969a"
+      }
+    },
+    {
+      "id": "morph-tabs",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "morph-tabs.png",
+        "sha256": "3906032b20b2f41e23e99dd7b5971267a6278ba58ad61ac1f3f61117ce0a56e3"
+      }
+    },
+    {
+      "id": "number-stepper",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "number-stepper.png",
+        "sha256": "c74b8f483beffcc49b6bee8baab98345209d76606b6d49297cf836a1f663e02a"
+      }
+    },
+    {
+      "id": "progress-bar",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "progress-bar.png",
+        "sha256": "947b167073d51670ae429ff13a2205ceefd91e568424e2ead9506eda9b759fb3"
+      }
+    },
+    {
+      "id": "progress-circle",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "progress-circle.png",
+        "sha256": "1a05c061eba2cf8844960e5323c49f1002fab771910baa5fb273c65dae671b2d"
+      }
+    },
+    {
+      "id": "date-picker",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "date-picker.png",
+        "sha256": "f629277815c90ed1a006eb0620ea2dcdca4d8ed54d4c3725b741a7688765d4a1"
+      }
+    },
+    {
+      "id": "flip-card",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "flip-card.png",
+        "sha256": "4152f1a09f3b059c5d1ac6aaa23357f2b39ddc2f2397bf1f23b92bb38e5d3f5f"
+      }
+    },
+    {
+      "id": "timeline",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "timeline.png",
+        "sha256": "003183d22242539bd783303a292c2c1de81bdf1da8c281df4c531f6126d92f9f"
+      }
+    },
+    {
+      "id": "model-selector",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "model-selector.png",
+        "sha256": "fb31b275a9e5e8df69a0d03f36696cd1c10ce11d35addebc5c0a882024bfb060"
+      }
+    },
+    {
+      "id": "chat-attachment",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "chat-attachment.png",
+        "sha256": "a9a23d7233b8f6a8dd79295e17a4c0690ea6e7c2020cb04cc571aaf5e96e0ef2"
+      },
+      "picker": {
+        "file": "chat-attachment-after.png",
+        "sha256": "8807835b2cd8b5c344c72dc2672493f2325288ebb354918719399587e1d06f9f"
+      }
+    },
+    {
+      "id": "motion-parallax-carousel",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "motion-parallax-carousel.png",
+        "sha256": "db5a1bfea3ea538aadcf803e345dce44864321de183e7fac239d0592d1f929db"
+      },
+      "interaction": {
+        "video": "motion-parallax-carousel.mp4",
+        "sha256": "8c059a3a650ec804bf2c444ccad974d167de5bff02d8dc77d14b8aa5d098017a",
+        "gesture": "swipe",
+        "touchPx": [
+          810,
+          614,
+          216,
+          614
+        ],
+        "target": "Highland",
+        "result": "Card 2",
+        "widthPx": 540,
+        "heightPx": 1200,
+        "after": {
+          "file": "motion-parallax-carousel-after.png",
+          "sha256": "9d0d6f6cb7278401cfc63a19d8cca88b4094f10fcae2159cabc734d8b3497c30"
+        }
+      }
+    },
+    {
+      "id": "motion-stack-carousel",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "motion-stack-carousel.png",
+        "sha256": "c6969537c465ac813b6af331fb0f15f58a30d3043165c3c13a1d91128a47e29c"
+      },
+      "interaction": {
+        "video": "motion-stack-carousel.mp4",
+        "sha256": "e7c6d69e1614406de70f51da774df8886bad6b6569ba592af1dacfb8bea2d2fd",
+        "gesture": "swipe",
+        "touchPx": [
+          810,
+          645,
+          216,
+          645
+        ],
+        "target": "Highland",
+        "result": "Card 2",
+        "widthPx": 540,
+        "heightPx": 1200,
+        "after": {
+          "file": "motion-stack-carousel-after.png",
+          "sha256": "e6271aed983727a9185e500cf02d3cceeb6c78d82c7c0d25b52f0bfb90fcb9b3"
+        }
+      }
+    },
+    {
+      "id": "motion-swipe-actions",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "motion-swipe-actions.png",
+        "sha256": "81719a19df79d0191d381afff1d22ad8433e58be95c997461ec2fd0017b9d094"
+      },
+      "interaction": {
+        "video": "motion-swipe-actions.mp4",
+        "sha256": "eb2ebd94a1b10270d09985fe2c883e4542f7eea2306dcfb7ff2bf1a407751694",
+        "gesture": "swipe",
+        "touchPx": [
+          810,
+          425,
+          216,
+          425
+        ],
+        "target": "Design review",
+        "result": "Archive",
+        "widthPx": 540,
+        "heightPx": 1200,
+        "after": {
+          "file": "motion-swipe-actions-after.png",
+          "sha256": "6fea685d9c50c961275f9929632661b80bb3786a2f896d590beb7119c0176273"
+        }
+      },
+      "action": {
+        "file": "motion-swipe-actions-archive.png",
+        "sha256": "9e922b0f1365f7f5565c64442465c545550dbcf204ba8b0754279fd195d45db1"
+      },
+      "actualHiddenActionSemanticsBeforeAndAfter": true
+    },
+    {
+      "id": "motion-draggable-card",
+      "sourceCommit": "c7d34cb5b29e38c8c4950bab05ed789392211970",
+      "sourceRun": "52011293833",
+      "device": "Physical size: 1080x2400",
+      "screenshot": {
+        "file": "motion-draggable-card.png",
+        "sha256": "3c8f2ee5d0bd6b08b4a2e3aac72877aec4d66426f764e2124fa89a568387e254"
+      },
+      "interaction": {
+        "video": "motion-draggable-card.mp4",
+        "sha256": "967665c152662dcf35e5cf14419c7ce98daedd4c06ed69eaa3d7935399137557",
+        "gesture": "swipe",
+        "touchPx": [
+          254,
+          564,
+          896,
+          564
+        ],
+        "target": "Drag me",
+        "result": "Right dock",
+        "widthPx": 540,
+        "heightPx": 1200,
+        "after": {
+          "file": "motion-draggable-card-after.png",
+          "sha256": "d90110f7ffc6c922457a0d4db0c9fb1028a1c037c9802e55c98a3f6989177ee2"
+        }
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "motion-parallax-carousel",
+      "bytes": 138039,
+      "codec": "h264",
+      "width": 540,
+      "height": 1200,
+      "durationMs": 2427,
+      "frameCount": 18,
+      "lastPtsMs": 2388,
+      "sampleEndMs": 2427,
+      "distinctFrames": 18,
+      "sha256": "8c059a3a650ec804bf2c444ccad974d167de5bff02d8dc77d14b8aa5d098017a"
+    },
+    {
+      "id": "motion-stack-carousel",
+      "bytes": 86910,
+      "codec": "h264",
+      "width": 540,
+      "height": 1200,
+      "durationMs": 2325,
+      "frameCount": 12,
+      "lastPtsMs": 2304,
+      "sampleEndMs": 2325,
+      "distinctFrames": 12,
+      "sha256": "e7c6d69e1614406de70f51da774df8886bad6b6569ba592af1dacfb8bea2d2fd"
+    },
+    {
+      "id": "motion-swipe-actions",
+      "bytes": 27068,
+      "codec": "h264",
+      "width": 540,
+      "height": 1200,
+      "durationMs": 1734,
+      "frameCount": 11,
+      "lastPtsMs": 1684,
+      "sampleEndMs": 1734,
+      "distinctFrames": 10,
+      "sha256": "eb2ebd94a1b10270d09985fe2c883e4542f7eea2306dcfb7ff2bf1a407751694"
+    },
+    {
+      "id": "motion-draggable-card",
+      "bytes": 70192,
+      "codec": "h264",
+      "width": 540,
+      "height": 1200,
+      "durationMs": 1923,
+      "frameCount": 14,
+      "lastPtsMs": 1860,
+      "sampleEndMs": 1923,
+      "distinctFrames": 14,
+      "sha256": "967665c152662dcf35e5cf14419c7ce98daedd4c06ed69eaa3d7935399137557"
+    }
+  ]
+}

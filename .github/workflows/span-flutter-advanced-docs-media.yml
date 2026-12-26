@@ -1,0 +1,32 @@
+name: Package approved original Flutter native Advanced capture evidence
+on:
+  push:
+    branches: ['codex/span-flutter-advanced-docs-media']
+    paths: ['.github/workflows/span-flutter-advanced-docs-media.yml','media-packaging/flutter-advanced/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download only exact green source evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52011293833 --jq .head_sha)" = "c7d34cb5b29e38c8c4950bab05ed789392211970"
+          test "$(gh api repos/rsmp15/span/actions/runs/52011293833 --jq .conclusion)" = "success"
+          gh api repos/rsmp15/span/actions/artifacts/17937715935/zip > /tmp/flutter-advanced-original.zip
+          echo "cf21e68f3cd7caeb0118c9bb4f9a8cd52cb437103933a6ab48d7c7af3e7b1c98  /tmp/flutter-advanced-original.zip" | sha256sum -c
+      - name: Verify actual decoded media and canonically package unchanged original bytes
+        run: |
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          python3 media-packaging/flutter-advanced/pack.py media-packaging/flutter-advanced /tmp/flutter-advanced-original.zip /tmp/span-flutter-advanced-media
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: span-flutter-advanced-canonical-media
+          path: /tmp/span-flutter-advanced-media/
+          if-no-files-found: error
+          retention-days: 30
