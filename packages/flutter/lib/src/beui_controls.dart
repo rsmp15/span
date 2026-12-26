@@ -140,7 +140,7 @@ class _SpanBeUiRadioGroupState extends State<SpanBeUiRadioGroup> with TickerProv
       child:FocusableActionDetector(enabled:enabled,
         shortcuts:const {SingleActivator(LogicalKeyboardKey.enter):ActivateIntent(),SingleActivator(LogicalKeyboardKey.space):ActivateIntent()},
         actions:{ActivateIntent:CallbackAction<ActivateIntent>(onInvoke:(_){_choose(item);return null;})},
-        child:ExcludeSemantics(child:Opacity(opacity:item.disabled?.6:1,child:child))));
+        child:ExcludeSemantics(child:Opacity(opacity:item.disabled ? .6 : 1,child:child))));
   }
   @override Widget build(BuildContext context){
     _queueMeasure();
@@ -223,7 +223,7 @@ class _SpanBeUiSwitchState extends State<SpanBeUiSwitch> with TickerProviderStat
         shortcuts:const {SingleActivator(LogicalKeyboardKey.enter):ActivateIntent(),SingleActivator(LogicalKeyboardKey.space):ActivateIntent()},
         actions:{ActivateIntent:CallbackAction<ActivateIntent>(onInvoke:(_){_toggle();return null;})},
         child:GestureDetector(excludeFromSemantics:true,behavior:HitTestBehavior.opaque,onTapDown:(_)=>_down(),onTapUp:(_)=>_up(),onTapCancel:_up,onTap:_toggle,
-          child:Opacity(opacity:widget.disabled?.6:1,child:ConstrainedBox(constraints:const BoxConstraints(minHeight:48),
+          child:Opacity(opacity:widget.disabled ? .6 : 1,child:ConstrainedBox(constraints:const BoxConstraints(minHeight:48),
             child:Row(mainAxisSize:MainAxisSize.min,children:[control,
               if(widget.label!=null)...[const SizedBox(width:12),Flexible(child:ExcludeSemantics(child:Text(widget.label!,style:TextStyle(fontSize:14,color:_fg(context)))))]]))))));
   }
@@ -312,7 +312,7 @@ class _SpanBeUiRangeSliderState extends State<SpanBeUiRangeSlider> with TickerPr
                   ()=>TapGestureRecognizer(),(r){r.gestureSettings=const DeviceGestureSettings(touchSlop:10);
                     r.onTapUp=(e){_move(e.localPosition.dx,width);_complete();};r.onTapCancel=()=>_grab(false);}),
               }:const <Type,GestureRecognizerFactory>{},
-              child:Center(child:Opacity(opacity:widget.disabled?.5:1,child:AnimatedBuilder(animation:Listenable.merge([_position,_stretch]),builder:(context,_)=>CustomPaint(
+              child:Center(child:Opacity(opacity:widget.disabled ? .5 : 1,child:AnimatedBuilder(animation:Listenable.merge([_position,_stretch]),builder:(context,_)=>CustomPaint(
                 key:const ValueKey('beui-range-track'),size:Size(width,40),painter:_RangePaint(_position.position,_stretch.position,ticks,_surface(context),_fg(context)))))),
             )));
         })));
@@ -448,7 +448,7 @@ class _SpanBeUiTabsState extends State<SpanBeUiTabs> with TickerProviderStateMix
     final enabled=!tab.disabled&&widget.onChanged!=null,selected=widget.value==tab.value;
     final start=math.max(0.0,_x.position-tabX);
     final end=math.min(width,_x.position+_width.position-tabX);
-    final shadow=tab.disabled?.5:1.0;
+    final shadow=tab.disabled ? .5 : 1.0;
     final inner=Stack(fit:StackFit.expand,children:[
       Center(child:_label(tab,style,_underline&&selected?_fg(context):_muted(context),reveal)),
       if(!_underline&&_indicator&&end>start)IgnorePointer(child:ExcludeSemantics(child:ClipRect(
