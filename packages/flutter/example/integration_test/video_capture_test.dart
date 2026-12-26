@@ -121,7 +121,7 @@ void main() {
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
   for (final id in pilotIds) {
     testWidgets('native recording: $id', (tester) async {
-      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
       await tester.pumpWidget(NativeVideoStage(key: ValueKey(id), component: id));
       await pause(tester, 750);
       expect(find.byKey(ValueKey('page/$id')), findsOneWidget);
