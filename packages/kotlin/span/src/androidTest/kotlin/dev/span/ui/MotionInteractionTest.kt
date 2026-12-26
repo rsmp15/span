@@ -18,7 +18,7 @@ class MotionInteractionTest {
         compose.setContent{MotionTheme(disableAnimation=true){var q by remember{mutableIntStateOf(0)};var checked by remember{mutableStateOf(false)};Column{MotionAddToCart(q,{q=it});MotionCheckbox(checked,{checked=it},"Terms");Text("Quantity $q")}}}
         compose.onNodeWithText("Add to cart").performClick()
         compose.onNodeWithText("Quantity 1").assertExists()
-        compose.onNodeWithText("+").performClick()
+        compose.onNodeWithContentDescription("Add one").performClick()
         compose.onNodeWithText("Quantity 2").assertExists()
         compose.onNodeWithText("Terms").performClick()
         compose.onNode(SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role,androidx.compose.ui.semantics.Role.Checkbox)).assertIsOn()
