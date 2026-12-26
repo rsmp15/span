@@ -1,0 +1,64 @@
+name: Persist exact verified native video and static still gallery assets
+on:
+  push:
+    branches: ['codex/span-persist-native-356-swift-glass']
+    paths: ['.github/workflows/span-persist-native-swift-glass-assets.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  persist:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download exact verified site and preserve only source-bound media assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52026330241 --jq .head_sha)" = "1722f03c21b88582481b0f205fb77d24b8a4b82e"
+          test "$(gh api repos/rsmp15/span/actions/runs/52026330241 --jq .conclusion)" = "success"
+          gh api repos/rsmp15/span/actions/artifacts/17943106343/zip > /tmp/span-verified-site.zip
+          echo "4a5014fb79468f248d193142b5695f2abe0adc6271ef0c38b550157f416d1b9b  /tmp/span-verified-site.zip" | sha256sum -c
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re,zipfile
+          public=pathlib.Path("packages/docs-web/public");videos=public/"native-videos";stills=public/"native-stills"
+          with zipfile.ZipFile("/tmp/span-verified-site.zip") as z:
+              raw=z.read("native-videos/manifest.json");manifest=json.loads(raw)
+              assert manifest["schemaVersion"]==1 and len(manifest["videos"])==356
+              assert {f:sum(v["framework"]==f for v in manifest["videos"]) for f in ("flutter","kotlin","swiftui")}=={"flutter":117,"kotlin":133,"swiftui":106}
+              for v in manifest["videos"]:
+                  assert v["thumbnail"]["sourceSha256"]==v["sha256"] and v["webm"]["sourceSha256"]==v["sha256"]
+                  assets=[v,v["thumbnail"]["poster"],v["webm"]]
+                  if v["thumbnail"].get("animation"):assets.append(v["thumbnail"]["animation"])
+                  for a in assets:
+                      p=a["file"];assert re.fullmatch(r"(flutter|kotlin|swiftui)/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.(?:poster|animated))?\.(mp4|webp|webm)",p)
+                      data=z.read("native-videos/"+p);assert len(data)==a["bytes"] and hashlib.sha256(data).hexdigest()==a["sha256"]
+                      target=videos/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+              (videos/"manifest.json").write_bytes(raw)
+              raw=z.read("native-stills/manifest.json");manifest=json.loads(raw)
+              assert manifest["schemaVersion"]==1 and len(manifest["stills"])==54
+              for s in manifest["stills"]:
+                  assert s["thumbnail"]["sourceSha256"]==s["sha256"]
+                  for a in [s,s["thumbnail"]]:
+                      p=a["file"];assert re.fullmatch(r"(flutter|kotlin|swiftui)/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.thumb)?\.(png|webp)",p)
+                      data=z.read("native-stills/"+p);assert len(data)==a["bytes"] and hashlib.sha256(data).hexdigest()==a["sha256"]
+                      target=stills/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+              (stills/"manifest.json").write_bytes(raw)
+              pathlib.Path("packages/docs-web/src/native-stills.json").write_bytes(raw)
+              stats=z.read("native-stills/thumbnail-stats.json");value=json.loads(stats)
+              assert value["stillCount"]==54 and value["optimizedCount"]==54
+              assert value["originalBytes"]==sum(s["bytes"] for s in manifest["stills"]) and value["galleryBytes"]==sum(s["thumbnail"]["bytes"] for s in manifest["stills"])
+              (stills/"thumbnail-stats.json").write_bytes(stats)
+          PY
+      - name: Verify exact persistent native media, original still and derived static WebP checksums
+        run: |
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          node packages/docs-web/scripts/verify-native-videos.mjs
+          node packages/docs-web/scripts/verify-native-stills.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f packages/docs-web/public/native-videos packages/docs-web/public/native-stills packages/docs-web/src/native-stills.json
+          git commit -m "Persist exact 356 native videos and 54 actual still-derived gallery WebPs from successful source build 52026330241"
+          git push origin HEAD:refs/heads/codex/span-native-assets-356-swift-glass
+          git rev-parse HEAD
