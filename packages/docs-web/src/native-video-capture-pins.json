@@ -3,5 +3,10 @@
     "captureCommit": "d739baf048f2eb7dfae88138ce74a5438a05846c",
     "implementationCommit": "e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc",
     "sourceRun": "https://github.com/rsmp15/span/actions/runs/51981380816"
+  },
+  "flutter": {
+    "captureCommit": "6ce1ee97953d967008cbdc5b9ba14d713d2be54e",
+    "implementationCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/51980943848"
   }
 }

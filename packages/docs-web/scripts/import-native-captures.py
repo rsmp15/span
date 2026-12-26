@@ -41,6 +41,7 @@ for source in sources:
                 recording=entry.get("recording",{})
                 data={key:entry[key] for key in ("componentId","framework","file","sourceCommit","sourceRun","device","interaction","durationMs","width","height","bytes","sha256")}
                 data["device"]["platform"]=data["device"]["platform"].lower()
+                data["interaction"]=source.get("interactionOverrides",{}).get(cid,data["interaction"])
                 for key in ("capturedAt","theme"):
                     if key in entry:data[key]=entry[key]
                 data["implementationCommit"]=source["implementationCommit"]

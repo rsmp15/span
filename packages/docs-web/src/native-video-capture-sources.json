@@ -16,5 +16,26 @@
       "motion-bouncy-accordion",
       "motion-add-to-cart"
     ]
+  },
+  {
+    "framework": "flutter",
+    "artifactId": 17924474564,
+    "artifactSha256": "45ec201a2fdf5281ff909164017946ae7e6dee606205d80747a9047da15b74a7",
+    "captureCommit": "6ce1ee97953d967008cbdc5b9ba14d713d2be54e",
+    "implementationCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/51980943848",
+    "componentIds": [
+      "accordion",
+      "button",
+      "checkbox",
+      "motion-add-to-cart",
+      "motion-bouncy-accordion",
+      "motion-checkbox",
+      "select",
+      "switch"
+    ],
+    "interactionOverrides": {
+      "button": "Native button variants shown; automation verified button presses and count increment, but the count is outside the recorded viewport."
+    }
   }
 ]
