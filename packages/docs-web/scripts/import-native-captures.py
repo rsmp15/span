@@ -11,9 +11,7 @@ def digest(data):
 for source in sources:
     framework=source["framework"]
     assert framework in ("flutter","swiftui","kotlin")
-    assert pins[framework]["captureCommit"]==source["captureCommit"]
-    assert pins[framework]["implementationCommit"]==source["implementationCommit"]
-    assert pins[framework]["sourceRun"]==source["sourceRun"]
+    assert any(pin["captureCommit"]==source["captureCommit"] and pin["implementationCommit"]==source["implementationCommit"] and pin["sourceRun"]==source["sourceRun"] for pin in pins[framework])
     persisted=[e for e in manifest['videos'] if e['framework']==framework and e['componentId'] in source['componentIds']]
     if len(persisted)==len(source['componentIds']):
         for entry in persisted:
@@ -31,6 +29,8 @@ for source in sources:
         with zipfile.ZipFile(archive) as z:
             captured=json.loads(z.read("manifest.json"))
             actual=[entry for entry in captured["videos"] if entry["framework"]==framework]
+            if source.get("selectedOnly",False):
+                actual=[entry for entry in actual if entry["componentId"] in source["componentIds"]]
             assert set(e["componentId"] for e in actual)==set(source["componentIds"])
             assert len(actual)==len(source["componentIds"])
             for entry in actual:

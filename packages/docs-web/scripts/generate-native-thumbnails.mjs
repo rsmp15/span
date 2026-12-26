@@ -15,7 +15,7 @@ try{
  for(const entry of manifest.videos){
   if(entry.thumbnail)continue;
   const input=fileURLToPath(new URL(entry.file,root));
-  let output=null;
+  let output=null,posterOnly=null;
   for(const [maxW,maxH,fps,q] of [[320,560,8,68],[280,500,7,58],[240,420,6,49],[200,360,5,40]]){
     const filter="scale="+maxW+":"+maxH+":force_original_aspect_ratio=decrease:force_divisible_by=2";
     const animation=join(temp,"animation.webp"),poster=join(temp,"poster.webp"),gif=join(temp,"comparison.gif");
@@ -25,17 +25,21 @@ try{
     ff(["-i",input,"-vf",filter,"-frames:v","1","-c:v","libwebp","-quality","72",poster]);
     ff(["-i",input,"-t",String(seconds),"-vf","fps="+fps+","+filter,"-an",gif]);
     const [ab,pb,gb]=await Promise.all([readFile(animation),readFile(poster),readFile(gif)]);
-    if(ab.length>400000||pb.length>120000)continue;
-    let a,p;try{a=verifyThumbnail(ab,true);p=verifyThumbnail(pb,false);}catch{continue;}
-    if(a.durationMs<250||a.durationMs>10000)continue;
+    if(pb.length>120000)continue;
     const metadata=(asset,suffix,info)=>({file:stem+suffix+".webp",width:info.width,height:info.height,bytes:asset.length,sha256:createHash("sha256").update(asset).digest("hex")});
+    let a,p;try{p=verifyThumbnail(pb,false);}catch{continue;}
+    if(!posterOnly)posterOnly={thumbnail:{poster:metadata(pb,".poster",p),sourceSha256:entry.sha256},pb};
+    if(ab.length>400000)continue;
+    try{a=verifyThumbnail(ab,true);}catch{continue;}
+    if(a.durationMs<250||a.durationMs>10000)continue;
     output={thumbnail:{poster:metadata(pb,".poster",p),animation:metadata(ab,".animated",a),durationMs:a.durationMs,sourceSha256:entry.sha256},pb,ab};
     console.log(stem+": MP4 "+entry.bytes+" B; animated WebP "+ab.length+" B; poster "+pb.length+" B; GIF benchmark "+gb.length+" B");
     break;
   }
-  if(!output){console.log(entry.file+": thumbnail could not meet size budget; no animation published.");continue;}
+  if(!output&&posterOnly){output=posterOnly;console.log(entry.file+": still native poster only; no qualifying actual animation.");}
+  if(!output){console.log(entry.file+": thumbnail could not meet size budget.");continue;}
   await writeFile(new URL(output.thumbnail.poster.file,root),output.pb);
-  await writeFile(new URL(output.thumbnail.animation.file,root),output.ab);
+  if(output.thumbnail.animation)await writeFile(new URL(output.thumbnail.animation.file,root),output.ab);
   entry.thumbnail=output.thumbnail;
  }
  await writeFile(new URL("manifest.json.next",root),JSON.stringify(manifest,null,2)+"\n");

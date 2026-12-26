@@ -39,7 +39,7 @@ export function ComponentTile({item,entry}: {item: CatalogItem;entry?:NativeVide
   },[]);
   const thumbnail=entry?.thumbnail;
   const useNative=Boolean(entry&&thumbnail&&!failed);
-  const animate=useNative&&visible&&!reduced&&!animationFailed&&(hovered||focused);
+  const animate=useNative&&Boolean(thumbnail?.animation)&&visible&&!reduced&&!animationFailed&&(hovered||focused);
   const media=animate?thumbnail?.animation:thumbnail?.poster;
   const link=item.href+(entry&&entry.framework!=="flutter"?"&framework="+entry.framework:"");
   const title = (

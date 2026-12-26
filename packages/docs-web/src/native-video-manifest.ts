@@ -4,7 +4,7 @@ export type NativeFramework = "flutter" | "swiftui" | "kotlin";
 export type NativeVideoDevice = {platform:"android"|"ios";name:string;osVersion:string;simulator:boolean};
 export type ThumbnailAsset = {file:string; width:number; height:number; bytes:number; sha256:string};
 export type NativeWebM = ThumbnailAsset & {codec:"vp9"; durationMs:number;sourceSha256:string;ssim:number;purpose:"smaller"|"compatibility"};
-export type NativeThumbnail = {poster:ThumbnailAsset; animation:ThumbnailAsset; durationMs:number; sourceSha256:string};
+export type NativeThumbnail = {poster:ThumbnailAsset; animation?:ThumbnailAsset; durationMs?:number; sourceSha256:string};
 export type NativeVideoEntry = {
   componentId:string; framework:NativeFramework; file:string;
   sourceCommit:string; sourceRun:string; implementationCommit?:string; captureNote?:string; device:NativeVideoDevice;
@@ -24,9 +24,9 @@ export function isVerifiedVideo(value:unknown,componentIds:Set<string>): value i
   const entry=value as NativeVideoEntry;
   if(!["flutter","swiftui","kotlin"].includes(entry.framework)||!componentIds.has(entry.componentId))return false;
   if(entry.file!==entry.framework+"/"+entry.componentId+".mp4")return false;
-  const capture=(capturePins as Partial<Record<NativeFramework,{captureCommit:string;implementationCommit:string;sourceRun:string}>>)[entry.framework];
+  const captures=(capturePins as Partial<Record<NativeFramework,{captureCommit:string;implementationCommit:string;sourceRun:string}[]>>)[entry.framework]??[];
   const base=verifiedPins[entry.framework];
-  const approved=entry.sourceCommit===base||Boolean(capture&&entry.sourceCommit===capture.captureCommit&&entry.implementationCommit===base&&capture.implementationCommit===base&&entry.sourceRun===capture.sourceRun);
+  const approved=entry.sourceCommit===base||captures.some(capture=>entry.sourceCommit===capture.captureCommit&&entry.implementationCommit===base&&capture.implementationCommit===base&&entry.sourceRun===capture.sourceRun);
   if(!approved||!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/[0-9]+$/.test(entry.sourceRun))return false;
   if(entry.implementationCommit!==undefined&&entry.implementationCommit!==base)return false;
   if(entry.captureNote!==undefined&&!isText(entry.captureNote,4,300))return false;
@@ -43,7 +43,9 @@ export function isVerifiedVideo(value:unknown,componentIds:Set<string>): value i
   if(entry.thumbnail!==undefined){
     const t=entry.thumbnail;
     const valid=(a:ThumbnailAsset,suffix:string,limit:number)=>a&&a.file===entry.framework+"/"+entry.componentId+suffix+".webp"&&intIn(a.width,64,320)&&intIn(a.height,64,560)&&intIn(a.bytes,100,limit)&&/^[a-f0-9]{64}$/.test(a.sha256);
-    if(!t||t.sourceSha256!==entry.sha256||!valid(t.poster,".poster",120000)||!valid(t.animation,".animated",400000)||!intIn(t.durationMs,250,10000)||t.poster.width!==t.animation.width||t.poster.height!==t.animation.height)return false;
+    if(!t||t.sourceSha256!==entry.sha256||!valid(t.poster,".poster",120000))return false;
+    if(t.animation!==undefined&&(!valid(t.animation,".animated",400000)||!intIn(t.durationMs,250,10000)||t.poster.width!==t.animation.width||t.poster.height!==t.animation.height))return false;
+    if(t.animation===undefined&&t.durationMs!==undefined)return false;
   }
   return true;
 }

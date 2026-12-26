@@ -130,8 +130,6 @@
             "additionalProperties": false,
             "required": [
               "poster",
-              "animation",
-              "durationMs",
               "sourceSha256"
             ],
             "properties": {

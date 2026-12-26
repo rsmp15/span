@@ -26,7 +26,7 @@ try{
  // No overview MP4 requests and no initial animated media. Test actual assets only.
  await expect(page.locator('video')).toHaveCount(0);
  await expect(page.locator('[data-native-thumbnail="animated"]')).toHaveCount(0);
- const availableThumb=nativeManifest.videos.find(v=>v.thumbnail);
+ const availableThumb=nativeManifest.videos.find(v=>v.thumbnail?.animation);
  if(availableThumb){
    await page.locator('#native-thumbnail-framework').selectOption(availableThumb.framework);
    await page.locator('input[aria-label="Search components"]').fill(availableThumb.componentId.replaceAll('-',' '));

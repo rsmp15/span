@@ -23,8 +23,8 @@ for(const entry of manifest.videos){
   assert.equal(file,canonical);
   assert.ok(!seen.has(canonical), "Duplicate recording");
   seen.add(canonical);
-  const base=pins[framework],capture=capturePins[framework];
-  assert.ok(sourceCommit===base||(capture&&sourceCommit===capture.captureCommit&&entry.implementationCommit===base&&capture.implementationCommit===base&&sourceRun===capture.sourceRun),"Recording is not from the verified native implementation or approved unchanged capture revision");
+  const base=pins[framework],captures=capturePins[framework]??[];
+  assert.ok(sourceCommit===base||captures.some(capture=>sourceCommit===capture.captureCommit&&entry.implementationCommit===base&&capture.implementationCommit===base&&sourceRun===capture.sourceRun),"Recording is not from the verified native implementation or approved unchanged capture revision");
   if(entry.implementationCommit!==undefined)assert.equal(entry.implementationCommit,base);
   if(entry.captureNote!==undefined)assert.ok(validText(entry.captureNote,4,300));
   assert.match(sourceRun,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/[0-9]+$/);
@@ -69,7 +69,9 @@ for(const entry of manifest.videos){
   if(entry.thumbnail){
     const t=entry.thumbnail;
     assert.equal(t.sourceSha256,sha256,"Thumbnail source hash does not match recording");
-    for(const [kind,asset,limit] of [["poster",t.poster,120000],["animated",t.animation,400000]]){
+    const assets=[["poster",t.poster,120000]];
+    if(t.animation)assets.push(["animated",t.animation,400000]);else assert.equal(t.durationMs,undefined);
+    for(const [kind,asset,limit] of assets){
       const expected=framework+"/"+componentId+"."+kind+".webp";
       assert.equal(asset.file,expected);
       assert.ok(!seenThumbnails.has(expected));
@@ -84,8 +86,7 @@ for(const entry of manifest.videos){
       assert.ok(intIn(asset.width,64,320)&&intIn(asset.height,64,560));
       if(kind==="animated")assert.ok(intIn(t.durationMs,250,10000)&&Math.abs(t.durationMs-decoded.durationMs)<=1);
     }
-    assert.equal(t.poster.width,t.animation.width);
-    assert.equal(t.poster.height,t.animation.height);
+    if(t.animation){assert.equal(t.poster.width,t.animation.width);assert.equal(t.poster.height,t.animation.height);}
   }
   console.log("Verified real native recording:",framework,componentId,device.name,sourceCommit);
 }
