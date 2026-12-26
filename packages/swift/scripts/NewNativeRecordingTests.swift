@@ -54,7 +54,7 @@ extension SpanCatalogUITests {
         let root = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         func rect(_ value: CGRect) -> [String: Double] {
-            ["x": value.minX, "y": value.minY, "width": value.width, "height": value.height]
+            ["x": Double(value.minX), "y": Double(value.minY), "width": Double(value.width), "height": Double(value.height)]
         }
         func publish(_ name: String, _ payload: [String: Any]) throws {
             try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
