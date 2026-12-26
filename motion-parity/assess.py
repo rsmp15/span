@@ -53,6 +53,36 @@ def logical_markers(rows,meta,roi):
                           ("logicalMarkerCenterY",None if row["centerY"] is None else (y+row["centerY"]*h)*sy)):
             row[key]=value
 
+def cadence_evidence(meta,pts,frames,regions,side):
+    if not meta.get("captureCadenceMarker"):return None
+    b=meta.get("cadenceWitnessBoundsPx") or meta.get("cadenceWitnessNominalBoundsPx")
+    if not b or len(b)!=4:return {"status":"WITNESS_BOUNDS_UNAVAILABLE"}
+    x1,y1,x2,y2=map(int,b)
+    h,w=frames[0].shape[:2]
+    if not (0<=x1<x2<=w and 0<=y1<y2<=h):return {"status":"WITNESS_BOUNDS_INVALID"}
+    for name,cfg in regions.items():
+        x,y,rw,rh=cfg[side]
+        if x1<(x+rw)*w and x2>x*w and y1<(y+rh)*h and y2>y*h:
+            raise ValueError(f"Cadence witness overlaps measured ROI {name}")
+    rows=[]
+    for i,(t,frame) in enumerate(zip(pts,frames)):
+        q=frame[y1:y2,x1:x2]
+        hh,ww=q.shape[:2]
+        values=[]
+        for yy,xx in ((0,0),(0,1),(1,0),(1,1)):
+            cell=q[round((yy*.5+.12)*hh):round((yy*.5+.38)*hh),round((xx*.5+.12)*ww):round((xx*.5+.38)*ww)]
+            values.append(float(cell.mean()/255) if cell.size else .5)
+        confident=all(v<.25 or v>.75 for v in values)
+        phase=sum((1<<bit) for bit,v in enumerate(values) if v<.25) if confident else None
+        rows.append({"frame":i,"tMs":float(t*1000),"phase":phase,"cellLuminance":values})
+    valid=[x for x in rows if x["phase"] is not None]
+    steps=[(b["phase"]-a["phase"])%16 for a,b in zip(valid,valid[1:])]
+    return {"status":"OBSERVED_WITNESS_PHASES" if len(set(x["phase"] for x in valid))>1 else "WITNESS_NOT_RELIABLY_OBSERVED",
+            "rows":rows,"validSamples":len(valid),"distinctPhases":len(set(x["phase"] for x in valid)),
+            "singleTickTransitions":steps.count(1),"repeatPhaseTransitions":steps.count(0),
+            "multiTickModuloTransitions":sum(x>1 for x in steps),
+            "note":"Modulo16 witness can expose skipped cycles only as lower bounds; repeating phase does not prove identical refresh. External capture load may affect cadence. Excluded from every component feature."}
+
 def timeline(features):
     starts={k:onset(rows) for k,rows in features.items()}
     seen=[s for s in starts.values() if s is not None]
@@ -151,6 +181,8 @@ def main():
             "limits":"A coded stream cannot establish every display refresh or exact gesture latency. No time rescaling or interpolated frames.",
             "features":{}, "calibrationNotes":config.get("calibrationNotes"),
             "referenceOnlyRegions":config.get("referenceOnlyRegions",[]),"candidateOnlyRegions":config.get("candidateOnlyRegions",[])}
+    if rm.get("fixture")=="motion-reference-v1-cadence" and not (rm.get("captureCadenceMarker") and cm.get("captureCadenceMarker")):
+        report["metadataMismatch"].append("captureCadenceMarker")
     if rm.get("fixture") in ("motion-reference-v2","beui-motion-reference-v1"):
         for key in ("assertedBefore","assertedAfter"):
             if key not in rm or key not in cm or rm[key]!=cm[key]:
@@ -162,6 +194,8 @@ def main():
             ge={k:abs(rg[k]-cg[k]) for k in rg}
             report["gestureGeometryLogical"]["absDifference"]=ge
             report["gestureGeometryLogical"]["within4PointSizeTolerance"]=all(ge[k]<=GEOMETRY_TOLERANCE for k in ("width","height"))
+        report["referenceCadenceWitness"]=cadence_evidence(rm,rt,rf,config["features"],"reference")
+        report["candidateCadenceWitness"]=cadence_evidence(cm,ct,cf,config["features"],"candidate")
         rr=process(rt,rf,config["features"],"reference");cr=process(ct,cf,config["features"],"candidate")
         del rf,cf
         for k,config_feature in config["features"].items():
