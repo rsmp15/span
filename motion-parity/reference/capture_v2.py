@@ -47,21 +47,25 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
     b=bounds(before_xml,label);x,y=center(b); x2,y2=x,y
     density_info=adb('shell','wm','density');density=float(re.findall(r'density:\s*(\d+)',density_info)[-1])/160
     size=adb('shell','wm','size');width_px=int(re.findall(r'(\d+)x\d+',size)[-1])
-    track=None
+    track=None;visual_track=None
     if gesture=='drag':
-        # The pinned component uses effective track width = layout width minus
-        # knob width. Prefer an actual track accessibility bound; if native
-        # accessibility exposes only the thumb, use the explicit fixture's
-        # 20dp horizontal layout padding and record that geometry basis.
-        n=find_node(before_xml,'motion slider track')
-        if n is not None:
-            track=bounds(before_xml,'motion slider track')
-            track_width=track[2]-track[0]
-            geometry_basis='observed native slider track bounds'
+        # Native accessibility may inflate thumb/track rectangles to preserve
+        # touch usability. The real component computes travel from the 28dp
+        # visual knob, not that expanded hitbox. Both actual fixture Button and
+        # Slider fill the same width, so use observed sibling bounds.
+        if find_node(before_xml,'motion slider track') is not None:track=bounds(before_xml,'motion slider track')
+        button=bounds(before_xml,'motion button')
+        left,right=button[0],button[2]
+        visual_track=[left,round(y-10*density),right,round(y+10*density)]
+        effective=(right-left)-28*density
+        if effective<=0:raise RuntimeError('Invalid actual fixture visual slider track')
+        current=float(before_state.rsplit(' ',1)[-1]);destination=75 if extra=='right' else 25
+        if b[2]-b[0]>56*density:
+            x=round(left+14*density+current/100*effective)
+            geometry_basis='semantic thumb not isolated; center inferred from actual value and observed same-width sibling'
         else:
-            track_width=width_px-40*density
-            geometry_basis='explicit fixture full-width track, 20dp horizontal padding; thumb bounds observed'
-        x2=round(x+(track_width-(b[2]-b[0]))*(.5 if extra=='right' else -.5))
+            geometry_basis='observed native thumb center and same-width sibling; exact pinned 28dp knob, not enlarged touch bounds'
+        x2=round(left+14*density+destination/100*effective)
     else:geometry_basis='observed target bounds'
     before=ROOT/(name+'-before.png');after=ROOT/(name+'-after.png')
     (ROOT/(name+'-before.xml')).write_text(before_xml);screen(before)
@@ -90,7 +94,7 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
           'gestureDurationMs':duration,'sourceRun':os.environ['GITHUB_RUN_ID'],
           'gestureDispatchSecondsAfterHostRecordStart':dispatch,'gestureBoundsPx':b,
           'gestureStartPx':[x,y],'gestureEndPx':[x2,y2],'geometryBasis':geometry_basis,
-          'sliderTrackBoundsPx':track,'relatedBoundsBeforePx':support_bounds(before_xml),
+          'sliderTrackBoundsPx':track,'sliderVisualTrackBoundsPx':visual_track,'relatedBoundsBeforePx':support_bounds(before_xml),
           'relatedBoundsAfterPx':support_bounds(after_xml),'widthPx':stream['width'],'heightPx':stream['height'],
           'avgFrameRate':stream['avg_frame_rate'],'rFrameRate':stream['r_frame_rate'],
           'sourceCommit':source_commit,'fixture':fixture,
