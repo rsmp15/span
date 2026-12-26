@@ -176,6 +176,13 @@ final class SpanCatalogUITests: XCTestCase {
         "motion-voice-orb": "Pause"
     ]
 
+    private func waitCapturePhase(_ phase: String, in app: XCUIApplication, timeout:Double = 30) {
+        let status = app.descendants(matching:.any).matching(identifier:"span-capture-status").firstMatch
+        XCTAssertTrue(status.waitForExistence(timeout:5), app.debugDescription)
+        let expectation = XCTNSPredicateExpectation(predicate:NSPredicate(format:"value == %@",phase), object:status)
+        XCTAssertEqual(XCTWaiter.wait(for:[expectation], timeout:timeout), .completed, "Recorder phase \(phase): \(app.debugDescription)")
+    }
+
     private func capture(_ id: String, _ app: XCUIApplication) {
         app.terminate()
         app.launchArguments = ["--span-capture", id]
@@ -185,9 +192,10 @@ final class SpanCatalogUITests: XCTestCase {
         XCTAssertTrue(arm.waitForExistence(timeout: 5), id)
         arm.tap()
         XCTAssertFalse(arm.exists, "Recording control must be hidden")
-        // The app writes its ready marker after 350ms. The host polls that
-        // marker every 100ms and records the simulator, not XCTest screenshots.
-        Thread.sleep(forTimeInterval: 1.25)
+        // The host writes start only after simctl reports Recording started.
+        // No UI action occurs until that explicit acknowledgment reaches us.
+        waitCapturePhase("running", in:app)
+        Thread.sleep(forTimeInterval:0.6)
         switch id {
         case "button":
             let button = app.buttons["sm"]
@@ -240,9 +248,10 @@ final class SpanCatalogUITests: XCTestCase {
                 }
             }
         }
+        // Host finished means recordVideo has exited and the file is closed.
+        // Only now can XCTest terminate or launch the next component.
+        waitCapturePhase("finished", in:app, timeout:45)
         print("SPAN_CAPTURE_DONE|\(id)")
-        // Do not terminate the app while the host capture is still running.
-        Thread.sleep(forTimeInterval: 6.5)
     }
 
     func testRecordPilot() throws {
