@@ -274,20 +274,20 @@ jobs:
           disable-animations: false
           script: |
             adb install -r capture-apk/catalog-debug.apk
-            python3 packages/kotlin/tools/gesture-showcase-video/record.py --ids motion-sortable-stack --output sortable-showcase
+            python3 packages/kotlin/tools/gesture-showcase-video/record.py --ids motion-sortable-stack motion-card --output sortable-showcase
             adb shell am force-stop dev.span.catalog
             adb shell wm size 1080x2400
             adb shell wm density 420
-            SPAN_GESTURE_ONLY=motion-sortable-stack SPAN_REFERENCE_OUT=sortable-reference python3 packages/kotlin/tools/beui-gesture-reference/capture_beui_gestures.py
+            SPAN_GESTURE_ONLY=motion-sortable-stack,motion-card SPAN_REFERENCE_OUT=sortable-reference python3 packages/kotlin/tools/beui-gesture-reference/capture_beui_gestures.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: kotlin-sortable-showcase-video
+          name: kotlin-card-sort-showcase-videos
           path: sortable-showcase/
           if-no-files-found: warn
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: kotlin-sortable-reference-evidence
+          name: kotlin-card-sort-reference-evidence
           path: sortable-reference/
           if-no-files-found: warn

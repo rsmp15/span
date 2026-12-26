@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
@@ -88,14 +89,21 @@ import androidx.compose.ui.unit.Dp
     val c=MotionTheme.colors;val no=MotionTheme.disableAnimation;val interaction=remember{MutableInteractionSource()};val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if(pressed&&!no).985f else 1f,if(no)snap()else MotionPhysics.press(),label="surface press")
     val ring by animateFloatAsState(if(selected)1f else 0f,if(no)snap()else tween(200,easing=MotionPhysics.easeOut),label="surface selected")
-    val touch by animateFloatAsState(if(pressed&&no).06f else 0f,tween(if(no)0 else 150),label="surface press tint")
-    val shape=RoundedCornerShape(16.dp);val pad=if(compact)16.dp else 24.dp
-    Box(modifier.fillMaxWidth().scale(scale).clip(shape).background(if(muted)c.surface else c.background)
-        .border(1.dp,if(muted)Color.Transparent else c.border,shape)
+    val shape=RoundedCornerShape(16.dp);val pad=(if(compact)16.dp else 24.dp)+1.dp
+    Box(modifier.fillMaxWidth().scale(scale).alpha(if(pressed&&no).85f else 1f)
         .then(if(onClick==null)Modifier else if(role==Role.Checkbox)Modifier.toggleable(value=selected,interactionSource=interaction,indication=null,role=role,onValueChange={onClick()})else Modifier.clickable(interactionSource=interaction,indication=null,role=role,onClick=onClick))
-        .semantics{if(accessibilityLabel!=null)contentDescription=accessibilityLabel;stateDescription=if(selected)"Selected"else"Not selected";this.selected=selected}){
-        Column(Modifier.fillMaxWidth().padding(pad),verticalArrangement=Arrangement.spacedBy(if(compact)16.dp else 24.dp),content=content)
-        Box(Modifier.matchParentSize().background(c.foreground.copy(alpha=touch)).border(2.dp,c.primary.copy(alpha=ring),shape))
+        .semantics{if(accessibilityLabel!=null)contentDescription=accessibilityLabel;stateDescription=if(selected)"Selected"else"Not selected";this.selected=selected}
+        .drawWithContent{
+            drawContent()
+            // Pinned beUI Card ring is 2dp, one point over the border and one
+            // point outside it; draw a centered stroke with outer radius17dp.
+            // The root itself is not clipped; only its inner surface is.
+            if(ring>.001f)drawRoundRect(c.primary.copy(alpha=ring.coerceIn(0f,1f)),
+                topLeft=Offset.Zero,size=size,cornerRadius=CornerRadius(16.dp.toPx()),style=Stroke(2.dp.toPx()))
+        }){
+        Column(Modifier.fillMaxWidth().clip(shape).background(if(muted)c.surface else c.background)
+            .border(1.dp,if(muted)Color.Transparent else c.border,shape).padding(pad),
+            verticalArrangement=Arrangement.spacedBy(if(compact)16.dp else 24.dp),content=content)
     }
 }
 
