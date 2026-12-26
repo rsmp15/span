@@ -25,3 +25,20 @@ fallback recording proves pixel-identical Apple Liquid Glass optics.
 Flutter >=3.47.0 / Dart 3.13.0. Package source and exact release license notices
 are retained as separate files. Dependency resolutions also include upstream
 Cupertino and Material Flutter SDK support packages via FluidGlass.
+
+## Theme, accessibility, and renderer tiers
+
+Use the enclosing stock Flutter Material brightness by default, or supply an
+explicit `LiquidGlassColors` to `SpanGlassStage(colors: ...)`. Pass the same
+explicit `quality` to `showSpanGlassSheet` when a modal must retain the
+user's reduced-effects choice. The reference gallery also honors high contrast
+and exposes its actual quality tier, rather than relabeling a fallback as optics.
+The search field has an explicit semantic label and a real SDK text editor/IME.
+
+Native evidence is renderer-specific: the original exact Android source
+7325d052d5aacc8fddd6694e2569d80f95f0abf5 produced all twelve plain-mode
+state transitions (native recordings for seven and actual before/after native
+still interactions for five). The latter explicit FlutterActivity Impeller
+opt-out run 52015358923 is not an optical result. Actual optical evidence and
+platform support are tracked separately, with no claim of Apple API or
+frame-identical cross-framework behavior.

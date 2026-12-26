@@ -53,13 +53,10 @@ import kotlin.math.*
     }
 }
 @Composable fun MotionCard(title:String,description:String,modifier:Modifier=Modifier,selected:Boolean=false,onClick:(()->Unit)?=null,content:@Composable ColumnScope.()->Unit={}){
-    val c=MotionTheme.colors;val no=MotionTheme.disableAnimation
-    val interaction=remember{MutableInteractionSource()};val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(if(pressed&&!no).985f else 1f,if(no)snap()else MotionPhysics.press(),label="card press")
-    val outline by animateColorAsState(if(selected)c.primary else c.borderStrong.copy(alpha=.45f),if(no)snap()else tween(200,easing=MotionPhysics.easeOut),label="card outline")
-    MotionPanel(Modifier.scale(scale).then(modifier).then(if(onClick!=null)Modifier.clickable(interactionSource=interaction,indication=null,role=Role.Button,onClick=onClick)else Modifier)
-        .semantics{stateDescription=if(selected)"Selected"else"Not selected"}.border(if(selected)2.dp else 1.dp,outline,RoundedCornerShape(16.dp))){
-        MotionText(title,size=18);MotionText(description,color=c.muted);content()
+    MotionCardSurface(modifier,selected,onClick,role=Role.Button){
+        Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+            MotionText(title,size=16);MotionText(description,color=MotionTheme.colors.muted);content()
+        }
     }
 }
 /** Duration-targeted underdamped easing approximation for the beUI duration spring.
@@ -155,166 +152,21 @@ data class MotionAccordionEntry(val id:String,val title:String,val enabled:Boole
     Dialog(onDismissRequest=onDismiss){MotionPanel{Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp)).pointerInput(index){detectTransformGestures{_,pan,z,_->zoom=(zoom*z).coerceIn(1f,4f);panX+=pan.x;panY+=pan.y}}){Box(Modifier.fillMaxSize().graphicsLayer{scaleX=zoom;scaleY=zoom;translationX=panX;translationY=panY}){images[index]()}}
         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){MotionButton("Previous",{index=(index-1).coerceAtLeast(0);zoom=1f;panX=0f;panY=0f},enabled=index>0);MotionText("${index+1}/${images.size}");MotionButton("Next",{index=(index+1).coerceAtMost(images.lastIndex);zoom=1f;panX=0f;panY=0f},enabled=index<images.lastIndex)};MotionButton("Close",onDismiss)}}
 }
+// Convenient legacy string adapters. Rich slots and typed actions are in MotionGestureControls.kt.
 @Composable fun MotionSwipeDeck(cards:List<String>,onSwipe:(String,Boolean)->Unit,modifier:Modifier=Modifier){
-    val c=MotionTheme.colors;val no=MotionTheme.disableAnimation;val density=LocalDensity.current
-    val top=cards.firstOrNull();val scope=rememberCoroutineScope();val callback by rememberUpdatedState(onSwipe)
-    var dx by remember(top){mutableFloatStateOf(0f)};var dy by remember(top){mutableFloatStateOf(0f)}
-    var grip by remember(top){mutableFloatStateOf(1f)};var opacity by remember(top){mutableFloatStateOf(1f)}
-    var busy by remember(top){mutableStateOf(false)}
-    val tracker=remember(top){VelocityTracker()}
-    val threshold=with(density){110.dp.toPx()};val fling=with(density){600.dp.toPx()};val minimumDrift=with(density){30.dp.toPx()}
-    val verticalCap=with(density){90.dp.toPx()};val pxPerDp=density.density
-    BoxWithConstraints(modifier.fillMaxWidth()){
-        val cardWidth=minOf(maxWidth*.86f,280.dp);val cardHeight=cardWidth*4f/3f
-        val widthPx=with(density){cardWidth.toPx()}
-        Box(Modifier.fillMaxWidth().height(cardHeight+24.dp),contentAlignment=Alignment.TopCenter){
-            cards.take(3).asReversed().forEachIndexed{i,item->key(item){
-                val index=cards.take(3).lastIndex-i;val front=index==0
-                val shape=RoundedCornerShape(16.dp)
-                Box(Modifier.size(cardWidth,cardHeight).offset(y=(index*12).dp).graphicsLayer{
-                    transformOrigin=TransformOrigin(.5f,0f)
-                    if(front){
-                        translationX=dx;translationY=dy
-                        rotationZ=(dx/pxPerDp*.07f).coerceIn(-20f,20f)*grip
-                        alpha=opacity
-                    }else{scaleX=1f-index*.05f;scaleY=1f-index*.05f}
-                }.clip(shape).background(c.surface).border(1.dp,c.borderStrong,shape)
-                    .then(if(front)Modifier.pointerInput(top,widthPx,no){
-                        detectHorizontalDragGestures(onDragStart={at->
-                            if(!busy){tracker.resetTracking();grip=if(at.y<size.height/2)1f else -1f}
-                        },onDragCancel={if(!busy)scope.launch{val startX=dx;val startY=dy;animate(0f,1f,animationSpec=if(no)snap()else MotionPhysics.physical(320f,16f,.8f)){p,_->dx=startX*(1f-p);dy=startY*(1f-p)}}},
-                            onDragEnd={
-                                if(!busy){
-                                    val vx=tracker.calculateVelocity().x
-                                    val dismiss=abs(dx)>threshold||(abs(vx)>fling&&abs(dx)>minimumDrift&&sign(vx)==sign(dx))
-                                    val right=if(abs(dx)>minimumDrift)dx>0 else vx>0
-                                    val fromX=dx;val fromY=dy
-                                    busy=true
-                                    scope.launch{
-                                        if(dismiss){
-                                            val target=(if(right)1f else -1f)*widthPx*1.8f
-                                            if(no){dx=target;opacity=0f}else{
-                                                val fade=launch{delay(140);animate(1f,0f,animationSpec=tween(160,easing=MotionPhysics.easeOut)){p,_->opacity=p}}
-                                                animate(fromX,target,initialVelocity=vx,animationSpec=MotionPhysics.physical(180f,30f,.6f)){p,_->dx=p}
-                                                fade.join()
-                                            }
-                                            callback(item,right)
-                                        }else animate(0f,1f,animationSpec=if(no)snap()else MotionPhysics.physical(320f,16f,.8f)){p,_->dx=fromX*(1f-p);dy=fromY*(1f-p)}
-                                        dx=0f;dy=0f;opacity=1f;busy=false
-                                    }
-                                }
-                            }){change,amount->
-                            if(!busy){dx+=amount;dy=(dy+(change.position.y-change.previousPosition.y)*.45f).coerceIn(-verticalCap,verticalCap);tracker.addPosition(change.uptimeMillis,change.position);change.consume()}
-                        }
-                    }else Modifier),contentAlignment=Alignment.Center){
-                    Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
-                        MotionText(item,size=22);if(front)MotionText("Swipe left or right",color=c.muted,size=12)
-                    }
-                }
-            }}
+    MotionSwipeDeckItems(cards.map{MotionDeckItem(it,it)},{item,right->onSwipe(item.label,right)},modifier,controls=false,callerRemovesSwiped=true){
+        Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
+            MotionText(it.label,size=22);MotionText("Swipe left or right",color=MotionTheme.colors.muted,size=12)
         }
     }
 }
 @Composable fun MotionSwipeableList(items:List<String>,onRemove:(String)->Unit,modifier:Modifier=Modifier,onAction:((String)->Unit)?=null){
-    val c=MotionTheme.colors;val no=MotionTheme.disableAnimation;val density=LocalDensity.current
-    val scope=rememberCoroutineScope();val removeCallback by rememberUpdatedState(onRemove);val actionCallback by rememberUpdatedState(onAction)
-    val actionWidth=with(density){84.dp.toPx()};val fullExtra=with(density){64.dp.toPx()};val fast=with(density){600.dp.toPx()};val reverse=with(density){300.dp.toPx()};val minDrift=with(density){14.dp.toPx()}
-    Column(modifier.animateContentSize(if(no)snap()else tween(260,easing=MotionPhysics.easeOut)),verticalArrangement=Arrangement.spacedBy(6.dp)){
-        items.forEach{item->key(item){
-            var dx by remember{mutableFloatStateOf(0f)};var open by remember{mutableIntStateOf(0)}
-            var busy by remember{mutableStateOf(false)}
-            var from by remember{mutableFloatStateOf(0f)}
-            var rowWidth by remember{mutableFloatStateOf(0f)}
-            val tracker=remember{VelocityTracker()};val shape=RoundedCornerShape(10.dp)
-            fun animateOffset(target:Float,velocity:Float=0f,commit:(()->Unit)?=null){
-                if(busy)return
-                busy=true
-                scope.launch{
-                    animate(dx,target,initialVelocity=velocity*.6f,animationSpec=if(no)snap()else if(commit!=null)tween(220,easing=MotionPhysics.easeOut)else MotionPhysics.physical(420f,38f,.9f)){p,_->dx=p}
-                    commit?.invoke();if(commit!=null)dx=0f
-                    busy=false
-                }
-            }
-            Box(Modifier.fillMaxWidth().height(54.dp).clip(shape).background(if(dx>0)c.primary else c.destructive)){
-                if(dx>=0f&&actionCallback!=null){
-                    Box(Modifier.align(Alignment.CenterStart).width(84.dp).fillMaxHeight().then(if(open>0)Modifier.clickable(role=Role.Button){open=0;animateOffset(0f,commit={actionCallback?.invoke(item)})}else Modifier.clearAndSetSemantics{}),contentAlignment=Alignment.Center){MotionText("Action",color=Color.White)}
-                }else{
-                    Box(Modifier.align(Alignment.CenterEnd).width(84.dp).fillMaxHeight().then(if(open<0)Modifier.clickable(role=Role.Button){open=0;animateOffset(-rowWidth,commit={removeCallback(item)})}else Modifier.clearAndSetSemantics{}),contentAlignment=Alignment.Center){MotionText("Delete",color=Color.White)}
-                }
-                Row(Modifier.fillMaxSize().graphicsLayer{translationX=dx}.clip(shape).background(c.surface).border(1.dp,c.border,shape)
-                    .pointerInput(item,no){
-                        detectHorizontalDragGestures(onDragStart={if(!busy){from=dx;rowWidth=size.width.toFloat();tracker.resetTracking()}},
-                            onDragCancel={animateOffset(open*actionWidth)},onDragEnd={
-                                if(!busy){
-                                    val velocity=tracker.calculateVelocity().x
-                                    val delta=dx-from
-                                    val commitAt=max(actionWidth+fullExtra,rowWidth*.55f)
-                                    val direction=if(dx<0f)-1 else 1
-                                    if(abs(dx)>=commitAt&&(direction<0||actionCallback!=null)){
-                                        open=0;animateOffset(direction*rowWidth,velocity){if(direction<0)removeCallback(item)else actionCallback?.invoke(item)}
-                                    }else{
-                                        val newOpen=if(open==0){
-                                            if((abs(dx)>=actionWidth*.4f||(abs(velocity)>fast&&abs(delta)>minDrift))&&(direction<0||actionCallback!=null))direction else 0
-                                        }else if(abs(dx)<actionWidth*.6f||(abs(velocity)>reverse&&sign(velocity)!=open.toFloat()))0 else open
-                                        open=newOpen;animateOffset(open*actionWidth,velocity)
-                                    }
-                                }
-                            }){change,amount->
-                            if(!busy){dx=(dx+amount).coerceIn(-size.width.toFloat(),if(actionCallback!=null)size.width.toFloat() else 0f);tracker.addPosition(change.uptimeMillis,change.position);change.consume()}
-                        }
-                    }.padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically){
-                    MotionText(item,Modifier.weight(1f));MotionText("‹ Swipe",color=c.muted,size=11)
-                }
-            }
-        }}
-    }
+    MotionSwipeActionList(items.map{item->MotionSwipeRow(item,item,leftActions=if(onAction!=null)listOf(MotionSwipeAction("action","Action"))else emptyList(),
+        rightActions=listOf(MotionSwipeAction("delete","Delete",MotionSwipeTone.Danger)))},{item,action,_->if(action.id=="delete")onRemove(item.id)else onAction?.invoke(item.id)},
+        modifier,actionWidth=84.dp,gap=6.dp,compact=true)
 }
-@Composable fun MotionSortableStack(items:List<String>,onReorder:(List<String>)->Unit,modifier:Modifier=Modifier){
-    val c=MotionTheme.colors;val no=MotionTheme.disableAnimation;val density=LocalDensity.current
-    val callback by rememberUpdatedState(onReorder)
-    var working by remember{mutableStateOf(items)}
-    var dragging by remember{mutableStateOf<String?>(null)}
-    var startTop by remember{mutableFloatStateOf(0f)};var dragY by remember{mutableFloatStateOf(0f)}
-    val step=with(density){55.dp.toPx()};val rubber=with(density){24.dp.toPx()}
-    LaunchedEffect(items){if(dragging==null)working=items}
-    val base=LocalViewConfiguration.current
-    val shortHold=remember(base){object:ViewConfiguration by base{override val longPressTimeoutMillis:Long=220L}}
-    fun begin(item:String){
-        if(dragging!=null)return
-        val index=working.indexOf(item);if(index<0)return
-        dragging=item;startTop=index*step;dragY=0f
-    }
-    fun move(item:String,amount:Float){
-        if(dragging!=item)return
-        dragY=(dragY+amount).coerceIn(-startTop-rubber,(working.lastIndex*step)-startTop+rubber)
-        val target=((startTop+dragY)/step).roundToInt().coerceIn(working.indices)
-        val from=working.indexOf(item)
-        if(from>=0&&target!=from)working=working.toMutableList().also{it.add(target,it.removeAt(from))}
-    }
-    fun finish(item:String,commit:Boolean){
-        if(dragging!=item)return
-        if(commit)callback(working)else working=items
-        dragging=null;dragY=0f
-    }
-    CompositionLocalProvider(LocalViewConfiguration provides shortHold){
-        Box(modifier.fillMaxWidth().height(if(working.isEmpty())0.dp else (working.size*55-5).dp)){
-            working.forEachIndexed{i,item->key(item){
-                val active=dragging==item
-                val animatedY by animateDpAsState((i*55).dp,if(no)snap()else tween(220,easing=MotionPhysics.easeOut),label="sortable slot")
-                val lift by animateFloatAsState(if(active&&!no)1.03f else 1f,if(no)snap()else MotionPhysics.press(),label="sortable lift")
-                Row(Modifier.fillMaxWidth().height(50.dp).zIndex(if(active)2f else 0f)
-                    .offset{IntOffset(0,if(active)(startTop+dragY).roundToInt()else animatedY.toPx().roundToInt())}
-                    .scale(lift).shadow(if(active)6.dp else 0.dp,RoundedCornerShape(10.dp)).clip(RoundedCornerShape(10.dp)).background(c.surface).border(1.dp,c.borderStrong.copy(alpha=.4f),RoundedCornerShape(10.dp))
-                    .pointerInput(item,step){
-                        detectDragGesturesAfterLongPress(onDragStart={begin(item)},onDragEnd={finish(item,true)},onDragCancel={finish(item,false)}){change,amount->move(item,amount.y);change.consume()}
-                    }.padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically){
-                    MotionText(item,Modifier.weight(1f))
-                    Box(Modifier.width(38.dp).fillMaxHeight().semantics{contentDescription="Reorder $item"}
-                        .pointerInput(item,step){detectVerticalDragGestures(onDragStart={begin(item)},onDragEnd={finish(item,true)},onDragCancel={finish(item,false)}){change,amount->move(item,amount);change.consume()}},contentAlignment=Alignment.Center){MotionText("☰")}
-                }
-            }}
-        }
-    }
+@Composable fun MotionSortableStack(items:List<String>,onReorder:(List<String>)->Unit,modifier:Modifier=Modifier,showUndo:Boolean=false){
+    MotionSortableStackItems(items.map{MotionSortItem(it,it)},{onReorder(it.map{entry->entry.label})},modifier,showUndo=showUndo)
 }
 @Composable fun MotionWheelPicker(options:List<String>,selected:String,onChange:(String)->Unit,modifier:Modifier=Modifier,visibleCount:Int=7,itemHeight:Int=36){
     val c=MotionTheme.colors;val center=options.indexOf(selected).coerceAtLeast(0);var accumulated by remember{mutableFloatStateOf(0f)}

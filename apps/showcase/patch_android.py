@@ -11,19 +11,33 @@ pom=ET.parse(poms[0]).getroot()
 ns={"m":"http://maven.apache.org/POM/4.0.0"}
 coord=":".join(pom.find("m:"+key,ns).text for key in ("groupId","artifactId","version"))
 print("Actual Flutter module coordinate:",coord)
-# Determine the Kotlin version already selected by RN's own Gradle catalog.
+# Determine the baseline Kotlin/AGP versions from RN's exact Gradle catalog.
 candidates=[host/"example/node_modules/@react-native/gradle-plugin/gradle/libs.versions.toml",host/"node_modules/@react-native/gradle-plugin/gradle/libs.versions.toml"]
-kotlin=None
+kotlin=None;agp=None
 for file in candidates:
     if file.is_file():
-        m=re.search(r'(?m)^kotlin\s*=\s*"([^"]+)"',file.read_text())
-        if m:kotlin=m.group(1);break
-if not kotlin:raise RuntimeError("Cannot find RN Gradle Kotlin version; don't guess.")
-print("React Native Kotlin version:",kotlin)
+        catalog=file.read_text()
+        m=re.search(r'(?m)^kotlin\s*=\s*"([^"]+)"',catalog)
+        android_version=re.search(r'(?m)^agp\s*=\s*"([^"]+)"',catalog)
+        if m and android_version:kotlin=m.group(1);agp=android_version.group(1);break
+if not kotlin or not agp:raise RuntimeError("Cannot find exact RN Gradle Kotlin/AGP baseline; do not guess.")
+# Exact failed host 0161073: file_selector_android AAR carries Kotlin 2.4.0 metadata.
+# Expo generated root supports android.kotlinVersion override. JetBrains KGP
+# 2.4.20 supports Gradle 7.6.3–9.7.0 and AGP 8.5.2–9.3.1. Use matching
+# Compose compiler, do not skip metadata checks or alter the real plugin AAR.
+assert (kotlin,agp)==("2.2.0","9.2.1"),("Unexpected RN toolchain",kotlin,agp)
+wrapper=(android/"gradle/wrapper/gradle-wrapper.properties").read_text()
+assert "gradle-9.4.1-" in wrapper,"Unexpected host Gradle wrapper"
+host_kotlin="2.4.20"
+props=android/"gradle.properties";property_text=props.read_text()
+property_text=re.sub(r"(?m)^android\.kotlinVersion=.*\n?","",property_text)
+props.write_text(property_text.rstrip()+"\n\n# Embedded Flutter plugin metadata compatibility; standard Expo override.\nandroid.kotlinVersion="+host_kotlin+"\n")
+print("React Native baseline Kotlin",kotlin,"AGP",agp,"host override",host_kotlin)
+# Maven repository points to actual Flutter output; Compose follows host KGP.
 root=android/"build.gradle";text=root.read_text()
-if "buildscript" not in text:raise RuntimeError("Expected Expo root Gradle buildscript")
-# Buildscript plugin matches RN Kotlin version. Maven repository points to actual Flutter output.
-text=re.sub(r"dependencies\s*\{",lambda m:m.group(0)+f'\n        classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:{kotlin}")',text,count=1)
+if "buildscript" not in text or "findProperty('android.kotlinVersion')" not in text:raise RuntimeError("Expected Expo generated Kotlin override hook")
+# The selected Compose compiler precisely matches the host override.
+text=re.sub(r"dependencies\s*\{",lambda m:m.group(0)+f'\n        classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:{host_kotlin}")',text,count=1)
 text+="\nallprojects { repositories { maven { url = uri('"+str(aar)+"') }; maven { url = uri('https://storage.googleapis.com/download.flutter.io') } } }\n"
 root.write_text(text)
 build=app/"build.gradle";text=build.read_text()

@@ -1,4 +1,6 @@
+import 'dart:ui' show SemanticsFlag;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show debugDumpSemanticsTree, DebugSemanticsDumpOrder;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:span/span.dart';
 import 'package:span_example/glass_demo.dart';
@@ -71,7 +73,10 @@ Future<void> verifyGlassInteractions(WidgetTester tester,{Future<void> Function(
   await tester.pump();
 
   await open('segmented-control');
-  await activate(find.text('Saved').first);
+  final segmented=find.byType(SpanGlassSegmentedControl);
+  final segmentRect=tester.getRect(segmented);
+  await tester.tapAt(Offset(segmentRect.left+segmentRect.width*.84,segmentRect.center.dy));
+  await tester.pump(const Duration(milliseconds:600));
   status('Saved');
   await onAfter?.call('segmented-control');
 
@@ -103,16 +108,34 @@ Future<void> verifyGlassInteractions(WidgetTester tester,{Future<void> Function(
 }
 
 void main() {
+  testWidgets('glass search has an explicit accessible field label', (tester) async {
+    final handle=tester.ensureSemantics();
+    try {
+      await tester.pumpWidget(const GalleryApp(initialComponent:'glass-search-bar'));
+      await tester.pump(const Duration(milliseconds:400));
+      final editable=tester.getSemantics(find.byType(TextField)).getSemanticsData();
+      if(editable.label!='Find photos'){debugDumpSemanticsTree(DebugSemanticsDumpOrder.traversalOrder);}
+      expect(editable.label,'Find photos');
+      expect(editable.hasFlag(SemanticsFlag.isTextField),isTrue);
+    } finally {handle.dispose();}
+  });
   testWidgets('explicit plain quality follows the actual modal route', (tester) async {
+    tester.view.devicePixelRatio=2.625;tester.view.physicalSize=const Size(1080,2400);
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(const GalleryApp(initialComponent:'glass-sheet'));
     await tester.pump(const Duration(milliseconds:400));
     await tester.tap(find.byKey(const ValueKey('glass-quality')));
     await tester.pump(const Duration(milliseconds:400));
     await tester.tap(find.text('Open sheet'));
-    await tester.pump(const Duration(milliseconds:600));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds:700));
     expect(find.ancestor(of:find.byType(SpanGlassSheet),matching:find.byType(GlassQualityScope)),findsOneWidget);
+    await tester.ensureVisible(find.text('Dark'));
     await tester.tap(find.text('Dark'));
-    await tester.pump(const Duration(milliseconds:600));
+    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(find.byType(SpanGlassSheet),findsNothing);
+    expect(find.text('Dark'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
 

@@ -197,13 +197,13 @@ def record_sampled(raw,tmp,action,seconds):
     timeline=pathlib.Path(tmp)/'frames.txt'
     with timeline.open('w') as out:
         for i,(timestamp,path) in enumerate(frames):
-            out.write(f"file '{path}'\n")
+            out.write(f"file '{path}'\noption framerate 1000\n")
             if i<len(frames)-1:
                 out.write(f"duration {frames[i+1][0]-timestamp:.6f}\n")
     # Each sampled frame gets its measured interval to the next actual frame.
     # The final decoded frame is an actual screenshot; no extrapolated tail.
     run('ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(timeline),'-an','-fps_mode','vfr',
-        '-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-video_track_timescale','1000',str(raw),timeout=120)
+        '-c:v','libx264','-bf','0','-enc_time_base','1:1000','-crf','17','-preset','fast','-pix_fmt','yuv420p','-video_track_timescale','1000',str(raw),timeout=120)
     return timing['dispatch'],dict(sampleCount=len(frames),distinctSourceFrames=distinct,
         captureElapsedMs=round((frames[-1][0]-frames[0][0])*1000),
         sampleElapsedMs=[round((t-frames[0][0])*1000,3) for t,_ in frames])
@@ -218,7 +218,7 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
     remote='/sdcard/span-expanded-'+component+'.mp4'
     shell('rm','-f',remote)
     # Multistep native flows need time for actual platform popup/IME transitions.
-    seconds=7 if kind in ('two-taps','three-taps','cart-sequence','toggle-sequence','type-select','type','swipe-tap','long-drag') else 5
+    seconds=7 if kind in ('two-taps','three-taps','cart-sequence','toggle-sequence','type-select','type','swipe-tap','long-drag','follow') else 5
     with tempfile.TemporaryDirectory() as tmp:
         raw=pathlib.Path(tmp)/'raw.mp4'
         sampling={}
@@ -242,11 +242,23 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
         if dur<2.0 or dur>seconds+.4:raise RuntimeError(f'Raw duration invalid: {dur:.3f}')
         # Keep actual hardware timestamps. Encode compatible H264 without adding or interpolating frames.
         path=dest/'kotlin'/(component+'.mp4')
-        run('ffmpeg','-y','-v','error','-i',str(raw),'-an','-vf','setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2','-fps_mode','vfr','-video_track_timescale','1000','-c:v','libx264','-crf','21','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',str(path),timeout=100)
+        run('ffmpeg','-y','-v','error','-i',str(raw),'-an','-vf','setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2','-fps_mode','vfr','-video_track_timescale','1000','-c:v','libx264','-bf','0','-enc_time_base','1:1000','-crf','21','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',str(path),timeout=100)
         info=json.loads(run('ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)))
         stream=next(x for x in info['streams'] if x['codec_type']=='video');duration=round(float(info['format']['duration'])*1000)
         assert stream['width']==720 and stream['height']==1280 and stream['codec_name']=='h264' and stream['pix_fmt']=='yuv420p'
         assert 2000<=duration<=7500,f'Duration {duration}'
+        def presentation_timestamps(media):
+            frame_info=json.loads(run('ffprobe','-v','error','-select_streams','v:0','-show_frames','-show_entries','frame=best_effort_timestamp_time','-of','json',str(media)))
+            return [float(x['best_effort_timestamp_time']) for x in frame_info['frames']]
+        raw_pts=presentation_timestamps(raw);output_pts=presentation_timestamps(path)
+        assert len(raw_pts)==len(output_pts),f'Original actual frame count changed: {len(raw_pts)} -> {len(output_pts)}'
+        max_pts_error=max(abs((a-raw_pts[0])-(b-output_pts[0])) for a,b in zip(raw_pts,output_pts))*1000
+        assert max_pts_error<=1.05,f'Original presentation PTS changed by {max_pts_error}ms'
+        if sampled:
+            sample_error=max(abs((p-raw_pts[0])*1000-s) for p,s in zip(raw_pts,sampling['sampleElapsedMs']))
+            assert len(raw_pts)==sampling['sampleCount'] and sample_error<=1.05,f'Actual sample timestamp mismatch {sample_error}ms'
+        else:sample_error=None
+        assert duration+1>=round(output_pts[-1]*1000),'Container duration shorter than actual final presentation PTS'
         hashes=run('ffmpeg','-v','error','-i',str(path),'-f','framemd5','-',timeout=50)
         unique=len({line.rsplit(',',1)[-1].strip() for line in hashes.splitlines() if line and not line.startswith('#')})
         if unique<4:raise RuntimeError("Native video lacks meaningful distinct frames")
@@ -259,7 +271,7 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
                     bytes=path.stat().st_size,sha256=sha(path),capturedAt=datetime.now(timezone.utc).isoformat(),theme='light',
                     gestureBoundsPx=b,secondaryGestureBoundsPx=second,gestureDispatchSecondsAfterHostRecordStart=dispatch,
                     recording=dict(nativeSourceDurationMs=round(dur*1000),timelineScale=1.0,normalizedDurationMs=duration,finalFrameHoldMs=0,
-                        method=('Actual Android framebuffer captures at measured real timestamps; VFR H264 encoding, no synthetic frames or tail hold' if sampled else 'Actual Android screenrecord, original VFR timestamps; H264 compatible encode only'),distinctDecodedFrames=unique,**sampling),
+                        method=('Actual Android framebuffer captures at measured real timestamps; VFR H264 encoding, no synthetic frames or tail hold' if sampled else 'Actual Android screenrecord, original VFR timestamps; H264 compatible encode only'),distinctDecodedFrames=unique,encodedBFrames=0,originalPresentationFrameCount=len(raw_pts),maxOriginalPresentationPtsErrorMs=round(max_pts_error,3),maxSampleTimestampErrorMs=round(sample_error,3) if sample_error is not None else None,**sampling),
                     assertedBefore=before,assertedAfter=actual,beforeSha256=sha(before_png),afterSha256=sha(after_png))
 
 def main():

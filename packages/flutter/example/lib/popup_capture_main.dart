@@ -51,7 +51,7 @@ class _FixtureState extends State<_Fixture>{
       const SizedBox(height:24),
       _Section('Dialog',dialog?'Open':'Closed',SpanButton(fullWidth:true,label:'Open dialog',onPressed:()async{
         setState(()=>dialog=true);
-        await SpanDialog.show<void>(context,builder:(route)=>Column(mainAxisSize:MainAxisSize.min,children:[
+        await SpanDialog.show<void>(context,semanticLabel:'motion dialog panel',builder:(route)=>Column(mainAxisSize:MainAxisSize.min,children:[
           const SizedBox(height:80,child:Center(child:Text('Dialog surface'))),
           TextButton(onPressed:()=>Navigator.of(route).pop(),child:const Text('Close dialog')),
         ]));

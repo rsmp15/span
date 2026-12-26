@@ -160,28 +160,3 @@ private val minusPaths=listOf("M5 12h14")
         if(checked&&!no)Box(Modifier.size((4*p).dp).clip(CircleShape).background(accent))
     }
 }
-@Composable fun MotionLikeButton(liked:Boolean,onChange:(Boolean)->Unit,count:Int?=null,modifier:Modifier=Modifier,enabled:Boolean=true)=MotionToggle("Like",liked,onChange,"♡","♥",modifier,count,enabled,Color(0xFFE54869))
-@Composable fun MotionBookmarkButton(saved:Boolean,onChange:(Boolean)->Unit,modifier:Modifier=Modifier,showLabel:Boolean=true)=MotionToggle("Save",saved,onChange,if(showLabel)"♧ Save" else "♧",if(showLabel)"▣ Saved" else "▣",modifier)
-@Composable fun MotionLockToggle(locked:Boolean,onChange:(Boolean)->Unit,modifier:Modifier=Modifier,showLabel:Boolean=true)=MotionToggle("Lock",locked,onChange,if(showLabel)"♙ Unlocked" else "♙",if(showLabel)"▣ Locked" else "▣",modifier)
-@Composable fun MotionMuteToggle(muted:Boolean,onChange:(Boolean)->Unit,modifier:Modifier=Modifier)=MotionToggle("Mute",muted,onChange,"◖))","◖╱",modifier)
-@Composable fun MotionUpvoteButton(voted:Boolean,onChange:(Boolean)->Unit,count:Int,modifier:Modifier=Modifier)=MotionToggle("Upvote",voted,onChange,"↑","⬆",modifier,count)
-@Composable fun MotionFollowButton(following:Boolean,onChange:(Boolean)->Unit,modifier:Modifier=Modifier){
-    val no=MotionTheme.disableAnimation;var phase by remember{mutableIntStateOf(if(following)3 else 0)}
-    LaunchedEffect(following,no){if(following&&!no){phase=1;delay(250);phase=2;delay(280)};phase=if(following)3 else 0}
-    Row(modifier.animateContentSize(if(no)snap()else MotionPhysics.layout())){
-        when(phase){1->CircularProgressIndicator(Modifier.size(40.dp),color=MotionTheme.colors.primary);2->MotionButton("✓",{},enabled=false);else->MotionButton(if(following)"Following" else "Follow",{onChange(!following)},variant=if(following)MotionVariant.Outline else MotionVariant.Primary)}
-    }
-}
-@Composable fun MotionCopyButton(onCopy:suspend ()->Unit,modifier:Modifier=Modifier,showLabel:Boolean=true,timeout:Long=1600){
-    var copied by remember{mutableStateOf(false)};var request by remember{mutableIntStateOf(0)}
-    LaunchedEffect(request){if(request>0){try{onCopy();copied=true;delay(timeout)}finally{copied=false}}}
-    MotionButton(if(copied)if(showLabel)"✓ Copied" else "✓" else if(showLabel)"▣ Copy" else "▣",{request++},modifier,MotionVariant.Outline,enabled=!copied)
-}
-@Composable fun MotionNotificationBell(count:Int,onChange:(Int)->Unit,modifier:Modifier=Modifier,max:Int=9){
-    val no=MotionTheme.disableAnimation;val angle=remember{Animatable(0f)}
-    LaunchedEffect(count){if(count>0&&!no){angle.snapTo(-22f);angle.animateTo(0f,MotionPhysics.physical(140f,9f,1f))}}
-    Box(modifier.size(48.dp).clickable(role=Role.Button){if(count>0)onChange(0)}.semantics{contentDescription=if(count>0)"Notifications, $count unread" else "Notifications"},contentAlignment=Alignment.Center){
-        MotionText("♧",Modifier.rotate(angle.value),size=28)
-        if(count>0)Box(Modifier.align(Alignment.TopEnd).clip(CircleShape).background(MotionTheme.colors.primary).padding(4.dp)){MotionText(if(count>max)"$max+" else count.toString(),color=Color.White,size=10)}
-    }
-}

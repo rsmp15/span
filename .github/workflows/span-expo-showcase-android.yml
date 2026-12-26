@@ -92,6 +92,15 @@ jobs:
           node .yarn/releases/yarn-3.6.1.cjs workspace heroui-native-example expo prebuild --platform android --no-install
       - name: Register Kotlin and Flutter native preview views
         run: python apps/showcase/patch_android.py --host "$HOST" --span "$GITHUB_WORKSPACE" --aar "$GITHUB_WORKSPACE/packages/flutter_embed/build/host/outputs/repo"
+      - name: Verify resolved Android Kotlin and Compose toolchain
+        run: |
+          set -o pipefail
+          cd "$HOST/example/android"
+          ./gradlew --no-daemon buildEnvironment :app:dependencyInsight --dependency kotlin-stdlib --configuration releaseCompileClasspath | tee "$GITHUB_WORKSPACE/showcase-output/provenance/android-toolchain.txt"
+          grep -F 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20' "$GITHUB_WORKSPACE/showcase-output/provenance/android-toolchain.txt"
+          grep -F 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.20' "$GITHUB_WORKSPACE/showcase-output/provenance/android-toolchain.txt"
+          cd "$GITHUB_WORKSPACE/showcase-output/provenance"
+          sha256sum android-toolchain.txt >> SHA256SUMS.txt
       - name: Build standalone debug-signed release APK
         run: |
           cd "$HOST/example/android"
