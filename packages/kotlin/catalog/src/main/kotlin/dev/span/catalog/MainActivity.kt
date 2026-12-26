@@ -29,26 +29,6 @@ val componentIds = listOf(
 class MainActivity : ComponentActivity(){
     override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{Catalog()}}
 }
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable fun Catalog(){
-    var current by rememberSaveable{mutableStateOf<String?>(null)}
-    var dark by rememberSaveable{mutableStateOf(false)}
-    BackHandler(current!=null){current=null}
-    SpanTheme(dark){
-        Scaffold(containerColor=SpanTheme.colors.background,topBar={
-            TopAppBar(title={SpanText(current?:"Span • Compose",size=20)},
-                navigationIcon={if(current!=null)TextButton({current=null},modifier=Modifier.testTag("catalog-back")){Text("Back")}},
-                actions={TextButton({dark=!dark}){Text(if(dark)"Light" else "Dark")}})
-        }){padding->
-            if(current==null) LazyColumn(Modifier.testTag("catalog-list").padding(padding).fillMaxSize().padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-                items(componentIds+motionComponentIds){id->SpanCard(Modifier.testTag("catalog-$id"),title=id){SpanLinkButton("Open example",{current=id})}}
-            }else key(current){Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("example-"+current),verticalArrangement=Arrangement.spacedBy(16.dp)){
-                SpanDescription("Native Jetpack Compose component • independent Span adaptation")
-                if(current!!.startsWith("motion-")) MotionTheme(dark){MotionExample(current!!.removePrefix("motion-"))} else ComponentExample(current!!)
-            }}
-        }
-    }
-}
 private val options=listOf(SpanOption("standard","Standard","5–7 business days"),SpanOption("express","Express","2–3 business days"),SpanOption("next","Next-day",enabled=false))
 
 @Composable fun ComponentExample(id:String){
