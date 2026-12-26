@@ -48,10 +48,11 @@ jobs:
         run: |
           python3 packages/swift/scripts/record_native_gallery.py --mode "$SPAN_MODE" --device "$DEVICE" --derived "$RUNNER_TEMP/swift-capture-derived" --output "$RUNNER_TEMP/swift-native-videos" --scratch "$RUNNER_TEMP/swift-capture-debug"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
           name: swiftui-native-videos-${{ env.SPAN_MODE }}
           path: ${{ runner.temp }}/swift-native-videos/
-          if-no-files-found: error
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
