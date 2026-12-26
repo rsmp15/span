@@ -534,6 +534,27 @@
                         "type": "boolean"
                       }
                     }
+                  },
+                  "encodedBFrames": {
+                    "const": 0
+                  },
+                  "originalPresentationFrameCount": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "maxOriginalPresentationPtsErrorMs": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 0.5
+                  },
+                  "maxSampleTimestampErrorMs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 0.5
                   }
                 }
               },
@@ -555,6 +576,14 @@
                   "type": "integer",
                   "minimum": 1
                 }
+              },
+              "apkSourceRun": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "apkSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
               }
             },
             "dependentRequired": {
@@ -569,6 +598,10 @@
               ],
               "gesturePathDevicePx": [
                 "gestureDeviceSizePx"
+              ],
+              "apkSourceRun": [
+                "apkSha256",
+                "captureHarnessCommit"
               ]
             }
           }

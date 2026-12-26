@@ -2,7 +2,7 @@
 import stillManifest from "../native-stills.json";
 import {DemoFrame} from "./demo-frame";
 import {nativeFrameworkLabels,type NativeFramework} from "../native-video-manifest";
-export type NativeStillEntry={componentId:string;framework:NativeFramework;file:string;sourceCommit:string;sourceRun:string;device:{platform:"android"|"ios";name:string;simulator:boolean};caption:string;bytes:number;width:number;height:number;sha256:string;artifactId:number;artifactSha256:string;artifactUrl?:string};
+export type NativeStillEntry={componentId:string;framework:NativeFramework;file:string;sourceCommit:string;sourceRun:string;device:{platform:"android"|"ios";name:string;simulator:boolean};caption:string;bytes:number;width:number;height:number;sha256:string;artifactId:number;artifactSha256:string;artifactUrl?:string;thumbnail?:{file:string;width:number;height:number;bytes:number;sha256:string;sourceSha256:string;ssim:number}};
 export const nativeStills=stillManifest.stills as NativeStillEntry[];
 export function nativeStillFor(component:string,framework:NativeFramework){return nativeStills.find(still=>still.componentId===component&&still.framework===framework);}
 export function NativeStillPreview({still}:{still:NativeStillEntry}){

@@ -992,6 +992,34 @@
         "run": "https://github.com/rsmp15/span/actions/runs/52008513412",
         "scope": "Seven revised beUI-inspired native source families, real API35 Android emulator state/gesture verification; native timing approximation, not universal frame-time parity."
       }
+    },
+    "motionActions": {
+      "kotlin": {
+        "commit": "e675126005d4736dde452918079c3f27b89d3f53",
+        "run": "https://github.com/rsmp15/span/actions/runs/52012978456",
+        "scope": "Seven exact native Kotlin beUI vector action refinements approved: bookmark, copy, like, lock, mute, notification-bell, upvote. Real source state and physical native capture verification; copied excerpts compiled against exact API run52016563652; original e675 follow excluded; corrected Follow verified separately. No pixel or frame-time parity claim."
+      }
+    },
+    "motionFollow": {
+      "kotlin": {
+        "commit": "37020b6b3cfb6296e63d302b065b90c670cd9908",
+        "run": "https://github.com/rsmp15/span/actions/runs/52017019171",
+        "scope": "Corrected native Follow control, actual full Following text at normal and 1.8× scale, real state recording and exact source. Standalone excerpt compile run52018817773."
+      }
+    },
+    "motionGestureDeckList": {
+      "kotlin": {
+        "commit": "a080c93a76116a0b9120057dfd1625bb13c8a697",
+        "run": "https://github.com/rsmp15/span/actions/runs/52015912123",
+        "scope": "Exact rich typed native Deck and Swipeable List; Deck actual native source capture approved, List actual immutable APK recapture approved in run52017995446. No unapproved partial artifact Card/Sort entries used. Both exact standalone excerpts compiled run52018848123."
+      }
+    },
+    "motionGestureCardSort": {
+      "kotlin": {
+        "commit": "b7c31c895f4a80077764cb6bb314142975b1ff48",
+        "run": "https://github.com/rsmp15/span/actions/runs/52017618149",
+        "scope": "Exact later native Card/Sortable Stack geometry refinements, actual blue selection ring and leading-grip drag state verified; no timing parity. Both exact standalone excerpts compiled run52019022472."
+      }
     }
   },
   "recommendedPackages": {

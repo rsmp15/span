@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Span actual native still and static gallery derivative manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "stills"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "stills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "componentId",
+          "framework",
+          "file",
+          "sourceCommit",
+          "sourceRun",
+          "device",
+          "caption",
+          "bytes",
+          "width",
+          "height",
+          "sha256",
+          "artifactId",
+          "artifactSha256"
+        ],
+        "properties": {
+          "componentId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "framework": {
+            "enum": [
+              "flutter",
+              "swiftui",
+              "kotlin"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^(flutter|swiftui|kotlin)/[a-z0-9]+(?:-[a-z0-9]+)*\\.png$"
+          },
+          "sourceCommit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "sourceRun": {
+            "type": "string",
+            "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+$"
+          },
+          "device": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "platform",
+              "name",
+              "osVersion",
+              "simulator"
+            ],
+            "properties": {
+              "platform": {
+                "enum": [
+                  "android",
+                  "ios"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "osVersion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "simulator": {
+                "type": "boolean"
+              }
+            }
+          },
+          "caption": {
+            "type": "string",
+            "minLength": 6
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "artifactId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "artifactSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "artifactUrl": {
+            "type": "string",
+            "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+/artifacts/[0-9]+$"
+          },
+          "thumbnail": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "width",
+              "height",
+              "bytes",
+              "sha256",
+              "sourceSha256",
+              "ssim"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^(flutter|swiftui|kotlin)/[a-z0-9]+(?:-[a-z0-9]+)*\\.thumb\\.webp$"
+              },
+              "width": {
+                "const": 220
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 64,
+                "maximum": 560
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30000
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "sourceSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "ssim": {
+                "type": "number",
+                "minimum": 0.97,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

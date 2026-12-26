@@ -50,6 +50,11 @@ jobs:
           else
             node scripts/generate-native-thumbnails.mjs
           fi
+      - name: Derive static source-bound native still gallery WebP previews
+        working-directory: packages/docs-web
+        run: |
+          node scripts/generate-native-still-thumbnails.mjs
+          node scripts/verify-native-stills.mjs
       - name: Encode full native VP9 compatibility alternatives
         working-directory: packages/docs-web
         run: |
@@ -79,6 +84,12 @@ jobs:
           Draft202012Validator.check_schema(schema)
           Draft202012Validator(schema).validate(manifest)
           print('PASS public manifest schema for',len(manifest['videos']),'actual media rows')
+          stillRoot=Path('public/native-stills')
+          stillSchema=json.loads((stillRoot/'manifest.schema.json').read_text())
+          stillManifest=json.loads((stillRoot/'manifest.json').read_text())
+          Draft202012Validator.check_schema(stillSchema)
+          Draft202012Validator(stillSchema).validate(stillManifest)
+          print('PASS public still schema for',len(stillManifest['stills']),'genuine native still rows')
           PY
       - name: Partition verified native metadata for efficient mobile loading
         working-directory: packages/docs-web

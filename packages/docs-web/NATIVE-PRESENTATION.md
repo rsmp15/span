@@ -1,6 +1,6 @@
-# Native guided presentation (39 reviewed clips)
+# Native guided presentation (47 reviewed clips)
 
-The guide metadata records 39 observed native response targets linked to exact canonical MP4 SHA-256 hashes. Eight Flutter recordings already contain a visible captured touch marker; camera focus follows those targets without adding a duplicate website cursor. The other 31 reviewed Kotlin and SwiftUI recordings use an explicitly illustrative pointer and temporary camera focus; the underlying footage is genuine device capture, not a generated replay.
+The guide metadata records 47 observed native response targets linked to exact canonical MP4 SHA-256 hashes. Eight Flutter recordings already contain a visible captured touch marker; camera focus follows those targets without adding a duplicate website cursor. The other 39 reviewed Kotlin and SwiftUI recordings use an explicitly illustrative pointer and temporary camera focus; the underlying footage is genuine device capture, not a generated replay.
 
 Coordinates use the decoded native screen (normalized x/y), not the outer bezel. Each response time is an observed decoded frame presentation timestamp (PTS), not an exact input dispatch time, physical finger trajectory, or separate native animation. For Kotlin variable-frame-rate recordings, the recorded gesture bounds and adjacent real decoded frames establish the visible response. Where a container-only timestamp-table correction was needed, the audit proves all actual decoded pixels and presentation timestamps and encoded packet payloads/PTS/DTS unchanged. Guidance references the corrected MP4 digest, and the original capture archive remains linked.
 

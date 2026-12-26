@@ -2,6 +2,7 @@ import {chromium,expect} from '@playwright/test';
 import presentationEvents from '../src/native-presentation-events.json' with {type:'json'};
 import {readFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 const data=JSON.parse(await readFile(new URL('../src/snippets.json',import.meta.url),'utf8'));
 const nativeManifest=JSON.parse(await readFile(new URL('../public/native-videos/manifest.json',import.meta.url),'utf8'));
 const stillManifest=JSON.parse(await readFile(new URL('../src/native-stills.json',import.meta.url),'utf8'));
@@ -19,6 +20,47 @@ const finalPins={"kotlin":"e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc","flutter":"
 for(const [id,examples] of Object.entries(data)) for(const [lang,pin] of Object.entries(finalPins)){const override=componentPins[id]?.[lang==='swift'?'swiftui':lang];if(override||motionIds.includes(id)){assert.ok(examples[lang]?.source.includes('/blob/'+(override??pin)+'/'),id+' '+lang+' source must use exact verified implementation pin');if(override)assert.ok(examples[lang].verification?.run&&examples[lang].verification?.packageSource,id+' '+lang+' override requires exact native verification');}}
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
+ // Actual static still gallery derivative, original fallback, and unchanged detail source.
+ const stillSample=stillManifest.stills.find(s=>s.framework==="swiftui"&&s.thumbnail&&!nativeManifest.videos.some(v=>v.framework===s.framework&&v.componentId===s.componentId));
+ assert.ok(stillSample,"A genuine SwiftUI still-only gallery source is required");
+ const stillGalleryStats=JSON.parse(await readFile(new URL('../public/native-stills/thumbnail-stats.json',import.meta.url),'utf8'));
+ assert.equal(stillGalleryStats.stillCount,stillManifest.stills.length);
+ assert.equal(stillGalleryStats.optimizedCount,stillManifest.stills.filter(s=>s.thumbnail).length);
+ assert.equal(stillGalleryStats.originalBytes,stillManifest.stills.reduce((sum,s)=>sum+s.bytes,0));
+ assert.equal(stillGalleryStats.galleryBytes,stillManifest.stills.reduce((sum,s)=>sum+(s.thumbnail?.bytes??s.bytes),0));
+ assert.ok(stillGalleryStats.galleryBytes<stillGalleryStats.originalBytes);
+ async function verifyActualStillGallery(width,failPreview){
+   const ctx=await browser.newContext({viewport:{width,height:width===320?760:950},reducedMotion:"no-preference"});
+   try{
+     const p=await ctx.newPage();
+     if(failPreview)await p.route("**/native-stills/"+stillSample.thumbnail.file,route=>route.abort());
+     await p.goto("http://127.0.0.1:8766/",{waitUntil:"domcontentloaded"});
+     await p.locator("#native-thumbnail-framework").selectOption("swiftui");
+     const card=p.locator('a[href="?component='+stillSample.componentId+'&framework=swiftui"]').filter({has:p.locator(".native-thumbnail-stage")}).first();
+     await card.scrollIntoViewIfNeeded();
+     const image=card.locator('[data-native-still-thumbnail="'+(failPreview?"original":"optimized")+'"]');
+     await expect(image).toBeVisible();
+     const selected=failPreview?stillSample:stillSample.thumbnail;
+     await expect(image).toHaveAttribute("src","./native-stills/"+selected.file);
+     await expect.poll(()=>image.evaluate(i=>i.naturalWidth)).toBe(selected.width);
+     const request=await p.request.get("http://127.0.0.1:8766/native-stills/"+selected.file);
+     assert.equal(request.status(),200);
+     const bytes=await request.body();
+     assert.equal(bytes.length,selected.bytes);
+     assert.equal(createHash("sha256").update(bytes).digest("hex"),selected.sha256);
+     if(!failPreview&&width>320){await card.hover();await expect(image).toHaveAttribute("data-native-still-thumbnail","optimized");await expect(card.locator('[data-native-thumbnail="animated"]')).toHaveCount(0);await card.focus();await expect(image).toHaveAttribute("data-native-still-thumbnail","optimized");}
+     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     if(!process.env.SPAN_SKIP_THUMBNAILS)await card.screenshot({path:'test-output/native-still-gallery-'+width+'-'+(failPreview?'fallback':'webp')+'.png'});
+     await p.goto("http://127.0.0.1:8766/?component="+stillSample.componentId+"&framework=swiftui",{waitUntil:"domcontentloaded"});
+     const full=p.locator('[data-native-still-image]');
+     await expect(full).toBeVisible();
+     await expect(full).toHaveAttribute("src","./native-stills/"+stillSample.file);
+     await expect.poll(()=>full.evaluate(i=>i.naturalWidth)).toBe(stillSample.width);
+     await expect(p.getByRole("link",{name:"Original screenshot ↓",exact:true})).toHaveAttribute("href","./native-stills/"+stillSample.file);
+     console.log("PASS actual static gallery still "+width+"px "+(failPreview?"original fallback":"source-bound optimized WebP")+", exact original detail/download");
+   }finally{await ctx.close();}
+ }
+ for(const width of [1440,320])for(const fail of [false,true])await verifyActualStillGallery(width,fail);
  const context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
  const page=await context.newPage();
  page.setDefaultTimeout(8000);
@@ -534,8 +576,8 @@ try{
   await p.getByRole('tab',{name:'Kotlin',exact:true}).click();await expect(p.locator('#native-usage-panel pre')).toHaveText(data.checkbox.kotlin.code);
   await expect(p.locator('.native-device-bezel')).toHaveCount(0);
   await p.getByRole('button',{name:'Search catalog'}).click();await expect(p.locator('input[aria-label="Search components"]')).toBeFocused();await p.locator('input[aria-label="Search components"]').fill('button');await expect(p.locator('#nd-page a[href="?component=button"]')).toBeVisible();
-  for(const guide of ['flutter','swiftui','kotlin','implementation','performance','mcp','licenses']){await p.goto('http://127.0.0.1:8766/?guide='+guide,{waitUntil:'domcontentloaded'});await expect(p.locator('#nd-page h1')).toBeVisible();if(guide==="performance")await expect(p.locator("[data-media-manifest-stats]")).toBeVisible();await noOverflow();}
-  for(const file of ['LICENSE','NOTICE','THIRD_PARTY_NOTICES.txt','MOTION-LICENSE','llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','mcp/span-mcp.zip','docs/flutter/checkbox.md','docs/swiftui/checkbox.md','docs/kotlin/checkbox.md','docs/performance.md','native-videos/format-benchmark-reviewed.json','native-videos/format-benchmark-reviewed-revised.json','native-videos/partition-stats.json']){const response=await p.request.get('http://127.0.0.1:8766/'+file);assert.equal(response.status(),200,file);assert.ok((await response.body()).length>100,file);}
+  for(const guide of ['flutter','swiftui','kotlin','implementation','performance','mcp','licenses']){await p.goto('http://127.0.0.1:8766/?guide='+guide,{waitUntil:'domcontentloaded'});await expect(p.locator('#nd-page h1')).toBeVisible();if(guide==="performance"){await expect(p.locator("[data-media-manifest-stats]")).toBeVisible();await expect(p.locator("[data-native-still-delivery]")).toBeVisible();}await noOverflow();}
+  for(const file of ['LICENSE','NOTICE','THIRD_PARTY_NOTICES.txt','MOTION-LICENSE','llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','mcp/span-mcp.zip','docs/flutter/checkbox.md','docs/swiftui/checkbox.md','docs/kotlin/checkbox.md','docs/performance.md','native-videos/format-benchmark-reviewed.json','native-videos/format-benchmark-reviewed-revised.json','native-videos/partition-stats.json','native-stills/manifest.json','native-stills/manifest.schema.json','native-stills/thumbnail-stats.json']){const response=await p.request.get('http://127.0.0.1:8766/'+file);assert.equal(response.status(),200,file);assert.ok((await response.body()).length>100,file);}
   await c.close();console.log('PASS: real mobile '+width+'px navigation, clipboard, framework tabs, bezel, focus, search, Markdown and developer downloads.');
  }
  console.log('PASS: '+Object.values(data).reduce((n,v)=>n+Object.keys(v).length,0)+' available source references; '+catalogMetadata.length+' overview cards; search; native tabs; clipboard; live React example and no iframe; mobile menu.');

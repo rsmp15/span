@@ -383,17 +383,6 @@
   },
   {
     "framework": "kotlin",
-    "componentId": "motion-card",
-    "sourceSha256": "3a2a1ddf2fca4665594f035bbb7b623995ecf7fe73275006dd10a1713c03d548",
-    "responseMs": 840,
-    "x": 0.5,
-    "y": 0.5375,
-    "observedResponse": "Project card becomes selected.",
-    "captureEvidence": "Native toggle-sequence; actual state 'Not selected' → 'Selected'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
-    "basis": "observed-response"
-  },
-  {
-    "framework": "kotlin",
     "componentId": "motion-checkbox",
     "sourceSha256": "d6b18a3a016bd48c7b8136114844f37506e08af6d16c210bd451e43ca5617bbc",
     "responseMs": 1199,
@@ -434,6 +423,105 @@
     "y": 0.50078,
     "observedResponse": "Selection changes from General to Appearance with native indicator movement.",
     "captureEvidence": "Native tap; actual state 'Tab: standard' → 'Tab: appearance'. Exact source MP4 digest verified; adjacent actual decoded PTS frames visually reviewed; target center from source capture gesture bounds. Website pointer is illustrative, not an asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-bookmark-button",
+    "sourceSha256": "b2d58f8f059fa7d562f4c997980b751fd4cc2ee958ffad5858beb80015c81d48",
+    "responseMs": 732,
+    "x": 0.17986,
+    "y": 0.53828,
+    "observedResponse": "Save control transitions into the selected Saved: Yes state.",
+    "captureEvidence": "Native toggle-sequence; actual state 'Saved: No' → 'Saved: Yes'. Exact original native MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed, target center from native capture bounds. Website pointer is illustrative, not asserted native touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-copy-button",
+    "sourceSha256": "a250f332de46408bfdf7fca30094df023202b5350a068393a434f47abc618366",
+    "responseMs": 967,
+    "x": 0.17986,
+    "y": 0.53828,
+    "observedResponse": "Copy action completes and actual clipboard callback count becomes 1.",
+    "captureEvidence": "Native tap; actual state 'Copies: 0' → 'Copies: 1'. Exact original native MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed, target center from native capture bounds. Website pointer is illustrative, not asserted native touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-like-button",
+    "sourceSha256": "b480baf188226a0ed2fde2f153a191647a211e67082938f663fcd69af22c0689",
+    "responseMs": 1335,
+    "x": 0.17569,
+    "y": 0.53828,
+    "observedResponse": "Like control begins the native selected transition and count becomes 129.",
+    "captureEvidence": "Native toggle-sequence; actual state 'Likes: 128' → 'Likes: 129'. Exact original native MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed, target center from native capture bounds. Website pointer is illustrative, not asserted native touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-lock-toggle",
+    "sourceSha256": "1eab4b7c5e5d89742cffdf1b431b42047e4041f507594aba54acbef40c41a938",
+    "responseMs": 871,
+    "x": 0.19444,
+    "y": 0.53828,
+    "observedResponse": "Lock control begins the unlocked transition; status becomes Lock: Unlocked.",
+    "captureEvidence": "Native toggle-sequence; actual state 'Lock: Locked' → 'Lock: Unlocked'. Exact original native MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed, target center from native capture bounds. Website pointer is illustrative, not asserted native touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-mute-toggle",
+    "sourceSha256": "723a77867285af63e1ab71f298b7cb52cce9fbfc6035dccb1527e07d1843c29f",
+    "responseMs": 1017,
+    "x": 0.14722,
+    "y": 0.53828,
+    "observedResponse": "Mute action changes Audio to Muted; icon transition follows.",
+    "captureEvidence": "Native toggle-sequence; actual state 'Audio: Unmuted' → 'Audio: Muted'. Exact original native MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed, target center from native capture bounds. Website pointer is illustrative, not asserted native touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-notification-bell",
+    "sourceSha256": "10069285f61194ba91603ede06e2705b6e62cf66bbf54f403d9b6bda2ec3dc7a",
+    "responseMs": 1174,
+    "x": 0.22292,
+    "y": 0.56484,
+    "observedResponse": "New notification action produces the visible badge and Unread: 1 state.",
+    "captureEvidence": "Native tap; actual state 'Unread: 0' → 'Unread: 1'. Exact original native MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed, target center from native capture bounds. Website pointer is illustrative, not asserted native touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-upvote-button",
+    "sourceSha256": "eb96a74047109b84e2217a9bc68ba41a6eb7831d0b5f25693ec6d4698e496091",
+    "responseMs": 911,
+    "x": 0.15,
+    "y": 0.5375,
+    "observedResponse": "Upvote action begins its native rolling control transition and count becomes 413.",
+    "captureEvidence": "Native toggle-sequence; actual state 'Votes: 412' → 'Votes: 413'. Exact original native MP4 SHA verified; adjacent actual decoded PTS frames visually reviewed, target center from native capture bounds. Website pointer is illustrative, not asserted native touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-follow-button",
+    "sourceSha256": "82f603cf430f9977da09f48252c4b369a16cec99e9cc2de8dde7e89cd6abd2ab",
+    "responseMs": 757,
+    "x": 0.18681,
+    "y": 0.53828,
+    "observedResponse": "Follow action visibly changes to full Following label and selected subscription state.",
+    "captureEvidence": "Native follow; actual state 'Subscription: Not following' → 'Subscription: Following'. Exact source MP4 SHA verified; adjacent actual decoded PTS and settled state visually inspected; target center from source bounds. Website pointer illustrative, not asserted touch timestamp.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-card",
+    "sourceSha256": "23cada165ec9dd43f11fde50ca63e8cc6872f96e9806fad566da2f26a0086993",
+    "responseMs": 1007,
+    "x": 0.5,
+    "y": 0.53945,
+    "observedResponse": "Project card selected-state external blue outline appears.",
+    "captureEvidence": "Native toggle-sequence; actual state 'Card: Not selected' → 'Card: Selected'. Exact source MP4 SHA verified; adjacent actual decoded PTS and settled state visually inspected; target center from source bounds. Website pointer illustrative, not asserted touch timestamp.",
     "basis": "observed-response"
   }
 ]

@@ -19,7 +19,7 @@ try{
   let qualified=false;
   const timedVfr=["kotlin","flutter"].includes(entry.framework)&&Boolean(entry.captureDetails);
   const maxDeltaUs=entry.framework==="kotlin"?0:500;
-  for(const crf of [28,24,20,16]){
+  for(const crf of [28,32,36,40,24,20,16]){
    execFileSync("ffmpeg",["-hide_banner","-loglevel","error","-y","-i",input,"-an",...(timedVfr?["-fps_mode","passthrough","-enc_time_base","1:1000"]:[]),"-c:v","libvpx-vp9","-crf",String(crf),"-b:v","0","-deadline","good","-cpu-used","2","-row-mt","1","-pix_fmt","yuv420p",output]);
    const log=execFileSync("ffmpeg",["-hide_banner","-loglevel","info","-i",input,"-i",output,"-lavfi","[0:v]settb=AVTB,setpts=PTS-STARTPTS[a];[1:v]settb=AVTB,setpts=PTS-STARTPTS[b];[a][b]ssim=stats_file=-","-f","null","-"],{encoding:"utf8",stdio:["ignore","pipe","ignore"]});
    const vals=[...log.matchAll(/All:([\d.]+)/g)].map(x=>Number(x[1]));
