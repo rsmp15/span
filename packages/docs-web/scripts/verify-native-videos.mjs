@@ -29,6 +29,17 @@ for(const entry of manifest.videos){
   assert.ok(sourceCommit===base||captures.some(capture=>sourceCommit===capture.captureCommit&&entry.implementationCommit===base&&capture.implementationCommit===base&&sourceRun===capture.sourceRun),"Recording is not from the verified native implementation or approved unchanged capture revision");
   if(entry.implementationCommit!==undefined)assert.equal(entry.implementationCommit,base);
   if(entry.captureNote!==undefined)assert.ok(validText(entry.captureNote,4,300));
+  if(entry.captureDetails){
+    const d=entry.captureDetails,r=d.recording;
+    assert.ok(validText(d.assertedBefore,1,400)&&validText(d.assertedAfter,1,400)&&d.assertedBefore!==d.assertedAfter);
+    assert.match(d.beforeSha256,/^[a-f0-9]{64}$/);assert.match(d.afterSha256,/^[a-f0-9]{64}$/);assert.match(d.artifactSha256,/^[a-f0-9]{64}$/);
+    assert.ok(Number.isSafeInteger(d.artifactId)&&d.artifactId>0);
+    if(d.artifactUrl)assert.match(d.artifactUrl,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/artifacts\/\d+$/);
+    assert.ok(r&&validText(r.method,4,300)&&intIn(r.nativeSourceDurationMs,1,60000)&&r.normalizedDurationMs===durationMs&&r.timelineScale===1&&intIn(r.finalFrameHoldMs,0,60000)&&intIn(r.distinctDecodedFrames,2,10000));
+    if(r.sampleElapsedMs!==undefined){assert.ok(Array.isArray(r.sampleElapsedMs)&&r.sampleElapsedMs.length===r.sampleCount&&r.sampleElapsedMs.every((v,i,a)=>Number.isFinite(v)&&v>=0&&(i===0||v>=a[i-1])));}
+    for(const bounds of [d.gestureBoundsPx,d.secondaryGestureBoundsPx])if(bounds){assert.ok(Array.isArray(bounds)&&bounds.length===4&&bounds.every(Number.isFinite));const [x1,y1,x2,y2]=bounds;assert.ok(x1>=0&&y1>=0&&x1<x2&&y1<y2&&x2<=width&&y2<=height);}
+    if(d.gestureDispatchSecondsAfterHostRecordStart!==undefined)assert.ok(Number.isFinite(d.gestureDispatchSecondsAfterHostRecordStart)&&d.gestureDispatchSecondsAfterHostRecordStart>=0);
+  }
   assert.match(sourceRun,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/[0-9]+$/);
   assert.ok(device&&["ios","android"].includes(device.platform)&&validText(device.name,1,100)&&validText(device.osVersion,1,40)&&typeof device.simulator==="boolean");
   assert.ok(framework!=="swiftui"||device.platform==="ios");

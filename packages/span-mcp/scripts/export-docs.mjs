@@ -43,6 +43,7 @@ for(const [f,meta] of Object.entries(snapshot.frameworks)){
   const start=[
     '# Getting started with Span '+meta.title,
     meta.requirements,meta.install,
+    ...(meta.recommendedRevision?['Combined native package verified at '+meta.recommendedRevision+'. Source: '+meta.recommendedPackageSource+' · Verification: '+meta.recommendedRun+'.']:[]),
     fence(meta.setupCode,f==='flutter'?'yaml':meta.language),
     'Source: ['+meta.config+']('+source(meta.config)+').',
     'Use '+meta.theme,

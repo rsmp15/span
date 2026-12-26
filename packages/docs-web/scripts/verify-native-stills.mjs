@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 const root=new URL("../public/native-stills/",import.meta.url);
 const data=JSON.parse(await readFile(new URL("../src/native-stills.json",import.meta.url),"utf8"));
 const snippets=JSON.parse(await readFile(new URL("../src/snippets.json",import.meta.url),"utf8"));
+const nativeManifest=JSON.parse(await readFile(new URL("../public/native-videos/manifest.json",import.meta.url),"utf8"));
 assert.equal(data.schemaVersion,1);
 const seen=new Set();
 for(const s of data.stills){
@@ -13,7 +14,9 @@ for(const s of data.stills){
  const key=s.framework==="swiftui"?"swift":s.framework,ex=snippets[s.componentId]?.[key];
  assert.ok(ex?.verification,"Still must have verified source");
  assert.ok(ex.source.includes("/blob/"+s.sourceCommit+"/"));
- assert.equal(ex.verification.run,s.sourceRun);
+ const clip=nativeManifest.videos.find(v=>v.componentId===s.componentId&&v.framework===s.framework&&v.sourceCommit===s.sourceCommit&&v.sourceRun===s.sourceRun);
+ if(ex.verification.run!==s.sourceRun)assert.equal(clip?.captureDetails?.afterSha256,s.sha256,"Still must be bound to exact verified capture after-frame");
+ if(clip?.captureDetails)assert.equal(clip.captureDetails.afterSha256,s.sha256,"Still differs from approved capture after-frame");
  assert.match(s.sourceCommit,/^[a-f0-9]{40}$/);
  assert.match(s.sha256,/^[a-f0-9]{64}$/);
  assert.match(s.artifactSha256,/^[a-f0-9]{64}$/);

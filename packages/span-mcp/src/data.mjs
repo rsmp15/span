@@ -77,11 +77,16 @@ export async function buildSnapshot(root = repoRoot) {
   });
   for(const [family,number] of Object.entries(baselineFamilies))if(components.filter(c=>c.family===family).length!==number)throw Error('Baseline family count changed: '+family);
   if(Object.keys(snippets).length!==components.length||Object.keys(snippets).some(id=>!seen.has(id)))throw Error('Catalog and native source IDs differ.');
+  const recommendedFrameworks=Object.fromEntries(Object.entries(frameworks).map(([f,meta])=>{
+    const additions=Object.entries(raw.additionalVerification??{}).map(([,family])=>family?.[f]).filter(Boolean);
+    const combined=additions.length>=2&&additions.every(v=>v.commit===additions[0].commit&&v.run===additions[0].run)?additions[0]:null;
+    return [f,combined?{...meta,recommendedRevision:combined.commit,recommendedRun:combined.run,recommendedPackageSource:"https://github.com/rsmp15/span/tree/"+combined.commit+"/packages/"+(f==="swiftui"?"swift":f)}:meta];
+  }));
   let docsRevision;
   try { docsRevision=execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(); } catch { docsRevision=null; }
   return { schemaVersion:1,docsRevision,catalogSha256:hash(await readFile(path.join(root,'catalog/components.json'))),
     snippetsSha256:hash(await readFile(path.join(root,'packages/docs-web/src/snippets.json'))),
-    scope,upstream,frameworks,components,counts:{families:components.length,examples:components.reduce((n,c)=>n+Object.keys(c.examples).length,0),...Object.fromEntries(familyNames.map(f=>[f,components.filter(c=>c.family===f).length]))} };
+    scope,upstream,frameworks:recommendedFrameworks,components,counts:{families:components.length,examples:components.reduce((n,c)=>n+Object.keys(c.examples).length,0),...Object.fromEntries(familyNames.map(f=>[f,components.filter(c=>c.family===f).length]))} };
 }
 export async function loadSnapshot() {
   // Bundled offline snapshot wins; in an actual repository read only the two

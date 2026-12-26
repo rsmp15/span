@@ -30,7 +30,9 @@ test('official SDK client performs MCP stdio handshake, lists and invokes read-o
       assert.equal(got.example.code,expected.code);
       assert.equal(got.example.source,expected.source);
       assert.equal(got.example.sha256,expected.sha256);
-      assert.equal((await call('span_get_setup',{framework})).framework,framework);
+      const setup=await call('span_get_setup',{framework});
+      assert.equal(setup.framework,framework);
+      if(snapshot.frameworks[framework].recommendedRevision)assert.equal(setup.recommendedRevision,snapshot.frameworks[framework].recommendedRevision);
     }
     for(const c of snapshot.components.filter(c=>!['core','motion'].includes(c.family))){for(const framework of ['flutter','swiftui','kotlin']){
       if(c.examples[framework]){const got=await call('span_get_component',{id:c.id,framework});assert.equal(got.example.source,c.examples[framework].source);assert.equal(got.example.verifiedRun,c.examples[framework].verifiedRun);}

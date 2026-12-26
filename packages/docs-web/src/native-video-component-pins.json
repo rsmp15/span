@@ -1,1 +1,83 @@
-{}
+{
+  "autocomplete": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "chat-attachment": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "combo-box": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "date-picker": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "flip-card": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-button": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-card": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-menu": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-morphing-controls": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-navigation-bar": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-search-bar": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-segmented-control": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-sheet": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-slider": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-switch": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-tab-bar": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "glass-toolbar": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "model-selector": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "morph-tabs": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "motion-draggable-card": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "motion-parallax-carousel": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "motion-stack-carousel": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "motion-swipe-actions": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "number-stepper": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "progress-bar": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "progress-circle": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  },
+  "timeline": {
+    "kotlin": "3831c7a17e81f2f476fb33d327717c20df8322b6"
+  }
+}

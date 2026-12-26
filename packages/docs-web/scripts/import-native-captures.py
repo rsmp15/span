@@ -77,6 +77,16 @@ for source in sources:
                 data["implementationCommit"]=source["implementationCommit"]
                 if recording:
                     data["captureNote"]=recording["method"]+f"; final still hold {recording.get('finalFrameHoldMs',0)} ms."
+                    if "assertedBefore" in entry and "assertedAfter" in entry:
+                        # Preserve actual capture metadata and state assertions from the exact
+                        # checksum-pinned source artifact. Host dispatch time is not video PTS.
+                        extra={k:entry[k] for k in ("assertedBefore","assertedAfter","beforeSha256","afterSha256","gestureBoundsPx","secondaryGestureBoundsPx","gestureDispatchSecondsAfterHostRecordStart") if entry.get(k) is not None}
+                        extra["recording"]=recording
+                        extra["artifactId"]=int(source["artifactId"])
+                        extra["artifactSha256"]=source["artifactSha256"]
+                        if "artifactRun" in source:extra["artifactUrl"]=f"https://github.com/rsmp15/span/actions/runs/{source['artifactRun']}/artifacts/{source['artifactId']}"
+                        data["captureDetails"]=extra
+                        data["captureNote"]+=f" Source capture reported {recording['nativeSourceDurationMs']} ms; delivered {entry['durationMs']} ms; timeline scale {recording['timelineScale']}; {recording['distinctDecodedFrames']} distinct decoded frames."
                 elif entry.get("presentation"):
                     data["captureNote"]=entry["presentation"]
                     if entry.get("recordingBoundary"):

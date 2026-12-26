@@ -1486,5 +1486,181 @@
         "sha256": "ad68e784ce7c744eed0458649e6522d587f838f919387bc3f96ced498facef7a"
       }
     }
+  },
+  {
+    "framework": "kotlin",
+    "artifactId": 17935416876,
+    "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
+    "artifactRun": "52007089011",
+    "implementationCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+    "selectedOnly": true,
+    "componentIds": [
+      "autocomplete",
+      "chat-attachment",
+      "combo-box",
+      "date-picker",
+      "flip-card",
+      "glass-button",
+      "glass-card",
+      "glass-menu",
+      "glass-morphing-controls",
+      "glass-navigation-bar",
+      "glass-search-bar",
+      "glass-segmented-control",
+      "glass-sheet",
+      "glass-slider",
+      "glass-switch",
+      "glass-tab-bar",
+      "glass-toolbar",
+      "model-selector",
+      "morph-tabs",
+      "motion-draggable-card",
+      "motion-parallax-carousel",
+      "motion-stack-carousel",
+      "motion-swipe-actions",
+      "number-stepper",
+      "progress-bar",
+      "progress-circle",
+      "timeline"
+    ],
+    "entries": {
+      "autocomplete": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "0461b0d1e181ad9c7ff2b78e30e312f8cadf3f5a453b77d4bcefb99e4b1bec44"
+      },
+      "chat-attachment": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52007089011",
+        "sha256": "8b1215deb15b7f6ca098618cf8b44a7fe640381776893d86c4d51ff94bca87b7"
+      },
+      "combo-box": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "86c5b9d6c0417adc50171b1dab2ab6bf7dc5c3e45b5a84a07d006ac788d867d3"
+      },
+      "date-picker": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52007089011",
+        "sha256": "3d6b306bac7196949b45a9fbaa8a03f3ff3a5b29ab0dc409c88a00f365b44f08"
+      },
+      "flip-card": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "14132fc4bfa5f12507b0ec3991c952bbf5256e6e18b0ff4a297c3d1b09e47b10"
+      },
+      "glass-button": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "f818b2aa03280ba521dfc2f5427d3f2eae25933804ceade05667b3a0ec1f7fc3"
+      },
+      "glass-card": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52007089011",
+        "sha256": "dde11c6ea07cb0d6fdbc4e13de5ad33e430b47992c86879a143da86c3eba082c"
+      },
+      "glass-menu": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "f2f5961377c6861914e4fe857808c0093b793f10bc73784229846ea967f99e2d"
+      },
+      "glass-morphing-controls": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "cc97bd562519d42d7e53ffe5d6c49ba64b331d9a27963a74812b4cd59b5aec59"
+      },
+      "glass-navigation-bar": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "a0dd8f79737e739a5d3011771ddda338df79274623e727778f76d82dbe38f114"
+      },
+      "glass-search-bar": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "2fd914136f6a1d303158729bc7437381935bd3e4998d881e9411604d75744cf7"
+      },
+      "glass-segmented-control": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "fd09585f8d16572290431b0377f24e658bf449788b865c266c84e28f2bd9591f"
+      },
+      "glass-sheet": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "11a3affb7754325ffa8b79521aed61827b513f6e4911bef1177d7f2c295e395c"
+      },
+      "glass-slider": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "2b54f967186b44ec4a60ca0c6ae5e67998726354ff3c73e137ce1a127957fb6d"
+      },
+      "glass-switch": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52007089011",
+        "sha256": "bf42ce929b7160ec7c3ec0c56c4dd2e2067b0ef07a2a51c8f33ab984c195c5e4"
+      },
+      "glass-tab-bar": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "d0f8facbf6fc17020c1bc8cc08b4e6722f3125ce96e9810579018cb6d9e8653e"
+      },
+      "glass-toolbar": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "65bbdba05b2e9430de65101853cc45a1e488bde34b3141a3f8fc88aa6fbb1a9d"
+      },
+      "model-selector": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "a090189af243a4b94b648a88ad48d28ce8ea5f5b2595209f367b8ba4eaa46cae"
+      },
+      "morph-tabs": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "1937a2fb6e27563fdcaf51b8c5aa5af6502a5426f44e13c32ec85a7c92382344"
+      },
+      "motion-draggable-card": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "7467e5c4e0c4c5b217a5f6f41e9822d80a55639724caff9d91e6f252905497d2"
+      },
+      "motion-parallax-carousel": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "a677fbe792dd306e65410b56bc3143446b0bfa162d61b00696a3f58943819d0c"
+      },
+      "motion-stack-carousel": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "c606e776004347822d7c4044a19319e3c1bc3d563b955072ebb15fd286da04f2"
+      },
+      "motion-swipe-actions": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "82b81dbb03cfbccd63d64c973301de0a0a02c0cee1e2fe8b003648d65c0bac55"
+      },
+      "number-stepper": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "841025a0361a93af285445e2ff9227a17f7215b11eae9e1a8c13730e03d0ea82"
+      },
+      "progress-bar": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "5b4d610b23a7fe9b65e3b5ce4d45cfa3a00959bebb3cbaf478bf5d64fb2bb50d"
+      },
+      "progress-circle": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "bee7dd0d9e271598ef96961f4bfbdc4afe238986eb17ebf847996a49e13f29d5"
+      },
+      "timeline": {
+        "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
+        "sha256": "f128824219983ed26c59cab1fda03894fc12ec3c5893e883dbb8f9b0afe52b51"
+      }
+    }
   }
 ]
