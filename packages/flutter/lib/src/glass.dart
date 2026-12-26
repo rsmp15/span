@@ -284,14 +284,24 @@ Future<T?> showSpanGlassSheet<T>({
   required List<fg.LiquidSheetItem> items,
   String? title,
   fg.Backdrop backdrop = fg.nativeBackdrop,
-}) => fg.showLiquidSheet<T>(
+}) => showModalBottomSheet<T>(
   context: context,
-  backdrop: backdrop,
-  items: items,
-  title: title,
+  isScrollControlled: true,
+  useSafeArea: true,
+  backgroundColor: Colors.transparent,
+  elevation: 0,
+  showDragHandle: false,
+  builder: (sheetContext) => SpanGlassSheet(
+    backdrop: backdrop,
+    items: items,
+    title: title,
+    onSelected: (_) => Navigator.of(sheetContext).pop(),
+  ),
 );
 
-class SpanGlassSearchBar extends StatelessWidget {
+/// Flutter SDK text editing inside a live refractive capsule. This avoids
+/// depending on a separate Material widget tree for input and IME support.
+class SpanGlassSearchBar extends StatefulWidget {
   const SpanGlassSearchBar({
     super.key,
     required this.backdrop,
@@ -306,11 +316,47 @@ class SpanGlassSearchBar extends StatelessWidget {
   final String hint;
 
   @override
-  Widget build(BuildContext context) => fg.LiquidSearchField(
-    backdrop: backdrop,
-    controller: controller,
-    onChanged: onChanged,
-    hintText: hint,
+  State<SpanGlassSearchBar> createState() => _SpanGlassSearchBarState();
+}
+
+class _SpanGlassSearchBarState extends State<SpanGlassSearchBar> {
+  final _internal = TextEditingController();
+  TextEditingController get _controller => widget.controller ?? _internal;
+
+  @override
+  void dispose() {
+    _internal.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => fg.LiquidPanel(
+    backdrop: widget.backdrop,
+    shape: const fg.Capsule(),
+    child: Material(
+      type: MaterialType.transparency,
+      child: ValueListenableBuilder<TextEditingValue>(
+        valueListenable: _controller,
+        builder: (context, value, _) => TextField(
+          controller: _controller,
+          onChanged: widget.onChanged,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            hintText: widget.hint,
+            border: InputBorder.none,
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: value.text.isEmpty ? null : IconButton(
+              tooltip: 'Clear search',
+              onPressed: () {
+                _controller.clear();
+                widget.onChanged?.call('');
+              },
+              icon: const Icon(Icons.close),
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 }
 
