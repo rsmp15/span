@@ -98,6 +98,13 @@ class _SpanDialogMotionState extends State<SpanDialogMotion> with SingleTickerPr
   @override
   Widget build(BuildContext context)=>AnimatedBuilder(
     animation:Listenable.merge([widget.animation,_progress]),builder:(context,child){
+      final safe=MediaQuery.paddingOf(context);
+      final keyboard=MediaQuery.viewInsetsOf(context).bottom;
+      // The pinned Dialog.Portal centers the panel in the full root, not an
+      // asymmetrically inset safe region. Symmetric safety padding preserves
+      // that center while keeping tall/wide content away from system UI.
+      final horizontal=math.max(safe.left,safe.right);
+      final vertical=math.max(safe.top,safe.bottom);
       final p=_progress.position.clamp(0.0,2.0).toDouble(),amount=_opacity(widget.animation,dialog:true);
       final dragOpacity=p<=1?p:2-p;
       final dragScale=1-.05*math.max(0.0,p-1);
@@ -110,7 +117,9 @@ class _SpanDialogMotionState extends State<SpanDialogMotion> with SingleTickerPr
             BackdropFilter(filter:ui.ImageFilter.blur(sigmaX:8,sigmaY:8),child:ColoredBox(color:Colors.black.withValues(alpha:.1))):
             ColoredBox(color:Colors.black.withValues(alpha:.2))),
         )),
-        SafeArea(child:Center(child:Transform.translate(offset:Offset(0,y.toDouble()),
+        Padding(padding:EdgeInsets.only(bottom:keyboard),child:Padding(
+          padding:EdgeInsets.symmetric(horizontal:horizontal,vertical:vertical),
+          child:Center(child:Transform.translate(offset:Offset(0,y.toDouble()),
           child:Transform.scale(scale:dragScale,child:SpanPopupMotion(animation:widget.animation,dialog:true,
             child:GestureDetector(
               key:_contentKey,behavior:HitTestBehavior.translucent,
@@ -121,7 +130,7 @@ class _SpanDialogMotionState extends State<SpanDialogMotion> with SingleTickerPr
               child:child,
             ),
           )),
-        ))),
+        )))),
       ]);
     },child:widget.child,
   );

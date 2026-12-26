@@ -353,7 +353,9 @@ class _SpanGlassSearchBarState extends State<SpanGlassSearchBar> {
       type: MaterialType.transparency,
       child: ValueListenableBuilder<TextEditingValue>(
         valueListenable: _controller,
-        builder: (context, value, _) => TextField(
+        builder: (context, value, _) => Semantics(
+          label:widget.hint,
+          child:TextField(
           controller: _controller,
           onChanged: widget.onChanged,
           textInputAction: TextInputAction.search,
@@ -370,7 +372,7 @@ class _SpanGlassSearchBarState extends State<SpanGlassSearchBar> {
               icon: const Icon(Icons.close),
             ),
           ),
-        ),
+        )),
       ),
     ),
   );

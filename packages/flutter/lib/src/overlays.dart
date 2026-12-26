@@ -236,6 +236,7 @@ class SpanDialog {
     bool dismissible = true,
     bool blur = false,
     bool swipeable = true,
+    String? semanticLabel,
   }) => showSpanPopupRoute<T>(
     context, dismissible: dismissible,
     pageBuilder: (ctx, animation, secondary) => SpanDialogMotion(
@@ -246,7 +247,10 @@ class SpanDialog {
           type: MaterialType.transparency,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
-            child: _Panel(child: SingleChildScrollView(child: builder(ctx))),
+            child: Builder(builder:(panelContext){
+              final panel = _Panel(child: SingleChildScrollView(child: builder(ctx)));
+              return semanticLabel==null?panel:Semantics(container:true,explicitChildNodes:true,label:semanticLabel,child:panel);
+            }),
           ),
         ),
       ),

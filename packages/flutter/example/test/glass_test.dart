@@ -103,6 +103,13 @@ Future<void> verifyGlassInteractions(WidgetTester tester,{Future<void> Function(
 }
 
 void main() {
+  testWidgets('glass search has an explicit accessible field label', (tester) async {
+    final handle=tester.ensureSemantics();
+    addTearDown(handle.dispose);
+    await tester.pumpWidget(const GalleryApp(initialComponent:'glass-search-bar'));
+    await tester.pump(const Duration(milliseconds:400));
+    expect(find.bySemanticsLabel('Find photos'),findsOneWidget);
+  });
   testWidgets('explicit plain quality follows the actual modal route', (tester) async {
     await tester.pumpWidget(const GalleryApp(initialComponent:'glass-sheet'));
     await tester.pump(const Duration(milliseconds:400));
