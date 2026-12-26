@@ -1,0 +1,1125 @@
+{
+  "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+  "apkSourceRun": "52011198987",
+  "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+  "artifacts": [
+    {
+      "artifactId": 17936233343,
+      "artifactSha256": "02b670da660cc954cfab4110a0a642f3cefd55fe4bef15a89c91bcc41d77e8fb",
+      "artifactRun": "52011198987",
+      "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "rows": [
+        {
+          "row": {
+            "id": "glass-button",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "sourceRun": "52011198987",
+            "tier": "plain",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-button.png",
+              "sha256": "f64c4619a77799647aeef2ea53dc568d9b0a82e0d03555d0e27ce08188c04697"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "sourceRun": "52011198987",
+              "id": "glass-button",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: Pressed",
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "Continue",
+                  "boundsPx": [
+                    211,
+                    321,
+                    329,
+                    384
+                  ],
+                  "pointPx": [
+                    270,
+                    352
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 13.505355248,
+              "video": "glass-button.mp4",
+              "sha256": "c2fcb341b7961cf664bbee28efc7bdce713e7730c8fe39c857ebb040e39c54a6",
+              "widthPx": 540,
+              "heightPx": 1200,
+              "rawFrames": 11,
+              "before": {
+                "file": "glass-button-before.png",
+                "sha256": "f64c4619a77799647aeef2ea53dc568d9b0a82e0d03555d0e27ce08188c04697"
+              },
+              "after": {
+                "file": "glass-button-after.png",
+                "sha256": "06477452f229e7581cc341d252cdcf4793ee1cc0dcc35cfa5302220bf4063507"
+              },
+              "captureMethod": "Original native Android screenrecord; no generated/interpolated frames"
+            },
+            "fallback": {
+              "file": "glass-button.png",
+              "sha256": "f64c4619a77799647aeef2ea53dc568d9b0a82e0d03555d0e27ce08188c04697"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 66393,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 66743,
+              "width": 540,
+              "height": 1200
+            },
+            "video": {
+              "bytes": 55078,
+              "frameCount": 11,
+              "durationMs": 4679,
+              "distinctFrames": 11,
+              "ptsUs": [
+                0,
+                1262689,
+                1282378,
+                1359378,
+                1378878,
+                2389333,
+                2424656,
+                2441811,
+                2468333,
+                2555300,
+                3617222
+              ]
+            }
+          }
+        },
+        {
+          "row": {
+            "id": "glass-toolbar",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "sourceRun": "52011198987",
+            "tier": "plain",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-toolbar.png",
+              "sha256": "e484959b4c5d5b83b60cbef6ce3a5bf7a73e75633651d2298777ebb8013a09d7"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "sourceRun": "52011198987",
+              "id": "glass-toolbar",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: Liked",
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "Like",
+                  "boundsPx": [
+                    264,
+                    337,
+                    303,
+                    367
+                  ],
+                  "pointPx": [
+                    283,
+                    352
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 12.831115406999999,
+              "video": "glass-toolbar.mp4",
+              "sha256": "84517e722e4a49feb298e4288192ee9c1dbc762f25d7138a95977bd42b59ad73",
+              "widthPx": 540,
+              "heightPx": 1200,
+              "rawFrames": 8,
+              "before": {
+                "file": "glass-toolbar-before.png",
+                "sha256": "e484959b4c5d5b83b60cbef6ce3a5bf7a73e75633651d2298777ebb8013a09d7"
+              },
+              "after": {
+                "file": "glass-toolbar-after.png",
+                "sha256": "c6b6726190d97b345e0f9d8da858eaddcbe74412a75d40a09ef41fc37cc104f8"
+              },
+              "captureMethod": "Original native Android screenrecord; no generated/interpolated frames"
+            },
+            "fallback": {
+              "file": "glass-toolbar.png",
+              "sha256": "e484959b4c5d5b83b60cbef6ce3a5bf7a73e75633651d2298777ebb8013a09d7"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 73649,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 73157,
+              "width": 540,
+              "height": 1200
+            },
+            "video": {
+              "bytes": 53718,
+              "frameCount": 8,
+              "durationMs": 3383,
+              "distinctFrames": 8,
+              "ptsUs": [
+                0,
+                1213567,
+                1289189,
+                1307033,
+                2297822,
+                2323044,
+                3218989,
+                3301033
+              ]
+            }
+          }
+        },
+        {
+          "row": {
+            "id": "glass-tab-bar",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "sourceRun": "52011198987",
+            "tier": "plain",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-tab-bar.png",
+              "sha256": "e11841fde15c8b2b8ea8177db2e5c45afb4f18f5f296b5a6122cc265aa58ba64"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "sourceRun": "52011198987",
+              "id": "glass-tab-bar",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: Explore",
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "Explore",
+                  "boundsPx": [
+                    194,
+                    315,
+                    346,
+                    389
+                  ],
+                  "pointPx": [
+                    270,
+                    352
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 12.420290512000008,
+              "video": "glass-tab-bar.mp4",
+              "sha256": "0ae1da1b93821cd498eb41c0f7587acc99990b35d6d4070184efdbca2876a06b",
+              "widthPx": 540,
+              "heightPx": 1200,
+              "rawFrames": 22,
+              "before": {
+                "file": "glass-tab-bar-before.png",
+                "sha256": "e11841fde15c8b2b8ea8177db2e5c45afb4f18f5f296b5a6122cc265aa58ba64"
+              },
+              "after": {
+                "file": "glass-tab-bar-after.png",
+                "sha256": "33f4539b45f47baf63c59552377c4043f4d1a1359c472aa99dcdbe687c04f9f1"
+              },
+              "captureMethod": "Original native Android screenrecord; no generated/interpolated frames"
+            },
+            "fallback": {
+              "file": "glass-tab-bar.png",
+              "sha256": "e11841fde15c8b2b8ea8177db2e5c45afb4f18f5f296b5a6122cc265aa58ba64"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 74308,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 73941,
+              "width": 540,
+              "height": 1200
+            },
+            "video": {
+              "bytes": 121823,
+              "frameCount": 22,
+              "durationMs": 4449,
+              "distinctFrames": 22,
+              "ptsUs": [
+                0,
+                1263078,
+                1326478,
+                1360022,
+                2415689,
+                2427011,
+                2498856,
+                2512856,
+                2745289,
+                3435244,
+                3445722,
+                3655533,
+                3772367,
+                3863944,
+                3952922,
+                4032267,
+                4111322,
+                4182267,
+                4282622,
+                4292800,
+                4415044,
+                4432200
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artifactId": 17937356138,
+      "artifactSha256": "6321da9564847cba80357b9c6630485ca721193ee2186c82616115294bf0d2bc",
+      "artifactRun": "52011198987",
+      "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "rows": [
+        {
+          "row": {
+            "id": "glass-navigation-bar",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "sourceRun": "52011198987",
+            "tier": "plain",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-navigation-bar.png",
+              "sha256": "0302051bdc046d36e49077145af5994e8698521561b61c1be5e1fd022349c917"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "sourceRun": "52011198987",
+              "id": "glass-navigation-bar",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: More",
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "More",
+                  "boundsPx": [
+                    419,
+                    195,
+                    482,
+                    258
+                  ],
+                  "pointPx": [
+                    450,
+                    226
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 15.150493162999993,
+              "video": "glass-navigation-bar.mp4",
+              "sha256": "642a1f7dc44978f270e85227edde7d0d09ea675385102f06a422b779287003af",
+              "widthPx": 540,
+              "heightPx": 1200,
+              "rawFrames": 11,
+              "before": {
+                "file": "glass-navigation-bar-before.png",
+                "sha256": "0302051bdc046d36e49077145af5994e8698521561b61c1be5e1fd022349c917"
+              },
+              "after": {
+                "file": "glass-navigation-bar-after.png",
+                "sha256": "d02877601d8e37214c78564752721b37a9bc7c63b14774123990ad7dcf9d79a6"
+              },
+              "captureMethod": "Original native Android screenrecord; no generated/interpolated frames"
+            },
+            "fallback": {
+              "file": "glass-navigation-bar.png",
+              "sha256": "0302051bdc046d36e49077145af5994e8698521561b61c1be5e1fd022349c917"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 68022,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 67136,
+              "width": 540,
+              "height": 1200
+            },
+            "video": {
+              "bytes": 54847,
+              "frameCount": 11,
+              "durationMs": 3747,
+              "distinctFrames": 11,
+              "ptsUs": [
+                0,
+                1483511,
+                1516322,
+                1627367,
+                1659856,
+                2635400,
+                2646444,
+                2774222,
+                2787122,
+                3678433,
+                3712489
+              ]
+            }
+          }
+        },
+        {
+          "row": {
+            "id": "glass-morphing-controls",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "sourceRun": "52011198987",
+            "tier": "plain",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-morphing-controls.png",
+              "sha256": "ae29732752b4bbb3cf7a173d52211cedcef48fa104d821edf1af6bf5a76d27b5"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "sourceRun": "52011198987",
+              "id": "glass-morphing-controls",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: Joined",
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "Join glass controls",
+                  "boundsPx": [
+                    152,
+                    318,
+                    225,
+                    386
+                  ],
+                  "pointPx": [
+                    188,
+                    352
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 12.85109088500002,
+              "video": "glass-morphing-controls.mp4",
+              "sha256": "16d71f00a4891d5cb57a9daab33375c99465edcbe33effcd26f4d869f3d93544",
+              "widthPx": 540,
+              "heightPx": 1200,
+              "rawFrames": 25,
+              "before": {
+                "file": "glass-morphing-controls-before.png",
+                "sha256": "ae29732752b4bbb3cf7a173d52211cedcef48fa104d821edf1af6bf5a76d27b5"
+              },
+              "after": {
+                "file": "glass-morphing-controls-after.png",
+                "sha256": "a7a33c426369e47a9da44dc28433ca5c113f2c39cdbdfb18e6baf07379841f62"
+              },
+              "captureMethod": "Original native Android screenrecord; no generated/interpolated frames"
+            },
+            "fallback": {
+              "file": "glass-morphing-controls.png",
+              "sha256": "ae29732752b4bbb3cf7a173d52211cedcef48fa104d821edf1af6bf5a76d27b5"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 75817,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 74121,
+              "width": 540,
+              "height": 1200
+            },
+            "video": {
+              "bytes": 96587,
+              "frameCount": 25,
+              "durationMs": 4172,
+              "distinctFrames": 18,
+              "ptsUs": [
+                0,
+                1263678,
+                1301956,
+                1391633,
+                1430744,
+                1798722,
+                1807767,
+                1879800,
+                1900833,
+                1930756,
+                1980644,
+                2022700,
+                2053900,
+                2101622,
+                2186700,
+                2396978,
+                2494567,
+                2513700,
+                3637633,
+                3758667,
+                3881589,
+                3977667,
+                4059878,
+                4126678,
+                4149433
+              ]
+            }
+          }
+        },
+        {
+          "row": {
+            "id": "glass-sheet",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "sourceRun": "52011198987",
+            "tier": "plain",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-sheet.png",
+              "sha256": "a5641941a190604aa2bf468c88980622d4b21bb6e23cd26a5bb60cde3ae86b80"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "sourceRun": "52011198987",
+              "id": "glass-sheet",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: Dark",
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "Open sheet",
+                  "boundsPx": [
+                    201,
+                    321,
+                    339,
+                    384
+                  ],
+                  "pointPx": [
+                    270,
+                    352
+                  ]
+                },
+                {
+                  "gesture": "tap",
+                  "label": "Dark",
+                  "boundsPx": [
+                    0,
+                    1011,
+                    540,
+                    1084
+                  ],
+                  "pointPx": [
+                    270,
+                    1047
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 12.466441740000022,
+              "video": "glass-sheet.mp4",
+              "sha256": "2384975049b4f190d98115d253f21526a7ae44eff72531199f28b447cc31b719",
+              "widthPx": 540,
+              "heightPx": 1200,
+              "rawFrames": 31,
+              "before": {
+                "file": "glass-sheet-before.png",
+                "sha256": "a5641941a190604aa2bf468c88980622d4b21bb6e23cd26a5bb60cde3ae86b80"
+              },
+              "after": {
+                "file": "glass-sheet-after.png",
+                "sha256": "33ddc1080a2f88cef7d473588da0bc43a5a3c35ca07ba894af14f6184c6eac96"
+              },
+              "captureMethod": "Original native Android screenrecord; no generated/interpolated frames"
+            },
+            "fallback": {
+              "file": "glass-sheet.png",
+              "sha256": "a5641941a190604aa2bf468c88980622d4b21bb6e23cd26a5bb60cde3ae86b80"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 67151,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 66657,
+              "width": 540,
+              "height": 1200
+            },
+            "video": {
+              "bytes": 260326,
+              "frameCount": 31,
+              "durationMs": 8357,
+              "distinctFrames": 29,
+              "ptsUs": [
+                0,
+                1284678,
+                1317289,
+                1391867,
+                1421489,
+                2458033,
+                2470922,
+                3430822,
+                3617000,
+                3640678,
+                3665867,
+                3779856,
+                3922456,
+                3982756,
+                4923856,
+                4949822,
+                5816811,
+                5852822,
+                5962856,
+                5979767,
+                6959967,
+                6980944,
+                7005956,
+                7124922,
+                7139856,
+                7943922,
+                8050944,
+                8143322,
+                8171522,
+                8254756,
+                8305856
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artifactId": 17937479489,
+      "artifactSha256": "8ec038d8419e0588fcdb6c6003b21e9d69cfe0802c86d34351ac3b4a8e3ddd27",
+      "artifactRun": "52013726539",
+      "captureHarnessCommit": "612b4781af316e8a902a7fee71e5418a78bb4acf",
+      "rows": [
+        {
+          "row": {
+            "id": "glass-segmented-control",
+            "sourceCommit": "612b4781af316e8a902a7fee71e5418a78bb4acf",
+            "sourceRun": "52013726539",
+            "tier": "plain",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-segmented-control.png",
+              "sha256": "85c6cc4995f340ee695895e8c49c88019dc4ba9c305ce067cccd96e9f8b29881"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "captureHarnessCommit": "612b4781af316e8a902a7fee71e5418a78bb4acf",
+              "apkSourceRun": "52011198987",
+              "sourceRun": "52013726539",
+              "id": "glass-segmented-control",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: Saved",
+              "hierarchyMethods": [
+                "actual SDK UiAutomation active window"
+              ],
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "Saved",
+                  "boundsPx": [
+                    346,
+                    326,
+                    499,
+                    378
+                  ],
+                  "pointPx": [
+                    422,
+                    352
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 11.973897633000007,
+              "video": "glass-segmented-control.mp4",
+              "sha256": "917581cf4466d72e0f5e27b2104bd0c2b5fddf9fb145c6d0cb657c21079821db",
+              "widthPx": 540,
+              "heightPx": 1200,
+              "rawFrames": 27,
+              "before": {
+                "file": "glass-segmented-control-before.png",
+                "sha256": "85c6cc4995f340ee695895e8c49c88019dc4ba9c305ce067cccd96e9f8b29881"
+              },
+              "after": {
+                "file": "glass-segmented-control-after.png",
+                "sha256": "c81baddc9a98ff38ba45bd3d84c7ca5ed088a36cb01256641b2a7fb59c20b9f6"
+              },
+              "captureMethod": "Original native Android screenrecord; no generated/interpolated frames"
+            },
+            "fallback": {
+              "file": "glass-segmented-control.png",
+              "sha256": "85c6cc4995f340ee695895e8c49c88019dc4ba9c305ce067cccd96e9f8b29881"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 68470,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 68581,
+              "width": 540,
+              "height": 1200
+            },
+            "video": {
+              "bytes": 97077,
+              "frameCount": 27,
+              "durationMs": 12942,
+              "distinctFrames": 21,
+              "ptsUs": [
+                0,
+                1343078,
+                1377933,
+                1480900,
+                1505856,
+                1628889,
+                1703922,
+                1730989,
+                1846944,
+                1868000,
+                2271011,
+                2377989,
+                2461922,
+                2621933,
+                2721033,
+                2748867,
+                2907311,
+                2928089,
+                3036856,
+                5044011,
+                5062833,
+                5203311,
+                5216911,
+                5237844,
+                5296856,
+                5373700,
+                9157978
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artifactId": 17938626028,
+      "artifactSha256": "825f118ac153becdf49b2c8f5df6e5cd6673549730cf9c9b79105e074242f331",
+      "artifactRun": "52015358923",
+      "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+      "rows": [
+        {
+          "row": {
+            "id": "glass-search-bar",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+            "sourceRun": "52015358923",
+            "tier": "plain",
+            "rendererRequest": "FlutterActivity enable-impeller=false (Skia fallback test)",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-search-bar.png",
+              "sha256": "99079825cab086a59e381dca1d18cfd45e01adbb1959e5c28e9e6de888dca259"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+              "apkSourceRun": "52011198987",
+              "sourceRun": "52015358923",
+              "id": "glass-search-bar",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: Search: Mountains",
+              "hierarchyMethods": [
+                "actual SDK UiAutomation active window"
+              ],
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "actual unique Android EditText",
+                  "boundsPx": [
+                    37,
+                    321,
+                    503,
+                    384
+                  ],
+                  "pointPx": [
+                    270,
+                    352
+                  ]
+                },
+                {
+                  "gesture": "native keyboard input",
+                  "value": "Mountains"
+                }
+              ],
+              "hostElapsedSeconds": 12.707642230999994,
+              "before": {
+                "file": "glass-search-bar-before.png",
+                "sha256": "5a5dc52d6723a2450f3dba620f9187087fd45394bc78c33fb9959054d4d6307b"
+              },
+              "after": {
+                "file": "glass-search-bar-after.png",
+                "sha256": "401fd91c01292f9409e880827364e7d878bd64b09cb5e1454d72ca6211159c26"
+              },
+              "captureMethod": "Actual native Android screenshot before/after real physical input; no video or timing claim"
+            },
+            "fallback": {
+              "file": "glass-search-bar.png",
+              "sha256": "99079825cab086a59e381dca1d18cfd45e01adbb1959e5c28e9e6de888dca259"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 116144,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 158269,
+              "width": 540,
+              "height": 1200
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artifactId": 17938058050,
+      "artifactSha256": "fa920495af93ce4ef1821bd19cfc1e030f077a44a8e15c2f1f221db9beb2524f",
+      "artifactRun": "52015358923",
+      "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+      "rows": [
+        {
+          "row": {
+            "id": "glass-slider",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+            "sourceRun": "52015358923",
+            "tier": "plain",
+            "rendererRequest": "FlutterActivity enable-impeller=false (Skia fallback test)",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-slider.png",
+              "sha256": "2deb8ebcec3576fa490d7df9916a0dce8ff1b3cb64f9d576c1f540010a2c0c1d"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+              "apkSourceRun": "52011198987",
+              "sourceRun": "52015358923",
+              "id": "glass-slider",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: Volume 85%",
+              "hierarchyMethods": [
+                "actual SDK UiAutomation active window"
+              ],
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "Volume",
+                  "boundsPx": [
+                    37,
+                    352,
+                    503,
+                    415
+                  ],
+                  "pointPx": [
+                    433,
+                    383
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 4.227214221000025,
+              "before": {
+                "file": "glass-slider-before.png",
+                "sha256": "2deb8ebcec3576fa490d7df9916a0dce8ff1b3cb64f9d576c1f540010a2c0c1d"
+              },
+              "after": {
+                "file": "glass-slider-after.png",
+                "sha256": "ed4bcc04847433b34cf752d8a514e07caaa8ec42a7f32fde4f72cd5595ae1059"
+              },
+              "captureMethod": "Actual native Android screenshot before/after real physical input; no video or timing claim"
+            },
+            "fallback": {
+              "file": "glass-slider.png",
+              "sha256": "2deb8ebcec3576fa490d7df9916a0dce8ff1b3cb64f9d576c1f540010a2c0c1d"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 110163,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 112168,
+              "width": 540,
+              "height": 1200
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artifactId": 17937799415,
+      "artifactSha256": "7601204976384142276c514a852cf280ca9dcadac990443b96624488e087253f",
+      "artifactRun": "52015358923",
+      "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+      "rows": [
+        {
+          "row": {
+            "id": "glass-switch",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+            "sourceRun": "52015358923",
+            "tier": "plain",
+            "rendererRequest": "FlutterActivity enable-impeller=false (Skia fallback test)",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-switch.png",
+              "sha256": "b83a99c24b1b71c6691b216e3a45a76e50f524a27a891997ab73375ece5ab579"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+              "apkSourceRun": "52011198987",
+              "sourceRun": "52015358923",
+              "id": "glass-switch",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: On",
+              "hierarchyMethods": [
+                "actual SDK UiAutomation active window"
+              ],
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "Enable glass setting",
+                  "boundsPx": [
+                    228,
+                    334,
+                    312,
+                    370
+                  ],
+                  "pointPx": [
+                    270,
+                    352
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 5.260619003000016,
+              "before": {
+                "file": "glass-switch-before.png",
+                "sha256": "b83a99c24b1b71c6691b216e3a45a76e50f524a27a891997ab73375ece5ab579"
+              },
+              "after": {
+                "file": "glass-switch-after.png",
+                "sha256": "ba9e84c5cb693a6bfefee69effa30142cdb92c7ceabf33045614e98441e41ace"
+              },
+              "captureMethod": "Actual native Android screenshot before/after real physical input; no video or timing claim"
+            },
+            "fallback": {
+              "file": "glass-switch.png",
+              "sha256": "b83a99c24b1b71c6691b216e3a45a76e50f524a27a891997ab73375ece5ab579"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 111170,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 110250,
+              "width": 540,
+              "height": 1200
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artifactId": 17938207857,
+      "artifactSha256": "c0587bbcf27904ada41615c6ddb24df0847132c32838a65cbb9ea2550b3f7ab4",
+      "artifactRun": "52015358923",
+      "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+      "rows": [
+        {
+          "row": {
+            "id": "glass-menu",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+            "sourceRun": "52015358923",
+            "tier": "plain",
+            "rendererRequest": "FlutterActivity enable-impeller=false (Skia fallback test)",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-menu.png",
+              "sha256": "ef03e1311c337e8eaa9e7d9882d79ee06e4ef88fa108e04e795739f6b9bca748"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+              "apkSourceRun": "52011198987",
+              "sourceRun": "52015358923",
+              "id": "glass-menu",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: Rename",
+              "hierarchyMethods": [
+                "actual SDK UiAutomation active window"
+              ],
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "Actions",
+                  "boundsPx": [
+                    200,
+                    321,
+                    340,
+                    384
+                  ],
+                  "pointPx": [
+                    270,
+                    352
+                  ]
+                },
+                {
+                  "gesture": "tap",
+                  "label": "Rename",
+                  "boundsPx": [
+                    200,
+                    460,
+                    515,
+                    517
+                  ],
+                  "pointPx": [
+                    357,
+                    488
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 5.182001838000019,
+              "before": {
+                "file": "glass-menu-before.png",
+                "sha256": "ef03e1311c337e8eaa9e7d9882d79ee06e4ef88fa108e04e795739f6b9bca748"
+              },
+              "after": {
+                "file": "glass-menu-after.png",
+                "sha256": "74b15c031fa3c761865d3af1382736d665f0b300d33cb3f9bcf5b577c75e8cd8"
+              },
+              "captureMethod": "Actual native Android screenshot before/after real physical input; no video or timing claim"
+            },
+            "fallback": {
+              "file": "glass-menu.png",
+              "sha256": "ef03e1311c337e8eaa9e7d9882d79ee06e4ef88fa108e04e795739f6b9bca748"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 118791,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 118843,
+              "width": 540,
+              "height": 1200
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artifactId": 17938577238,
+      "artifactSha256": "71ced0cee9ceb6d43fb61ce6b2359709ff10d28ac089e6c4f6bc43b373d7503a",
+      "artifactRun": "52015358923",
+      "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+      "rows": [
+        {
+          "row": {
+            "id": "glass-card",
+            "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+            "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+            "sourceRun": "52015358923",
+            "tier": "plain",
+            "rendererRequest": "FlutterActivity enable-impeller=false (Skia fallback test)",
+            "screen": "Physical size: 1080x2400\nOverride size: 540x1200",
+            "density": "Physical density: 420\nOverride density: 210",
+            "screenshot": {
+              "file": "glass-card.png",
+              "sha256": "9581f7d1d8bb642a0641b1b2d36661612c0dc7433bf8320a2d862278e4478611"
+            },
+            "interaction": {
+              "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+              "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
+              "apkSourceRun": "52011198987",
+              "sourceRun": "52015358923",
+              "id": "glass-card",
+              "assertedBefore": "Glass status: Ready",
+              "assertedAfter": "Glass status: Saved",
+              "hierarchyMethods": [
+                "actual SDK UiAutomation active window"
+              ],
+              "actions": [
+                {
+                  "gesture": "tap",
+                  "label": "Save collection",
+                  "boundsPx": [
+                    146,
+                    410,
+                    304,
+                    473
+                  ],
+                  "pointPx": [
+                    225,
+                    441
+                  ]
+                }
+              ],
+              "hostElapsedSeconds": 2.6419549660000143,
+              "before": {
+                "file": "glass-card-before.png",
+                "sha256": "9581f7d1d8bb642a0641b1b2d36661612c0dc7433bf8320a2d862278e4478611"
+              },
+              "after": {
+                "file": "glass-card-after.png",
+                "sha256": "f4694aaaa9a04d62ea74434e69489897e8cb17f64f66e89cf89c6ca390ed4ac9"
+              },
+              "captureMethod": "Actual native Android screenshot before/after real physical input; no video or timing claim"
+            },
+            "fallback": {
+              "file": "glass-card.png",
+              "sha256": "9581f7d1d8bb642a0641b1b2d36661612c0dc7433bf8320a2d862278e4478611"
+            }
+          },
+          "probe": {
+            "before": {
+              "bytes": 127731,
+              "width": 540,
+              "height": 1200
+            },
+            "after": {
+              "bytes": 127833,
+              "width": 540,
+              "height": 1200
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
