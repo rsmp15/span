@@ -7,8 +7,8 @@ def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def sdk_call(action,x=None,y=None,duration=None):
     args=['shell','am','instrument','-w','-r','-e','action',action]
     if x is not None:args+=['-e','x',str(x),'-e','y',str(y),'-e','duration',str(duration)]
-    output=adb(*args,'dev.span.nativecapture/.CaptureInstrumentation')
-    result=dict(re.findall(r'^INSTRUMENTATION_RESULT: (span_[a-z_]+)=(.*)
+    output=subprocess.check_output(['adb',*args,'dev.span.nativecapture/.CaptureInstrumentation'],text=True,timeout=25).strip()
+    result=dict(re.findall(r'^INSTRUMENTATION_RESULT: (span_[a-z0-9_]+)=(.*)
 def find_node(xml,label):
     nodes=get_nodes(xml)
     exact=next((n for n in nodes if label in (n.get('text'),n.get('content-desc'))),None)
@@ -38,7 +38,7 @@ def wait_state(expected,timeout=20):
         try:
             xml=snapshot();actual=match_state(xml,expected)
             if actual:return xml,actual
-        except (ET.ParseError,subprocess.CalledProcessError,RuntimeError) as error:print(type(error).__name__,str(error)[:250],flush=True)
+        except (ET.ParseError,subprocess.CalledProcessError,subprocess.TimeoutExpired,RuntimeError) as error:print(type(error).__name__,str(error)[:250],flush=True)
         time.sleep(.4)
     (ROOT/'failure-state.xml').write_text(xml)
     screen(ROOT/'failure-screen.png')
