@@ -1,0 +1,46 @@
+name: Span MCP and documentation exports
+on:
+  push:
+    branches: [codex/span-mcp-exports]
+    paths: ['packages/span-mcp/**','packages/docs-web/src/snippets.json','catalog/components.json','.github/workflows/span-mcp-exports.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: span-mcp-exports-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned official MCP SDK
+        working-directory: packages/span-mcp
+        run: npm install --ignore-scripts
+      - name: Real SDK stdio client and source-backed export integrity
+        working-directory: packages/span-mcp
+        run: npm test
+      - name: Generate static export and validate actual downloadable ZIP
+        run: |
+          node packages/span-mcp/scripts/export-docs.mjs
+          unzip -t packages/docs-web/public/mcp/span-mcp.zip
+          mkdir -p "$RUNNER_TEMP/span-mcp-bundle"
+          unzip -q packages/docs-web/public/mcp/span-mcp.zip -d "$RUNNER_TEMP/span-mcp-bundle"
+          npm --prefix "$RUNNER_TEMP/span-mcp-bundle/span-mcp" install --ignore-scripts
+          cd packages/span-mcp
+          SPAN_MCP_ENTRY="$RUNNER_TEMP/span-mcp-bundle/span-mcp/src/server.mjs" node --test test/mcp.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: span-developer-docs-exports
+          path: |
+            packages/docs-web/public/docs/
+            packages/docs-web/public/llms.txt
+            packages/docs-web/public/llms-full.txt
+            packages/docs-web/public/llms-components.txt
+            packages/docs-web/public/llms-patterns.txt
+            packages/docs-web/public/DESIGN.md
+            packages/docs-web/public/mcp/span-mcp.zip
