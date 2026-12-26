@@ -20,7 +20,9 @@ jobs:
           node-version: '22'
       - name: Install pinned official MCP SDK
         working-directory: packages/span-mcp
-        run: npm install --ignore-scripts
+        run: |
+          npm install --ignore-scripts
+          npm audit --omit=dev --audit-level=high
       - name: Real SDK stdio client and source-backed export integrity
         working-directory: packages/span-mcp
         run: npm test
