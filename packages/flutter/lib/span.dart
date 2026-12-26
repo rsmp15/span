@@ -14,3 +14,4 @@ export 'src/beui_fidelity.dart';
 export 'src/beui_gestures.dart';
 
 export 'src/beui_actions.dart';
+export 'src/beui_controls.dart';
