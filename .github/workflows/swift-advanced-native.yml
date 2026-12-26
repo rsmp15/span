@@ -1,0 +1,63 @@
+name: SwiftUI original advanced native components
+on:
+  push:
+    branches: ["codex/swiftui-advanced-originals"]
+    paths: ["packages/swift/**", ".github/workflows/swift-advanced-native.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: swift-advanced-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: macos-15
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Package and original inventory tests
+        run: |
+          xcodebuild -version
+          swift test --package-path packages/swift
+      - name: Boot actual iPhone simulator
+        run: |
+          DEVICE="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=json.load(sys.stdin)["devices"]; rows=[d for k,v in reversed(list(ds.items())) if "iOS" in k for d in v if d.get("isAvailable") and d["name"].startswith("iPhone")]; preferred=[d for d in rows if d["name"] in ("iPhone 16 Pro","iPhone 16")]; print((preferred or rows)[0]["udid"])')"
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl ui "$DEVICE" appearance light
+          xcrun simctl status_bar "$DEVICE" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100 || true
+          mkdir -p "$RUNNER_TEMP/swift-advanced-evidence"
+          xcrun simctl list devices booted -j > "$RUNNER_TEMP/swift-advanced-evidence/device.json"
+      - name: Exercise all fifteen original native catalog families
+        run: |
+          set -o pipefail
+          xcodebuild test -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/swift-advanced-derived" -resultBundlePath "$RUNNER_TEMP/swift-advanced-evidence/advanced.xcresult" -parallel-testing-enabled NO -only-testing:SpanCatalogUITests/SpanCatalogUITests/testAdvancedInputsAndSelection -only-testing:SpanCatalogUITests/SpanCatalogUITests/testAdvancedProgressCalendarAndFlip -only-testing:SpanCatalogUITests/SpanCatalogUITests/testAdvancedTimelineModelAndLocalAttachments -only-testing:SpanCatalogUITests/SpanCatalogUITests/testAdvancedNativeGestureControls CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/swift-advanced-evidence/xcode.log"
+      - name: Export real simulator visual evidence
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/swift-advanced-evidence/advanced.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/swift-advanced-evidence/advanced.xcresult" --output-path "$RUNNER_TEMP/swift-advanced-evidence/screenshots" || true
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SwiftUI-advanced-native-screenshots
+          path: |
+            ${{ runner.temp }}/swift-advanced-evidence/screenshots/*.png
+            ${{ runner.temp }}/swift-advanced-evidence/screenshots/manifest.json
+            ${{ runner.temp }}/swift-advanced-evidence/device.json
+            ${{ runner.temp }}/swift-advanced-evidence/xcode.log
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: SwiftUI-advanced-native-diagnostics
+          path: ${{ runner.temp }}/swift-advanced-evidence/advanced.xcresult
+          if-no-files-found: ignore
+      - name: Package verified simulator build
+        run: ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/swift-advanced-derived/Build/Products/Debug-iphonesimulator/SpanCatalog.app" "$RUNNER_TEMP/SpanCatalog-advanced-ios-simulator.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SpanCatalog-advanced-ios-simulator
+          path: ${{ runner.temp }}/SpanCatalog-advanced-ios-simulator.zip

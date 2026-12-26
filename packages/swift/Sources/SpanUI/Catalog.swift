@@ -14,10 +14,11 @@ public struct SpanCatalog: View {
         let p = SpanPalette(dark:scheme == .dark)
         let baseResults = SpanComponent.allCases.filter { query.isEmpty || $0.rawValue.localizedCaseInsensitiveContains(query) }
         let motionResults = SpanMotionComponent.allCases.filter { query.isEmpty || $0.rawValue.localizedCaseInsensitiveContains(query) }
+        let advancedResults = SpanAdvancedComponent.allCases.filter { query.isEmpty || $0.rawValue.localizedCaseInsensitiveContains(query) }
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment:.leading,spacing:16) {
-                    if query.isEmpty { SpanText("Span",type:.h1); SpanDescription("106 native SwiftUI component families") }
+                    if query.isEmpty { SpanText("Span",type:.h1); SpanDescription("121 native SwiftUI component families") }
                     SpanSearchField(text:$query)
                     if !baseResults.isEmpty { SpanListGroup {
                         ForEach(baseResults) { item in
@@ -33,10 +34,23 @@ public struct SpanCatalog: View {
                             SpanSeparator()
                         }
                     } }
+                    if !advancedResults.isEmpty {
+                        if query.isEmpty { SpanText("Advanced",type:.h2) }
+                        SpanListGroup {
+                            ForEach(advancedResults) { item in
+                                Button { path.append(item) } label: {
+                                    HStack { SpanText(item.rawValue); Spacer(); Image(systemName:"chevron.right").foregroundStyle(p.muted).font(.caption) }
+                                        .frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,12).contentShape(Rectangle())
+                                }.buttonStyle(.plain).accessibilityIdentifier("catalog-" + item.rawValue)
+                                SpanSeparator()
+                            }
+                        }
+                    }
                 }.padding(20)
             }.scrollDismissesKeyboard(.interactively).background(p.background)
              .navigationTitle("Components").navigationDestination(for:SpanComponent.self) { component in SpanComponentExample(component) }
              .navigationDestination(for:SpanMotionComponent.self) { component in SpanMotionComponentExample(component) }
+             .navigationDestination(for:SpanAdvancedComponent.self) { component in SpanAdvancedComponentExample(component) }
         }
     }
 }

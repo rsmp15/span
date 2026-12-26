@@ -190,4 +190,171 @@ final class SpanCatalogUITests: XCTestCase {
             try waitMotionPhase("finished", token: token)
         }
     }
+
+    private func openAdvanced(_ id:String,_ app:XCUIApplication) {
+        let search=app.textFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout:8),app.debugDescription)
+        let clear=app.buttons["Clear search"]
+        if clear.exists {clear.tap()}
+        search.tap()
+        search.typeText(id)
+        let row=app.buttons["catalog-"+id]
+        XCTAssertTrue(row.waitForExistence(timeout:8),id)
+        if !row.isHittable {app.swipeUp()}
+        row.tap()
+        XCTAssertTrue(app.navigationBars[id].waitForExistence(timeout:8),app.debugDescription)
+        XCTAssertTrue(app.staticTexts["advanced-state"].waitForExistence(timeout:5),id)
+    }
+    private func advancedState(_ text:String,_ app:XCUIApplication) {
+        let state=app.staticTexts["advanced-state"]
+        XCTAssertTrue(state.waitForExistence(timeout:5),app.debugDescription)
+        XCTAssertEqual(state.label,text)
+    }
+    private func advancedCapture(_ name:String,_ app:XCUIApplication) {
+        Thread.sleep(forTimeInterval:0.45)
+        let a=XCTAttachment(screenshot:app.screenshot())
+        a.name="Span-advanced-"+name;a.lifetime = .keepAlways;add(a)
+    }
+    private func advancedButton(_ label:String,_ app:XCUIApplication)->XCUIElement {
+        let b=app.buttons[label]
+        XCTAssertTrue(b.waitForExistence(timeout:5),app.debugDescription)
+        if !b.isHittable{app.swipeUp()}
+        XCTAssertTrue(b.isHittable,app.debugDescription);return b
+    }
+
+    func testAdvancedInputsAndSelection() {
+        let app=XCUIApplication();app.launch()
+        openAdvanced("autocomplete",app)
+        let search=app.textFields["Search options"]
+        XCTAssertTrue(search.waitForExistence(timeout:5))
+        search.tap();search.typeText("Te")
+        XCTAssertTrue(app.buttons["Texas"].waitForExistence(timeout:5),app.debugDescription)
+        XCTAssertTrue(app.buttons["Tennessee"].exists)
+        XCTAssertFalse(app.buttons["New York"].exists)
+        app.buttons["Texas"].tap()
+        advancedState("Selected: Texas",app);advancedCapture("autocomplete",app);back(app)
+
+        openAdvanced("combo-box",app)
+        advancedButton("Combobox options",app).tap()
+        advancedButton("Ready",app).tap()
+        advancedState("Selected: Ready",app)
+        let text=app.textFields["Combobox value"]
+        XCTAssertTrue(text.waitForExistence(timeout:5))
+        text.tap()
+        text.typeText(String(repeating:XCUIKeyboardKey.delete.rawValue,count:5)+"Custom project")
+        advancedButton("combo-commit-custom",app).tap()
+        advancedState("Selected: Custom project",app);advancedCapture("combo-box",app);back(app)
+
+        openAdvanced("morph-tabs",app)
+        let saved=advancedButton("Saved",app);saved.tap();XCTAssertTrue(saved.isSelected)
+        advancedState("Selected: saved",app);advancedCapture("morph-tabs",app);back(app)
+
+        openAdvanced("number-stepper",app)
+        advancedButton("Increase value",app).tap()
+        advancedButton("Increase value",app).tap()
+        advancedButton("Decrease value",app).tap()
+        advancedState("Quantity: 3",app);advancedCapture("number-stepper",app)
+    }
+    func testAdvancedProgressCalendarAndFlip() {
+        let app=XCUIApplication();app.launch()
+        for id in ["progress-bar","progress-circle"]{
+            openAdvanced(id,app)
+            advancedState("Progress: 35%",app)
+            advancedButton("Advance progress",app).tap()
+            advancedState("Progress: 50%",app);advancedCapture(id,app);back(app)
+        }
+        openAdvanced("date-picker",app)
+        advancedState("Date: 2027-01-15",app)
+        let query=NSPredicate(format:"(label CONTAINS[c] %@ AND label CONTAINS[c] %@) OR label == %@","January","20","20")
+        let dayButton=app.buttons.matching(query).firstMatch
+        let dayCell=app.cells.matching(query).firstMatch
+        let dayText=app.staticTexts.matching(query).firstMatch
+        var day=dayButton
+        if !day.exists {day=dayCell}
+        if !day.exists {day=dayText}
+        XCTAssertTrue(day.waitForExistence(timeout:8),app.debugDescription)
+        if !day.isHittable {app.swipeUp()}
+        day.tap();advancedState("Date: 2027-01-20",app);advancedCapture("date-picker",app);back(app)
+        openAdvanced("flip-card",app)
+        advancedButton("Flip card",app).tap()
+        advancedState("Back",app);advancedCapture("flip-card-back",app)
+        advancedButton("Flip card",app).tap()
+        advancedState("Front",app);advancedCapture("flip-card-front",app)
+    }
+    func testAdvancedTimelineModelAndLocalAttachments() {
+        let app=XCUIApplication();app.launch()
+        openAdvanced("timeline",app)
+        advancedButton("Ready",app).tap()
+        advancedState("Selected: ready",app)
+        XCTAssertTrue(app.staticTexts["Your files are ready to review."].waitForExistence(timeout:5))
+        advancedCapture("timeline",app);back(app)
+
+        openAdvanced("model-selector",app)
+        advancedButton("Choose model",app).tap()
+        advancedButton("Vision",app).tap()
+        advancedState("Selected: vision",app);advancedCapture("model-selector",app);back(app)
+
+        openAdvanced("chat-attachment",app)
+        advancedButton("Add attachment",app).tap()
+        let cancel=app.buttons["Cancel"]
+        XCTAssertTrue(cancel.waitForExistence(timeout:10),app.debugDescription)
+        advancedCapture("native-file-importer",app)
+        cancel.tap()
+        advancedState("Attachments: 0",app)
+        // This is an actual original local file written by the demo, not a
+        // claim that the user selected an existing file or sent an upload.
+        advancedButton("Attach generated sample",app).tap()
+        advancedState("Attachments: 1",app)
+        XCTAssertTrue(app.staticTexts["Span sample.txt"].waitForExistence(timeout:5))
+        advancedCapture("chat-attachment-local-file",app)
+        advancedButton("Remove Span sample.txt",app).tap()
+        advancedState("Attachments: 0",app)
+    }
+    private func advancedHorizontalDrag(_ visible:XCUIElement,_ app:XCUIApplication) {
+        XCTAssertTrue(visible.waitForExistence(timeout:5),app.debugDescription)
+        let y=max(0,visible.frame.midY-45)
+        let start=app.coordinate(withNormalizedOffset:.zero).withOffset(CGVector(dx:app.frame.width*0.82,dy:y))
+        let end=app.coordinate(withNormalizedOffset:.zero).withOffset(CGVector(dx:app.frame.width*0.18,dy:y))
+        start.press(forDuration:0.05,thenDragTo:end,withVelocity:.slow,thenHoldForDuration:0)
+        Thread.sleep(forTimeInterval:0.65)
+    }
+    func testAdvancedNativeGestureControls() {
+        let app=XCUIApplication();app.launch()
+        openAdvanced("motion-parallax-carousel",app)
+        advancedState("Slide: Alpine morning",app)
+        advancedHorizontalDrag(app.staticTexts["Alpine morning"],app)
+        advancedState("Slide: Coastal light",app);advancedCapture("motion-parallax-carousel",app)
+        advancedButton("Previous slide",app).tap()
+        advancedState("Slide: Alpine morning",app);back(app)
+
+        openAdvanced("motion-stack-carousel",app)
+        advancedState("Card: Alpine morning",app)
+        advancedHorizontalDrag(app.staticTexts["Alpine morning"],app)
+        advancedState("Card: Coastal light",app);advancedCapture("motion-stack-carousel",app)
+        advancedButton("Previous slide",app).tap()
+        advancedState("Card: Alpine morning",app);back(app)
+
+        openAdvanced("motion-swipe-actions",app)
+        let proposal=app.staticTexts["Draft proposal"]
+        XCTAssertTrue(proposal.waitForExistence(timeout:5),app.debugDescription)
+        proposal.swipeLeft()
+        advancedButton("Archive",app).tap()
+        advancedState("Archived: 1 · Rows: 3",app)
+        let assets=app.staticTexts["Brand assets"]
+        assets.swipeLeft()
+        advancedButton("Delete",app).tap()
+        advancedState("Archived: 1 · Rows: 2",app);advancedCapture("motion-swipe-actions",app);back(app)
+
+        openAdvanced("motion-draggable-card",app)
+        advancedState("Offset: 0, 0",app)
+        let card=app.descendants(matching:.any).matching(identifier:"Move this card").firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout:5),app.debugDescription)
+        let initial=card.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.5))
+        let destination=initial.withOffset(CGVector(dx:84,dy:48))
+        initial.press(forDuration:0.07,thenDragTo:destination,withVelocity:.slow,thenHoldForDuration:0)
+        Thread.sleep(forTimeInterval:0.6)
+        XCTAssertNotEqual(app.staticTexts["advanced-state"].label,"Offset: 0, 0",app.debugDescription)
+        advancedCapture("motion-draggable-card",app)
+        advancedButton("Reset position",app).tap();advancedState("Offset: 0, 0",app)
+    }
 }

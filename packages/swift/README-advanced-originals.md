@@ -1,0 +1,67 @@
+# Original advanced native controls
+
+This independent SwiftUI collection provides the 15 shared advanced Span IDs.
+These are **original native implementations of common UI patterns**, not
+copied proprietary Pro source/assets or a claim of exact commercial parity.
+Public SDK first; native layout, bindings, accessible system controls and
+gesture APIs, with app-owned state. No remote model calls or paid services.
+
+| Shared ID | Native SwiftUI API | Real interaction |
+| --- | --- | --- |
+| autocomplete | SpanAutocomplete | filtered live text suggestions, commits selection |
+| combo-box | SpanComboBox | editable draft, option choice/custom commit |
+| morph-tabs | SpanMorphTabs | selected label expansion, native matched geometry |
+| number-stepper | SpanNumberStepper | bounded editing, decrement/increment |
+| progress-bar | SpanProgressBar | determinate native ProgressView |
+| progress-circle | SpanProgressCircle | determinate native Shape ring |
+| date-picker | SpanDatePicker | graphical system calendar |
+| flip-card | SpanFlipCard | actual native 3D flip and two faces |
+| timeline | SpanTimeline | opens selected step and updates status |
+| model-selector | SpanModelSelector | system Menu updates caller-owned ID only |
+| chat-attachment | SpanChatAttachments | actual system fileImporter, local URLs and removal |
+| motion-parallax-carousel | SpanParallaxCarousel | actual iOS native paging and scroll-offset parallax |
+| motion-stack-carousel | SpanStackCarousel | cyclic stack swipe/snap, not dismissible deck |
+| motion-swipe-actions | SpanSwipeActions | native iOS List contextual archive/favorite/delete |
+| motion-draggable-card | SpanDraggableCard | actual bounded drag with grid snapping, not reordering |
+
+Install as the existing SpanUI Swift package and `import SpanUI`; examples
+are part of the actual application catalog. On iOS 16+ all are real SwiftUI;
+macOS 13+ uses native context menus instead of iOS swipe actions and the
+carousel exposes controlled previous/next navigation rather than iOS-only
+page style. Native system controls preserve their OS-specific rendering.
+
+Examples use sample data and generated gradients/SF Symbols, no remote
+artwork. The chat attachment demo explicitly generates a real local text
+sample as a separate action. File Importer receives caller-owned local URLs;
+the library does not read/upload those file bytes. When using returned
+security-scoped URLs outside the picker, the caller is responsible for
+requesting and relinquishing scoped access and retaining bookmarks as needed.
+Model selection changes only the bound ID; it does not invoke inference.
+
+Actual component entry points and complete sample wiring:
+
+- `Sources/SpanUI/AdvancedControls.swift`: input/navigation/progress/calendar/timeline/model/attachments
+- `Sources/SpanUI/AdvancedMotion.swift`: flip and distinct gesture patterns
+- `Sources/SpanUI/AdvancedCatalog.swift`: 15 real app routes
+
+```swift
+import SwiftUI
+import SpanUI
+
+struct LocationExample: View {
+    @State private var query = ""
+    @State private var selection: String?
+    var body: some View {
+        SpanAutocomplete(options: ["California", "Tennessee", "Texas"],
+                         query: $query, selection: $selection)
+    }
+}
+```
+
+The dedicated CI workflow builds the actual iOS app and drives native
+XCTest search/navigation, real typing, selection, date picker, file picker
+presentation/cancellation, generated local file attachment/removal,
+native card drag/swipes and paging. Actual screenshots are exported;
+a successful build or static source is not counted as interactive
+verification without the complete exact test run. No pixel-perfect
+Pro comparison asserted.

@@ -83,4 +83,16 @@ final class SpanUITests: XCTestCase {
         XCTAssertEqual(SpanNativeMotion.accordionDamping, 140)
         XCTAssertEqual(SpanNativeMotion.accordionFadeDuration, 0.2)
     }
+
+    func testOriginalAdvancedInventoryAndGridSnapping() {
+        let ids=Set(SpanAdvancedComponent.allCases.map(\.rawValue))
+        XCTAssertEqual(ids.count,15)
+        XCTAssertTrue(ids.isDisjoint(with:SpanComponent.allCases.map(\.rawValue)))
+        XCTAssertTrue(ids.isDisjoint(with:SpanMotionComponent.allCases.map(\.rawValue)))
+        XCTAssertEqual(SpanDragGrid.snap(73,limit:100,step:24),72)
+        XCTAssertEqual(SpanDragGrid.snap(-37,limit:100,step:24),-48)
+        XCTAssertEqual(SpanDragGrid.snap(200,limit:100,step:24),96)
+        XCTAssertEqual(SpanDragGrid.snap(0,limit:0,step:24),0)
+        XCTAssertEqual(SpanCarouselItem(id:"original",title:"Original",detail:"Native",icon:"star",colors:[]).id,"original")
+    }
 }
