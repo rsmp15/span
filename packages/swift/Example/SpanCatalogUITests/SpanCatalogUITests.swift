@@ -10,8 +10,10 @@ final class SpanCatalogUITests: XCTestCase {
     private func open(_ id: String, _ app: XCUIApplication) {
         let search = app.textFields.firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 8))
+        let clear = app.buttons["Clear search"]
+        if clear.exists { clear.tap() }
         search.tap()
-        if let old = search.value as? String, !old.isEmpty, old != "Search" { search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue,count:old.count)) }
+        XCTAssertTrue((search.value as? String ?? "") == "Search" || (search.value as? String ?? "").isEmpty, app.debugDescription)
         search.typeText(id)
         let row = app.buttons["catalog-" + id]
         XCTAssertTrue(row.waitForExistence(timeout:8),id)
