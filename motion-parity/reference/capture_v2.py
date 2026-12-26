@@ -33,6 +33,14 @@ def wait_state(expected,timeout=20):
 def screen(path):
     path.write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']))
 def center(b):return ((b[0]+b[2])//2,(b[1]+b[3])//2)
+def support_bounds(xml):
+    labels=['motion button','motion switch','motion slider track','motion slider thumb','motion tab short','motion tab long','motion select','motion option one','motion option two']
+    result={}
+    for label in labels:
+        if find_node(xml,label) is not None:
+            try:result[label]=bounds(xml,label)
+            except RuntimeError:pass
+    return result
 
 def capture(name,label,gesture,duration,before_states,after_states,variant,extra=None):
     before_xml,before_state=wait_state(before_states)
@@ -82,7 +90,8 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
           'gestureDurationMs':duration,'sourceRun':os.environ['GITHUB_RUN_ID'],
           'gestureDispatchSecondsAfterHostRecordStart':dispatch,'gestureBoundsPx':b,
           'gestureStartPx':[x,y],'gestureEndPx':[x2,y2],'geometryBasis':geometry_basis,
-          'sliderTrackBoundsPx':track,'widthPx':stream['width'],'heightPx':stream['height'],
+          'sliderTrackBoundsPx':track,'relatedBoundsBeforePx':support_bounds(before_xml),
+          'relatedBoundsAfterPx':support_bounds(after_xml),'widthPx':stream['width'],'heightPx':stream['height'],
           'avgFrameRate':stream['avg_frame_rate'],'rFrameRate':stream['r_frame_rate'],
           'sourceCommit':'13a45304e1996711ab0dc15f700d24d2027a5b6a','fixture':'motion-reference-v2',
           'platform':'android-emulator','density':density_info,'sdk':adb('shell','getprop','ro.build.version.sdk'),
