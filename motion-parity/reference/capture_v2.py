@@ -9,7 +9,16 @@ def snapshot():
     return adb('shell','cat','/sdcard/span-motion-v2.xml')
 def get_nodes(xml):return list(ET.fromstring(xml).iter('node'))
 def find_node(xml,label):
-    return next((n for n in get_nodes(xml) if label in (n.get('text'),n.get('content-desc'))),None)
+    nodes=get_nodes(xml)
+    exact=next((n for n in nodes if label in (n.get('text'),n.get('content-desc'))),None)
+    if exact is not None:return exact
+    # Actual Android RN accessibility appends localized value to Switch and
+    # Slider target descriptions (e.g. "motion slider thumb, 25"). State
+    # assertions remain exact and are never accepted by prefix matching.
+    if label in ('motion switch','motion slider thumb','motion option one','motion option two'):
+        matches=[n for n in nodes if (n.get('content-desc') or '').startswith(label+',')]
+        if len(matches)==1:return matches[0]
+    return None
 def bounds(xml,label):
     n=find_node(xml,label)
     if n is None:raise RuntimeError('Missing actual control: '+label)
@@ -125,8 +134,23 @@ def main():
     adb('shell','cmd','uimode','night','no')
     print('Native launch:',adb('shell','am','start','-W','-n','dev.span.motionref/.MainActivity'),flush=True)
     wait_state(['Button state: Count 0'])
+    videos=[]
+    button_hold=['button-press','motion button','hold',350,['Button state: Count 0'],['Button state: Count 1'],'primary',None]
+    hold_outcome='not-attempted'
+    try:
+        videos.append(capture(*button_hold))
+        hold_outcome='actual hold activated once'
+    except RuntimeError:
+        # A prior real RN hold left Count 0 unchanged. Re-assert the actual
+        # state before a distinct tap. Never label a tap as a matching hold.
+        wait_state(['Button state: Count 0'])
+        hold_outcome='actual hold did not activate; unpaired hold diagnostic retained'
+        for file in ROOT.glob('button-press-*'):
+            file.rename(file.with_name(file.name.replace('button-press-','button-hold-no-activation-',1)))
+        raw=ROOT/'button-press.mp4'
+        if raw.exists():raw.rename(ROOT/'button-hold-no-activation.mp4')
+        videos.append(capture('button-press','motion button','tap',0,['Button state: Count 0'],['Button state: Count 1'],'primary'))
     plan=[
-      ('button-press','motion button','hold',350,['Button state: Count 0'],['Button state: Count 1'],'primary',None),
       ('switch-select','motion switch','hold',350,['Switch state: Off'],['Switch state: On'],'default',None),
       ('switch-deselect','motion switch','hold',350,['Switch state: On'],['Switch state: Off'],'default',None),
       ('slider-increase','motion slider thumb','drag',400,['Slider state: 25'],['Slider state: 74','Slider state: 75','Slider state: 76'],'horizontal','right'),
@@ -136,6 +160,7 @@ def main():
       ('select-open','motion select','tap',0,['Select state: Closed One'],['motion option two'],'popover',None),
       ('select-choose','motion option two','tap',0,['motion option two'],['Select state: Closed Two'],'popover',None),
     ]
-    videos=[capture(*case) for case in plan]
-    (ROOT/'manifest.json').write_text(json.dumps({'fixture':'motion-reference-v2','videos':videos,'missing':[]},indent=2))
+    videos.extend(capture(*case) for case in plan)
+    (ROOT/'manifest.json').write_text(json.dumps({'fixture':'motion-reference-v2','videos':videos,'missing':[],
+        'buttonHoldOutcome':hold_outcome},indent=2))
 if __name__=='__main__':main()
