@@ -59,11 +59,11 @@ def capture(component,label,result,kind):
         # Native accessibility merges the handle label into the full-width row.
         # Upstream 44dp grip leads the row with 4dp inset; center=26dp.
         x=round(b[0]+26*scale);x2=x
-        y2=y+min(460,int(h*.192))
+        y2=y+min(380,int(h*.16))
     remote='/sdcard/'+component+'.mp4';f=ROOT/(component+'.mp4')
     adb('shell','rm','-f',remote)
-    rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','6',remote])
-    start=time.monotonic();time.sleep(1.2);dispatch=time.monotonic()-start
+    start=time.monotonic();rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','10' if kind in ('left','right') else '6',remote])
+    time.sleep(1.2);dispatch=time.monotonic()-start;gesture_start=time.monotonic()
     if kind=='tap':adb('shell','input','tap',x,y)
     elif kind=='down':
         # Hold the actual leading grip, then move the native pointer. The
@@ -75,7 +75,16 @@ def capture(component,label,result,kind):
             adb('shell','input','motionevent','MOVE',x,round(y+(y2-y)*step/8))
             time.sleep(.06)
         adb('shell','input','motionevent','UP',x,y2)
-    else:adb('shell','input','swipe',x,y,x2,y2,500)
+    else:
+        adb('shell','input','motionevent','DOWN',x,y)
+        time.sleep(.05)
+        for step in range(1,13):
+            adb('shell','input','motionevent','MOVE',round(x+(x2-x)*step/12),y)
+            time.sleep(.035)
+        time.sleep(.15)
+        adb('shell','input','motionevent','UP',x2,y2)
+    host_elapsed=(time.monotonic()-gesture_start)*1000
+    if rec.poll() is not None:raise RuntimeError('Original native recorder ended before actual input completed')
     rec.wait(timeout=15)
     if rec.returncode:raise RuntimeError('screenrecord failed '+component)
     adb('pull',remote,f)
@@ -86,6 +95,8 @@ def capture(component,label,result,kind):
     (ROOT/(component+'-after.xml')).write_text(xml)
     after=screen(component+'-after.png');after_bounds=related(xml,related_labels)
     actual_order=None
+    if component=='motion-swipe-deck' and not bounds(xml,'Kai, card 2 of 5'):raise RuntimeError('Actual next card not visible')
+    if component=='motion-swipeable-list' and bounds(xml,'Inspect data flow'):raise RuntimeError('Actual original row remains')
     if component=='motion-sortable-stack':
         expected=['Build component','Verify behavior','Inspect data flow']
         rows=[]
@@ -109,8 +120,11 @@ def capture(component,label,result,kind):
             'rawFrames':len(probe['frames']),'avgFrameRate':meta['avg_frame_rate'],'rFrameRate':meta['r_frame_rate'],
             'relatedBoundsBeforePx':before_bounds,'relatedBoundsAfterPx':after_bounds,'gestureDispatchSecondsAfterHostRecordStart':dispatch,
             'actualInitialRowOrder':before_order,'actualFinalRowOrder':actual_order,
-            'gesture':kind,'gestureDurationMs':nominal_ms,'gestureDurationBasis':'Nominal ADB duration or 450ms hold + 8 scheduled 60ms moves; native delivery overhead not measured',
-            'gestureMethod':'ADB motionevent actual DOWN/MOVE/UP' if kind=='down' else 'ADB input actual tap/swipe',
+            'gesture':kind,'gestureDurationMs':round(host_elapsed) if kind in ('left','right') else nominal_ms,
+            'gestureNominalDurationMs':nominal_ms,'gestureProfile':'stepwise-12-move-final150ms' if kind in ('left','right') else 'original',
+            'gestureHostCommandElapsedMs':host_elapsed,
+            'gestureDurationBasis':'Actual host elapsed for horizontal stepwise commands, not native delivery; sort/tap nominal',
+            'gestureInputMethod':'actual adb DOWN+12 MOVE+150ms final dwell+UP, host duration not native delivery clock' if kind in ('left','right') else 'actual adb input tap or DOWN+8 MOVE+UP source sequence, host timing nominal',
             'gestureBoundsPx':b,'startPx':[x,y],'endPx':[x2,y2],'gestureStartPx':[x,y],'gestureEndPx':[x2,y2],
             'assertedBefore':'Ready','assertedAfter':result,
             'assertedBeforeOrder':before_order,
