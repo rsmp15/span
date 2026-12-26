@@ -111,7 +111,7 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
     adb('shell','rm','-f',remote)
     native_sdk_hold=gesture=='hold' and os.environ.get('SPAN_NATIVE_SDK_TOUCH')=='1'
     touch_result=None
-    start=time.monotonic();rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','18000000','--time-limit','7' if native_sdk_hold else '5',remote])
+    start=time.monotonic();rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate',os.getenv('SPAN_REFERENCE_BIT_RATE','18000000'),'--time-limit','7' if native_sdk_hold else '5',remote])
     try:
         time.sleep(1.2)
         dispatch=time.monotonic()-start
@@ -149,6 +149,7 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
           'platform':'android-emulator','density':density_info,'sdk':adb('shell','getprop','ro.build.version.sdk'),
           'before':before.name,'after':after.name,'beforeSha256':digest(before),'afterSha256':digest(after),
           'assertedBefore':before_state,'assertedAfter':after_state,'rawFrames':len(frames),
+          'captureBitRateRequestBps':int(os.getenv('SPAN_REFERENCE_BIT_RATE','18000000')),
           'captureMethod':'Original Android screenrecord VFR; no held, interpolated or normalized frames'}
     (ROOT/(name+'.json')).write_text(json.dumps(meta,indent=2));print(json.dumps(meta),flush=True)
     return meta
