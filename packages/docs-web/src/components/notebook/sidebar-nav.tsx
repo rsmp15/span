@@ -16,12 +16,16 @@ function NodeLabel({node}: {node: PageNode}) {
 function NodeList({nodes,current}: {nodes: PageNode[]; current: string}) {
   return nodes.map((node) => <SidebarItem key={node.url} href={node.url} data-active={node.url === current}><NodeLabel node={node}/></SidebarItem>);
 }
-export function SidebarNav({component}: {component:string|null}) {
+export function SidebarNav({component,guide}: {component:string|null;guide?:string|null}) {
   const current = component ? "?component="+component : "./";
   return <>
     <SidebarSeparator>Getting Started</SidebarSeparator>
-    <SidebarItem href="./#setup">Quick Start</SidebarItem>
-    <SidebarItem href="./" data-active={!component}>All Components</SidebarItem>
+    <SidebarItem href="./" data-active={!component&&!guide}>Overview</SidebarItem>
+    {["flutter","swiftui","kotlin"].map((id,i)=><SidebarItem key={id} href={"?guide="+id} data-active={guide===id}>{["Flutter","SwiftUI","Kotlin Compose"][i]}</SidebarItem>)}
+    <SidebarItem href="?guide=implementation" data-active={guide==="implementation"}>Implementation</SidebarItem>
+    <SidebarItem href="?guide=mcp" data-active={guide==="mcp"}>AI tools & MCP</SidebarItem>
+    <SidebarItem href="?guide=licenses" data-active={guide==="licenses"}>Licenses</SidebarItem>
+    <SidebarItem href="./#components">All Components</SidebarItem>
     <SidebarSeparator>Components</SidebarSeparator>
     {catalog.categories.map(category => <section key={category.id}>
       <SidebarSeparator>{category.title}</SidebarSeparator>

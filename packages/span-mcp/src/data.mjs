@@ -1,0 +1,82 @@
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+
+export const packageRoot = fileURLToPath(new URL('../', import.meta.url));
+export const repoRoot = path.resolve(packageRoot, '../..');
+export const frameworks = Object.freeze({
+  flutter: { title: 'Flutter', snippetKey: 'flutter', language: 'dart', catalogKey:'flutter',
+    package:'span', install:'Local path dependency to packages/flutter, then import package:span/span.dart.',
+    requirements:'Dart ^3.13.0 (actual pubspec constraint), Flutter 3.47.0 for the source project; no registry publication.',
+    sourceDir:'packages/flutter', config:'packages/flutter/pubspec.yaml',
+    setupCode:"dependencies:\n  span:\n    path: /absolute/path/to/span/packages/flutter",
+    implementation:'packages/flutter/lib/span.dart',
+    theme:'spanTheme(), SpanTokens.of(context)' },
+  swiftui: { title:'SwiftUI', snippetKey:'swift', language:'swift', catalogKey:'swiftui',
+    package:'SpanUI', install:'In Xcode add the local Swift package at packages/swift; link product SpanUI and import SpanUI.',
+    requirements:'Swift tools 5.9; iOS 16+, macOS 13+ package target (mobile coverage does not establish macOS UI parity).',
+    sourceDir:'packages/swift', config:'packages/swift/Package.swift',
+    setupCode:'import SwiftUI\nimport SpanUI',
+    implementation:'packages/swift/Sources/SpanUI',
+    theme:'Use the package tokens and SwiftUI environment color scheme.' },
+  kotlin: { title:'Kotlin / Jetpack Compose', snippetKey:'kotlin', language:'kotlin', catalogKey:'kotlin',
+    package:'dev.span.ui', install:'Include the local packages/kotlin/span Gradle Android library module into your settings and depend on project(":span"). Import dev.span.ui.*.',
+    requirements:'JDK 17, Android minSdk 24, compileSdk 35, Gradle 8.9, AGP 8.7.3, Kotlin 2.0.21, Compose BOM 2024.12.01 (source build configuration).',
+    sourceDir:'packages/kotlin/span', config:'packages/kotlin/span/build.gradle.kts',
+    setupCode:'// settings.gradle.kts\ninclude(":span")\nproject(":span").projectDir = file("/absolute/path/to/span/packages/kotlin/span")\n\n// app/build.gradle.kts\ndependencies { implementation(project(":span")) }',
+    implementation:'packages/kotlin/span/src/main/kotlin/dev/span/ui',
+    theme:'SpanTheme { /* component content */ }' },
+});
+export const upstream = {
+  hero: { repository:'https://github.com/heroui-inc/heroui-native', version:'1.1.2', commit:'13a45304e1996711ab0dc15f700d24d2027a5b6a', license:'Apache-2.0' },
+  beui: { repository:'https://github.com/starc007/beui-native', version:'pinned public source', commit:'2398ef944a08417486b57e2882cb7d887a8b1c3e', license:'MIT' },
+  heroWeb: { repository:'https://github.com/heroui-inc/heroui', version:'v3 source', commit:'ce26c59bbf674e0c54ae48342c4068bc4c158d49', license:'Apache-2.0' },
+  beuiWeb: { repository:'https://github.com/starc007/ui-components', version:'pinned public source', commit:'0820a358bf817735809e2574f9477344df14665a', license:'MIT' }
+};
+export const scope = 'Source-backed examples from the Span catalog; independent native adaptations. Source distribution only: not published to pub.dev, Swift package registry, Maven Central or npm. Catalog rendering and representative interactions do not establish exhaustive API, variant, pixel, frame, accessibility, or production parity.';
+export const hash = value => createHash('sha256').update(value).digest('hex');
+export const readJson = async file => JSON.parse(await readFile(file, 'utf8'));
+const sourceUrl = /^https:\/\/github\.com\/rsmp15\/span\/blob\/[a-f0-9]{40}\/packages\/(flutter|swift|kotlin)\/.+(?:#L\d+(?:-L\d+)?)?$/;
+export const title = id => id.split('-').map(x => x === 'otp' ? 'OTP' : x[0].toUpperCase()+x.slice(1)).join(' ');
+
+export async function buildSnapshot(root = repoRoot) {
+  const raw = await readJson(path.join(root,'catalog/components.json'));
+  const snippets = await readJson(path.join(root,'packages/docs-web/src/snippets.json'));
+  const seen = new Set();
+  const components = raw.components.map(c => {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.id) || seen.has(c.id)) throw Error('Invalid/duplicate catalog ID: '+c.id);
+    if (!['core','motion'].includes(c.family)) throw Error('Unknown family: '+c.family);
+    seen.add(c.id);
+    const examples = {};
+    for (const [f, meta] of Object.entries(frameworks)) {
+      const item = snippets[c.id]?.[meta.snippetKey];
+      if (!item || typeof item.code !== 'string' || !item.code.trim() || !sourceUrl.test(item.source)) throw Error('Missing source-backed '+f+' example: '+c.id);
+      if (item.implementation && !sourceUrl.test(item.implementation)) throw Error('Invalid implementation source: '+c.id);
+      examples[f] = { code:item.code, source:item.source, ...(item.implementation?{implementation:item.implementation}:{}), language:meta.language,
+        verification:c[meta.catalogKey]??'not recorded', sha256:hash(item.code) };
+    }
+    return { id:c.id,title:title(c.id),family:c.family,upstream:c.family==='motion'?upstream.beui:upstream.hero,examples };
+  });
+  if (components.length !== 106 || components.filter(c=>c.family==='core').length!==44 || components.filter(c=>c.family==='motion').length!==62)
+    throw Error('Expected exact 44 core and 62 motion component families.');
+  let docsRevision;
+  try { docsRevision=execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(); } catch { docsRevision=null; }
+  return { schemaVersion:1,docsRevision,catalogSha256:hash(await readFile(path.join(root,'catalog/components.json'))),
+    snippetsSha256:hash(await readFile(path.join(root,'packages/docs-web/src/snippets.json'))),
+    scope,upstream,frameworks,components };
+}
+export async function loadSnapshot() {
+  // Bundled offline snapshot wins; in an actual repository read only the two
+  // fixed generated source-data paths. No user-supplied file or URL access.
+  try { return await readJson(path.join(packageRoot,'snapshot.json')); }
+  catch (e) { if (e.code!=='ENOENT') throw e; return buildSnapshot(); }
+}
+export const summary = c => ({ id:c.id,title:c.title,family:c.family,frameworks:Object.keys(c.examples),verification:Object.fromEntries(Object.entries(c.examples).map(([f,v])=>[f,v.verification])) });
+export function search(snapshot, query, family, limit=20) {
+  const terms=query.toLowerCase().trim().split(/[^a-z0-9]+/).filter(Boolean);
+  const score=c=>terms.reduce((n,t)=>n+(c.id===t?100:c.id.includes(t)?10:0),0);
+  return snapshot.components.filter(c=>(!family||c.family===family)&&terms.every(t=>c.id.includes(t)))
+    .sort((a,b)=>score(b)-score(a)||a.id.localeCompare(b.id)).slice(0,limit).map(summary);
+}

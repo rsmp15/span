@@ -76,3 +76,9 @@ SHA-256: 58e2ab0318adbf6dc5bed2e234383ed2bb2fa257ce0c93cea20a86c595fb5f16.
 It is not part of the Apache-2.0 or MIT code licenses; no independent public
 redistribution permission or Apple affiliation is asserted. Native screen
 recordings retain their original device/platform provenance and pixels.
+
+Developer page actions adapt HeroUI React documentation source at ce26c59b:
+  apps/docs/src/components/ai/page-actions.tsx
+  apps/docs/src/components/ai/prompts.ts
+  apps/docs/src/components/ai/copy-prompt.tsx
+Changes: local Span Markdown exports and prompts, no hosted AI service, no upstream branding.

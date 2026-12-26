@@ -6,18 +6,18 @@ import {LayoutBody} from "./client";
 import {SidebarContent,SidebarViewport} from "./sidebar";
 import {SidebarNav} from "./sidebar-nav";
 const ICON_BUTTON = "docs-pill docs-pill-segment inline-flex size-8 items-center justify-center [&_svg]:size-4";
-export function DocsLayout({actions,children,sidebarHeader,mobileTitle,component}: {actions:ReactNode;children:ReactNode;sidebarHeader:ReactNode;mobileTitle:ReactNode;component:string|null;}) {
+export function DocsLayout({actions,children,sidebarHeader,mobileTitle,component,guide}: {actions:ReactNode;children:ReactNode;sidebarHeader:ReactNode;mobileTitle:ReactNode;component:string|null;guide?:string|null;}) {
   const [open,setOpen] = useState(false);
   return <LayoutBody>
     <SidebarContent>
       <div className="flex flex-col gap-4 px-1" data-sidebar-header="">{sidebarHeader}</div>
-      <SidebarViewport><SidebarNav component={component}/></SidebarViewport>
+      <SidebarViewport><SidebarNav component={component} guide={guide}/></SidebarViewport>
     </SidebarContent>
     {open && <><button aria-label="Close navigation" className="fixed inset-0 z-40 bg-black/50" onClick={()=>setOpen(false)}/>
       <aside className="fixed inset-y-0 end-0 z-40 flex w-[85%] max-w-[320px] flex-col gap-4 bg-background px-3 pt-4">
         <div className="flex flex-col gap-4 px-1 pt-1.5" data-sidebar-header="">{sidebarHeader}</div>
         <button aria-label="Close menu" className={ICON_BUTTON+" absolute end-3 top-3"} onClick={()=>setOpen(false)}>×</button>
-        <SidebarViewport><SidebarNav component={component}/></SidebarViewport>
+        <SidebarViewport><SidebarNav component={component} guide={guide}/></SidebarViewport>
       </aside></>}
     <header className="sticky top-(--fd-docs-row-1) z-30 flex h-14 items-center gap-2 bg-background px-4 [grid-area:header] md:hidden" id="nd-subnav">
       <div className="flex min-w-0 flex-1 items-center">{mobileTitle}</div>
