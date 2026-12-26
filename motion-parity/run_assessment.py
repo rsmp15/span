@@ -71,11 +71,14 @@ def main():
         assert re.fullmatch(r"[a-z0-9-]+",name)
         ref,candidate=assessment["reference"],assessment["candidate"]
         reffiles,canfiles=fetch(ref,cache),fetch(candidate,cache)
-        for clip in CLIPS:
+        for clip in assessment.get("clips",CLIPS):
+            assert re.fullmatch(r"[a-z0-9-]+",clip)
             r,c=locate_files(reffiles,ref,clip),locate_files(canfiles,candidate,clip)
             dest=out/name/clip;dest.mkdir(parents=True,exist_ok=True)
             regions=dest/"regions.json"
-            run(sys.executable,"motion-parity/calibrate.py","--reference",r,"--candidate",c,"--out",regions)
+            fixture=json.loads(r.read_text())["fixture"]
+            calibration="motion-parity/calibrate.py" if fixture=="motion-reference-v1" else "motion-parity/calibrate_v2.py"
+            run(sys.executable,calibration,"--reference",r,"--candidate",c,"--out",regions)
             run(sys.executable,"motion-parity/assess.py","--reference",r,"--candidate",c,
                 "--regions",regions,"--out",dest)
             evidence=json.loads((dest/"assessment.json").read_text())
@@ -84,6 +87,8 @@ def main():
                 "referenceHead":ref["workflowHead"],"candidateHead":candidate["workflowHead"],
                 "referenceSampleStats":evidence["referenceSampleStats"],"candidateSampleStats":evidence["candidateSampleStats"],
                 "globalSettleDifferenceMs":evidence.get("globalSettleDifferenceMs"),"gestureGeometryLogical":evidence.get("gestureGeometryLogical"),
+                "metadataMismatch":evidence.get("metadataMismatch"),"referenceOnlyRegions":evidence.get("referenceOnlyRegions"),
+                "candidateOnlyRegions":evidence.get("candidateOnlyRegions"),
                 "featureStatuses":{k:{"status":f.get("status"),"uniquePairedFrames":f.get("uniquePairedFrames"),
                     "referenceActiveQuality":f.get("referenceActiveQuality"),"candidateActiveQuality":f.get("candidateActiveQuality"),
                     "minimumActiveCoverage":f.get("minimumActiveCoverage"),"referenceStateEvidence":f.get("referenceStateEvidence"),
