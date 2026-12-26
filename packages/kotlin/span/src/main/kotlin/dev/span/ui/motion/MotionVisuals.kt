@@ -58,7 +58,7 @@ import java.util.Locale
     val c=MotionTheme.colors;val no=MotionTheme.disableAnimation;val target=when(status){"success"->c.success;"danger"->c.destructive;"warning"->c.warning;"info","loading"->c.primary;else->c.foreground}
     val tone by animateColorAsState(target,if(no)snap()else tween(300),label="badge tone")
     Row(modifier.height(if(small)24.dp else 32.dp).clip(CircleShape).background(tone.copy(alpha=.12f)).animateContentSize(if(no)snap()else MotionPhysics.layout()).padding(horizontal=10.dp),horizontalArrangement=Arrangement.spacedBy(5.dp),verticalAlignment=Alignment.CenterVertically){
-        if(status=="loading")CircularProgressIndicator(Modifier.size(14.dp),color=tone,strokeWidth=2.dp)else MotionText(if(status=="success")"✓"else"•",color=tone)
+        if(status=="loading")CircularProgressIndicator(Modifier.size(14.dp),color=tone,strokeWidth=2.dp)else MotionText(if(status=="success")"✓" else "•",color=tone)
         AnimatedContent(label,label="badge roll"){MotionText(it,color=tone)}
     }
 }

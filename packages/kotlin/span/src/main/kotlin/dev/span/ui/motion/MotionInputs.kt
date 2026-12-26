@@ -43,7 +43,7 @@ import kotlin.math.roundToInt
     MotionPanel(modifier){
         if(attachments.isNotEmpty())Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){attachments.forEach{a->MotionButton("$a ×",{onRemove?.invoke(a)},variant=MotionVariant.Secondary)}}
         MotionInput(value,onChange,placeholder="Ask anything…",multiline=true)
-        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){if(onAttach!=null)MotionButton("+",onAttach,variant=MotionVariant.Ghost);Spacer(Modifier.weight(1f));MotionButton(if(running)"Stop"else"Send",{if(running)onStop?.invoke() else if(value.isNotBlank())onSend(value)},enabled=running||value.isNotBlank())}
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){if(onAttach!=null)MotionButton("+",onAttach,variant=MotionVariant.Ghost);Spacer(Modifier.weight(1f));MotionButton(if(running)"Stop" else "Send",{if(running)onStop?.invoke() else if(value.isNotBlank())onSend(value)},enabled=running||value.isNotBlank())}
     }
 }
 data class MotionOption(val value:String,val label:String,val disabled:Boolean=false)
@@ -57,7 +57,7 @@ data class MotionOption(val value:String,val label:String,val disabled:Boolean=f
 }
 @Composable fun MotionMultiSelect(options:List<MotionOption>,selected:Set<String>,onChange:(Set<String>)->Unit,modifier:Modifier=Modifier){
     var open by remember{mutableStateOf(false)}
-    Column(modifier){MotionButton(if(selected.isEmpty())"Choose options"else options.filter{it.value in selected}.joinToString(", "){it.label},{open=!open},variant=MotionVariant.Outline)
+    Column(modifier){MotionButton(if(selected.isEmpty())"Choose options" else options.filter{it.value in selected}.joinToString(", "){it.label},{open=!open},variant=MotionVariant.Outline)
         AnimatedVisibility(open){MotionPanel{options.forEach{option->MotionCheckbox(option.value in selected,{onChange(if(it)selected+option.value else selected-option.value)},option.label,enabled=!option.disabled)};MotionButton("Done",{open=false})}}
     }
 }
@@ -76,7 +76,7 @@ data class MotionOption(val value:String,val label:String,val disabled:Boolean=f
 @Composable fun MotionStarRating(value:Int,onChange:(Int)->Unit,modifier:Modifier=Modifier,max:Int=5,readOnly:Boolean=false){
     val c=MotionTheme.colors
     Row(modifier.semantics{progressBarRangeInfo=ProgressBarRangeInfo(value.toFloat(),0f..max.toFloat(),max-1);contentDescription="Rating";if(!readOnly)setProgress{onChange(it.roundToInt());true}}.then(if(readOnly)Modifier else Modifier.pointerInput(max){detectHorizontalDragGestures{change,_->onChange(((change.position.x/size.width)*max).toInt().plus(1).coerceIn(1,max));change.consume()}}),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-        repeat(max){i->val scale by animateFloatAsState(if(i<value)1f else .9f,MotionPhysics.swap(),label="star fill");MotionText(if(i<value)"★"else"☆",Modifier.scale(scale).then(if(readOnly)Modifier else Modifier.clickable{onChange(i+1)}),color=if(i<value)c.warning else c.muted,size=28)}
+        repeat(max){i->val scale by animateFloatAsState(if(i<value)1f else .9f,MotionPhysics.swap(),label="star fill");MotionText(if(i<value)"★" else "☆",Modifier.scale(scale).then(if(readOnly)Modifier else Modifier.clickable{onChange(i+1)}),color=if(i<value)c.warning else c.muted,size=28)}
     }
 }
 @Composable fun MotionSlideButton(state:MotionState,onComplete:()->Unit,modifier:Modifier=Modifier,label:String="Slide to confirm",threshold:Float=.85f){
@@ -87,7 +87,7 @@ data class MotionOption(val value:String,val label:String,val disabled:Boolean=f
         val travel=maxWidth-52.dp
         Box(Modifier.align(Alignment.CenterStart).width(52.dp+travel*f).fillMaxHeight().background(c.primary.copy(alpha=.18f),CircleShape))
         MotionText(when(state){MotionState.Loading->"Working";MotionState.Success->"Confirmed";else->label},Modifier.alpha((1f-f).coerceAtLeast(.15f)))
-        Box(Modifier.align(Alignment.CenterStart).offset(x=travel*f).size(52.dp).clip(CircleShape).background(c.primary),contentAlignment=Alignment.Center){if(state==MotionState.Loading)CircularProgressIndicator(Modifier.size(22.dp),color=c.onPrimary,strokeWidth=2.dp)else MotionText(if(state==MotionState.Success)"✓"else"→",color=c.onPrimary,size=25)}
+        Box(Modifier.align(Alignment.CenterStart).offset(x=travel*f).size(52.dp).clip(CircleShape).background(c.primary),contentAlignment=Alignment.Center){if(state==MotionState.Loading)CircularProgressIndicator(Modifier.size(22.dp),color=c.onPrimary,strokeWidth=2.dp)else MotionText(if(state==MotionState.Success)"✓" else "→",color=c.onPrimary,size=25)}
     }
 }
 @Composable fun MotionColorPicker(color:Color,onChange:(Color)->Unit,modifier:Modifier=Modifier){

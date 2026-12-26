@@ -86,13 +86,13 @@ import kotlinx.coroutines.delay
 @Composable fun MotionCopyButton(onCopy:suspend ()->Unit,modifier:Modifier=Modifier,showLabel:Boolean=true,timeout:Long=1600){
     var copied by remember{mutableStateOf(false)};var request by remember{mutableIntStateOf(0)}
     LaunchedEffect(request){if(request>0){try{onCopy();copied=true;delay(timeout)}finally{copied=false}}}
-    MotionButton(if(copied)if(showLabel)"✓ Copied"else"✓"else if(showLabel)"▣ Copy"else"▣",{request++},modifier,MotionVariant.Outline,enabled=!copied)
+    MotionButton(if(copied)if(showLabel)"✓ Copied" else "✓" else if(showLabel)"▣ Copy" else "▣",{request++},modifier,MotionVariant.Outline,enabled=!copied)
 }
 @Composable fun MotionNotificationBell(count:Int,onChange:(Int)->Unit,modifier:Modifier=Modifier,max:Int=9){
     val no=MotionTheme.disableAnimation;val angle=remember{Animatable(0f)}
     LaunchedEffect(count){if(count>0&&!no){angle.snapTo(-22f);angle.animateTo(0f,MotionPhysics.physical(140f,9f,1f))}}
     Box(modifier.size(48.dp).clickable(role=Role.Button){if(count>0)onChange(0)}.semantics{contentDescription=if(count>0)"Notifications, $count unread" else "Notifications"},contentAlignment=Alignment.Center){
         MotionText("♧",Modifier.rotate(angle.value),size=28)
-        if(count>0)Box(Modifier.align(Alignment.TopEnd).clip(CircleShape).background(MotionTheme.colors.primary).padding(4.dp)){MotionText(if(count>max)"$max+"else count.toString(),color=Color.White,size=10)}
+        if(count>0)Box(Modifier.align(Alignment.TopEnd).clip(CircleShape).background(MotionTheme.colors.primary).padding(4.dp)){MotionText(if(count>max)"$max+" else count.toString(),color=Color.White,size=10)}
     }
 }

@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import dev.span.ui.*
+import dev.span.ui.motion.MotionTheme
 import kotlinx.coroutines.launch
 
 val componentIds = listOf(
@@ -40,10 +41,10 @@ class MainActivity : ComponentActivity(){
                 actions={TextButton({dark=!dark}){Text(if(dark)"Light" else "Dark")}})
         }){padding->
             if(current==null) LazyColumn(Modifier.testTag("catalog-list").padding(padding).fillMaxSize().padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-                items(componentIds){id->SpanCard(Modifier.testTag("catalog-$id"),title=id){SpanLinkButton("Open example",{current=id})}}
+                items(componentIds+motionComponentIds){id->SpanCard(Modifier.testTag("catalog-$id"),title=id){SpanLinkButton("Open example",{current=id})}}
             }else key(current){Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("example-"+current),verticalArrangement=Arrangement.spacedBy(16.dp)){
                 SpanDescription("Native Jetpack Compose component • independent Span adaptation")
-                ComponentExample(current!!)
+                if(current!!.startsWith("motion-")) MotionTheme(dark){MotionExample(current!!.removePrefix("motion-"))} else ComponentExample(current!!)
             }}
         }
     }

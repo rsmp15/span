@@ -30,7 +30,7 @@ import kotlinx.coroutines.delay
     val tone=when(status){"success"->c.success;"warning"->c.warning;"danger"->c.destructive;else->c.primary}
     AnimatedVisibility(open,modifier,enter=fadeIn(tween(if(no)0 else 180))+expandVertically(tween(if(no)0 else 200))+slideInVertically{if(no)0 else -6},exit=fadeOut(tween(if(no)0 else 120))+shrinkVertically(tween(if(no)0 else 220))){
         Row(Modifier.fillMaxWidth().background(tone.copy(alpha=.09f),RoundedCornerShape(12.dp)).padding(12.dp),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically){
-            MotionText(if(status=="success")"✓"else"!",color=tone,size=20);Column(Modifier.weight(1f)){MotionText(title,color=tone,size=16);MotionText(description,color=c.muted)};MotionButton("×",{onChange(false)},variant=MotionVariant.Ghost,size=32)
+            MotionText(if(status=="success")"✓" else "!",color=tone,size=20);Column(Modifier.weight(1f)){MotionText(title,color=tone,size=16);MotionText(description,color=c.muted)};MotionButton("×",{onChange(false)},variant=MotionVariant.Ghost,size=32)
         }
     }
 }
@@ -44,7 +44,7 @@ import kotlinx.coroutines.delay
 }
 @Composable fun MotionExpandableControl(label:String,expanded:Boolean,onChange:(Boolean)->Unit,modifier:Modifier=Modifier,content:@Composable RowScope.()->Unit){
     val no=MotionTheme.disableAnimation
-    Row(modifier.clip(CircleShape).background(MotionTheme.colors.surface).animateContentSize(if(no)snap()else MotionPhysics.layout()),verticalAlignment=Alignment.CenterVertically){MotionButton(if(expanded)"×"else label,{onChange(!expanded)},variant=MotionVariant.Ghost);AnimatedVisibility(expanded){Row(horizontalArrangement=Arrangement.spacedBy(4.dp),content=content)}}
+    Row(modifier.clip(CircleShape).background(MotionTheme.colors.surface).animateContentSize(if(no)snap()else MotionPhysics.layout()),verticalAlignment=Alignment.CenterVertically){MotionButton(if(expanded)"×" else label,{onChange(!expanded)},variant=MotionVariant.Ghost);AnimatedVisibility(expanded){Row(horizontalArrangement=Arrangement.spacedBy(4.dp),content=content)}}
 }
 @Composable fun MotionExpandableButton(label:String,expanded:Boolean,onChange:(Boolean)->Unit,content:@Composable RowScope.()->Unit)=MotionExpandableControl(label,expanded,onChange,content=content)
 @Composable fun MotionExpandableChip(label:String,expanded:Boolean,onChange:(Boolean)->Unit,content:@Composable RowScope.()->Unit)=MotionExpandableControl(label,expanded,onChange,content=content)
