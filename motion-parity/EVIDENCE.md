@@ -76,3 +76,104 @@ Remaining source audit docs: NEXT-CONTROLS.md, BEUI-MOTION-SOURCE.md,
 POPUP-MOTION-SOURCE.md. Expanded native/actual RN references and matched
 ports are separate staged work; update this ledger only after exact real
 artifacts and state/gesture evidence verify. No protected Pro media/source.
+
+## Core iOS + beUI original actual matched pairs
+
+- Actual pinned RN iPhone16 Pro/iOS26.2 original source fixture exact
+  `645cc3d03142d868f3150715646fb3f216558a56` run
+  [52002794109](https://github.com/rsmp15/span/actions/runs/52002794109),
+  artifact17934616061 SHA `a42349ce9f71c2c5a67b9bfcb8e0d9c30f5ec44818c2db006aa1b37d58b41197`.
+  Original Swift candidate `a9365dac5e23ea0fc6cdf134cfb198af44a59c9f`,
+  run51998541644 artifact17932985913. Same simulator display/runtime, SDK
+  compiler generation differs. Four original matched transitions.
+- Actual MIT beUI source `2398ef944a08417486b57e2882cb7d887a8b1c3e`, verified
+  actual Android native reference capture exact `f2a877d291a91595f17d5060bcd040a08cbc3497`
+  run52005417030 artifact17934137573 SHA
+  `32b3cb4d8d2438dc6d05ba3d2955f9b097ec31da6f6858f408c35d505a3b5b43`.
+  Eight native reference gestures (checkbox, bouncy accordion, add-to-cart).
+  Flutter original candidate9901f34 run52003784833 artifact17933298197;
+  Kotlin original product a2ccaeaa/harness8de8cbc run52005200534 artifact17934441665.
+- Twenty actual pairs in assessment exact `c677cc20174e2ca5029fdae75e61c2356d012cdf`
+  run [52006503710](https://github.com/rsmp15/span/actions/runs/52006503710),
+  artifact17935490014 SHA `c6381d8e96ca7c1683d34f7163fe342aec36799a4c8b92c4988a099a2a776e3a`.
+  Eighteen measured partial; both beUI checkbox-deselect pairs lacked reliable
+  sustained visual response/settle. No certified parity.
+- Original Swift trigger geometry exact, content338×96pt and follower
+  201→313pt exact. Expand sampled settle RN160ms Swift38ms, 10 pairs,
+  follower Y MAE54.25pt, maximum99.33pt; collapse RN45ms Swift0,
+  only3 pairs. Source-driven explicit physical native Swift repair exact
+  `02134d21b8a9ac3187fe5aaf0bac0bccd5146696` run52004742948
+  artifact17934253366 SHA `644aec64ee559bf66d4c6c1d0224843bf0f9f029efedc52972c3c5f76e7ca26d`.
+  Genuine cadence native PTS155/131/153/143; accordion now has14 actual
+  intermediate geometry frames each direction vs previous zero. Improved
+  candidate awaits matching RN iOS cadence comparison, no exact curve claim.
+- Swift checkbox selected visual24.19×24.19pt RN vs23.87×23.87 Swift;
+  hitbox36 vs24pt. Preserve usable interaction target.
+
+## beUI geometry revisions, measured against unchanged actual RN
+
+Flutter source/fixture revision `b09166f73a81557afee00d0e88283e6281fd31ed`
+run52007177282 artifact17935073248 (distinct full/ and half/ profiles);
+actual full-profile-only eight-pair report run
+[52009162131](https://github.com/rsmp15/span/actions/runs/52009162131),
+artifact17935696763 SHA `40db56abf0c69d8a19ed517372e31059bfff53f5ac6e4bce838c429f3833e97f`.
+Kotlin source revision `26abe0b5f903805bc54c7dada2cc3f8367ab9bb9`,
+native harness13ec442a run52009028812 artifact17935003936; actual eight-pair
+report run [52010810349](https://github.com/rsmp15/span/actions/runs/52010810349),
+artifact17937075021 SHA `82d8ba29047008bc30130396d55be0d2d6459b4e08cc648966cb4d28ecf414a6`.
+
+| Actual endpoint delta vs pinned native RN | Flutter old → revised | Kotlin old → revised |
+|---|---:|---:|
+| Checkbox visible center Y (dp) | +1.51 → +0.51 | +13.66 → −0.55 |
+| Bouncy tile width (dp) | 0 → 0 | +11.42 → −0.76 |
+| Bouncy tile center Y (dp) | +2.12 → +0.55 | +26.46 → −1.74 |
+| Cart pill center Y (dp) | +3.28 → +0.24 | +41.90 → −2.29 |
+
+Source-backed geometry and fixture typography repairs verified. Kotlin
+native 48dp checkbox touch target preserved while visual row no longer
+occupies 48dp layout. Revised cart internal colored mass Kotlin still
+~185–209dp² less than RN on populated count states. Each new report seven
+measured partial and one checkbox-deselect no reliable sustained visual
+response. Sparse2–6 unique pairs; no exact timing certification. Earlier
+reports preserved, not overwritten.
+
+## Android actual native elapsed clock and capture profiles
+
+[ANDROID-HALF-DIAGNOSTIC.md](ANDROID-HALF-DIAGNOSTIC.md) preserves separate
+partial half-profile footage, real rendered transitions, strict total-sample
+gate failure and accepted-per-case comparison. Relative PTS zero is first
+encoded frame, **not host recording start**. Short stream duration alone
+does not prove pre-dispatch footage. Android API35 screenrecord embeds native
+Winscope version2 absolute elapsed frame timestamps. The structural
+`winscope.py` parser validates actual meta/mett MP4 sample tables, version,
+frame count/order and relative native PTS within100µs. All16 original RN/
+Flutter normalized beUI MP4s verified exact counts, max5–6µs agreement.
+
+Named software native AVC core benchmark exact
+`f71df19af8ead1915cc4847e670b5df7f9714a6d` run
+[52009485315](https://github.com/rsmp15/span/actions/runs/52009485315),
+artifact17936270810 SHA `4e1179becdee86becbf479805a96fb57183fb174cba6a123f06b4faa5b2b0d86`.
+Actual device advertises software `c2.android.avc.encoder`; original half
+540×1200 native encoder, 67/57/96/95 PTS spans6.63/6.90/6.82/7.05s, all
+4 genuine endpoint states plus native device clock/gesture bracketing passed.
+However SDK synchronous tap actual down→up210/138ms vs nominal0 due
+emulator delivery load; native active samples3/1/9/6, no dense motion
+parity. Actual native device clock only when matched real SDK input receipt
+exists, never host-start approximation. Async input enqueue revision is
+separate; acceptance timestamps are not application processing completion.
+
+Alternative UiAutomation PNG screenshot sampler produced actual 4/4/6
+screenshots on first three v2 held controls with true state endpoints,
+but acquisition intervals172–2689ms with one dropped; diagnostic only,
+not dense or usable for tight timing. Actual SDK sync v2 half partial
+rendered Button/Switch states and Tabs state, slider25→71 (actual sync
+input1287ms), Select crashed fixture because missing SafeAreaProvider;
+source needs actual provider context. Never widen target tolerance or
+manufacture reference frames. Separate source fixture repair/async actual
+input effort, no source component mutation.
+
+Current verified assessment attempts across exact revisions: 44 actual pair
+reports (8 core Android +20 initial iOS/beUI +8 revised Flutter +8 revised
+Kotlin), 40 measured partial and 4 lacking reliable response/settle, **zero
+certified motion parity**. These are attempts across revisions, not 44
+distinct component families.
