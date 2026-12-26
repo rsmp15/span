@@ -15,9 +15,20 @@ final class SpanCatalogUITests: XCTestCase {
         search.typeText(id)
         let row = app.buttons["catalog-" + id]
         XCTAssertTrue(row.waitForExistence(timeout:8),id)
-        row.coordinate(withNormalizedOffset: CGVector(dx:0.15,dy:0.5)).tap()
+        if !row.isHittable { app.swipeUp() }
+        XCTAssertTrue(row.isHittable,app.debugDescription)
+        row.tap()
         XCTAssertTrue(app.navigationBars[id].waitForExistence(timeout:8),app.debugDescription)
         XCTAssertTrue(app.staticTexts[id.hasPrefix("motion-") ? "motion-interaction-count" : "interaction-count"].waitForExistence(timeout:5),id)
+    }
+
+    private func back(_ app: XCUIApplication) {
+        let root = app.navigationBars["Components"]
+        let back = app.navigationBars.firstMatch.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout:5),app.debugDescription)
+        back.tap()
+        if !root.waitForExistence(timeout:3) && back.exists { back.tap() }
+        XCTAssertTrue(root.waitForExistence(timeout:8),app.debugDescription)
     }
 
     func testAllCatalogEntriesAndScreenshots() {
@@ -29,8 +40,7 @@ final class SpanCatalogUITests: XCTestCase {
             attachment.name = "Span-" + id
             attachment.lifetime = .keepAlways
             add(attachment)
-            app.navigationBars.firstMatch.buttons.firstMatch.tap()
-            XCTAssertTrue(app.navigationBars["Components"].waitForExistence(timeout:5))
+            back(app)
         }
     }
 
@@ -43,8 +53,7 @@ final class SpanCatalogUITests: XCTestCase {
             attachment.name = "Span-" + id
             attachment.lifetime = .keepAlways
             add(attachment)
-            app.navigationBars.firstMatch.buttons.firstMatch.tap()
-            XCTAssertTrue(app.navigationBars["Components"].waitForExistence(timeout:5))
+            back(app)
         }
     }
 
@@ -59,17 +68,17 @@ final class SpanCatalogUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["motion-quantity"].label,"2")
         app.buttons["Remove one"].tap()
         XCTAssertEqual(app.staticTexts["motion-quantity"].label,"1")
-        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        back(app)
         open("motion-switch",app)
         let toggle = app.buttons["Notifications"]
         XCTAssertTrue(toggle.waitForExistence(timeout:5))
         toggle.tap()
         XCTAssertEqual(toggle.value as? String,"On")
-        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        back(app)
         open("motion-bouncy-accordion",app)
         app.buttons["What is motion?"].tap()
         XCTAssertTrue(app.staticTexts["A spring-driven native component."].waitForExistence(timeout:5))
-        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        back(app)
         open("motion-number",app)
         app.buttons["Increase"].tap()
         XCTAssertTrue(app.staticTexts["motion-interaction-count"].label.contains("1"))
@@ -86,7 +95,7 @@ final class SpanCatalogUITests: XCTestCase {
         if !count.isHittable { app.swipeUp() }
         XCTAssertTrue(count.waitForExistence(timeout:5))
         XCTAssertTrue(count.label.contains("1"))
-        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        back(app)
         open("accordion",app)
         let disclosure = app.buttons["What is Span?"]
         XCTAssertTrue(disclosure.waitForExistence(timeout:5))
