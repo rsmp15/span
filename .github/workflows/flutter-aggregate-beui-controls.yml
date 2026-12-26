@@ -1,0 +1,119 @@
+name: Span Flutter Aggregate beUI Controls
+on:
+  push:
+    branches: [codex/span-flutter-aggregate-beui-controls]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: span-flutter-aggregate-beui-controls-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  widget:
+    name: Analyze and verify full aggregated package and gallery
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - working-directory: packages/flutter
+        run: |
+          flutter pub get
+          flutter analyze lib test --no-fatal-infos
+          flutter test --reporter expanded
+      - working-directory: packages/flutter/example
+        run: |
+          flutter pub get --enforce-lockfile
+          git diff --exit-code -- pubspec.lock
+          flutter analyze lib test integration_test --no-fatal-infos
+          flutter test --reporter expanded
+  build:
+    name: Build exact aggregate native gallery and explicit fallback
+    needs: widget
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - working-directory: packages/flutter/example
+        run: |
+          flutter pub get --enforce-lockfile
+          git diff --exit-code -- pubspec.lock
+          flutter build apk --no-pub --debug --target-platform android-x64 --target lib/main.dart --dart-define=SPAN_GLASS_CAPTURE_PLAIN=true
+          mkdir -p "${{ runner.temp }}/span-flutter-aggregate-beui-controls-build"
+          cp build/app/outputs/flutter-apk/app-debug.apk pubspec.lock "${{ runner.temp }}/span-flutter-aggregate-beui-controls-build/"
+          flutter --version > "${{ runner.temp }}/span-flutter-aggregate-beui-controls-build/flutter-version.txt"
+          sha256sum "${{ runner.temp }}/span-flutter-aggregate-beui-controls-build/app-debug.apk" "${{ runner.temp }}/span-flutter-aggregate-beui-controls-build/pubspec.lock" > "${{ runner.temp }}/span-flutter-aggregate-beui-controls-build/build-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: span-flutter-aggregate-beui-controls-apk
+          path: ${{ runner.temp }}/span-flutter-aggregate-beui-controls-build
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  capture:
+    name: Actual native aggregate gallery ${{ matrix.group }} interaction evidence
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [controls, glass, preview]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: rsmp15/span
+          ref: f71df19af8ead1915cc4847e670b5df7f9714a6d
+          path: reference-helper
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: span-flutter-aggregate-beui-controls-apk
+          path: ${{ runner.temp }}/apk
+      - name: Verify actual native APK payload and exact dependency lock
+        run: |
+          mkdir -p "${{ runner.temp }}/native-evidence"
+          EXPECTED_APK=$(head -n1 "${{ runner.temp }}/apk/build-sha256.txt" | cut -d' ' -f1)
+          echo "SPAN_AGGREGATE_APK_SHA=$EXPECTED_APK" >> "$GITHUB_ENV"
+          echo "$EXPECTED_APK  ${{ runner.temp }}/apk/app-debug.apk" | sha256sum -c -
+          echo "4f08c60af0493167cab29f084c6f5a0258d3cf64beb542fb90a1084215087634  ${{ runner.temp }}/apk/pubspec.lock" | sha256sum -c -
+          cp "${{ runner.temp }}/apk/build-sha256.txt" "${{ runner.temp }}/apk/pubspec.lock" "${{ runner.temp }}/apk/flutter-version.txt" "${{ runner.temp }}/native-evidence/"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          script: |
+            adb shell wm size 540x1200
+            adb shell wm density 210
+            adb install -r "${{ runner.temp }}/apk/app-debug.apk"
+            python3 packages/flutter/example/tool/patch_android_capture_hint.py reference-helper/motion-parity/reference/android-helper/CaptureInstrumentation.java
+            (cd reference-helper && bash motion-parity/reference/android-helper/install.sh)
+            if [ "${{ matrix.group }}" = preview ]; then SPAN_AGGREGATE_SOURCE_SHA="$GITHUB_SHA" SPAN_AGGREGATE_SOURCE_RUN="$GITHUB_RUN_ID" SPAN_AGGREGATE_OUT="${{ runner.temp }}/native-evidence" python3 -u packages/flutter/example/tool/capture_beui_gallery_previews.py; else SPAN_AGGREGATE_SOURCE_SHA="$GITHUB_SHA" SPAN_AGGREGATE_SOURCE_RUN="$GITHUB_RUN_ID" SPAN_AGGREGATE_OUT="${{ runner.temp }}/native-evidence" SPAN_AGGREGATE_GROUP="${{ matrix.group }}" python3 -u packages/flutter/example/tool/capture_aggregate.py; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-flutter-aggregate-beui-controls-${{ matrix.group }}
+          path: ${{ runner.temp }}/native-evidence
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

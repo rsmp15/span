@@ -37,3 +37,7 @@ Native optical shader support is conditional on the actual running renderer and
 is tracked separately from plain mode. A screenshot, compilation, endpoint
 match, or sparse raw emulator video is not proof of identical frame timing.
 No fabricated, interpolated or time-normalized frames are used as evidence.
+
+## Additional source-specific controls candidate
+
+The four existing motion-radio, motion-switch, motion-range-slider and motion-tabs IDs use independent public MIT source-specific implementations from exact 6a21b5cd8b1f4ca085419741cdbd67ff294f18d8 ([actual eight native cases](https://github.com/rsmp15/span/actions/runs/52019350612)). Total registry remains 133. The independent source candidate is compared against actual native upstream in [52022503012](https://github.com/rsmp15/span/actions/runs/52022503012). Existing verified e532 source and original media remain separately pinned. This combined candidate is revalidated by exact package/gallery build and original actual gallery route interaction captures, rather than inheriting a later-source media claim.
