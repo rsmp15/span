@@ -1,0 +1,9 @@
+{
+  "artifactId": 17935365763,
+  "runId": 52004252027,
+  "workflowHead": "339318158ce6bb641c7caf1b960da2b686de37cc",
+  "digest": "sha256:4dfd86ac11f7520e565aa08ff3598f551fb2c64afb1e948613dbe0403086a811",
+  "jobName": "reference-android",
+  "buildStep": "Set up actual pinned upstream Expo app",
+  "mode": "Bounded official local token-protected emulator streamScreenshot RGB888 540x1200, raw bytes + receipt, stop sparse or inaccessible"
+}

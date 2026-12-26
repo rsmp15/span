@@ -1,0 +1,44 @@
+name: Span actual emulator renderer pixel stream probe
+on:
+  push:
+    branches: [codex/span-emulator-renderer-pixel-probe]
+    paths: ['motion-parity/reference/emulator-renderer-probe.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: span-emulator-renderer-pixel-probe
+  cancel-in-progress: false
+jobs:
+  renderer-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact source cadence APK and preceding actual native assembly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python motion-parity/reference/recapture_apk.py motion-parity/reference/emulator-renderer-probe.json recapture-apk
+      - name: Enable KVM and actual renderer stream client
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          python -m pip install grpcio grpcio-tools numpy pillow opencv-python-headless
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: false
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -grpc-use-token
+          script: bash motion-parity/reference/run_emulator_renderer_probe.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rn-actual-emulator-renderer-pixels
+          path: motion-parity/evidence-emulator-renderer/
+          if-no-files-found: warn
+          compression-level: 1
