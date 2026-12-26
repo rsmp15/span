@@ -111,6 +111,12 @@ private val options=listOf(SpanOption("standard","Standard","5–7 business days
         "text-area"->SpanTextArea(text,{text=it},placeholder="Write a message")
         "text-field"->SpanTextField("Email",text,{text=it},placeholder="name@example.com",required=true,error=if(text.isNotEmpty()&&!text.contains('@'))"Enter a valid email" else null)
         "theme-background"->SpanThemeBackground(Modifier.fillMaxWidth().height(100.dp)){SpanText("The current theme background",Modifier.padding(16.dp))}
-        "toast"->{val host=remember{SnackbarHostState()};val scope=rememberCoroutineScope();SpanButton({scope.launch{host.showSnackbar("Changes saved",actionLabel="Dismiss")}}){Text("Show toast")};SpanToast(host)}
+        "toast"->{
+            val host=rememberSpanToastState()
+            SpanButton({count++;host.show(SpanToastMessage("Changes saved $count","A real stacked notification.",SpanStatus.Success,durationMillis=null,dismissButton=true))}){Text("Show toast")}
+            SpanButton({host.hideAll()},variant=SpanVariant.Ghost){Text("Dismiss all")}
+            SpanText("Toasts: "+host.activeCount)
+            SpanToastHost(host)
+        }
     }
 }
