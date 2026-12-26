@@ -2,13 +2,16 @@ package dev.span.catalog
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.test.platform.app.InstrumentationRegistry
 import android.os.ParcelFileDescriptor
 import org.junit.Rule
 import org.junit.Test
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 
 class GlassCatalogTest {
     @get:Rule val compose=createAndroidComposeRule<MainActivity>()
@@ -40,14 +43,29 @@ class GlassCatalogTest {
                 "glass-sheet"->{compose.onNodeWithText("Open panel").performClick();compose.onNodeWithText("Done").performClick();"Done"}
                 "glass-search-bar"->{compose.onNode(hasSetTextAction()).performTextInput("Notes");"Search: Notes"}
                 "glass-segmented-control"->{compose.onNodeWithText("Week").performClick();"Week"}
-                "glass-slider"->{compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).performTouchInput{click(centerRight)};null}
+                "glass-slider"->{
+                    val slider=compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo))
+                    val start=slider.fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current
+                    // Drag the actual thumb along the inner track; the rightmost pixel is outside the active track.
+                    slider.performTouchInput{swipe(Offset(width*.45f,center.y),Offset(width*.82f,center.y),durationMillis=420)}
+                    compose.waitForIdle()
+                    val moved=slider.fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current
+                    assertTrue("Slider touch must move from $start towards the right; actual $moved",moved>start+.15f)
+                    compose.onNodeWithTag("glass-feedback").assertTextEquals("Volume ${(moved*100).toInt()}%")
+                    // Accessibility SetProgress invokes the same real callback, and must match the feedback too.
+                    slider.performSemanticsAction(SemanticsActions.SetProgress){action->assertTrue(action(.65f))}
+                    compose.waitForIdle()
+                    val accessible=slider.fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current
+                    assertTrue("Accessible slider update must reach .65; actual $accessible",kotlin.math.abs(accessible-.65f)<.01f)
+                    "Volume ${(accessible*100).toInt()}%"
+                }
                 "glass-switch"->{val n=compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role,Role.Switch));n.performClick();n.assertIsOn();"On"}
                 "glass-menu"->{compose.onNodeWithText("Options").performClick();compose.onNodeWithText("Share").performClick();"Share"}
                 "glass-card"->{compose.onNodeWithText("Details").performClick();"Details 1"}
                 else->error(id)
             }
             if(expected!=null) compose.onNodeWithTag("glass-feedback").assertTextEquals(expected)
-            else compose.onNodeWithTag("glass-feedback").assertTextContains("Volume",substring=true)
+            else error("Interaction feedback must be explicit")
             if(id=="glass-tab-bar" || id=="glass-card" || id=="glass-switch") screenshot(id.removePrefix("glass-"))
             compose.onNodeWithTag("catalog-back").performClick()
             compose.waitForIdle()
