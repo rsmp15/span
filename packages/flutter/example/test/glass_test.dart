@@ -1,4 +1,6 @@
+import 'dart:ui' show SemanticsFlag;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show debugDumpSemanticsTree, DebugSemanticsDumpOrder;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:span/span.dart';
 import 'package:span_example/glass_demo.dart';
@@ -108,7 +110,10 @@ void main() {
     addTearDown(handle.dispose);
     await tester.pumpWidget(const GalleryApp(initialComponent:'glass-search-bar'));
     await tester.pump(const Duration(milliseconds:400));
-    expect(find.bySemanticsLabel('Find photos'),findsOneWidget);
+    final editable=tester.getSemantics(find.byType(TextField)).getSemanticsData();
+    if(editable.label!='Find photos'){debugDumpSemanticsTree(DebugSemanticsDumpOrder.traversalOrder);}
+    expect(editable.label,'Find photos');
+    expect(editable.hasFlag(SemanticsFlag.isTextField),isTrue);
   });
   testWidgets('explicit plain quality follows the actual modal route', (tester) async {
     await tester.pumpWidget(const GalleryApp(initialComponent:'glass-sheet'));

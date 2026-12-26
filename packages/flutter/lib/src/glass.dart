@@ -360,7 +360,9 @@ class _SpanGlassSearchBarState extends State<SpanGlassSearchBar> {
           onChanged: widget.onChanged,
           textInputAction: TextInputAction.search,
           decoration: InputDecoration(
-            hintText: widget.hint,
+            hint:ExcludeSemantics(child:Text(widget.hint,
+              style:Theme.of(context).inputDecorationTheme.hintStyle??Theme.of(context).textTheme.bodyLarge?.copyWith(color:Theme.of(context).colorScheme.onSurfaceVariant),
+              maxLines:1,overflow:TextOverflow.ellipsis)),
             border: InputBorder.none,
             prefixIcon: const Icon(Icons.search),
             suffixIcon: value.text.isEmpty ? null : IconButton(
