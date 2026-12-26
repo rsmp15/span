@@ -41,6 +41,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   const [prefKnown,setPrefKnown]=useState(false);
   const [reduced,setReduced]=useState(true);
   const [manualPaused,setManualPaused]=useState(false);
+  const [focused,setFocused]=useState(false);
   const [playing,setPlaying]=useState(false);
   const [playDenied,setPlayDenied]=useState(false);
   const [preferWebM,setPreferWebM]=useState(false);
@@ -98,7 +99,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   return <div className="native-recording">
     {/* Actual Apache-2.0 HeroUI DemoFrame is around the video stage. The phone bezel is original presentation; upstream bezel is baked into its CDN media. */}
     <DemoFrame className="w-full" size="md" stageClassName="native-landscape-shell">
-    <div ref={stage} className="native-landscape-stage" data-device-platform={entry.device.platform}>
+    <div ref={stage} className="native-landscape-stage" data-device-platform={entry.device.platform} data-focus={focused?"true":"false"}>
       <div className="native-phone-frame" style={{aspectRatio:entry.width+"/"+entry.height}}>
       <video
         ref={video}
@@ -123,8 +124,10 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     </DemoFrame>
     <div className="native-video-control-row">
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" onClick={toggle} disabled={!hasEntered}>{playing?"Pause recording":"Play recording"}</button>
+      <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={focused} aria-label="Focus component" onClick={()=>setFocused(v=>!v)}>{focused?"Show full device":"Focus component"}</button>
       <span className="span-setup">{formatDuration(entry.durationMs)} · Muted · {preferWebM?"WebM VP9":"MP4"}</span>
     </div>
+    {focused&&<p className="span-setup text-center">Magnified center of the actual recording. The top and bottom of the device may be cropped.</p>}
     {playDenied&&<p className="span-setup text-center" role="status">Autoplay is unavailable. Press Play recording.</p>}
     <div className="native-video-evidence">
       <b>{nativeFrameworkLabels[entry.framework]} · Native screen recording</b>

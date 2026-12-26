@@ -347,7 +347,7 @@ try{
  const mediaPage=await mediaContext.newPage();
  for(const clip of nativeManifest.videos){
    await mediaPage.goto('http://127.0.0.1:8766/?component='+clip.componentId,{waitUntil:'domcontentloaded'});
-   await mediaPage.getByRole('tab',{name:frameworkLabels[clip.framework],exact:true}).click();
+   await mediaPage.getByRole('tablist',{name:'Framework',exact:true}).getByRole('tab',{name:frameworkLabels[clip.framework],exact:true}).click();
    const player=mediaPage.locator('#native-preview-panel video');
    await expect(player).toBeVisible();
    await player.scrollIntoViewIfNeeded();
@@ -361,6 +361,16 @@ try{
    const dimensions=await player.evaluate(video=>[video.videoWidth,video.videoHeight]);
    assert.deepEqual(dimensions,[clip.width,clip.height]);
    if(!process.env.SPAN_SKIP_THUMBNAILS&&["button","checkbox","motion-add-to-cart"].includes(clip.componentId))await stage.screenshot({path:"test-output/native-"+clip.framework+"-"+clip.componentId+".png"});
+   if(clip.componentId==="checkbox"){
+     const focus=mediaPage.getByRole("button",{name:"Focus component",exact:true});
+     await focus.click();await expect(focus).toHaveAttribute("aria-pressed","true");
+     await expect(stage).toHaveAttribute("data-focus","true");
+     const zoomed=await phone.boundingBox();assert.ok(zoomed&&zoomed.width>phoneBox.width*1.4,"Actual native pixels magnified");
+     assert.equal(await stage.evaluate(el=>getComputedStyle(el).overflow),"hidden");
+     assert.equal(await phone.evaluate(el=>getComputedStyle(el).transitionDuration),"0s");
+     if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:"test-output/native-"+clip.framework+"-checkbox-focus.png"});
+     await focus.click();await expect(focus).toHaveAttribute("aria-pressed","false");
+   }
    await mediaPage.getByRole('button',{name:'Play recording',exact:true}).click();
    await expect.poll(()=>player.evaluate(video=>video.currentTime),{timeout:10000}).toBeGreaterThan(0);
    await mediaPage.getByRole('button',{name:'Pause recording',exact:true}).click();

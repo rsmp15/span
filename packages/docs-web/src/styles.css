@@ -391,3 +391,8 @@ button {cursor:pointer;}
 .native-video-checksum{font-family:var(--font-mono);font-size:11px;display:block;margin-top:8px;overflow-wrap:anywhere}
 @media(max-width:540px){.native-recording{padding:12px}.native-preview-tabs{width:100%}.native-preview-tab{flex:1}.native-phone-frame{border-width:2px;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.native-preview-tab{transition:none}}
+
+/* Optional, user-triggered magnification of real native pixels only. */
+.native-phone-frame{transform:scale(1);transform-origin:center center;transition:transform 180ms ease-out}
+.native-landscape-stage[data-focus="true"] .native-phone-frame{transform:scale(1.65)}
+@media(prefers-reduced-motion:reduce){.native-phone-frame{transition:none}}
