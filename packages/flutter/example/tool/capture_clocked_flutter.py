@@ -9,6 +9,7 @@ sys.path.insert(0,str(helper/'motion-parity/reference'))
 os.environ['SPAN_CLOCKED_MODE']='core'
 os.environ['SPAN_NATIVE_SDK_DUMP']='1'
 os.environ['SPAN_CLOCKED_CODEC']='software'
+os.environ['SPAN_CLOCKED_GESTURE_MODE']='prearmed'
 os.environ['SPAN_CLOCKED_PROFILE']='540x1200'
 os.environ['SPAN_REFERENCE_OUT']=os.environ['SPAN_FLUTTER_CLOCKED_OUT']
 os.environ['SPAN_APK_SOURCE_HEAD']=os.environ['GITHUB_SHA']
@@ -41,7 +42,7 @@ def capture(*args):
     m['sourceCommit']=os.environ['GITHUB_SHA']
     m['referenceSourceCommit']='13a45304e1996711ab0dc15f700d24d2027a5b6a'
     m['actualStateHierarchyMethod']='Exact shared SDK UiAutomation active native hierarchy and MotionEvent elapsed clock'
-    m['captureHarnessReferenceCommit']='f71df19af8ead1915cc4847e670b5df7f9714a6d'
+    m['captureHarnessReferenceCommit']='3e4a41b632bcfe758d91c24faacd5b2b95488fb3'
     native=m.get('cadenceWitnessBoundsPx')
     m['cadenceWitnessNominalBoundsPx']=native
     actual=measure_witness(ROOT/m['clip'],m['widthPx'],m['heightPx'])
