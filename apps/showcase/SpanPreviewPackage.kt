@@ -15,6 +15,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
@@ -30,6 +33,10 @@ import dev.span.catalog.ComponentExample
 import dev.span.catalog.MotionExample
 import dev.span.catalog.componentIds
 import dev.span.catalog.motionComponentIds
+import dev.span.catalog.glassComponentIds
+import dev.span.catalog.advancedComponentIds
+import dev.span.catalog.GlassExample
+import dev.span.catalog.AdvancedExample
 import dev.span.ui.SpanTheme
 import dev.span.ui.motion.MotionTheme
 import io.flutter.embedding.android.FlutterTextureView
@@ -38,6 +45,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
 import java.io.File
 
+private val kotlinNativeIds=(componentIds+motionComponentIds+glassComponentIds+advancedComponentIds).distinct().sorted()
 class SpanPreviewPackage:ReactPackage {
  override fun createNativeModules(context:ReactApplicationContext):List<NativeModule> = listOf(SpanHost(context))
  override fun createViewManagers(context:ReactApplicationContext):List<ViewManager<*,*>> = listOf(SpanNativePreviewManager())
@@ -48,7 +56,7 @@ class SpanHost(context:ReactApplicationContext):ReactContextBaseJavaModule(conte
  @ReactMethod fun getKotlinCatalog(promise:Promise){
    // This is the actual Android catalog registry from the package compiled into
    // the host. The JS shell must never call an unavailable native component.
-   val result=Arguments.createArray();val ids=(componentIds+motionComponentIds).distinct().sorted()
+   val result=Arguments.createArray();val ids=kotlinNativeIds
    ids.forEach{result.pushString(it)};android.util.Log.i("SpanHost","Kotlin native registry: "+ids.joinToString(","));promise.resolve(result)
  }
 }
@@ -73,14 +81,16 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
  fun update(){
   val key=listOf(framework,componentId,theme,if(hasFocusedVariant(componentId,variant))variant else "",file,sha256,bytes.toString()).joinToString(":")
   if(key==previousKey||!componentId.matches(Regex("[a-z0-9]+(?:-[a-z0-9]+)*")))return
-  if(framework=="kotlin"&&componentId !in componentIds&&componentId !in motionComponentIds)return
+  if(framework=="kotlin"&&componentId !in kotlinNativeIds)return
   previousKey=key;release()
   when(framework){
    "flutter"->{val e=FlutterEngine(reactContext);engine=e
      val route=Uri.Builder().path("/preview").appendQueryParameter("componentId",componentId).appendQueryParameter("theme",theme).appendQueryParameter("variant",variant).build().toString()
      e.navigationChannel.setInitialRoute(route);e.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault())
      val v=FlutterView(reactContext,FlutterTextureView(reactContext));flutter=v;v.attachToFlutterEngine(e);addView(v,params());e.lifecycleChannel.appIsResumed()}
-   "kotlin"->{val v=ComposeView(reactContext);compose=v;v.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow);val id=componentId;val dark=theme=="dark";val usage=variant;v.setContent{SpanComposePreview(id,dark,usage)};addView(v,params())}
+   "kotlin"->{val v=ComposeView(reactContext);compose=v;v.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow);val id=componentId;val dark=theme=="dark";val usage=variant;v.setContent{val owner=reactContext.currentActivity as? ActivityResultRegistryOwner
+      if(owner!=null)CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner){SpanComposePreview(id,dark,usage)}
+      else SpanComposePreview(id,dark,usage)};addView(v,params())}
    "video"->loadVideo(key)
   }
  }
@@ -130,5 +140,11 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
  override fun onHostDestroy(){previousKey="";release()}
 }
 @Composable private fun SpanComposePreview(id:String,dark:Boolean,usage:String){
- SpanTheme(dark){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){if(id.startsWith("motion-"))MotionTheme(dark){MotionExample(id.removePrefix("motion-"))}else if(hasFocusedVariant(id,usage))FocusedSpanExample(id,usage) else ComponentExample(id)}}}
+ SpanTheme(dark){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){when {
+  hasFocusedVariant(id,usage)->FocusedSpanExample(id,usage)
+  id in glassComponentIds->GlassExample(id)
+  id in advancedComponentIds->AdvancedExample(id)
+  id in motionComponentIds->MotionTheme(dark){MotionExample(id.removePrefix("motion-"))}
+  id in componentIds->ComponentExample(id)
+ }}}}
 }

@@ -7,6 +7,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import dev.span.ui.motion.*
@@ -99,9 +100,14 @@ private val demoOptions=listOf(MotionOption("expo","Expo"),MotionOption("flutter
         "before-after"->MotionBeforeAfter(amount,{amount=it},before={drawRect(Color(0xFF7783AC));drawCircle(Color(0xFFFADFA9),size.minDimension*.26f)},after={drawRect(Color(0xFF435F52));drawCircle(Color(0xFFFFC36C),size.minDimension*.26f)})
         "bookmark-button"->MotionBookmarkButton(checked,{checked=it})
         "bottom-sheet"->{MotionButton("Open sheet",{open=true});MotionBottomSheet(open,{open=false},"Nearby places"){Text("Choose a destination");MotionButton("Done",{open=false})}}
-        "bouncy-accordion"->MotionBouncyAccordion("What is Span?",open,{open=it}){Text("A native, reusable component library.")}
+        "bouncy-accordion"->{
+            var groupSelected by remember{mutableStateOf<String?>(null)}
+            MotionBouncyAccordionGroup(listOf(
+                MotionAccordionEntry("about","What is Span?"){Text("A native, reusable component library.")},
+                MotionAccordionEntry("theme","Can I theme it?"){Text("Switch between light and dark from the catalog.")}),groupSelected,{groupSelected=it})
+        }
         "button"->{MotionVariant.entries.forEach{v->MotionButton(v.name,{number++},variant=v)};MotionStatefulButton(if(checked)MotionState.Success else MotionState.Idle,{checked=!checked});Text("Clicks: $number")}
-        "card"->MotionCard("Project","Selectable motion card",selected=checked,onClick={checked=!checked}){Text("Card content")}
+        "card"->{MotionCard("Project","Selectable motion card",selected=checked,onClick={checked=!checked}){Text("Card content")};Text(if(checked)"Card: Selected"else"Card: Not selected",color=MotionTheme.colors.muted)}
         "checkbox"->MotionCheckbox(checked,{checked=it},"Accept terms",description="One touch target")
         "citations"->{MotionCitations(listOf(MotionCitation("Compose","developer.android.com"),MotionCitation("beUI Native","github.com")),onOpen={text=it.title});Text(text)}
         "code-block"->MotionCodeBlock("fun main() {\n  println(\"Hello\")\n}","Main.kt",onCopy={clipboard.setText(AnnotatedString("fun main() {}"))})
@@ -136,12 +142,12 @@ private val demoOptions=listOf(MotionOption("expo","Expo"),MotionOption("flutter
         "range-slider"->{MotionRangeSlider(amount,{amount=it},step=5f);Text("${amount.toInt()}")}
         "select"->MotionSelect(demoOptions,selected,{selected=it})
         "slide-button"->{MotionSlideButton(if(checked)MotionState.Success else MotionState.Idle,{checked=true});MotionButton("Reset",{checked=false})}
-        "sortable-stack"->MotionSortableStack(items,{items=it})
+        "sortable-stack"->MotionSortableStack(items,{items=it},Modifier.testTag("revised-sort"))
         "sparkline"->MotionSparkline(listOf(1f,4f,3f,7f,6f,9f))
         "star-rating"->MotionStarRating(number,{number=it})
         "streaming-response"->{MotionStreamingResponse("A native Compose response with feedback.",!checked,onCopy={clipboard.setText(AnnotatedString("A native Compose response"))},onFeedback={text=it.orEmpty()});MotionButton("Finish",{checked=true});Text(text)}
-        "swipe-deck"->{MotionSwipeDeck(items,{item,_->items=items-item});MotionButton("Reset",{items=listOf("First","Second","Third","Fourth")})}
-        "swipeable-list"->{MotionSwipeableList(items,{items=items-it});MotionButton("Reset",{items=listOf("First","Second","Third","Fourth")})}
+        "swipe-deck"->{MotionSwipeDeck(items,{item,_->items=items-item},Modifier.testTag("revised-deck"));MotionButton("Reset",{items=listOf("First","Second","Third","Fourth")})}
+        "swipeable-list"->{MotionSwipeableList(items,{items=items-it},Modifier.testTag("revised-list"));MotionButton("Reset",{items=listOf("First","Second","Third","Fourth")})}
         "switch"->MotionSwitch(checked,{checked=it},"Notifications")
         "tabs"->MotionTabs(listOf("expo","flutter","compose"),selected,{selected=it}){Text("Panel: $it")}
         "text-animation"->{MotionTextReveal("Motion that feels alive");MotionChromaticTextReveal("Motion is",listOf("natural","alive"));MotionTextShimmer("Thinking");MotionTextCascade(if(checked)"Ready"else"Working");MotionTextScramble(if(checked)"SPAN"else"CODE");MotionButton("Change text",{checked=!checked})}

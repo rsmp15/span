@@ -188,6 +188,60 @@ def focused_button_examples(language):
         tap(action);find(counter+": 1",30);shot("button-"+language+"-"+variant+"-after")
         print(language,variant,"counter 0->1")
 
+def open_catalog_component(title):
+    tap("Navigate up")
+    for direction in (False,True):
+        previous=None
+        for _ in range(24):
+            root=dump()
+            signature=tuple((n.get("text"),n.get("content-desc"),n.get("bounds")) for n in root.iter("node"))
+            for node in root.iter("node"):
+                if any((node.get(key) or "").strip().lower()==title.lower() for key in ("text","content-desc")):
+                    tap_node(node)
+                    find("Flutter · Live native family example",60)
+                    return
+            if signature==previous:break
+            previous=signature;swipe(direction)
+    raise AssertionError("Unable to reach documented component "+title)
+
+def expanded_examples(documented):
+    # This gate runs whenever the exact expanded catalog and snippets are
+    # integrated; it is skipped for the earlier 106-entry host baseline.
+    if "glass-button" in documented:
+        open_catalog_component("Glass Button")
+        find("Glass status: Ready",60);shot("expanded-flutter-glass-before")
+        tap("Glass action");find("Glass status: Pressed",30);shot("expanded-flutter-glass-after")
+        tap("language-kotlin");find("Kotlin · Live native family example",60);find("Ready",30)
+        tap("Continue");find("Pressed 1",30);shot("expanded-kotlin-glass-after")
+    if "autocomplete" in documented:
+        open_catalog_component("Autocomplete")
+        tap("Search city");adb("shell","input","text","Bo")
+        find("Boston",30);tap("Boston");find("Selected Boston",30);shot("expanded-flutter-autocomplete-after")
+        tap("language-kotlin");find("Kotlin · Live native family example",60)
+        tap("Find a place");adb("shell","input","text","Te")
+        find("Texas",30);tap("Texas");find("Selected: Texas",30);shot("expanded-kotlin-autocomplete-after")
+        # Close the keyboard only when it is present; no external navigation.
+        if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")) or re.search(r"m(InputShown|IsInputViewShown)=true",adb("shell","dumpsys","input_method").decode(errors="replace")):
+            adb("shell","input","keyevent","4")
+    if "motion-parallax-carousel" in documented:
+        open_catalog_component("Motion Parallax Carousel")
+        find("Card 1",60);tap("Next card");find("Card 2",40);shot("expanded-flutter-parallax-after")
+        tap("language-kotlin");find("Kotlin · Live native family example",60)
+        find("Page: coast",30);tap("Next ›");find("Page: summit",40);shot("expanded-kotlin-parallax-after")
+    if "chat-attachment" in documented:
+        open_catalog_component("Chat Attachment")
+        find("Add attachment",60);shot("expanded-flutter-attachment")
+        tap("language-kotlin");find("Kotlin · Live native family example",60)
+        find("Span-sample-note.txt",30);find("1 attachment(s)",30);shot("expanded-kotlin-attachment-before")
+        tap("Remove");find("0 attachment(s)",30);shot("expanded-kotlin-attachment-after")
+        # A real document chooser can open in the embedded Compose host. Cancel it
+        # without reading or selecting any unrelated emulator file.
+        tap("+ Attach files");time.sleep(2)
+        active=adb("shell","dumpsys","activity","activities").decode(errors="replace")
+        assert "DocumentsActivity" in active or "documentsui" in active.lower(),"Expected native document chooser"
+        adb("shell","input","keyevent","4")
+        find("0 attachment(s)",30);shot("expanded-kotlin-attachment-picker-cancel")
+
 adb("shell","am","force-stop","dev.span.showcase")
 adb("shell","monkey","-p","dev.span.showcase","-c","android.intent.category.LAUNCHER","1")
 find("Components",80);shot("01-home")
@@ -233,10 +287,12 @@ tap("language-kotlin");find("Kotlin · Live native family example",60);tap("Prim
 # Return to home and reopen, ensuring view lifecycle can re-create actual native engines.
 tap("Navigate up");tap("Navigate up");tap("Components");swipe(False);tap("Button")
 find("Small Button",60);scroll_to("Pressed: 0");shot("18-reopened-flutter")
+documented={row["id"] for row in json.loads(pathlib.Path("catalog/components.json").read_text())["components"]}
+expanded_examples(documented)
 registry_log=adb("logcat","-d","-s","SpanHost:I","*:S").decode(errors="replace")
 registries=re.findall(r"Kotlin native registry: ([a-z0-9,-]+)",registry_log)
 assert registries,"Native Kotlin registry bridge did not report actual registry"
-actual=set(registries[-1].split(","));documented={row["id"] for row in json.loads(pathlib.Path("catalog/components.json").read_text())["components"]}
+actual=set(registries[-1].split(","))
 assert {"button","checkbox","switch","motion-button"}<=actual
 (out/"kotlin-runtime-registry.json").write_text(json.dumps({"registered":sorted(actual),"documented":sorted(documented),"registeredAndDocumented":sorted(actual&documented),"missingFromRuntime":sorted(documented-actual)},indent=2)+"\n")
 print(f"Kotlin runtime registry: {len(actual&documented)} of {len(documented)} documented families; missing {sorted(documented-actual)}")

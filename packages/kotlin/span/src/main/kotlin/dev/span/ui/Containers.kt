@@ -28,17 +28,6 @@ enum class SpanSurfaceVariant{Default,Secondary,Tertiary}
         content()
     }}
 }
-@Composable fun SpanAccordion(title:String,expanded:Boolean,onExpandedChange:(Boolean)->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,content:@Composable ()->Unit){
-    SpanSurface(modifier.fillMaxWidth()){
-        Column{
-            Row(Modifier.fillMaxWidth().clickable(enabled=enabled,role=Role.Button){onExpandedChange(!expanded)}.padding(16.dp),verticalAlignment=Alignment.CenterVertically){
-                SpanText(title,Modifier.weight(1f),weight=androidx.compose.ui.text.font.FontWeight.Medium)
-                SpanText(if(expanded)"−" else "+")
-            }
-            AnimatedVisibility(expanded){Box(Modifier.padding(start=16.dp,end=16.dp,bottom=16.dp)){content()}}
-        }
-    }
-}
 @Composable fun SpanSeparator(modifier:Modifier=Modifier,vertical:Boolean=false){
     Box(modifier.then(if(vertical)Modifier.width(1.dp).height(36.dp)else Modifier.fillMaxWidth().height(1.dp)).background(SpanTheme.colors.separator.copy(alpha=.5f)))
 }

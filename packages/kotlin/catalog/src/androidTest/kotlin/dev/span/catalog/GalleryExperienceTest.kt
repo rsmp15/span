@@ -42,4 +42,17 @@ class GalleryExperienceTest {
         compose.onNodeWithText("Explore components").assertIsDisplayed()
         screenshot("gallery-dark")
     }
+    @Test fun expandedLibraryFiltersHaveExactDistinctCounts(){
+        org.junit.Assert.assertEquals(133,galleryEntries.map{it.id}.distinct().size)
+        compose.onNodeWithTag("library-glass").performClick()
+        compose.onNodeWithText("12 components").assertExists()
+        compose.onNodeWithTag("library-advanced").performClick()
+        compose.onNodeWithText("15 components").assertExists()
+        compose.onNodeWithTag("library-core").performClick()
+        compose.onNodeWithText("44 components").assertExists()
+        compose.onNodeWithTag("library-motion").performClick()
+        compose.onNodeWithText("62 components").assertExists()
+        compose.onNodeWithTag("library-all").performClick()
+        compose.onNodeWithText("133 components").assertExists()
+    }
 }

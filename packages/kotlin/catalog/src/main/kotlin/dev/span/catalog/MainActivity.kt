@@ -1,6 +1,7 @@
 package dev.span.catalog
 
 import android.os.Bundle
+import android.content.pm.ApplicationInfo
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
@@ -27,7 +28,14 @@ val componentIds = listOf(
     "text-field","theme-background","toast"
 )
 class MainActivity : ComponentActivity(){
-    override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{Catalog()}}
+    override fun onCreate(savedInstanceState:Bundle?){
+        super.onCreate(savedInstanceState)
+        // Same real catalog composables, available without navigation chrome only in debug capture builds.
+        val captureId=if((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE)!=0)
+            intent.getStringExtra("span_capture_component")?.takeIf{it in componentIds+motionComponentIds+glassComponentIds+advancedComponentIds}
+        else null
+        setContent{if(captureId!=null)CaptureCatalog(captureId)else Catalog()}
+    }
 }
 private val options=listOf(SpanOption("standard","Standard","5–7 business days"),SpanOption("express","Express","2–3 business days"),SpanOption("next","Next-day",enabled=false))
 
@@ -44,10 +52,7 @@ private val options=listOf(SpanOption("standard","Standard","5–7 business days
     var tags by remember{mutableStateOf(listOf("Design","Kotlin","Compose"))}
     var range by remember{mutableStateOf(20f..75f)}
     when(id){
-        "accordion"->{
-            SpanAccordion("What is Span?",open,{open=it}){SpanDescription("One design system across native frameworks.")}
-            SpanAccordion("Can I theme it?",checked,{checked=it}){SpanDescription("Switch between light and dark from the catalog.")}
-        }
+        "accordion"->HeroAccordionVariants()
         "alert"->{
             SpanAlert("Information","Review this notice.",onDismiss={checked=true})
             if(!checked)SpanAlert("Success","Your changes were saved.",status=SpanStatus.Success,onDismiss={checked=true})
@@ -65,7 +70,7 @@ private val options=listOf(SpanOption("standard","Standard","5–7 business days
             SpanText("Clicks: "+count)
         }
         "card"->SpanCard(title="Design system",description="A card body and footer"){SpanText("Reusable content");SpanButton({count++}){Text("Action "+count)}}
-        "checkbox"->{SpanControlField("Accept terms", "Required"){SpanCheckbox(checked,{checked=it})};SpanCheckbox(false,{},enabled=false);SpanCheckbox(false,{checked=it},invalid=true)}
+        "checkbox"->HeroCheckboxVariants()
         "chip"->{SpanStatus.entries.forEach{s->SpanChip(s.name,status=s)};if(!checked)SpanChip("Dismissible",onRemove={checked=true})}
         "close-button"->{if(!checked)SpanCloseButton({checked=true});SpanButton({checked=false}){Text("Reset")}}
         "control-field"->SpanControlField("Notifications","Manage notifications"){SpanSwitch(checked,{checked=it})}
