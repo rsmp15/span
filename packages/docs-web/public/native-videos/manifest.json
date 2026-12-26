@@ -10968,6 +10968,430 @@
         "sourceSha256": "2942abbc1e0970ca32096dbde5bcb534bfa258a0dd6e7617e50985543d40ba6f",
         "ssim": 0.9988496077348091
       }
+    },
+    {
+      "componentId": "accordion",
+      "framework": "swiftui",
+      "file": "swiftui/accordion.mp4",
+      "sourceCommit": "4b50d54e40e9d54ca933bc44ce85f5b8272130da",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51993817369",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "interaction": "Tapped What is Span?; expansion revealed the description.",
+      "durationMs": 5000,
+      "width": 720,
+      "height": 1566,
+      "bytes": 47984,
+      "sha256": "189fb5beacf8d91b5ce269572ec3b8b22d29dd81ed02e412b6d3b0cf03e21ae0",
+      "capturedAt": "2026-12-26T19:26:03.321543+00:00",
+      "theme": "light",
+      "implementationCommit": "a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da",
+      "captureNote": "native capture-route settle (not component animation); token-specific host/XCTest and actual native before/after screenshots; final still hold 2640 ms; actual captured duration 2360 ms.",
+      "thumbnail": {
+        "poster": {
+          "file": "swiftui/accordion.poster.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 3204,
+          "sha256": "ca6f4430d47b640c8ced6aad48208a2fe34b0fc6c5e1a84b39d7c5549c012ff8"
+        },
+        "animation": {
+          "file": "swiftui/accordion.animated.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 15192,
+          "sha256": "faed1b8b196c4fec6c57f4dbb1e9d4ed46e95d3e1c6785a0ed92f697c6930cc2"
+        },
+        "durationMs": 5000,
+        "sourceSha256": "189fb5beacf8d91b5ce269572ec3b8b22d29dd81ed02e412b6d3b0cf03e21ae0"
+      },
+      "webm": {
+        "file": "swiftui/accordion.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1566,
+        "durationMs": 5000,
+        "bytes": 71555,
+        "sha256": "530a3618809d82228276df00e705d4150ed8492faf840529888f802c6ccc503f",
+        "sourceSha256": "189fb5beacf8d91b5ce269572ec3b8b22d29dd81ed02e412b6d3b0cf03e21ae0",
+        "ssim": 0.9996891788079503
+      }
+    },
+    {
+      "componentId": "button",
+      "framework": "swiftui",
+      "file": "swiftui/button.mp4",
+      "sourceCommit": "4b50d54e40e9d54ca933bc44ce85f5b8272130da",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51993817369",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "interaction": "Tapped the small native button; interaction count changed to 1.",
+      "durationMs": 5000,
+      "width": 720,
+      "height": 1566,
+      "bytes": 75728,
+      "sha256": "dcb588994b9bd52b7fe328e4a0b8d6bea84bccf7a98688ad6b8ae5f083463230",
+      "capturedAt": "2026-12-26T19:25:10.892791+00:00",
+      "theme": "light",
+      "implementationCommit": "a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da",
+      "captureNote": "native capture-route settle (not component animation); token-specific host/XCTest and actual native before/after screenshots; final still hold 2008 ms; actual captured duration 2992 ms.",
+      "thumbnail": {
+        "poster": {
+          "file": "swiftui/button.poster.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 6542,
+          "sha256": "19eb3bd1f03470870450fe1dfc385d071714108a87d8831ffd3f37f603d015b9"
+        },
+        "animation": {
+          "file": "swiftui/button.animated.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 32492,
+          "sha256": "cd9bb5ac57430da2ba98198391afe83ee2241488e62bbb87be6ffb6408c33939"
+        },
+        "durationMs": 5000,
+        "sourceSha256": "dcb588994b9bd52b7fe328e4a0b8d6bea84bccf7a98688ad6b8ae5f083463230"
+      },
+      "webm": {
+        "file": "swiftui/button.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1566,
+        "durationMs": 5000,
+        "bytes": 104306,
+        "sha256": "2cb89bd8e139adb28cfe5fb89cc4647f2cc6682cfbfc0eac2eff0fd9944d6326",
+        "sourceSha256": "dcb588994b9bd52b7fe328e4a0b8d6bea84bccf7a98688ad6b8ae5f083463230",
+        "ssim": 0.9991213509933792
+      }
+    },
+    {
+      "componentId": "checkbox",
+      "framework": "swiftui",
+      "file": "swiftui/checkbox.mp4",
+      "sourceCommit": "4b50d54e40e9d54ca933bc44ce85f5b8272130da",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51993817369",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "interaction": "Tapped Accept terms; accessibility value changed to Checked.",
+      "durationMs": 5000,
+      "width": 720,
+      "height": 1566,
+      "bytes": 38742,
+      "sha256": "25bffbf8c509c1b46d524e0c1773e437170895461fbe772bbebe6cd035be21f2",
+      "capturedAt": "2026-12-26T19:25:31.453340+00:00",
+      "theme": "light",
+      "implementationCommit": "a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da",
+      "captureNote": "native capture-route settle (not component animation); token-specific host/XCTest and actual native before/after screenshots; final still hold 2742 ms; actual captured duration 2258 ms.",
+      "thumbnail": {
+        "poster": {
+          "file": "swiftui/checkbox.poster.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 3562,
+          "sha256": "932ea2b3a1b3e4e819c40692c9d5e84b9cd9c113a9c5477b45aa1bd71605a62d"
+        },
+        "animation": {
+          "file": "swiftui/checkbox.animated.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 14962,
+          "sha256": "44ef0d2494e4b961db8a41b5dd4596d01d02310c6cd641ce25a88b1fdb86a68d"
+        },
+        "durationMs": 5000,
+        "sourceSha256": "25bffbf8c509c1b46d524e0c1773e437170895461fbe772bbebe6cd035be21f2"
+      },
+      "webm": {
+        "file": "swiftui/checkbox.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1566,
+        "durationMs": 5000,
+        "bytes": 55280,
+        "sha256": "140579d6899fd502de27fd4b9e0366c8ea522d30a11168fdc0d808a1571c1930",
+        "sourceSha256": "25bffbf8c509c1b46d524e0c1773e437170895461fbe772bbebe6cd035be21f2",
+        "ssim": 0.9997629139072863
+      }
+    },
+    {
+      "componentId": "motion-add-to-cart",
+      "framework": "swiftui",
+      "file": "swiftui/motion-add-to-cart.mp4",
+      "sourceCommit": "4b50d54e40e9d54ca933bc44ce85f5b8272130da",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51993817369",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "interaction": "Tapped Add to cart; button morphed into quantity stepper with count 1.",
+      "durationMs": 5000,
+      "width": 720,
+      "height": 1566,
+      "bytes": 48247,
+      "sha256": "227a32e7bf096bff5848a97d9fa04f9bdc394d94e90e41054508648ef82dc97b",
+      "capturedAt": "2026-12-26T19:27:10.876559+00:00",
+      "theme": "light",
+      "implementationCommit": "a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da",
+      "captureNote": "native capture-route settle (not component animation); token-specific host/XCTest and actual native before/after screenshots; final still hold 3020 ms; actual captured duration 1980 ms.",
+      "thumbnail": {
+        "poster": {
+          "file": "swiftui/motion-add-to-cart.poster.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 4576,
+          "sha256": "12be6f116cb13bc0d86aeccb20172938506b3130fe53a5b73b3cdece5fedf19b"
+        },
+        "animation": {
+          "file": "swiftui/motion-add-to-cart.animated.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 12328,
+          "sha256": "b70c605a010907b8aa3c89f6e2fc6eb086cecaf5a3c2cd1e9250990dc763f82e"
+        },
+        "durationMs": 5000,
+        "sourceSha256": "227a32e7bf096bff5848a97d9fa04f9bdc394d94e90e41054508648ef82dc97b"
+      },
+      "webm": {
+        "file": "swiftui/motion-add-to-cart.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1566,
+        "durationMs": 5000,
+        "bytes": 75698,
+        "sha256": "25aee89e642359427fa6b77c33199bdf99aa0e5a0d2773cfd3fc3a22ad5f2aec",
+        "sourceSha256": "227a32e7bf096bff5848a97d9fa04f9bdc394d94e90e41054508648ef82dc97b",
+        "ssim": 0.999610284768209
+      }
+    },
+    {
+      "componentId": "motion-bouncy-accordion",
+      "framework": "swiftui",
+      "file": "swiftui/motion-bouncy-accordion.mp4",
+      "sourceCommit": "4b50d54e40e9d54ca933bc44ce85f5b8272130da",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51993817369",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "interaction": "Tapped What is motion?; row expanded and description appeared.",
+      "durationMs": 5000,
+      "width": 720,
+      "height": 1566,
+      "bytes": 53208,
+      "sha256": "d748a2f10fdd999e64c5f7978233fcba8ac2a69ad0326b0d712bd990357e2c1b",
+      "capturedAt": "2026-12-26T19:27:01.416440+00:00",
+      "theme": "light",
+      "implementationCommit": "a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da",
+      "captureNote": "native capture-route settle (not component animation); token-specific host/XCTest and actual native before/after screenshots; final still hold 1685 ms; actual captured duration 3315 ms.",
+      "thumbnail": {
+        "poster": {
+          "file": "swiftui/motion-bouncy-accordion.poster.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 5664,
+          "sha256": "6391ecebafbf84c5d40c659dfbebce6b24bf2bf410700e4939e10cb9ed1f9436"
+        },
+        "animation": {
+          "file": "swiftui/motion-bouncy-accordion.animated.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 18874,
+          "sha256": "b0aa9917013e69b697d33f5f86ab692777d08315db55c01f2d0ce27e2c54a171"
+        },
+        "durationMs": 5000,
+        "sourceSha256": "d748a2f10fdd999e64c5f7978233fcba8ac2a69ad0326b0d712bd990357e2c1b"
+      },
+      "webm": {
+        "file": "swiftui/motion-bouncy-accordion.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1566,
+        "durationMs": 5000,
+        "bytes": 97343,
+        "sha256": "4565f7d13ce6ebe9645eec131b28a5a4b13dfcecaf32f40ae742114252a95cb3",
+        "sourceSha256": "d748a2f10fdd999e64c5f7978233fcba8ac2a69ad0326b0d712bd990357e2c1b",
+        "ssim": 0.9993873178807933
+      }
+    },
+    {
+      "componentId": "motion-checkbox",
+      "framework": "swiftui",
+      "file": "swiftui/motion-checkbox.mp4",
+      "sourceCommit": "4b50d54e40e9d54ca933bc44ce85f5b8272130da",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51993817369",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "interaction": "Tapped Accept terms; checkmark drew in and state became selected.",
+      "durationMs": 5000,
+      "width": 720,
+      "height": 1566,
+      "bytes": 41138,
+      "sha256": "de28586f4c863a8ccc4438b17a1d90b23e3f06adca95a00c8dce7ec777f1ca95",
+      "capturedAt": "2026-12-26T19:26:46.330274+00:00",
+      "theme": "light",
+      "implementationCommit": "a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da",
+      "captureNote": "native capture-route settle (not component animation); token-specific host/XCTest and actual native before/after screenshots; final still hold 2678 ms; actual captured duration 2322 ms.",
+      "thumbnail": {
+        "poster": {
+          "file": "swiftui/motion-checkbox.poster.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 4424,
+          "sha256": "7d85a94da936cc9587b6979fde6fd52edbd6f4c3e1fb3af6d613c42aec077dd6"
+        },
+        "animation": {
+          "file": "swiftui/motion-checkbox.animated.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 14164,
+          "sha256": "d565b16635ca95f8adb053ece3df92acc25c565490c2d60230095ba1611bb471"
+        },
+        "durationMs": 5000,
+        "sourceSha256": "de28586f4c863a8ccc4438b17a1d90b23e3f06adca95a00c8dce7ec777f1ca95"
+      },
+      "webm": {
+        "file": "swiftui/motion-checkbox.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1566,
+        "durationMs": 5000,
+        "bytes": 65176,
+        "sha256": "b1f82ab11031e30d51b37644259c73552389ed33c54e4d9ce3eae5707b82de63",
+        "sourceSha256": "de28586f4c863a8ccc4438b17a1d90b23e3f06adca95a00c8dce7ec777f1ca95",
+        "ssim": 0.9998254370860904
+      }
+    },
+    {
+      "componentId": "select",
+      "framework": "swiftui",
+      "file": "swiftui/select.mp4",
+      "sourceCommit": "4b50d54e40e9d54ca933bc44ce85f5b8272130da",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51993817369",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "interaction": "Opened the native menu and selected Travel; selected value changed.",
+      "durationMs": 5000,
+      "width": 720,
+      "height": 1566,
+      "bytes": 61334,
+      "sha256": "d7a513b9050768df35196e5533fb1ef50d099e8f88cf29aaeea5636aeec20383",
+      "capturedAt": "2026-12-26T19:26:31.416483+00:00",
+      "theme": "light",
+      "implementationCommit": "a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da",
+      "captureNote": "native capture-route settle (not component animation); token-specific host/XCTest and actual native before/after screenshots; final still hold 820 ms; actual captured duration 4180 ms.",
+      "thumbnail": {
+        "poster": {
+          "file": "swiftui/select.poster.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 2714,
+          "sha256": "87e028150345f4185f9e1e13a4f8c77a32d0b3a2d29087b525211e2d09ca4d94"
+        },
+        "animation": {
+          "file": "swiftui/select.animated.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 17568,
+          "sha256": "6300c4eba6102be2be0746850dc6e7d76e418488c41064528becb94efaa07e3c"
+        },
+        "durationMs": 5000,
+        "sourceSha256": "d7a513b9050768df35196e5533fb1ef50d099e8f88cf29aaeea5636aeec20383"
+      },
+      "webm": {
+        "file": "swiftui/select.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1566,
+        "durationMs": 5000,
+        "bytes": 73180,
+        "sha256": "7298baa71b7e76818a8e63a07283e688114e42bc457c9757e998f5161b84009b",
+        "sourceSha256": "d7a513b9050768df35196e5533fb1ef50d099e8f88cf29aaeea5636aeec20383",
+        "ssim": 0.9992556688741709
+      }
+    },
+    {
+      "componentId": "switch",
+      "framework": "swiftui",
+      "file": "swiftui/switch.mp4",
+      "sourceCommit": "4b50d54e40e9d54ca933bc44ce85f5b8272130da",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51993817369",
+      "device": {
+        "platform": "ios",
+        "name": "iPhone 16 Pro",
+        "osVersion": "26.2",
+        "simulator": true
+      },
+      "interaction": "Tapped the native switch; value changed to On.",
+      "durationMs": 5000,
+      "width": 720,
+      "height": 1566,
+      "bytes": 31639,
+      "sha256": "cb96e145833e3d391e9057585cf9079bba4b5bd303472fcd0a035e86c7fd12eb",
+      "capturedAt": "2026-12-26T19:25:48.164642+00:00",
+      "theme": "light",
+      "implementationCommit": "a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da",
+      "captureNote": "native capture-route settle (not component animation); token-specific host/XCTest and actual native before/after screenshots; final still hold 2175 ms; actual captured duration 2825 ms.",
+      "thumbnail": {
+        "poster": {
+          "file": "swiftui/switch.poster.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 2626,
+          "sha256": "3bce87fbc722befba2bf14c4bae279160729a8dc560b4af1e653ee028e17b5e1"
+        },
+        "animation": {
+          "file": "swiftui/switch.animated.webp",
+          "width": 258,
+          "height": 560,
+          "bytes": 9966,
+          "sha256": "8ee2a496d360be8cb1219e597403ba57987d05c3858deccb917899d95cff68dd"
+        },
+        "durationMs": 5000,
+        "sourceSha256": "cb96e145833e3d391e9057585cf9079bba4b5bd303472fcd0a035e86c7fd12eb"
+      },
+      "webm": {
+        "file": "swiftui/switch.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1566,
+        "durationMs": 5000,
+        "bytes": 42819,
+        "sha256": "96e692d2f349a22393357776420740bf0a7cad005585d294361d3ae0b0c316fb",
+        "sourceSha256": "cb96e145833e3d391e9057585cf9079bba4b5bd303472fcd0a035e86c7fd12eb",
+        "ssim": 0.9998326291390732
+      }
     }
   ]
 }
