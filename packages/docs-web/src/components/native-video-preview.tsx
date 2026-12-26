@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect,useRef,useState,type ReactNode} from "react";
+import {DemoFrame} from "./demo-frame";
 import {nativeFrameworkLabels,parseNativeManifest,type NativeFramework,type NativeManifest,type NativeVideoEntry} from "../native-video-manifest";
 
 type RecordingState =
@@ -95,6 +96,8 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     }
   }
   return <div className="native-recording">
+    {/* Actual Apache-2.0 HeroUI DemoFrame is around the video stage. The phone bezel is original presentation; upstream bezel is baked into its CDN media. */}
+    <DemoFrame className="w-full" size="md" stageClassName="native-landscape-shell">
     <div ref={stage} className="native-landscape-stage" data-device-platform={entry.device.platform}>
       <div className="native-phone-frame" style={{aspectRatio:entry.width+"/"+entry.height}}>
       <video
@@ -117,6 +120,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
       {!hasEntered&&<div className="native-video-wait" role="status">Recording loads when visible</div>}
       </div>
     </div>
+    </DemoFrame>
     <div className="native-video-control-row">
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" onClick={toggle} disabled={!hasEntered}>{playing?"Pause recording":"Play recording"}</button>
       <span className="span-setup">{formatDuration(entry.durationMs)} · Muted · {preferWebM?"WebM VP9":"MP4"}</span>
