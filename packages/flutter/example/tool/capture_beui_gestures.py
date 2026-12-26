@@ -149,9 +149,11 @@ except Exception:
     try:(ROOT/'startup-failed.xml').write_text(snapshot())
     except Exception:pass
     screen('startup-failed.png');raise
+# Actual native route navigation, not state mutation, reaches the two
+# source-backed geometry corrections without re-recording deck/list.
+tap('Next gesture demo');require('motion-swipeable-list')
+tap('Next gesture demo');require('motion-sortable-stack')
 plan=[
- ('motion-swipe-deck','Maya, card 1 of 5','Liked Maya','right'),
- ('motion-swipeable-list','Inspect data flow','Delete Inspect data flow','left'),
  ('motion-sortable-stack','Drag item Inspect data flow','Reordered','down'),
  ('motion-card','Press to select this surface.','Selected','tap'),
 ]

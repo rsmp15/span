@@ -1,0 +1,5 @@
+# beUI native sortable row and selected card geometry
+
+Pinned MIT source 2398ef944a08417486b57e2882cb7d887a8b1c3e. `src/components/sortable-stack/sortable-stack.tsx` L517 places a 44dp grip in a row with 8dp vertical padding and a 1dp layout border, giving 62dp. Flutter Material.shape paints a border without adding inset, so the adapted row explicitly includes the 1dp source border in each inner inset, retaining the actual leading 44dp grip and 4dp drag slop. Native reorder still uses actual pointer movement and controlled order callback.
+
+`src/components/card/card.tsx` L260–269 explicitly draws a 2dp outline with 1dp over the base border and 1dp outside it, radius17. The native card keeps a constant 1dp base layout border and independently fades the external selected outline over the source 200ms; the press spring and actual selected callback remain unchanged. This addresses independently observed source endpoint geometry, not sparse sampled timing. Native capture is focused on the actual sort first→last and selected card cases, preserving original other gesture evidence.

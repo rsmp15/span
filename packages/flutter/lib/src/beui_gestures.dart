@@ -11,6 +11,7 @@ const _curve=Cubic(.16,1,.3,1);
 const _blue=Color(0xff0285f7),_green=Color(0xff059669),_red=Color(0xffdc2626);
 Color _surface(BuildContext c)=>Theme.of(c).brightness==Brightness.dark?const Color(0xff1c1c1c):const Color(0xfff5f5f5);
 Color _background(BuildContext c)=>Theme.of(c).brightness==Brightness.dark?const Color(0xff151515):const Color(0xfffcfcfc);
+Color _sourceBorder(BuildContext c)=>Theme.of(c).brightness==Brightness.dark?Colors.white.withValues(alpha:.05):const Color(0xff0b0b0b).withValues(alpha:.06);
 bool _reduce(BuildContext c,bool animated)=>!animated||MediaQuery.disableAnimationsOf(c);
 
 void _spring(AnimationController controller,double to,{required double k,required double damping,required double mass,double? velocity}) {
@@ -521,8 +522,11 @@ class _SpanBeUiSortableStackState extends State<SpanBeUiSortableStack>{
                 if(i+1<_items.length)const CustomSemanticsAction(label:'Move to bottom'):()=>_move(i,_items.length-1),
               },
               child:Material(color:_background(context),shape:RoundedRectangleBorder(
-                borderRadius:BorderRadius.circular(16),side:BorderSide(color:Theme.of(context).brightness==Brightness.dark?const Color(0xff343434):const Color(0xffe5e5e5))),
-                child:Padding(padding:const EdgeInsetsDirectional.fromSTEB(4,8,12,8),child:Row(children:[
+                borderRadius:BorderRadius.circular(16),side:BorderSide(color:_sourceBorder(context))),
+                // RN's 1dp border contributes to the 44dp grip + 8dp vertical
+                // padding on each side. Material.shape paints but does not
+                // add layout; include the source border in the inner inset.
+                child:Padding(padding:const EdgeInsetsDirectional.fromSTEB(5,9,13,9),child:Row(children:[
                   Semantics(label:'Drag item ${_items[i].label}',child:MediaQuery(data:MediaQuery.of(context).copyWith(gestureSettings:const DeviceGestureSettings(touchSlop:4)),child:ReorderableDragStartListener(index:i,
                     key:ValueKey('beui-sortable-grip/${_items[i].id}'),
                     child:SizedBox.square(dimension:44,child:Center(child:CustomPaint(
@@ -579,15 +583,22 @@ class _SpanBeUiSelectableCardState extends State<SpanBeUiSelectableCard> with Ti
       child:GestureDetector(onTapCancel:()=>_press(false),
         onTap:widget.onChanged==null?null:()=>widget.onChanged!(!widget.selected),
         child:AnimatedBuilder(animation:_scale,builder:(context,child)=>Transform.scale(scale:_scale.value,child:child),
-          child:AnimatedContainer(
-            duration:_reduce(context,widget.animated)?Duration.zero:const Duration(milliseconds:200),
-            padding:EdgeInsets.all(widget.compact?16:24),
-            decoration:BoxDecoration(color:widget.muted?_surface(context):_background(context),borderRadius:BorderRadius.circular(16)),
-            foregroundDecoration:BoxDecoration(borderRadius:BorderRadius.circular(16),
-              border:Border.all(color:widget.selected?_blue:widget.muted?Colors.transparent:Colors.grey.withValues(alpha:.18),
-                width:widget.selected?2:1)),
-            child:widget.child,
-          ),
+          child:Stack(fit:StackFit.passthrough,clipBehavior:Clip.none,children:[
+            // The source always owns a 1dp layout border (transparent for
+            // muted). Container's decoration padding preserves that inset.
+            Container(padding:EdgeInsets.all(widget.compact?16:24),
+              decoration:BoxDecoration(color:widget.muted?_surface(context):_background(context),
+                borderRadius:BorderRadius.circular(16),border:Border.all(color:widget.muted?Colors.transparent:_sourceBorder(context))),
+              child:widget.child),
+            // Pinned selected outline overlaps the base border by 1dp and
+            // paints 1dp outside. Animate its opacity independently rather
+            // than changing the underlying layout border or clipping it.
+            Positioned(left:-1,top:-1,right:-1,bottom:-1,key:const ValueKey('beui-card-selection-outline'),
+              child:IgnorePointer(child:AnimatedOpacity(opacity:widget.selected?1:0,
+                duration:_reduce(context,widget.animated)?Duration.zero:const Duration(milliseconds:200),
+                curve:Curves.easeInOutQuad,child:DecoratedBox(decoration:BoxDecoration(
+                  borderRadius:BorderRadius.circular(17),border:Border.all(color:_blue,width:2)))))),
+          ]),
         ),
       ),
     ),
