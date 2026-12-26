@@ -1,0 +1,1339 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "https://github.com/heroui-inc/heroui-native",
+  "sourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+  "license": "Apache-2.0",
+  "sourceCatalog": "example/src/helpers/data/components.ts",
+  "referenceComponentCount": 38,
+  "referenceVariantEntryCount": 197,
+  "scope": "Reference app variant declarations; some screens have conditional platform-specific arrays and repeated identifiers. This is an implementation inventory, not proof of Span implementation or runtime parity.",
+  "components": [
+    {
+      "componentId": "accordion",
+      "spanComponentId": "accordion",
+      "sourcePath": "example/src/app/(home)/components/accordion.tsx",
+      "sourceBlob": "7086bbd406fef6d1fe236e75bbf09a79f2b96953",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/accordion.tsx",
+      "variantEntries": [
+        {
+          "id": "default-variant",
+          "label": "Default variant",
+          "sourceWidget": "DefaultVariantContent"
+        },
+        {
+          "id": "surface-variant",
+          "label": "Surface variant",
+          "sourceWidget": "SurfaceVariantContent"
+        },
+        {
+          "id": "multiple-selection",
+          "label": "Multiple selection",
+          "sourceWidget": "MultipleSelectionContent"
+        },
+        {
+          "id": "without-separators",
+          "label": "Without separators",
+          "sourceWidget": "WithoutSeparatorsContent"
+        },
+        {
+          "id": "custom-indicator",
+          "label": "Custom indicator",
+          "sourceWidget": "CustomIndicatorContent"
+        },
+        {
+          "id": "custom-entering-animation",
+          "label": "Custom entering animation",
+          "sourceWidget": "CustomEnteringAnimationContent"
+        },
+        {
+          "id": "with-depth-effect",
+          "label": "With depth effect",
+          "sourceWidget": "WithDepthEffectContent"
+        }
+      ]
+    },
+    {
+      "componentId": "alert",
+      "spanComponentId": "alert",
+      "sourcePath": "example/src/app/(home)/components/alert.tsx",
+      "sourceBlob": "59c251ba3e32b2b24891c654fd12a918b079d031",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/alert.tsx",
+      "variantEntries": [
+        {
+          "id": "default",
+          "label": "Default & Accent",
+          "sourceWidget": "DefaultAndAccentContent"
+        },
+        {
+          "id": "success-warning-danger",
+          "label": "Success, Warning, Danger",
+          "sourceWidget": "SuccessWarningDangerContent"
+        },
+        {
+          "id": "title-only",
+          "label": "With buttons",
+          "sourceWidget": "WithButtonsContent"
+        },
+        {
+          "id": "with-custom-indicator",
+          "label": "With custom indicator",
+          "sourceWidget": "WithCustomIndicatorContent"
+        }
+      ]
+    },
+    {
+      "componentId": "avatar",
+      "spanComponentId": "avatar",
+      "sourcePath": "example/src/app/(home)/components/avatar.tsx",
+      "sourceBlob": "557cd4952f4d949cdaa9e212bb03fddf0c0c1e77",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/avatar.tsx",
+      "variantEntries": [
+        {
+          "id": "sizes",
+          "label": "Sizes",
+          "sourceWidget": "SizesContent"
+        },
+        {
+          "id": "default-text-fallback",
+          "label": "Default text fallback",
+          "sourceWidget": "DefaultTextFallbackContent"
+        },
+        {
+          "id": "soft-text-fallback",
+          "label": "Soft text fallback",
+          "sourceWidget": "SoftTextFallbackContent"
+        },
+        {
+          "id": "default-icon-fallback",
+          "label": "Default icon fallback",
+          "sourceWidget": "DefaultIconFallbackContent"
+        },
+        {
+          "id": "soft-icon-fallback",
+          "label": "Soft icon fallback",
+          "sourceWidget": "SoftIconFallbackContent"
+        },
+        {
+          "id": "custom-fallback",
+          "label": "Custom fallback",
+          "sourceWidget": "CustomFallbackContent"
+        },
+        {
+          "id": "avatar-group",
+          "label": "Avatar group",
+          "sourceWidget": "AvatarGroupContent"
+        },
+        {
+          "id": "custom-styles",
+          "label": "Custom styles",
+          "sourceWidget": "CustomStylesContent"
+        }
+      ]
+    },
+    {
+      "componentId": "bottom-sheet",
+      "spanComponentId": "bottom-sheet",
+      "sourcePath": "example/src/app/(home)/components/bottom-sheet.tsx",
+      "sourceBlob": "eebfcc2b62bc6460541c24fda1be89cfff612303",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/bottom-sheet.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-bottom-sheet",
+          "label": "Basic bottom sheet",
+          "sourceWidget": "BasicBottomSheetContent"
+        },
+        {
+          "id": "with-blur-overlay",
+          "label": "With blur overlay",
+          "sourceWidget": "WithBlurOverlayContent"
+        },
+        {
+          "id": "stacked-bottom-sheets",
+          "label": "Stacked bottom sheets",
+          "sourceWidget": "StackedBottomSheetContent"
+        },
+        {
+          "id": "controlled-by-name",
+          "label": "Controlled by name",
+          "sourceWidget": "ControlledByNameContent"
+        },
+        {
+          "id": "overlay",
+          "label": "Dialog and toast above the sheet",
+          "sourceWidget": "OverlayBottomSheetContent"
+        },
+        {
+          "id": "scrollable-with-detents",
+          "label": "Scrollable with detents",
+          "sourceWidget": "ScrollableWithDetentsContent"
+        },
+        {
+          "id": "sticky-header-and-footer",
+          "label": "Sticky header and footer",
+          "sourceWidget": "StickyFooterContent"
+        },
+        {
+          "id": "animated-values",
+          "label": "Animated with the sheet",
+          "sourceWidget": "AnimatedValuesContent"
+        },
+        {
+          "id": "legend-list",
+          "label": "List",
+          "sourceWidget": "WithLegendListContent"
+        },
+        {
+          "id": "with-text-input",
+          "label": "Bottom sheet with autofocus input",
+          "sourceWidget": "WithTextInputContent"
+        },
+        {
+          "id": "with-otp-input",
+          "label": "Bottom sheet with OTP input",
+          "sourceWidget": "WithOTPInputContent"
+        },
+        {
+          "id": "sheet-navigator",
+          "label": "Sheets as navigation screens",
+          "sourceWidget": "SheetNavigatorContent"
+        },
+        {
+          "id": "native-modal",
+          "label": "Bottom sheet from native modal",
+          "sourceWidget": "NativeModalBottomSheetContent"
+        }
+      ]
+    },
+    {
+      "componentId": "button",
+      "spanComponentId": "button",
+      "sourcePath": "example/src/app/(home)/components/button.tsx",
+      "sourceBlob": "85c04ebaf5c9789bd0b16d284150e3dc8e3b5898",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/button.tsx",
+      "variantEntries": [
+        {
+          "id": "sizes",
+          "label": "Sizes",
+          "sourceWidget": "SizesContent"
+        },
+        {
+          "id": "variants",
+          "label": "Variants",
+          "sourceWidget": "VariantsContent"
+        },
+        {
+          "id": "disabled-state",
+          "label": "Disabled state",
+          "sourceWidget": "DisabledStateContent"
+        },
+        {
+          "id": "width-alignment",
+          "label": "Width/alignment control",
+          "sourceWidget": "WidthAlignmentContent"
+        },
+        {
+          "id": "with-icons",
+          "label": "With icons",
+          "sourceWidget": "WithIconsContent"
+        },
+        {
+          "id": "icon-only",
+          "label": "Icon only",
+          "sourceWidget": "IconOnlyContent"
+        },
+        {
+          "id": "custom-styling",
+          "label": "Custom styling",
+          "sourceWidget": "CustomStylingContent"
+        },
+        {
+          "id": "layout-transitions",
+          "label": "Layout transitions demo",
+          "sourceWidget": "LayoutTransitionsContent"
+        }
+      ]
+    },
+    {
+      "componentId": "card",
+      "spanComponentId": "card",
+      "sourcePath": "example/src/app/(home)/components/card.tsx",
+      "sourceBlob": "261c888945ff1d142a0712631622b7e1202d54f7",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/card.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-card",
+          "label": "Basic card",
+          "sourceWidget": "BasicCardContent"
+        },
+        {
+          "id": "card-with-image",
+          "label": "Card with image",
+          "sourceWidget": "CardWithImageContent"
+        },
+        {
+          "id": "horizontal-card-with-image",
+          "label": "Horizontal card with image",
+          "sourceWidget": "HorizontalCardWithImageContent"
+        },
+        {
+          "id": "background-image-card",
+          "label": "Background image card",
+          "sourceWidget": "BackgroundImageCardContent"
+        },
+        {
+          "id": "variants",
+          "label": "Variants",
+          "sourceWidget": "VariantsContent"
+        }
+      ]
+    },
+    {
+      "componentId": "checkbox",
+      "spanComponentId": "checkbox",
+      "sourcePath": "example/src/app/(home)/components/checkbox.tsx",
+      "sourceBlob": "fd1e8d94b428542c7ffb4d04d6109cc0dd9b55f8",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/checkbox.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-usage",
+          "label": "Basic usage",
+          "sourceWidget": "BasicUsage"
+        },
+        {
+          "id": "states",
+          "label": "States",
+          "sourceWidget": "StatesContent"
+        },
+        {
+          "id": "custom-styles",
+          "label": "Custom styles",
+          "sourceWidget": "CustomStylesContent"
+        }
+      ]
+    },
+    {
+      "componentId": "chip",
+      "spanComponentId": "chip",
+      "sourcePath": "example/src/app/(home)/components/chip.tsx",
+      "sourceBlob": "4860745953cb1079d2408b4fbe0944d335fa2d85",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/chip.tsx",
+      "variantEntries": [
+        {
+          "id": "sizes",
+          "label": "Sizes",
+          "sourceWidget": "SizesContent"
+        },
+        {
+          "id": "variants",
+          "label": "Variants",
+          "sourceWidget": "VariantsContent"
+        },
+        {
+          "id": "primary-variant-colors",
+          "label": "Primary variant colors",
+          "sourceWidget": "PrimaryVariantColorsContent"
+        },
+        {
+          "id": "secondary-variant-colors",
+          "label": "Secondary variant colors",
+          "sourceWidget": "SecondaryVariantColorsContent"
+        },
+        {
+          "id": "tertiary-variant-colors",
+          "label": "Tertiary variant colors",
+          "sourceWidget": "TertiaryVariantColorsContent"
+        },
+        {
+          "id": "soft-variant-colors",
+          "label": "Soft variant colors",
+          "sourceWidget": "SoftVariantColorsContent"
+        },
+        {
+          "id": "with-start-content",
+          "label": "With start content",
+          "sourceWidget": "WithStartContentContent"
+        },
+        {
+          "id": "with-end-content",
+          "label": "With end content",
+          "sourceWidget": "WithEndContentContent"
+        },
+        {
+          "id": "custom-styling",
+          "label": "Custom styling",
+          "sourceWidget": "CustomStylingContent"
+        }
+      ]
+    },
+    {
+      "componentId": "close-button",
+      "spanComponentId": "close-button",
+      "sourcePath": "example/src/app/(home)/components/close-button.tsx",
+      "sourceBlob": "0f49dcd783421c06e4e95f5caa2de9831edae683",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/close-button.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-usage",
+          "label": "Basic usage",
+          "sourceWidget": "BasicUsageContent"
+        },
+        {
+          "id": "custom-icon-color",
+          "label": "Custom icon color",
+          "sourceWidget": "CustomIconColorContent"
+        },
+        {
+          "id": "custom-children",
+          "label": "Custom children",
+          "sourceWidget": "CustomChildrenContent"
+        },
+        {
+          "id": "disabled-state",
+          "label": "Disabled state",
+          "sourceWidget": "DisabledStateContent"
+        }
+      ]
+    },
+    {
+      "componentId": "control-field",
+      "spanComponentId": "control-field",
+      "sourcePath": "example/src/app/(home)/components/control-field.tsx",
+      "sourceBlob": "2d19fce62b3811a871d4ab1068a56eace63918b2",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/control-field.tsx",
+      "variantEntries": [
+        {
+          "id": "switch-control-field-set",
+          "label": "Switch ControlField set",
+          "sourceWidget": "SwitchFormFieldSetContent"
+        },
+        {
+          "id": "checkbox-control-field-set",
+          "label": "Checkbox ControlField set",
+          "sourceWidget": "CheckboxFormFieldSetContent"
+        },
+        {
+          "id": "inline-layout-compact",
+          "label": "Inline compact layout",
+          "sourceWidget": "InlineLayoutCompactContent"
+        },
+        {
+          "id": "disabled-state",
+          "label": "Disabled state",
+          "sourceWidget": "DisabledStateContent"
+        },
+        {
+          "id": "validation-error-states",
+          "label": "Validation & error states",
+          "sourceWidget": "ValidationErrorStatesContent"
+        }
+      ]
+    },
+    {
+      "componentId": "description",
+      "spanComponentId": "description",
+      "sourcePath": "example/src/app/(home)/components/description.tsx",
+      "sourceBlob": "6383a86b9480e86ccd4f3df5faa408459f6b0805",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/description.tsx",
+      "variantEntries": [
+        {
+          "id": "basic",
+          "label": "Basic",
+          "sourceWidget": "BasicContent"
+        }
+      ]
+    },
+    {
+      "componentId": "dialog",
+      "spanComponentId": "dialog",
+      "sourcePath": "example/src/app/(home)/components/dialog.tsx",
+      "sourceBlob": "f3591621542c1102b9ce3cc7a27bac16db5b872e",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/dialog.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-dialog",
+          "label": "Basic dialog",
+          "sourceWidget": "BasicDialogContent"
+        },
+        {
+          "id": "blur-backdrop-dialog",
+          "label": "Dialog with blur backdrop",
+          "sourceWidget": "BlurBackdropDialogContent"
+        },
+        {
+          "id": "text-input-dialog",
+          "label": "Dialog with text input",
+          "sourceWidget": "TextInputDialogContent"
+        },
+        {
+          "id": "long-content-dialog",
+          "label": "Dialog with long content",
+          "sourceWidget": "LongContentDialogContent"
+        },
+        {
+          "id": "native-modal-dialog",
+          "label": "Dialog from native modal",
+          "sourceWidget": "NativeModalDialogContent"
+        },
+        {
+          "id": "basic-dialog",
+          "label": "Basic dialog",
+          "sourceWidget": "BasicDialogContent"
+        },
+        {
+          "id": "text-input-dialog",
+          "label": "Dialog with text input",
+          "sourceWidget": "TextInputDialogContent"
+        },
+        {
+          "id": "long-content-dialog",
+          "label": "Dialog with long content",
+          "sourceWidget": "LongContentDialogContent"
+        }
+      ]
+    },
+    {
+      "componentId": "field-error",
+      "spanComponentId": "field-error",
+      "sourcePath": "example/src/app/(home)/components/field-error.tsx",
+      "sourceBlob": "6b2aae46c6e4769fe7d402ad148a6a197673da28",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/field-error.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-field-error",
+          "label": "Basic FieldError",
+          "sourceWidget": "BasicFieldErrorContent"
+        },
+        {
+          "id": "multiple-errors",
+          "label": "Multiple errors",
+          "sourceWidget": "MultipleErrorsContent"
+        },
+        {
+          "id": "inline-error-messages",
+          "label": "Inline error messages",
+          "sourceWidget": "InlineErrorMessagesContent"
+        },
+        {
+          "id": "custom-styling",
+          "label": "Custom styling",
+          "sourceWidget": "CustomStylingContent"
+        },
+        {
+          "id": "custom-text-with-icons",
+          "label": "Custom text with icons",
+          "sourceWidget": "CustomTextWithIconsContent"
+        }
+      ]
+    },
+    {
+      "componentId": "input",
+      "spanComponentId": "input",
+      "sourcePath": "example/src/app/(home)/components/input.tsx",
+      "sourceBlob": "d10b123be74f1ecfee0f2a7825641e8b19d56ca6",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/input.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-input",
+          "label": "Basic Input",
+          "sourceWidget": "BasicInputContent"
+        },
+        {
+          "id": "input-with-label-description",
+          "label": "With Label & Description",
+          "sourceWidget": "InputWithLabelAndDescriptionContent"
+        },
+        {
+          "id": "input-variants",
+          "label": "Variants",
+          "sourceWidget": "InputVariantsContent"
+        },
+        {
+          "id": "input-states",
+          "label": "States",
+          "sourceWidget": "InputStatesContent"
+        }
+      ]
+    },
+    {
+      "componentId": "input-group",
+      "spanComponentId": "input-group",
+      "sourcePath": "example/src/app/(home)/components/input-group.tsx",
+      "sourceBlob": "2393746e8f7cc105142926d8189606bcd40a1440",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/input-group.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-input-group",
+          "label": "Basic",
+          "sourceWidget": "BasicInputGroupContent"
+        },
+        {
+          "id": "with-prefix-only",
+          "label": "With prefix only",
+          "sourceWidget": "WithPrefixOnlyContent"
+        },
+        {
+          "id": "with-suffix-only",
+          "label": "With suffix only",
+          "sourceWidget": "WithSuffixOnlyContent"
+        },
+        {
+          "id": "with-select-prefix",
+          "label": "With select prefix",
+          "sourceWidget": "WithSelectPrefixContent"
+        }
+      ]
+    },
+    {
+      "componentId": "input-otp",
+      "spanComponentId": "input-otp",
+      "sourcePath": "example/src/app/(home)/components/input-otp.tsx",
+      "sourceBlob": "a70ae4cdcb35a864b3d550de1e937781864e6c1d",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/input-otp.tsx",
+      "variantEntries": [
+        {
+          "id": "basic",
+          "label": "Basic",
+          "sourceWidget": "BasicOTPContent"
+        },
+        {
+          "id": "four-digits",
+          "label": "Four Digits",
+          "sourceWidget": "FourDigitsOTPContent"
+        },
+        {
+          "id": "with-placeholder",
+          "label": "With Placeholder",
+          "sourceWidget": "WithPlaceholderOTPContent"
+        },
+        {
+          "id": "disabled",
+          "label": "Disabled",
+          "sourceWidget": "DisabledStateOTPContent"
+        },
+        {
+          "id": "with-validation",
+          "label": "With Validation",
+          "sourceWidget": "WithValidationOTPContent"
+        },
+        {
+          "id": "with-pattern",
+          "label": "With Pattern",
+          "sourceWidget": "WithPatternOTPContent"
+        },
+        {
+          "id": "custom-styles",
+          "label": "Custom Styles",
+          "sourceWidget": "CustomStylesOTPContent"
+        },
+        {
+          "id": "with-bottom-sheet",
+          "label": "With bottom sheet",
+          "sourceWidget": "WithOTPInputContent"
+        }
+      ]
+    },
+    {
+      "componentId": "label",
+      "spanComponentId": "label",
+      "sourcePath": "example/src/app/(home)/components/label.tsx",
+      "sourceBlob": "2ae7301a37e6f55c12f2bda6f7e88c26fc0172c2",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/label.tsx",
+      "variantEntries": [
+        {
+          "id": "basic",
+          "label": "Basic & Required",
+          "sourceWidget": "BasicAndRequiredContent"
+        },
+        {
+          "id": "invalid-disabled",
+          "label": "Invalid & Disabled",
+          "sourceWidget": "InvalidAndDisabledContent"
+        }
+      ]
+    },
+    {
+      "componentId": "link-button",
+      "spanComponentId": "link-button",
+      "sourcePath": "example/src/app/(home)/components/link-button.tsx",
+      "sourceBlob": "75fff6caea6e3d394cbe87108712e32d773add75",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/link-button.tsx",
+      "variantEntries": [
+        {
+          "id": "terms-and-privacy",
+          "label": "Terms & Privacy",
+          "sourceWidget": "TermsAndPrivacyContent"
+        },
+        {
+          "id": "disabled-state",
+          "label": "Disabled state",
+          "sourceWidget": "DisabledStateContent"
+        }
+      ]
+    },
+    {
+      "componentId": "list-group",
+      "spanComponentId": "list-group",
+      "sourcePath": "example/src/app/(home)/components/list-group.tsx",
+      "sourceBlob": "1c058032b4a26979e1b74133c73097cf09112e0b",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/list-group.tsx",
+      "variantEntries": [
+        {
+          "id": "basic",
+          "label": "Basic",
+          "sourceWidget": "BasicContent"
+        },
+        {
+          "id": "with-pressable-feedback",
+          "label": "With pressable feedback",
+          "sourceWidget": "WithPressableFeedbackContent"
+        },
+        {
+          "id": "custom-suffix",
+          "label": "Custom suffix",
+          "sourceWidget": "WithCustomSuffixContent"
+        }
+      ]
+    },
+    {
+      "componentId": "menu",
+      "spanComponentId": "menu",
+      "sourcePath": "example/src/app/(home)/components/menu.tsx",
+      "sourceBlob": "7de5311a75aa9c812422e2b4efccdf065e09e8fa",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/menu.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-usage",
+          "label": "Basic usage",
+          "sourceWidget": "BasicUsageContent"
+        },
+        {
+          "id": "sections",
+          "label": "Sections",
+          "sourceWidget": "SectionsContent"
+        },
+        {
+          "id": "sub-menu",
+          "label": "Sub Menu",
+          "sourceWidget": "SubMenuExampleContent"
+        },
+        {
+          "id": "two-sub-menus",
+          "label": "Two Sub Menus",
+          "sourceWidget": "TwoSubMenusContent"
+        },
+        {
+          "id": "sub-menu-groups",
+          "label": "Sub Menu Groups",
+          "sourceWidget": "SubMenuGroupsContent"
+        },
+        {
+          "id": "placements",
+          "label": "Placements",
+          "sourceWidget": "PlacementsContent"
+        }
+      ]
+    },
+    {
+      "componentId": "popover",
+      "spanComponentId": "popover",
+      "sourcePath": "example/src/app/(home)/components/popover.tsx",
+      "sourceBlob": "faf2165093686b5c811c965f6370e952ae68a681",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/popover.tsx",
+      "variantEntries": [
+        {
+          "id": "with-title-description",
+          "label": "With title & description",
+          "sourceWidget": "WithTitleDescriptionContent"
+        },
+        {
+          "id": "presentation-variants",
+          "label": "Presentation variants",
+          "sourceWidget": "PresentationVariantsContent"
+        },
+        {
+          "id": "placement-options",
+          "label": "Placement options",
+          "sourceWidget": "PlacementOptionsContent"
+        },
+        {
+          "id": "alignment-options",
+          "label": "Alignment options",
+          "sourceWidget": "AlignmentOptionsContent"
+        },
+        {
+          "id": "native-modal-test",
+          "label": "Native modal test",
+          "sourceWidget": "NativeModalTestContent"
+        }
+      ]
+    },
+    {
+      "componentId": "pressable-feedback",
+      "spanComponentId": "pressable-feedback",
+      "sourcePath": "example/src/app/(home)/components/pressable-feedback.tsx",
+      "sourceBlob": "1d4e0e562a5f1d5cc1c0bb106367ef2791cf95db",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/pressable-feedback.tsx",
+      "variantEntries": [
+        {
+          "id": "background-image-card",
+          "label": "Background image card",
+          "sourceWidget": "BackgroundImageCardContent"
+        },
+        {
+          "id": "card-with-image",
+          "label": "Card with image",
+          "sourceWidget": "CardWithImageContent"
+        },
+        {
+          "id": "button-highlight",
+          "label": "Button highlight",
+          "sourceWidget": "ButtonHighlightContent"
+        }
+      ]
+    },
+    {
+      "componentId": "radio-group",
+      "spanComponentId": "radio-group",
+      "sourcePath": "example/src/app/(home)/components/radio-group.tsx",
+      "sourceBlob": "817587790ee13098586a061a445671ec9a39e506",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/radio-group.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-radio-group",
+          "label": "Basic RadioGroup",
+          "sourceWidget": "BasicRadioGroupContent"
+        },
+        {
+          "id": "start-indicator-alignment",
+          "label": "Start indicator alignment",
+          "sourceWidget": "StartIndicatorAlignmentContent"
+        },
+        {
+          "id": "inline-radio-options",
+          "label": "Inline Radio Options",
+          "sourceWidget": "InlineRadioOptionsContent"
+        },
+        {
+          "id": "radio-group-states",
+          "label": "RadioGroup States",
+          "sourceWidget": "RadioGroupStatesContent"
+        },
+        {
+          "id": "custom-indicator-background",
+          "label": "Custom Indicator Background",
+          "sourceWidget": "CustomIndicatorBackgroundContent"
+        },
+        {
+          "id": "custom-indicator-thumb",
+          "label": "Custom Indicator Thumb",
+          "sourceWidget": "CustomIndicatorThumbContent"
+        }
+      ]
+    },
+    {
+      "componentId": "scroll-shadow",
+      "spanComponentId": "scroll-shadow",
+      "sourcePath": "example/src/app/(home)/components/scroll-shadow.tsx",
+      "sourceBlob": "d38222ac40004fbffdfef4cd1386b54ef9f0a14e",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/scroll-shadow.tsx",
+      "variantEntries": [
+        {
+          "id": "vertical",
+          "label": "Vertical",
+          "sourceWidget": "VerticalContent"
+        },
+        {
+          "id": "horizontal",
+          "label": "Horizontal",
+          "sourceWidget": "HorizontalContent"
+        }
+      ]
+    },
+    {
+      "componentId": "search-field",
+      "spanComponentId": "search-field",
+      "sourcePath": "example/src/app/(home)/components/search-field.tsx",
+      "sourceBlob": "9b9ee0228028d0e91ebe57eb05df9c6c4c6697e3",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/search-field.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-search-field",
+          "label": "Basic search field",
+          "sourceWidget": "BasicSearchFieldContent"
+        },
+        {
+          "id": "without-search-icon",
+          "label": "Without search icon",
+          "sourceWidget": "WithoutSearchIconContent"
+        },
+        {
+          "id": "with-label-and-description",
+          "label": "With label & description",
+          "sourceWidget": "WithDescriptionContent"
+        },
+        {
+          "id": "with-validation",
+          "label": "With validation",
+          "sourceWidget": "WithValidationContent"
+        },
+        {
+          "id": "custom-search-icon",
+          "label": "Custom search icon",
+          "sourceWidget": "CustomSearchIconContent"
+        },
+        {
+          "id": "disabled",
+          "label": "Disabled",
+          "sourceWidget": "DisabledContent"
+        }
+      ]
+    },
+    {
+      "componentId": "select",
+      "spanComponentId": "select",
+      "sourcePath": "example/src/app/(home)/components/select.tsx",
+      "sourceBlob": "58f1443154bde9b997b6e7bccbef0ecc267f22e2",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/select.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-usage-button-trigger",
+          "label": "Single select",
+          "sourceWidget": "BasicUsageSingleSelectContent"
+        },
+        {
+          "id": "basic-usage-multiple-select",
+          "label": "Multiple select",
+          "sourceWidget": "BasicUsageMultipleSelectContent"
+        },
+        {
+          "id": "presentation",
+          "label": "Presentation variants",
+          "sourceWidget": "PresentationContent"
+        },
+        {
+          "id": "placement-options",
+          "label": "Placement options",
+          "sourceWidget": "PlacementOptionsContent"
+        },
+        {
+          "id": "alignment-options",
+          "label": "Alignment options",
+          "sourceWidget": "AlignmentOptionsContent"
+        },
+        {
+          "id": "native-modal-test",
+          "label": "Native modal test",
+          "sourceWidget": "NativeModalTestContent"
+        }
+      ]
+    },
+    {
+      "componentId": "separator",
+      "spanComponentId": "separator",
+      "sourcePath": "example/src/app/(home)/components/separator.tsx",
+      "sourceBlob": "69e290f161f800594ca2876e4c477d4120595cc7",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/separator.tsx",
+      "variantEntries": [
+        {
+          "id": "separator-in-action",
+          "label": "Separator in action",
+          "sourceWidget": "SeparatorInActionContent"
+        },
+        {
+          "id": "variants",
+          "label": "Variants",
+          "sourceWidget": "VariantsContent"
+        },
+        {
+          "id": "orientation",
+          "label": "Orientation",
+          "sourceWidget": "OrientationContent"
+        },
+        {
+          "id": "custom-thickness",
+          "label": "Custom thickness",
+          "sourceWidget": "CustomThicknessContent"
+        },
+        {
+          "id": "custom-colors",
+          "label": "Custom colors",
+          "sourceWidget": "CustomColorsContent"
+        }
+      ]
+    },
+    {
+      "componentId": "skeleton",
+      "spanComponentId": "skeleton",
+      "sourcePath": "example/src/app/(home)/components/skeleton.tsx",
+      "sourceBlob": "b31fb18da81c0321866af5e06e7901123b937206",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/skeleton.tsx",
+      "variantEntries": [
+        {
+          "id": "card-skeleton",
+          "label": "Card skeleton",
+          "sourceWidget": "CardSkeletonContent"
+        },
+        {
+          "id": "list-skeleton",
+          "label": "List skeleton",
+          "sourceWidget": "ListSkeletonContent"
+        },
+        {
+          "id": "text-skeletons",
+          "label": "Text skeletons",
+          "sourceWidget": "TextSkeletonsContent"
+        },
+        {
+          "id": "circular-skeletons",
+          "label": "Circular skeletons",
+          "sourceWidget": "CircularSkeletonsContent"
+        },
+        {
+          "id": "custom-shimmer-config",
+          "label": "Custom shimmer configuration",
+          "sourceWidget": "CustomShimmerConfigContent"
+        },
+        {
+          "id": "custom-pulse-config",
+          "label": "Custom pulse configuration",
+          "sourceWidget": "CustomPulseConfigContent"
+        }
+      ]
+    },
+    {
+      "componentId": "slider",
+      "spanComponentId": "slider",
+      "sourcePath": "example/src/app/(home)/components/slider.tsx",
+      "sourceBlob": "c4b72905a87b5d8dff68cbcf390ed63214c10977",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/slider.tsx",
+      "variantEntries": [
+        {
+          "id": "basic",
+          "label": "Basic",
+          "sourceWidget": "BasicContent"
+        },
+        {
+          "id": "vertical",
+          "label": "Vertical",
+          "sourceWidget": "VerticalContent"
+        },
+        {
+          "id": "range",
+          "label": "Range",
+          "sourceWidget": "RangeContent"
+        },
+        {
+          "id": "custom-styles",
+          "label": "Custom styles",
+          "sourceWidget": "CustomStylesContent"
+        },
+        {
+          "id": "inside-bottom-sheet",
+          "label": "Inside bottom sheet",
+          "sourceWidget": "InsideBottomSheetContent"
+        }
+      ]
+    },
+    {
+      "componentId": "spinner",
+      "spanComponentId": "spinner",
+      "sourcePath": "example/src/app/(home)/components/spinner.tsx",
+      "sourceBlob": "826d9116a082d051c75002312a382fec46ce324f",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/spinner.tsx",
+      "variantEntries": [
+        {
+          "id": "sizes",
+          "label": "Sizes",
+          "sourceWidget": "SizesContent"
+        },
+        {
+          "id": "colors",
+          "label": "Colors",
+          "sourceWidget": "ColorsContent"
+        },
+        {
+          "id": "custom-colors",
+          "label": "Custom colors",
+          "sourceWidget": "CustomColorsContent"
+        },
+        {
+          "id": "custom-content",
+          "label": "With custom content",
+          "sourceWidget": "CustomContentContent"
+        },
+        {
+          "id": "animation-speed",
+          "label": "Animation speed",
+          "sourceWidget": "AnimationSpeedContent"
+        }
+      ]
+    },
+    {
+      "componentId": "surface",
+      "spanComponentId": "surface",
+      "sourcePath": "example/src/app/(home)/components/surface.tsx",
+      "sourceBlob": "384e417242224a5a4396035b44e80a664be43d65",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/surface.tsx",
+      "variantEntries": [
+        {
+          "id": "variants",
+          "label": "Variants",
+          "sourceWidget": "VariantsContent"
+        }
+      ]
+    },
+    {
+      "componentId": "switch",
+      "spanComponentId": "switch",
+      "sourcePath": "example/src/app/(home)/components/switch.tsx",
+      "sourceBlob": "e872b65173e6288847bc3d74cb5020a4430265bd",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/switch.tsx",
+      "variantEntries": [
+        {
+          "id": "default",
+          "label": "Default",
+          "sourceWidget": "DefaultContent"
+        },
+        {
+          "id": "states",
+          "label": "States",
+          "sourceWidget": "StatesContent"
+        },
+        {
+          "id": "custom-styles",
+          "label": "Custom styles",
+          "sourceWidget": "CustomStylesContent"
+        }
+      ]
+    },
+    {
+      "componentId": "tabs",
+      "spanComponentId": "tabs",
+      "sourcePath": "example/src/app/(home)/components/tabs.tsx",
+      "sourceBlob": "edd8a53599922bb02b36967bf3261396c9227f82",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/tabs.tsx",
+      "variantEntries": [
+        {
+          "id": "primary-variant",
+          "label": "Primary variant",
+          "sourceWidget": "PillVariantContent"
+        },
+        {
+          "id": "secondary-variant",
+          "label": "Secondary variant",
+          "sourceWidget": "LineVariantContent"
+        }
+      ]
+    },
+    {
+      "componentId": "tag-group",
+      "spanComponentId": "tag-group",
+      "sourcePath": "example/src/app/(home)/components/tag-group.tsx",
+      "sourceBlob": "fbf91fb1ed6965e47ded794257e17eb63d209f06",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/tag-group.tsx",
+      "variantEntries": [
+        {
+          "id": "basic",
+          "label": "Basic",
+          "sourceWidget": "BasicContent"
+        },
+        {
+          "id": "variants",
+          "label": "Variants",
+          "sourceWidget": "VariantsContent"
+        },
+        {
+          "id": "sizes",
+          "label": "Sizes",
+          "sourceWidget": "SizesContent"
+        },
+        {
+          "id": "single-selection",
+          "label": "Single selection",
+          "sourceWidget": "SingleSelectionContent"
+        },
+        {
+          "id": "multiple-selection",
+          "label": "Multiple selection",
+          "sourceWidget": "MultipleSelectionContent"
+        },
+        {
+          "id": "disabled",
+          "label": "Disabled",
+          "sourceWidget": "DisabledContent"
+        },
+        {
+          "id": "with-error-message",
+          "label": "With error message",
+          "sourceWidget": "WithErrorMessageContent"
+        },
+        {
+          "id": "with-remove-button-full",
+          "label": "With remove button",
+          "sourceWidget": "WithRemoveButtonFullContent"
+        },
+        {
+          "id": "with-avatar-and-remove-button",
+          "label": "With avatar and remove button",
+          "sourceWidget": "WithAvatarAndRemoveButtonContent"
+        }
+      ]
+    },
+    {
+      "componentId": "typography",
+      "spanComponentId": "text",
+      "sourcePath": "example/src/app/(home)/components/typography.tsx",
+      "sourceBlob": "f6652a86fd99b0523c6778aa1bbdd19f93134522",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/typography.tsx",
+      "variantEntries": [
+        {
+          "id": "types",
+          "label": "Types",
+          "sourceWidget": "TypesContent"
+        },
+        {
+          "id": "headings",
+          "label": "Headings",
+          "sourceWidget": "HeadingsContent"
+        },
+        {
+          "id": "paragraphs",
+          "label": "Paragraphs",
+          "sourceWidget": "ParagraphsContent"
+        },
+        {
+          "id": "code",
+          "label": "Code",
+          "sourceWidget": "CodeContent"
+        }
+      ]
+    },
+    {
+      "componentId": "text-area",
+      "spanComponentId": "text-area",
+      "sourcePath": "example/src/app/(home)/components/text-area.tsx",
+      "sourceBlob": "e9770955a074f4f80d42bc72cc025abcdc47afa8",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/text-area.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-text-area",
+          "label": "Basic TextArea",
+          "sourceWidget": "BasicTextAreaContent"
+        },
+        {
+          "id": "text-area-with-label-description",
+          "label": "With Label & Description",
+          "sourceWidget": "TextAreaWithLabelAndDescriptionContent"
+        },
+        {
+          "id": "text-area-variants",
+          "label": "Variants",
+          "sourceWidget": "TextAreaVariantsContent"
+        },
+        {
+          "id": "text-area-states",
+          "label": "States",
+          "sourceWidget": "TextAreaStatesContent"
+        }
+      ]
+    },
+    {
+      "componentId": "text-field",
+      "spanComponentId": "text-field",
+      "sourcePath": "example/src/app/(home)/components/text-field.tsx",
+      "sourceBlob": "c7981fe95f492d7b9ec19bbc0ed53f90ee7b2812",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/text-field.tsx",
+      "variantEntries": [
+        {
+          "id": "basic-text-field",
+          "label": "Basic TextField",
+          "sourceWidget": "BasicTextFieldContent"
+        },
+        {
+          "id": "text-field-with-icons",
+          "label": "TextField with icons",
+          "sourceWidget": "TextFieldWithIconsContent"
+        },
+        {
+          "id": "disabled-text-field",
+          "label": "Disabled TextField",
+          "sourceWidget": "DisabledTextFieldContent"
+        },
+        {
+          "id": "text-field-with-validation",
+          "label": "TextField with validation",
+          "sourceWidget": "TextFieldWithValidationContent"
+        },
+        {
+          "id": "text-field-with-custom-styles",
+          "label": "TextField with custom styles",
+          "sourceWidget": "TextFieldWithCustomStylesContent"
+        }
+      ]
+    },
+    {
+      "componentId": "toast",
+      "spanComponentId": "toast",
+      "sourcePath": "example/src/app/(home)/components/toast.tsx",
+      "sourceBlob": "c58e66c711e492aed717c64d7902feb67cf2cd0e",
+      "sourceUrl": "https://github.com/heroui-inc/heroui-native/blob/13a45304e1996711ab0dc15f700d24d2027a5b6a/example/src/app/(home)/components/toast.tsx",
+      "variantEntries": [
+        {
+          "id": "default-variants",
+          "label": "Default variants",
+          "sourceWidget": "DefaultVariantsContent"
+        },
+        {
+          "id": "placement-variants",
+          "label": "Placement variants",
+          "sourceWidget": "PlacementVariantsContent"
+        },
+        {
+          "id": "different-content-sizes",
+          "label": "Different content sizes",
+          "sourceWidget": "DifferentContentSizesContent"
+        },
+        {
+          "id": "keyboard-avoiding",
+          "label": "Keyboard avoiding",
+          "sourceWidget": "KeyboardAvoidingContent"
+        },
+        {
+          "id": "from-native-modal",
+          "label": "From native modal",
+          "sourceWidget": "FromNativeModalContent"
+        },
+        {
+          "id": "custom-toasts",
+          "label": "Custom toasts",
+          "sourceWidget": "CustomToastsContent"
+        },
+        {
+          "id": "default-variants",
+          "label": "Default variants",
+          "sourceWidget": "DefaultVariantsContent"
+        },
+        {
+          "id": "placement-variants",
+          "label": "Placement variants",
+          "sourceWidget": "PlacementVariantsContent"
+        },
+        {
+          "id": "different-content-sizes",
+          "label": "Different content sizes",
+          "sourceWidget": "DifferentContentSizesContent"
+        },
+        {
+          "id": "keyboard-avoiding",
+          "label": "Keyboard avoiding",
+          "sourceWidget": "KeyboardAvoidingContent"
+        },
+        {
+          "id": "custom-toasts",
+          "label": "Custom toasts",
+          "sourceWidget": "CustomToastsContent"
+        }
+      ]
+    }
+  ]
+}
