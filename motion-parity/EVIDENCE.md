@@ -361,3 +361,81 @@ as a huge panel. Add independent actual blank backdrop darkening gate
 (4% own closed PNG luminance) for bright-panel silhouette; when brightness
 separation unavailable, report no geometry, not a fictitious giant panel.
 Rerun old and revised exact sources with corrected independent ROI.
+
+## Corrected actual modal and Kotlin gesture evidence
+
+Backdrop-gated exact assessment `aa04b60ce461c7c686d9b440bfa6eb6c681b869e`
+run [52016689727](https://github.com/rsmp15/span/actions/runs/52016689727),
+artifact17939115747 SHA `ef4702edeae5d21b52b58e60587465fe1a7ab607c8028bab9dc5eb3769a30dbf`.
+Sixteen fully verified source/candidate old/revised Kotlin popup cases,
+14 measured partial and 2 menu-select lacking reliable sustained visual
+response. Actual old→new native modal silhouette center y508.728→456.723dp
+against same RN456.960dp, absolute error51.768→0.237dp; RN width371.609
+vs latest370.847dp, h168.151 vs168.532dp. Independent actual backdrop 20%
+darkening both; closed white page excluded from panel mask. Gesture geometry
+actual full dialog panel now matches within sub-dp. Latest open/short/long
+3/5/8 unique onset-relative native pairs, observed settle difference421/254/
+124ms, sparse samples not exact curve or timing. Source-driven window cutout
+placement change verified, no empirical timing retune.
+
+Same report two explicitly failed-source MIT gesture diagnostics against
+Kotlin03628b41 archived actual native source product: native sortable label
+tracking (actual before-image glyph template, confidence≥.75) source end
+y301.143dp vs Kotlin296.571dp (−4.57dp), 16 unique pairs. Card actual blue
+outline source373.33×102.88 vs Kotlin370.29×97.56dp (5 unique pairs);
+source-native row border layout and outside card outline correction staged
+by Kotlin, not certified motion timing.
+
+Cumulative **74 fully-green case-pair attempts** (66 partial,8 no reliable
+sustained response), plus10 explicitly failed-run diagnostics (9 measured
+partial,1 no reliable response). These are revisions/cases, not distinct
+families. Zero certified frame parity.
+
+Centered actual Flutter dialog exact1cd9068501b4b053d69b6796bffc8339872be814
+run52015896201 artifact17939110423 SHA
+`02f0b1533a4e3d639350ef6ba6b02f914756679afc71b5e147caf0a85bff42dc`,
+actual 3 state/9 media hashes, actual panel native bounds [53,980,1028,1421]
+exact source RN. Separate matched 3-case corrected backdrop comparison
+pending; sparse raw5/22/13. Old actual capture preserved.
+
+## Layout measurement instrument limitation; no substitute for presentation
+
+Actual source native Reanimated frame-callback/layout trace exact
+916f6dbc940ebfe04cce07e6a917fd07bc0e4b44 run52013686423,
+artifact17939315394 SHA
+`5bdb939008a0f28c0987584e9d544c5d087d8fe34f2ed0480575f432e73dd0e1`.
+Expansion actual147 UI-runtime native observations, median16.667ms, zero
+missing measure callbacks, follower +112dp independently verified by
+actual paired PNG. But measured first-item height53.714→165.714dp and
+follower native pageY201.905→313.905dp had only endpoints, zero intermediate
+measured geometry, even with16.7ms neighboring observed callbacks.
+Collapse actual expected state did not occur; trace export showed unchanged
+expanded native coordinates. Earlier actual source renderer videos show
+intermediate motion, so this measure() callback reads target/layout geometry
+rather than a verified presentation-coordinate trace for this fixture.
+Do not compare traces as pixel motion, infer source animation failure, or
+tune native ports to these measurements.
+
+One bounded official renderer-pixel streaming probe exact539c6e07104834d9ef77da3b51a93aee5eff5a2e
+uses unchanged verified source APK, token-protected local Android emulator
+host `streamScreenshot`, actual RGB888 bytes, native emulator sequence and
+estimated host frame epoch timestamp; no guest input clock equivalence,
+no video synthesis, abort sparse/unavailable. Distinct from target-layout
+trace; source actual pixels only.
+
+## Android v2 final-position delivery diagnostic
+
+Actual source existing APK17937551933, new exact prearmed SDK capture
+bae3c1b736219be6940dce17b51277fe15ad0830 run52016931657
+artifact17938881683 SHA `fe2d8ad92059639c880b6bf6ce0c36aa559a3ce43fb7e3f4f17752e726e1e2b7`.
+Actual seven independent Button/Switch/Tabs/Select cases pass strict state/
+absolute frame clock/bracket/sample gates, original raw PTS76/75/43/92/84/
+96/97; all24 media hashes including failed slider checked. Source real
+slider `Gesture.Pan().runOnJS(true)` updates on real MOVE translation;
+distinct requested800ms synchronous profile actual elapsed970ms, 15 accepted
+real MOVE invocations and actual final-coordinate hold200ms after last SDK
+processing return; still actual final state70 (required75), 89 raw PTS
+clock verified but endpoint failed. Decrease before missing. No target
+tolerance changes or replacement by a tap. Native existing source exact
+full1080×2400 ADB recapture separate (ea3bd287) to match archived full
+Flutter and Kotlin v2 source variants; no claim matched clock.

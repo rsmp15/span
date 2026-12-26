@@ -1,13 +1,8 @@
 {
   "comparisons": [
     {
-      "name": "kotlin-popup-original-native",
+      "name": "flutter-dialog-centered-native",
       "clips": [
-        "radio-select",
-        "popover-open",
-        "popover-dismiss",
-        "menu-open",
-        "menu-select",
         "dialog-open",
         "dialog-short-return",
         "dialog-long-dismiss"
@@ -20,61 +15,11 @@
         "digest": "sha256:3ef23d69fa5d3929962fcffc2c0590666997c085f915215b503666f6e8e1392f"
       },
       "candidate": {
-        "artifactId": 17938485584,
-        "runId": 52014125091,
-        "workflowHead": "c681337f06864f2d71eb762dad03dc5f895d4d15",
-        "captureSourceCommit": "89028100d758778a82bb92db1cf066f6c714a6dc",
-        "digest": "sha256:62f9eec4c071e712b7fdb0ee6c7c12abc54801c213bbb4c617c213c71bf2e0f0"
-      }
-    },
-    {
-      "name": "kotlin-popup-centered-native",
-      "clips": [
-        "radio-select",
-        "popover-open",
-        "popover-dismiss",
-        "menu-open",
-        "menu-select",
-        "dialog-open",
-        "dialog-short-return",
-        "dialog-long-dismiss"
-      ],
-      "reference": {
-        "artifactId": 17936184549,
-        "runId": 52011719909,
-        "workflowHead": "b13d07c59d97f6855da553d926b616f088df8021",
-        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:3ef23d69fa5d3929962fcffc2c0590666997c085f915215b503666f6e8e1392f"
-      },
-      "candidate": {
-        "artifactId": 17938351668,
-        "runId": 52014879233,
-        "workflowHead": "149fb5f2ff66551bb0cb60a1b46d912398ccbdb3",
-        "captureSourceCommit": "149fb5f2ff66551bb0cb60a1b46d912398ccbdb3",
-        "digest": "sha256:71ec6514824fd390d28accbab41003a4d5501a8404ba4d6edf29e90aaf699041"
-      }
-    },
-    {
-      "name": "kotlin-beui-gesture-partial-source",
-      "clips": [
-        "motion-sortable-stack",
-        "motion-card"
-      ],
-      "reference": {
-        "artifactId": 17938236858,
-        "runId": 52010301514,
-        "workflowHead": "ce7f8da2506f14a26cb0532d8e497054cca3368b",
-        "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
-        "digest": "sha256:ae00e82d66cf9f08eff18c89b492e39ae34455f14bcb3689128bba9f034c326e",
-        "diagnosticPartial": true,
-        "diagnosticReason": "Source native Sortable and Card actual asserted states and original raw media completed; Deck and List actual full swipe expected endpoint not achieved; whole source run terminal failure. Separate partial diagnostic."
-      },
-      "candidate": {
-        "artifactId": 17938432491,
-        "runId": 52014663145,
-        "workflowHead": "03628b41c8f16187d8d7d2cb67463cb2ee121e02",
-        "captureSourceCommit": "03628b41c8f16187d8d7d2cb67463cb2ee121e02",
-        "digest": "sha256:1ad8b68e17d712bd0b8405fd52bebe8978c10f3cebb9290178aa54618bb7b89c"
+        "artifactId": 17939110423,
+        "runId": 52015896201,
+        "workflowHead": "1cd9068501b4b053d69b6796bffc8339872be814",
+        "captureSourceCommit": "1cd9068501b4b053d69b6796bffc8339872be814",
+        "digest": "sha256:02f0b1533a4e3d639350ef6ba6b02f914756679afc71b5e147caf0a85bff42dc"
       }
     }
   ]
