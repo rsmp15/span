@@ -268,7 +268,7 @@ data class SpanCheckboxIndicatorStyle(
         else Canvas(Modifier.requiredSize(style.size)){
             val path=Path().apply{moveTo(4f,9.5f);lineTo(8f,13f);lineTo(14f,6f)}
             val partial=Path();val measure=PathMeasure().apply{setPath(path,false)}
-            measure.getSegment(0f,(18f*check).coerceIn(0f,measure.length),partial,true)
+            measure.getSegment(0f,(style.size.value*check).coerceIn(0f,measure.length),partial,true)
             scale(this.size.width/18f,this.size.height/18f,pivot=Offset.Zero){
                 drawPath(partial,color,style=Stroke(style.strokeWidth,cap=StrokeCap.Round,join=StrokeJoin.Round))
             }

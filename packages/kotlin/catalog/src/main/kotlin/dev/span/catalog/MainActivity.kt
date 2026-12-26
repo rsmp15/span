@@ -44,10 +44,7 @@ private val options=listOf(SpanOption("standard","Standard","5–7 business days
     var tags by remember{mutableStateOf(listOf("Design","Kotlin","Compose"))}
     var range by remember{mutableStateOf(20f..75f)}
     when(id){
-        "accordion"->{
-            SpanAccordion("What is Span?",open,{open=it}){SpanDescription("One design system across native frameworks.")}
-            SpanAccordion("Can I theme it?",checked,{checked=it}){SpanDescription("Switch between light and dark from the catalog.")}
-        }
+        "accordion"->HeroAccordionVariants()
         "alert"->{
             SpanAlert("Information","Review this notice.",onDismiss={checked=true})
             if(!checked)SpanAlert("Success","Your changes were saved.",status=SpanStatus.Success,onDismiss={checked=true})
@@ -65,7 +62,7 @@ private val options=listOf(SpanOption("standard","Standard","5–7 business days
             SpanText("Clicks: "+count)
         }
         "card"->SpanCard(title="Design system",description="A card body and footer"){SpanText("Reusable content");SpanButton({count++}){Text("Action "+count)}}
-        "checkbox"->{SpanControlField("Accept terms", "Required"){SpanCheckbox(checked,{checked=it})};SpanCheckbox(false,{},enabled=false);SpanCheckbox(false,{checked=it},invalid=true)}
+        "checkbox"->HeroCheckboxVariants()
         "chip"->{SpanStatus.entries.forEach{s->SpanChip(s.name,status=s)};if(!checked)SpanChip("Dismissible",onRemove={checked=true})}
         "close-button"->{if(!checked)SpanCloseButton({checked=true});SpanButton({checked=false}){Text("Reset")}}
         "control-field"->SpanControlField("Notifications","Manage notifications"){SpanSwitch(checked,{checked=it})}
