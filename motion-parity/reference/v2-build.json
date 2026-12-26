@@ -1,0 +1,8 @@
+{
+  "fixture": "motion-reference-v2",
+  "referenceSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+  "source": "HeroUI Native public Apache-2.0",
+  "cases": 9,
+  "device": "Pixel 7 API35",
+  "capture": "raw native screenrecord with state assertions"
+}
