@@ -69,7 +69,7 @@ def record_gesture(component,target,result,direction):
     x=(b[0]+b[2])//2
     if direction=='left': start=min(width-35,max(x,int(width*.75))); end=int(width*.2)
     else: start=x; end=int(width*.83)
-    rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','5',remote])
+    rec=subprocess.Popen(['adb','shell','screenrecord','--size','540x1200','--bit-rate','4000000','--time-limit','5',remote])
     time.sleep(1.2)
     adb('shell','input','swipe',start,y,end,y,450)
     rec.wait(timeout=15)
@@ -90,8 +90,11 @@ adb('shell','mkdir','-p','/sdcard/Download')
 adb('push',fixture,'/sdcard/Download/Span-demo.txt')
 adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d','file:///sdcard/Download/Span-demo.txt')
 def restart():
+    adb('shell','input','keyevent','KEYCODE_HOME')
     adb('shell','am','force-stop','com.example.span_example')
-    adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
+    adb('shell','input','keyevent','KEYCODE_WAKEUP')
+    adb('shell','wm','dismiss-keyguard')
+    adb('shell','am','start','-W','--activity-new-task','--activity-clear-task','-n','com.example.span_example/.MainActivity')
     require(families[0])
 
 def navigate(index):
@@ -134,7 +137,12 @@ def picker():
             tree=nodes()
         except RuntimeError:
             time.sleep(.8);continue
-        item=candidate(tree,[filename])
+        # DocumentsUI exposes a distinct clickable preview icon whose
+        # content-desc contains the filename. Select only the actual file
+        # title TextView, never the external preview/OPEN-WITH action.
+        item=next((list(map(int,re.findall(r'\d+',n.get('bounds','')))) for n in tree
+                   if n.get('text')==filename and 'Preview the file' not in (n.get('content-desc') or '')),None)
+        if item and (len(item)!=4 or item[2]<=item[0] or item[3]<=item[1]):item=None
         if item:
             tap_bounds(item);selected=True;break
         # Only act on observed document-picker nodes; on current Android the
@@ -155,14 +163,24 @@ def picker():
     if not selected:
         dump_state('picker-file-not-found')
         raise RuntimeError('Native Android picker did not expose the seeded file')
-    time.sleep(.8)
-    tree=nodes()
-    if not locate('1 attached',tree):
-        for label in ('Open','OPEN','Select','SELECT','Done','DONE'):
-            action=locate(label,tree)
-            if action:tap_bounds(action);break
+    # Some ACTION_OPEN_DOCUMENT multi-select routes require a confirmation.
+    # Wait for either actual app state or an actual picker action.
+    for _ in range(6):
+        time.sleep(.7)
+        try:tree=nodes()
+        except RuntimeError:continue
+        if locate('1 attached',tree):break
+        active=adb('shell','dumpsys','activity','activities')
+        if 'com.android.documentsui' in active.lower() or 'com.google.android.documentsui' in active.lower():
+            for label in ('Open','OPEN','Select','SELECT','Done','DONE'):
+                action=locate(label,tree)
+                if action:tap_bounds(action);break
     require('1 attached')
     require(filename)
+    focus=adb('shell','dumpsys','activity','activities')
+    (out/'picker-return-focus.txt').write_text(focus)
+    resumed=[line for line in focus.splitlines() if 'mResumedActivity' in line or 'topResumedActivity' in line]
+    if not any('com.example.span_example' in line for line in resumed):raise RuntimeError('Native document picker did not return to the gallery app')
     return screenshot('chat-attachment-after')
 
 restart()
@@ -177,13 +195,25 @@ for index,component in enumerate(families):
     if index+1<len(families): tap('Next advanced demo')
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
 errors=[]
-for component in ('chat-attachment','motion-parallax-carousel','motion-stack-carousel','motion-draggable-card'):
+for component in ('motion-draggable-card','motion-parallax-carousel','motion-stack-carousel','motion-swipe-actions','chat-attachment'):
     try:
-        index=families.index(component); navigate(index)
+        index=families.index(component)
+        # Draggable page is already visible after the complete baseline pass.
+        # Then progress through the other native motion pages in one pass;
+        # run the separate Android document picker last so it cannot poison
+        # the independent gesture captures.
+        if component=='motion-draggable-card':require(component)
+        elif component=='motion-stack-carousel' or component=='motion-swipe-actions':
+            try:tap('Next advanced demo');require(component,attempts=2)
+            except RuntimeError:navigate(index)
+        else:navigate(index)
         entry=manifest[index]
         if component=='chat-attachment': entry['picker']=picker()
         elif component in ('motion-parallax-carousel','motion-stack-carousel'):
             entry['interaction']=record_gesture(component,'Highland','Card 2','left')
+        elif component=='motion-swipe-actions':
+            entry['interaction']=record_gesture(component,'Design review','Archive','left')
+            tap('Archive');require('Archived');entry['action']=screenshot(component+'-archive')
         else:
             entry['interaction']=record_gesture(component,'Drag me','Right dock','right')
     except Exception as error:
