@@ -44,7 +44,11 @@ def support_bounds(xml):
 
 def capture(name,label,gesture,duration,before_states,after_states,variant,extra=None,*,component_id=None,transition=None,fixture='motion-reference-v2',source_commit=os.environ['GITHUB_SHA']):
     before_xml,before_state=wait_state(before_states)
-    b=bounds(before_xml,label);x,y=center(b); x2,y2=x,y
+    try:b=bounds(before_xml,label)
+    except RuntimeError:
+        (ROOT/(name+'-target-missing.xml')).write_text(before_xml);screen(ROOT/(name+'-target-missing.png'))
+        raise
+    x,y=center(b); x2,y2=x,y
     density_info=adb('shell','wm','density');density=float(re.findall(r'density:\s*(\d+)',density_info)[-1])/160
     size=adb('shell','wm','size');width_px=int(re.findall(r'(\d+)x\d+',size)[-1])
     track=None

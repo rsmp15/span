@@ -7,13 +7,13 @@ def main():
     plan=[
       ('button','Save changes','Saved'),
       ('bookmark-button','Save','Saved'),
-      ('like-button','Like','Liked'),
+      ('like-button','128, Like','Liked'),
       ('follow-button','Follow','Following'),
       ('lock-toggle','Lock','Locked'),
       ('mute-toggle','Mute','Muted'),
       ('notification-bell','New notification','Unread 3'),
       ('copy-button','Copy','Copied'),
-      ('upvote-button','Upvote','Voted'),
+      ('upvote-button','412, Upvote','Voted'),
     ]
     videos=[]
     for i,(family,label,after) in enumerate(plan):
