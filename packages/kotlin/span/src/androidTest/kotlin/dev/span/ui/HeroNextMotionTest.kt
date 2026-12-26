@@ -71,4 +71,20 @@ class HeroNextMotionTest {
         compose.onNodeWithText("Selected: two").assertExists()
         compose.onNodeWithText("Closed").assertExists()
     }
+    @Test fun fullWidthAndIntrinsicButtonLabelsActuallyCenter(){
+        compose.setContent{SpanTheme{
+            Column(Modifier.fillMaxWidth()){
+                SpanButton({},Modifier.fillMaxWidth().testTag("wide"),variant=SpanVariant.Secondary){Text("Wide content")}
+                SpanButton({},Modifier.testTag("narrow")){Text("Narrow content")}
+                SpanButton({},Modifier.testTag("icon"),iconOnly=true){Text("★")}
+            }
+        }}
+        fun bounds(label:String,tag:Boolean=false)= (if(tag)compose.onNodeWithTag(label,useUnmergedTree=true)else compose.onNodeWithText(label,useUnmergedTree=true)).fetchSemanticsNode().boundsInRoot
+        val wide=bounds("wide",true);val narrow=bounds("narrow",true);val icon=bounds("icon",true)
+        assertTrue("Full width modifier must expand actual background",wide.width>narrow.width)
+        assertTrue("Full width label must center on actual painted button",kotlin.math.abs(wide.center.x-bounds("Wide content").center.x)<=2f)
+        assertTrue("Intrinsic-width label must remain centered",kotlin.math.abs(narrow.center.x-bounds("Narrow content").center.x)<=2f)
+        assertTrue("Icon-only button must retain square geometry",kotlin.math.abs(icon.width-icon.height)<=2f)
+        assertTrue("Icon-only content must stay centered",kotlin.math.abs(icon.center.x-bounds("★").center.x)<=2f)
+    }
 }
