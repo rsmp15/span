@@ -3,8 +3,13 @@ import hashlib,json,os,pathlib,re,subprocess,time,xml.etree.ElementTree as ET
 ROOT=pathlib.Path(os.environ['SPAN_GESTURE_OUT']);ROOT.mkdir(parents=True,exist_ok=True)
 def adb(*args):return subprocess.check_output(['adb',*map(str,args)],text=True).strip()
 def snapshot():
-    adb('shell','uiautomator','dump','/sdcard/span-gesture.xml')
-    return adb('shell','cat','/sdcard/span-gesture.xml')
+    for _ in range(4):
+        try:
+            adb('shell','rm','-f','/sdcard/span-gesture.xml')
+            adb('shell','uiautomator','dump','/sdcard/span-gesture.xml')
+            raw=adb('shell','cat','/sdcard/span-gesture.xml');ET.fromstring(raw);return raw
+        except (ET.ParseError,subprocess.CalledProcessError):time.sleep(.5)
+    raise RuntimeError('No fresh actual native accessibility hierarchy')
 def bounds(xml,label):
     for n in ET.fromstring(xml).iter('node'):
         if any(label in (field or '').splitlines() for field in (n.get('text'),n.get('content-desc'))):
@@ -13,9 +18,11 @@ def bounds(xml,label):
     return None
 def require(label):
     for _ in range(12):
-        xml=snapshot()
-        b=bounds(xml,label)
-        if b:return xml,b
+        try:
+            xml=snapshot()
+            b=bounds(xml,label)
+            if b:return xml,b
+        except (RuntimeError,ET.ParseError,subprocess.CalledProcessError):pass
         time.sleep(.5)
     raise RuntimeError('Actual visible semantic node missing: '+label)
 def tap(label):
@@ -97,8 +104,18 @@ def capture(component,label,result,kind):
             'assertedAfterOrder':expected if kind=='down' else None,
             'video':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'widthPx':meta['width'],'heightPx':meta['height'],
             'before':before,'after':after,'captureMethod':'original native Android screenrecord, no normalized frames'}
+adb('shell','input','keyevent','KEYCODE_WAKEUP')
+adb('shell','wm','dismiss-keyguard')
 adb('shell','cmd','uimode','night','no')
-adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
+adb('shell','am','force-stop','com.example.span_example')
+print('Actual native launch:',adb('shell','am','start','-W','-f','0x10008000','-n','com.example.span_example/.MainActivity'),flush=True)
+try:require('motion-swipe-deck')
+except Exception:
+    (ROOT/'startup-focus.txt').write_text(adb('shell','dumpsys','activity','activities'))
+    (ROOT/'startup-logcat.txt').write_text(adb('logcat','-d','-s','flutter:I','ActivityTaskManager:I'))
+    try:(ROOT/'startup-failed.xml').write_text(snapshot())
+    except Exception:pass
+    screen('startup-failed.png');raise
 plan=[
  ('motion-swipe-deck','Maya, card 1 of 5','Liked Maya','right'),
  ('motion-swipeable-list','Inspect data flow','Delete Inspect data flow','left'),
