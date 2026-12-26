@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import zipfile
+import xml.etree.ElementTree as ET
 
 P=pathlib.Path
 CLIPS=("accordion-expand","accordion-collapse","checkbox-select","checkbox-deselect")
@@ -74,6 +75,15 @@ def locate_files(root,spec,clip):
         assert hashlib.sha256((path.parent/m["before"]).read_bytes()).hexdigest()==m["beforeSha256"]
     if "after" in m:
         assert hashlib.sha256((path.parent/m["after"]).read_bytes()).hexdigest()==m["afterSha256"]
+    if m.get("fixture")=="motion-toast-source-v1" and clip=="toast-auto-dismiss":
+        assert m.get("timedVisibleNativeLabelObserved") is True,"Actual timed Toast visible label proof missing"
+        visible=m.get("timedVisibleScreenshot")
+        assert isinstance(visible,dict),"Actual timed Toast screenshot metadata missing"
+        screenshot=path.parent/visible["file"]
+        assert hashlib.sha256(screenshot.read_bytes()).hexdigest()==visible["sha256"],"Actual timed Toast screenshot digest mismatch"
+        native_xml=screenshot.with_suffix(".xml")
+        values={v for n in ET.fromstring(native_xml.read_text()).iter("node") for v in (n.get("text"),n.get("content-desc"))}
+        assert "Timed notification" in values and "Toast stack: Timed" in values,"Actual timed native XML labels missing"
     return path
 
 def main():
@@ -93,6 +103,8 @@ def main():
             if fixture.startswith("motion-reference-v1"):calibration="motion-parity/calibrate.py"
             elif fixture=="motion-popup-source-v1":calibration="motion-parity/calibrate_popup.py"
             elif fixture=="beui-gesture-reference-v1":calibration="motion-parity/calibrate_beui_gestures.py"
+            elif fixture=="beui-action-source-v1":calibration="motion-parity/calibrate_beui_actions.py"
+            elif fixture=="motion-toast-source-v1":calibration="motion-parity/calibrate_toast.py"
             else:calibration="motion-parity/calibrate_v2.py"
             run(sys.executable,calibration,"--reference",r,"--candidate",c,"--out",regions)
             run(sys.executable,"motion-parity/assess.py","--reference",r,"--candidate",c,

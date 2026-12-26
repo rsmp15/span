@@ -275,16 +275,28 @@ def main():
             "referenceOnlyRegions":config.get("referenceOnlyRegions",[]),"candidateOnlyRegions":config.get("candidateOnlyRegions",[])}
     if rm.get("fixture")=="motion-reference-v1-cadence" and not (rm.get("captureCadenceMarker") and cm.get("captureCadenceMarker")):
         report["metadataMismatch"].append("captureCadenceMarker")
-    if rm.get("fixture") in ("motion-reference-v2","beui-motion-reference-v1","motion-popup-source-v1","beui-gesture-reference-v1"):
+    if rm.get("fixture") in ("motion-reference-v2","beui-motion-reference-v1","motion-popup-source-v1","beui-gesture-reference-v1","beui-action-source-v1","motion-toast-source-v1"):
         for key in ("assertedBefore","assertedAfter"):
             if key not in rm or key not in cm or rm[key]!=cm[key]:
                 report["metadataMismatch"].append(key)
     if rm.get("fixture")=="motion-reference-v2":
         for key in ("gestureInitialPressMs","gestureFinalHoldMs"):
             if int(rm.get(key) or 0)!=int(cm.get(key) or 0):report["metadataMismatch"].append(key)
+    if rm.get("fixture") in ("beui-action-source-v1","motion-toast-source-v1"):
+        if str(rm.get("sdk"))!=str(cm.get("sdk")) or not rm.get("sdk") or not cm.get("sdk"):report["metadataMismatch"].append("sdk")
+    if rm.get("fixture")=="motion-toast-source-v1":
+        for key in ("gestureTravelLogicalDp","placement","toastDurationMode","actualFrontBefore","actualFrontAfter"):
+            if rm.get(key)!=cm.get(key):report["metadataMismatch"].append(key)
+        if rm.get("transition")=="auto-dismiss" and not (rm.get("timedVisibleNativeLabelObserved") is True and cm.get("timedVisibleNativeLabelObserved") is True):
+            report["metadataMismatch"].append("timedVisibleNativeLabelObserved")
     if rm.get("fixture")=="beui-gesture-reference-v1" and rm.get("componentId")=="motion-sortable-stack":
         ro=rm.get("actualFinalRowOrder");co=cm.get("actualFinalRowOrder") or cm.get("actualAfterOrder")
         if not ro or ro!=co:report["metadataMismatch"].append("actualFinalNativeRowOrder")
+    if report["metadataMismatch"] and (rm["widthPx"],rm["heightPx"])==(cm["widthPx"],cm["heightPx"]):
+        # Explicitly unmatched profile: record observed semantic endpoint
+        # geometry only, never compute temporal pair/score.
+        rg,cg=geometry(rm),geometry(cm)
+        if rg and cg:report["unmatchedGestureGeometryLogical"]={"reference":rg,"candidate":cg}
     if not report["metadataMismatch"]:
         rg,cg=geometry(rm),geometry(cm)
         report["gestureGeometryLogical"]={"reference":rg,"candidate":cg}
