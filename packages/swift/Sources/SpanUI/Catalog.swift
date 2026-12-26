@@ -62,6 +62,17 @@ public struct SpanComponentExample: View {
             VStack(alignment:.leading,spacing:20) {
                 SpanText(component.rawValue,type:.h2)
                 SpanDescription("Native SwiftUI snippet")
+                // Separate navigation from the example group. SwiftUI applies
+                // an ancestor accessibility identifier to example descendants;
+                // the variant entry needs its own independently identifiable
+                // native route, without overlapping collapsed example bounds.
+                if component == .accordion {
+                    NavigationLink("Explore all 7 accordion variants") { SpanAccordionVariantsExample() }
+                        .accessibilityIdentifier("accordion-all-variants")
+                } else if component == .checkbox {
+                    NavigationLink("Explore all 3 checkbox variants") { SpanCheckboxVariantsExample() }
+                        .accessibilityIdentifier("checkbox-all-variants")
+                }
                 examples.accessibilityIdentifier("example-" + component.rawValue)
                 SpanText("Interaction count: " + String(count),type:.bodySm,muted:true).accessibilityIdentifier("interaction-count")
             }.padding(20).frame(maxWidth:.infinity,alignment:.leading)
@@ -71,8 +82,6 @@ public struct SpanComponentExample: View {
         switch component {
         case .accordion:
             SpanAccordion("What is Span?",expanded:$expanded) { SpanDescription("A cross-platform component system with native implementations.") }
-            NavigationLink("Explore all 7 accordion variants") { SpanAccordionVariantsExample() }
-                .accessibilityIdentifier("accordion-all-variants")
         case .alert:
             SpanAlert("Information",detail:"A message with context.")
             SpanAlert("Success",detail:"Your changes were saved.",color:.success)
@@ -94,8 +103,6 @@ public struct SpanComponentExample: View {
             SpanCheckbox("Accept terms",checked:$checked)
             SpanCheckbox("Mixed",checked:$expanded,indeterminate:true)
             SpanCheckbox("Disabled",checked:$checked).disabled(true)
-            NavigationLink("Explore all 3 checkbox variants") { SpanCheckboxVariantsExample() }
-                .accessibilityIdentifier("checkbox-all-variants")
         case .chip:
             ForEach(SpanChipVariant.allCases,id:\.self) { variant in
                 SpanText(variant.rawValue,type:.h6)
