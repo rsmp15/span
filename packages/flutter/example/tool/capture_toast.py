@@ -1,6 +1,6 @@
 """Real native Flutter stack, close/reveal and outward vertical dismissal."""
 import json,os,subprocess,time,re
-from capture_motion_v2 import ROOT,adb,capture,wait_state,bounds,center,screen,digest
+from capture_motion_v2 import ROOT,adb,capture,wait_state,bounds,center,screen,digest,find_node
 FIXTURE='toast-source-v1'
 def tap(name,target,before,after):
     return capture(name,target,'tap',0,[before],[after],'default',component_id='toast',
@@ -19,7 +19,7 @@ def swipe():
     time.sleep(.4)
     after,_=wait_state(['Toast fixture ready'])
     (ROOT/(name+'-after.xml')).write_text(after);screen(ROOT/(name+'-after.png'))
-    if bounds(after,'Bottom notice'):raise RuntimeError('Visible bottom notice not dismissed')
+    if find_node(after,'Bottom notice') is not None:raise RuntimeError('Visible bottom notice not dismissed')
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(f)]))['streams'][0]
     data={'fixture':FIXTURE,'componentId':'toast','transition':name,'gesture':'vertical-drag','gestureDurationMs':350,'gestureStartPx':[x,y],'gestureEndPx':[x,y2],
           'sourceCommit':os.environ['GITHUB_SHA'],'sourceRun':os.environ['GITHUB_RUN_ID'],'assertedBefore':'Bottom notice','assertedAfter':'Bottom notice absent',
