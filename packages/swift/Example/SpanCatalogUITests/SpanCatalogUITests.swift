@@ -5,6 +5,8 @@ final class SpanCatalogUITests: XCTestCase {
 
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    private let motionIDs = ["motion-add-to-cart","motion-agent-activity","motion-alert","motion-animated-badge","motion-approval-card","motion-avatar-group","motion-before-after","motion-bookmark-button","motion-bottom-sheet","motion-bouncy-accordion","motion-button","motion-card","motion-checkbox","motion-citations","motion-code-block","motion-color-picker","motion-confetti","motion-copy-button","motion-donut","motion-expandable-control","motion-file-diff","motion-follow-button","motion-image-generation","motion-image-viewer","motion-input","motion-keypad","motion-like-button","motion-line-chart","motion-loader","motion-loading-states","motion-lock-toggle","motion-menu","motion-message","motion-message-bubble","motion-message-scroller","motion-morphing-modal","motion-multi-select","motion-mute-toggle","motion-notification-bell","motion-number","motion-otp-input","motion-prompt-input","motion-radio","motion-range-slider","motion-select","motion-slide-button","motion-sortable-stack","motion-sparkline","motion-star-rating","motion-streaming-response","motion-swipe-deck","motion-swipeable-list","motion-switch","motion-tabs","motion-text-animation","motion-toast","motion-todo-list","motion-tool-approval","motion-tool-result","motion-upvote-button","motion-voice-orb","motion-wheel-picker"]
+
     private func open(_ id: String, _ app: XCUIApplication) {
         let search = app.textFields.firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 8))
@@ -15,7 +17,7 @@ final class SpanCatalogUITests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout:8),id)
         row.coordinate(withNormalizedOffset: CGVector(dx:0.15,dy:0.5)).tap()
         XCTAssertTrue(app.navigationBars[id].waitForExistence(timeout:8),app.debugDescription)
-        XCTAssertTrue(app.staticTexts["interaction-count"].waitForExistence(timeout:5),id)
+        XCTAssertTrue(app.staticTexts[id.hasPrefix("motion-") ? "motion-interaction-count" : "interaction-count"].waitForExistence(timeout:5),id)
     }
 
     func testAllCatalogEntriesAndScreenshots() {
@@ -30,6 +32,47 @@ final class SpanCatalogUITests: XCTestCase {
             app.navigationBars.firstMatch.buttons.firstMatch.tap()
             XCTAssertTrue(app.navigationBars["Components"].waitForExistence(timeout:5))
         }
+    }
+
+    func testMotionCatalogEntriesAndScreenshots() {
+        let app = XCUIApplication()
+        app.launch()
+        for id in motionIDs {
+            open(id, app)
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = "Span-" + id
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            app.navigationBars.firstMatch.buttons.firstMatch.tap()
+            XCTAssertTrue(app.navigationBars["Components"].waitForExistence(timeout:5))
+        }
+    }
+
+    func testMotionActionsAndAnimationStates() {
+        let app = XCUIApplication()
+        app.launch()
+        open("motion-add-to-cart", app)
+        app.buttons["Add to cart"].tap()
+        XCTAssertTrue(app.staticTexts["motion-quantity"].waitForExistence(timeout:5))
+        XCTAssertEqual(app.staticTexts["motion-quantity"].label,"1")
+        app.buttons["Add one"].tap()
+        XCTAssertEqual(app.staticTexts["motion-quantity"].label,"2")
+        app.buttons["Remove one"].tap()
+        XCTAssertEqual(app.staticTexts["motion-quantity"].label,"1")
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        open("motion-switch",app)
+        let toggle = app.buttons["Notifications"]
+        XCTAssertTrue(toggle.waitForExistence(timeout:5))
+        toggle.tap()
+        XCTAssertEqual(toggle.value as? String,"On")
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        open("motion-bouncy-accordion",app)
+        app.buttons["What is motion?"].tap()
+        XCTAssertTrue(app.staticTexts["A spring-driven native component."].waitForExistence(timeout:5))
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        open("motion-number",app)
+        app.buttons["Increase"].tap()
+        XCTAssertTrue(app.staticTexts["motion-interaction-count"].label.contains("1"))
     }
 
     func testButtonAndAccordionInteraction() {
