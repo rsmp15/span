@@ -15,12 +15,13 @@ export function useNativeRecording(componentId:string, framework:NativeFramework
   const [failed,setFailed]=useState(false);
   useEffect(()=>{
     const controller=new AbortController();
-    fetch("./native-videos/manifest.json",{cache:"no-store",signal:controller.signal})
+    setManifest(null);setFailed(false);
+    fetch("./native-videos/components/"+componentId+".json",{cache:"no-cache",signal:controller.signal})
       .then(response=>{if(!response.ok)throw Error("Native recording catalog unavailable");return response.json();})
       .then(value=>setManifest(parseNativeManifest(value,componentIds)))
       .catch(error=>{if(error?.name!=="AbortError")setFailed(true);});
     return ()=>controller.abort();
-  },[componentIds]);
+  },[componentId,componentIds]);
   if(failed)return {status:"unavailable",reason:"Native recording metadata is unavailable."};
   if(!manifest)return {status:"loading"};
   const entry=manifest.videos.find(item=>item.componentId===componentId&&item.framework===framework);

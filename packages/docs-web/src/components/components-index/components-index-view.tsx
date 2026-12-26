@@ -57,9 +57,10 @@ export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
   const ids=useMemo(()=>new Set(catalog.categories.flatMap(category=>category.items.map(item=>item.name))),[catalog]);
   useEffect(()=>{
     const controller=new AbortController();
-    fetch("./native-videos/manifest.json",{signal:controller.signal}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json();}).then(value=>setNativeEntries(parseNativeManifest(value,ids).videos)).catch(()=>{});
+    setNativeEntries([]);
+    fetch("./native-videos/frameworks/"+framework+".json",{cache:"no-cache",signal:controller.signal}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json();}).then(value=>setNativeEntries(parseNativeManifest(value,ids).videos)).catch(()=>{});
     return ()=>controller.abort();
-  },[ids]);
+  },[ids,framework]);
   const recordings=useMemo(()=>new Map(nativeEntries.filter(item=>item.framework===framework).map(item=>[item.componentId,item])),[nativeEntries,framework]);
   const [license, setLicense] = useState<License>("all");
   const [query, setQuery] = useState("");

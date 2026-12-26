@@ -21,7 +21,7 @@ try{
  const context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
  const page=await context.newPage();
  page.setDefaultTimeout(8000);
- const pageErrors=[],overviewMP4Requests=[];page.on('pageerror',e=>pageErrors.push(String(e)));page.on("request",r=>{if(/\/native-videos\/.*\.(mp4|webm)(\?|$)/.test(r.url()))overviewMP4Requests.push(r.url());});
+ const pageErrors=[],overviewMP4Requests=[],manifestRequests=[];page.on('pageerror',e=>pageErrors.push(String(e)));page.on("request",r=>{if(/\/native-videos\/.*\.(mp4|webm)(\?|$)/.test(r.url()))overviewMP4Requests.push(r.url());if(/\/native-videos\/.*\.json(\?|$)/.test(r.url()))manifestRequests.push(r.url());});
  await page.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
  await page.getByRole('heading',{name:'All Components',exact:true}).waitFor();
  assert.equal(await page.locator('a[href^="?component="]').count(),catalogMetadata.length*2);
@@ -51,6 +51,8 @@ try{
    await page.locator('#native-thumbnail-framework').selectOption('flutter');
  }
  assert.deepEqual(overviewMP4Requests,[], 'No overview MP4 or WebM requests');
+ assert.ok(manifestRequests.some(url=>url.endsWith('/native-videos/frameworks/flutter.json')),'Gallery requested its selected framework manifest');
+ assert.ok(!manifestRequests.some(url=>url.endsWith('/native-videos/manifest.json')),'Gallery does not load full canonical metadata');
  await mkdir('test-output',{recursive:true});
  if(!process.env.SPAN_SKIP_THUMBNAILS) await page.screenshot({path:'test-output/docs-overview.png'});
  await page.locator('input[aria-label="Search components"]').fill('button');
@@ -58,6 +60,8 @@ try{
  assert.equal(await page.locator('#nd-page a[href="?component=accordion"]').count(),0);
  await page.locator('#nd-page a[href^="?component=button"]').click();
  await page.getByRole('heading',{name:'Button',exact:true}).waitFor();
+ await expect.poll(()=>manifestRequests.some(url=>url.endsWith('/native-videos/components/button.json'))).toBe(true);
+ assert.ok(!manifestRequests.some(url=>url.endsWith('/native-videos/manifest.json')),'Detail does not load full canonical metadata');
  await expect(page.getByRole('tab',{name:'Native video',exact:true})).toHaveAttribute('aria-selected','true');
  // Switching framework in native mode must also update exact displayed usage code.
  for(const [framework,key] of [['flutter','flutter'],['swiftui','swift'],['kotlin','kotlin']]){
