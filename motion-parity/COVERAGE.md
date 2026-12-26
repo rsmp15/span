@@ -1,0 +1,64 @@
+# Native motion reference coverage (source-specific, not release certification)
+
+Snapshot: 2026-12-26 22:44 UTC. Full evidence ledger: [EVIDENCE.md](EVIDENCE.md).
+Public source revisions: HeroUI Native Apache-2.0 `13a45304e1996711ab0dc15f700d24d2027a5b6a`;
+beUI Native MIT `2398ef944a08417486b57e2882cb7d887a8b1c3e`. The separate
+source inventory exact d38bb4aa/run51999349931 artifact17931766639 indexed
+106 source entries, not 106 parity-tested implementations. Counts below
+are distinct library-specific families with actual source fixtures, not
+registry entries or repeated revision comparisons.
+
+**No family is certified frame parity.** Native original media, exact
+state-asserted screenshot endpoints and per-input timing limitations are
+retained. A failed capture run is not marked green because other cases
+passed. Different capture rasters or gesture input profiles are not
+scored as matched frame timings.
+
+| Source family | Genuine reference source evidence | Native ports compared (not parity certified) |
+|---|---|---|
+| HeroUI Accordion | Android and iOS actual native green four-core fixtures; original and cadence profiles | Flutter, Kotlin Android; SwiftUI iOS. Swift explicit physical repair visibly restores intermediate layout; actual source/candidate sparse comparison |
+| HeroUI Checkbox | Android and iOS actual native green core states | Flutter, Kotlin Android; SwiftUI iOS. Real visual around24dp; preserve larger native touch targets. Direct native clock pair failures remain disclosed |
+| HeroUI Button | Android actual full and half individual holds pass; source v2 overall fails on Slider | Flutter/Kotlin Android explicit partial-source diagnostic; SwiftUI iOS first-three-holds partial source. Actual raw no sustained response for latest Android reference; actual PNG normal endpoint geometry separate |
+| HeroUI Switch | Android actual source state changes pass hold; iOS first-three-holds genuine partial | Flutter/Kotlin Android raw latest source not reliable; static actual after PNG switch geometry near/exact; SwiftUI iOS measured partial, no certified |
+| HeroUI Tabs | Android source individual state cases actual full/half; overall Slider failure | Flutter/Kotlin actual full source diagnostic no reliable raw source transition; actual PNG indicator geometry documented |
+| HeroUI Select | Android source native provider repair, actual open/choose states pass; overall Slider failure | Flutter/Kotlin actual full state/geometry diagnostics; Kotlin source-only 12dp popup inset correction staged |
+| HeroUI Slider | Actual source native movement observed, required25→75 endpoint fails (60/70 Android,72 iOS) | Flutter/Kotlin/Swift real independent candidate states; **no matched source drag score**. Do not change source or replace gesture |
+| HeroUI Radio | Actual Android source popup fixture green | Flutter, Kotlin actual sparse partial comparisons |
+| HeroUI Popover | Actual Android source open/dismiss green | Flutter, Kotlin actual sparse partial |
+| HeroUI Menu | Actual Android source open/select green | Flutter, Kotlin actual sparse partial; source selection often no reliable visual trajectory |
+| HeroUI Dialog | Actual Android source open/short return/long dismiss green | Kotlin and Flutter native actual centered placement repairs verified; backdrop relative20%; sparse samples only |
+| HeroUI Toast | Actual source first/second/third stack and short-return completed; long swipe fails, overall red. Separate stepwise recapture pending | Kotlin actual all8 native independent states; first4 explicit failed-source diagnostic queued. No matching timing for revised long input |
+| beUI Checkbox | Actual Android MIT source 8-state fixture green | Flutter/Kotlin actual sparse original/revised; geometry fixes verified. Deselect often no sustained raw response |
+| beUI BouncyAccordion | Actual Android MIT source green | Flutter/Kotlin actual source-backed geometry; sparse raw, no exact curve |
+| beUI AddToCart | Actual Android MIT source green | Flutter/Kotlin actual sparse original/revised; visual geometry improved |
+| beUI SwipeDeck | Actual unchanged source APK stepwise visible swipe→Liked Maya green | Kotlin actual same source geometry and endpoint; original horizontal input profile mismatched, no frame score. Flutter independent candidate native state recorded |
+| beUI SwipeableList | Actual unchanged source APK stepwise full swipe→Delete row green | Kotlin actual same source row geometry/state; original horizontal input profile mismatched, no frame score. Flutter independent candidate state recorded |
+| beUI SortableList | Actual source leading grip first→last green | Kotlin original/revised same-profile partial; revised actual endpoint label position within~1.14dp. Flutter candidate recorded, complete metadata recapture pending |
+| beUI Card | Actual source native selected green | Kotlin original/revised same-profile partial; revised actual static blue ring width exact, height within0.38dp. Flutter candidate recorded, metadata recapture pending |
+| beUI Button, Bookmark, Like, Follow, Lock, Mute, NotificationBell, Copy, Upvote | Actual exact pinned native source action fixture build/capture pending | Flutter actual full native 10 state/30 media hashes verified; source comparison not yet completed |
+| beUI Radio, Switch, RangeSlider, Tabs | Actual separate exact pinned native source 8 cases build pending | Flutter distinct source-backed candidate native run pending; not HeroUI same-name variants |
+
+## Capture quality and genuine UI checks
+
+- Source raw original VFR samples are not dense guaranteed display frames.
+  Android software half-raster with actual Winscope embedded clocks and
+  native SDK input brackets validates provenance, but excessive delivery
+  uncertainty and sparse active samples block exact pairing. iOS native
+  cadence witness exists but many active source gaps exceed40ms.
+- Source target-layout trace did not observe intermediate presentation
+  coordinates and is not a substitute for actual renderer pixels. One
+  approved native renderer-stream probe stopped fail-closed before accessing
+  any frames because exact token-protected local endpoint discovery was
+  unavailable; no alternate auth or unsecured endpoint tried.
+- Actual static native PNG endpoint geometry is separately labelled and
+  does not stand in for a video transition or native input timing.
+- Source comparison branch intentionally does not alter native application
+  product APIs. Native port implementation and real product tests belong
+  to their own exact commits/CI evidence. No protected Pro source/media.
+
+Latest cumulative comparison ledger before pending subsequent results:
+81 fully-green scored-attempted native case pairs (72 measured partial,
+9 no reliable sustained response); 2 explicit mismatched-profile endpoints
+not temporally scored; 24 failed-source/failed-candidate diagnostic cases
+(9 measured partial,15 no reliable response). Counts repeat revisions and
+cases. **0 certified frame parity.**
