@@ -98,6 +98,10 @@ def record(udid, component, token, runner_docs, app_docs, scratch, output):
     app_command=app_docs/"span-capture-present.json"
     before=evidence/f"{component}-before.png"
     after=evidence/f"{component}-after.png"
+    # The test is already paused on the exact requested native detail. Capture
+    # its initial image before starting video; screenshot latency never eats
+    # into the actual recording window.
+    command("xcrun","simctl","io",udid,"screenshot",str(before),capture_output=True)
     with log.open("w") as f:
         process=subprocess.Popen(["xcrun","simctl","io",udid,"recordVideo","--codec=h264","--force",str(raw)],stdout=f,stderr=subprocess.STDOUT)
         action_started=False
@@ -115,13 +119,11 @@ def record(udid, component, token, runner_docs, app_docs, scratch, output):
             # Force a real native presentation frame (not synthetic pixels).
             write_json(app_command,{"id":component,"token":token})
             matching_marker(app_docs/"span-capture-presented.json",token,20)
-            # Host observes the exact initial screen while the test waits.
-            command("xcrun","simctl","io",udid,"screenshot",str(before),capture_output=True)
+            # The test is still in the initial state and the recorder is active.
             write_json(runner_command,{"token":token,"phase":"perform"})
             action_started=True
             matching_marker(runner_docs/"span-capture-done.json",token,30)
-            # Test has asserted actual state and remains in this exact screen.
-            command("xcrun","simctl","io",udid,"screenshot",str(after),capture_output=True)
+            # Test has asserted its state and still waits in the exact screen.
             time.sleep(.6)
             completed=True
         finally:
@@ -134,6 +136,13 @@ def record(udid, component, token, runner_docs, app_docs, scratch, output):
                 process.wait(timeout=10)
             # Do not release the XCTest runner until simctl has fully exited.
             wrote="Wrote video to:" in log.read_text(errors="replace")
+            if completed and wrote:
+                try:
+                    # After screenshot is outside video time but the test is
+                    # still blocked, so it proves the actual final native state.
+                    command("xcrun","simctl","io",udid,"screenshot",str(after),capture_output=True)
+                except subprocess.CalledProcessError:
+                    completed=False
             write_json(runner_command,{"token":token,"phase":"finished" if completed and wrote else "failed"})
         if not completed or not wrote or not action_started:
             raise RuntimeError(f"Recorder handshake incomplete: {component}")
