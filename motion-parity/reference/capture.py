@@ -7,10 +7,13 @@ def adb(*args): return subprocess.check_output(['adb',*map(str,args)],text=True)
 def native_xml():
     adb('shell','uiautomator','dump','/sdcard/span-motion.xml')
     return adb('shell','cat','/sdcard/span-motion.xml')
+def label_matches(node,label):
+    if label in (node.get('text'),node.get('content-desc')):return True
+    return label in ('motion checkbox','cadence witness control') and (node.get('content-desc') or '').startswith(label+',')
 def bounds(label):
     xml=native_xml()
     for node in ET.fromstring(xml).iter('node'):
-        if label in (node.get('text'),node.get('content-desc')):
+        if label_matches(node,label):
             return [int(i) for i in re.findall(r'\d+',node.get('bounds',''))]
     raise RuntimeError("Actual component accessibility node missing: "+label)
 def command_point(bb): return ((bb[0]+bb[2])//2,(bb[1]+bb[3])//2)
@@ -19,7 +22,7 @@ def current_state(name,xml):
     if name.startswith('accordion'):
         visible=any('motion content visible' in (n.get('text'),n.get('content-desc')) for n in nodes)
         return 'expanded' if visible else 'collapsed'
-    checkbox=next(n for n in nodes if 'motion checkbox' in (n.get('text'),n.get('content-desc')))
+    checkbox=next(n for n in nodes if label_matches(n,'motion checkbox'))
     checked=checkbox.get('checked')
     if checkbox.get('checkable')!='true' or checked not in ('true','false'):
         raise RuntimeError('Missing actual checkbox checkable state')
