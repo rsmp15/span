@@ -75,5 +75,5 @@ import androidx.compose.ui.unit.sp
 }
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun SpanTagGroup(tags:List<String>,modifier:Modifier=Modifier,onRemove:((String)->Unit)?=null) {
-    FlowRow(modifier,horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){tags.forEach{tag->SpanChip(tag,onRemove=if(onRemove==null)null else {{onRemove(tag)}})}}
+    FlowRow(modifier,horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){tags.forEach{tag->SpanChip(tag,onRemove=if(onRemove==null)null else { { onRemove(tag) } })}}
 }
