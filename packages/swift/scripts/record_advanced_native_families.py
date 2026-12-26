@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Native iOS capture tooling for the 15 independently verified original advanced families.
+"""Native iOS raw capture tooling for the 15 independently verified original Advanced families.
 
-Requires the exact verified original Advanced SpanCatalog source and
+Requires the independently verified Advanced source and
 SpanCatalogUITests.testRecordAdvancedNativeFamilies. Never creates mock component
 states, cadence markers, synthetic keyframes, or route-settle animations.
-Raw simctl MOV/PTS and paired actual state evidence are retained separately.
+Raw simctl MOV and paired actual state evidence are retained; media analysis is separate.
 """
 import argparse
 import hashlib
@@ -14,6 +14,7 @@ from pathlib import Path
 import plistlib
 import signal
 import subprocess
+import struct
 import time
 from datetime import datetime, timezone
 
@@ -98,8 +99,10 @@ def convert_bounds(frame, scale):
     return [round(frame["x"]*scale), round(frame["y"]*scale),
             round((frame["x"]+frame["width"])*scale), round((frame["y"]+frame["height"])*scale)]
 
-def record(udid, marker, runner_docs, scratch, output, device, sha, run_url, max_ms):
+def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
     component, token = marker["id"], marker["token"]
+    if marker.get("renderer") != "Original native SwiftUI component":
+        raise RuntimeError("Actual original native SwiftUI Advanced route was not observed")
     raw = output / "raw" / f"{component}.mov"
     evidence = output / "evidence"
     before = evidence / f"{component}-before.png"
@@ -152,78 +155,31 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url, max
     if not complete or not raw.is_file() or not raw.stat().st_size or not done:
         raise RuntimeError(f"Failed genuine recording boundary: {component}")
 
-    probe = json.loads(read_output("ffprobe", "-v", "error", "-select_streams", "v:0",
-                                  "-show_streams", "-show_frames", "-show_format", "-of", "json", str(raw)))
-    frame_meta = output / "raw" / f"{component}-ffprobe.json"
-    write_json(frame_meta, probe)
-    timestamps = [float(frame["best_effort_timestamp_time"]) for frame in probe["frames"]
-                  if "best_effort_timestamp_time" in frame]
-    if len(timestamps) < 2 or timestamps[-1] <= timestamps[0]:
-        raise RuntimeError(f"Insufficient original native PTS: {component}")
-    raw_stream = probe["streams"][0]
-    raw_ms = round(float(probe["format"]["duration"]) * 1000)
-    if raw_ms > max_ms:
-        # Never trim off a real asserted outcome or speed up gestures to fit.
-        raise RuntimeError(f"Genuine recording exceeds permitted duration {max_ms}ms: {component} {raw_ms}ms")
-    hashes = read_output("ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(raw),
-                         "-vf", "scale=240:-2:flags=area,format=gray",
-                         "-an", "-fps_mode", "passthrough", "-f", "framemd5", "-")
-    distinct = len({line.rsplit(",", 1)[-1].strip() for line in hashes.splitlines()
-                    if line and not line.startswith("#")})
-    if distinct < 2:
-        raise RuntimeError(f"No genuine changing native frames: {component}")
-
-    mp4 = output / "swiftui" / f"{component}.mp4"
-    display_seconds = max(5.0, raw_ms / 1000)
-    # Presentation encoding preserves source speed. CFR conversion may repeat
-    # or discard existing source frames; no interpolation. If needed, only
-    # the final recorded frame is held, explicitly documented below.
-    command("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw),
-            "-t", str(display_seconds),
-            "-vf", "scale=720:-2:flags=lanczos,fps=30,tpad=stop_mode=clone:stop_duration=5.0",
-            "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22",
-            "-preset", "fast", "-movflags", "+faststart", str(mp4))
-    result = json.loads(read_output("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(mp4)))
-    streams = result["streams"]
-    video = next((row for row in streams if row["codec_type"]=="video"), None)
-    duration = round(float(result["format"]["duration"])*1000)
-    if (not video or len(streams)!=1 or video["codec_name"]!="h264"
-            or video["pix_fmt"]!="yuv420p" or video["height"]<=video["width"]
-            or not 2000 <= duration <= max_ms+34):
-        raise RuntimeError(f"Invalid presentation MP4: {component}")
-    contact = evidence / f"{component}-contact.jpg"
-    command("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(mp4),
-            "-vf", f"fps={5/(duration/1000):.8f},scale=180:-2,tile=5x1",
-            "-frames:v", "1", str(contact))
-    scale = raw_stream["width"] / marker["appFrame"]["width"]
-    metadata = {
-        "componentId": component, "framework": "swiftui", "file": f"swiftui/{component}.mp4",
-        "interaction": marker["interaction"],
-        "assertedBefore": done["actualBefore"], "assertedAfter": done["actualAfter"],
-        "durationMs": duration, "sourceDurationMs": raw_ms,
-        "heldLastFrameMs": max(0,duration-raw_ms),
-        "width": video["width"], "height": video["height"], "bytes": mp4.stat().st_size,
-        "sha256": digest(mp4), "theme": "light", "capturedAt": datetime.now(timezone.utc).isoformat(),
-        "device": device, "sourceCommit": sha, "captureCommit": sha, "sourceRun": run_url,
-        "implementationSourceCommit": IMPLEMENTATION_SOURCE_COMMIT,
-        "presentation": "genuine native component interaction; no artificial route animation or cadence marker",
-        "recordingBoundary": "actual native XCTest token-specific state, before/after screenshots and original simctl video",
-        "encodePolicy": "Original playback speed; CFR 30 repeats/drops source frames; no interpolation. Any final hold is labeled.",
-        "nativeFrameCount": len(timestamps), "nativeFirstPts": timestamps[0], "nativeLastPts": timestamps[-1],
-        "distinctNativeFrameHashes": distinct,
-        "gestureDispatchSecondsAfterHostRecordStart": done["gestureInvokedEpoch"]-recorded_at,
-        "gestureDispatchNote": "Approximate XCTest invocation; actual touch onset and response must be read from native PTS.",
-        "gestureBoundsSourcePx": convert_bounds(marker.get("targetFrame"), scale),
-        "gestureSourceWidth": raw_stream["width"], "gestureSourceHeight": raw_stream["height"],
-        "evidence": {
-            "before": str(before.relative_to(output)), "after": str(after.relative_to(output)),
-            "contact": str(contact.relative_to(output)), "beforeSha256": digest(before), "afterSha256": digest(after),
-            "raw": str(raw.relative_to(output)), "rawSha256": digest(raw),
-            "frameMetadata": str(frame_meta.relative_to(output))
-        }
+    # Native runner captures original MOV and actual before/after evidence
+    # only. Unmodified source PTS and MP4 encode are independently assessed
+    # on the standard free Ubuntu media job after this native gate succeeds.
+    width,height=struct.unpack(">II",before.read_bytes()[16:24])
+    if struct.unpack(">II",after.read_bytes()[16:24])!=(width,height):
+        raise RuntimeError("Native before/after screenshot resolution changed")
+    scale=width/marker["appFrame"]["width"]
+    metadata={
+        "componentId":component,"framework":"swiftui","theme":"light",
+        "interaction":marker["interaction"],"assertedBefore":done["actualBefore"],
+        "assertedAfter":done["actualAfter"],"capturedAt":datetime.now(timezone.utc).isoformat(),
+        "sourceRenderer":marker["renderer"],"device":device,
+        "sourceCommit":sha,"captureCommit":sha,"sourceRun":run_url,
+        "implementationSourceCommit":IMPLEMENTATION_SOURCE_COMMIT,
+        "sourceScreenshotWidth":width,"sourceScreenshotHeight":height,
+        "gestureBoundsSourcePx":convert_bounds(marker.get("targetFrame"),scale),
+        "gestureDispatchSecondsAfterHostRecordStart":done["gestureInvokedEpoch"]-recorded_at,
+        "gestureDispatchNote":"Approximate XCTest invocation; actual touch onset and response must be read from native PTS.",
+        "recordingBoundary":"Actual native XCTest token-specific state, before/after screenshots and original simctl video; raw state gate before media analysis.",
+        "evidence":{"before":str(before.relative_to(output)),"after":str(after.relative_to(output)),
+                    "beforeSha256":digest(before),"afterSha256":digest(after),
+                    "raw":str(raw.relative_to(output)),"rawSha256":digest(raw)}
     }
-    write_json(output / "raw" / f"{component}-metadata.json", metadata)
-    print(f"Verified real {component}: {done['actualBefore']} → {done['actualAfter']}, {len(timestamps)} original frames",flush=True)
+    write_json(output/"raw"/f"{component}-native.json",metadata)
+    print(f"Verified actual native Advanced state {component}: {done['actualBefore']} → {done['actualAfter']}; raw media retained",flush=True)
     return metadata
 
 def main():
@@ -233,21 +189,18 @@ def main():
     parser.add_argument("--derived",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--scratch",type=Path,required=True)
-    parser.add_argument("--max-display-ms",type=int,default=18000)
     args=parser.parse_args()
     output,scratch,derived=args.output.resolve(),args.scratch.resolve(),args.derived.resolve()
-    for path in [output/"swiftui",output/"raw",output/"evidence",scratch]:
+    for path in [output/"raw",output/"evidence",scratch]:
         path.mkdir(parents=True,exist_ok=True)
     components=args.components.split(",") if args.components else ALL
     expected=set(components)
     if not expected or len(components)!=len(expected) or not expected.issubset(ALL):
         raise RuntimeError("Unexpected native new-family inventory or repeated component")
-    if args.max_display_ms < 5000:
-        raise RuntimeError("Presentation maximum must allow a 5s final hold")
     device=native_device(args.device)
+    if device["osVersion"]!="26.2" or device["name"]!="iPhone 16 Pro":
+        raise RuntimeError("Exact native iPhone 16 Pro iOS26.2 simulator required")
     sha=read_output("git","rev-parse","HEAD")
-    # The source is independently green and immutable: only test/capture
-    # tooling may differ from that implementation commit.
     command("git","diff","--exit-code",IMPLEMENTATION_SOURCE_COMMIT,sha,"--",
             "packages/swift/Sources/SpanUI","packages/swift/Package.swift",capture_output=True)
     run_url=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
@@ -297,7 +250,7 @@ def main():
                     raise RuntimeError(f"Unexpected/duplicate native capture marker: {component}")
                 tokens.add(token);seen.add(component)
                 try:
-                    videos.append(record(args.device,marker,runner_docs,scratch,output,device,sha,run_url,args.max_display_ms))
+                    videos.append(record(args.device,marker,runner_docs,scratch,output,device,sha,run_url))
                 except (RuntimeError,subprocess.CalledProcessError) as error:
                     errors[component]=str(error)
                     print(f"Failed native recording for {component}: {error}",flush=True)
@@ -319,11 +272,11 @@ def main():
         completed=seen
     videos=[v for v in videos if v["componentId"] in completed]
     missing=sorted(expected-{v["componentId"] for v in videos})
-    write_json(output/"manifest.json",{"schemaVersion":1,"videos":sorted(videos,key=lambda row:row["componentId"])})
-    write_json(output/"capture-report.json",{"sourceCommit":sha,"captureCommit":sha,"implementationSourceCommit":IMPLEMENTATION_SOURCE_COMMIT,"expected":len(expected),"verified":len(videos),
+    write_json(output/"native-capture-manifest.json",{"schemaVersion":1,"phase":"actual native state and raw MOV only; media verification pending","captures":sorted(videos,key=lambda row:row["componentId"])})
+    write_json(output/"capture-report.json",{"sourceCommit":sha,"captureCommit":sha,"implementationSourceCommit":IMPLEMENTATION_SOURCE_COMMIT,"expected":len(expected),"nativeStateVerified":len(videos),"phase":"actual native capture; MP4 verification separate",
                                              "missing":missing,"captureErrors":errors,"xctestExitCode":code})
     if missing or code:
-        raise RuntimeError(f"Incomplete exact advanced native capture: {len(videos)}/{len(expected)}, missing {missing}, XCTest {code}")
+        raise RuntimeError(f"Incomplete exact Advanced native state capture: {len(videos)}/{len(expected)}, missing {missing}, XCTest {code}")
 
 if __name__=="__main__":
     main()

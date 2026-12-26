@@ -89,3 +89,18 @@ retain hashes and both implementation and capture commit identities.
 The H264 MP4 preview preserves source speed; CFR may repeat/drop original
 frames and any final held recorded frame is labeled. No synthetic animation,
 cadence marker, route-settle effect, music or interpolated frame is added.
+
+### Bounded native/media runner separation
+
+The first ARM recording job 52015991127 cancelled before runner assignment.
+The standard Intel follow-up 52018628740 remained in package/media setup
+over an hour without reaching actual simulator boot or recording. It is
+being replaced under the existing workflow's concurrency rule; no product
+or native capture result is inferred from that pending/cancelled setup.
+The exact verified advanced implementation remains unchanged. The native
+Intel runner now performs actual package/UI checks and captures original
+MOV and actual paired screenshot/state/hash evidence without installing
+FFmpeg. A separate standard Ubuntu job verifies original PTS and original
+decoded changing frames, does original-speed H264 presentation encode, and
+emits the final exact source-specific 15-family manifest only after native
+capture success. No aggregate release or visual timing parity is claimed.

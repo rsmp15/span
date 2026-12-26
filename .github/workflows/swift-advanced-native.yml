@@ -12,11 +12,11 @@ concurrency:
 jobs:
   native:
     runs-on: macos-26-intel
-    timeout-minutes: 95
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 3
+          fetch-depth: 4
       - name: Select exact installed native iOS 26.2 toolchain
         run: |
           DEVELOPER_DIR=/Applications/Xcode_26.2.app/Contents/Developer
@@ -30,7 +30,6 @@ jobs:
           xcodebuild -version
           git diff --exit-code 2836604256980b4cde8aea6b16beffbd0b08e052 HEAD -- packages/swift/Sources/SpanUI packages/swift/Package.swift
           swift test --package-path packages/swift
-          command -v ffmpeg || brew install ffmpeg
           python3 -m py_compile packages/swift/scripts/record_advanced_native_families.py
       - name: Boot actual iPhone simulator
         run: |
@@ -85,18 +84,38 @@ jobs:
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/swift-advanced-recording-debug"
           xcodebuild build-for-testing -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/swift-advanced-derived" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/swift-advanced-recording-debug/build.log"
-      - name: Record all 15 actual Advanced native interactions
+      - name: Record all 15 actual Advanced native interactions and original MOV
         run: |
-          python3 packages/swift/scripts/record_advanced_native_families.py --device "$DEVICE" --derived "$RUNNER_TEMP/swift-advanced-derived" --output "$RUNNER_TEMP/swift-advanced-real-videos" --scratch "$RUNNER_TEMP/swift-advanced-recording-debug" --max-display-ms 18000
+          python3 packages/swift/scripts/record_advanced_native_families.py --device "$DEVICE" --derived "$RUNNER_TEMP/swift-advanced-derived" --output "$RUNNER_TEMP/swift-advanced-raw-native" --scratch "$RUNNER_TEMP/swift-advanced-recording-debug"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: SwiftUI-advanced-15-real-native-recordings
-          path: ${{ runner.temp }}/swift-advanced-real-videos/
+          name: SwiftUI-advanced-15-raw-native-recordings
+          path: ${{ runner.temp }}/swift-advanced-raw-native/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()
         with:
           name: SwiftUI-advanced-real-native-recording-diagnostics
           path: ${{ runner.temp }}/swift-advanced-recording-debug/
+          if-no-files-found: ignore
+  media:
+    needs: native
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: SwiftUI-advanced-15-raw-native-recordings
+          path: raw-native
+      - name: Decode actual original native PTS and verify exact state evidence
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          python3 packages/swift/scripts/encode_advanced_native_recordings.py --input raw-native --output advanced-videos --max-display-ms 25000
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SwiftUI-advanced-15-real-native-recordings
+          path: advanced-videos/
           if-no-files-found: ignore

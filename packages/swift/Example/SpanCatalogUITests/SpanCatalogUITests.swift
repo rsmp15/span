@@ -407,7 +407,8 @@ final class SpanCatalogUITests: XCTestCase {
         try publish("span-advanced-capture-ready.json", [
             "id": id, "token": token, "interaction": description,
             "expectedBefore": before, "expectedAfterAny": after,
-            "appFrame": rect(app.frame), "targetFrame": rect(target.frame)
+            "appFrame": rect(app.frame), "targetFrame": rect(target.frame),
+            "renderer": app.staticTexts["Original native SwiftUI component"].label
         ])
         try wait("perform")
         let epoch = Date().timeIntervalSince1970
@@ -436,6 +437,7 @@ final class SpanCatalogUITests: XCTestCase {
         for id in ids {
             app.launch()
             openAdvanced(id,app)
+            XCTAssertEqual(app.staticTexts["Original native SwiftUI component"].label,"Original native SwiftUI component")
             Thread.sleep(forTimeInterval:0.7)
             defer { app.terminate() }
             func advanced() -> String {
