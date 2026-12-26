@@ -2,20 +2,22 @@ import 'package:flutter/material.dart';
 import 'glass_demo.dart';
 
 void main() {
-  runApp(const MaterialApp(
-  debugShowCheckedModeBanner: false,
-  home: _Capture(),
-));
+  WidgetsFlutterBinding.ensureInitialized();
+  final route=WidgetsBinding.instance.platformDispatcher.defaultRouteName;
+  final requested=glassFamilies.indexOf(route.replaceFirst('/glass-',''));
+  runApp(MaterialApp(debugShowCheckedModeBanner:false,initialRoute:'/',
+    home:_Capture(initialIndex:requested<0?0:requested)));
 }
 
 class _Capture extends StatefulWidget {
-  const _Capture();
+  const _Capture({required this.initialIndex});
+  final int initialIndex;
   @override
   State<_Capture> createState() => _CaptureState();
 }
 
 class _CaptureState extends State<_Capture> {
-  var index = 0;
+  late var index = widget.initialIndex;
 
   @override
   Widget build(BuildContext context) => Scaffold(
