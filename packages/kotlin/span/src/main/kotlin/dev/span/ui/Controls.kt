@@ -21,15 +21,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-@Composable fun SpanCheckbox(checked:Boolean,onCheckedChange:(Boolean)->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,invalid:Boolean=false,secondary:Boolean=false,label:String="Checkbox"){
-    val c=SpanTheme.colors
-    val shape=RoundedCornerShape(8.dp)
-    Box(modifier.size(24.dp).alpha(if(enabled)1f else .5f).clip(shape).background(if(checked){if(invalid)c.danger else c.accent}else if(invalid)Color.Transparent else if(secondary)c.default else c.surface)
-        .then(if(invalid)Modifier.border(1.dp,c.danger,shape) else Modifier.border(1.dp,c.border,shape))
-        .semantics{ contentDescription=label }.toggleable(checked,enabled=enabled,role=Role.Checkbox,onValueChange=onCheckedChange),contentAlignment=Alignment.Center){
-        if(checked) Text("✓",color=c.accentForeground,fontSize=18.sp)
-    }
-}
 @Composable fun SpanRadio(selected:Boolean,onClick:()->Unit,modifier:Modifier=Modifier,enabled:Boolean=true,invalid:Boolean=false,secondary:Boolean=false,label:String="Radio"){
     val c=SpanTheme.colors
     Box(modifier.size(24.dp).alpha(if(enabled)1f else .5f).clip(CircleShape).background(
