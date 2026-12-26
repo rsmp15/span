@@ -110,14 +110,15 @@ void main() {
   testWidgets('swipe actions expose actual semantics only after physical reveal and hide again', (tester) async {
     final semantics=tester.ensureSemantics();
     await tester.pumpWidget(const MaterialApp(home:Scaffold(body:SpanAdvancedDemo(family:'motion-swipe-actions'))));
-    expect(find.bySemanticsLabel('Archive'),findsNothing);
+    bool archiveAccessible()=>tester.semantics.simulatedAccessibilityTraversal().any((node)=>node.getSemanticsData().label.split('\n').contains('Archive'));
+    expect(archiveAccessible(),isFalse);
     await tester.drag(find.byKey(const ValueKey('swipe-actions-row')),const Offset(-140,0));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel('Archive'),findsOneWidget);
-    await tester.tap(find.bySemanticsLabel('Archive'));
+    expect(archiveAccessible(),isTrue);
+    await tester.tap(find.text('Archive'));
     await tester.pumpAndSettle();
     expect(find.text('Archived'),findsOneWidget);
-    expect(find.bySemanticsLabel('Archive'),findsNothing);
+    expect(archiveAccessible(),isFalse);
     semantics.dispose();
   });
 
