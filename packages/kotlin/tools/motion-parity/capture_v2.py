@@ -24,14 +24,15 @@ def match_state(xml,expected):
         if find_node(xml,label) is not None:return label
     return None
 def wait_state(expected,timeout=20):
-    end=time.monotonic()+timeout
+    end=time.monotonic()+timeout;latest=''
     while time.monotonic()<end:
         try:
-            xml=snapshot();actual=match_state(xml,expected)
+            xml=snapshot();latest=xml;actual=match_state(xml,expected)
             if actual:return xml,actual
         except (ET.ParseError,subprocess.CalledProcessError):pass
         time.sleep(.4)
-    raise RuntimeError('Native state not observed: '+str(expected))
+    states=[n.get('content-desc') for n in get_nodes(latest) if ' state: ' in (n.get('content-desc') or '')] if latest else []
+    raise RuntimeError('Native state not observed: '+str(expected)+'; actual headers '+str(states))
 def screen(path):
     path.write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']))
 def center(b):return ((b[0]+b[2])//2,(b[1]+b[3])//2)
@@ -53,6 +54,11 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
     track=None
     if gesture=='drag':
         track=bounds(before_xml,'motion slider track')
+        # Android slider exposes extra accessibility touch area outside the actual 20dp-inset fixture.
+        # Match the measured full-width button (same exact fixture column) to determine visual track width.
+        full_width=bounds(before_xml,'motion button')
+        visual_track=[full_width[0],track[1],full_width[2],track[3]]
+        visual_width=visual_track[2]-visual_track[0]
         # Material Slider may merge its custom child into the progress semantics.
         # In that case use observed track bounds + exact 28dp rendered knob size,
         # and starting value from the actual native header. Record this basis.
@@ -61,15 +67,15 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
         if observed_thumb is not None and observed_thumb[2]-observed_thumb[0] <= density*55:
             b=observed_thumb
             x,y=center(b); thumb_width=b[2]-b[0]
-            geometry_basis='observed native slider track and actual thumb accessibility bounds'
+            geometry_basis='observed native thumb and full-width fixture button bounds; Material slider accessibility track is wider than rendered track'
         else:
             thumb_width=28*density
             value=float(before_state.rsplit(' ',1)[-1])
-            x=round(track[0]+thumb_width/2+(track[2]-track[0]-thumb_width)*value/100)
+            x=round(visual_track[0]+thumb_width/2+(visual_width-thumb_width)*value/100)
             y=round((track[1]+track[3])/2)
             b=[round(x-thumb_width/2),round(y-10*density),round(x+thumb_width/2),round(y+10*density)]
-            geometry_basis='observed native Material Slider track bounds + 28x20dp rendered knob, native slider value; inferred thumb ROI'
-        x2=round(x+(track[2]-track[0]-thumb_width)*(.5 if extra=='right' else -.5));y2=y
+            geometry_basis='observed full-width fixture bounds + 28x20dp rendered knob, native slider value; inferred thumb ROI'
+        x2=round(x+(visual_width-thumb_width)*(.5 if extra=='right' else -.5));y2=y
     else:
         b=bounds(before_xml,label);x,y=center(b);x2,y2=x,y;geometry_basis='observed target bounds'
     before=ROOT/(name+'-before.png');after=ROOT/(name+'-after.png')
@@ -99,7 +105,7 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
           'gestureDurationMs':duration,'sourceRun':os.environ['GITHUB_RUN_ID'],
           'gestureDispatchSecondsAfterHostRecordStart':dispatch,'gestureBoundsPx':b,
           'gestureStartPx':[x,y],'gestureEndPx':[x2,y2],'geometryBasis':geometry_basis,
-          'sliderTrackBoundsPx':track,'relatedBoundsBeforePx':support_bounds(before_xml),
+          'sliderTrackBoundsPx':track,'sliderVisualTrackBoundsPx':visual_track if gesture=='drag' else None,'relatedBoundsBeforePx':support_bounds(before_xml),
           'relatedBoundsAfterPx':support_bounds(after_xml),'widthPx':stream['width'],'heightPx':stream['height'],
           'avgFrameRate':stream['avg_frame_rate'],'rFrameRate':stream['r_frame_rate'],
           'sourceCommit':os.environ['GITHUB_SHA'],'referenceSourceCommit':'13a45304e1996711ab0dc15f700d24d2027a5b6a','fixture':'motion-reference-v2',
