@@ -6,10 +6,10 @@ One developer platform. Native UI code for Flutter, SwiftUI and Kotlin Compose.
 
 | Implementation | Source | Verified scope |
 | --- | --- | --- |
-| Flutter | [packages/flutter](packages/flutter) | 44 rendering/scroll checks each on Android and iOS; widget and analysis checks |
-| SwiftUI | [packages/swift](packages/swift) | 44 native iPhone simulator screens, unit and UI tests |
-| Kotlin / Jetpack Compose | [packages/kotlin](packages/kotlin) | Android 15 emulator, 44-page catalog navigation and interaction tests |
-| Documentation website | [packages/docs-web](packages/docs-web) | Next.js static build, 132 source-backed native examples and browser interactions |
+| Flutter | [packages/flutter](packages/flutter) | 106 catalog entries + 62 motion activations each on Android and iOS; 105 widget tests and analysis |
+| SwiftUI | [packages/swift](packages/swift) | 106 native iPhone simulator screens and screenshots; 5 package tests, 4 UI tests |
+| Kotlin / Jetpack Compose | [packages/kotlin](packages/kotlin) | Android 15 emulator, 106-page catalog navigation, 5 library and 3 catalog tests |
+| Documentation website | [packages/docs-web](packages/docs-web) | Next.js static build, 318 source-backed native examples, 212 actual web preview images and browser interactions |
 
 ## Use in a real app
 
@@ -20,8 +20,8 @@ The libraries currently ship as source packages in this repository. Registry pub
 - **Kotlin**: include the local `packages/kotlin/span` Gradle library module; import `dev.span.ui.*`.
 
 The [component catalog](catalog/components.json) records exact CI revisions and test scope. Verified rendering, navigation and targeted interaction do not establish pixel-perfect motion parity. 
-The additional publicly licensed beUI Native motion families are under development in separate branches.
+The catalog contains 44 core families based on HeroUI Native and 62 distinct public beUI Native motion families. All three native platforms implement the 106-family catalog. Individual API variants, native motion fidelity and standalone snippet integration are not yet exhaustively verified.
 
 ## License and provenance
 
-Apache License 2.0. Original license and attribution are preserved in [LICENSE](LICENSE) and [NOTICE](NOTICE). Span is independent, not affiliated with or endorsed by the upstream projects.
+Apache License 2.0 with MIT-licensed applicable adaptations. Original licenses and attribution are preserved in [LICENSE](LICENSE) and [NOTICE](NOTICE). Span is independent, not affiliated with or endorsed by the upstream projects.

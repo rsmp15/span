@@ -59,7 +59,7 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: true
-          script: cd packages/flutter/example && flutter test integration_test/gallery_test.dart -d emulator-5554 --reporter expanded
+          script: cd packages/flutter/example && flutter test integration_test -d emulator-5554 --reporter expanded
   ios:
     name: iOS simulator - individual component tests
     runs-on: macos-latest
@@ -82,4 +82,4 @@ jobs:
         working-directory: packages/flutter/example
         run: |
           flutter pub get
-          flutter test integration_test/gallery_test.dart -d "$SIMULATOR_UDID" --reporter expanded
+          flutter test integration_test -d "$SIMULATOR_UDID" --reporter expanded

@@ -13,3 +13,7 @@ Span is independent and is not an official or endorsed upstream package.
 
 The Kotlin implementation is a new Jetpack Compose adaptation of the same
 reference component designs and semantic tokens; not a React Native runtime.
+
+Motion library inspired by beUI Native (starc007/beui-native), commit
+2398ef944a08417486b57e2882cb7d887a8b1c3e. Copyright (c) 2026 beUI and
+Saurabh; MIT terms included in LICENSE.beui-MIT.

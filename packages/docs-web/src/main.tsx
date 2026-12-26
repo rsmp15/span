@@ -14,32 +14,38 @@ import {DocsActions} from "./components/notebook/docs-actions";
 
 type Framework = "flutter" | "swift" | "kotlin";
 type Mode = "dark" | "light";
-const languages: {id:Framework;name:string;setup:string;status:string;url:string}[] = [
-  {id:"flutter",name:"Flutter",setup:"Add the packages/flutter directory as a Dart path dependency named span. Use spanTheme() in MaterialApp; mount example(context) in a Scaffold.",status:"44 Android and 44 iOS simulator render/scroll checks passed at f7edaba. The visual demo is React on the web.",url:"https://github.com/rsmp15/span/tree/f7edabab94961ad7fe408d2ac2e31783f7727357/packages/flutter"},
-  {id:"swift",name:"SwiftUI",setup:"For iOS 16+, add the local packages/swift package to your Xcode project, link SpanUI and display ExampleView().",status:"Native package and component examples available; simulator navigation verification pending at latest f7d5892f revision. The visual demo is React, not native SwiftUI.",url:"https://github.com/rsmp15/span/tree/codex/swiftui-span/packages/swift"},
-  {id:"kotlin",name:"Kotlin",setup:"Use JDK 17, Android SDK 35 and Gradle 8.9. Include packages/kotlin :span as an implementation dependency. Call Example() from setContent.",status:"Android API 35 emulator CI passed at 05d123aa, including 44 catalog navigation and three interaction tests. The visual demo is React, not native Kotlin.",url:"https://github.com/rsmp15/span/tree/05d123aacba86b45642bd6fe6e330b0f720cea2f/packages/kotlin"},
+const languages: {id:Framework;name:string;setup:string;status:string;url:string;run:string}[] = [
+  {id:"flutter",name:"Flutter",setup:"Add the packages/flutter directory as a Dart path dependency named span. Use spanTheme() in MaterialApp; mount example(context) in a Scaffold.",status:"Verified at 2d5d427a: 106 catalog render/scroll cases and 62 motion interaction cases passed on both Android and iOS (168 tests each); analysis and 105 widget checks passed. The web preview is React, not Flutter.",url:"https://github.com/rsmp15/span/tree/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter",run:"https://github.com/rsmp15/span/actions/runs/51953692902"},
+  {id:"swift",name:"SwiftUI",setup:"For iOS 16+, add the local packages/swift package to your Xcode project, link SpanUI and display ExampleView().",status:"Verified at a0aa81b4: all 106 catalog entries traversed, 4 iOS simulator UI tests and 5 Swift package unit tests passed; 62 motion screenshot attachments exported. The web preview is React, not SwiftUI.",url:"https://github.com/rsmp15/span/tree/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift",run:"https://github.com/rsmp15/span/actions/runs/51960355599"},
+  {id:"kotlin",name:"Kotlin",setup:"Use JDK 17, Android SDK 35 and Gradle 8.9. Include packages/kotlin :span as an implementation dependency. Call Example() from setContent.",status:"Verified at e4fbf9b5: all 106 catalog navigations and 8 Android API 35 emulator tests passed, with build and unit checks. The web preview is React, not Kotlin.",url:"https://github.com/rsmp15/span/tree/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin",run:"https://github.com/rsmp15/span/actions/runs/51959705693"},
 ];
 const data = snippets as Record<string, Record<Framework,{code:string;source:string;implementation?:string}>>;
 const docsRoot="https://github.com/rsmp15/span";
 const items = catalog.categories.flatMap(category=>category.items);
+const motionLanguages:Record<Framework,{setup:string;status:string;url:string;run:string}> = {
+ flutter:{setup:"Add the pinned Span Flutter package as a Dart path dependency. Import span.dart and mount Example() inside a MaterialApp using spanTheme().",status:"Verified at 2d5d427a: 106 catalog render/scroll cases and 62 motion interaction cases passed on both Android and iOS (168 tests each); analysis and 105 widget checks passed. The web preview is React, not Flutter.",url:"https://github.com/rsmp15/span/tree/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter",run:"https://github.com/rsmp15/span/actions/runs/51953692902"},
+ swift:{setup:"Link the pinned packages/swift SpanUI product in Xcode for iOS 16+. Import SpanUI and display ExampleView().",status:"Verified at a0aa81b4: all 106 catalog entries traversed, 4 iOS simulator UI tests and 5 Swift package unit tests passed; 62 motion screenshot attachments exported. The web preview is React, not SwiftUI.",url:"https://github.com/rsmp15/span/tree/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift",run:"https://github.com/rsmp15/span/actions/runs/51960355599"},
+ kotlin:{setup:"Use the pinned packages/kotlin :span module with JDK 17, Android SDK 35 and Gradle 8.9. Call Example() from setContent.",status:"Verified at e4fbf9b5: all 106 catalog navigations and 8 Android API 35 emulator tests passed, with build and unit checks. The web preview is React, not Kotlin.",url:"https://github.com/rsmp15/span/tree/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin",run:"https://github.com/rsmp15/span/actions/runs/51959705693"},
+};
 function Brand(){return <a className="span-brand" href="./"><svg className="span-brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M3 7 12 2l9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg>Span</a>}
-function SidebarHeader(){return <><Brand/><div className="docs-pill flex items-center gap-2 h-9 px-3 text-[13px]"><span>Native components</span><span className="ms-auto text-xs">44</span></div><div className="flex items-center flex-wrap gap-1 text-xs text-(--docs-fg-muted)"><span>Flutter</span><span>·</span><span>SwiftUI</span><span>·</span><span>Kotlin</span></div></>}
+function SidebarHeader(){return <><Brand/><div className="docs-pill flex items-center gap-2 h-9 px-3 text-[13px]"><span>Native components</span><span className="ms-auto text-xs">{items.length}</span></div><div className="flex items-center flex-wrap gap-1 text-xs text-(--docs-fg-muted)"><span>Flutter</span><span>·</span><span>SwiftUI</span><span>·</span><span>Kotlin</span></div></>}
 function Setup(){return <section className="mt-12" id="setup"><h2 className="scroll-m-28 text-xl font-semibold mb-4">Quick Start</h2><div className="grid gap-3">{languages.map(lang=><article className="rounded-xl bg-(--docs-card) p-4" key={lang.id}><h3 className="font-semibold">{lang.name}</h3><p className="span-setup mt-2">{lang.setup}</p><a className="span-source text-sm mt-2 inline-block" href={lang.url}>Package source ↗</a></article>)}</div></section>}
-function Attribution(){return <p className="text-[13px] leading-6 text-(--docs-fg-muted) mt-10" id="attribution">Span is an independent adaptation of HeroUI Native, Apache-2.0. The documentation layout contains adapted open-source HeroUI docs code. <a className="span-source" href={docsRoot+"/blob/codex/span-heroui-source-docs/NOTICE"}>NOTICE</a> · <a className="span-source" href={docsRoot+"/blob/main/LICENSE"}>License</a>.</p>}
-function Overview(){return <><DocsTitle>All Components</DocsTitle><DocsDescription>Every Span component in one place. Explore native Flutter, SwiftUI and Kotlin Compose usage examples.</DocsDescription><DocsBody className="mt-2"><ComponentsIndex/><Setup/><Attribution/></DocsBody></>}
+function Attribution(){return <p className="text-[13px] leading-6 text-(--docs-fg-muted) mt-10" id="attribution">Span is an independent adaptation of HeroUI Native (Apache-2.0) and public beUI Native motion families (MIT). The docs layout uses adapted open-source HeroUI docs code; selected motion web demos reuse MIT beUI React source. <a className="span-source" href={docsRoot+"/blob/codex/span-motion-docs/NOTICE"}>NOTICE</a> · <a className="span-source" href={docsRoot+"/blob/main/LICENSE"}>License</a>.</p>}
+function Overview(){return <><DocsTitle>All Components</DocsTitle><DocsDescription>Explore all 106 Span families: 44 core and 62 motion components, with native Flutter, SwiftUI and Kotlin Compose usage examples.</DocsDescription><DocsBody className="mt-2"><ComponentsIndex/><Setup/><Attribution/></DocsBody></>}
 function Detail({component,mode}: {component:string;mode:Mode}) {
   const [language,setLanguage]=useState<Framework>("flutter");
   const [feedback,setFeedback]=useState("");
   const item=items.find(i=>i.name===component)!;
   const snippet=data[component][language];
-  const meta=languages.find(l=>l.id===language)!;
+  const isMotion=component.startsWith("motion-");
+  const meta=isMotion ? motionLanguages[language] : languages.find(l=>l.id===language)!;
   const demoSource=getDemoSource(component);
   async function copy(){try{await navigator.clipboard.writeText(snippet.code);setFeedback("Copied");}catch{setFeedback("Select code to copy");}}
   return <><DocsTitle>{item.title}</DocsTitle><DocsDescription>Live React web reference and source-backed examples for each supported native framework.</DocsDescription>
     <DocsBody className="mt-4">
       <section id="preview"><h2 className="scroll-m-28 text-xl font-semibold mb-3">Preview</h2>
         <ComponentPreviewContainer name={component}><WebDemo id={component}/></ComponentPreviewContainer>
-        <p className="span-setup mt-3">{demoSource?"Actual open-source HeroUI React demo adapted for Span.":"Independent React web visual reference for this native-only component."} This is not a Flutter, SwiftUI or Kotlin native preview. {demoSource?<a href={demoSource} className="span-source">Web demo source ↗</a>:null}</p>
+        <p className="span-setup mt-3">{isMotion ? (demoSource?"Actual MIT beUI React web source adapted for Span.":"Independent React web visual reference based on public beUI Native behavior (MIT).") : (demoSource?"Actual open-source HeroUI React demo adapted for Span.":"Independent React web visual reference for this native-only component.")} This is not a Flutter, SwiftUI or Kotlin native preview. {demoSource?<a href={demoSource} className="span-source">Web demo source ↗</a>:null}</p>
       </section>
       <section id="usage" className="mt-10"><h2 className="scroll-m-28 text-xl font-semibold mb-3">Usage</h2>
         <div className="span-code overflow-hidden">
@@ -49,8 +55,8 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
           </div>
           <div role="tabpanel"><pre><code>{snippet.code}</code></pre></div>
         </div>
-        <p className="span-setup mt-4">{meta.setup}</p><p className="span-setup mt-2">{meta.status}</p>
-        <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={meta.url}>Package setup ↗</a></div>
+        <p className="span-setup mt-4">{meta.setup}</p><p className="span-setup mt-2">{meta.status} Simulator evidence does not establish every variant, physical-device behavior, pixel-perfect fidelity, or exact upstream motion parity.</p>
+        <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={meta.url}>Package setup ↗</a><a className="span-source" href={meta.run}>Verification run ↗</a></div>
       </section>
       <Attribution/>
     </DocsBody></>

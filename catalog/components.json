@@ -1,287 +1,765 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "components": [
     {
       "id": "accordion",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "alert",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "avatar",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "bottom-sheet",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "button",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "card",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "checkbox",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "chip",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "close-button",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "control-field",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "description",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "dialog",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "field-error",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "glass-view",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "input",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "input-group",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "input-otp",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "label",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "link-button",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "list-group",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "menu",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "popover",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "portal",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "pressable-feedback",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "radio",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "radio-group",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "scroll-shadow",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "search-field",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "select",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "separator",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "skeleton",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "skeleton-group",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "slider",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "spinner",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "sub-menu",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "surface",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "switch",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "tabs",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "tag-group",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "text",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "text-area",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "text-field",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "theme-background",
       "flutter": "android-ios-render-scroll-verified",
       "swiftui": "ios-simulator-catalog-verified",
-      "kotlin": "android-emulator-catalog-verified"
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
     },
     {
       "id": "toast",
       "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified",
+      "family": "core"
+    },
+    {
+      "id": "motion-add-to-cart",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-bookmark-button",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-button",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-copy-button",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-follow-button",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-like-button",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-lock-toggle",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-mute-toggle",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-notification-bell",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-star-rating",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-upvote-button",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-slide-button",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-confetti",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-checkbox",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-color-picker",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-input",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-keypad",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-menu",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-multi-select",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-otp-input",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-radio",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-range-slider",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-select",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-switch",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-tabs",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-wheel-picker",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-avatar-group",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-before-after",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-bottom-sheet",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-bouncy-accordion",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-card",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-expandable-control",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-image-viewer",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-morphing-modal",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-sortable-stack",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-swipe-deck",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-swipeable-list",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-animated-badge",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-donut",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-line-chart",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-loader",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-loading-states",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-number",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-sparkline",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-text-animation",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-voice-orb",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-agent-activity",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-alert",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-approval-card",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-citations",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-code-block",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-file-diff",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-image-generation",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-message",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-message-bubble",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-message-scroller",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-prompt-input",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-streaming-response",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-toast",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-todo-list",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-tool-approval",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
+    },
+    {
+      "id": "motion-tool-result",
+      "family": "motion",
+      "flutter": "android-ios-catalog-and-activation-verified",
       "swiftui": "ios-simulator-catalog-verified",
       "kotlin": "android-emulator-catalog-verified"
     }
   ],
   "verification": {
     "flutter": {
-      "commit": "f7edabab94961ad7fe408d2ac2e31783f7727357",
-      "run": "https://github.com/rsmp15/span/actions/runs/51943979415",
-      "scope": "44 render/scroll checks per simulator; widget/static tests"
+      "commit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
+      "run": "https://github.com/rsmp15/span/actions/runs/51953692902",
+      "scope": "168 checks per Android and iOS simulator: 106 gallery entries and 62 motion activations; 105 widget tests; analysis"
     },
     "swiftui": {
-      "commit": "c013870526850e7ca0d76be6dfff928c7de15d3a",
-      "run": "https://github.com/rsmp15/span/actions/runs/51949738642",
-      "scope": "44 catalog navigation screens; 4 unit and 2 UI tests"
+      "commit": "a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da",
+      "run": "https://github.com/rsmp15/span/actions/runs/51960355599",
+      "scope": "106 iPhone simulator catalog screenshots; 5 package tests and 4 UI tests covering catalog traversal and representative interactions"
     },
     "kotlin": {
-      "commit": "05d123aacba86b45642bd6fe6e330b0f720cea2f",
-      "run": "https://github.com/rsmp15/span/actions/runs/51946399384",
-      "scope": "44 catalog navigation; 3 interaction tests; build/unit checks"
+      "commit": "e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc",
+      "run": "https://github.com/rsmp15/span/actions/runs/51959705693",
+      "scope": "106 Android 15 emulator catalog pages; 5 library and 3 catalog tests; gallery search, filters, reset and theme"
     }
   },
-  "disclaimer": "Simulator verification does not prove every variant, physical device behavior, or exact upstream animation parity."
+  "disclaimer": "Simulator verification does not prove every variant, standalone snippet integration, physical device behavior, pixel-perfect matching or exact upstream animation parity. Web previews are React web references, not native rendering."
 }

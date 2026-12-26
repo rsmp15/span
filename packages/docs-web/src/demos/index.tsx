@@ -1,6 +1,7 @@
 "use client";
 import type {ComponentType} from "react";
 import {useState} from "react";
+import {MotionDemo,motionWebSource} from "./motion-demo";
 import {Button,Card,Switch,Surface,Label,Description} from "@heroui/react";
 import {Basic as AccordionDemo} from "./accordion";
 import {Basic as AlertDemo} from "./alert";
@@ -91,8 +92,9 @@ const demos:Record<string,{Component:ComponentType<any>; source:string}> = {
   "text-field": {Component:TextFieldDemo,source:"https://github.com/heroui-inc/heroui/blob/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/demos/en/textfield/basic.tsx"},
   "toast": {Component:ToastDemo,source:"https://github.com/heroui-inc/heroui/blob/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/demos/en/toast/default.tsx"},
 };
-export function getDemoSource(id:string){return demos[id]?.source;}
+export function getDemoSource(id:string){return id.startsWith("motion-") ? motionWebSource(id) : demos[id]?.source;}
 export function WebDemo({id}:{id:string}) {
+ if(id.startsWith("motion-")) return <div className="span-web-demo min-w-0 w-full flex justify-center items-center"><MotionDemo key={id} id={id}/></div>;
  const Demo=demos[id]?.Component;
  return <div className="span-web-demo min-w-0 w-full flex justify-center items-center" onClickCapture={e=>{const anchor=(e.target as HTMLElement).closest("a");if(anchor?.getAttribute("href")==="#") e.preventDefault();}}>{Demo?<Demo/>:<Independent id={id}/>}</div>;
 }

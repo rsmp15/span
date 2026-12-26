@@ -658,5 +658,873 @@
       "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.foundation.lazy.LazyColumn\nimport androidx.compose.foundation.lazy.items\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.runtime.saveable.rememberSaveable\nimport androidx.compose.ui.Alignment\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.*\nimport kotlinx.coroutines.launch\n\n@OptIn(ExperimentalMaterial3Api::class)\n@Composable\nfun Example() {\n    var open by rememberSaveable{mutableStateOf(false)}\n    SpanTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {\n            SpanButton({open=true}){Text(\"Open portal\")};SpanPortal(open,{open=false}){SpanCard(title=\"Portal content\"){SpanButton({open=false}){Text(\"Close\")}}}\n        }\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/05d123aacba86b45642bd6fe6e330b0f720cea2f/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L103"
     }
+  },
+  "motion-add-to-cart": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var number by remember{mutableIntStateOf(0)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionAddToCart(number,{number=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L93"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionAddToCart(quantity:$count)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L41-L42"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionAddToCart(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L351-L353"
+    }
+  },
+  "motion-agent-activity": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionAgentActivity(listOf(MotionActivityItem(\"1\",\"step\",\"Reading brief\",\"complete\"),MotionActivityItem(\"2\",\"search\",\"Searching sources\",if(checked)\"complete\"else\"active\",\"3 results\"),MotionActivityItem(\"3\",\"tool\",\"Editing draft\",\"pending\")),if(checked)\"complete\"else\"working\");MotionButton(\"Finish\",{checked=!checked})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L94"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionAgentActivity(steps:items,completed:count)\n            SpanMotionButton(\"Next step\") { count = min(items.count,count+1) }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L43-L45"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionAgentActivity(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L355-L357"
+    }
+  },
+  "motion-alert": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    var status by remember{mutableStateOf(\"approval\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionAlert(!checked,{checked=!it},\"Changes saved\",\"Your changes are now available.\",status=\"success\");MotionButton(\"Show alert\",{checked=false})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L95"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var visible = true\n    @State private var color:Color = .blue\n    @Environment(\\.accessibilityReduceMotion) private var reduced\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionAlert(\"Saved successfully\",detail:\"Your changes are ready.\",color:.green,visible:$visible)\n            SpanMotionButton(\"Show alert\",variant:.outline) { withAnimation(reduced ? nil : SpanMotion.layout) { visible = true; count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L46-L48"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionAlert(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L359-L361"
+    }
+  },
+  "motion-animated-badge": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    var status by remember{mutableStateOf(\"approval\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionAnimatedBadge(if(checked)\"Synced\"else\"Syncing\",if(checked)\"success\"else\"loading\");MotionButton(\"Change status\",{checked=!checked})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L96"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var color:Color = .blue\n    @Environment(\\.accessibilityReduceMotion) private var reduced\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionAnimatedBadge(selected ? \"Complete\" : \"Working\",icon:selected ? \"checkmark.circle\" : \"clock\",color:selected ? .green : .blue)\n            SpanMotionButton(\"Change status\") { withAnimation(reduced ? nil : SpanMotion.swap) { selected.toggle();count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L49-L51"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionAnimatedBadge(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L363-L365"
+    }
+  },
+  "motion-approval-card": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var text by remember{mutableStateOf(\"\")}\n    var status by remember{mutableStateOf(\"approval\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionApprovalCard(\"Publish update?\",\"Review your changes before continuing.\",onApprove={status=\"approved\"},onReject={status=\"rejected\"},status=if(status==\"approval\")\"pending\"else status);MotionApprovalQuestions(listOf(MotionQuestion(\"a\",\"Select scope\",listOf(\"Full\",\"Limited\")),MotionQuestion(\"b\",\"Checks\",listOf(\"Compile\",\"Device\"),true)),{text=it.toString()});Text(text)\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L97"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionApprovalCard(questions:[\"What should we build?\",\"Ready to proceed?\"],options:[\"Yes\",\"No\"]) { _ in count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L52-L53"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionApprovalCard(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L367-L369"
+    }
+  },
+  "motion-avatar-group": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionAvatarGroup(listOf(\"Maya Chen\",\"Kai Moreno\",\"Saurabh\",\"Ritesh\",\"Alex\",\"Sam\"))\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L98"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionAvatarGroup([\"Maya Chen\",\"Kai Moreno\",\"Sofia Lee\",\"Alex Brown\",\"Sam Quinn\"])\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L54-L55"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionAvatarGroup(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L371-L373"
+    }
+  },
+  "motion-before-after": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var amount by remember{mutableFloatStateOf(40f)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionBeforeAfter(amount,{amount=it},before={drawRect(Color(0xFF7783AC));drawCircle(Color(0xFFFADFA9),size.minDimension*.26f)},after={drawRect(Color(0xFF435F52));drawCircle(Color(0xFFFFC36C),size.minDimension*.26f)})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L99"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var number = 0.5\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionBeforeAfter(value:$number) { Rectangle().fill(.orange).overlay(Text(\"Before\").font(.headline)) } after:{ Rectangle().fill(.indigo).overlay(Text(\"After\").font(.headline).foregroundStyle(.white)) }\n            Text(\"\\(Int(number*100)) percent\")\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L56-L58"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\nclass _ExampleState extends State<Example> {\n  double position = .5;\n  @override\n  Widget build(BuildContext context) => SizedBox(\n    height: 160,\n    child: SpanMotionBeforeAfter(\n      before: const ColoredBox(color: Colors.blue),\n      after: const ColoredBox(color: Colors.orange),\n      position: position,\n      onChanged: (value) => setState(() => position = value),\n    ),\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L152-L172"
+    }
+  },
+  "motion-bookmark-button": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionBookmarkButton(checked,{checked=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L100"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionBookmarkButton(selected:$selected)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L59-L60"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionBookmarkButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L375-L377"
+    }
+  },
+  "motion-bottom-sheet": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var open by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionButton(\"Open sheet\",{open=true});MotionBottomSheet(open,{open=false},\"Nearby places\"){Text(\"Choose a destination\");MotionButton(\"Done\",{open=false})}\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L101"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var show = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionBottomSheet(open:$show) { Text(\"Nearby places\").font(.title2);Text(\"Drag to change the sheet height.\");SpanMotionButton(\"Done\") { show = false;count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L61-L62"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionBottomSheet(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L379-L381"
+    }
+  },
+  "motion-bouncy-accordion": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var open by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionBouncyAccordion(\"What is Span?\",open,{open=it}){Text(\"A native, reusable component library.\")}\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L102"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    @State private var accordion:Int? = nil\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionBouncyAccordion(titles:[\"What is motion?\",\"How does it work?\"],descriptions:[\"A spring-driven native component.\",\"Tap a row to reveal more.\"],selected:$accordion)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L63-L64"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionBouncyAccordion(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L383-L385"
+    }
+  },
+  "motion-button": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    var number by remember{mutableIntStateOf(0)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionVariant.entries.forEach{v->MotionButton(v.name,{number++},variant=v)};MotionStatefulButton(if(checked)MotionState.Success else MotionState.Idle,{checked=!checked});Text(\"Clicks: $number\")\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L103"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var buttonStatus:SpanMotionStatefulButton.Status = .idle\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionButton(\"Primary\",icon:\"arrow.right\") { count += 1 }\n            SpanMotionButton(\"Secondary\",variant:.secondary) { count += 1 }\n            SpanMotionButton(\"Outline\",variant:.outline) { count += 1 }\n            SpanMotionButton(\"Ghost\",variant:.ghost) { count += 1 }\n            SpanMotionStatefulButton(\"Save\",status:buttonStatus) {\n                buttonStatus = .loading\n                Task { try? await Task.sleep(nanoseconds:650_000_000);buttonStatus = .success;count += 1 }\n            }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L65-L73"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L387-L389"
+    }
+  },
+  "motion-card": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    var selected by remember{mutableStateOf(\"expo\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionCard(\"Project\",\"Selectable motion card\",selected=checked,onClick={checked=!checked}){Text(\"Card content\")}\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L104"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionCard(\"Review order\",selected:$selected) { Text(\"Choose this card to select it.\") }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L74-L75"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionCard(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L391-L393"
+    }
+  },
+  "motion-checkbox": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionCheckbox(checked,{checked=it},\"Accept terms\",description=\"One touch target\")\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L105"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionCheckbox(\"Accept terms\",checked:$selected)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L76-L77"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionCheckbox(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L395-L397"
+    }
+  },
+  "motion-citations": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var text by remember{mutableStateOf(\"\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionCitations(listOf(MotionCitation(\"Compose\",\"developer.android.com\"),MotionCitation(\"beUI Native\",\"github.com\")),onOpen={text=it.title});Text(text)\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L106"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionCitations([\"Apple SwiftUI documentation\",\"beUI Native motion tokens\"])\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L78-L79"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionCitations(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L399-L401"
+    }
+  },
+  "motion-code-block": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    val clipboard=LocalClipboardManager.current\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionCodeBlock(\"fun main() {\\n  println(\\\"Hello\\\")\\n}\",\"Main.kt\",onCopy={clipboard.setText(AnnotatedString(\"fun main() {}\"))})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L107"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionCodeBlock(filename:\"main.swift\",code:\"let count = 42\\nprint(count)\")\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L80-L81"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionCodeBlock(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L403-L405"
+    }
+  },
+  "motion-color-picker": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var color by remember{mutableStateOf(Color(0xFF0285F7))}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionColorPicker(color,{color=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L108"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var color:Color = .blue\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionColorPicker(color:$color)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L82-L83"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionColorPicker(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L407-L409"
+    }
+  },
+  "motion-confetti": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var number by remember{mutableIntStateOf(0)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionButton(\"Celebrate\",{number++});MotionConfetti(number)\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L109"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var seed = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            ZStack { SpanMotionButton(\"Celebrate\") { seed += 1;count += 1 };SpanMotionConfetti(trigger:seed) }.frame(height:200)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L84-L85"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionConfetti(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L411-L413"
+    }
+  },
+  "motion-copy-button": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    val clipboard=LocalClipboardManager.current\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionCopyButton({clipboard.setText(AnnotatedString(\"Span motion\"))})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L110"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionCopyButton(\"Span\")\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L86-L87"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionCopyButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L415-L417"
+    }
+  },
+  "motion-donut": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var amount by remember{mutableFloatStateOf(40f)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionDonut(amount/100);MotionRangeSlider(amount,{amount=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L111"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionDonut([42,28,18,12])\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L88-L89"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionDonut(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L419-L421"
+    }
+  },
+  "motion-expandable-control": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var open by remember{mutableStateOf(false)}\n    val clipboard=LocalClipboardManager.current\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionExpandableControl(\"Share\",open,{open=it}){MotionButton(\"Copy\",{clipboard.setText(AnnotatedString(\"Span\"))},variant=MotionVariant.Ghost);MotionButton(\"Done\",{open=false},variant=MotionVariant.Ghost)}\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L112"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionExpandableControl(expanded:$selected)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L90-L91"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionExpandableControl(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L423-L425"
+    }
+  },
+  "motion-file-diff": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionFileDiff(\"Main.kt\",listOf(MotionDiffLine(\"fun main() {\"),MotionDiffLine(\"  old()\",\"removed\"),MotionDiffLine(\"  new()\",\"added\"),MotionDiffLine(\"}\")),false)\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L113"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionFileDiff(filename:\"main.swift\",lines:[\" let build = 1\",\"-print(\\\"old\\\")\",\"+print(\\\"new\\\")\"])\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L92-L93"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionFileDiff(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L427-L429"
+    }
+  },
+  "motion-follow-button": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionFollowButton(checked,{checked=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L114"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionFollowButton(selected:$selected)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L94-L95"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionFollowButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L431-L433"
+    }
+  },
+  "motion-image-generation": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionImageGeneration(if(checked)\"complete\"else\"generating\",\"A quiet mountain landscape\"){Box(Modifier.fillMaxSize().background(Color(0xFF50878E)))};MotionButton(\"Toggle result\",{checked=!checked})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L115"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @ViewBuilder private var sampleImage:some View {\n        ZStack { LinearGradient(colors:[.indigo,.cyan],startPoint:.topLeading,endPoint:.bottomTrailing); Image(systemName:\"mountain.2.fill\").font(.system(size:68)).foregroundStyle(.white.opacity(0.8)) }\n            .frame(height:150).clipShape(RoundedRectangle(cornerRadius:16))\n    }\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionImageGeneration(prompt:\"Sunset in the mountains\",complete:selected) { sampleImage }\n            SpanMotionButton(\"Complete preview\") { selected.toggle();count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L96-L98"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionImageGeneration(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L435-L437"
+    }
+  },
+  "motion-image-viewer": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var open by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionButton(\"View images\",{open=true});MotionImageViewer(open,{open=false},listOf({Box(Modifier.fillMaxSize().background(Color(0xFFD99D60)))},{Box(Modifier.fillMaxSize().background(Color(0xFF50878E)))}))\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L116"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @ViewBuilder private var sampleImage:some View {\n        ZStack { LinearGradient(colors:[.indigo,.cyan],startPoint:.topLeading,endPoint:.bottomTrailing); Image(systemName:\"mountain.2.fill\").font(.system(size:68)).foregroundStyle(.white.opacity(0.8)) }\n            .frame(height:150).clipShape(RoundedRectangle(cornerRadius:16))\n    }\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionImageViewer { sampleImage }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L99-L100"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionImageViewer(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L439-L441"
+    }
+  },
+  "motion-input": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var text by remember{mutableStateOf(\"\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionInput(text,{text=it},placeholder=\"Email\")\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L117"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var text = \"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionInput(\"Email\",text:$text,error:selected,success:!text.isEmpty && !selected)\n            SpanMotionButton(\"Toggle error\",variant:.outline) { selected.toggle();count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L101-L103"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionInput(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L443-L445"
+    }
+  },
+  "motion-keypad": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var text by remember{mutableStateOf(\"\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            Text(text.ifBlank{\"Enter PIN\"});MotionKeypad({text+=it},{text=text.dropLast(1)})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L118"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var text = \"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionKeypad(value:$text)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L104-L105"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionKeypad(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L447-L449"
+    }
+  },
+  "motion-like-button": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionLikeButton(checked,{checked=it},128)\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L119"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionLikeButton(selected:$selected,count:128)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L106-L107"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionLikeButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L451-L453"
+    }
+  },
+  "motion-line-chart": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var number by remember{mutableIntStateOf(0)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionLineChart(listOf(3f,7f,4f,8f,6f,10f),onPoint={number=it});Text(\"Point: $number\")\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L120"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionLineChart([4,7,5,12,8,14,10])\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L108-L109"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionLineChart(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L455-L457"
+    }
+  },
+  "motion-loader": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionLoader();MotionLoader(\"ring\")\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L121"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            LazyVGrid(columns:[GridItem(.adaptive(minimum:80))]) { ForEach(SpanMotionLoader.Style.allCases,id:\\.rawValue) { style in VStack { SpanMotionLoader(style,size:48);Text(style.rawValue).font(.caption) } } }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L110-L111"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionLoader(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L459-L461"
+    }
+  },
+  "motion-loading-states": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionThinkingShimmer();MotionReasoningText(listOf(\"Thinking\",\"Planning\",\"Working\"));MotionAgentProgress(\"Processing\",!checked);MotionButton(\"Pause\",{checked=!checked})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L122"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionLoadingStates(phases:[\"Reading brief\",\"Analyzing\",\"Preparing response\"])\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L112-L113"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionLoadingStates(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L463-L465"
+    }
+  },
+  "motion-lock-toggle": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionLockToggle(!checked,{checked=!it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L123"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionLockToggle(locked:$selected)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L114-L115"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionLockToggle(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L467-L469"
+    }
+  },
+  "motion-menu": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\nprivate val demoOptions=listOf(MotionOption(\"expo\",\"Expo\"),MotionOption(\"flutter\",\"Flutter\"),MotionOption(\"compose\",\"Compose\"),MotionOption(\"legacy\",\"Legacy\",true))\n\n@Composable\nfun Example() {\n    var selected by remember{mutableStateOf(\"expo\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionMenu(demoOptions,{selected=it});Text(selected)\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L124"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var choice = \"Design\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMenu(options:[\"Edit\",\"Share\",\"Delete\"],selection:$choice)\n            Text(choice)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L116-L118"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMenu(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L471-L473"
+    }
+  },
+  "motion-message": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionMessage(\"You\",\"Can you summarize?\", \"9:41\",user=true);MotionMessage(\"Assistant\",\"Of course.\", \"9:42\")\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L125"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var text = \"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMessage(sender:\"Assistant\",text:\"A native motion message.\")\n            SpanMotionMessage(sender:\"You\",text:\"Looks good!\",outgoing:true)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L119-L121"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMessage(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L475-L477"
+    }
+  },
+  "motion-message-bubble": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            listOf(\"soft\",\"solid\",\"tint\",\"outline\",\"ghost\",\"danger\").forEachIndexed{i,v->MotionMessageBubble(\"Surface: $v\",variant=v,end=i%2==0)}\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L126"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMessageBubble(\"Hello! This is an animated chat bubble.\")\n            SpanMotionMessageBubble(\"A reply from the other side.\",outgoing:true)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L122-L124"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMessageBubble(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L479-L481"
+    }
+  },
+  "motion-message-scroller": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var items by remember{mutableStateOf(listOf(\"First\",\"Second\",\"Third\",\"Fourth\"))}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionMessageScroller(items);MotionButton(\"Add message\",{items=items+(\"Message \"+items.size)})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L127"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var messages = [\"Hello! Let's build the native catalog.\",\"Great, we can start with the design.\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMessageScroller(messages:messages)\n            SpanMotionButton(\"Add message\") { messages.append(\"Message \\(messages.count+1)\");count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L125-L127"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMessageScroller(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L483-L485"
+    }
+  },
+  "motion-morphing-modal": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var open by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionMorphingModal(open,{open=it},\"Open details\"){Text(\"Modal content\")}\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L128"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var show = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMorphingModal(\"Open details\",opened:$show) { Text(\"The same surface morphs into a larger panel.\") }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L128-L129"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMorphingModal(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L487-L489"
+    }
+  },
+  "motion-multi-select": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\nprivate val demoOptions=listOf(MotionOption(\"expo\",\"Expo\"),MotionOption(\"flutter\",\"Flutter\"),MotionOption(\"compose\",\"Compose\"),MotionOption(\"legacy\",\"Legacy\",true))\n\n@Composable\nfun Example() {\n    var choices by remember{mutableStateOf(setOf<String>())}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionMultiSelect(demoOptions,choices,{choices=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L129"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var choices:Set<String> = [\"Design\"]\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMultiSelect(options:items,selection:$choices)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L130-L131"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMultiSelect(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L491-L493"
+    }
+  },
+  "motion-mute-toggle": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionMuteToggle(checked,{checked=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L130"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMuteToggle(muted:$selected)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L132-L133"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMuteToggle(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L495-L497"
+    }
+  },
+  "motion-notification-bell": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var number by remember{mutableIntStateOf(0)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionNotificationBell(number,{number=it});MotionButton(\"New notification\",{number++})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L131"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionNotificationBell(count:$count)\n            SpanMotionButton(\"New notification\") { count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L134-L136"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionNotificationBell(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L499-L501"
+    }
+  },
+  "motion-number": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var number by remember{mutableIntStateOf(0)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionNumber(number.toDouble());MotionButton(\"Increase\",{number+=127})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L132"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionNumber(100+count*73)\n            SpanMotionButton(\"Increase\") { count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L137-L139"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\nclass _ExampleState extends State<Example> {\n  int count = 0;\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionNumber(value: count),\n      FilledButton(\n        onPressed: () => setState(() => count += 127),\n        child: const Text('Increase'),\n      ),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L102-L111"
+    }
+  },
+  "motion-otp-input": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var text by remember{mutableStateOf(\"\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionOtpInput(text,{text=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L133"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var text = \"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionOTPInput(text:$text)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L140-L141"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionOtpInput(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L503-L505"
+    }
+  },
+  "motion-prompt-input": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var text by remember{mutableStateOf(\"\")}\n    var items by remember{mutableStateOf(listOf(\"First\",\"Second\",\"Third\",\"Fourth\"))}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionPromptInput(text,{text=it},{items=items+it;text=\"\"});Text(items.lastOrNull().orEmpty())\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L134"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var text = \"\"\n    @State private var messages = [\"Hello! Let's build the native catalog.\",\"Great, we can start with the design.\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionPromptInput(text:$text) { value in messages.append(value);count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L142-L143"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionPromptInput(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L507-L509"
+    }
+  },
+  "motion-radio": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var selected by remember{mutableStateOf(\"expo\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionRadio(listOf(\"expo\",\"flutter\",\"compose\"),selected,{selected=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L135"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var choice = \"Design\"\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionRadio(options:items,value:$choice)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L144-L145"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionRadio(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L511-L513"
+    }
+  },
+  "motion-range-slider": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var amount by remember{mutableFloatStateOf(40f)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionRangeSlider(amount,{amount=it},step=5f);Text(\"${amount.toInt()}\")\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L136"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var number = 0.5\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionRangeSlider(value:$number,in:0...1)\n            Text(\"\\(Int(number*100)) percent\")\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L146-L148"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionRangeSlider(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L515-L517"
+    }
+  },
+  "motion-select": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\nprivate val demoOptions=listOf(MotionOption(\"expo\",\"Expo\"),MotionOption(\"flutter\",\"Flutter\"),MotionOption(\"compose\",\"Compose\"),MotionOption(\"legacy\",\"Legacy\",true))\n\n@Composable\nfun Example() {\n    var selected by remember{mutableStateOf(\"expo\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionSelect(demoOptions,selected,{selected=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L137"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var choice = \"Design\"\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionSelect(options:items,selection:$choice)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L149-L150"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSelect(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L519-L521"
+    }
+  },
+  "motion-slide-button": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionSlideButton(if(checked)MotionState.Success else MotionState.Idle,{checked=true});MotionButton(\"Reset\",{checked=false})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L138"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionSlideButton(\"Slide to confirm\") { count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L151-L152"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSlideButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L523-L525"
+    }
+  },
+  "motion-sortable-stack": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var items by remember{mutableStateOf(listOf(\"First\",\"Second\",\"Third\",\"Fourth\"))}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionSortableStack(items,{items=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L139"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionSortableStack(items:$items)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L153-L154"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSortableStack(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L527-L529"
+    }
+  },
+  "motion-sparkline": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionSparkline(listOf(1f,4f,3f,7f,6f,9f))\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L140"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionSparkline([3,6,4,9,7,12,10])\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L155-L156"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSparkline(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L531-L533"
+    }
+  },
+  "motion-star-rating": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var number by remember{mutableIntStateOf(0)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionStarRating(number,{number=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L141"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionStarRating(value:$count)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L157-L158"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionStarRating(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L535-L537"
+    }
+  },
+  "motion-streaming-response": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    var text by remember{mutableStateOf(\"\")}\n    val clipboard=LocalClipboardManager.current\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionStreamingResponse(\"A native Compose response with feedback.\",!checked,onCopy={clipboard.setText(AnnotatedString(\"A native Compose response\"))},onFeedback={text=it.orEmpty()});MotionButton(\"Finish\",{checked=true});Text(text)\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L142"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var text = \"\"\n    @State private var seed = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionStreamingResponse(\"This response streams text into the native SwiftUI view.\",streaming:!selected).id(seed)\n            SpanMotionButton(\"Replay\") { seed += 1;count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L159-L161"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionStreamingResponse(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L539-L541"
+    }
+  },
+  "motion-swipe-deck": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var items by remember{mutableStateOf(listOf(\"First\",\"Second\",\"Third\",\"Fourth\"))}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionSwipeDeck(items,{item,_->items=items-item});MotionButton(\"Reset\",{items=listOf(\"First\",\"Second\",\"Third\",\"Fourth\")})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L143"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionSwipeDeck(items:$items)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L162-L163"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSwipeDeck(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L543-L545"
+    }
+  },
+  "motion-swipeable-list": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var items by remember{mutableStateOf(listOf(\"First\",\"Second\",\"Third\",\"Fourth\"))}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionSwipeableList(items,{items=items-it});MotionButton(\"Reset\",{items=listOf(\"First\",\"Second\",\"Third\",\"Fourth\")})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L144"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionSwipeableList(items:$items)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L164-L165"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSwipeableList(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L547-L549"
+    }
+  },
+  "motion-switch": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionSwitch(checked,{checked=it},\"Notifications\")\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L145"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionSwitch(\"Notifications\",checked:$selected)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L166-L167"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSwitch(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L551-L553"
+    }
+  },
+  "motion-tabs": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var selected by remember{mutableStateOf(\"expo\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionTabs(listOf(\"expo\",\"flutter\",\"compose\"),selected,{selected=it}){Text(\"Panel: $it\")}\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L146"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    @State private var choice = \"Design\"\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionTabs(items,selected:$choice)\n            Text(choice)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L168-L170"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionTabs(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L555-L557"
+    }
+  },
+  "motion-text-animation": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    var text by remember{mutableStateOf(\"\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionTextReveal(\"Motion that feels alive\");MotionChromaticTextReveal(\"Motion is\",listOf(\"natural\",\"alive\"));MotionTextShimmer(\"Thinking\");MotionTextCascade(if(checked)\"Ready\"else\"Working\");MotionTextScramble(if(checked)\"SPAN\"else\"CODE\");MotionButton(\"Change text\",{checked=!checked})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L147"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var seed = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionTextAnimation(\"Motion should feel natural and alive.\").id(seed)\n            SpanMotionButton(\"Replay\") { seed += 1;count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L171-L173"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionTextAnimation(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L559-L561"
+    }
+  },
+  "motion-toast": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var status by remember{mutableStateOf(\"approval\")}\n    var items by remember{mutableStateOf(listOf(\"First\",\"Second\",\"Third\",\"Fourth\"))}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionButton(\"Show toast\",{items=items+(\"Saved \"+items.size)});MotionToast(items.map{MotionToastItem(it,it,status=\"success\")},{items=items-it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L148"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var show = false\n    @Environment(\\.accessibilityReduceMotion) private var reduced\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionToast(\"Changes saved\",shown:$show)\n            SpanMotionButton(\"Show toast\") { withAnimation(reduced ? nil : SpanMotion.layout) { show = true;count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L174-L176"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionToast(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L563-L565"
+    }
+  },
+  "motion-todo-list": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionTodoList(listOf(MotionTodo(\"Read\",\"completed\"),MotionTodo(\"Build\",if(checked)\"completed\"else\"in-progress\",70),MotionTodo(\"Verify\",\"pending\")));MotionButton(\"Complete build\",{checked=true})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L149"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var choices:Set<String> = [\"Design\"]\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionTodoList(tasks:items,completed:$choices)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L177-L178"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionTodoList(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L567-L569"
+    }
+  },
+  "motion-tool-approval": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var status by remember{mutableStateOf(\"approval\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionToolApproval(\"terminal.run\",\"Run tests?\",mapOf(\"Command\" to \"gradle test\"),status,{status=\"running\"},{status=\"denied\"},risk=\"normal\")\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L150"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionToolApproval(title:\"Run local checks?\",command:\"swift test\") { count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L179-L180"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionToolApproval(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L571-L573"
+    }
+  },
+  "motion-tool-result": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionToolResult(\"terminal.run\",\"Test result\",\"3 passed\\nNo errors\",if(checked)\"complete\"else\"running\",onRetry={checked=false});MotionButton(\"Complete\",{checked=true})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L151"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionToolResult(tool:\"terminal.run\",output:\"Build completed.\\n4 checks passed.\")\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L181-L182"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionToolResult(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L575-L577"
+    }
+  },
+  "motion-upvote-button": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionUpvoteButton(checked,{checked=it},412)\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L152"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionUpvoteButton(selected:$selected,count:412)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L183-L184"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionUpvoteButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L579-L581"
+    }
+  },
+  "motion-voice-orb": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var checked by remember{mutableStateOf(false)}\n    var amount by remember{mutableFloatStateOf(40f)}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            MotionVoiceOrb(amount/100,active=!checked,onClick={checked=!checked});MotionRangeSlider(amount,{amount=it})\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L153"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var number = 0.5\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionVoiceOrb(activity:number,active:!selected)\n            Slider(value:$number,in:0...1).accessibilityLabel(\"Voice activity\")\n            SpanMotionButton(selected ? \"Resume\" : \"Pause\") { selected.toggle();count += 1 }\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L185-L188"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionVoiceOrb(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L583-L585"
+    }
+  },
+  "motion-wheel-picker": {
+    "kotlin": {
+      "code": "import androidx.compose.foundation.*\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalClipboardManager\nimport androidx.compose.ui.text.AnnotatedString\nimport androidx.compose.ui.unit.dp\nimport dev.span.ui.motion.*\nimport kotlinx.coroutines.delay\n\n@Composable\nfun Example() {\n    var text by remember{mutableStateOf(\"\")}\n    var selected by remember{mutableStateOf(\"expo\")}\n    MotionTheme {\n        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            {MotionWheelPicker(listOf(\"expo\",\"flutter\",\"compose\",\"swift\"),selected,{selected=it});MotionDateWheelPicker(2026,12,26,{y,m,d->text=\"$y-$m-$d\"});Text(text)}\n        else->error(\"Unknown motion family: $id\")\n        }\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L154-L155"
+    },
+    "swift": {
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var choice = \"Design\"\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionWheelPicker(options:items,value:$choice)\n        }\n        .padding()\n    }\n}",
+      "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L189-L190"
+    },
+    "flutter": {
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionWheelPicker(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L587-L589"
+    }
   }
 }
