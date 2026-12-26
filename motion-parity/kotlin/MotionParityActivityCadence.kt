@@ -1,6 +1,11 @@
 package dev.span.catalog
 
 import android.os.Bundle
+import android.os.Build
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -27,13 +32,23 @@ import dev.span.ui.*
 
 /** Debug-only original matched fixture, using real Span widgets, not a replacement rendering. */
 class MotionParityActivity : ComponentActivity(){
+    private val witnessActive=mutableStateOf(false)
+    private val receiver=object:BroadcastReceiver(){override fun onReceive(context:Context?,intent:Intent?){
+        if(intent?.action=="dev.span.catalog.CADENCE"){
+            witnessActive.value=intent.getBooleanExtra("enabled",false)
+            Log.i("SpanCadence","active "+witnessActive.value)
+        }
+    }}
     override fun onCreate(savedInstanceState:Bundle?){
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window,false)
         WindowCompat.getInsetsController(window,window.decorView).isAppearanceLightStatusBars=true
         WindowCompat.getInsetsController(window,window.decorView).isAppearanceLightNavigationBars=true
-        setContent{SpanTheme(false){MotionParityFixture()}}
+        val filter=IntentFilter("dev.span.catalog.CADENCE")
+        if(Build.VERSION.SDK_INT>=33)registerReceiver(receiver,filter,Context.RECEIVER_EXPORTED)else registerReceiver(receiver,filter)
+        setContent{SpanTheme(false){MotionParityFixture(witnessActive.value)}}
     }
+    override fun onDestroy(){unregisterReceiver(receiver);super.onDestroy()}
 }
 
 @Composable private fun FixtureText(text:String,modifier:Modifier=Modifier,size:Int=16){
@@ -41,7 +56,7 @@ class MotionParityActivity : ComponentActivity(){
         letterSpacing=0.sp,platformStyle=PlatformTextStyle(includeFontPadding=true)))
 }
 
-@Composable private fun MotionParityFixture(){
+@Composable private fun MotionParityFixture(witnessActive:Boolean){
     var selected by remember{mutableStateOf(setOf<String>())}
     var checked by remember{mutableStateOf(false)}
     Box(Modifier.fillMaxSize().background(Color.White)){
@@ -66,14 +81,14 @@ class MotionParityActivity : ComponentActivity(){
             SpanCheckbox(checked,{checked=it},label="motion checkbox")
         }
         // A debug capture witness only, isolated from all component geometry and semantics.
-        Box(Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=8.dp,bottom=8.dp)) { CadenceWitness() }
+        Box(Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=8.dp,bottom=8.dp)) { CadenceWitness(witnessActive) }
     }
 }
 
-@Composable private fun CadenceWitness(){
+@Composable private fun CadenceWitness(active:Boolean){
     var phase by remember{mutableIntStateOf(0)}
-    LaunchedEffect(Unit){
-        while(true){withFrameNanos { phase=(phase+1) and 15 }}
+    LaunchedEffect(active){
+        if(active)while(true){withFrameNanos { phase=(phase+1) and 15 }}
     }
     Canvas(Modifier.size(8.dp).onGloballyPositioned { co->
         val pos=co.positionInWindow()

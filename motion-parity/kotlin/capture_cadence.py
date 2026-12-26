@@ -4,7 +4,9 @@ ROOT=pathlib.Path('kotlin-motion-cadence-evidence')
 ROOT.mkdir(parents=True,exist_ok=True)
 def adb(*args): return subprocess.check_output(['adb',*map(str,args)],text=True).strip()
 def bounds(label):
-    adb('shell','uiautomator','dump','/sdcard/span-motion.xml')
+    adb('shell','rm','-f','/sdcard/span-motion.xml')
+    dumped=adb('shell','uiautomator','dump','/sdcard/span-motion.xml')
+    if 'ERROR' in dumped:raise RuntimeError('UIAutomator dump: '+dumped)
     xml=adb('shell','cat','/sdcard/span-motion.xml')
     for node in ET.fromstring(xml).iter('node'):
         if label in (node.get('text'),node.get('content-desc')):
@@ -17,22 +19,30 @@ def marker_bounds():
     if not matches:raise RuntimeError('Actual cadence witness geometry not logged')
     x,y,w,h=map(int,matches[-1]);return [x,y,x+w,y+h]
 def snapshot(path):path.write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']))
+def toggle_marker(enabled):
+    result=adb('shell','am','broadcast','-a','dev.span.catalog.CADENCE','--ez','enabled','true' if enabled else 'false')
+    if 'Broadcast completed' not in result:raise RuntimeError('Cadence witness broadcast failed: '+result)
 def capture(name,label,gesture='tap'):
     b=bounds(label); x,y=command_point(b)
     marker=marker_bounds()
     before=ROOT/(name+'-before.png');after=ROOT/(name+'-after.png');snapshot(before)
     remote='/sdcard/'+name+'.mp4'; local=ROOT/(name+'.mp4')
     adb('shell','rm','-f',remote)
+    toggle_marker(True)
+    time.sleep(.25)
+    if 'active true' not in adb('logcat','-d','-s','SpanCadence:I','*:S'):raise RuntimeError('Actual witness did not activate')
     started=time.monotonic()
     rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','18000000','--time-limit','5',remote])
-    time.sleep(1.2)
-    dispatch=time.monotonic()-started
-    if gesture=='hold':
-        adb('shell','input','swipe',x,y,x,y,350)
-    else:
-        adb('shell','input','tap',x,y)
-    rec.wait(timeout=15)
-    if rec.returncode: raise RuntimeError("screenrecord failed")
+    try:
+        time.sleep(1.2)
+        dispatch=time.monotonic()-started
+        if gesture=='hold':adb('shell','input','swipe',x,y,x,y,350)
+        else:adb('shell','input','tap',x,y)
+        rec.wait(timeout=15)
+        if rec.returncode:raise RuntimeError("screenrecord failed")
+    finally:
+        if rec.poll() is None:rec.terminate();rec.wait(timeout=5)
+        toggle_marker(False)
     adb('pull',remote,local)
     snapshot(after)
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-show_frames','-of','json',local]))
@@ -54,15 +64,23 @@ def capture(name,label,gesture='tap'):
           'density':adb('shell','wm','density'),'sdk':adb('shell','getprop','ro.build.version.sdk')}
     (ROOT/(name+'.json')).write_text(json.dumps(meta,indent=2))
     return meta
+adb('shell','input','keyevent','KEYCODE_WAKEUP')
+adb('shell','wm','dismiss-keyguard')
+adb('shell','svc','power','stayon','true')
 adb('logcat','-c')
 adb('shell','cmd','uimode','night','no')
 adb('shell','am','force-stop','dev.span.catalog')
-adb('shell','am','start','-W','-n','dev.span.catalog/.MotionParityActivity')
+print(adb('shell','am','start','-W','-n','dev.span.catalog/.MotionParityActivity'),flush=True)
+time.sleep(1)
 for i in range(25):
     try:
         bounds('motion accordion'); break
     except (RuntimeError, ET.ParseError, subprocess.CalledProcessError): time.sleep(1)
-else: raise RuntimeError('Matched native Compose fixture did not launch')
+else:
+    snapshot(ROOT/'fixture-launch-failure.png')
+    (ROOT/'fixture-launch-logcat.txt').write_text(adb('logcat','-d','-t','200'))
+    (ROOT/'fixture-launch-resumed.txt').write_text(adb('shell','dumpsys','activity','activities'))
+    raise RuntimeError('Matched native Compose fixture did not launch; diagnostics preserved')
 # Open -> close and select -> deselect each on real native controls, stable
 # initial/final frames. 350ms same-position hold observes press transform too.
 for name,label,gesture in [
