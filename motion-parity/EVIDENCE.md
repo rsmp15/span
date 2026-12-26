@@ -724,3 +724,25 @@ Tabs Short↔Longer tab. Actual raw19/24/26/23/20/23/23/21 PTS.
 This is separate pinned MIT worklet source, not the HeroUI JS slider
 reference whose actual state endpoint remains unverified. Candidate exact
 6a21b5cd8 already green; eight same-family comparisons pending.
+
+Actual full-state MIT source/control matched report exact
+`c5aa21379b4a8c52fbba264c5210e0dcb9e37c86` run52022503012,
+artifact17940887405 SHA `7a7c5fe9546ff9b9b4bf8d8aa86e56af6a1a05c22bd695d01ed28b4a10d7aa8f`.
+All8 measured partial,8 hash-verified actual native before/after review
+sheets (static, no movie PTS),14 actual paired movie ROI review sheets.
+Source/candidate raw counts19/13,24/20,26/16,23/20,20/20,23/21,23/18,21/19.
+Radio selected actual dot7.61×7.64 vs7.99×8.03dp, visible ring extent
+19.39×19.49 vs19.39×20.26. Switch actual colored track47.79×28.19 vs
+47.41×28.19dp, centerY183.06 vs193.65 due 48dp native touch row vs source
+28dp. Preserve touch usability; visible extent distinguished. Actual real
+400ms stepped RangeSlider both directions have identical175.62dp input
+travel and actual25↔75 endpoints. Measured actual thumb x293.564 vs293.383
+and117.844 vs117.664 (−0.18dp), height24 vs23.77dp; y+4.64dp due 48dp
+vs40 row. Nine/eight unique frame pairs, no reliable refresh curve or
+native input-clock alignment. Tabs visible pill96.11×31.79 vs95.73×32.17dp,
+return62.93 vs62.55dp width. No empirical timing retune.
+
+Cumulative **107 fully-green matched case attempts** (96 measured partial,
+11 no reliable sustained response),6 explicit profile-mismatched endpoint
+cases,28 failed-run diagnostics (13 partial,15 no reliable response).
+Counts repeat exact revisions/cases. **Zero certified frame parity.**
