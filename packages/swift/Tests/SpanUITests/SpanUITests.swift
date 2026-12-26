@@ -83,4 +83,21 @@ final class SpanUITests: XCTestCase {
         XCTAssertEqual(SpanNativeMotion.accordionDamping, 140)
         XCTAssertEqual(SpanNativeMotion.accordionFadeDuration, 0.2)
     }
+
+    func testBeUISourceGestureGeometryAndThresholds(){
+        XCTAssertEqual(SpanDeckPhysics.release(x:111,velocity:0,threshold:110),.right)
+        XCTAssertEqual(SpanDeckPhysics.release(x:-111,velocity:0,threshold:110),.left)
+        XCTAssertEqual(SpanDeckPhysics.release(x:31,velocity:601,threshold:110),.right)
+        XCTAssertNil(SpanDeckPhysics.release(x:29,velocity:1000,threshold:110))
+        XCTAssertLessThan(abs(SpanDeckPhysics.rubber(1000)),90)
+        XCTAssertEqual(SpanDeckPhysics.tilt(100,grabTop:true),7,accuracy:0.000001)
+        XCTAssertEqual(SpanDeckPhysics.tilt(100,grabTop:false),-7,accuracy:0.000001)
+        XCTAssertEqual(SpanSwipeListPhysics.threshold(actionExtent:144,rowWidth:362),208)
+        XCTAssertEqual(SpanSwipeListPhysics.release(offset:30,velocity:0,open:nil,leftWidth:72,rightWidth:144),.left)
+        XCTAssertEqual(SpanSwipeListPhysics.release(offset:-58,velocity:0,open:nil,leftWidth:72,rightWidth:144),.right)
+        XCTAssertNil(SpanSwipeListPhysics.release(offset:-30,velocity:100,open:.right,leftWidth:72,rightWidth:144))
+        let order=["a","b","c"], heights:[String:CGFloat]=["a":50,"b":70,"c":40]
+        XCTAssertEqual(SpanSortablePhysics.top(of:"c",in:order,heights:heights,gap:8),136)
+        XCTAssertEqual(SpanSortablePhysics.target(top:115,excluding:"a",order:order,heights:heights,gap:8),2)
+    }
 }

@@ -1,19 +1,55 @@
 // MIT (c) 2026 beUI and Saurabh; native SwiftUI adaptations.
 import SwiftUI
+public enum SpanMotionCardVariant { case outlined, muted }
+public enum SpanMotionCardSize { case standard, compact }
+
+private struct SpanMotionCardPressStyle:ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    let disableAnimation:Bool
+    func makeBody(configuration:Configuration)->some View{
+        let motion = !reduced && !disableAnimation
+        return configuration.label
+            .scaleEffect(motion && configuration.isPressed ? 0.985:1)
+            .opacity(!motion && configuration.isPressed ? 0.85:1)
+            .animation(motion ? SpanMotion.press:nil,value:configuration.isPressed)
+    }
+}
+
+/// MIT beUI Card behavior: source 16pt surface radius, 2pt selection ring
+/// faded independently in 200ms, 0.985 physical press spring, original native content.
 public struct SpanMotionCard<Content:View>: View {
     let title:String, content:Content
     @Binding var selected:Bool
     @Environment(\.accessibilityReduceMotion) private var reduced
-    public init(_ title:String,selected:Binding<Bool>,@ViewBuilder content:()->Content) { self.title = title; _selected = selected; self.content = content() }
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.isEnabled) private var enabled
+    let variant:SpanMotionCardVariant
+    let size:SpanMotionCardSize
+    let disableAnimation:Bool
+    public init(_ title:String,selected:Binding<Bool>,variant:SpanMotionCardVariant = .outlined,
+                size:SpanMotionCardSize = .standard,disableAnimation:Bool=false,@ViewBuilder content:()->Content) {
+        self.title=title;self._selected=selected;self.variant=variant;self.size=size
+        self.disableAnimation=disableAnimation;self.content=content()
+    }
     public var body:some View {
-        Button { withAnimation(reduced ? nil : SpanMotion.press) { selected.toggle() } } label:{
-            VStack(alignment:.leading,spacing:10) {
-                HStack { Text(title).font(.headline); Spacer(); if selected { Image(systemName:"checkmark.circle.fill").foregroundStyle(Color.accentColor) } }
+        let p=SpanPalette(dark:scheme == .dark)
+        let pad:CGFloat=size == .standard ? 24:16
+        return Button {
+            selected.toggle()
+        } label:{
+            VStack(alignment:.leading,spacing:pad) {
+                Text(title).font(.system(size:15,weight:.semibold)).foregroundStyle(p.foreground)
                 content
-            }.multilineTextAlignment(.leading).padding(18).frame(maxWidth:.infinity,alignment:.leading)
-                .background(selected ? Color.accentColor.opacity(0.10) : Color.secondary.opacity(0.07),in:RoundedRectangle(cornerRadius:20))
-                .overlay(RoundedRectangle(cornerRadius:20).stroke(selected ? Color.accentColor : .secondary.opacity(0.2))).contentShape(Rectangle())
-        }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
+            }.multilineTextAlignment(.leading).padding(pad).frame(maxWidth:.infinity,alignment:.leading)
+                .background(variant == .outlined ? p.background : p.surface,in:RoundedRectangle(cornerRadius:16,style:.continuous))
+                .overlay(RoundedRectangle(cornerRadius:16,style:.continuous)
+                    .strokeBorder(variant == .outlined ? p.border:.clear,lineWidth:1))
+                .overlay {RoundedRectangle(cornerRadius:17,style:.continuous).stroke(Color.accentColor,lineWidth:2)
+                    .padding(-1).opacity(selected ? 1:0)
+                    .animation(reduced || disableAnimation ? nil:.easeInOut(duration:0.2),value:selected).allowsHitTesting(false)}
+                .contentShape(Rectangle())
+        }.buttonStyle(SpanMotionCardPressStyle(disableAnimation:disableAnimation))
+         .opacity(enabled ? 1:0.5).accessibilityLabel(title).accessibilityAddTraits(selected ? .isSelected:[])
     }
 }
 public struct SpanMotionAvatarGroup: View {
@@ -139,68 +175,403 @@ public struct SpanMotionImageViewer<Content:View>: View {
             }
     }
 }
+private struct SpanMotionRowHeights:PreferenceKey {
+    static var defaultValue:[String:CGFloat]=[:]
+    static func reduce(value:inout [String:CGFloat],nextValue:()->[String:CGFloat]){
+        value.merge(nextValue(),uniquingKeysWith:{_,new in new})
+    }
+}
+
+/// MIT beUI SortableList behavior: measured row heights, live midpoint
+/// permutation/reflow, handle drag and long-press body drag, undo and
+/// native accessibility reorder actions.
 public struct SpanMotionSortableStack: View {
     @Binding var items:[String]
-    @State private var previous:[String] = []
+    @State private var previous:[String]=[]
+    @State private var preview:[String]=[]
+    @State private var before:[String]=[]
+    @State private var heights:[String:CGFloat]=[:]
     @State private var moving:String?
-    @State private var offset:CGFloat = 0
+    @State private var dragStart:CGFloat=0
+    @State private var dragTop:CGFloat=0
     @Environment(\.accessibilityReduceMotion) private var reduced
-    public init(items:Binding<[String]>) { _items = items }
+    @Environment(\.colorScheme) private var scheme
+    let gap:CGFloat
+    let disableAnimation:Bool
+    let onPositionChange:((String,Int)->Void)?
+    let renderRow:((String)->AnyView)?
+    public init(items:Binding<[String]>,gap:CGFloat=8,disableAnimation:Bool=false,
+                onPositionChange:((String,Int)->Void)?=nil,renderRow:((String)->AnyView)?=nil){
+        self._items=items;self.gap=max(0,gap);self.disableAnimation=disableAnimation;self.onPositionChange=onPositionChange
+        self.renderRow=renderRow
+    }
+    private var motion:Bool{!reduced && !disableAnimation}
+    private var order:[String]{moving == nil ? items:preview}
+    private var total:CGFloat {order.reduce(0){$0+(heights[$1] ?? 52)}+gap*CGFloat(max(0,order.count-1))}
+    private func top(_ id:String)->CGFloat{SpanSortablePhysics.top(of:id,in:order,heights:heights,gap:gap)}
+    private func update(id:String,translation:CGFloat){
+        if moving == nil {
+            guard items.contains(id) else{return}
+            before=items;preview=items;dragStart=SpanSortablePhysics.top(of:id,in:items,heights:heights,gap:gap)
+            moving=id
+        }
+        guard moving==id else{return}
+        dragTop=min(total-(heights[id] ?? 52)+SpanSortablePhysics.overdrag,max(-SpanSortablePhysics.overdrag,dragStart+translation))
+        let final=SpanSortablePhysics.target(top:dragTop,excluding:id,order:preview,heights:heights,gap:gap)
+        if preview.firstIndex(of:id) != final {
+            var next=preview.filter{$0 != id};next.insert(id,at:min(final,next.count))
+            if motion {withAnimation(SpanSortablePhysics.reflow){preview=next}}else{preview=next}
+            onPositionChange?(id,final)
+        }
+    }
+    private func finish(_ id:String){
+        guard moving==id else{return}
+        let final=preview
+        if final != before && Set(final)==Set(items){previous=before}
+        let change={
+            if Set(final)==Set(items){items=final}
+            moving=nil;preview=[];dragTop=0
+        }
+        if motion{withAnimation(SpanSortablePhysics.reflow,change)}else{change()}
+    }
+    private func move(_ id:String,amount:Int){
+        guard let i=items.firstIndex(of:id) else{return}
+        let to=min(items.count-1,max(0,i+amount));guard to != i else{return}
+        previous=items
+        let change={items.remove(at:i);items.insert(id,at:to)}
+        if motion{withAnimation(SpanSortablePhysics.reflow,change)}else{change()}
+        onPositionChange?(id,to)
+    }
     public var body:some View {
-        VStack(spacing:6) {
-            ForEach(items,id:\.self) { item in
-                HStack { Image(systemName:"line.3.horizontal");Text(item);Spacer() }
-                    .padding(12).frame(height:48).background(.thinMaterial,in:RoundedRectangle(cornerRadius:10)).contentShape(Rectangle()).offset(y:moving == item ? offset : 0).zIndex(moving == item ? 1 : 0)
-                    .gesture(DragGesture().onChanged { g in moving = item;offset = g.translation.height }.onEnded { g in
-                        if let index = items.firstIndex(of:item), !items.isEmpty {
-                            previous = items; let end = min(items.count-1,max(0,index+Int((g.translation.height/54).rounded())))
-                            withAnimation(reduced ? nil : SpanMotion.layout) { items.remove(at:index);items.insert(item,at:end);moving = nil;offset = 0 }
-                        }
-                    })
+        let p=SpanPalette(dark:scheme == .dark)
+        return VStack(alignment:.leading,spacing:12){
+            ZStack(alignment:.topLeading){
+                ForEach(items,id:\.self){ item in
+                    HStack(spacing:6){
+                        Image(systemName:"line.3.horizontal").font(.system(size:18))
+                            .foregroundStyle(p.muted).frame(width:44,height:44).contentShape(Rectangle())
+                            .gesture(DragGesture(minimumDistance:4,coordinateSpace:.global).onChanged{update(id:item,translation:$0.translation.height)}.onEnded{_ in finish(item)})
+                            .accessibilityLabel("Drag handle "+item)
+                        Group {
+                            if let renderRow {renderRow(item)}
+                            else {Text(item).font(.system(size:16,weight:.medium)).foregroundStyle(p.foreground)}
+                        }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,8).contentShape(Rectangle())
+                            .gesture(LongPressGesture(minimumDuration:0.22).sequenced(before:DragGesture(minimumDistance:0,coordinateSpace:.global))
+                                .onChanged{ value in
+                                    if case .second(true,let drag?)=value {update(id:item,translation:drag.translation.height)}
+                                }.onEnded{_ in finish(item)})
+                    }.padding(.trailing,12).padding(.leading,4).padding(.vertical,4)
+                     .frame(maxWidth:.infinity,alignment:.leading)
+                     .background(p.surface,in:RoundedRectangle(cornerRadius:16,style:.continuous))
+                     .overlay(RoundedRectangle(cornerRadius:16,style:.continuous).stroke(moving==item ? p.accent:p.border,lineWidth:moving==item ? 2:1))
+                     .background(GeometryReader{geo in Color.clear.preference(key:SpanMotionRowHeights.self,value:[item:geo.size.height])})
+                     .scaleEffect(moving==item && motion ? 1.03:1)
+                     .offset(y:moving==item ? dragTop:top(item)).zIndex(moving==item ? 10:0)
+                     .accessibilityElement(children:.contain)
+                     .accessibilityAction(named:Text("Move up")){move(item,amount:-1)}
+                     .accessibilityAction(named:Text("Move down")){move(item,amount:1)}
+                     .accessibilityAction(named:Text("Move to top")){move(item,amount:-items.count)}
+                     .accessibilityAction(named:Text("Move to bottom")){move(item,amount:items.count)}
+                }
+            }.frame(height:total,alignment:.topLeading).onPreferenceChange(SpanMotionRowHeights.self){heights=$0}
+            if !previous.isEmpty{
+                SpanMotionButton("Undo",variant:.ghost){
+                    let old=previous
+                    let change={if Set(old)==Set(items){items=old};previous=[]}
+                    if motion{withAnimation(SpanSortablePhysics.reflow,change)}else{change()}
+                }
             }
-            if !previous.isEmpty { SpanMotionButton("Undo",variant:.ghost) { withAnimation(reduced ? nil : SpanMotion.layout) { items = previous; previous = [] } } }
         }
     }
 }
+
+private struct SpanDeckFlight:Identifiable {
+    let id=UUID()
+    let item:String
+    let direction:SpanMotionSwipeDirection
+    var offset:CGSize
+    var tilt:Double
+    var opacity:Double
+}
+
+/// MIT source-backed swipe deck with two-dimensional rubber-band drag,
+/// directional threshold/flick decisions, tilt, progress-based stack lean,
+/// release flight/fade and explicit direction-aware undo. This preserves the
+/// existing remaining-items binding; optional callbacks expose decisions.
 public struct SpanMotionSwipeDeck: View {
     @Binding var items:[String]
-    @State private var removed:[String] = []
-    @State private var drag:CGFloat = 0
+    @State private var decisions:[SpanMotionSwipeDecision]=[]
+    @State private var drag:CGSize = .zero
+    @State private var velocity=SpanGestureVelocity()
+    @State private var gestureActive=false
+    @State private var grabbedTop=true
+    @State private var armed:SpanMotionSwipeDirection?
+    @State private var flights:[SpanDeckFlight]=[]
+    @State private var width:CGFloat=300
+    @State private var restore:CGSize = .zero
     @Environment(\.accessibilityReduceMotion) private var reduced
-    public init(items:Binding<[String]>) { _items = items }
-    public var body:some View {
-        VStack {
-            ZStack {
-                ForEach(Array(items.prefix(3).enumerated()).reversed(),id:\.element) { entry in
-                    RoundedRectangle(cornerRadius:20).fill(Color.accentColor.opacity(0.12+Double(2-entry.offset)*0.12))
-                        .overlay(Text(entry.element).font(.title2.weight(.semibold))).frame(height:160).offset(y:CGFloat(entry.offset*8)).scaleEffect(1-CGFloat(entry.offset)*0.05)
-                        .offset(x:entry.offset == 0 ? drag : 0).rotationEffect(.degrees(entry.offset == 0 ? Double(drag/12) : 0))
-                        .gesture(DragGesture().onChanged { drag = $0.translation.width }.onEnded { g in
-                            withAnimation(reduced ? nil : SpanMotion.layout) { if abs(g.translation.width)>70 && !items.isEmpty { removed.append(items.removeFirst()) }; drag = 0 }
-                        })
-                }
-                if items.isEmpty { Text("All cards reviewed") }
-            }.frame(height:180)
-            HStack { SpanMotionButton("Pass",variant:.outline) { swipe() };SpanMotionButton("Like") { swipe() };SpanMotionButton("Undo",variant:.ghost) { if let item = removed.popLast() { withAnimation(reduced ? nil : SpanMotion.layout) { items.insert(item,at:0) } } } }
+    let threshold:CGFloat
+    let visible:Int
+    let aspectRatio:CGFloat
+    let disableAnimation:Bool
+    let controls:Bool
+    let renderCard:((String)->AnyView)?
+    let onSwipe:((String,SpanMotionSwipeDirection)->Void)?
+    let onUndo:((String,SpanMotionSwipeDirection)->Void)?
+    let onThresholdChange:((SpanMotionSwipeDirection?)->Void)?
+    public init(items:Binding<[String]>,threshold:CGFloat=110,visible:Int=3,aspectRatio:CGFloat=3.0/4,
+                disableAnimation:Bool=false,controls:Bool=true,renderCard:((String)->AnyView)?=nil,onSwipe:((String,SpanMotionSwipeDirection)->Void)?=nil,
+                onUndo:((String,SpanMotionSwipeDirection)->Void)?=nil,
+                onThresholdChange:((SpanMotionSwipeDirection?)->Void)?=nil){
+        self._items=items;self.threshold=max(1,threshold);self.visible=max(1,visible)
+        self.aspectRatio=max(0.25,aspectRatio);self.disableAnimation=disableAnimation
+        self.controls=controls;self.renderCard=renderCard
+        self.onSwipe=onSwipe;self.onUndo=onUndo;self.onThresholdChange=onThresholdChange
+    }
+    private var motion:Bool{!reduced && !disableAnimation}
+    private var progress:CGFloat {min(1,abs(drag.width)/threshold)}
+    @ViewBuilder private func card(_ item:String,depth:Int)->some View {
+        if let renderCard {renderCard(item).frame(maxWidth:.infinity,maxHeight:.infinity).clipShape(RoundedRectangle(cornerRadius:16,style:.continuous))}
+        else {
+            RoundedRectangle(cornerRadius:16,style:.continuous)
+                .fill(LinearGradient(colors:[Color.accentColor.opacity(0.22+Double(min(depth,2))*0.05),Color.accentColor.opacity(0.45)],
+                    startPoint:.topLeading,endPoint:.bottomTrailing))
+                .overlay(Text(item).font(.title.weight(.semibold)))
+                .overlay(RoundedRectangle(cornerRadius:16).stroke(.primary.opacity(0.1),lineWidth:1))
         }
     }
-    private func swipe() { if !items.isEmpty { withAnimation(reduced ? nil : SpanMotion.layout) { removed.append(items.removeFirst()) } } }
+    private func update(_ change:DragGesture.Value,midY:CGFloat){
+        if !gestureActive{gestureActive=true;grabbedTop=change.startLocation.y<midY;velocity.reset()}
+        velocity.observe(change)
+        drag=CGSize(width:change.translation.width,height:motion ? SpanDeckPhysics.rubber(change.translation.height):0)
+        let next:SpanMotionSwipeDirection?=drag.width>threshold ? .right:drag.width < -threshold ? .left:nil
+        if next != armed {armed=next;onThresholdChange?(next)}
+    }
+    private func finish(_ change:DragGesture.Value) {
+        let speed=velocity.value
+        let direction=SpanDeckPhysics.release(x:change.translation.width,velocity:speed.width,threshold:threshold)
+        gestureActive=false;velocity.reset()
+        if armed != nil{armed=nil;onThresholdChange?(nil)}
+        if let direction {swipe(direction,release:speed)}
+        else if motion {withAnimation(SpanDeckPhysics.springBack){drag = .zero}}
+        else {drag = .zero}
+    }
+    private func swipe(_ direction:SpanMotionSwipeDirection,release:CGSize = .zero){
+        guard let item=items.first else{return}
+        let sign:CGFloat=direction == .right ? 1:-1
+        if motion {
+            let flight=SpanDeckFlight(item:item,direction:direction,offset:drag,tilt:SpanDeckPhysics.tilt(drag.width,grabTop:grabbedTop),opacity:1)
+            flights.append(flight)
+            withAnimation(SpanMotion.layout){items.removeFirst();drag = .zero}
+            decisions.append(.init(item:item,direction:direction))
+            Task { @MainActor in
+                await Task.yield()
+                let target=sign*max(1,width)*2
+                let distance=target-flight.offset.width
+                let normalized=distance == 0 ? 0:release.width/distance
+                withAnimation(.interpolatingSpring(mass:0.6,stiffness:180,damping:30,initialVelocity:Double(normalized))){
+                    if let i=flights.firstIndex(where:{$0.id==flight.id}){
+                        flights[i].offset=CGSize(width:target,height:flight.offset.height+(release.height == 0 ? -width*0.25:release.height*0.12))
+                        flights[i].tilt=SpanDeckPhysics.tilt(target,grabTop:grabbedTop)
+                    }
+                }
+                try? await Task.sleep(nanoseconds:140_000_000)
+                withAnimation(.timingCurve(0.16,1,0.3,1,duration:0.16)){
+                    if let i=flights.firstIndex(where:{$0.id==flight.id}){flights[i].opacity=0}
+                }
+                try? await Task.sleep(nanoseconds:180_000_000)
+                flights.removeAll{$0.id==flight.id}
+            }
+        } else {items.removeFirst();decisions.append(.init(item:item,direction:direction));drag = .zero}
+        onSwipe?(item,direction)
+    }
+    private func undo(){
+        guard let decision=decisions.popLast() else{return}
+        flights.removeAll{$0.item==decision.item}
+        let sign:CGFloat=decision.direction == .right ? 1:-1
+        restore=motion ? CGSize(width:sign*width*1.4,height:0):.zero
+        items.insert(decision.item,at:0)
+        if motion {
+            Task { @MainActor in
+                await Task.yield()
+                withAnimation(SpanDeckPhysics.springBack){restore = .zero}
+            }
+        }
+        onUndo?(decision.item,decision.direction)
+    }
+    private func badge(_ direction:SpanMotionSwipeDirection)->some View {
+        let sign:CGFloat=direction == .right ? 1:-1
+        let amount=gestureActive ? min(1,max(0,(drag.width*sign-threshold*0.25)/(threshold*0.75))):0
+        return Text(direction == .right ? "LIKE":"PASS").font(.system(size:20,weight:.bold,design:.rounded))
+            .foregroundStyle(direction == .right ? .green:.red).padding(8)
+            .overlay(RoundedRectangle(cornerRadius:8).stroke(direction == .right ? Color.green:.red,lineWidth:2))
+            .rotationEffect(.degrees(direction == .right ? -12:12)).opacity(amount)
+    }
+    public var body:some View {
+        VStack(spacing:12){
+            GeometryReader{geo in
+                ZStack{
+                    if items.isEmpty{Text("All cards reviewed").font(.subheadline).foregroundStyle(.secondary)}
+                    ForEach(Array(items.prefix(visible).enumerated()).reversed(),id:\.element){entry in
+                        let slot=max(0,CGFloat(entry.offset)-(entry.offset>0 ? progress:0))
+                        let top=entry.offset==0
+                        card(entry.element,depth:entry.offset)
+                            .overlay(alignment:.topLeading){if top && motion{badge(.right).padding(22)}}
+                            .overlay(alignment:.topTrailing){if top && motion{badge(.left).padding(22)}}
+                            .scaleEffect(1-slot*SpanDeckPhysics.depthScale)
+                            .offset(y:slot*SpanDeckPhysics.depthOffset)
+                            .offset(x:top ? drag.width+restore.width:0,y:top ? drag.height+restore.height:0)
+                            .rotationEffect(.degrees(top && motion ? SpanDeckPhysics.tilt(drag.width,grabTop:grabbedTop):0))
+                            .gesture(DragGesture(minimumDistance:5,coordinateSpace:.global).onChanged{if top{update($0,midY:geo.frame(in:.global).midY)}}.onEnded{if top{finish($0)}})
+                            .allowsHitTesting(top)
+                            .accessibilityHidden(!top)
+                            .accessibilityElement(children:.ignore)
+                            .accessibilityLabel(entry.element)
+                            .accessibilityAction(named:Text("Pass")){swipe(.left)}
+                            .accessibilityAction(named:Text("Like")){swipe(.right)}
+                            .accessibilityAction(named:Text("Undo")){undo()}
+                    }
+                    ForEach(flights){flight in
+                        card(flight.item,depth:0).offset(flight.offset).rotationEffect(.degrees(flight.tilt)).opacity(flight.opacity)
+                            .allowsHitTesting(false).accessibilityHidden(true)
+                    }
+                }.onAppear{width=geo.size.width}.onChange(of:geo.size.width){width=$0}
+            }.aspectRatio(aspectRatio,contentMode:.fit).padding(.bottom,CGFloat(visible-1)*SpanDeckPhysics.depthOffset)
+            if controls { HStack(spacing:16){
+                Button{swipe(.left)}label:{Image(systemName:"xmark").font(.system(size:22,weight:.semibold)).foregroundStyle(.red).frame(width:56,height:56).background(Color.red.opacity(0.12),in:Circle())}
+                    .buttonStyle(.plain).disabled(items.isEmpty).accessibilityLabel("Pass")
+                Button{undo()}label:{Image(systemName:"arrow.uturn.backward").font(.system(size:17,weight:.medium)).foregroundStyle(.secondary).frame(width:44,height:44).background(Color.secondary.opacity(0.12),in:Circle())}
+                    .buttonStyle(.plain).disabled(decisions.isEmpty).accessibilityLabel("Undo")
+                Button{swipe(.right)}label:{Image(systemName:"heart.fill").font(.system(size:22,weight:.semibold)).foregroundStyle(.green).frame(width:56,height:56).background(Color.green.opacity(0.12),in:Circle())}
+                    .buttonStyle(.plain).disabled(items.isEmpty).accessibilityLabel("Like")
+            } }
+        }
+    }
 }
+
+/// MIT beUI swipeable-list behavior: real two-sided native SwiftUI swipe
+/// panels, source thresholds/settle spring, full-swipe outer action, and a
+/// single open row. Unlike system-list swipe actions, this exposes the
+/// source rubber-band and arming behavior to caller configuration.
 public struct SpanMotionSwipeableList: View {
     @Binding var items:[String]
-    @State private var opened:String? = nil
-    @State private var offset:CGFloat = 0
+    @State private var opened:String?
+    @State private var openSide:SpanMotionSwipeListSide?
+    @State private var dragging:String?
+    @State private var offset:CGFloat=0
+    @State private var startOffset:CGFloat=0
+    @State private var velocity=SpanGestureVelocity()
+    @State private var armed=false
+    @State private var width:CGFloat=300
     @Environment(\.accessibilityReduceMotion) private var reduced
-    public init(items:Binding<[String]>) { _items = items }
-    public var body:some View {
-        VStack(spacing:6) { ForEach(items,id:\.self) { item in
-            ZStack(alignment:.trailing) {
-                Button { withAnimation(reduced ? nil : SpanMotion.layout) { items.removeAll { $0 == item };opened = nil } } label:{Image(systemName:"trash").foregroundStyle(.white).frame(width:80,height:50).background(.red,in:RoundedRectangle(cornerRadius:10))}.buttonStyle(.plain).accessibilityLabel("Delete "+item)
-                HStack { Text(item);Spacer();Image(systemName:"chevron.left") }.padding(12).frame(height:50).background(.regularMaterial,in:RoundedRectangle(cornerRadius:10))
-                    .offset(x:opened == item ? offset : 0).gesture(DragGesture().onChanged { g in opened = item;offset = min(0,max(-160,g.translation.width)) }.onEnded { g in
-                        withAnimation(reduced ? nil : SpanMotion.layout) { if g.translation.width < -130 { items.removeAll { $0 == item };opened = nil } else { offset = g.translation.width < -35 ? -80 : 0 } }
-                    })
-            }.clipped()
-        } }
+    @Environment(\.colorScheme) private var scheme
+    let leftActions:[SpanMotionListAction]
+    let rightActions:[SpanMotionListAction]
+    let actionWidth:CGFloat
+    let fullSwipe:Bool
+    let closeOnAction:Bool
+    let disableAnimation:Bool
+    let onAction:((String,SpanMotionListAction,SpanMotionSwipeListSide,Bool)->Void)?
+    let onThresholdChange:((String,SpanMotionSwipeListSide,Bool)->Void)?
+    public init(items:Binding<[String]>,leftActions:[SpanMotionListAction]=[.favorite],
+                rightActions:[SpanMotionListAction]=[.delete],actionWidth:CGFloat=72,fullSwipe:Bool=true,
+                closeOnAction:Bool=true,disableAnimation:Bool=false,
+                onAction:((String,SpanMotionListAction,SpanMotionSwipeListSide,Bool)->Void)?=nil,
+                onThresholdChange:((String,SpanMotionSwipeListSide,Bool)->Void)?=nil){
+        self._items=items;self.leftActions=leftActions;self.rightActions=rightActions
+        self.actionWidth=max(44,actionWidth);self.fullSwipe=fullSwipe;self.closeOnAction=closeOnAction
+        self.disableAnimation=disableAnimation;self.onAction=onAction;self.onThresholdChange=onThresholdChange
+    }
+    private var motion:Bool{!reduced && !disableAnimation}
+    private var leftWidth:CGFloat{CGFloat(leftActions.count)*actionWidth}
+    private var rightWidth:CGFloat{CGFloat(rightActions.count)*actionWidth}
+    private func animated(_ animation:Animation,_ changes:()->Void){
+        if motion{withAnimation(animation,changes)}else{changes()}
+    }
+    private func update(_ item:String,event:DragGesture.Value){
+        if dragging == nil {
+            guard abs(event.translation.width)>abs(event.translation.height) else{return}
+            if opened != item {opened=item;openSide=nil;offset=0}
+            dragging=item;startOffset=offset;velocity.reset();armed=false
+        }
+        guard dragging==item else{return}
+        velocity.observe(event)
+        let raw=startOffset+event.translation.width
+        let maxLeft=leftWidth>0 ? (fullSwipe ? width:leftWidth):0
+        let maxRight=rightWidth>0 ? (fullSwipe ? width:rightWidth):0
+        offset=raw>maxLeft ? maxLeft+SpanSwipeListPhysics.rubber(raw-maxLeft,dimension:width)
+            : raw < -maxRight ? -maxRight+SpanSwipeListPhysics.rubber(raw+maxRight,dimension:width):raw
+        let extent=offset>0 ? leftWidth:rightWidth
+        let next=fullSwipe && extent>0 && abs(offset)>SpanSwipeListPhysics.threshold(actionExtent:extent,rowWidth:width)
+        if next != armed {animated(SpanSwipeListPhysics.arm){armed=next};onThresholdChange?(item,offset>0 ? .left:.right,next)}
+    }
+    private func finish(_ item:String){
+        guard dragging==item else{return}
+        dragging=nil;let speed=velocity.value.width;velocity.reset()
+        if armed {
+            let side:SpanMotionSwipeListSide=offset>0 ? .left:.right
+            let action=side == .left ? leftActions.first:rightActions.last
+            if let action{run(item,action:action,side:side,full:true);return}
+        }
+        let side=SpanSwipeListPhysics.release(offset:offset,velocity:speed,open:openSide,leftWidth:leftWidth,rightWidth:rightWidth)
+        animated(SpanSwipeListPhysics.settle){
+            openSide=side;offset=side == .left ? leftWidth:side == .right ? -rightWidth:0
+            armed=false;if side==nil{opened=nil}
+        }
+    }
+    private func run(_ item:String,action:SpanMotionListAction,side:SpanMotionSwipeListSide,full:Bool){
+        onAction?(item,action,side,full)
+        if full {
+            animated(SpanSwipeListPhysics.commit){offset=side == .left ? width:-width}
+            Task{ @MainActor in
+                try? await Task.sleep(nanoseconds:motion ? 220_000_000:0)
+                if action.removesItem{animated(SpanSwipeListPhysics.commit){items.removeAll{$0==item}}}
+                else{try? await Task.sleep(nanoseconds:320_000_000)}
+                if opened==item{animated(SpanSwipeListPhysics.settle){opened=nil;openSide=nil;offset=0;armed=false}}
+            }
+        } else {
+            animated(SpanSwipeListPhysics.settle){
+                if action.removesItem{items.removeAll{$0==item}}
+                if closeOnAction || action.removesItem{opened=nil;openSide=nil;offset=0;armed=false}
+            }
+        }
+    }
+    private func panel(_ item:String,side:SpanMotionSwipeListSide,actions:[SpanMotionListAction])->some View{
+        HStack(spacing:0){
+            ForEach(actions){action in
+                let outer=side == .left ? action.id==actions.first?.id:action.id==actions.last?.id
+                let isArmed=opened==item && armed && (side == .left ? offset>0:offset<0)
+                Button{run(item,action:action,side:side,full:false)}label:{
+                    VStack(spacing:4){Image(systemName:action.icon).font(.system(size:20));Text(action.label).font(.caption2)}
+                        .foregroundStyle(.white).frame(width:isArmed && outer ? max(actionWidth,abs(offset)):actionWidth,height:60)
+                        .background(action.tint)
+                }.buttonStyle(.plain).accessibilityLabel(action.label+" "+item)
+            }
+        }.clipShape(RoundedRectangle(cornerRadius:16,style:.continuous))
+         .accessibilityHidden(opened != item || (side == .left ? offset<=0:offset>=0))
+    }
+    public var body:some View{
+        let p=SpanPalette(dark:scheme == .dark)
+        return VStack(spacing:8){
+            ForEach(items,id:\.self){item in
+                GeometryReader { geo in
+                ZStack{
+                    HStack{panel(item,side:.left,actions:leftActions);Spacer(minLength:0)}
+                    HStack{Spacer(minLength:0);panel(item,side:.right,actions:rightActions)}
+                    HStack{
+                        Text(item).font(.system(size:16,weight:.medium));Spacer();Image(systemName:"chevron.left.chevron.right").font(.caption).foregroundStyle(p.muted)
+                    }.foregroundStyle(p.foreground).padding(12).frame(height:60)
+                     .background(p.surface,in:RoundedRectangle(cornerRadius:16,style:.continuous))
+                     .overlay(RoundedRectangle(cornerRadius:16).stroke(p.border.opacity(0.65),lineWidth:1))
+                     .contentShape(Rectangle()).offset(x:opened==item ? offset:0)
+                     .onTapGesture{if opened==item{animated(SpanSwipeListPhysics.settle){opened=nil;openSide=nil;offset=0;armed=false}}}
+                     .simultaneousGesture(DragGesture(minimumDistance:10,coordinateSpace:.global).onChanged{update(item,event:$0)}.onEnded{_ in finish(item)})
+                     .accessibilityAction(named:Text("Reveal left actions")){opened=item;openSide = .left;animated(SpanSwipeListPhysics.settle){offset=leftWidth}}
+                     .accessibilityAction(named:Text("Reveal right actions")){opened=item;openSide = .right;animated(SpanSwipeListPhysics.settle){offset = -rightWidth}}
+                }.frame(width:geo.size.width,height:60).clipped()
+                 .onAppear{width=geo.size.width}.onChange(of:geo.size.width){width=$0}
+                }.frame(height:60)
+            }
+        }
     }
 }

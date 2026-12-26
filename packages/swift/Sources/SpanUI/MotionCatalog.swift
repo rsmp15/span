@@ -19,6 +19,7 @@ public struct SpanMotionComponentExample: View {
     @State private var items = ["Design","Build","Review"]
     @State private var messages = ["Hello! Let's build the native catalog.","Great, we can start with the design."]
     @State private var seed = 0
+    @State private var gestureOutcome = "No decision"
     @State private var buttonStatus:SpanMotionStatefulButton.Status = .idle
     @Environment(\.accessibilityReduceMotion) private var reduced
     public init(_ component:SpanMotionComponent) { self.component = component }
@@ -73,6 +74,7 @@ public struct SpanMotionComponentExample: View {
             }
         case .card:
             SpanMotionCard("Review order",selected:$selected) { Text("Choose this card to select it.") }
+            Text(selected ? "Selected":"Not selected").font(.caption).accessibilityIdentifier("motion-card-state")
         case .checkbox:
             SpanMotionCheckbox("Accept terms",checked:$selected)
         case .citations:
@@ -152,6 +154,7 @@ public struct SpanMotionComponentExample: View {
             SpanMotionSlideButton("Slide to confirm") { count += 1 }
         case .sortableStack:
             SpanMotionSortableStack(items:$items)
+            Text("Order: "+items.joined(separator:", ")).font(.caption).accessibilityIdentifier("motion-sort-order")
         case .sparkline:
             SpanMotionSparkline([3,6,4,9,7,12,10])
         case .starRating:
@@ -160,9 +163,17 @@ public struct SpanMotionComponentExample: View {
             SpanMotionStreamingResponse("This response streams text into the native SwiftUI view.",streaming:!selected).id(seed)
             SpanMotionButton("Replay") { seed += 1;count += 1 }
         case .swipeDeck:
-            SpanMotionSwipeDeck(items:$items)
+            SpanMotionSwipeDeck(items:$items,onSwipe:{item,direction in
+                gestureOutcome=(direction == .right ? "Liked ":"Passed ")+item
+            },onUndo:{item,_ in gestureOutcome="Restored "+item})
+            Text(gestureOutcome).font(.caption).accessibilityIdentifier("motion-deck-decision")
         case .swipeableList:
-            SpanMotionSwipeableList(items:$items)
+            SpanMotionSwipeableList(items:$items,leftActions:[.favorite],rightActions:[.archive,.delete],
+                onAction:{item,action,_,full in
+                    gestureOutcome=action.label+" "+item+(full ? " · Full swipe":" · Tap")
+                })
+            Text(gestureOutcome).font(.caption).accessibilityIdentifier("motion-list-action")
+            Text("Rows: "+String(items.count)).font(.caption).accessibilityIdentifier("motion-list-rows")
         case .switch:
             SpanMotionSwitch("Notifications",checked:$selected)
         case .tabs:

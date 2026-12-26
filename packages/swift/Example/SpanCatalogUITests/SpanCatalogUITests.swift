@@ -190,4 +190,75 @@ final class SpanCatalogUITests: XCTestCase {
             try waitMotionPhase("finished", token: token)
         }
     }
+
+    private func gestureEvidence(_ title:String,_ app:XCUIApplication){
+        Thread.sleep(forTimeInterval:0.4)
+        let a=XCTAttachment(screenshot:app.screenshot());a.name="Span-beui-"+title
+        a.lifetime = .keepAlways;add(a)
+    }
+    private func dragAcross(_ element:XCUIElement,dx:CGFloat,dy:CGFloat,app:XCUIApplication){
+        XCTAssertTrue(element.waitForExistence(timeout:5),app.debugDescription)
+        if !element.isHittable {app.swipeUp()}
+        let start=element.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.5))
+        let end=start.withOffset(CGVector(dx:dx,dy:dy))
+        start.press(forDuration:0.05,thenDragTo:end,withVelocity:.slow,thenHoldForDuration:0)
+        Thread.sleep(forTimeInterval:0.45)
+    }
+
+    func testBeUIMotionCardAndLiveReorder(){
+        let app=XCUIApplication();app.launch()
+        open("motion-card",app)
+        let card=app.buttons["Review order"]
+        XCTAssertTrue(card.waitForExistence(timeout:5),app.debugDescription)
+        card.tap()
+        XCTAssertTrue(card.isSelected)
+        XCTAssertEqual(app.staticTexts["motion-card-state"].label,"Selected")
+        gestureEvidence("card-selection",app);card.tap()
+        XCTAssertFalse(card.isSelected);back(app)
+
+        open("motion-sortable-stack",app)
+        XCTAssertEqual(app.staticTexts["motion-sort-order"].label,"Order: Design, Build, Review")
+        let grip=app.descendants(matching:.any).matching(identifier:"Drag handle Design").firstMatch
+        dragAcross(grip,dx:0,dy:130,app:app)
+        XCTAssertEqual(app.staticTexts["motion-sort-order"].label,"Order: Build, Review, Design")
+        gestureEvidence("sortable-reordered",app)
+        app.buttons["Undo"].tap()
+        XCTAssertEqual(app.staticTexts["motion-sort-order"].label,"Order: Design, Build, Review")
+        gestureEvidence("sortable-undo",app)
+    }
+
+    func testBeUIRealSwipeDecisionsAndContextualActions(){
+        let app=XCUIApplication();app.launch()
+        open("motion-swipe-deck",app)
+        let first=app.descendants(matching:.any).matching(identifier:"Design").firstMatch
+        dragAcross(first,dx:145,dy:25,app:app)
+        XCTAssertEqual(app.staticTexts["motion-deck-decision"].label,"Liked Design")
+        gestureEvidence("deck-liked",app)
+        let undo=app.buttons["Undo"];if !undo.isHittable {app.swipeUp()};undo.tap()
+        XCTAssertEqual(app.staticTexts["motion-deck-decision"].label,"Restored Design")
+        gestureEvidence("deck-restored",app)
+        let restored=app.descendants(matching:.any).matching(identifier:"Design").firstMatch
+        dragAcross(restored,dx:-145,dy:14,app:app)
+        XCTAssertEqual(app.staticTexts["motion-deck-decision"].label,"Passed Design")
+        gestureEvidence("deck-passed",app);back(app)
+
+        open("motion-swipeable-list",app)
+        let design=app.staticTexts["Design"]
+        dragAcross(design,dx:70,dy:0,app:app)
+        let favorite=app.buttons["Favorite Design"]
+        XCTAssertTrue(favorite.waitForExistence(timeout:5),app.debugDescription)
+        favorite.tap()
+        XCTAssertEqual(app.staticTexts["motion-list-action"].label,"Favorite Design · Tap")
+        XCTAssertEqual(app.staticTexts["motion-list-rows"].label,"Rows: 3")
+        let build=app.staticTexts["Build"]
+        XCTAssertTrue(build.waitForExistence(timeout:5))
+        let start=app.coordinate(withNormalizedOffset:.zero).withOffset(CGVector(dx:app.frame.width*0.85,dy:build.frame.midY))
+        let finish=app.coordinate(withNormalizedOffset:.zero).withOffset(CGVector(dx:app.frame.width*0.15,dy:build.frame.midY))
+        start.press(forDuration:0.05,thenDragTo:finish,withVelocity:.slow,thenHoldForDuration:0)
+        XCTAssertEqual(app.staticTexts["motion-list-action"].label,"Delete Build · Full swipe")
+        let deadline=Date().addingTimeInterval(3)
+        while Date()<deadline && app.staticTexts["motion-list-rows"].label != "Rows: 2" {Thread.sleep(forTimeInterval:0.1)}
+        XCTAssertEqual(app.staticTexts["motion-list-rows"].label,"Rows: 2")
+        gestureEvidence("swipe-list-full-action",app)
+    }
 }
