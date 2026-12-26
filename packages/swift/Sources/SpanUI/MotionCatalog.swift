@@ -19,6 +19,7 @@ public struct SpanMotionComponentExample: View {
     @State private var items = ["Design","Build","Review"]
     @State private var messages = ["Hello! Let's build the native catalog.","Great, we can start with the design."]
     @State private var seed = 0
+    @State private var buttonStatus:SpanMotionStatefulButton.Status = .idle
     @Environment(\.accessibilityReduceMotion) private var reduced
     public init(_ component:SpanMotionComponent) { self.component = component }
     public var body:some View {
@@ -66,6 +67,10 @@ public struct SpanMotionComponentExample: View {
             SpanMotionButton("Secondary",variant:.secondary) { count += 1 }
             SpanMotionButton("Outline",variant:.outline) { count += 1 }
             SpanMotionButton("Ghost",variant:.ghost) { count += 1 }
+            SpanMotionStatefulButton("Save",status:buttonStatus) {
+                buttonStatus = .loading
+                Task { try? await Task.sleep(nanoseconds:650_000_000);buttonStatus = .success;count += 1 }
+            }
         case .card:
             SpanMotionCard("Review order",selected:$selected) { Text("Choose this card to select it.") }
         case .checkbox:
@@ -99,11 +104,11 @@ public struct SpanMotionComponentExample: View {
         case .keypad:
             SpanMotionKeypad(value:$text)
         case .likeButton:
-            SpanMotionLikeButton(selected:$selected)
+            SpanMotionLikeButton(selected:$selected,count:128)
         case .lineChart:
             SpanMotionLineChart([4,7,5,12,8,14,10])
         case .loader:
-            LazyVGrid(columns:[GridItem(.adaptive(minimum:80))]) { ForEach(SpanMotionLoader.Style.allCases,id:\.rawValue) { style in VStack { SpanMotionLoader(style);Text(style.rawValue).font(.caption) } } }
+            LazyVGrid(columns:[GridItem(.adaptive(minimum:80))]) { ForEach(SpanMotionLoader.Style.allCases,id:\.rawValue) { style in VStack { SpanMotionLoader(style,size:48);Text(style.rawValue).font(.caption) } } }
         case .loadingStates:
             SpanMotionLoadingStates(phases:["Reading brief","Analyzing","Preparing response"])
         case .lockToggle:
