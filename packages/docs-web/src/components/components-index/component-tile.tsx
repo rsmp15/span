@@ -4,8 +4,9 @@
 
 import type {CatalogItem} from "../../catalog";
 import {useEffect,useRef,useState,type ReactNode} from "react";
-import {nativeFrameworkLabels,type NativeVideoEntry} from "../../native-video-manifest";
+import {nativeFrameworkLabels,type NativeFramework,type NativeVideoEntry} from "../../native-video-manifest";
 import {DemoFrame} from "../demo-frame";
+import type {NativeStillEntry} from "../native-still-preview";
 
 function TileLink({
   children,
@@ -22,7 +23,7 @@ function TileLink({
 }
 
 /** A component card on the components index and in Related Components. */
-export function ComponentTile({item,entry}: {item: CatalogItem;entry?:NativeVideoEntry}) {
+export function ComponentTile({item,entry,framework,still}: {item: CatalogItem;entry?:NativeVideoEntry;framework:NativeFramework;still?:NativeStillEntry}) {
   const stage=useRef<HTMLDivElement>(null);
   const [visible,setVisible]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[reduced,setReduced]=useState(true),[failed,setFailed]=useState(false),[animationFailed,setAnimationFailed]=useState(false);
   useEffect(()=>{setFailed(false);setAnimationFailed(false);},[entry?.thumbnail?.poster.file]);
@@ -41,7 +42,7 @@ export function ComponentTile({item,entry}: {item: CatalogItem;entry?:NativeVide
   const useNative=Boolean(entry&&thumbnail&&!failed);
   const animate=useNative&&Boolean(thumbnail?.animation)&&visible&&!reduced&&!animationFailed&&(hovered||focused);
   const media=animate?thumbnail?.animation:thumbnail?.poster;
-  const link=item.href+(entry&&entry.framework!=="flutter"?"&framework="+entry.framework:"");
+  const link=item.href+(framework!=="flutter"||item.nativeOnly?"&framework="+framework:"");
   const title = (
     <span className="order-1 flex h-5 min-w-0 items-center gap-2 text-sm font-medium text-(--docs-fg) sm:order-2">
       <span className="truncate">{item.title}</span>
@@ -63,8 +64,12 @@ export function ComponentTile({item,entry}: {item: CatalogItem;entry?:NativeVide
               <div className="native-device-screen">{visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}</div>{visible&&entry.device.platform==="ios"&&<img className="native-device-bezel" src="./frames/user-iphone-bezel.png" alt="" aria-hidden="true" loading="lazy" decoding="async"/>}
             </div>
           </div>
-          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} native recording{animate?" · animated":""}</span>
-        </> : <>
+          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} {entry.interaction.startsWith("Native example presentation")?"native presentation":"native recording"}{animate?" · animated thumbnail":""}</span>
+        </> : still ? <div className="native-thumbnail-stage" data-device-platform={still.device.platform}>
+          <div className="native-thumbnail-phone" data-supplied-bezel={still.device.platform==="ios"?"true":undefined} style={{aspectRatio:still.device.platform==="ios"?"1350/2760":still.width+"/"+still.height}}>
+            <div className="native-device-screen">{visible&&<img alt="" data-native-still-thumbnail className="block size-full object-contain" width={still.width} height={still.height} loading="lazy" decoding="async" src={"./native-stills/"+still.file}/>}</div>{visible&&still.device.platform==="ios"&&<img className="native-device-bezel" src="./frames/user-iphone-bezel.png" alt="" aria-hidden="true" loading="lazy" decoding="async"/>}
+          </div><span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[framework]} native screenshot</span>
+        </div> : item.media ? <>
         <img
           alt=""
           className="absolute inset-0 block size-full object-contain dark:hidden"
@@ -81,7 +86,7 @@ export function ComponentTile({item,entry}: {item: CatalogItem;entry?:NativeVide
           src={item.media.dark}
           width={874}
         />
-        </>}
+        </> : <div className="flex flex-col items-center justify-center size-full px-4 text-center gap-2 text-(--docs-fg-muted)" data-native-only-tile><strong>{nativeFrameworkLabels[framework]}</strong><span>{item.availableFrameworks?.includes(framework)?"Source available · native recording pending":"Native source not available for this framework"}</span>{!item.availableFrameworks?.includes(framework)&&<small>Available: {item.availableFrameworks?.map(f=>nativeFrameworkLabels[f]).join(", ")}</small>}</div>}
       </DemoFrame>
     </TileLink>
     </div>

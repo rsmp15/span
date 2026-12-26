@@ -1,8 +1,8 @@
 name: Span original-source Next.js docs
 on:
   push:
-    branches: ['main', 'codex/span-heroui-source-docs', 'codex/span-motion-docs', 'codex/span-native-video-docs', 'codex/span-docs-experience']
-    paths: ['packages/docs-web/**', 'packages/span-mcp/**', 'LICENSE', 'NOTICE', '.github/workflows/span-react-docs.yml']
+    branches: ['main', 'codex/span-heroui-source-docs', 'codex/span-motion-docs', 'codex/span-native-video-docs', 'codex/span-docs-experience', 'codex/span-docs-expansion-draft']
+    paths: ['packages/docs-web/**', 'packages/span-mcp/**', 'catalog/components.json', 'LICENSE', 'NOTICE', '.github/workflows/span-react-docs.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,12 +36,16 @@ jobs:
             sudo apt-get install -y ffmpeg
           fi
           node scripts/verify-native-videos.mjs
+          node scripts/verify-native-stills.mjs
       - name: Derive optimized thumbnails from verified recordings
         working-directory: packages/docs-web
         run: node scripts/generate-native-thumbnails.mjs
       - name: Encode full native VP9 compatibility alternatives
         working-directory: packages/docs-web
         run: node scripts/generate-native-webm.mjs
+      - name: Partition verified native metadata for efficient mobile loading
+        working-directory: packages/docs-web
+        run: node scripts/split-native-manifest.mjs
       - name: Benchmark genuine native pilot formats
         working-directory: packages/docs-web
         run: node scripts/benchmark-native-formats.mjs --id=button --id=checkbox --id=motion-add-to-cart

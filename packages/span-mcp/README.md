@@ -1,7 +1,7 @@
 # Span local MCP
 
-A real **read-only**, offline stdio Model Context Protocol server for Span's 106
-catalog families, 318 source-backed Flutter / SwiftUI / Kotlin examples, setup
+A real **read-only**, offline stdio Model Context Protocol server for Span's
+catalog families and available source-backed Flutter / SwiftUI / Kotlin examples, setup
 instructions, and upstream license provenance. It never executes snippets,
 writes files, reads arbitrary user paths, starts browsers or accesses a network.
 
@@ -31,7 +31,7 @@ not published as an npm package and no credentials or API tokens are required.
 Tools: `span_list_components`, `span_search_components`,
 `span_get_component` (id and framework: flutter|swiftui|kotlin),
 `span_get_setup`, `span_get_design`. Unknown IDs, extra fields and invalid
-frameworks return explicit errors. Only stdout JSON-RPC is emitted.
+frameworks return explicit errors. Newly added families may have verified source on only some platforms; a request for an unavailable framework returns an explicit error with the available options rather than an invented example. Only stdout JSON-RPC is emitted.
 
 Run `npm test` in the source checkout to exercise the SDK's actual stdio client
 and all documentation exports. A static browser cannot run a local MCP server,

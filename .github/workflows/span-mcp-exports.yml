@@ -1,7 +1,7 @@
 name: Span MCP and documentation exports
 on:
   push:
-    branches: [codex/span-mcp-exports]
+    branches: [codex/span-mcp-exports, codex/span-docs-expansion-draft]
     paths: ['packages/span-mcp/**','packages/docs-web/src/snippets.json','catalog/components.json','.github/workflows/span-mcp-exports.yml']
   workflow_dispatch:
 permissions:

@@ -1,5 +1,6 @@
 import verifiedPins from "./native-video-pins.json";
 import capturePins from "./native-video-capture-pins.json";
+import componentPins from "./native-video-component-pins.json";
 export type NativeFramework = "flutter" | "swiftui" | "kotlin";
 export type NativeVideoDevice = {platform:"android"|"ios";name:string;osVersion:string;simulator:boolean};
 export type ThumbnailAsset = {file:string; width:number; height:number; bytes:number; sha256:string};
@@ -25,7 +26,7 @@ export function isVerifiedVideo(value:unknown,componentIds:Set<string>): value i
   if(!["flutter","swiftui","kotlin"].includes(entry.framework)||!componentIds.has(entry.componentId))return false;
   if(entry.file!==entry.framework+"/"+entry.componentId+".mp4")return false;
   const captures=(capturePins as Partial<Record<NativeFramework,{captureCommit:string;implementationCommit:string;sourceRun:string}[]>>)[entry.framework]??[];
-  const base=verifiedPins[entry.framework];
+  const base=(componentPins as Record<string,Partial<Record<NativeFramework,string>>>)[entry.componentId]?.[entry.framework]??verifiedPins[entry.framework];
   const approved=entry.sourceCommit===base||captures.some(capture=>entry.sourceCommit===capture.captureCommit&&entry.implementationCommit===base&&capture.implementationCommit===base&&entry.sourceRun===capture.sourceRun);
   if(!approved||!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/[0-9]+$/.test(entry.sourceRun))return false;
   if(entry.implementationCommit!==undefined&&entry.implementationCommit!==base)return false;
@@ -52,7 +53,7 @@ export function isVerifiedVideo(value:unknown,componentIds:Set<string>): value i
 export function parseNativeManifest(value:unknown,componentIds:Set<string>): NativeManifest {
   if(!value||typeof value!=="object"||(value as NativeManifest).schemaVersion!==1||!Array.isArray((value as NativeManifest).videos))throw Error("Invalid native recording manifest");
   const entries=(value as NativeManifest).videos;
-  if(entries.length>318)throw Error("Too many native recordings");
+  if(entries.length>componentIds.size*3)throw Error("Too many native recordings");
   const seen=new Set<string>();
   for(const entry of entries){
     if(!isVerifiedVideo(entry,componentIds))throw Error("Unverified native recording metadata");

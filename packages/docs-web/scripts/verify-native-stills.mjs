@@ -1,0 +1,39 @@
+// Validate every genuine native still by exact file bytes, component source and run.
+import {readFile,readdir} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import assert from "node:assert/strict";
+const root=new URL("../public/native-stills/",import.meta.url);
+const data=JSON.parse(await readFile(new URL("../src/native-stills.json",import.meta.url),"utf8"));
+const snippets=JSON.parse(await readFile(new URL("../src/snippets.json",import.meta.url),"utf8"));
+assert.equal(data.schemaVersion,1);
+const seen=new Set();
+for(const s of data.stills){
+ assert.match(s.componentId,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+ assert.ok(["flutter","swiftui","kotlin"].includes(s.framework));
+ const key=s.framework==="swiftui"?"swift":s.framework,ex=snippets[s.componentId]?.[key];
+ assert.ok(ex?.verification,"Still must have verified source");
+ assert.ok(ex.source.includes("/blob/"+s.sourceCommit+"/"));
+ assert.equal(ex.verification.run,s.sourceRun);
+ assert.match(s.sourceCommit,/^[a-f0-9]{40}$/);
+ assert.match(s.sha256,/^[a-f0-9]{64}$/);
+ assert.match(s.artifactSha256,/^[a-f0-9]{64}$/);
+ assert.ok(Number.isSafeInteger(s.artifactId));
+ assert.ok(s.device&&["android","ios"].includes(s.device.platform)&&typeof s.device.name==="string"&&typeof s.device.simulator==="boolean");
+ assert.ok(s.framework!=="swiftui"||s.device.platform==="ios");
+ assert.ok(s.framework!=="kotlin"||s.device.platform==="android");
+ assert.ok(typeof s.caption==="string"&&s.caption.trim().length>5);
+ assert.equal(s.file,s.framework+"/"+s.componentId+".png");
+ assert.ok(!seen.has(s.file));seen.add(s.file);
+ const bytes=await readFile(new URL(s.file,root));
+ assert.equal(bytes.length,s.bytes);
+ assert.equal(createHash("sha256").update(bytes).digest("hex"),s.sha256);
+ assert.equal(bytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a");
+ assert.equal(bytes.readUInt32BE(16),s.width);assert.equal(bytes.readUInt32BE(20),s.height);
+ console.log("PASS actual native still:",s.framework,s.componentId,s.sourceCommit);
+}
+for(const f of ["flutter","swiftui","kotlin"]){
+ const dir=new URL(f+"/",root);
+ let files=[];try{files=await readdir(dir);}catch(e){if(e.code!=="ENOENT")throw e;}
+ for(const file of files.filter(n=>n.endsWith(".png")))assert.ok(seen.has(f+"/"+file),"Unregistered still "+f+"/"+file);
+}
+console.log("Verified "+seen.size+" genuine still screenshots; no native motion implied.");

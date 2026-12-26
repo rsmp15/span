@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "stills": [
+    {
+      "componentId": "glass-card",
+      "framework": "kotlin",
+      "file": "kotlin/glass-card.png",
+      "sourceCommit": "fb494fe0d87a48ee24e5da889bbf067a5931ef68",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52001002856",
+      "device": {
+        "platform": "android",
+        "name": "Android 35 Google APIs x86_64 emulator",
+        "simulator": true
+      },
+      "caption": "Details action verified; rounded tinted native backdrop.",
+      "bytes": 82083,
+      "width": 320,
+      "height": 640,
+      "sha256": "8915e9d6f28da52517a43bd16ad856a2d9f17e0127e8356150d6c09a207acceb",
+      "artifactId": 17932572171,
+      "artifactSha256": "9bacd803c7a71aea18beedfcc4136a02805bf4bcbb05e572d8b00c8c4fa38e3f"
+    },
+    {
+      "componentId": "glass-switch",
+      "framework": "kotlin",
+      "file": "kotlin/glass-switch.png",
+      "sourceCommit": "fb494fe0d87a48ee24e5da889bbf067a5931ef68",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52001002856",
+      "device": {
+        "platform": "android",
+        "name": "Android 35 Google APIs x86_64 emulator",
+        "simulator": true
+      },
+      "caption": "On state verified; native Android switch over aligned backdrop.",
+      "bytes": 69333,
+      "width": 320,
+      "height": 640,
+      "sha256": "7d45b29a695ada6ecbde07a07f0b5fbe7b910285325408239da46402f4f5a861",
+      "artifactId": 17932572171,
+      "artifactSha256": "9bacd803c7a71aea18beedfcc4136a02805bf4bcbb05e572d8b00c8c4fa38e3f"
+    },
+    {
+      "componentId": "glass-tab-bar",
+      "framework": "kotlin",
+      "file": "kotlin/glass-tab-bar.png",
+      "sourceCommit": "fb494fe0d87a48ee24e5da889bbf067a5931ef68",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52001002856",
+      "device": {
+        "platform": "android",
+        "name": "Android 35 Google APIs x86_64 emulator",
+        "simulator": true
+      },
+      "caption": "Saved tab selected; aligned blurred/refracted native backdrop.",
+      "bytes": 73499,
+      "width": 320,
+      "height": 640,
+      "sha256": "cbad19afd1a50487cf026df704bbf3f230d656d3e8144275b139eecddec6a4e1",
+      "artifactId": 17932572171,
+      "artifactSha256": "9bacd803c7a71aea18beedfcc4136a02805bf4bcbb05e572d8b00c8c4fa38e3f"
+    },
+    {
+      "componentId": "autocomplete",
+      "framework": "kotlin",
+      "file": "kotlin/autocomplete.png",
+      "sourceCommit": "12e7c288a011dd41fca09d92e961f24a3e8d86ee",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52001185530",
+      "device": {
+        "platform": "android",
+        "name": "Android 35 Google APIs x86_64 emulator",
+        "simulator": true
+      },
+      "caption": "Typed Te and selected Texas; native filtered choice.",
+      "bytes": 30611,
+      "width": 320,
+      "height": 640,
+      "sha256": "03be880a313aea6a4616a164e29961cfdd9fb5363d23ece05eb273feee7abe91",
+      "artifactId": 17932073345,
+      "artifactSha256": "a0598ca7a8a5dba12724599a208dae46dc5017e0d8b166559baa33dcac9f99e6"
+    },
+    {
+      "componentId": "flip-card",
+      "framework": "kotlin",
+      "file": "kotlin/flip-card.png",
+      "sourceCommit": "12e7c288a011dd41fca09d92e961f24a3e8d86ee",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52001185530",
+      "device": {
+        "platform": "android",
+        "name": "Android 35 Google APIs x86_64 emulator",
+        "simulator": true
+      },
+      "caption": "Tapped native card; Answer side visible.",
+      "bytes": 29650,
+      "width": 320,
+      "height": 640,
+      "sha256": "b4875b97350c605745d5ac45cb821d59e9a552996b66d12a79161c01cc63dec0",
+      "artifactId": 17932073345,
+      "artifactSha256": "a0598ca7a8a5dba12724599a208dae46dc5017e0d8b166559baa33dcac9f99e6"
+    },
+    {
+      "componentId": "motion-draggable-card",
+      "framework": "kotlin",
+      "file": "kotlin/motion-draggable-card.png",
+      "sourceCommit": "12e7c288a011dd41fca09d92e961f24a3e8d86ee",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52001185530",
+      "device": {
+        "platform": "android",
+        "name": "Android 35 Google APIs x86_64 emulator",
+        "simulator": true
+      },
+      "caption": "Actual card drag and nonzero drop coordinates verified.",
+      "bytes": 33569,
+      "width": 320,
+      "height": 640,
+      "sha256": "86eb7aa850081fbe9704bca4c1023cec2d7f3c92af3025790ead9bfb97eebd01",
+      "artifactId": 17932073345,
+      "artifactSha256": "a0598ca7a8a5dba12724599a208dae46dc5017e0d8b166559baa33dcac9f99e6"
+    },
+    {
+      "componentId": "motion-stack-carousel",
+      "framework": "kotlin",
+      "file": "kotlin/motion-stack-carousel.png",
+      "sourceCommit": "12e7c288a011dd41fca09d92e961f24a3e8d86ee",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52001185530",
+      "device": {
+        "platform": "android",
+        "name": "Android 35 Google APIs x86_64 emulator",
+        "simulator": true
+      },
+      "caption": "Native stack carousel swiped to page 2 of 3.",
+      "bytes": 63287,
+      "width": 320,
+      "height": 640,
+      "sha256": "3427dd7813d3172cd1e41602cec4ff9b6d4858c18ffecb06ab2634d0522b1a3c",
+      "artifactId": 17932073345,
+      "artifactSha256": "a0598ca7a8a5dba12724599a208dae46dc5017e0d8b166559baa33dcac9f99e6"
+    }
+  ]
+}

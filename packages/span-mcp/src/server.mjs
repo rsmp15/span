@@ -1,17 +1,17 @@
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
-import { loadSnapshot, summary, search } from './data.mjs';
+import { loadSnapshot, summary, search, familyNames } from './data.mjs';
 
 const snapshot=await loadSnapshot();
 const framework={type:'string',enum:['flutter','swiftui','kotlin']};
-const family={type:'string',enum:['core','motion']};
+const family={type:'string',enum:familyNames};
 const annotations={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 const schema=(properties,required=[])=>({type:'object',properties,required,additionalProperties:false});
 const tool=(name,description,inputSchema)=>({name,description,inputSchema,annotations});
 const tools=[
-  tool('span_list_components','List the actual 106 native Span component families, optionally filter by family.',schema({family})),
-  tool('span_search_components','Search component IDs by words (e.g. motion checkbox); return exact catalog matches and verification labels.',schema({query:{type:'string',minLength:1,maxLength:128},family,limit:{type:'integer',minimum:1,maximum:106}},['query'])),
+  tool('span_list_components','List the actual native Span component families and available frameworks, optionally filter by family.',schema({family})),
+  tool('span_search_components','Search component IDs by words (e.g. motion checkbox); return exact catalog matches and verification labels.',schema({query:{type:'string',minLength:1,maxLength:128},family,limit:{type:'integer',minimum:1,maximum:snapshot.components.length}},['query'])),
   tool('span_get_component','Get the exact source-backed example for a catalog component ID and selected framework, setup and source provenance.',schema({id:{type:'string',minLength:1,maxLength:100},framework},['id','framework'])),
   tool('span_get_setup','Get source package setup, build requirements and implementation location for one framework.',schema({framework},['framework'])),
   tool('span_get_design','Get source-backed semantic design metadata, scope and licensing/provenance.',schema({}))
@@ -41,6 +41,7 @@ server.setRequestHandler(CallToolRequestSchema,async ({params})=>{
       case 'span_get_component': {
         const c=snapshot.components.find(c=>c.id===a.id);
         if(!c) throw Error('Unknown component ID: '+a.id+'; use span_search_components.');
+        if(!c.examples[a.framework])throw Error(c.id+' has no verified '+a.framework+' source yet. Available frameworks: '+Object.keys(c.examples).join(', '));
         result={id:c.id,title:c.title,family:c.family,framework:a.framework,example:c.examples[a.framework],setup:snapshot.frameworks[a.framework],upstream:c.upstream,docsRevision:snapshot.docsRevision,scope:snapshot.scope};
         break;
       }

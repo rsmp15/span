@@ -1,9 +1,10 @@
 // Source adapted from https://github.com/heroui-inc/heroui/blob/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/lib/components-catalog.ts
 // Apache-2.0. Span changes: Retain upstream native category order and grouping; add five additional Span families; substitute local preview paths, remove Pro/CDN/server-only sources.
-export interface CatalogItem { name: string; title: string; href: string; media: {light:string; dark:string}; }
+import catalogMetadata from "../../../catalog/components.json";
+export interface CatalogItem { name: string; title: string; href: string; media?: {light:string; dark:string}; nativeOnly?: boolean; availableFrameworks?: ("flutter"|"swiftui"|"kotlin")[]; }
 export interface CatalogCategory {id:string; title:string; items:CatalogItem[];}
 export interface ComponentsCatalog {categories:CatalogCategory[];}
-export const catalog: ComponentsCatalog = {
+const baselineCatalog: ComponentsCatalog = {
   "categories": [
     {
       "id": "buttons",
@@ -1063,3 +1064,16 @@ export const catalog: ComponentsCatalog = {
     }
   ]
 };
+
+type NativeCatalogRecord={id:string;title?:string;family:string;flutter?:string;swiftui?:string;kotlin?:string};
+const metadata=catalogMetadata.components as NativeCatalogRecord[];
+const additions = [
+  {id:"glass",title:"Liquid Glass"},
+  {id:"advanced",title:"Advanced components"},
+].map(category=>({...category,items:metadata.filter(record=>record.family===category.id).map(record=>({
+  name:record.id,title:record.title??record.id.split("-").map(word=>word.charAt(0).toUpperCase()+word.slice(1)).join(" "),
+  href:"?component="+record.id,nativeOnly:true,
+  availableFrameworks:(["flutter","swiftui","kotlin"] as const).filter(framework=>Boolean(record[framework])),
+}))})).filter(category=>category.items.length>0);
+export const catalog:ComponentsCatalog={categories:[...baselineCatalog.categories,...additions]};
+export const catalogCount=catalog.categories.reduce((count,category)=>count+category.items.length,0);

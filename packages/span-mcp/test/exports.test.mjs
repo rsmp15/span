@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { buildSnapshot, packageRoot, repoRoot, hash } from '../src/data.mjs';
 
-test('all 318 Markdown examples preserve exact snippets, source URLs and notices',async()=>{
+test('all available Markdown examples preserve exact snippets, source URLs and notices',async()=>{
   const temp=await mkdtemp(path.join(tmpdir(),'span-export-'));
   try {
     const snapshot=await buildSnapshot();
@@ -20,13 +20,15 @@ test('all 318 Markdown examples preserve exact snippets, source URLs and notices
       if(ex.implementation)assert(md.includes(ex.implementation));
     }
     for(const f of Object.keys(snapshot.frameworks)) {
-      assert.equal((await readdir(path.join(temp,'docs',f))).length,108);
+      assert.equal((await readdir(path.join(temp,'docs',f))).length,snapshot.components.filter(c=>Boolean(c.examples[f])).length+2);
       assert((await get('docs/'+f+'/getting-started.md')).includes('source package'));
       assert((await get('docs/'+f+'/implementation.md')).includes('implementation'));
     }
     for(const p of ['llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md'])assert((await get(p)).length>100);
     const m=JSON.parse(await get('docs/manifest.json'));
-    assert.equal(m.counts.examples,318);
+    assert.deepEqual(m.counts,snapshot.counts);
+    assert.equal(m.counts.core,44);
+    assert.equal(m.counts.motion,62);
     assert.equal(m.licenseFiles.length,7);
     for(const x of m.licenseFiles) {
       const bytes=await readFile(path.join(temp,x.path.slice(1)));

@@ -15,16 +15,17 @@ export function useNativeRecording(componentId:string, framework:NativeFramework
   const [failed,setFailed]=useState(false);
   useEffect(()=>{
     const controller=new AbortController();
-    fetch("./native-videos/manifest.json",{cache:"no-store",signal:controller.signal})
+    setManifest(null);setFailed(false);
+    fetch("./native-videos/components/"+componentId+".json",{cache:"no-cache",signal:controller.signal})
       .then(response=>{if(!response.ok)throw Error("Native recording catalog unavailable");return response.json();})
       .then(value=>setManifest(parseNativeManifest(value,componentIds)))
       .catch(error=>{if(error?.name!=="AbortError")setFailed(true);});
     return ()=>controller.abort();
-  },[componentIds]);
-  if(failed)return {status:"unavailable",reason:"Native recording metadata is unavailable. The interactive web example is shown instead."};
+  },[componentId,componentIds]);
+  if(failed)return {status:"unavailable",reason:"Native recording metadata is unavailable."};
   if(!manifest)return {status:"loading"};
   const entry=manifest.videos.find(item=>item.componentId===componentId&&item.framework===framework);
-  if(!entry)return {status:"unavailable",reason:"No verified "+nativeFrameworkLabels[framework]+" recording is available for this component yet. The interactive React web example is shown instead, not native footage."};
+  if(!entry)return {status:"unavailable",reason:"No verified "+nativeFrameworkLabels[framework]+" recording is available for this component yet."};
   return {status:"available",entry};
 }
 
@@ -181,10 +182,10 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   </div>;
 }
 
-export function NativeVideoPreview({recording,title,fallback}:{recording:RecordingState;title:string;fallback:ReactNode}){
+export function NativeVideoPreview({recording,title,fallback,hasWebReference=true}:{recording:RecordingState;title:string;fallback:ReactNode;hasWebReference?:boolean}){
   const [failed,setFailed]=useState(false);
   if(recording.status!=="available"||failed){
-    const reason=failed?"This native recording could not be played. The interactive React web example is shown instead.":recording.status==="unavailable"?recording.reason:"Checking for a verified native recording. The interactive web reference is shown below.";
+    const reason=(failed?"This native recording could not be played.":recording.status==="unavailable"?recording.reason:"Checking for a verified native recording.")+(hasWebReference?" The interactive React reference is shown below, not native footage.":"");
     return <><div className="native-video-notice" role="status" data-native-video-unavailable={recording.status==="unavailable"||failed?"true":undefined}>{reason}</div>{fallback}</>;
   }
   return <NativeRecording entry={recording.entry} title={title} onFailure={()=>setFailed(true)}/>;
