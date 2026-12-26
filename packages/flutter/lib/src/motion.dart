@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'motion_effects.dart';
 import 'beui_fidelity.dart';
 import 'beui_gestures.dart';
+import 'beui_actions.dart';
 
 /// Independently named native Flutter motion families in the public source tree.
 const spanMotionFamilies = <String>[
@@ -292,41 +293,41 @@ class _FamilyState extends State<SpanMotionFamily> {
     case 'approval-card':return approval('How focused should the release be?');
     case 'avatar-group':return col([Row(mainAxisAlignment:MainAxisAlignment.center,children:[for(var i=0;i<4;i++)GestureDetector(onTap:()=>change(names[i],()=>index=i),child:AnimatedContainer(duration:_motionDuration,transform:Matrix4.translationValues(0,index==i?-12:0,0),child:CircleAvatar(backgroundColor:accent.withValues(alpha:.2+i*.15),child:Text(names[i][0]))))]),action('+1 member',()=>change(names[(index+1)%names.length],()=>index=(index+1)%names.length)),Text(names[index])]);
     case 'before-after':return col([SpanMotionBeforeAfter(before:widget.before??Container(color:Colors.blueGrey,alignment:Alignment.centerLeft,child:const Text('Before')),after:widget.after??Container(color:Colors.teal,alignment:Alignment.centerRight,child:const Text('After')),position:position,onChanged:(v)=>change('Reveal ${(v*100).round()}%',()=>position=v)),action('Reveal after',()=>change('Revealed',()=>position=0))]);
-    case 'bookmark-button':return toggle('Save','Saved',Icons.bookmark_border,Icons.bookmark);
+    case 'bookmark-button':return Align(alignment:Alignment.centerLeft,child:SpanBeUiBookmarkButton(key:const ValueKey('motion-action'),saved:selected,onSavedChange:(v)=>change(v?'Saved':'Unsaved',()=>selected=v)));
     case 'bottom-sheet':return sheet('Bottom sheet');
     case 'bouncy-accordion':return SpanBeUiAccordion(value:opened?(index==0?'one':'two'):null,onChanged:(v)=>change(v==null?'Collapsed':'Expanded',(){opened=v!=null;index=v=='two'?1:0;}),items:const [
       SpanBeUiAccordionItem('one','Does it work in Flutter?',actionKey:ValueKey('motion-action'),content:Text('This native motion surface expands with a spring curve.')),
       SpanBeUiAccordionItem('two','Can I use it in my app?',content:Text('Use the native component and supply your own content.'))
     ]);
-    case 'button':return col([toggle('Save changes','Saved',Icons.save_outlined,Icons.check),SpanMotionPress(onPressed:()=>change('Secondary'),child:const Text('Secondary button'))]);
+    case 'button':return col([Align(alignment:Alignment.centerLeft,child:SpanBeUiButton(key:const ValueKey('motion-action'),label:selected?'Saved':'Save changes',icon:selected?Icons.check:Icons.save_outlined,ripple:true,onPressed:()=>change(selected?'Restore':'Saved',()=>selected=!selected))),Align(alignment:Alignment.centerLeft,child:SpanBeUiButton(label:'Secondary button',variant:SpanBeUiButtonVariant.secondary,onPressed:()=>change('Secondary')))]);
     case 'card':return SpanBeUiSelectableCard(key:const ValueKey('motion-action'),selected:selected,onChanged:(v)=>change(v?'Selected':'Unselected',()=>selected=v),child:col([status('Project card'),const Text('Press to select this surface.') ]));
     case 'checkbox':return Align(alignment:Alignment.centerLeft,child:SpanBeUiCheckbox(key:const ValueKey('motion-action'),checked:selected,label:'Accept terms',onChanged:(v)=>change(v?'Accepted':'Unchecked',()=>selected=v)));
     case 'citations':return disclosure('Sources · 3',col([for(var i=0;i<3;i++)ListTile(leading:Text('${i+1}'),title:Text(['Flutter documentation','Dart language guide','Accessibility reference'][i]))]));
     case 'code-block':return col([panel(const Text('main.dart\nvoid main() {\n  runApp(const App());\n}',style:TextStyle(fontFamily:'monospace'))),action('Copy code',(){Clipboard.setData(const ClipboardData(text:'void main() {}'));change('Copied');},icon:Icons.copy)]);
     case 'color-picker':return col([AnimatedContainer(duration:_motionDuration,height:80,decoration:BoxDecoration(color:HSVColor.fromAHSV(1,position*360,.75,.9).toColor(),borderRadius:BorderRadius.circular(12))),Slider(value:position,onChanged:(v)=>change('Hue ${(v*360).round()}',()=>position=v)),action('Next hue',()=>change('Hue changed',()=>position=(position+.25)%1))]);
     case 'confetti':return stage('confetti','celebration');
-    case 'copy-button':return action(selected?'Copied':'Copy',(){Clipboard.setData(const ClipboardData(text:'Span motion'));change('Copied',()=>selected=true);},icon:selected?Icons.check:Icons.copy);
+    case 'copy-button':return Align(alignment:Alignment.centerLeft,child:SpanBeUiCopyButton(key:const ValueKey('motion-action'),showLabel:true,onCopy:()=>Clipboard.setData(const ClipboardData(text:'Span motion')),onConfirmed:()=>change('Copied')));
     case 'donut':return chart('donut');
     case 'expandable-control':return disclosure('Notifications',const Text('Expanded action control'));
     case 'file-diff':return col([progress('main.dart · changes'),panel(const Text('- old value\n+ new value',style:TextStyle(fontFamily:'monospace')))]);
-    case 'follow-button':return col([toggle('Follow','Following',Icons.person_add_alt,Icons.check),if(selected)const Text('Following Maya')]);
+    case 'follow-button':return col([Align(alignment:Alignment.centerLeft,child:SpanBeUiFollowButton(key:const ValueKey('motion-action'),following:selected,onFollowingChange:(v)=>change(v?'Following':'Unfollowed',()=>selected=v))),if(selected)const Text('Following Maya')]);
     case 'image-generation':return stage('image-generation','generation');
     case 'image-viewer':return action('View image',() async {change('Opened');await showDialog<void>(context:context,builder:(ctx)=>Dialog(child:InteractiveViewer(child:widget.after??Container(height:250,color:accent,alignment:Alignment.center,child:const Icon(Icons.image,size:100,color:Colors.white)))));if(mounted)change('Closed');});
     case 'input':return input();
     case 'keypad':return col([Text(text.isEmpty?'0':text,style:const TextStyle(fontSize:32)),Wrap(spacing:8,runSpacing:8,children:[for(final key in ['1','2','3','4','5','6','7','8','9','.','0','⌫'])SizedBox(width:70,child:OutlinedButton(onPressed:()=>change('Key $key',()=>text=key=='⌫'?(text.isEmpty?'':text.substring(0,text.length-1)):text+key),child:Text(key)))]),action('Clear',()=>change('Cleared',()=>text=''))]);
-    case 'like-button':return col([toggle('Like','Liked',Icons.favorite_border,Icons.favorite),SpanMotionNumber(value:128+(selected?1:0))]);
+    case 'like-button':return Align(alignment:Alignment.centerLeft,child:SpanBeUiLikeButton(key:const ValueKey('motion-action'),liked:selected,count:128,onLikedChange:(v)=>change(v?'Liked':'Unliked',()=>selected=v)));
     case 'line-chart':return chart('line-chart');
     case 'loader':return col([Center(child:SpanMotionLoaderEffect(variant:SpanMotionLoaderVariant.values[index%SpanMotionLoaderVariant.values.length],active:busy,size:48)),Text(SpanMotionLoaderVariant.values[index%SpanMotionLoaderVariant.values.length].name),action('Next loader',()=>change('Loader changed',(){index=(index+1)%SpanMotionLoaderVariant.values.length;busy=true;}),icon:Icons.refresh)]);
     case 'loading-states':return col([stage('loading-states','thinking'),progress('Reasoning')]);
-    case 'lock-toggle':return toggle('Unlocked','Locked',Icons.lock_open,Icons.lock);
+    case 'lock-toggle':return Align(alignment:Alignment.centerLeft,child:SpanBeUiLockToggle(key:const ValueKey('motion-action'),locked:selected,onLockedChange:(v)=>change(v?'Locked':'Unlocked',()=>selected=v)));
     case 'menu':return disclosure('Actions',col([TextButton(onPressed:()=>change('Edit'),child:const Text('Edit')),TextButton(onPressed:()=>change('Duplicate'),child:const Text('Duplicate'))]));
     case 'message':return col([ListTile(leading:const CircleAvatar(child:Icon(Icons.person)),title:const Text('Assistant'),subtitle:const Text('Just now')),chat()]);
     case 'message-bubble':return chat();
     case 'message-scroller':return col([SizedBox(height:180,child:ListView(reverse:true,children:[for(final s in messages.reversed)chatBubble(s)])),action('Receive message',()=>change('Received',()=>messages.add('Another message ${messages.length}')))]);
     case 'morphing-modal':return sheet('Morphing modal',morph:true);
     case 'multi-select':return choices(multiple:true);
-    case 'mute-toggle':return toggle('Sound on','Muted',Icons.volume_up,Icons.volume_off);
-    case 'notification-bell':return col([Row(mainAxisAlignment:MainAxisAlignment.center,children:[const Icon(Icons.notifications,size:36),SpanMotionNumber(value:count)]),action('New notification',()=>change('Unread ${count+1}',()=>count++)),TextButton(onPressed:()=>change('Cleared',()=>count=0),child:const Text('Clear notifications'))]);
+    case 'mute-toggle':return Align(alignment:Alignment.centerLeft,child:SpanBeUiMuteToggle(key:const ValueKey('motion-action'),muted:selected,onMutedChange:(v)=>change(v?'Muted':'Sound on',()=>selected=v)));
+    case 'notification-bell':return col([Align(alignment:Alignment.centerLeft,child:SpanBeUiNotificationBell(count:count,onCountChange:(v)=>change('Cleared',()=>count=v))),Align(alignment:Alignment.centerLeft,child:SpanBeUiButton(key:const ValueKey('motion-action'),label:'New notification',variant:SpanBeUiButtonVariant.outline,onPressed:()=>change('Unread ${count+1}',()=>count++)))]);
     case 'number':return roll('Rolling number');
     case 'otp-input':return col([SpanMotionOtpSlots(controller:controller,invalid:state=='Invalid',success:state=='Success',onChanged:(v)=>change(v.isEmpty?'Ready':v,()=>text=v)),action('Validate',()=>change(text.length==6?'Success':'Invalid',()=>selected=text.length==6),icon:Icons.check)]);
     case 'prompt-input':return input(hint:'Ask anything',prompt:true);
@@ -347,7 +348,7 @@ class _FamilyState extends State<SpanMotionFamily> {
     case 'todo-list':return col([for(var i=0;i<items.length;i++)CheckboxListTile(value:i<index,onChanged:(_)=>change('Completed ${i+1}',()=>index=i+1),title:Text(items[i])),action('Complete next',()=>change('Completed',()=>index=math.min(index+1,items.length)))]);
     case 'tool-approval':return approval('Run the test suite?');
     case 'tool-result':return col([progress('terminal.run'),panel(Text(busy?'Running…':'Finished with exit code 0'))]);
-    case 'upvote-button':return col([toggle('Upvote','Voted',Icons.arrow_upward,Icons.arrow_circle_up),SpanMotionNumber(value:412+(selected?1:0))]);
+    case 'upvote-button':return Align(alignment:Alignment.centerLeft,child:SpanBeUiUpvoteButton(key:const ValueKey('motion-action'),voted:selected,count:412,onVotedChange:(v)=>change(v?'Voted':'Unvoted',()=>selected=v)));
     case 'voice-orb':return col([SpanMotionStage(kind:'voice-orb',active:busy,level:position),action(busy?'Stop listening':'Listen',()=>change(busy?'Stopped':'Listening',()=>busy=!busy),icon:busy?Icons.stop:Icons.mic),Slider(value:position,onChanged:(v)=>change('Level ${(v*100).round()}',()=>position=v))]);
     case 'wheel-picker':return col([SizedBox(height:156,child:ListWheelScrollView.useDelegate(itemExtent:42,physics:const FixedExtentScrollPhysics(),onSelectedItemChanged:(i)=>change(names[i],()=>index=i),childDelegate:ListWheelChildListDelegate(children:[for(final n in names)Center(child:Text(n,style:const TextStyle(fontSize:20)))]))),action('Next value',()=>change(names[(index+1)%names.length],()=>index=(index+1)%names.length))]);
     default:throw ArgumentError.value(widget.family,'family','Unknown motion family');
