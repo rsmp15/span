@@ -816,3 +816,22 @@ claim. Actual native source/new selected action dominant background RGB
 CSS multilayer shadow and native elevation differ; no sparse timing tune.
 Actual same full raster/state comparison queued, long duration mismatch
 still explicitly not scored.
+
+Revised genuine native Toast comparator exact
+`6a6ae9d7d04d459d8e703b2c91dac78f8e1a839c` run52024874128,
+artifact17942235998 SHA `4da88275afc716500b5ada51cfeabd0b238172aad2836b264d9f18eb9dba5c1d`.
+Four measured partial (first show, stack second/third, short return;
+unique actual pairs1/5/6/4), long actual duration mismatch, both action
+cases and timer actual state-confirmed but no reliable raw sustained
+response. 8 actual hash-verified static native endpoint sheets plus8
+actual paired-frame ROI sheets. Observed visual-response settle differences
+138/74/219/181ms reflect sparse/differing active samples, not native input
+latency or exact timing; do not retune. Revised actual progressive layer
+geometry and exact source tertiary action colors verified above, current
+native shadow still faint/narrow vs source CSS approximation.
+
+Cumulative **116 state-green matched native case attempts** (102 measured
+partial,14 no reliable sustained raw response); 9 explicit unmatched
+profiles and28 failed-run diagnostic pairs (13 measured partial,15 no
+reliable response). Repeated variants and revisions, not unique families.
+**Zero certified frame parity.**
