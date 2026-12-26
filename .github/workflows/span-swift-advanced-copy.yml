@@ -1,0 +1,35 @@
+name: Compile exact public SwiftUI Advanced examples against real iOS SDK
+on:
+  push:
+    branches: ['codex/span-swift-advanced-copy-verified']
+    paths: ['.github/workflows/span-swift-advanced-copy.yml','media-packaging/swift-advanced/copyable-examples.json']
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Materialize all 15 exact source excerpts into a temporary Swift package
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('packages/swift/DocsCopyExamples')
+          target=root/'Sources/SpanDocsExamples';target.mkdir(parents=True,exist_ok=True)
+          snippets=json.loads(pathlib.Path('media-packaging/swift-advanced/copyable-examples.json').read_text())
+          assert len(snippets)==15
+          for name,code in snippets.items():
+              symbol='Example_'+name.replace('-','_')
+              code=code.replace('struct Example: View','struct '+symbol+': View',1)
+              (target/(symbol+'.swift')).write_text(code)
+          (root/'Package.swift').write_text('''// swift-tools-version: 5.9
+          import PackageDescription
+          let package = Package(name: "SpanDocsExamples", platforms: [.iOS(.v16), .macOS(.v13)], products: [.library(name: "SpanDocsExamples", targets: ["SpanDocsExamples"])], dependencies: [.package(path: "..")], targets: [.target(name:"SpanDocsExamples",dependencies:[.product(name:"SpanUI",package:"swift")])])
+          ''')
+          PY
+      - name: Compile actual documented SwiftUI examples using iOS Simulator SDK
+        working-directory: packages/swift/DocsCopyExamples
+        run: |
+          xcodebuild -version
+          xcodebuild -scheme SpanDocsExamples -destination 'generic/platform=iOS Simulator' -configuration Debug CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" build
