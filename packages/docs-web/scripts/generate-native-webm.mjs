@@ -6,6 +6,7 @@ import {createHash} from "node:crypto";
 import {fileURLToPath} from "node:url";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
+import {compareDecodedTimeline} from "./native-frame-timeline.mjs";
 const root=new URL("../public/native-videos/",import.meta.url);
 const check=()=>execFileSync(process.execPath,[fileURLToPath(new URL("./verify-native-videos.mjs",import.meta.url))],{stdio:"inherit"});
 check();
@@ -16,8 +17,9 @@ try{
   if(entry.webm)continue;
   const input=fileURLToPath(new URL(entry.file,root)),output=join(temp,"video.webm");
   let qualified=false;
+  const exactVfr=entry.framework==="kotlin"&&Boolean(entry.captureDetails);
   for(const crf of [28,24,20,16]){
-   execFileSync("ffmpeg",["-hide_banner","-loglevel","error","-y","-i",input,"-an","-c:v","libvpx-vp9","-crf",String(crf),"-b:v","0","-deadline","good","-cpu-used","2","-row-mt","1","-pix_fmt","yuv420p",output]);
+   execFileSync("ffmpeg",["-hide_banner","-loglevel","error","-y","-i",input,"-an",...(exactVfr?["-fps_mode","passthrough","-enc_time_base","1:1000"]:[]),"-c:v","libvpx-vp9","-crf",String(crf),"-b:v","0","-deadline","good","-cpu-used","2","-row-mt","1","-pix_fmt","yuv420p",output]);
    const log=execFileSync("ffmpeg",["-hide_banner","-loglevel","info","-i",input,"-i",output,"-lavfi","[0:v]settb=AVTB,setpts=PTS-STARTPTS[a];[1:v]settb=AVTB,setpts=PTS-STARTPTS[b];[a][b]ssim=stats_file=-","-f","null","-"],{encoding:"utf8",stdio:["ignore","pipe","ignore"]});
    const vals=[...log.matchAll(/All:([\d.]+)/g)].map(x=>Number(x[1]));
    const ssim=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
@@ -25,10 +27,11 @@ try{
    const stream=probe.streams.find(s=>s.codec_type==="video"),durationMs=Math.round(Number(probe.format.duration)*1000);
    if(ssim<.97)continue;
    if(bytes<1024||bytes>Math.min(25000000,Math.max(25000,entry.bytes*2))||stream?.width!==entry.width||stream?.height!==entry.height||Math.abs(durationMs-entry.durationMs)>Math.max(150,entry.durationMs*.02))continue;
+   const timelineVerification=exactVfr?compareDecodedTimeline(input,output):undefined;
    const purpose=bytes<=entry.bytes*.85?"smaller":"compatibility";
    const data=await readFile(output),file=entry.framework+"/"+entry.componentId+".webm";
    await writeFile(new URL(file,root),data);
-   entry.webm={file,codec:"vp9",purpose,width:entry.width,height:entry.height,durationMs,bytes,sha256:createHash("sha256").update(data).digest("hex"),sourceSha256:entry.sha256,ssim};
+   entry.webm={file,codec:"vp9",purpose,width:entry.width,height:entry.height,durationMs,bytes,sha256:createHash("sha256").update(data).digest("hex"),sourceSha256:entry.sha256,ssim,...(timelineVerification?{timelineVerification}:{})};
    console.log(entry.file+" -> "+file+" "+bytes+" B vs "+entry.bytes+" B, SSIM "+ssim.toFixed(6)+" ("+purpose+")");
    qualified=true;break;
   }

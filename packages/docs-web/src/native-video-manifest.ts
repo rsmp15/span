@@ -4,9 +4,10 @@ import componentPins from "./native-video-component-pins.json";
 export type NativeFramework = "flutter" | "swiftui" | "kotlin";
 export type NativeVideoDevice = {platform:"android"|"ios";name:string;osVersion:string;simulator:boolean};
 export type ThumbnailAsset = {file:string; width:number; height:number; bytes:number; sha256:string};
-export type NativeWebM = ThumbnailAsset & {codec:"vp9"; durationMs:number;sourceSha256:string;ssim:number;purpose:"smaller"|"compatibility"};
+export type NativeWebM = ThumbnailAsset & {codec:"vp9"; durationMs:number;sourceSha256:string;ssim:number;timelineVerification?:{frameCount:number;maxTimestampDeltaUs:number};purpose:"smaller"|"compatibility"};
 export type NativeThumbnail = {poster:ThumbnailAsset; animation?:ThumbnailAsset; durationMs?:number; sourceSha256:string};
-export type NativeCaptureDetails={assertedBefore:string;assertedAfter:string;beforeSha256:string;afterSha256:string;artifactId:number;artifactSha256:string;artifactUrl?:string;gestureBoundsPx?:number[];secondaryGestureBoundsPx?:number[];gestureDispatchSecondsAfterHostRecordStart?:number;recording:{method:string;nativeSourceDurationMs:number;normalizedDurationMs:number;timelineScale:number;finalFrameHoldMs:number;distinctDecodedFrames:number;sampleCount?:number;sampleElapsedMs?:number[];distinctSourceFrames?:number;captureElapsedMs?:number}};
+export type NativeContainerTimingCorrection={originalSha256:string;originalDurationMs:number;correctedDurationMs:number;newSha256:string;method:string;allEncodedPacketPayloadHashesAndPtsDtsEqual:true;allDecodedFramePixelHashesAndPtsEqual:true;frameCount:number;oldFinalDecodeSampleDeltaMs:number;newFinalDecodeSampleDeltaMs:number;sttsRowSplit:boolean};
+export type NativeCaptureDetails={assertedBefore:string;assertedAfter:string;beforeSha256:string;afterSha256:string;artifactId:number;artifactSha256:string;artifactUrl?:string;originalArtifactId?:number;originalArtifactSha256?:string;originalArtifactUrl?:string;containerCorrectionRun?:string;gestureBoundsPx?:number[];secondaryGestureBoundsPx?:number[];gestureDispatchSecondsAfterHostRecordStart?:number;recording:{method:string;nativeSourceDurationMs:number;normalizedDurationMs:number;timelineScale:number;finalFrameHoldMs:number;distinctDecodedFrames:number;sampleCount?:number;sampleElapsedMs?:number[];distinctSourceFrames?:number;captureElapsedMs?:number;containerTimingCorrection?:NativeContainerTimingCorrection}};
 export type NativeVideoEntry = {
   componentId:string; framework:NativeFramework; file:string;
   sourceCommit:string; sourceRun:string; implementationCommit?:string; captureNote?:string; captureDetails?:NativeCaptureDetails; device:NativeVideoDevice;
@@ -35,6 +36,8 @@ export function isVerifiedVideo(value:unknown,componentIds:Set<string>): value i
   if(entry.captureDetails){
     const d=entry.captureDetails,r=d.recording;
     if(!isText(d.assertedBefore,1,400)||!isText(d.assertedAfter,1,400)||d.assertedBefore===d.assertedAfter||![d.beforeSha256,d.afterSha256,d.artifactSha256].every(v=>/^[a-f0-9]{64}$/.test(v))||!Number.isSafeInteger(d.artifactId)||d.artifactId<=0||!r||!isText(r.method,4,300)||!intIn(r.nativeSourceDurationMs,1,60000)||r.normalizedDurationMs!==entry.durationMs||r.timelineScale!==1||!intIn(r.finalFrameHoldMs,0,60000)||!intIn(r.distinctDecodedFrames,2,10000))return false;
+    if(d.originalArtifactId!==undefined&&(!Number.isSafeInteger(d.originalArtifactId)||d.originalArtifactId<=0||!/^[a-f0-9]{64}$/.test(d.originalArtifactSha256??"")||!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/artifacts\/\d+$/.test(d.originalArtifactUrl??"")))return false;
+    if(r.containerTimingCorrection){const c=r.containerTimingCorrection;if(!d.originalArtifactId||!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/.test(d.containerCorrectionRun??"")||!/^[a-f0-9]{64}$/.test(c.originalSha256)||c.newSha256!==entry.sha256||c.originalSha256===entry.sha256||!intIn(c.originalDurationMs,500,60000)||c.correctedDurationMs!==entry.durationMs||!isText(c.method,4,300)||c.allEncodedPacketPayloadHashesAndPtsDtsEqual!==true||c.allDecodedFramePixelHashesAndPtsEqual!==true||!intIn(c.frameCount,2,10000)||!intIn(c.oldFinalDecodeSampleDeltaMs,1,60000)||!intIn(c.newFinalDecodeSampleDeltaMs,1,60000)||typeof c.sttsRowSplit!=="boolean")return false;}
     if(d.artifactUrl!==undefined&&!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/artifacts\/\d+$/.test(d.artifactUrl))return false;
     for(const bounds of [d.gestureBoundsPx,d.secondaryGestureBoundsPx])if(bounds){if(!Array.isArray(bounds)||bounds.length!==4||!bounds.every(Number.isFinite))return false;const [x1,y1,x2,y2]=bounds;if(x1<0||y1<0||x1>=x2||y1>=y2||x2>entry.width||y2>entry.height)return false;}
   }
@@ -47,6 +50,7 @@ export function isVerifiedVideo(value:unknown,componentIds:Set<string>): value i
   if(entry.webm!==undefined){
     const w=entry.webm;
     if(!w||w.file!==entry.framework+"/"+entry.componentId+".webm"||w.codec!=="vp9"||w.sourceSha256!==entry.sha256||w.width!==entry.width||w.height!==entry.height||!intIn(w.durationMs,500,60000)||Math.abs(w.durationMs-entry.durationMs)>Math.max(150,entry.durationMs*.02)||!["smaller","compatibility"].includes(w.purpose)||!intIn(w.bytes,1024,w.purpose==="smaller"?Math.floor(entry.bytes*.85):Math.min(25000000,Math.max(25000,entry.bytes*2)))||!/^[a-f0-9]{64}$/.test(w.sha256)||!Number.isFinite(w.ssim)||w.ssim<.97||w.ssim>1)return false;
+    if(entry.framework==="kotlin"&&entry.captureDetails&&(!w.timelineVerification||!intIn(w.timelineVerification.frameCount,2,10000)||w.timelineVerification.maxTimestampDeltaUs!==0))return false;
   }
   if(entry.thumbnail!==undefined){
     const t=entry.thumbnail;

@@ -53,12 +53,16 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   const [mediaReady,setMediaReady]=useState(false);
   const [position,setPosition]=useState(0);
   const [seekEnd,setSeekEnd]=useState(0);
-  const durationSeconds=entry.durationMs/1000;
+  const [mediaDuration,setMediaDuration]=useState<number|null>(null);
+  const expectedDuration=(preferWebM&&entry.webm?entry.webm.durationMs:entry.durationMs)/1000;
+  const durationSeconds=mediaDuration??expectedDuration;
   function updateMediaTime(){
     const media=video.current;if(!media)return;
     if(Number.isFinite(media.currentTime))setPosition(media.currentTime);
+    const actual=Number.isFinite(media.duration)&&media.duration>0?media.duration:null;
+    setMediaDuration(actual);
     const end=media.seekable.length?media.seekable.end(media.seekable.length-1):0;
-    setSeekEnd(Number.isFinite(end)?Math.min(end,durationSeconds):0);
+    setSeekEnd(Number.isFinite(end)?Math.min(end,actual??expectedDuration):0);
   }
   function seek(value:number){
     const media=video.current;if(!media||!media.seekable.length)return;
@@ -170,7 +174,8 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
         playsInline
         loop={prefKnown&&!reduced}
         controls={browserControls}
-        onLoadStart={()=>{setMediaReady(false);setPosition(0);setSeekEnd(0);}}
+        onLoadStart={()=>{setMediaReady(false);setPosition(0);setSeekEnd(0);setMediaDuration(null);}}
+        onDurationChange={updateMediaTime}
         onLoadedMetadata={updateMediaTime}
         onLoadedData={()=>{setMediaReady(true);updateMediaTime();}}
         onCanPlay={()=>{setMediaReady(true);updateMediaTime();}}
@@ -194,7 +199,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={focused} aria-label="Focus component" onClick={()=>setFocused(v=>!v)}>{focused?"Show full device":"Focus component"}</button>
       {annotation&&<button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" disabled={reduced} aria-pressed={presentation&&!reduced} onClick={()=>setPresentation(v=>!v)}>{presentation&&!reduced?"Hide guided motion":"Show guided motion"}</button>}
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={browserControls} onClick={()=>setBrowserControls(v=>!v)}>{browserControls?"Hide browser controls":"Show browser controls"}</button>
-      <span className="span-setup">{formatDuration(entry.durationMs)} · Muted · {preferWebM?"WebM VP9":"MP4"}</span>
+      <span className="span-setup">{formatDuration(durationSeconds*1000)} · Muted · {preferWebM?"WebM VP9":"MP4"}</span>
     </div>
     <div className="native-video-timeline">
       <label className="sr-only" htmlFor="native-recording-seek">Seek recording</label>
@@ -216,7 +221,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
         <a className="span-source" href={entry.sourceRun}>Capture run ↗</a><a className="span-source" href={"./native-videos/"+entry.file} download>Original MP4 ↓</a>
       </div>
       {entry.captureNote&&<p className="span-setup">{entry.captureNote}</p>}
-      {entry.captureDetails&&<details className="span-setup mt-2"><summary>Captured state and evidence</summary><p>Before: {entry.captureDetails.assertedBefore} · After: {entry.captureDetails.assertedAfter}</p><p>Actual source method: {entry.captureDetails.recording.method}; distinct decoded frames: {entry.captureDetails.recording.distinctDecodedFrames}.</p>{entry.captureDetails.gestureDispatchSecondsAfterHostRecordStart!==undefined&&<p>Host-relative gesture dispatch: {entry.captureDetails.gestureDispatchSecondsAfterHostRecordStart.toFixed(3)}s after capture start (not an exact decoded media PTS).</p>}<p>Before screenshot SHA‑256: <code className="native-video-checksum">{entry.captureDetails.beforeSha256}</code></p><p>After screenshot SHA‑256: <code className="native-video-checksum">{entry.captureDetails.afterSha256}</code></p>{entry.captureDetails.artifactUrl&&<a className="span-source" href={entry.captureDetails.artifactUrl}>Exact native capture evidence archive ↗</a>}</details>}
+      {entry.captureDetails&&<details className="span-setup mt-2"><summary>Captured state and evidence</summary><p>Before: {entry.captureDetails.assertedBefore} · After: {entry.captureDetails.assertedAfter}</p><p>Actual source method: {entry.captureDetails.recording.method}; distinct decoded frames: {entry.captureDetails.recording.distinctDecodedFrames}.</p>{entry.webm?.timelineVerification&&<p>VP9 alternative: {entry.webm.timelineVerification.frameCount} decoded display timestamps verified equal to the canonical MP4; maximum timestamp delta {entry.webm.timelineVerification.maxTimestampDeltaUs}µs.</p>}{mediaDuration!==null&&Math.abs(mediaDuration-expectedDuration)>.01&&<p>Current browser timeline: {mediaDuration.toFixed(3)}s; container duration: {expectedDuration.toFixed(3)}s. Seek controls follow the browser’s available decoded range.</p>}{entry.captureDetails.gestureDispatchSecondsAfterHostRecordStart!==undefined&&<p>Host-relative gesture dispatch: {entry.captureDetails.gestureDispatchSecondsAfterHostRecordStart.toFixed(3)}s after capture start (not an exact decoded media PTS).</p>}<p>Before screenshot SHA‑256: <code className="native-video-checksum">{entry.captureDetails.beforeSha256}</code></p><p>After screenshot SHA‑256: <code className="native-video-checksum">{entry.captureDetails.afterSha256}</code></p>{entry.captureDetails.recording.containerTimingCorrection&&<><p>Container metadata correction only: original reported {entry.captureDetails.recording.containerTimingCorrection.originalDurationMs}ms, corrected {entry.captureDetails.recording.containerTimingCorrection.correctedDurationMs}ms. All {entry.captureDetails.recording.containerTimingCorrection.frameCount} decoded frame pixels and presentation timestamps, plus encoded packet payloads and PTS/DTS, verified unchanged; no re-encoding or fabricated frames.</p><p>Original recording SHA‑256: <code className="native-video-checksum">{entry.captureDetails.recording.containerTimingCorrection.originalSha256}</code></p>{entry.captureDetails.containerCorrectionRun&&<a className="span-source" href={entry.captureDetails.containerCorrectionRun}>Container-only verification ↗</a>}</>}{entry.captureDetails.originalArtifactUrl&&<a className="span-source" href={entry.captureDetails.originalArtifactUrl}>Original capture evidence archive ↗</a>}{entry.captureDetails.artifactUrl&&<a className="span-source" href={entry.captureDetails.artifactUrl}>{entry.captureDetails.originalArtifactUrl?"Verified playback and capture evidence archive":"Exact native capture evidence archive"} ↗</a>}</details>}
       <details className="span-setup mt-2"><summary>Recording checksum and dimensions</summary><code className="native-video-checksum">{entry.sha256}</code><p>{entry.width} × {entry.height} · {(entry.bytes/1024/1024).toFixed(2)} MiB</p></details>
     </div>
   </div>;

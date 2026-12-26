@@ -48,6 +48,13 @@ for source in sources:
                 assert entry["file"]==path
                 mp4=z.read(path)
                 assert len(mp4)==entry["bytes"] and digest(mp4)==entry["sha256"]
+                correction=source.get("containerCorrections",{}).get(cid)
+                actual_correction=entry.get("recording",{}).get("containerTimingCorrection")
+                assert actual_correction==correction, "Unapproved container timing correction: "+cid
+                if correction:
+                    assert correction["newSha256"]==entry["sha256"] and correction["correctedDurationMs"]==entry["durationMs"]
+                    assert correction["allEncodedPacketPayloadHashesAndPtsDtsEqual"] is True and correction["allDecodedFramePixelHashesAndPtsEqual"] is True
+                    assert entry["containerCorrectionRun"]==f"https://github.com/rsmp15/span/actions/runs/{source['artifactRun']}"
             for prior in persisted:
                 assert source.get("replaceExisting",False)
                 cid=prior["componentId"]
@@ -85,6 +92,12 @@ for source in sources:
                         extra["artifactId"]=int(source["artifactId"])
                         extra["artifactSha256"]=source["artifactSha256"]
                         if "artifactRun" in source:extra["artifactUrl"]=f"https://github.com/rsmp15/span/actions/runs/{source['artifactRun']}/artifacts/{source['artifactId']}"
+                        original=source.get("originalArtifact")
+                        if original:
+                            extra["originalArtifactId"]=int(original["id"])
+                            extra["originalArtifactSha256"]=original["sha256"]
+                            extra["originalArtifactUrl"]=f"https://github.com/rsmp15/span/actions/runs/{original['run']}/artifacts/{original['id']}"
+                        if entry.get("containerCorrectionRun"):extra["containerCorrectionRun"]=entry["containerCorrectionRun"]
                         data["captureDetails"]=extra
                         data["captureNote"]+=f" Source capture reported {recording['nativeSourceDurationMs']} ms; delivered {entry['durationMs']} ms; timeline scale {recording['timelineScale']}; {recording['distinctDecodedFrames']} distinct decoded frames."
                 elif entry.get("presentation"):

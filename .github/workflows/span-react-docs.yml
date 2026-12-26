@@ -58,6 +58,12 @@ jobs:
           else
             node scripts/generate-native-webm.mjs
           fi
+      - name: Verify native VFR source and alternative playback in real Chrome
+        working-directory: packages/docs-web
+        run: |
+          if ! command -v google-chrome >/dev/null; then npx playwright install chrome; fi
+          google-chrome --version
+          node scripts/test-native-vfr-chrome.mjs
       - name: Partition verified native metadata for efficient mobile loading
         working-directory: packages/docs-web
         run: node scripts/split-native-manifest.mjs

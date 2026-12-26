@@ -1489,9 +1489,9 @@
   },
   {
     "framework": "kotlin",
-    "artifactId": 17935416876,
-    "artifactSha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
-    "artifactRun": "52007089011",
+    "artifactId": 17935208781,
+    "artifactSha256": "79015f566ccc6a7014d5f13b3f2f26d457329a4c73ea94e6750ae160e10d6f8c",
+    "artifactRun": "52009955299",
     "implementationCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
     "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
     "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
@@ -1554,7 +1554,7 @@
       "glass-button": {
         "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
         "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
-        "sha256": "f818b2aa03280ba521dfc2f5427d3f2eae25933804ceade05667b3a0ec1f7fc3"
+        "sha256": "23c903ad4c931c591e29e9686ffda1273f06c2b1ae4c7f69f15abcba364a2124"
       },
       "glass-card": {
         "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
@@ -1569,12 +1569,12 @@
       "glass-morphing-controls": {
         "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
         "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
-        "sha256": "cc97bd562519d42d7e53ffe5d6c49ba64b331d9a27963a74812b4cd59b5aec59"
+        "sha256": "914903a6b4d92a19339cd9628b59b9af2b8c54781abad63e0d336888052ef2cb"
       },
       "glass-navigation-bar": {
         "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
         "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
-        "sha256": "a0dd8f79737e739a5d3011771ddda338df79274623e727778f76d82dbe38f114"
+        "sha256": "9b3005a2241668be56be5982f996eec6615e7ea5bc34f3a017d0960b311d25a0"
       },
       "glass-search-bar": {
         "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
@@ -1589,7 +1589,7 @@
       "glass-sheet": {
         "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
         "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
-        "sha256": "11a3affb7754325ffa8b79521aed61827b513f6e4911bef1177d7f2c295e395c"
+        "sha256": "9f92c8fd409925041b5f5908ef2aecef63141d2ccd081b60bafb8dd4574a12c4"
       },
       "glass-slider": {
         "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
@@ -1604,7 +1604,7 @@
       "glass-tab-bar": {
         "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
         "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
-        "sha256": "d0f8facbf6fc17020c1bc8cc08b4e6722f3125ce96e9810579018cb6d9e8653e"
+        "sha256": "7e2664b9f0801a45e20a205e792cdb96bf47a771ee94e1e3cdc1bd48cefff407"
       },
       "glass-toolbar": {
         "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
@@ -1660,6 +1660,78 @@
         "captureCommit": "3831c7a17e81f2f476fb33d327717c20df8322b6",
         "sourceRun": "https://github.com/rsmp15/span/actions/runs/52005053502",
         "sha256": "f128824219983ed26c59cab1fda03894fc12ec3c5893e883dbb8f9b0afe52b51"
+      }
+    },
+    "originalArtifact": {
+      "id": 17935416876,
+      "sha256": "eede6e23f6c1cb0bb6fe96fd38c713bb689b9d9463d0d12fefa847fcd5424d98",
+      "run": "52007089011"
+    },
+    "containerCorrections": {
+      "glass-button": {
+        "originalSha256": "f818b2aa03280ba521dfc2f5427d3f2eae25933804ceade05667b3a0ec1f7fc3",
+        "originalDurationMs": 5017,
+        "correctedDurationMs": 5394,
+        "newSha256": "23c903ad4c931c591e29e9686ffda1273f06c2b1ae4c7f69f15abcba364a2124",
+        "method": "ISO-BMFF final stts decode-duration metadata correction to existing mvhd presentation extent; no re-encoding",
+        "allEncodedPacketPayloadHashesAndPtsDtsEqual": true,
+        "allDecodedFramePixelHashesAndPtsEqual": true,
+        "frameCount": 24,
+        "oldFinalDecodeSampleDeltaMs": 125,
+        "newFinalDecodeSampleDeltaMs": 502,
+        "sttsRowSplit": false
+      },
+      "glass-morphing-controls": {
+        "originalSha256": "cc97bd562519d42d7e53ffe5d6c49ba64b331d9a27963a74812b4cd59b5aec59",
+        "originalDurationMs": 3444,
+        "correctedDurationMs": 4456,
+        "newSha256": "914903a6b4d92a19339cd9628b59b9af2b8c54781abad63e0d336888052ef2cb",
+        "method": "ISO-BMFF final stts decode-duration metadata correction to existing mvhd presentation extent; no re-encoding",
+        "allEncodedPacketPayloadHashesAndPtsDtsEqual": true,
+        "allDecodedFramePixelHashesAndPtsEqual": true,
+        "frameCount": 11,
+        "oldFinalDecodeSampleDeltaMs": 203,
+        "newFinalDecodeSampleDeltaMs": 1215,
+        "sttsRowSplit": true
+      },
+      "glass-navigation-bar": {
+        "originalSha256": "a0dd8f79737e739a5d3011771ddda338df79274623e727778f76d82dbe38f114",
+        "originalDurationMs": 3204,
+        "correctedDurationMs": 4058,
+        "newSha256": "9b3005a2241668be56be5982f996eec6615e7ea5bc34f3a017d0960b311d25a0",
+        "method": "ISO-BMFF final stts decode-duration metadata correction to existing mvhd presentation extent; no re-encoding",
+        "allEncodedPacketPayloadHashesAndPtsDtsEqual": true,
+        "allDecodedFramePixelHashesAndPtsEqual": true,
+        "frameCount": 9,
+        "oldFinalDecodeSampleDeltaMs": 214,
+        "newFinalDecodeSampleDeltaMs": 1068,
+        "sttsRowSplit": true
+      },
+      "glass-sheet": {
+        "originalSha256": "11a3affb7754325ffa8b79521aed61827b513f6e4911bef1177d7f2c295e395c",
+        "originalDurationMs": 5101,
+        "correctedDurationMs": 7086,
+        "newSha256": "9f92c8fd409925041b5f5908ef2aecef63141d2ccd081b60bafb8dd4574a12c4",
+        "method": "ISO-BMFF final stts decode-duration metadata correction to existing mvhd presentation extent; no re-encoding",
+        "allEncodedPacketPayloadHashesAndPtsDtsEqual": true,
+        "allDecodedFramePixelHashesAndPtsEqual": true,
+        "frameCount": 11,
+        "oldFinalDecodeSampleDeltaMs": 283,
+        "newFinalDecodeSampleDeltaMs": 2268,
+        "sttsRowSplit": true
+      },
+      "glass-tab-bar": {
+        "originalSha256": "d0f8facbf6fc17020c1bc8cc08b4e6722f3125ce96e9810579018cb6d9e8653e",
+        "originalDurationMs": 2582,
+        "correctedDurationMs": 4390,
+        "newSha256": "7e2664b9f0801a45e20a205e792cdb96bf47a771ee94e1e3cdc1bd48cefff407",
+        "method": "ISO-BMFF final stts decode-duration metadata correction to existing mvhd presentation extent; no re-encoding",
+        "allEncodedPacketPayloadHashesAndPtsDtsEqual": true,
+        "allDecodedFramePixelHashesAndPtsEqual": true,
+        "frameCount": 9,
+        "oldFinalDecodeSampleDeltaMs": 258,
+        "newFinalDecodeSampleDeltaMs": 2066,
+        "sttsRowSplit": false
       }
     }
   }

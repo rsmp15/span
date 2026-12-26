@@ -13,6 +13,7 @@ const snippets=JSON.parse(await readFile(new URL("../src/snippets.json",import.m
 assert.equal(manifest.schemaVersion,1);
 assert.ok(Array.isArray(manifest.videos)&&manifest.videos.length<=Object.values(snippets).reduce((n,examples)=>n+Object.keys(examples).length,0));
 const seen=new Set(), seenThumbnails=new Set(),seenWebM=new Set();
+import {compareDecodedTimeline} from "./native-frame-timeline.mjs";
 import {verifyThumbnail} from './native-thumbnail-format.mjs';
 const validText=(v,min,max)=>typeof v==="string"&&v.trim().length>=min&&v.length<=max;
 const intIn=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
@@ -34,8 +35,10 @@ for(const entry of manifest.videos){
     assert.ok(validText(d.assertedBefore,1,400)&&validText(d.assertedAfter,1,400)&&d.assertedBefore!==d.assertedAfter);
     assert.match(d.beforeSha256,/^[a-f0-9]{64}$/);assert.match(d.afterSha256,/^[a-f0-9]{64}$/);assert.match(d.artifactSha256,/^[a-f0-9]{64}$/);
     assert.ok(Number.isSafeInteger(d.artifactId)&&d.artifactId>0);
+    if(d.originalArtifactId!==undefined){assert.ok(Number.isSafeInteger(d.originalArtifactId)&&d.originalArtifactId>0);assert.match(d.originalArtifactSha256,/^[a-f0-9]{64}$/);assert.match(d.originalArtifactUrl,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/artifacts\/\d+$/);}
     if(d.artifactUrl)assert.match(d.artifactUrl,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/artifacts\/\d+$/);
     assert.ok(r&&validText(r.method,4,300)&&intIn(r.nativeSourceDurationMs,1,60000)&&r.normalizedDurationMs===durationMs&&r.timelineScale===1&&intIn(r.finalFrameHoldMs,0,60000)&&intIn(r.distinctDecodedFrames,2,10000));
+    if(r.containerTimingCorrection){const c=r.containerTimingCorrection;assert.ok(d.originalArtifactId&&d.containerCorrectionRun);assert.match(d.containerCorrectionRun,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/);assert.match(c.originalSha256,/^[a-f0-9]{64}$/);assert.equal(c.newSha256,sha256);assert.ok(c.originalSha256!==sha256&&intIn(c.originalDurationMs,500,60000)&&c.correctedDurationMs===durationMs&&validText(c.method,4,300)&&c.allEncodedPacketPayloadHashesAndPtsDtsEqual===true&&c.allDecodedFramePixelHashesAndPtsEqual===true&&intIn(c.frameCount,2,10000)&&intIn(c.oldFinalDecodeSampleDeltaMs,1,60000)&&intIn(c.newFinalDecodeSampleDeltaMs,1,60000)&&typeof c.sttsRowSplit==="boolean");}
     if(r.sampleElapsedMs!==undefined){assert.ok(Array.isArray(r.sampleElapsedMs)&&r.sampleElapsedMs.length===r.sampleCount&&r.sampleElapsedMs.every((v,i,a)=>Number.isFinite(v)&&v>=0&&(i===0||v>=a[i-1])));}
     for(const bounds of [d.gestureBoundsPx,d.secondaryGestureBoundsPx])if(bounds){assert.ok(Array.isArray(bounds)&&bounds.length===4&&bounds.every(Number.isFinite));const [x1,y1,x2,y2]=bounds;assert.ok(x1>=0&&y1>=0&&x1<x2&&y1<y2&&x2<=width&&y2<=height);}
     if(d.gestureDispatchSecondsAfterHostRecordStart!==undefined)assert.ok(Number.isFinite(d.gestureDispatchSecondsAfterHostRecordStart)&&d.gestureDispatchSecondsAfterHostRecordStart>=0);
@@ -77,6 +80,10 @@ for(const entry of manifest.videos){
     const stream=result.streams.find(stream=>stream.codec_type==="video");
     assert.equal(stream?.codec_name,"vp9");assert.equal(stream.width,width);assert.equal(stream.height,height);
     assert.ok(Math.abs(Number(result.format.duration)*1000-w.durationMs)<=Math.max(150,w.durationMs*.02));
+    if(framework==="kotlin"&&entry.captureDetails){
+      assert.ok(w.timelineVerification&&intIn(w.timelineVerification.frameCount,2,10000)&&w.timelineVerification.maxTimestampDeltaUs===0,"Missing exact VFR timeline evidence");
+      assert.deepEqual(compareDecodedTimeline(fileURLToPath(new URL(file,root)),fileURLToPath(target)),w.timelineVerification,"Derived presentation timestamps changed");
+    }
     assert.ok(!seenWebM.has(expected));seenWebM.add(expected);
   }
   if(entry.thumbnail){
