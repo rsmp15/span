@@ -297,6 +297,7 @@ Future<T?> showSpanGlassSheet<T>({
   String? title,
   fg.Backdrop backdrop = fg.nativeBackdrop,
   fg.LiquidGlassColors? colors,
+  fg.GlassQuality? quality,
 }) => showModalBottomSheet<T>(
   context: context,
   isScrollControlled: true,
@@ -304,11 +305,14 @@ Future<T?> showSpanGlassSheet<T>({
   backgroundColor: Colors.transparent,
   elevation: 0,
   showDragHandle: false,
-  builder: (sheetContext) => fg.LiquidGlassTheme(
-    colors:colors??fg.LiquidGlassColors.forBrightness(Theme.of(sheetContext).brightness),
-    child:SpanGlassSheet(backdrop:backdrop,items:items,title:title,
-      onSelected:(_) => Navigator.of(sheetContext).pop()),
-  ),
+  builder: (sheetContext) {
+    final sheet=SpanGlassSheet(backdrop:backdrop,items:items,title:title,
+      onSelected:(_) => Navigator.of(sheetContext).pop());
+    return fg.LiquidGlassTheme(
+      colors:colors??fg.LiquidGlassColors.forBrightness(Theme.of(sheetContext).brightness),
+      child:quality==null?sheet:fg.GlassQualityScope(quality:quality,child:sheet),
+    );
+  },
 );
 
 /// Flutter SDK text editing inside a live refractive capsule. This avoids

@@ -103,6 +103,19 @@ Future<void> verifyGlassInteractions(WidgetTester tester,{Future<void> Function(
 }
 
 void main() {
+  testWidgets('explicit plain quality follows the actual modal route', (tester) async {
+    await tester.pumpWidget(const GalleryApp(initialComponent:'glass-sheet'));
+    await tester.pump(const Duration(milliseconds:400));
+    await tester.tap(find.byKey(const ValueKey('glass-quality')));
+    await tester.pump(const Duration(milliseconds:400));
+    await tester.tap(find.text('Open sheet'));
+    await tester.pump(const Duration(milliseconds:600));
+    expect(find.ancestor(of:find.byType(SpanGlassSheet),matching:find.byType(GlassQualityScope)),findsOneWidget);
+    await tester.tap(find.text('Dark'));
+    await tester.pump(const Duration(milliseconds:600));
+    expect(tester.takeException(),isNull);
+  });
+
   testWidgets('stock Flutter dark host and high-contrast fallback use explicit actual palette', (tester) async {
     await tester.pumpWidget(const GalleryApp(initialComponent:'glass-card',initialBrightness:Brightness.dark));
     await tester.pump(const Duration(milliseconds:400));

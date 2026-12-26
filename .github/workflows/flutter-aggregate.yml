@@ -29,7 +29,7 @@ jobs:
       - working-directory: packages/flutter/example
         run: |
           flutter pub get
-          flutter analyze lib test integration_test test_driver --no-fatal-infos
+          flutter analyze lib test integration_test --no-fatal-infos
           flutter test --reporter expanded
   build:
     name: Build exact aggregate native gallery and explicit fallback

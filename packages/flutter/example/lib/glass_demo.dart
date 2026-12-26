@@ -94,7 +94,7 @@ class _GlassDemoState extends State<GlassDemo> {
           background: const _Wallpaper(),
           builder: (_, backdrop) => Padding(
             padding: const EdgeInsets.all(12),
-            child: _control(backdrop),
+            child: _control(backdrop, quality),
           ),
         ),
         const SizedBox(height: 16),
@@ -110,7 +110,7 @@ class _GlassDemoState extends State<GlassDemo> {
     );
   }
 
-  Widget _control(Backdrop backdrop) => switch (widget.family) {
+  Widget _control(Backdrop backdrop, GlassQuality? quality) => switch (widget.family) {
     'button' => SpanGlassButton(
       backdrop: backdrop, tooltip: 'Glass action', onPressed: () => update('Pressed'),
       child: const Text('Continue'),
@@ -144,7 +144,7 @@ class _GlassDemoState extends State<GlassDemo> {
     'sheet' => SpanGlassButton(
       backdrop: backdrop, child: const Text('Open sheet'),
       onPressed: () => showSpanGlassSheet<void>(
-        context: context, backdrop: backdrop, title: 'Choose appearance',
+        context: context, backdrop: backdrop, quality: quality, title: 'Choose appearance',
         items: [
           for (final label in ['Light', 'Dark', 'System'])
             LiquidSheetItem(label: label, isSelected: status == label, onSelected: () => update(label)),
