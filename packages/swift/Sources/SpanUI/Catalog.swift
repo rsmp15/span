@@ -41,7 +41,7 @@ public struct SpanComponentExample: View {
     @State private var text=""
     @State private var code=""
     @State private var selected="News"
-    @State private var options:Set<String>=["news"]
+    @State private var options: Set<String> = ["news"]
     @State private var tags=[SpanTag("news",title:"News"),SpanTag("travel",title:"Travel"),SpanTag("gaming",title:"Gaming")]
     @State private var slider=40.0
     @State private var toast:String?
