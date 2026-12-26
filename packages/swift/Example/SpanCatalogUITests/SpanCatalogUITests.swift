@@ -104,4 +104,80 @@ final class SpanCatalogUITests: XCTestCase {
         disclosure.tap()
         XCTAssertTrue(app.staticTexts["A cross-platform component system with native implementations."].waitForExistence(timeout:5))
     }
+
+    // These capture tests are only run by the dedicated recording workflow.
+    // Each launch routes to the actual catalog detail; the UI test taps the arm
+    // control, which disappears before the host starts recording the simulator.
+    private let recordingPilot = ["button","checkbox","switch","accordion","select","motion-checkbox","motion-bouncy-accordion","motion-add-to-cart"]
+
+    private func capture(_ id: String, _ app: XCUIApplication) {
+        app.terminate()
+        app.launchArguments = ["--span-capture", id]
+        app.launch()
+        XCTAssertTrue(app.navigationBars[id].waitForExistence(timeout: 8), id)
+        let arm = app.buttons["span-record-arm"]
+        XCTAssertTrue(arm.waitForExistence(timeout: 5), id)
+        arm.tap()
+        XCTAssertFalse(arm.exists, "Recording control must be hidden")
+        // The app writes its ready marker after 350ms. The host polls that
+        // marker every 100ms and records the simulator, not XCTest screenshots.
+        Thread.sleep(forTimeInterval: 1.25)
+        switch id {
+        case "button":
+            let button = app.buttons["sm"]
+            XCTAssertTrue(button.waitForExistence(timeout: 3))
+            button.tap()
+            let count = app.staticTexts["interaction-count"]
+            XCTAssertTrue(count.label.contains("1"))
+        case "checkbox":
+            let checkbox = app.buttons["Accept terms"]
+            XCTAssertTrue(checkbox.exists)
+            checkbox.tap()
+            XCTAssertEqual(checkbox.value as? String,"Checked")
+        case "switch":
+            let control = app.switches["Enabled"]
+            XCTAssertTrue(control.exists)
+            control.tap()
+            XCTAssertTrue(app.staticTexts["On"].waitForExistence(timeout:3))
+        case "accordion":
+            app.buttons["What is Span?"].tap()
+            XCTAssertTrue(app.staticTexts["A cross-platform component system with native implementations."].waitForExistence(timeout:3))
+        case "select":
+            let select = app.buttons.matching(NSPredicate(format:"label CONTAINS[c] %@", "News")).firstMatch
+            XCTAssertTrue(select.exists)
+            select.coordinate(withNormalizedOffset:CGVector(dx:0.15,dy:0.5)).tap()
+            let travel = app.buttons["Travel"]
+            XCTAssertTrue(travel.waitForExistence(timeout:3))
+            travel.tap()
+            XCTAssertTrue(app.staticTexts["Selected: Travel"].waitForExistence(timeout:3))
+        case "motion-checkbox":
+            let checkbox = app.buttons["Accept terms"]
+            XCTAssertTrue(checkbox.exists)
+            checkbox.tap()
+            XCTAssertTrue(checkbox.isSelected)
+        case "motion-bouncy-accordion":
+            app.buttons["What is motion?"].tap()
+            XCTAssertTrue(app.staticTexts["A spring-driven native component."].waitForExistence(timeout:3))
+        case "motion-add-to-cart":
+            app.buttons["Add to cart"].tap()
+            let qty = app.staticTexts["motion-quantity"]
+            XCTAssertTrue(qty.waitForExistence(timeout:3))
+            XCTAssertEqual(qty.label,"1")
+        default:
+            // Initial/rendered native example; no gesture is claimed.
+            break
+        }
+        // Do not terminate the app while the host capture is still running.
+        Thread.sleep(forTimeInterval: 5.0)
+    }
+
+    func testRecordPilot() {
+        let app = XCUIApplication()
+        for id in recordingPilot { capture(id, app) }
+    }
+
+    func testRecordAll() {
+        let app = XCUIApplication()
+        for id in ids + motionIDs { capture(id, app) }
+    }
 }
