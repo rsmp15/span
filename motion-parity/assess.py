@@ -257,6 +257,45 @@ def tracking_before_frame(path,meta):
     if img is None or img.shape[:2]!=(meta["heightPx"],meta["widthPx"]):return None
     return cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
 
+def write_actual_pair_sheet(path,feature,config,rf,cf,pairs):
+    """Static review sheet of a deterministic subset of real paired frames.
+
+    No synthetic/held/interpolated temporal samples. Each crop comes directly
+    from the already-decoded unique original PTS frame arrays. Same display
+    scale on both sides preserves visual size differences within feature ROIs.
+    """
+    if not pairs:return None
+    def crop(frame,roi):
+        h,w=frame.shape[:2];x,y,rw,rh=roi
+        return frame[round(y*h):round((y+rh)*h),round(x*w):round((x+rw)*w)]
+    indices=sorted({round(i*(len(pairs)-1)/max(1,min(6,len(pairs))-1)) for i in range(min(6,len(pairs)))})
+    examples=[]
+    for idx in indices:
+        ri,r,t,ci,c,u=pairs[idx]
+        examples.append((crop(rf[ri],config['reference']),crop(cf[ci],config['candidate']),ri,r,ci,c,t,u))
+    max_h=max(im.shape[0] for row in examples for im in row[:2])
+    max_w=max(im.shape[1] for row in examples for im in row[:2])
+    factor=min(4.0,480/max(1,max_w),300/max(1,max_h))
+    cw=max(320,round(max_w*factor)+12);ch=round(max_h*factor)+44
+    canvas=np.full((60+ch*len(examples),2*cw+16,3),247,np.uint8)
+    def caption(text,x,y,size=.43,color=(20,20,20)):
+        cv2.putText(canvas,text,(x,y),cv2.FONT_HERSHEY_SIMPLEX,size,color,1,cv2.LINE_AA)
+    caption("ACTUAL ORIGINAL PTS FRAMES - STATIC REVIEW, NO SYNTHESIZED FRAMES",8,18,.45)
+    caption(f"{feature}: showing {len(examples)}/{len(pairs)} unique native pairs; common display scale {factor:.2f}x",8,37,.43)
+    caption("Source / candidate actual feature crops; timestamps are raw unique PTS",8,54,.40)
+    for i,row in enumerate(examples):
+        a,b,ri,r,ci,c,t,u=row;top=60+i*ch
+        for side,im,idx,meta,relative,left in (("RN",a,ri,r,t,8),("Port",b,ci,c,u,cw+8)):
+            hh,ww=im.shape[:2];new=(max(1,round(ww*factor)),max(1,round(hh*factor)))
+            scaled=cv2.resize(im,new,interpolation=cv2.INTER_NEAREST if factor>=1 else cv2.INTER_AREA)
+            caption(f"{side} unique {idx}: raw {meta['tMs']:.1f} ms",left,top+16)
+            caption(f"response-relative {relative:.1f} ms; pair gap {abs(t-u):.1f} ms",left,top+32,.40)
+            y=top+36;x=left+(cw-scaled.shape[1])//2
+            canvas[y:y+scaled.shape[0],x:x+scaled.shape[1]]=scaled
+    if not cv2.imwrite(str(path),cv2.cvtColor(canvas,cv2.COLOR_RGB2BGR)):raise ValueError("Actual native static pair sheet write failed")
+    return {"file":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"displayedUniquePairs":len(examples),"allUniquePairs":len(pairs),
+            "method":"Actual decoded original native frame crops, same visualization scale, deterministic sample subset, not an animation or retimed clip."}
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--reference",required=True);p.add_argument("--candidate",required=True)
@@ -310,7 +349,7 @@ def main():
         rtrack=tracking_before_frame(a.reference,rm) if has_tracker else None
         ctrack=tracking_before_frame(a.candidate,cm) if has_tracker else None
         rr=process(rt,rf,config["features"],"reference",rtrack);cr=process(ct,cf,config["features"],"candidate",ctrack)
-        del rf,cf
+        # Retain already decoded frames only for bounded actual-pair still review sheets.
         for k,config_feature in config["features"].items():
             logical_markers(rr[k],rm,config_feature["reference"])
             logical_markers(cr[k],cm,config_feature["candidate"])
@@ -348,6 +387,7 @@ def main():
                 row["status"]="FEATURE_METRICS_AVAILABLE" if reliable and state_ok else "SPARSE_OR_UNVERIFIED_STATE_NO_PARITY_SCORE"
                 table,measurement=errors(rr[k],cr[k],pairs)
                 write_csv(out/f"native-paired-{k}.csv",table)
+                row["actualPairReviewSheet"]=write_actual_pair_sheet(out/f"actual-pair-review-{k}.png",k,config["features"][k],rf,cf,pairs)
                 # Retain measured differences even for sparse evidence but
                 # suppress pass-like tolerances in that case.
                 if not reliable or not state_ok:
@@ -355,6 +395,7 @@ def main():
                 row["pairedSampleMetrics"]=measurement
         else:
             report["status"]="NO_RELIABLE_SUSTAINED_RESPONSE_OR_SETTLE"
+        del rf,cf
     (out/"assessment.json").write_text(json.dumps(report,indent=2))
     print(json.dumps({"status":report["status"],"features":{k:{x:y for x,y in v.items() if x in ("status","uniquePairedFrames","minimumActiveCoverage")} for k,v in report["features"].items()}},indent=2))
 if __name__=="__main__":main()

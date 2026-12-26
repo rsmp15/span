@@ -141,7 +141,7 @@ def main():
                     "candidateOnlyRegions":evidence.get("candidateOnlyRegions"),
                     "featureStatuses":{k:{"status":f.get("status"),"uniquePairedFrames":f.get("uniquePairedFrames"),
                         "referenceActiveQuality":f.get("referenceActiveQuality"),"candidateActiveQuality":f.get("candidateActiveQuality"),
-                        "minimumActiveCoverage":f.get("minimumActiveCoverage"),"referenceStateEvidence":f.get("referenceStateEvidence"),
+                        "minimumActiveCoverage":f.get("minimumActiveCoverage"),"actualPairReviewSheet":f.get("actualPairReviewSheet"),"referenceStateEvidence":f.get("referenceStateEvidence"),
                         "candidateStateEvidence":f.get("candidateStateEvidence"),"referenceMarkerGeometryLogical":f.get("referenceMarkerGeometryLogical"),
                         "candidateMarkerGeometryLogical":f.get("candidateMarkerGeometryLogical"),"onsetDelayAfterGlobalResponseMs":f.get("onsetDelayAfterGlobalResponseMs"),
                         "settledDelayAfterGlobalResponseMs":f.get("settledDelayAfterGlobalResponseMs")} for k,f in evidence["features"].items()}})
