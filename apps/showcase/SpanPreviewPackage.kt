@@ -1,4 +1,6 @@
 package dev.span.host
+import android.app.Activity
+import android.content.Intent
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -18,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.lifecycle.LifecycleOwner
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
@@ -40,6 +43,7 @@ import dev.span.catalog.AdvancedExample
 import dev.span.ui.SpanTheme
 import dev.span.ui.motion.MotionTheme
 import io.flutter.embedding.android.FlutterTextureView
+import io.flutter.embedding.android.ExclusiveAppComponent
 import io.flutter.embedding.android.FlutterView
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
@@ -73,10 +77,10 @@ class SpanNativePreviewManager:SimpleViewManager<SpanNativePreview>(){
  override fun onAfterUpdateTransaction(view:SpanNativePreview){super.onAfterUpdateTransaction(view);view.update()}
  override fun onDropViewInstance(view:SpanNativePreview){view.dispose();super.onDropViewInstance(view)}
 }
-class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout(reactContext),LifecycleEventListener{
+class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout(reactContext),LifecycleEventListener,ActivityEventListener{
  var framework="";var componentId="";var variant="";var theme="light";var file="";var sha256="";var bytes=0
- private var previousKey="";private var engine:FlutterEngine?=null;private var flutter:FlutterView?=null;private var compose:ComposeView?=null;private var video:VideoView?=null
- init{reactContext.addLifecycleEventListener(this)}
+ private var previousKey="";private var activityAttached=false;private var engine:FlutterEngine?=null;private var flutter:FlutterView?=null;private var compose:ComposeView?=null;private var video:VideoView?=null
+ init{reactContext.addLifecycleEventListener(this);reactContext.addActivityEventListener(this)}
  private fun params()=LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT)
  fun update(){
   val key=listOf(framework,componentId,theme,if(hasFocusedVariant(componentId,variant))variant else "",file,sha256,bytes.toString()).joinToString(":")
@@ -86,7 +90,7 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
   when(framework){
    "flutter"->{val e=FlutterEngine(reactContext);engine=e
      val route=Uri.Builder().path("/preview").appendQueryParameter("componentId",componentId).appendQueryParameter("theme",theme).appendQueryParameter("variant",variant).build().toString()
-     e.navigationChannel.setInitialRoute(route);e.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault())
+     e.navigationChannel.setInitialRoute(route);attachFlutterActivity(e);e.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault())
      val v=FlutterView(reactContext,FlutterTextureView(reactContext));flutter=v;v.attachToFlutterEngine(e);addView(v,params());e.lifecycleChannel.appIsResumed()}
    "kotlin"->{val v=ComposeView(reactContext);compose=v;v.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow);val id=componentId;val dark=theme=="dark";val usage=variant;v.setContent{val owner=reactContext.currentActivity as? ActivityResultRegistryOwner
       if(owner!=null)CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner){SpanComposePreview(id,dark,usage)}
@@ -94,6 +98,23 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
    "video"->loadVideo(key)
   }
  }
+ // The real file_selector and other ActivityAware plugins require a host
+ // Activity, not merely a FlutterView connected to its renderer. Flutter 3.47
+ // ActivityControlSurface + RN 0.88 ActivityEventListener forward results.
+ private fun attachFlutterActivity(e:FlutterEngine){
+   val host=reactContext.currentActivity ?: return
+   val lifecycle=(host as? LifecycleOwner)?.lifecycle ?: return
+   e.activityControlSurface.attachToActivity(object:ExclusiveAppComponent<Activity>{
+     override fun getAppComponent():Activity=host
+     override fun detachFromFlutterEngine(){activityAttached=false;flutter?.detachFromFlutterEngine()}
+   },lifecycle)
+   activityAttached=true
+ }
+ override fun onActivityResult(activity:Activity,requestCode:Int,resultCode:Int,data:Intent?){
+   if(activityAttached&&activity===reactContext.currentActivity)engine?.activityControlSurface?.onActivityResult(requestCode,resultCode,data)
+ }
+ override fun onNewIntent(intent:Intent){if(activityAttached)engine?.activityControlSurface?.onNewIntent(intent)}
+ override fun onUserLeaveHint(activity:Activity){if(activityAttached&&activity===reactContext.currentActivity)engine?.activityControlSurface?.onUserLeaveHint()}
  private fun loadVideo(key:String){
    val id=componentId;val digest=sha256;val expected=bytes.toLong();val path=file
    if(path!="swiftui/"+id+".mp4" || !digest.matches(Regex("[a-f0-9]{64}")) || expected !in 1L..52428800L)return
@@ -133,8 +154,8 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
    }.start()
  }
  
- private fun release(){video?.stopPlayback();video=null;compose?.disposeComposition();compose=null;flutter?.detachFromFlutterEngine();flutter=null;engine?.lifecycleChannel?.appIsDetached();engine?.destroy();engine=null;removeAllViews()}
- fun dispose(){release();reactContext.removeLifecycleEventListener(this)}
+ private fun release(){video?.stopPlayback();video=null;compose?.disposeComposition();compose=null;flutter?.detachFromFlutterEngine();flutter=null;if(activityAttached){engine?.activityControlSurface?.detachFromActivity();activityAttached=false};engine?.lifecycleChannel?.appIsDetached();engine?.destroy();engine=null;removeAllViews()}
+ fun dispose(){release();reactContext.removeLifecycleEventListener(this);reactContext.removeActivityEventListener(this)}
  override fun onHostResume(){if(previousKey.isEmpty())update();engine?.lifecycleChannel?.appIsResumed()}
  override fun onHostPause(){engine?.lifecycleChannel?.appIsPaused();video?.pause()}
  override fun onHostDestroy(){previousKey="";release()}

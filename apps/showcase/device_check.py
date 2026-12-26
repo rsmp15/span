@@ -204,6 +204,62 @@ def open_catalog_component(title):
             previous=signature;swipe(direction)
     raise AssertionError("Unable to reach documented component "+title)
 
+def picker_candidate(root,words,include_id=False):
+    for node in sorted(root.iter("node"),key=lambda n:n.get("clickable")!="true"):
+        fields=[node.get("text") or "",node.get("content-desc") or ""]
+        if include_id:fields.append(node.get("resource-id") or "")
+        if any(word.lower() in field.lower() for word in words for field in fields):
+            bounds=control_bounds(node)
+            if len(bounds)==4 and bounds[2]>bounds[0] and bounds[3]>bounds[1]:return node
+    return None
+
+def seeded_attachment():
+    # Seed one harmless local fixture on the ephemeral emulator. Select it by
+    # exact visible filename, never the DocumentsUI external-preview icon.
+    filename="Span-host-demo.txt"
+    fixture=out/filename;fixture.write_text("Span embedded host document callback validation\n")
+    adb("shell","mkdir","-p","/sdcard/Download")
+    adb("push",str(fixture),"/sdcard/Download/"+filename)
+    adb("shell","am","broadcast","-a","android.intent.action.MEDIA_SCANNER_SCAN_FILE","-d","file:///sdcard/Download/"+filename)
+    return filename
+
+def select_embedded_attachment(language,trigger,status):
+    filename=seeded_attachment()
+    tap(trigger);time.sleep(2);shot("expanded-"+language+"-picker-open")
+    selected=False
+    for _ in range(10):
+        root=dump()
+        item=next((n for n in root.iter("node") if n.get("text")==filename and
+            "Preview the file" not in (n.get("content-desc") or "")),None)
+        if item is not None:
+            bounds=control_bounds(item)
+            if len(bounds)==4 and bounds[2]>bounds[0] and bounds[3]>bounds[1]:
+                tap_node(item);selected=True;break
+        folder=picker_candidate(root,["downloads"])
+        if folder is not None:tap_node(folder);continue
+        nav=picker_candidate(root,["show roots","open navigation drawer","show navigation drawer","toolbar_navigation","navigation_button"],include_id=True)
+        if nav is not None:tap_node(nav);continue
+        internal=picker_candidate(root,["internal storage","pixel","emulated"])
+        if internal is not None:tap_node(internal);continue
+        download=picker_candidate(root,["download"])
+        if download is not None:tap_node(download);continue
+        time.sleep(.8)
+    assert selected,"Native embedded "+language+" document picker did not expose seeded file"
+    for _ in range(6):
+        root=dump()
+        if any(matches(node,status) for node in root.iter("node")):break
+        active=adb("shell","dumpsys","activity","activities").decode(errors="replace")
+        if "documentsui" in active.lower():
+            action=next((node for node in root.iter("node") if (node.get("text") or "").strip().lower() in ("open","select","done")),None)
+            if action is not None:tap_node(action)
+        time.sleep(.8)
+    find(status,30);find(filename,30)
+    focus=adb("shell","dumpsys","activity","activities").decode(errors="replace")
+    (out/("expanded-"+language+"-picker-return-focus.txt")).write_text(focus)
+    assert any("dev.span.showcase" in line for line in focus.splitlines() if "mResumedActivity" in line or "topResumedActivity" in line),"Actual file picker did not return to embedded host"
+    shot("expanded-"+language+"-attachment-picked")
+    print(language,"native document picker returned seeded local filename to embedded host")
+
 def expanded_examples(documented):
     # This gate runs whenever the exact expanded catalog and snippets are
     # integrated; it is skipped for the earlier 106-entry host baseline.
@@ -230,17 +286,13 @@ def expanded_examples(documented):
         find("Page: coast",30);tap("Next ›");find("Page: summit",40);shot("expanded-kotlin-parallax-after")
     if "chat-attachment" in documented:
         open_catalog_component("Chat Attachment")
-        find("Add attachment",60);shot("expanded-flutter-attachment")
+        find("Add attachment",60);shot("expanded-flutter-attachment-before");select_embedded_attachment("flutter","Add attachment","1 attached")
         tap("language-kotlin");find("Kotlin · Live native family example",60)
         find("Span-sample-note.txt",30);find("1 attachment(s)",30);shot("expanded-kotlin-attachment-before")
         tap("Remove");find("0 attachment(s)",30);shot("expanded-kotlin-attachment-after")
-        # A real document chooser can open in the embedded Compose host. Cancel it
-        # without reading or selecting any unrelated emulator file.
-        tap("+ Attach files");time.sleep(2)
-        active=adb("shell","dumpsys","activity","activities").decode(errors="replace")
-        assert "DocumentsActivity" in active or "documentsui" in active.lower(),"Expected native document chooser"
-        adb("shell","input","keyevent","4")
-        find("0 attachment(s)",30);shot("expanded-kotlin-attachment-picker-cancel")
+        # Validate the actual Compose ActivityResult callback with the same controlled local fixture.
+        select_embedded_attachment("kotlin","+ Attach files","1 attachment(s)")
+        tap("Remove");find("0 attachment(s)",30)
 
 adb("shell","am","force-stop","dev.span.showcase")
 adb("shell","monkey","-p","dev.span.showcase","-c","android.intent.category.LAUNCHER","1")
