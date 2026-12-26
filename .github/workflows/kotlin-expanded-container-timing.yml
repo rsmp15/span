@@ -1,0 +1,32 @@
+name: Lossless Kotlin expanded container timing audit
+on:
+  push:
+    branches: ['feat/kotlin-expanded-container-timing']
+    paths: ['motion-parity/kotlin-expanded-container/**', '.github/workflows/kotlin-expanded-container-timing.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair-container-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Download exact approved original 27-video archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: kotlin-expanded-videos
+          path: original
+          github-token: ${{ github.token }}
+          repository: rsmp15/span
+          run-id: '52007089011'
+      - name: Verify lossless atom-only timing correction
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python3 motion-parity/kotlin-expanded-container/repair.py --input original --output corrected
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: kotlin-expanded-videos-timing-corrected
+          path: corrected/
+          if-no-files-found: error
