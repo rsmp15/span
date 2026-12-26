@@ -1,7 +1,7 @@
 name: Span Expo Showcase Android
 on:
   push:
-    branches: [feat/expo-showcase-host]
+    branches: [feat/expo-showcase-host, feat/expo-showcase-focused-variants]
     paths: ['apps/showcase/**', 'catalog/showcase-reference.json', '.github/workflows/span-expo-showcase-android.yml']
   workflow_dispatch:
 permissions:
