@@ -1,0 +1,32 @@
+name: Lossless Kotlin revised container timing audit
+on:
+  push:
+    branches: ['feat/kotlin-revised-container-timing']
+    paths: ['motion-parity/kotlin-revised-container/**', '.github/workflows/kotlin-revised-container-timing.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair-container-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Download exact approved original 14-video archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: kotlin-revised-videos
+          path: original
+          github-token: ${{ github.token }}
+          repository: rsmp15/span
+          run-id: '52010105942'
+      - name: Verify lossless atom-only timing correction
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python3 motion-parity/kotlin-revised-container/repair.py --input original --output corrected
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: kotlin-revised-videos-timing-corrected
+          path: corrected/
+          if-no-files-found: error
