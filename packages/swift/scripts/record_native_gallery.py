@@ -75,7 +75,7 @@ def record(udid, component, scratch, output):
     with log.open("w") as f:
         process = subprocess.Popen(["xcrun","simctl","io",udid,"recordVideo","--codec=h264","--force",str(raw)],stdout=f,stderr=subprocess.STDOUT)
         try:
-            time.sleep(4.65)
+            time.sleep(5.25)
         finally:
             if process.poll() is None:
                 process.send_signal(signal.SIGINT)
@@ -86,8 +86,17 @@ def record(udid, component, scratch, output):
                 process.wait(timeout=10)
     if not raw.exists() or raw.stat().st_size == 0:
         raise RuntimeError(f"No simulator video {component}; {log.read_text()}")
+    # simctl can coalesce unchanged frames, so source timestamps may stop at
+    # the final animation frame. Extend only that real settled frame; never
+    # interpolate or manufacture motion. Report both captured and display time.
+    raw_probe = json.loads(get_output("ffprobe","-v","error","-show_streams","-show_format","-of","json",str(raw)))
+    captured_ms = round(float(raw_probe["format"]["duration"])*1000)
+    sample_md5 = get_output("ffmpeg","-hide_banner","-loglevel","error","-i",str(raw),"-vf","fps=10,scale=180:-2:flags=area,format=gray","-an","-f","framemd5","-")
+    distinct_frames = len({line.rsplit(",",1)[-1].strip() for line in sample_md5.splitlines() if line and not line.startswith("#")})
+    if captured_ms < 250 or (component in PILOT and distinct_frames < 2):
+        raise RuntimeError(f"Insufficient actual simulator frames: {component} {captured_ms}ms {distinct_frames} distinct samples")
     mp4 = output / "swiftui" / f"{component}.mp4"
-    command("ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(raw),"-t","4.5","-vf","scale=720:-2:flags=lanczos,fps=30","-an","-c:v","libx264","-pix_fmt","yuv420p","-crf","22","-preset","fast","-movflags","+faststart",str(mp4))
+    command("ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(raw),"-t","5.0","-vf","scale=720:-2:flags=lanczos,fps=30,tpad=stop_mode=clone:stop_duration=5.0","-an","-c:v","libx264","-pix_fmt","yuv420p","-crf","22","-preset","fast","-movflags","+faststart",str(mp4))
     probe = json.loads(get_output("ffprobe","-v","error","-show_streams","-show_format","-of","json",str(mp4)))
     streams = probe["streams"]
     videos = [s for s in streams if s["codec_type"]=="video"]
@@ -101,7 +110,8 @@ def record(udid, component, scratch, output):
     return {"componentId":component,"framework":"swiftui","file":f"swiftui/{component}.mp4",
             "interaction":PILOT.get(component,"Native initial example rendered; no gesture performed."),
             "durationMs":duration,"width":v["width"],"height":v["height"],"bytes":mp4.stat().st_size,"sha256":digest,
-            "theme":"light","capturedAt":datetime.now(timezone.utc).isoformat()}
+            "theme":"light","capturedAt":datetime.now(timezone.utc).isoformat(),
+            "sourceDurationMs":captured_ms,"heldLastFrameMs":max(0,duration-captured_ms),"distinctSampleFrames":distinct_frames}
 
 def main():
     parser=argparse.ArgumentParser()
