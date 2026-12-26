@@ -104,4 +104,90 @@ final class SpanCatalogUITests: XCTestCase {
         disclosure.tap()
         XCTAssertTrue(app.staticTexts["A cross-platform component system with native implementations."].waitForExistence(timeout:5))
     }
+
+    // Dedicated native frame measurement route; normal catalog tests skip it.
+    // Each assertion is made on the actual rendered button accessibility state,
+    // and the runner stays paused on the exact state until the host stops video.
+    private var motionParityDirectory: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+    }
+
+    private func motionRect(_ frame: CGRect) -> [String: Double] {
+        ["x": Double(frame.minX), "y": Double(frame.minY),
+         "width": Double(frame.width), "height": Double(frame.height)]
+    }
+
+    private func motionMarker(_ file: String, payload: [String: Any]) throws {
+        try FileManager.default.createDirectory(at: motionParityDirectory, withIntermediateDirectories: true)
+        let bytes = try JSONSerialization.data(withJSONObject: payload)
+        try bytes.write(to: motionParityDirectory.appendingPathComponent(file), options: .atomic)
+    }
+
+    private func waitMotionPhase(_ phase: String, token: String, timeout: Double = 90) throws {
+        let path = motionParityDirectory.appendingPathComponent("span-motion-command.json")
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if let data = try? Data(contentsOf: path),
+               let message = (try? JSONSerialization.jsonObject(with: data)) as? [String: String],
+               message["token"] == token {
+                if message["phase"] == phase { return }
+                if message["phase"] == "failed" {
+                    XCTFail("Native frame recorder failed for token " + token)
+                    throw NSError(domain: "SpanMotionParity", code: 1)
+                }
+            }
+            Thread.sleep(forTimeInterval: 0.06)
+        }
+        XCTFail("Timed out waiting for recorder phase " + phase)
+        throw NSError(domain: "SpanMotionParity", code: 2)
+    }
+
+    func testMotionParityRecording() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["SPAN_RECORDING_ENABLED"] == "1",
+                          "Dedicated native motion parity workflow only")
+        let app = XCUIApplication()
+        app.launchArguments = ["--span-motion-parity"]
+        app.launch()
+        let accordion = app.buttons["motion accordion"]
+        let follower = app.buttons["motion follower"]
+        let checkbox = app.buttons["motion checkbox"]
+        XCTAssertTrue(accordion.waitForExistence(timeout: 12), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Accordion · normal motion"].exists, "Simulator must expose normal motion")
+        XCTAssertTrue(app.staticTexts["Checkbox · normal motion"].exists, "Simulator must expose normal motion")
+        XCTAssertTrue(follower.exists, app.debugDescription)
+        XCTAssertTrue(checkbox.exists, app.debugDescription)
+
+        for (id, target, before, after, hold) in [
+            ("accordion-expand", accordion, "Collapsed", "Expanded", 0.0),
+            ("accordion-collapse", accordion, "Expanded", "Collapsed", 0.0),
+            ("checkbox-select", checkbox, "Unchecked", "Checked", 0.35),
+            ("checkbox-deselect", checkbox, "Checked", "Unchecked", 0.35),
+        ] {
+            XCTAssertEqual(target.value as? String, before, id)
+            XCTAssertTrue(target.isHittable, id)
+            let token = UUID().uuidString
+            try motionMarker("span-motion-ready.json", payload: [
+                "id": id, "token": token, "appFrame": motionRect(app.frame),
+                "targetFrame": motionRect(target.frame), "followerFrame": motionRect(follower.frame),
+                "checkboxFrame": motionRect(checkbox.frame),
+                "expectedBefore": before, "expectedAfter": after,
+                "holdSeconds": hold,
+            ])
+            try waitMotionPhase("perform", token: token)
+            // Brief actual idle time separates gesture from recorder startup.
+            Thread.sleep(forTimeInterval: 0.3)
+            let invoked = Date().timeIntervalSince1970
+            print("SPAN_MOTION_GESTURE_START|\(id)|\(invoked)")
+            if hold > 0 { target.press(forDuration: hold) } else { target.tap() }
+            print("SPAN_MOTION_GESTURE_DONE|\(id)|\(Date().timeIntervalSince1970)")
+            XCTAssertEqual(target.value as? String, after, id)
+            Thread.sleep(forTimeInterval: 0.65)
+            try motionMarker("span-motion-done.json", payload: [
+                "id": id, "token": token, "actualBefore": before, "actualAfter": after,
+                "targetFrameAfter": motionRect(target.frame), "followerFrameAfter": motionRect(follower.frame),
+                "gestureInvokedEpoch": invoked,
+            ])
+            try waitMotionPhase("finished", token: token)
+        }
+    }
 }

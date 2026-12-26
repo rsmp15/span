@@ -3,5 +3,64 @@ import SpanUI
 
 @main
 struct SpanCatalogApp: App {
-    var body: some Scene { WindowGroup { SpanCatalog() } }
+    var body: some Scene {
+        WindowGroup {
+            if CommandLine.arguments.contains("--span-motion-parity") {
+                SpanMotionParityFixture().preferredColorScheme(.light)
+            } else {
+                SpanCatalog()
+            }
+        }
+    }
+}
+
+/// Native measurement fixture matching the upstream HeroUI Native reference
+/// harness (motion-parity/reference/MotionReference.tsx at b6b96d1c).
+/// Only measurement colors/labels differ from the library's example content.
+/// UIKit/XCTest generates all actual gestures; no synthetic frame is rendered.
+private struct SpanMotionParityFixture: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var selection: Int?
+    @State private var checked = false
+
+    private func expanded(_ item: Int) -> Binding<Bool> {
+        Binding(get: { selection == item }, set: { value in
+            if value { selection = item } else if selection == item { selection = nil }
+        })
+    }
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Color.white
+            VStack(alignment: .leading, spacing: 0) {
+                Text(reduceMotion ? "Accordion · reduced motion" : "Accordion · normal motion")
+                    .font(.system(size: 18)).foregroundStyle(Color(spanRGB: 0x111111))
+                    .padding(.bottom, 12)
+                SpanAccordionGroup {
+                    SpanAccordion("Motion probe", expanded: expanded(1),
+                                  titleColor: Color(spanRGB: 0x111111), accessibilityTitle: "motion accordion") {
+                        Rectangle().fill(Color(spanRGB: 0xd600a6)).frame(height: 96)
+                    }
+                    SpanAccordionSeparator()
+                    SpanAccordion("Follower", expanded: expanded(2),
+                                  leading: AnyView(Rectangle().fill(Color(spanRGB: 0x00a050))
+                                    .frame(width: 24, height: 12).padding(.trailing, 8)),
+                                  titleColor: Color(spanRGB: 0x111111), accessibilityTitle: "motion follower") {
+                        Text("Second item")
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 90)
+            VStack(alignment: .leading, spacing: 20) {
+                Text(reduceMotion ? "Checkbox · reduced motion" : "Checkbox · normal motion")
+                    .font(.system(size: 18)).foregroundStyle(Color(spanRGB: 0x111111))
+                SpanCheckbox(checked: $checked, accessibilityTitle: "motion checkbox")
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 130)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+        }
+        .ignoresSafeArea()
+    }
 }
