@@ -218,7 +218,7 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
     remote='/sdcard/span-expanded-'+component+'.mp4'
     shell('rm','-f',remote)
     # Multistep native flows need time for actual platform popup/IME transitions.
-    seconds=7 if kind in ('two-taps','three-taps','cart-sequence','toggle-sequence','type-select','type','swipe-tap','long-drag') else 5
+    seconds=7 if kind in ('two-taps','three-taps','cart-sequence','toggle-sequence','type-select','type','swipe-tap','long-drag','follow') else 5
     with tempfile.TemporaryDirectory() as tmp:
         raw=pathlib.Path(tmp)/'raw.mp4'
         sampling={}

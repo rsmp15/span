@@ -10,6 +10,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,6 +26,8 @@ import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.DpSize
@@ -220,17 +223,23 @@ private val plusSegments=listOf(actionSegment(12,5,12,19),actionSegment(5,12,19,
     val circle=phase!=0
     val text=if(following)"Following"else"Follow"
     val density=LocalDensity.current;val measure=rememberTextMeasurer()
-    val labelWidth=with(density){measure.measure(text,style=TextStyle(fontSize=14.sp,fontWeight=FontWeight.SemiBold)).size.width.toDp()}
-    val width by animateDpAsState(if(circle)36.dp else 46.dp+labelWidth,if(no)snap()else MotionPhysics.layout(),label="follow pill width")
+    // Resolve precisely the same text style for measurement and rendering.
+    // Material Text may inherit letter spacing; a mismatched measure truncates "Following".
+    val labelStyle=LocalTextStyle.current.merge(TextStyle(fontSize=14.sp,fontWeight=FontWeight.SemiBold,
+        fontFamily=FontFamily.SansSerif,letterSpacing=0.sp,platformStyle=PlatformTextStyle(includeFontPadding=true)))
+    val measured=measure.measure(text,style=labelStyle,maxLines=1,softWrap=false).size
+    val labelWidth=with(density){(measured.width+2).toDp()} // integer pixel / raster edge guard
+    val pillHeight=maxOf(36.dp,with(density){measured.height.toDp()}+12.dp)
+    val width by animateDpAsState(if(circle)pillHeight else maxOf(pillHeight,46.dp+labelWidth),if(no)snap()else MotionPhysics.layout(),label="follow pill width")
     val opacity by animateFloatAsState(if(circle)0f else 1f,if(no)snap()else tween(if(circle)120 else 160,if(circle)0 else 80,MotionPhysics.easeOut),label="follow label")
     val solid=!following||circle;val ink=if(solid)c.onPrimary else c.foreground
     val interactions=remember{MutableInteractionSource()};val pressed by interactions.collectIsPressedAsState()
     val scale by animateFloatAsState(if(pressed&&!no).93f else 1f,if(no)snap()else MotionPhysics.press(),label="follow press")
-    Box(Modifier.scale(scale).then(modifier).width(width.coerceAtLeast(36.dp)).height(36.dp).clip(CircleShape)
+    Box(Modifier.scale(scale).then(modifier).width(width.coerceAtLeast(pillHeight)).height(pillHeight).clip(CircleShape)
         .background(if(solid)c.primary else Color.Transparent).then(if(solid)Modifier else Modifier.border(1.dp,c.borderStrong,CircleShape))
         .semantics{contentDescription="Follow";stateDescription=if(following)"Following"else"Not following"}
         .selectable(following,interactionSource=interactions,indication=null,role=Role.Button){onChange(!following)}){
-        Box(Modifier.align(Alignment.CenterStart).padding(start=10.dp).size(16.dp),contentAlignment=Alignment.Center){
+        Box(Modifier.align(if(circle)Alignment.Center else Alignment.CenterStart).then(if(circle)Modifier else Modifier.padding(start=10.dp)).size(16.dp),contentAlignment=Alignment.Center){
             when(phase){
                 1->CircularProgressIndicator(Modifier.fillMaxSize(),color=ink,strokeWidth=2.dp)
                 else->Canvas(Modifier.fillMaxSize()){scale(size.width/24f,size.height/24f,pivot=Offset.Zero){
@@ -239,7 +248,7 @@ private val plusSegments=listOf(actionSegment(12,5,12,19),actionSegment(5,12,19,
             }
         }
         if(opacity>0f)Box(Modifier.align(Alignment.CenterStart).padding(start=32.dp).width(labelWidth).alpha(opacity),contentAlignment=Alignment.CenterStart){
-            Text(text,color=ink,fontSize=14.sp,fontWeight=FontWeight.SemiBold,maxLines=1)
+            Text(text,color=ink,style=labelStyle,maxLines=1,softWrap=false)
         }
     }
 }

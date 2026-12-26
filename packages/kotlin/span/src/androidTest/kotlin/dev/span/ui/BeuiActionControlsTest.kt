@@ -6,6 +6,10 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
 import dev.span.ui.motion.*
 import org.junit.Rule
 import org.junit.Test
@@ -64,5 +68,27 @@ class BeuiActionControlsTest {
         compose.onNodeWithContentDescription("Copy").performTouchInput{click()}
         compose.onNodeWithContentDescription("Copy").assertExists().assertIsNotSelected()
         compose.onNodeWithContentDescription("Copied").assertDoesNotExist()
+    }
+    @Test fun followingLabelIsFullyLaidOutAtNormalAndLargeFontScale(){
+        var scale by mutableFloatStateOf(1f)
+        compose.setContent{MotionTheme(disableAnimation=true){
+            val base=LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(base.density,scale)){
+                MotionFollowButton(true,{})
+            }
+        }}
+        fun assertFullLabel(){
+            val layouts=mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText("Following",useUnmergedTree=true).performSemanticsAction(SemanticsActions.GetTextLayoutResult){action->
+                org.junit.Assert.assertTrue(action(layouts))
+            }
+            val result=layouts.single()
+            org.junit.Assert.assertFalse("Following layout overflow: ${result.size}",result.hasVisualOverflow)
+            org.junit.Assert.assertEquals(1,result.lineCount)
+            org.junit.Assert.assertEquals("Following".length,result.getLineEnd(0,visibleEnd=true))
+        }
+        assertFullLabel()
+        compose.runOnIdle{scale=1.8f}
+        assertFullLabel()
     }
 }
