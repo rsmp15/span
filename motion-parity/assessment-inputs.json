@@ -1,16 +1,14 @@
 {
   "comparisons": [
     {
-      "name": "flutter-popup-android",
+      "name": "flutter-popup-android-six-metadata-complete",
       "clips": [
         "radio-select",
         "popover-open",
         "popover-dismiss",
         "menu-open",
         "menu-select",
-        "dialog-open",
-        "dialog-short-return",
-        "dialog-long-dismiss"
+        "dialog-open"
       ],
       "reference": {
         "artifactId": 17936184549,
@@ -49,6 +47,31 @@
         "workflowHead": "02ceb28c7885fc8b8bd83412dd52354960808475",
         "captureSourceCommit": "02ceb28c7885fc8b8bd83412dd52354960808475",
         "digest": "sha256:227ce257753796d3942eb6ce1be5325e84b0d18bfd2e1bf3902bd3bbda245e18"
+      }
+    },
+    {
+      "name": "flutter-core-sync-clock-partial-android",
+      "clips": [
+        "accordion-collapse",
+        "checkbox-select",
+        "checkbox-deselect"
+      ],
+      "reference": {
+        "artifactId": 17936270810,
+        "runId": 52009485315,
+        "workflowHead": "f71df19af8ead1915cc4847e670b5df7f9714a6d",
+        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+        "digest": "sha256:4e1179becdee86becbf479805a96fb57183fb174cba6a123f06b4faa5b2b0d86"
+      },
+      "candidate": {
+        "artifactId": 17937466783,
+        "runId": 52012131020,
+        "workflowHead": "32259fe379156e35cdf159b1312e7e5b8a2a2c87",
+        "captureSourceCommit": "32259fe379156e35cdf159b1312e7e5b8a2a2c87",
+        "digest": "sha256:8a69ebf7dd783002c2fc5c7a7c02674e7727688a7480187b8e9a47d817f59f60",
+        "diagnosticPartial": true,
+        "requireRawSampleQualityGate": true,
+        "diagnosticReason": "Flutter exact sync software half capture verified all four actual states/clips, but accordion-expand native Winscope coded-relative clock residual102us exceeds declared100us. Compare only three completed strict per-case native clock/PTS/bracket cases; entire source run failed. No full dataset or parity certification."
       }
     }
   ]

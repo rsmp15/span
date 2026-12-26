@@ -64,6 +64,8 @@ def locate_files(root,spec,clip):
     assert m["sourceCommit"]==spec["captureSourceCommit"]
     if spec.get("diagnosticPartial"):
         assert m.get("assertedBefore") and m.get("assertedAfter") and m.get("before") and m.get("after"),"Partial diagnostic must have actual completed per-case state and endpoint screenshots"
+        if spec.get("requireRawSampleQualityGate"):
+            assert m.get("rawSampleQualityGate") is True and m.get("actualFrameClockBracketsInput") is True,"Diagnostic case failed actual native clock/quality gate"
     assert str(m["sourceRun"]).rstrip("/").split("/")[-1]==str(spec["runId"])
     movie=(path.parent/m["clip"]).resolve()
     assert path.parent.resolve() in movie.parents
