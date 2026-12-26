@@ -240,6 +240,7 @@ final class SpanCatalogUITests: XCTestCase {
                 }
             }
         }
+        print("SPAN_CAPTURE_DONE|\(id)")
         // Do not terminate the app while the host capture is still running.
         Thread.sleep(forTimeInterval: 6.5)
     }
