@@ -64,10 +64,9 @@ jobs:
           profile: pixel_7
           disable-animations: false
           script: |
-            cd packages/flutter/example
-            adb install -r build/app/outputs/flutter-apk/app-debug.apk
-            SPAN_ADVANCED_OUT="${{ runner.temp }}/span-advanced" python3 -u tool/capture_advanced.py
-            flutter test integration_test/advanced_integration_test.dart -d emulator-5554 --reporter expanded
+            adb install -r packages/flutter/example/build/app/outputs/flutter-apk/app-debug.apk
+            SPAN_ADVANCED_OUT="${{ runner.temp }}/span-advanced" python3 -u packages/flutter/example/tool/capture_advanced.py
+            cd packages/flutter/example && flutter test integration_test/advanced_integration_test.dart -d emulator-5554 --reporter expanded
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
