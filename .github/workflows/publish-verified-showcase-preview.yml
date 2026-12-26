@@ -1,0 +1,59 @@
+name: Publish verified Span Showcase Android preview
+on:
+  push:
+    branches:
+      - codex/span-showcase-release-0.1.0
+    paths:
+      - .github/workflows/publish-verified-showcase-preview.yml
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: span-showcase-android-v0.1.0-preview
+      CAPTURED_COMMIT: c824b0e5e9d7151bd7b9d45ddc2928091a92ebba
+      ARTIFACT_ID: "17926618434"
+    steps:
+      - name: Verify and retrieve the approved exact APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "rsmp15/span"
+          mkdir -p release
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > artifact-meta.json
+          python - <<'PY'
+          import json, os
+          d=json.load(open('artifact-meta.json'))
+          assert d['id']==int(os.environ['ARTIFACT_ID'])
+          assert d['workflow_run']['id']==51983808910
+          assert d['workflow_run']['head_sha']==os.environ['CAPTURED_COMMIT']
+          assert not d['expired']
+          assert d['digest']=='sha256:17419e4b01a47568f267321da25bfa14ff204a865ec8c182b162aaa1d57a0cbf'
+          PY
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" -o release.zip
+          echo '17419e4b01a47568f267321da25bfa14ff204a865ec8c182b162aaa1d57a0cbf  release.zip' | sha256sum -c
+          unzip -p release.zip Span-Showcase.apk > release/Span-Showcase.apk
+          echo '782ca7ea3fddabc96a66d1159f58e6aab791131e6adbe19fcb49ecaa9d5b5258  release/Span-Showcase.apk' | sha256sum -c
+          test "$(stat -c %s release/Span-Showcase.apk)" = "173303662"
+      - name: Publish the user-approved public preview release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; leave it untouched."
+            exit 1
+          fi
+          cat > release-notes.md <<'EOF'
+          Span Android Showcase preview: a debug-signed test build retaining the open-source React Native showcase host, with real embedded Flutter and Kotlin Compose views and Flutter/Kotlin/SwiftUI source tabs. SwiftUI does not execute on Android. This is a pre-release, not a Play Store or production release.
+
+          Built and emulator-smoke-tested at commit c824b0e5e9d7151bd7b9d45ddc2928091a92ebba in GitHub Actions run 51983808910.
+          APK SHA-256: 782ca7ea3fddabc96a66d1159f58e6aab791131e6adbe19fcb49ecaa9d5b5258
+          Licenses and upstream attribution retained in the app and source repository.
+          EOF
+          gh release create "$RELEASE_TAG" release/Span-Showcase.apk --repo "$GITHUB_REPOSITORY" --target "$CAPTURED_COMMIT" --title "Span Showcase Android v0.1.0 Preview" --notes-file release-notes.md --prerelease --latest=false
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json url,isPrerelease,assets
