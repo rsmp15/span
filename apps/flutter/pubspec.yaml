@@ -1,0 +1,21 @@
+name: span_showcase
+description: Native Span component showcase
+publish_to: 'none'
+version: 0.1.0+1
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  span:
+    path: ../../packages/flutter
+  video_player: ^2.9.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
