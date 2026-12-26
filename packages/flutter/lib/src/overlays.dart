@@ -1,9 +1,8 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import 'tokens.dart';
 import 'popup_motion.dart';
+import 'toast_motion.dart';
 
 /// Flutter overlay components adapted from upstream commit 13a45304; see NOTICE.
 enum SpanStatus { normal, accent, success, warning, danger }
@@ -617,104 +616,19 @@ class SpanToast {
     VoidCallback? onAction,
     Widget? icon,
   }) {
-    final overlay = Overlay.of(context, rootOverlay: true);
     final t = SpanTokens.of(context);
-    final padding = MediaQuery.paddingOf(context);
-    late OverlayEntry entry;
-    Timer? timer;
-    var hidden = false;
-    void hide() {
-      if (hidden) return;
-      hidden = true;
-      timer?.cancel();
-      entry.remove();
-    }
-
-    entry = OverlayEntry(
-      builder: (ctx) => Positioned(
-        left: 16,
-        right: 16,
-        top: top ? padding.top + 12 : null,
-        bottom: top ? null : padding.bottom + 12,
-        child: Material(
-          type: MaterialType.transparency,
-          child: TweenAnimationBuilder<double>(
-            duration: const Duration(milliseconds: 240),
-            tween: Tween(begin: 0, end: 1),
-            builder: (_, v, child) => Transform.translate(
-              offset: Offset(0, (1 - v) * (top ? -42 : 42)),
-              child: Opacity(opacity: v, child: child),
-            ),
-            child: Dismissible(
-              key: UniqueKey(),
-              direction: swipeDismiss
-                  ? DismissDirection.horizontal
-                  : DismissDirection.none,
-              onDismissed: (_) => hide(),
-              child: Semantics(
-                liveRegion: true,
-                container: true,
-                child: _Panel(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      icon ??
-                          Icon(
-                            _statusIcon(variant),
-                            color: _statusColor(t, variant),
-                            size: 20,
-                          ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              label,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: _statusColor(t, variant),
-                              ),
-                            ),
-                            if (description != null)
-                              Text(
-                                description,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  height: 1.43,
-                                  color: t.muted,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      if (actionLabel != null)
-                        TextButton(
-                          onPressed: () {
-                            onAction?.call();
-                            hide();
-                          },
-                          child: Text(actionLabel),
-                        )
-                      else
-                        IconButton(
-                          onPressed: hide,
-                          tooltip: 'Close toast',
-                          icon: Icon(Icons.close, size: 18, color: t.muted),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    overlay.insert(entry);
-    timer = Timer(duration, hide);
-    return hide;
+    return SpanToastShelf.show(context,top:top,swipeDismiss:swipeDismiss,duration:duration,
+      coverColor:t.overlay,builder:(ctx,hide)=>Semantics(liveRegion:true,container:true,
+        child:_Panel(padding:const EdgeInsets.all(16),child:Row(children:[
+          icon??Icon(_statusIcon(variant),color:_statusColor(t,variant),size:20),
+          const SizedBox(width:12),
+          Expanded(child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
+            Text(label,style:TextStyle(fontSize:16,fontWeight:FontWeight.w500,color:_statusColor(t,variant))),
+            if(description!=null) Text(description,style:TextStyle(fontSize:14,height:1.43,color:t.muted)),
+          ])),
+          if(actionLabel!=null) TextButton(onPressed:(){onAction?.call();hide();},child:Text(actionLabel))
+          else IconButton(onPressed:hide,tooltip:'Close toast',icon:Icon(Icons.close,size:18,color:t.muted)),
+        ])),
+      ));
   }
 }

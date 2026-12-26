@@ -171,7 +171,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Saved'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
-    await tester.pump();
+    await tester.pumpAndSettle(); // The real 150ms exit completes before removal.
     expect(find.text('Saved'), findsNothing);
   });
   testWidgets('Portal adds and removes an overlay entry', (tester) async {
