@@ -39,6 +39,10 @@ jobs:
           if [ -d "$RUNNER_TEMP/swift-motion-variant-evidence/variants.xcresult" ]; then
             xcrun xcresulttool export attachments --path "$RUNNER_TEMP/swift-motion-variant-evidence/variants.xcresult" --output-path "$RUNNER_TEMP/swift-motion-variant-evidence/screenshots" || true
           fi
+      - name: Verify actual settled native visual endpoints
+        run: |
+          command -v ffmpeg >/dev/null || brew install ffmpeg
+          python3 packages/swift/scripts/verify_native_variant_visuals.py "$RUNNER_TEMP/swift-motion-variant-evidence/screenshots" --report "$RUNNER_TEMP/swift-motion-variant-evidence/visual-endpoints.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

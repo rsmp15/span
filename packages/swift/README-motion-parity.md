@@ -81,3 +81,13 @@ The focused macOS workflow exercises the real catalog navigation and
 state changes, exports simulator screenshots, and preserves the original
 default component UI test. Native visual/dynamic type differences and
 rapid interrupted animations are explicitly unverified pending recordings.
+
+The actual settled 800ms screenshot run 52005610625 exposed frozen native
+presentations despite correct logical values: custom entry had zero dark text
+pixels, expanded custom and depth indicators remained plus, and checked yellow
+checkbox had no blue stroke while unchecked retained the check. Custom native
+TimelineViews now show the current binding's terminal values when paused and
+sample actual elapsed time while animating. A real screenshot visual gate checks
+native rendered text, actual glyph shape and checkbox endpoint pixels; the
+previous actual evidence independently fails these checks. This is not yet a
+source-reference frame-parity certification.

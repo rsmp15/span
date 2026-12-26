@@ -86,11 +86,14 @@ private struct SpanStyledCheckboxVisual: View {
     }
 
     @ViewBuilder private func visual(_ date: Date) -> some View {
-        let pressedValue = motion ? press.value(at: date) : (pressed ? 1 : 0)
+        let running = motion && animating
+        // A paused native TimelineView must show actual bound state; an
+        // old timeline date is not a valid settled presentation sample.
+        let pressedValue = running ? press.value(at: date) : (pressed ? 1 : 0)
         switch style {
         case .yellowCheck:
-            let value = motion ? selection.value(at: date) : (selected ? 1.0 : 0.0)
-            let draw = motion ? stroke.value(at: date) : (selected ? 1.0 : 0.0)
+            let value = running ? selection.value(at: date) : (selected ? 1.0 : 0.0)
+            let draw = running ? stroke.value(at: date) : (selected ? 1.0 : 0.0)
             let fraction = CGFloat(min(1, max(0, draw) * 32 / SpanStyledCheckboxCheck.length))
             ZStack {
                 Circle().fill(Color(spanRGB: 0xFACC15)).frame(width: 24, height: 24)
@@ -106,7 +109,7 @@ private struct SpanStyledCheckboxVisual: View {
             .scaleEffect(motion ? CGFloat(1 - 0.04 * pressedValue) : 1)
         case .indigoOffset:
             let shift = CGFloat(3 * (1 - pressedValue))
-            let iconScale = motion ? icon.value(at: date) : 1
+            let iconScale = running ? icon.value(at: date) : 1
             ZStack {
                 RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(spanRGB: 0x3730A3))
                 RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(spanRGB: 0xF472B6))
@@ -119,7 +122,7 @@ private struct SpanStyledCheckboxVisual: View {
                     .offset(x: shift, y: shift)
             }.frame(width: 32, height: 32)
         case .sunMoon:
-            let spring = motion ? SpanCheckboxVariantSpring.progress(elapsed: date.timeIntervalSince(springStart)) : 1
+            let spring = running ? SpanCheckboxVariantSpring.progress(elapsed: date.timeIntervalSince(springStart)) : 1
             let dark = Color(spanRGB: 0x1E293B), light = Color(spanRGB: 0xE2E8F0)
             Circle().fill(light)
                 .overlay {
@@ -141,7 +144,7 @@ private struct SpanStyledCheckboxVisual: View {
 
     var body: some View {
         TimelineView(.animation(paused: !motion || !animating)) { context in
-            visual(context.date)
+            visual(max(context.date, Date()))
         }
         .accessibilityHidden(true)
         .transaction { $0.animation = nil }
@@ -154,7 +157,15 @@ private struct SpanStyledCheckboxVisual: View {
                             springStart.addingTimeInterval(style == .sunMoon ? 1 : 0)].max()!
             let delay = max(0, deadline.timeIntervalSinceNow + 0.04)
             try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
-            if !Task.isCancelled { animating = false }
+            if !Task.isCancelled {
+                let now = Date()
+                press = .settled(pressed ? 1 : 0, at: now)
+                selection = .settled(selected ? 1 : 0, at: now)
+                stroke = .settled(selected ? 1 : 0, at: now)
+                icon = .settled(1, at: now)
+                springStart = now.addingTimeInterval(-10)
+                animating = false
+            }
         }
     }
 }

@@ -100,14 +100,17 @@ struct SpanAccordionCustomIndicator: View {
     }
     var body: some View {
         TimelineView(.animation(paused: !animating || !motion)) { context in
-            let time = context.date
-            let plusScale = motion ? plus.value(at: time) : (expanded ? 0 : 1)
-            let otherScale = motion ? other.value(at: time) : (expanded ? 1 : 0)
+            let time = max(context.date, Date())
+            // Paused native TimelineView dates can retain an old frame. An
+            // actual settled selection always renders its current glyph.
+            let running = motion && animating
+            let plusScale = running ? plus.value(at: time) : (expanded ? 0 : 1)
+            let otherScale = running ? other.value(at: time) : (expanded ? 1 : 0)
             ZStack {
                 glyph(.plus).scaleEffect(CGFloat(plusScale)).opacity(plusScale > 0 ? 1 : 0)
                 glyph(style == .spinningClose ? .cross : .minus)
-                    .rotationEffect(.degrees(style == .spinningClose && motion ? spin.value(at: time) : 0))
-                    .opacity(style == .spinningClose && motion ? alpha.value(at: time) : 1)
+                    .rotationEffect(.degrees(style == .spinningClose && running ? spin.value(at: time) : 0))
+                    .opacity(style == .spinningClose && running ? alpha.value(at: time) : 1)
                     .scaleEffect(CGFloat(otherScale)).opacity(otherScale > 0 ? 1 : 0)
             }.frame(width: 20, height: 20)
         }
@@ -119,7 +122,13 @@ struct SpanAccordionCustomIndicator: View {
             let deadline = [plus.deadline, other.deadline, spin.deadline, alpha.deadline].max()!
             let delay = max(0, deadline.timeIntervalSinceNow + 0.04)
             try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
-            if !Task.isCancelled { animating = false }
+            if !Task.isCancelled {
+                let now = Date()
+                plus = .settled(expanded ? 0 : 1, at: now)
+                other = .settled(expanded ? 1 : 0, at: now)
+                spin = .settled(0, at: now); alpha = .settled(1, at: now)
+                animating = false
+            }
         }
         .accessibilityHidden(true)
     }
@@ -168,11 +177,13 @@ struct SpanAccordionCustomEntry<Content: View>: View {
     }
     var body: some View {
         TimelineView(.animation(paused: !motion || !animating)) { context in
-            let value = motion ? transform.value(at: context.date) : 1
+            let time = max(context.date, Date())
+            let running = motion && animating
+            let value = running ? transform.value(at: time) : 1
             content
               .offset(x: CGFloat(effect.startOffset * (1 - value)))
               .scaleEffect(CGFloat(effect.startScale + (1 - effect.startScale) * value))
-              .opacity(motion ? opacity.value(at: context.date) : (expanded ? 1 : 0))
+              .opacity(running ? opacity.value(at: time) : (expanded ? 1 : 0))
               .transaction { $0.animation = nil }
         }
         .onChange(of: expanded) { _ in update(Date()) }
@@ -182,7 +193,12 @@ struct SpanAccordionCustomEntry<Content: View>: View {
             let deadline = max(opacity.deadline, transform.deadline)
             let delay = max(0, deadline.timeIntervalSinceNow + 0.04)
             try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
-            if !Task.isCancelled { animating = false }
+            if !Task.isCancelled {
+                let now = Date()
+                opacity = .settled(expanded ? 1 : 0, at: now)
+                transform = .settled(expanded ? 1 : 0, at: now)
+                animating = false
+            }
         }
     }
 }
