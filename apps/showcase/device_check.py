@@ -276,7 +276,10 @@ def expanded_examples(documentation):
         open_catalog_component("Glass Button")
         if supported("glass-button","flutter"):
             find("Flutter · Live native family example",60)
-            find("Glass status: Ready",60);shot("expanded-flutter-glass-before")
+            find("Glass status: Ready",60);tier_root=dump()
+            tiers=[name for name in ("Optical glass","Translucent fallback") if any(matches(node,name) for node in tier_root.iter("node"))]
+            assert len(tiers)==1,tiers
+            print("Embedded Flutter actual glass tier:",tiers[0]);shot("expanded-flutter-glass-before")
             tap("Glass action");find("Glass status: Pressed",30);shot("expanded-flutter-glass-after")
         else:unavailable_source("flutter")
         if supported("glass-button","kotlin"):
@@ -303,7 +306,7 @@ def expanded_examples(documentation):
         open_catalog_component("Motion Parallax Carousel")
         if supported("motion-parallax-carousel","flutter"):
             find("Flutter · Live native family example",60)
-            find("Card 1",60);tap("Next card");find("Card 2",40);shot("expanded-flutter-parallax-after")
+            find("Highland",60);find("1 / 3",30);tap("Next card");find("Card 2",40);find("2 / 3",30);find("Coastline",30);shot("expanded-flutter-parallax-after")
         else:unavailable_source("flutter")
         if supported("motion-parallax-carousel","kotlin"):
             tap("language-kotlin");find("Kotlin · Live native family example",60)
