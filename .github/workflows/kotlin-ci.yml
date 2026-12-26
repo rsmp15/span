@@ -37,13 +37,26 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: cd packages/kotlin && gradle --no-daemon :span:connectedDebugAndroidTest :catalog:connectedDebugAndroidTest
+          script: |
+            cd packages/kotlin
+            gradle --no-daemon :span:connectedDebugAndroidTest :catalog:connectedDebugAndroidTest
+            mkdir -p screenshots
+            adb pull /sdcard/Download/span-gallery-light.png screenshots/gallery-light.png
+            adb pull /sdcard/Download/span-checkbox-detail.png screenshots/checkbox-detail.png
+            adb pull /sdcard/Download/span-gallery-dark.png screenshots/gallery-dark.png
       - name: Upload catalog APK
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: span-compose-debug-apk
           path: packages/kotlin/catalog/build/outputs/apk/debug/catalog-debug.apk
+          if-no-files-found: error
+      - name: Upload emulator screenshots
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: span-android-gallery-screenshots
+          path: packages/kotlin/screenshots/*.png
           if-no-files-found: error
       - name: Upload test report
         if: always()

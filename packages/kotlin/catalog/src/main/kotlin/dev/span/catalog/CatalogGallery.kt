@@ -175,7 +175,7 @@ private fun SpanColors.darkMode()=background.red<.25f
                                     (listOf<GalleryGroup?>(null)+GalleryGroup.entries).forEach{entry->FilterChip(selected=group==entry,onClick={group=entry},label={Text(entry?.label?:"All categories",fontSize=12.sp)})}
                                 }
                                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
-                                    Text("${results.size} components",fontSize=13.sp,fontWeight=FontWeight.SemiBold,color=c.foreground)
+                                    Text("${results.size} component" + if(results.size==1) "" else "s",fontSize=13.sp,fontWeight=FontWeight.SemiBold,color=c.foreground)
                                     if(query.isNotEmpty()||group!=null||library!="All")TextButton({query="";group=null;library="All"},Modifier.testTag("reset-filters")){Text("Reset filters")}
                                 }
                             }
