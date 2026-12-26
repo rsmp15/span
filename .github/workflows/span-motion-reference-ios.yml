@@ -1,0 +1,72 @@
+name: Span RN motion reference iOS
+on:
+  push:
+    branches: [codex/span-motion-reference-ios]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: span-motion-reference-ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reference-ios:
+    runs-on: macos-15
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: rsmp15/heroui-native
+          ref: 13a45304e1996711ab0dc15f700d24d2027a5b6a
+          path: upstream
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare pinned RN Expo reference
+        run: |
+          cp motion-parity/reference/MotionReference.tsx upstream/example/motion-reference.tsx
+          cd upstream
+          corepack enable
+          yarn install --immutable
+          node -e "const fs=require('fs'),path='example/package.json';const p=JSON.parse(fs.readFileSync(path));p.main='motion-reference.tsx';fs.writeFileSync(path,JSON.stringify(p,null,2))"
+          cat > example/app.json <<'EOF'
+          {"expo":{"name":"Span Motion Reference","slug":"span-motion-reference","version":"1.0.0","orientation":"portrait","userInterfaceStyle":"light","ios":{"bundleIdentifier":"dev.span.motionref"}}}
+          EOF
+          cd example
+          yarn exec expo prebuild --platform ios --clean --no-install
+          cd ios
+          pod install
+      - name: Build reference application and native UI test runner
+        run: |
+          cp motion-parity/reference/ios/MotionReferenceUITests.swift upstream/example/ios/
+          cd upstream/example/ios
+          scheme=$(ruby ../../../motion-parity/reference/ios/setup.rb | tail -1)
+          workspace=$(find . -maxdepth 1 -name '*.xcworkspace' -print -quit)
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import json,subprocess
+          d=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
+          all=[x for runtime in d.values() for x in runtime if x['name']=='iPhone 16 Pro']
+          if not all:raise RuntimeError('iPhone 16 Pro unavailable')
+          print('DEVICE='+all[-1]['udid'])
+          PY
+          device=$(tail -1 "$GITHUB_ENV" | cut -d= -f2)
+          xcrun simctl boot "$device" || true
+          xcrun simctl bootstatus "$device" -b
+          xcodebuild build-for-testing -workspace "$workspace" -scheme "$scheme" -configuration Release -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$GITHUB_WORKSPACE/rn-motion-derived" CODE_SIGNING_ALLOWED=NO
+      - name: Record actual native RN iOS interactions and measure frames
+        run: |
+          brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
+          python3 -m venv .motionvenv
+          source .motionvenv/bin/activate
+          pip install opencv-python-headless numpy
+          python motion-parity/reference/ios/capture.py --device "$DEVICE" --derived rn-motion-derived --out motion-parity/evidence-ios
+          for clip in accordion-expand accordion-collapse checkbox-select checkbox-deselect; do
+            python motion-parity/calibrate.py --reference motion-parity/evidence-ios/$clip.json --out motion-parity/evidence-ios/$clip-regions.json
+            python motion-parity/compare.py --reference motion-parity/evidence-ios/$clip.json --regions motion-parity/evidence-ios/$clip-regions.json --out motion-parity/evidence-ios/$clip-analysis
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rn-motion-reference-ios-evidence
+          path: motion-parity/evidence-ios/
+          if-no-files-found: warn
