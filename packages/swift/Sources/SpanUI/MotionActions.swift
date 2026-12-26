@@ -45,6 +45,30 @@ public struct SpanMotionButton: View {
         }.buttonStyle(MotionPressStyle(disabledAnimation: disabledAnimation)).opacity(enabled ? 1 : 0.45)
     }
 }
+public struct SpanMotionStatefulButton: View {
+    public enum Status: String { case idle, loading, success, error }
+    let title:String
+    let status:Status
+    let action:()->Void
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    public init(_ title:String,status:Status,action:@escaping()->Void) { self.title = title;self.status = status;self.action = action }
+    public var body:some View {
+        Button(action:action) {
+            HStack(spacing:8) {
+                switch status {
+                case .idle: Image(systemName:"arrow.right")
+                case .loading: ProgressView().controlSize(.small).tint(.white)
+                case .success: Image(systemName:"checkmark")
+                case .error: Image(systemName:"xmark")
+                }
+                Text(status == .idle ? title : status == .loading ? "Saving" : status == .success ? "Saved" : "Try again").fontWeight(.semibold)
+            }.id(status).transition(reduced ? .identity : .opacity.combined(with:.offset(y:8)))
+                .foregroundStyle(.white).padding(.horizontal,16).frame(minHeight:44)
+                .background(status == .success ? Color.green : status == .error ? .red : Color.accentColor,in:RoundedRectangle(cornerRadius:12))
+        }.buttonStyle(MotionPressStyle(disabledAnimation:false)).disabled(status == .loading)
+         .animation(reduced ? nil : SpanMotion.swap,value:status)
+    }
+}
 public struct SpanMotionToggle: View {
     let off: String, on: String, offIcon: String, onIcon: String, tint: Color, disableAnimation: Bool
     @Binding var selected: Bool
@@ -89,13 +113,51 @@ public struct SpanMotionBookmarkButton: View {
 }
 public struct SpanMotionFollowButton: View {
     @Binding var selected: Bool
+    @State private var phase = 0
+    @Environment(\.accessibilityReduceMotion) private var reduced
     public init(selected: Binding<Bool>) { _selected = selected }
-    public var body: some View { SpanMotionToggle("Follow", on:"Following", offIcon:"person.badge.plus", onIcon:"person.fill.checkmark", selected:$selected) }
+    public var body: some View {
+        Button {
+            if selected { withAnimation(reduced ? nil : SpanMotion.layout) { selected=false;phase=0 } }
+            else if reduced { selected=true }
+            else if phase == 0 {
+                withAnimation(SpanMotion.swap) { phase=1 }
+                Task {
+                    try? await Task.sleep(nanoseconds:350_000_000)
+                    withAnimation(SpanMotion.swap) { phase=2 }
+                    try? await Task.sleep(nanoseconds:250_000_000)
+                    withAnimation(SpanMotion.layout) { selected=true;phase=0 }
+                }
+            }
+        } label: {
+            Group {
+                if phase == 1 { ProgressView().frame(width:44,height:44) }
+                else if phase == 2 { Image(systemName:"checkmark").frame(width:44,height:44) }
+                else { Text(selected ? "Following" : "Follow").fontWeight(.semibold).padding(.horizontal,16).frame(minHeight:44) }
+            }.foregroundStyle(.primary).background(.thinMaterial,in:Capsule()).contentShape(Rectangle())
+        }.buttonStyle(MotionPressStyle(disabledAnimation:false)).accessibilityLabel("Follow").accessibilityAddTraits(selected ? .isSelected : [])
+    }
 }
 public struct SpanMotionLikeButton: View {
     @Binding var selected: Bool
-    public init(selected: Binding<Bool>) { _selected = selected }
-    public var body: some View { SpanMotionToggle("Like", on:"Liked", offIcon:"heart", onIcon:"heart.fill", selected:$selected, tint:.pink) }
+    let count:Int?
+    @State private var burst=false
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    public init(selected: Binding<Bool>,count:Int? = nil) { _selected = selected;self.count = count }
+    public var body: some View {
+        Button {
+            withAnimation(reduced ? nil : SpanMotion.swap) { selected.toggle();burst = selected && !reduced }
+            if burst { Task { try? await Task.sleep(nanoseconds:420_000_000);withAnimation(SpanMotion.fade) { burst=false } } }
+        } label: {
+            HStack {
+                ZStack {
+                    Image(systemName:selected ? "heart.fill" : "heart").font(.title2).foregroundStyle(selected ? Color.pink : .primary).scaleEffect(selected ? 1.1 : 1)
+                    if burst { ForEach(0..<8,id:\.self) { i in Circle().fill(Color.pink).frame(width:3,height:3).offset(x:CGFloat(cos(Double(i)*Double.pi/4))*19,y:CGFloat(sin(Double(i)*Double.pi/4))*19) } }
+                }
+                if let count { Text(String(count+(selected ? 1 : 0))).monospacedDigit().id(selected).transition(.opacity.combined(with:.offset(y:8))) }
+            }.padding(12).frame(minHeight:44).contentShape(Rectangle())
+        }.buttonStyle(MotionPressStyle(disabledAnimation:false)).accessibilityLabel("Like").accessibilityAddTraits(selected ? .isSelected : [])
+    }
 }
 public struct SpanMotionLockToggle: View {
     @Binding var selected: Bool
