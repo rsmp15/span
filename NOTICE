@@ -10,3 +10,39 @@ Copyright remains with the respective upstream contributors.
 The Flutter implementation adapts the upstream component designs, styling
 tokens and behavior into Dart/Flutter, with modifications and limitations.
 Span is independent and is not an official or endorsed upstream package.
+
+Documentation layout reference:
+HeroUI React, heroui-inc/heroui, commit ce26c59bbf674e0c54ae48342c4068bc4c158d49
+https://github.com/heroui-inc/heroui/tree/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/components/components-index
+https://github.com/heroui-inc/heroui/tree/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/components/fumadocs/layouts/notebook
+Apache License, Version 2.0. Span independently implements the navigation,
+search, grouped tile grid and page outline layout in Flutter. No HeroUI logos,
+website imagery, product videos or Pro components are incorporated.
+
+Direct Next.js documentation source reuse:
+HeroUI React v3, heroui-inc/heroui, commit ce26c59bbf674e0c54ae48342c4068bc4c158d49, Apache License 2.0.
+The packages/docs-web implementation contains copied/adapted source from:
+  apps/docs/src/components/components-index/component-tile.tsx
+  apps/docs/src/components/components-index/components-index-view.tsx
+  apps/docs/src/components/components-index/index.tsx
+  apps/docs/src/components/demo-frame.tsx
+  apps/docs/src/components/component-preview-container.tsx
+  apps/docs/src/components/fumadocs/layouts/notebook/index.tsx
+  apps/docs/src/components/fumadocs/layouts/notebook/client.tsx
+  apps/docs/src/components/fumadocs/layouts/notebook/sidebar.tsx
+  apps/docs/src/components/fumadocs/layouts/notebook/sidebar-nav.tsx
+  apps/docs/src/components/fumadocs/layouts/notebook/page/index.tsx
+  apps/docs/src/components/fumadocs/layouts/notebook/page/toc-items.tsx
+  apps/docs/src/components/fumadocs/layouts/notebook/page/active-heading.tsx
+  apps/docs/src/components/docs-shell/docs-actions.tsx
+  apps/docs/src/components/docs-shell/appearance-pill.tsx
+  apps/docs/src/lib/components-catalog.ts
+  apps/docs/src/app/global.css
+  apps/docs/content/docs/en/native/components/index.mdx
+  apps/docs/src/demos/en/ (37 individual demo files; exact paths in each source header)
+Changes: static export and package routing, Span data/branding, remove Pro and hosted
+services, remove upstream media and external asset links, adapt layout providers,
+show source-backed native-language tabs, and use neutral local styling as needed.
+Native-only web reference demos are independent. Web component demos use the
+public open-source HeroUI React package; no native runtime is included.
+Original sources and license: https://github.com/heroui-inc/heroui/tree/ce26c59bbf674e0c54ae48342c4068bc4c158d49

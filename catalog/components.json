@@ -1,269 +1,287 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "components": [
     {
       "id": "accordion",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "alert",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "avatar",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "bottom-sheet",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "button",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "card",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "checkbox",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "chip",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "close-button",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "control-field",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "description",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "dialog",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "field-error",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "glass-view",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "input",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "input-group",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "input-otp",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "label",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "link-button",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "list-group",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "menu",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "popover",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "portal",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "pressable-feedback",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "radio",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "radio-group",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "scroll-shadow",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "search-field",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "select",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "separator",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "skeleton",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "skeleton-group",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "slider",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "spinner",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "sub-menu",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "surface",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "switch",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "tabs",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "tag-group",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "text",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "text-area",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "text-field",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "theme-background",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     },
     {
       "id": "toast",
-      "flutter": "implemented-unverified",
-      "reactNative": "planned",
-      "kotlin": "planned"
+      "flutter": "android-ios-render-scroll-verified",
+      "swiftui": "ios-simulator-catalog-verified",
+      "kotlin": "android-emulator-catalog-verified"
     }
-  ]
+  ],
+  "verification": {
+    "flutter": {
+      "commit": "f7edabab94961ad7fe408d2ac2e31783f7727357",
+      "run": "https://github.com/rsmp15/span/actions/runs/51943979415",
+      "scope": "44 render/scroll checks per simulator; widget/static tests"
+    },
+    "swiftui": {
+      "commit": "c013870526850e7ca0d76be6dfff928c7de15d3a",
+      "run": "https://github.com/rsmp15/span/actions/runs/51949738642",
+      "scope": "44 catalog navigation screens; 4 unit and 2 UI tests"
+    },
+    "kotlin": {
+      "commit": "05d123aacba86b45642bd6fe6e330b0f720cea2f",
+      "run": "https://github.com/rsmp15/span/actions/runs/51946399384",
+      "scope": "44 catalog navigation; 3 interaction tests; build/unit checks"
+    }
+  },
+  "disclaimer": "Simulator verification does not prove every variant, physical device behavior, or exact upstream animation parity."
 }

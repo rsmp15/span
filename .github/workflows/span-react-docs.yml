@@ -1,0 +1,68 @@
+name: Span original-source Next.js docs
+on:
+  push:
+    branches: ['main', 'codex/span-heroui-source-docs']
+    paths: ['packages/docs-web/**', '.github/workflows/span-react-docs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: span-original-source-docs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  docs:
+    name: Build and browser-test actual React docs and web demos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install exact upstream framework dependencies
+        working-directory: packages/docs-web
+        run: |
+          node --version
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Compile the Next.js React site
+        working-directory: packages/docs-web
+        run: |
+          npm run build
+          test -s out/index.html
+          test -z "$(find out -name flutter_bootstrap.js -o -name main.dart.js)"
+      - name: Verify live React interactions before capturing thumbnails
+        working-directory: packages/docs-web
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory out >/tmp/span-docs-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for _ in {1..20}; do curl -fs http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          SPAN_SKIP_THUMBNAILS=1 npm test
+      - name: Capture 88 actual React component web previews
+        working-directory: packages/docs-web
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory out >/tmp/span-preview-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for _ in {1..20}; do curl -fs http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          npm run previews
+          test "$(find out/previews -name '*.png' | wc -l)" -eq 88
+      - name: Browser verify exact website
+        working-directory: packages/docs-web
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory out >/tmp/span-docs-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for _ in {1..20}; do curl -fs http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          npm test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: span-react-docs-web
+          path: packages/docs-web/out/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-react-docs-browser-evidence
+          path: packages/docs-web/test-output/
+          if-no-files-found: ignore
+          retention-days: 14

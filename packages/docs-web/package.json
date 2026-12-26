@@ -1,0 +1,33 @@
+{
+  "name": "span-docs-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "previews": "node scripts/capture-previews.mjs",
+    "test": "node scripts/test-catalog.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@heroui/react": "3.2.9",
+    "@heroui/styles": "3.2.9",
+    "@gravity-ui/icons": "2.23.1",
+    "@internationalized/date": "3.12.4",
+    "react-aria": "3.54.0",
+    "react-aria-components": "1.23.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "postcss": "8.5.33",
+    "typescript": "5.9.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "22.15.3",
+    "@playwright/test": "1.52.0"
+  }
+}

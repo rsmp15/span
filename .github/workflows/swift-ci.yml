@@ -1,0 +1,53 @@
+name: SwiftUI native catalog
+on:
+  push:
+    branches: [main, "codex/swiftui-span"]
+    paths: ["packages/swift/**", ".github/workflows/swift-ci.yml"]
+  pull_request:
+    paths: ["packages/swift/**", ".github/workflows/swift-ci.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Xcode and package unit tests
+        run: |
+          xcodebuild -version
+          swift test --package-path packages/swift
+      - name: Choose an available iPhone simulator
+        shell: bash
+        run: |
+          DEVICE="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; rows=[d for k,v in json.load(sys.stdin)["devices"].items() if "iOS" in k for d in v if d.get("isAvailable") and d["name"].startswith("iPhone")]; print(rows[-1]["udid"])')"
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE" -b
+      - name: Build and test native iOS application
+        run: |
+          set -o pipefail
+          xcodebuild test -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/span-derived" -resultBundlePath "$RUNNER_TEMP/span-tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/span-xcode.log"
+      - name: Export simulator screenshot evidence
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/span-tests.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/span-tests.xcresult" --output-path "$RUNNER_TEMP/span-screenshots" || true
+          fi
+      - name: Package simulator app
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/span-derived/Build/Products/Debug-iphonesimulator/SpanCatalog.app" "$RUNNER_TEMP/SpanCatalog-ios-simulator.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SpanCatalog-ios-simulator
+          path: ${{ runner.temp }}/SpanCatalog-ios-simulator.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SpanCatalog-test-evidence
+          path: |
+            ${{ runner.temp }}/span-tests.xcresult
+            ${{ runner.temp }}/span-xcode.log
+            ${{ runner.temp }}/span-screenshots
+          if-no-files-found: ignore

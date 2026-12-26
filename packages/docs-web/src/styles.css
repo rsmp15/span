@@ -1,0 +1,290 @@
+/* Portions directly adapted from https://github.com/heroui-inc/heroui/blob/ce26c59bbf674e0c54ae48342c4068bc4c158d49/apps/docs/src/app/global.css (Apache-2.0). Span changes: select only docs theme/layout/pill/segmented/sidebar CSS; replace monorepo imports with local Tailwind and neutral Span themes. */
+@import "tailwindcss";
+@import "@heroui/styles";
+@source "../node_modules/@heroui/styles";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+}
+:root {
+  --background: #fff; --foreground: #171717; --muted: #71717a;
+  --default: #f2f2f3; --default-hover: #e7e7e8; --surface: #fff;
+  --overlay: #fff; --accent: #006fee; --accent-foreground:#fff;
+  --scrollbar: #c3c3c6; --ease-smooth: cubic-bezier(.2,.7,.3,1);
+  --font-inter: Arial, sans-serif; --font-geist-mono: "SFMono-Regular", Consolas, monospace;
+}
+.dark, [data-theme="dark"] {
+  --background:#080808; --foreground:#fafafa; --muted:#a1a1aa;
+  --default:#202022; --default-hover:#303033; --surface:#161618;
+  --overlay:#19191b; --scrollbar:#505052;
+}
+:root {
+  /* Brand Accent Colors (Optional Overrides) */
+  /* --accent: oklch(0.7 0.25 260); */
+  /* --accent-foreground: oklch(0.98 0 0); */
+  /* --accent: var(--color-blue-600); */
+  /* --accent-soft: var(--color-blue-100); */
+
+  /* Fumadocs UI Variables */
+  --fd-layout-width: 1400px;
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-primary: oklch(0.14 0 0);
+  --color-fd-secondary: #f9f9f9;
+  --color-fd-card: #f9f9f9;
+  --spacing-fd-container: 1120px;
+  --color-fd-border: oklch(0 0 0 / 10%);
+  --color-fd-accent: #f9f9f9;
+  --color-fd-muted-foreground: var(--color-neutral-500);
+  --color-backdrop: rgba(255, 255, 255, 0.4);
+  /* Fumadocs UI Animations */
+  --animate-fd-fade-in: custom-fade-in 200ms ease-out forwards;
+  --animate-fd-fade-out: custom-fade-out 150ms ease-out forwards;
+
+  /* Default font - can be overridden by theme builder */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Docs shell tokens. Mapped onto HeroUI theme variables so light mode and the
+     design themes (data-design-theme) keep working. */
+  --docs-sidebar-width: 264px;
+  --docs-main-width: 892px;
+  --docs-toc-width: 228px; /* 192px content + ps-4/pe-5 (pe matches the sidebar inset) */
+  --docs-fg: color-mix(in oklab, var(--foreground) 90%, var(--background));
+  --docs-fg-muted: var(--muted);
+  --docs-fg-subtle: color-mix(in oklab, var(--muted) 82%, var(--background));
+  --docs-fg-faint: color-mix(in oklab, var(--muted) 62%, var(--background));
+  --docs-item-hover: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --docs-item-active: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  /* Translucent so inline code keeps the same step on the page and inside callouts. */
+  --docs-code-inline: color-mix(in oklab, var(--foreground) 5%, transparent);
+  /* Related component cards */
+  --docs-card: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  /* TOC Pro card; a step lighter than --docs-card in dark mode. */
+  --docs-promo: var(--docs-card);
+  --docs-control: var(--default);
+  --docs-control-hover: var(--default-hover);
+  --docs-control-open: color-mix(in oklab, var(--default) 80%, var(--foreground) 12%);
+  --docs-track: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --docs-divider: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --docs-popover: var(--overlay);
+  /* Search dialog footer: a shade off the popover. */
+  --docs-search-footer: color-mix(in oklab, var(--foreground) 2.5%, var(--overlay));
+  /* Demo frame, code panel inside it, and standalone code blocks (same shade as the TOC promo) */
+  --docs-demo: var(--docs-card);
+  --docs-code: color-mix(in oklab, var(--foreground) 1.5%, var(--background));
+  --docs-line-number: color-mix(in oklab, var(--foreground) 24%, var(--background));
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="light"],
+.light {
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"],
+.dark {
+  /* Custom Values (Optional) */
+  /* --radius: 0.5rem; */
+  /* --cursor: default; */
+
+  /* Fumadocs UI Dark Theme */
+  --color-fd-primary: oklch(0.99 0 0);
+  --color-fd-card: rgba(40, 40, 40, 0.4);
+  --color-fd-secondary: #18181b;
+  --color-fd-accent: #2c2c2c;
+  --color-fd-popover: #383435;
+  --color-fd-border: rgba(255, 255, 255, 0.1);
+  --color-backdrop: rgba(0, 0, 0, 0.4);
+
+  /* Docs shell tokens (dark) */
+  --docs-item-hover: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --docs-item-active: color-mix(in oklab, var(--foreground) 11%, var(--background));
+  --docs-code-inline: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --docs-card: color-mix(in oklab, var(--foreground) 6.5%, var(--background));
+  --docs-promo: color-mix(in oklab, var(--foreground) 10%, var(--background));
+  /* Demo and card frames; --docs-card's step is too faint around a page-background stage. */
+  --docs-demo: color-mix(in oklab, var(--foreground) 10%, var(--background));
+  --docs-track: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --docs-popover: color-mix(in oklab, var(--foreground) 8%, var(--background));
+  --docs-search-footer: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --docs-code: color-mix(in oklab, var(--foreground) 1.5%, var(--background));
+  --docs-line-number: color-mix(in oklab, var(--foreground) 22%, var(--background));
+}
+#nd-notebook-layout {
+  transition: none;
+}
+
+/* Pills in the docs top bar, mobile bar and drawer. Unlayered so they win over
+   HeroUI button variant backgrounds. */
+.docs-pill {
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--docs-control);
+  color: var(--docs-fg-muted);
+}
+
+.docs-pill .docs-pill-segment {
+  background-color: transparent;
+}
+
+.docs-pill-segment {
+  border-radius: 9999px;
+  color: var(--docs-fg-muted);
+  transition:
+    background-color 150ms var(--ease-smooth),
+    color 150ms var(--ease-smooth);
+
+  &:hover,
+  &[data-hovered="true"] {
+    background-color: var(--docs-control-hover);
+    color: var(--docs-fg);
+  }
+
+  &[data-open="true"],
+  &[aria-expanded="true"] {
+    background-color: var(--docs-control-open);
+    color: var(--docs-fg);
+  }
+
+  /* Primary label or icon (Copy prompt, prev / next) */
+  &[data-strong] {
+    color: var(--foreground);
+  }
+}
+
+/* Sidebar */
+#nd-sidebar,
+#nd-sidebar-mobile {
+  /* External links (meta.json `[icon][Title](https://…)`) get a trailing arrow */
+  a[rel="noreferrer noopener"]::after {
+    content: "";
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    background-color: currentColor;
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 18L18 6m0 0H9m9 0v9" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>')
+      center / contain no-repeat;
+    opacity: 0.45;
+  }
+
+  a[rel="noreferrer noopener"]:hover::after {
+    opacity: 0.8;
+  }
+
+  [data-sidebar-section]:first-child {
+    margin-top: 0;
+  }
+
+  /* Status frontmatter (new / updated / preview) renders a StatusChip as the item
+     icon; in the sidebar it reads as a muted tag in the right slot. */
+  a > .chip {
+    margin-inline-start: auto;
+    height: auto;
+    padding: 0 0 0 8px;
+    border: none;
+    background: none;
+    color: var(--docs-fg-faint);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1;
+    text-transform: uppercase;
+
+    * {
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      padding: 0;
+    }
+  }
+}
+
+/* Native sidebar scrollbar: hidden until hover/focus so it stays discoverable
+   without the delayed overlay thumb from Radix ScrollArea. */
+[data-docs-sidebar-viewport] {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+}
+
+
+
+/* Segmented control: a soft track with the selected option raised. */
+.docs-demo-segmented {
+  padding: 2px;
+  border-radius: 16px;
+  background-color: var(--docs-control);
+
+  .toggle-button {
+    --toggle-button-bg: transparent;
+    --toggle-button-bg-hover: transparent;
+    --toggle-button-bg-pressed: transparent;
+    --toggle-button-fg: var(--docs-fg-muted);
+    --toggle-button-bg-selected: var(--surface);
+    --toggle-button-bg-selected-hover: var(--surface);
+    --toggle-button-bg-selected-pressed: var(--surface);
+    --toggle-button-fg-selected: var(--foreground);
+
+    height: 28px;
+    border-radius: 14px;
+    font-size: 12px;
+
+    &:hover,
+    &[data-hovered="true"] {
+      --toggle-button-fg: var(--docs-fg);
+    }
+
+    &[data-selected="true"] {
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+    }
+  }
+}
+
+:is(.dark, [data-theme="dark"]) .docs-demo-segmented .toggle-button {
+  --toggle-button-bg-selected: color-mix(in oklab, var(--default) 88%, var(--foreground));
+  --toggle-button-bg-selected-hover: var(--toggle-button-bg-selected);
+  --toggle-button-bg-selected-pressed: var(--toggle-button-bg-selected);
+}
+
+html {background:var(--background); color:var(--foreground); color-scheme:light; scroll-behavior:smooth;}
+html.dark {color-scheme:dark;}
+body {margin:0; font-family:var(--font-sans);}
+#nd-notebook-layout {--fd-sidebar-width:0px; --fd-toc-width:0px;}
+@media (min-width:768px) {#nd-notebook-layout {--fd-sidebar-width:var(--docs-sidebar-width);}}
+@media (min-width:1280px) {#nd-notebook-layout {--fd-toc-width:var(--docs-toc-width);}}
+@media (max-width:767px) {#nd-notebook-layout {--fd-header-height:56px;}}
+@media (min-width:768px) and (max-width:1279px) { [data-toc-popover]{padding-top:72px;}}
+[data-toc-popover] {background:var(--background);}
+.docs-pill-segment {display:inline-flex; align-items:center; justify-content:center;}
+button {cursor:pointer;}
+.docs-search {background:var(--docs-control);color:var(--docs-fg-muted);}
+.docs-search:focus-within {outline:1px solid var(--docs-fg-muted);}
+.docs-demo-segmented .toggle-button {background: var(--toggle-button-bg);color:var(--toggle-button-fg);}
+.docs-demo-segmented .toggle-button[data-selected="true"] {background:var(--toggle-button-bg-selected);color:var(--toggle-button-fg-selected);}
+#nd-page article, #nd-page section {min-width:0;}
+#nd-page section[id], #nd-page h2[id] {scroll-margin-top:112px;}
+#nd-page .span-code {border-radius:16px;background:var(--docs-demo);}
+.span-code pre {max-height:560px;overflow:auto; padding:16px; margin:0; font:13px/1.75 var(--font-mono);}
+.span-setup {color:var(--docs-fg-muted);font-size:14px;line-height:1.55;}
+.span-source {text-decoration:underline;text-underline-offset:3px;}
+.span-brand {display:flex;align-items:center;gap:9px;font-size:22px;font-weight:750;letter-spacing:-.065em;}
+.span-brand-mark {width:24px;height:24px;color:var(--foreground);}
+.span-web-demo {max-width:100%; min-height:100px; padding:12px;}
+.span-web-demo > * {max-width:100%;}
+.span-demo-capture {display:flex; align-items:center; justify-content:center; padding:16px; width:100vw; height:100vh; background:var(--background); overflow:hidden;}
+.span-demo-capture .span-web-demo {max-height:100%; overflow:hidden;}
