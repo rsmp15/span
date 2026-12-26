@@ -172,8 +172,7 @@ class SpanProgressBar extends StatelessWidget {
         ]),
         const SizedBox(height: 8),
         LinearProgressIndicator(value: progress, minHeight: 9, borderRadius: BorderRadius.circular(6),
-          backgroundColor: t.surfaceSecondary, color: t.accent, semanticsLabel: label,
-          semanticsValue: '${(current * 100).round()} percent'),
+          backgroundColor: t.surfaceSecondary, color: t.accent, semanticsLabel: label),
       ]),
     );
   }
@@ -200,7 +199,7 @@ class SpanProgressCircle extends StatelessWidget {
         child: Stack(alignment: Alignment.center, children: [
           Positioned.fill(child: CircularProgressIndicator(value: progress, strokeWidth: 9,
             strokeCap: StrokeCap.round, backgroundColor: t.surfaceSecondary, color: t.accent,
-            semanticsLabel: label, semanticsValue: '${(current * 100).round()} percent')),
+            semanticsLabel: label)),
           ExcludeSemantics(child: Column(mainAxisSize: MainAxisSize.min, children: [
             Text('${(current * 100).round()}%', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
             Text(label, style: TextStyle(fontSize: 11, color: t.muted)),
