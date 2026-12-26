@@ -51,8 +51,6 @@ def main():
     run(*adb, "shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
     run(*adb, "shell", "settings", "put", "system", "show_touches", "0")
     run(*adb, "shell", "settings", "put", "system", "pointer_location", "0")
-    run(*adb, "shell", "screenrecord", "--size", "320x640", "--time-limit", "1", "/sdcard/span-warmup.mp4")
-    run(*adb, "shell", "rm", "-f", "/sdcard/span-warmup.mp4")
     run(*adb, "logcat", "-c")
     device = run(*adb, "shell", "getprop", "ro.product.model", capture_output=True).stdout.strip()
     android = run(*adb, "shell", "getprop", "ro.build.version.release", capture_output=True).stdout.strip()
