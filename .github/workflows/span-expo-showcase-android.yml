@@ -66,6 +66,14 @@ jobs:
           flutter create --template=module --org dev.span --project-name flutter_embed --no-pub .
           flutter pub get
           flutter build aar --no-debug --no-profile
+      - name: Export actual embedded Flutter dependency locks and source provenance
+        run: |
+          mkdir -p showcase-output/provenance
+          cp packages/flutter/example/pubspec.lock showcase-output/provenance/flutter-example-pubspec.lock
+          cp packages/flutter_embed/pubspec.lock showcase-output/provenance/flutter-embed-pubspec.lock
+          cp "$HOST/SPAN-SOURCE-PROVENANCE.json" showcase-output/provenance/host-source.json
+          (cd showcase-output/provenance && sha256sum *.lock host-source.json > SHA256SUMS.txt)
+          cat showcase-output/provenance/SHA256SUMS.txt
       - name: Install exact upstream dependencies
         run: |
           cd "$HOST"
@@ -120,6 +128,7 @@ jobs:
           path: |
             showcase-output/span-original-host-source.tar.gz
             showcase-output/evidence
+            showcase-output/provenance
           if-no-files-found: warn
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: success()
