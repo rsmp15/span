@@ -91,11 +91,11 @@ def main():
     for k in sorted(set(rr)&set(cr)):
         f={'reference':rr[k],'candidate':cr[k]}
         if k in ('button','switchTrack','sliderFill','checkbox','cartPill'):
-            f.update(target=[2,133,247],background=[255,255,255])
+            f.update(target=[2,133,247],background=[255,255,255],colorClass='blue')
         if k in ('switchThumb','sliderThumb'):
             f.update(target=[255,255,255],background=[235,235,236])
         if k in ('chevron','selectChevron'):f.update(rotationTemplate=True)
-        if k=='content':f.update(target=[214,0,166],background=[245,245,245])
+        if k=='content':f.update(target=[214,0,166],background=[245,245,245],colorClass='magenta')
         features[k]=f
     if not features:raise ValueError('No matched logical feature regions')
     P(a.out).write_text(json.dumps({'features':features,'referenceOnlyRegions':sorted(set(rr)-set(cr)),
