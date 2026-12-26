@@ -34,5 +34,6 @@
         "digest": "sha256:933e1433a7dc5b486b2e2ec751d80b8cfda3c2382dc3c7d3b460bbda7738b825"
       }
     }
-  ]
+  ],
+  "analysisRevision": "connected-color-markers-and-logical-visual-geometry"
 }
