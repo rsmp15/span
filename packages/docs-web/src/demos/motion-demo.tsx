@@ -174,9 +174,9 @@ export function MotionDemo({id}:{id:string}){
     case "todo-list":
       content=panel(<div className="motion-list">{items.map((item,i)=><label key={item} className="motion-check"><input type="checkbox" data-motion-action={i===0?"true":undefined} checked={picked.includes(item)} onChange={()=>change(picked.includes(item)?"Reopened "+item:"Completed "+item,()=>setPicked(picked.includes(item)?picked.filter(x=>x!==item):[...picked,item]))}/>{item}</label>)}</div>);break;
     case "tool-approval":
-      content=panel(stack([<b>terminal.run</b><p>Run local checks?</p><pre className="motion-code">gradle test</pre>,<div className="motion-row">{action("Approve",()=>change("Approved to run"))}{action("Deny",()=>change("Denied"),false)}</div>]));break;
+      content=panel(stack([<b>terminal.run</b>,<p>Run local checks?</p>,<pre className="motion-code">gradle test</pre>,<div className="motion-row">{action("Approve",()=>change("Approved to run"))}{action("Deny",()=>change("Denied"),false)}</div>]));break;
     case "tool-result":
-      content=panel(stack([<b>terminal.run</b><pre className="motion-code">{active?"Build completed.\n3 checks passed.":"Running checks…"}</pre>,action(active?"Retry":"Complete",()=>change(active?"Running":"Complete",()=>setActive(!active)))]));break;
+      content=panel(stack([<b>terminal.run</b>,<pre className="motion-code">{active?"Build completed.\n3 checks passed.":"Running checks…"}</pre>,action(active?"Retry":"Complete",()=>change(active?"Running":"Complete",()=>setActive(!active)))]));break;
     case "upvote-button":content=toggle("Upvote 412","Upvoted 413","↑");break;
     case "voice-orb":
       content=stack([<div className={"motion-orb "+(active?"motion-paused":"")} style={{transform:"scale("+(.6+amount/125)+")"}} aria-label="Voice activity"/>,range("Activity"),action(active?"Resume":"Pause",()=>change(active?"Voice active":"Voice paused",()=>setActive(!active)))]);break;
