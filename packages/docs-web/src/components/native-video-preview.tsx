@@ -132,8 +132,10 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
       <p id="native-recording-interaction" className="span-setup"><b>Observed interaction:</b> {entry.interaction}</p>
       <div className="flex flex-wrap gap-3 text-sm">
         <a className="span-source" href={"https://github.com/rsmp15/span/commit/"+entry.sourceCommit}>Recording revision {entry.sourceCommit.slice(0,8)} ↗</a>
+        {entry.implementationCommit&&<a className="span-source" href={"https://github.com/rsmp15/span/commit/"+entry.implementationCommit}>Verified implementation {entry.implementationCommit.slice(0,8)} ↗</a>}
         <a className="span-source" href={entry.sourceRun}>Capture run ↗</a>
       </div>
+      {entry.captureNote&&<p className="span-setup">{entry.captureNote}</p>}
       <details className="span-setup mt-2"><summary>Recording checksum and dimensions</summary><code className="native-video-checksum">{entry.sha256}</code><p>{entry.width} × {entry.height} · {(entry.bytes/1024/1024).toFixed(2)} MiB</p></details>
     </div>
   </div>;

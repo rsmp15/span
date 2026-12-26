@@ -1,0 +1,20 @@
+[
+  {
+    "framework": "kotlin",
+    "artifactId": 17925681549,
+    "artifactSha256": "ce698d35efebc1880f43e1b5af38c6f708d9f94fd4e5647e4d27056c3d8b1e3c",
+    "captureCommit": "d739baf048f2eb7dfae88138ce74a5438a05846c",
+    "implementationCommit": "e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/51981380816",
+    "componentIds": [
+      "button",
+      "checkbox",
+      "switch",
+      "accordion",
+      "select",
+      "motion-checkbox",
+      "motion-bouncy-accordion",
+      "motion-add-to-cart"
+    ]
+  }
+]

@@ -14,7 +14,7 @@ try{
  const context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
  const page=await context.newPage();
  page.setDefaultTimeout(8000);
- const pageErrors=[];page.on('pageerror',e=>pageErrors.push(String(e)));
+ const pageErrors=[],overviewMP4Requests=[];page.on('pageerror',e=>pageErrors.push(String(e)));page.on("request",r=>{if(/\/native-videos\/.*\.(mp4|webm)(\?|$)/.test(r.url()))overviewMP4Requests.push(r.url());});
  await page.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
  await page.getByRole('heading',{name:'All Components',exact:true}).waitFor();
  assert.equal(await page.locator('a[href^="?component="]').count(),212);
@@ -43,6 +43,7 @@ try{
    await page.locator('input[aria-label="Search components"]').fill('');
    await page.locator('#native-thumbnail-framework').selectOption('flutter');
  }
+ assert.deepEqual(overviewMP4Requests,[], 'No overview MP4 or WebM requests');
  await mkdir('test-output',{recursive:true});
  if(!process.env.SPAN_SKIP_THUMBNAILS) await page.screenshot({path:'test-output/docs-overview.png'});
  await page.locator('input[aria-label="Search components"]').fill('button');
@@ -353,6 +354,13 @@ try{
    await expect(player).toHaveAttribute('src','./native-videos/'+(clip.webm?clip.webm.file:clip.file));
    await expect.poll(()=>player.evaluate(video=>video.readyState),{timeout:15000}).toBeGreaterThanOrEqual(1);
    assert.equal(await player.evaluate(video=>video.muted&&video.paused&&!video.loop&&video.controls),true);
+   const stage=mediaPage.locator(".native-landscape-stage"),phone=mediaPage.locator(".native-phone-frame");
+   await expect(stage).toHaveAttribute("data-device-platform",clip.device.platform);
+   const stageBox=await stage.boundingBox(),phoneBox=await phone.boundingBox();
+   assert.ok(stageBox&&phoneBox&&phoneBox.width<stageBox.width&&phoneBox.height<=stageBox.height,"native portrait is contained by neutral landscape stage");
+   const dimensions=await player.evaluate(video=>[video.videoWidth,video.videoHeight]);
+   assert.deepEqual(dimensions,[clip.width,clip.height]);
+   if(!process.env.SPAN_SKIP_THUMBNAILS&&["button","checkbox","motion-add-to-cart"].includes(clip.componentId))await stage.screenshot({path:"test-output/native-"+clip.framework+"-"+clip.componentId+".png"});
    await mediaPage.getByRole('button',{name:'Play recording',exact:true}).click();
    await expect.poll(()=>player.evaluate(video=>video.currentTime),{timeout:10000}).toBeGreaterThan(0);
    await mediaPage.getByRole('button',{name:'Pause recording',exact:true}).click();

@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: span-original-source-docs-${{ github.ref }}
   cancel-in-progress: true
@@ -22,6 +23,11 @@ jobs:
           node --version
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
+      - name: Import exact reviewed native screen-recording artifacts
+        working-directory: packages/docs-web
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/import-native-captures.py
       - name: Validate received real native recording manifest and MP4s
         working-directory: packages/docs-web
         run: |
@@ -30,6 +36,12 @@ jobs:
             sudo apt-get install -y ffmpeg
           fi
           node scripts/verify-native-videos.mjs
+      - name: Derive optimized thumbnails from verified recordings
+        working-directory: packages/docs-web
+        run: node scripts/generate-native-thumbnails.mjs
+      - name: Benchmark genuine native pilot formats
+        working-directory: packages/docs-web
+        run: node scripts/benchmark-native-formats.mjs --id=button --id=checkbox --id=motion-add-to-cart
       - name: Compile the Next.js React site
         working-directory: packages/docs-web
         run: |
