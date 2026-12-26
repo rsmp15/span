@@ -222,11 +222,16 @@ private val plusSegments=listOf(actionSegment(12,5,12,19),actionSegment(5,12,19,
     }
     val circle=phase!=0
     val text=if(following)"Following"else"Follow"
-    // Use the actual laid-out Text width instead of a second, potentially
-    // different text-measurement pass. Native animateContentSize morphs the
-    // measured intrinsic pill; the text is unbounded while it is laid out.
+    // Native animateContentSize morphs the actual laid-out pill. Fix the
+    // Text node's own width, not just its parent: its paragraph can exceed
+    // an integer intrinsic width even when the complete line is laid out.
+    // Round the actual resolved paragraph/glyph width up with a raster guard.
     val labelStyle=LocalTextStyle.current.merge(TextStyle(fontSize=14.sp,lineHeight=20.sp,fontWeight=FontWeight.SemiBold,
         fontFamily=FontFamily.SansSerif,letterSpacing=0.sp,platformStyle=PlatformTextStyle(includeFontPadding=true)))
+    val density=LocalDensity.current;val measure=rememberTextMeasurer()
+    val layout=measure.measure(text,style=labelStyle,maxLines=1,softWrap=false)
+    val requiredPixels=ceil(maxOf(layout.size.width.toFloat(),layout.multiParagraph.width,layout.getBoundingBox(text.lastIndex).right)).toInt()+4
+    val labelWidth=with(density){requiredPixels.toDp()}
     val opacity by animateFloatAsState(if(circle)0f else 1f,if(no)snap()else tween(if(circle)120 else 160,if(circle)0 else 80,MotionPhysics.easeOut),label="follow label")
     val solid=!following||circle;val ink=if(solid)c.onPrimary else c.foreground
     val interactions=remember{MutableInteractionSource()};val pressed by interactions.collectIsPressedAsState()
@@ -247,7 +252,7 @@ private val plusSegments=listOf(actionSegment(12,5,12,19),actionSegment(5,12,19,
                     }}
                 }
             }
-            if(!circle)Text(text,Modifier.wrapContentWidth(unbounded=true).padding(end=2.dp).alpha(opacity),
+            if(!circle)Text(text,Modifier.requiredWidth(labelWidth).alpha(opacity),
                 color=ink,style=labelStyle,maxLines=1,softWrap=false)
         }
     }
