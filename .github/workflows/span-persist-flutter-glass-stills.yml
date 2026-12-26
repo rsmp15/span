@@ -1,0 +1,42 @@
+name: Persist exact independently reviewed Flutter fallback after stills
+on:
+  push:
+    branches: ['codex/span-persist-flutter-glass-stills']
+    paths: ['.github/workflows/span-persist-flutter-glass-stills.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  persist:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download exact canonical source packaging and verify original screenshot digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52021310958 --jq .head_sha)" = "e5563f94c7b96228387840658b7856c76c616a8e"
+          test "$(gh api repos/rsmp15/span/actions/runs/52021310958 --jq .conclusion)" = "success"
+          gh api repos/rsmp15/span/actions/artifacts/17939993042/zip > /tmp/glass-originals.zip
+          echo "a94ecbc39581b6c0a670b5e3a641761240ed51b67fcd77c0935a8ed41456ca8a  /tmp/glass-originals.zip" | sha256sum -c
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile
+          root=pathlib.Path("packages/docs-web/public/native-stills")
+          original=zipfile.ZipFile("/tmp/glass-originals.zip")
+          manifest=json.loads(original.read("still-manifest.json"))
+          assert len(manifest["stills"])==5
+          for s in manifest["stills"]:
+              p=s["file"]; assert s["framework"]=="flutter" and p=="flutter/"+s["componentId"]+".png"
+              data=original.read("stills/"+p)
+              assert len(data)==s["bytes"] and hashlib.sha256(data).hexdigest()==s["sha256"] and s["sourceCommit"]=="7325d052d5aacc8fddd6694e2569d80f95f0abf5"
+              target=root/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+          PY
+      - name: Commit only exact original native still asset bytes for future docs builds
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f packages/docs-web/public/native-stills/flutter/glass-{search-bar,slider,switch,menu,card}.png
+          git commit -m "Persist exact approved five Flutter Android translucent fallback screenshots"
+          git push origin HEAD:refs/heads/codex/span-native-stills-flutter-glass
+          git rev-parse HEAD
