@@ -8,10 +8,11 @@ public enum SpanComponent: String, CaseIterable, Identifiable {
 public struct SpanCatalog: View {
     @Environment(\.colorScheme) var scheme
     @State private var query = ""
+    @State private var path: [SpanComponent] = []
     public init() {}
     public var body: some View {
         let p = SpanPalette(dark:scheme == .dark)
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment:.leading,spacing:16) {
                     SpanText("Span",type:.h1)
@@ -19,7 +20,7 @@ public struct SpanCatalog: View {
                     SpanSearchField(text:$query)
                     SpanListGroup {
                         ForEach(SpanComponent.allCases.filter { query.isEmpty || $0.rawValue.localizedCaseInsensitiveContains(query) }) { item in
-                            NavigationLink(value:item) { HStack { SpanText(item.rawValue); Spacer(); Image(systemName:"chevron.right").foregroundStyle(p.muted).font(.caption) }.padding(.vertical,12) }
+                            Button { path.append(item) } label: { HStack { SpanText(item.rawValue); Spacer(); Image(systemName:"chevron.right").foregroundStyle(p.muted).font(.caption) }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical,12).contentShape(Rectangle()) }
                                 .buttonStyle(.plain).accessibilityIdentifier("catalog-" + item.rawValue)
                             SpanSeparator()
                         }
