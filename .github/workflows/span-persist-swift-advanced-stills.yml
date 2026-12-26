@@ -1,0 +1,44 @@
+name: Persist approved original SwiftUI Advanced actual stills
+on:
+  push:
+    branches: ['codex/span-persist-swift-advanced-stills']
+    paths: ['.github/workflows/span-persist-swift-advanced-stills.yml','media-packaging/swift-advanced/still-pins.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  persist:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download exact green native screenshot artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52009628101 --jq .head_sha)" = "2836604256980b4cde8aea6b16beffbd0b08e052"
+          test "$(gh api repos/rsmp15/span/actions/runs/52009628101 --jq .conclusion)" = "success"
+          gh api repos/rsmp15/span/actions/artifacts/17938202426/zip > /tmp/swift-advanced-original.zip
+          echo "877508dc35a6096601a65c475fd958935aaf080f53008a4bea7a2384474a0d0d  /tmp/swift-advanced-original.zip" | sha256sum -c
+      - name: Preserve only the 15 actual independently approved native still PNGs
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,zipfile,pathlib,struct
+          root=pathlib.Path('packages/docs-web/public/native-stills/swiftui');root.mkdir(parents=True,exist_ok=True)
+          pins=json.loads(pathlib.Path('media-packaging/swift-advanced/still-pins.json').read_text())
+          z=zipfile.ZipFile('/tmp/swift-advanced-original.zip')
+          entries={a['exportedFileName']:a for x in json.loads(z.read('screenshots/manifest.json')) for a in x['attachments']}
+          assert len(entries)==17 and len(pins)==15
+          for cid,p in pins.items():
+              entry=entries[p['filename']];assert entry['deviceName']=='iPhone 16 Pro' and not entry['isAssociatedWithFailure']
+              b=z.read('screenshots/'+p['filename']);assert hashlib.sha256(b).hexdigest()==p['sha256'] and len(b)==p['bytes']
+              assert b[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',b[16:24])==(1206,2622)
+              (root/(cid+'.png')).write_bytes(b)
+          print('PASS 15 exact actual native stills; no recordings generated')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f packages/docs-web/public/native-stills/swiftui
+          git commit -m "Persist 15 exact verified SwiftUI Advanced native after-stills"
+          git push origin HEAD:refs/heads/codex/span-native-stills-swift-advanced
+          git rev-parse HEAD
