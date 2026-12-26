@@ -15,3 +15,9 @@ GitHub Actions builds the static export, tests the actual browser interactions f
 | Kotlin Compose | `e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc` | [Run 51959705693](https://github.com/rsmp15/span/actions/runs/51959705693): 106 catalog navigations, 8 Android emulator tests, build and unit checks |
 
 Motion usage source files were byte-identical between the earlier pinned revisions and these exact verified revisions. The website's source links now use the verified pins. Simulator evidence is not a claim of physical-device behavior, every variant, pixel-perfect fidelity or exact upstream animation parity. Web previews remain React visual references.
+
+## Actual native recordings
+
+The component detail page provides a shared framework selector and two preview modes: **Native video** and **Interactive web preview**. It uses native footage only from the supplied, validated manifest in `public/native-videos/manifest.json`. No recording is substituted if a framework's clip is absent or fails to play: the UI explicitly labels the independent React fallback. The web previews remain React-only and are not native screenshots or simulations.
+
+Recording files are supplied by device-capture workflows; see `public/native-videos/README.md` and the JSON schema for exact provenance, checksum, device and duration fields. Static build CI validates all real media and browser-tests the framework/video/source tab selection and actual video playback where supplied. Empty manifest is allowed and means no recording available. Native MP4 loading is lazy, autoplay is muted and only active in view, and reduced-motion mode disables autoplay and looping while keeping playback controls.

@@ -1,7 +1,7 @@
 name: Span original-source Next.js docs
 on:
   push:
-    branches: ['main', 'codex/span-heroui-source-docs', 'codex/span-motion-docs']
+    branches: ['main', 'codex/span-heroui-source-docs', 'codex/span-motion-docs', 'codex/span-native-video-docs']
     paths: ['packages/docs-web/**', '.github/workflows/span-react-docs.yml']
   workflow_dispatch:
 permissions:
@@ -22,6 +22,14 @@ jobs:
           node --version
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
+      - name: Validate received real native recording manifest and MP4s
+        working-directory: packages/docs-web
+        run: |
+          if test "$(node -p 'require("./public/native-videos/manifest.json").videos.length')" -gt 0 && ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          node scripts/verify-native-videos.mjs
       - name: Compile the Next.js React site
         working-directory: packages/docs-web
         run: |

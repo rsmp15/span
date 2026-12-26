@@ -4,6 +4,8 @@ import React, {useEffect,useState} from "react";
 import {Toast} from "@heroui/react";
 import {WebDemo,getDemoSource} from "./demos";
 import {ComponentPreviewContainer} from "./components/component-preview-container";
+import {NativeVideoPreview,useNativeRecording} from "./components/native-video-preview";
+import type {NativeFramework} from "./native-video-manifest";
 import {catalog} from "./catalog";
 import snippets from "./snippets.json";
 import {ComponentsIndex,getComponentsIndexToc} from "./components/components-index";
@@ -22,6 +24,8 @@ const languages: {id:Framework;name:string;setup:string;status:string;url:string
 const data = snippets as Record<string, Record<Framework,{code:string;source:string;implementation?:string}>>;
 const docsRoot="https://github.com/rsmp15/span";
 const items = catalog.categories.flatMap(category=>category.items);
+const componentIds = new Set(items.map(item=>item.name));
+const videoFramework:Record<Framework,NativeFramework> = {flutter:"flutter",swift:"swiftui",kotlin:"kotlin"};
 const motionLanguages:Record<Framework,{setup:string;status:string;url:string;run:string}> = {
  flutter:{setup:"Add the pinned Span Flutter package as a Dart path dependency. Import span.dart and mount Example() inside a MaterialApp using spanTheme().",status:"Verified at 2d5d427a: 106 catalog render/scroll cases and 62 motion interaction cases passed on both Android and iOS (168 tests each); analysis and 105 widget checks passed. The web preview is React, not Flutter.",url:"https://github.com/rsmp15/span/tree/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter",run:"https://github.com/rsmp15/span/actions/runs/51953692902"},
  swift:{setup:"Link the pinned packages/swift SpanUI product in Xcode for iOS 16+. Import SpanUI and display ExampleView().",status:"Verified at a0aa81b4: all 106 catalog entries traversed, 4 iOS simulator UI tests and 5 Swift package unit tests passed; 62 motion screenshot attachments exported. The web preview is React, not SwiftUI.",url:"https://github.com/rsmp15/span/tree/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift",run:"https://github.com/rsmp15/span/actions/runs/51960355599"},
@@ -32,28 +36,58 @@ function SidebarHeader(){return <><Brand/><div className="docs-pill flex items-c
 function Setup(){return <section className="mt-12" id="setup"><h2 className="scroll-m-28 text-xl font-semibold mb-4">Quick Start</h2><div className="grid gap-3">{languages.map(lang=><article className="rounded-xl bg-(--docs-card) p-4" key={lang.id}><h3 className="font-semibold">{lang.name}</h3><p className="span-setup mt-2">{lang.setup}</p><a className="span-source text-sm mt-2 inline-block" href={lang.url}>Package source ↗</a></article>)}</div></section>}
 function Attribution(){return <p className="text-[13px] leading-6 text-(--docs-fg-muted) mt-10" id="attribution">Span is an independent adaptation of HeroUI Native (Apache-2.0) and public beUI Native motion families (MIT). The docs layout uses adapted open-source HeroUI docs code; selected motion web demos reuse MIT beUI React source. <a className="span-source" href={docsRoot+"/blob/codex/span-motion-docs/NOTICE"}>NOTICE</a> · <a className="span-source" href={docsRoot+"/blob/main/LICENSE"}>License</a>.</p>}
 function Overview(){return <><DocsTitle>All Components</DocsTitle><DocsDescription>Explore all 106 Span families: 44 core and 62 motion components, with native Flutter, SwiftUI and Kotlin Compose usage examples.</DocsDescription><DocsBody className="mt-2"><ComponentsIndex/><Setup/><Attribution/></DocsBody></>}
+function PreviewTabs({label,prefix,panel,options,value,onChange}:{label:string;prefix:string;panel:string;options:{id:string;label:string}[];value:string;onChange:(value:string)=>void}){
+  function move(event:React.KeyboardEvent<HTMLButtonElement>,index:number){
+    const count=options.length;
+    let next=index;
+    if(event.key==="ArrowRight")next=(index+1)%count;
+    else if(event.key==="ArrowLeft")next=(index+count-1)%count;
+    else if(event.key==="Home")next=0;
+    else if(event.key==="End")next=count-1;
+    else return;
+    event.preventDefault();
+    const target=options[next].id;
+    onChange(target);
+    document.getElementById(prefix+target)?.focus();
+  }
+  return <div role="tablist" aria-label={label} className="native-preview-tabs">
+    {options.map((option,index)=><button key={option.id} id={prefix+option.id} type="button" role="tab" aria-controls={panel} aria-selected={value===option.id} tabIndex={value===option.id?0:-1} className="native-preview-tab" onClick={()=>onChange(option.id)} onKeyDown={event=>move(event,index)}>{option.label}</button>)}
+  </div>;
+}
 function Detail({component,mode}: {component:string;mode:Mode}) {
   const [language,setLanguage]=useState<Framework>("flutter");
   const [feedback,setFeedback]=useState("");
+  const [previewMode,setPreviewMode]=useState<"native"|"web">("native");
+  const recording=useNativeRecording(component,videoFramework[language],componentIds);
   const item=items.find(i=>i.name===component)!;
   const snippet=data[component][language];
   const isMotion=component.startsWith("motion-");
   const meta=isMotion ? motionLanguages[language] : languages.find(l=>l.id===language)!;
   const demoSource=getDemoSource(component);
   async function copy(){try{await navigator.clipboard.writeText(snippet.code);setFeedback("Copied");}catch{setFeedback("Select code to copy");}}
-  return <><DocsTitle>{item.title}</DocsTitle><DocsDescription>Live React web reference and source-backed examples for each supported native framework.</DocsDescription>
+  const webReference=<>
+    <ComponentPreviewContainer name={component}><WebDemo id={component}/></ComponentPreviewContainer>
+    <p className="span-setup mt-3">{isMotion ? (demoSource?"Actual MIT beUI React web source adapted for Span.":"Independent React web visual reference based on public beUI Native behavior (MIT).") : (demoSource?"Actual open-source HeroUI React demo adapted for Span.":"Independent React web visual reference for this native-only component.")} This interactive web example is not native device footage. {demoSource?<a href={demoSource} className="span-source">Web demo source ↗</a>:null}</p>
+  </>;
+  return <><DocsTitle>{item.title}</DocsTitle><DocsDescription>Native screen recordings when available, interactive React reference, and source-backed examples for each native framework.</DocsDescription>
     <DocsBody className="mt-4">
       <section id="preview"><h2 className="scroll-m-28 text-xl font-semibold mb-3">Preview</h2>
-        <ComponentPreviewContainer name={component}><WebDemo id={component}/></ComponentPreviewContainer>
-        <p className="span-setup mt-3">{isMotion ? (demoSource?"Actual MIT beUI React web source adapted for Span.":"Independent React web visual reference based on public beUI Native behavior (MIT).") : (demoSource?"Actual open-source HeroUI React demo adapted for Span.":"Independent React web visual reference for this native-only component.")} This is not a Flutter, SwiftUI or Kotlin native preview. {demoSource?<a href={demoSource} className="span-source">Web demo source ↗</a>:null}</p>
+        <div className="native-preview-toolbar">
+          <PreviewTabs label="Framework" prefix="native-framework-" panel="native-usage-panel" options={languages.map(lang=>({id:lang.id,label:lang.name}))} value={language} onChange={value=>{setLanguage(value as Framework);setFeedback("");}}/>
+          <PreviewTabs label="Preview type" prefix="preview-" panel="native-preview-panel" options={[{id:"native",label:"Native video"},{id:"web",label:"Interactive web preview"}]} value={previewMode} onChange={value=>setPreviewMode(value as "native"|"web")}/>
+        </div>
+        <div role="tabpanel" aria-labelledby={"preview-"+previewMode} id="native-preview-panel">
+          {previewMode==="native" ? <NativeVideoPreview key={component+"/"+language} recording={recording} title={item.title} fallback={webReference}/> : webReference}
+        </div>
       </section>
       <section id="usage" className="mt-10"><h2 className="scroll-m-28 text-xl font-semibold mb-3">Usage</h2>
         <div className="span-code overflow-hidden">
-          <div role="tablist" aria-label="Framework" className="flex flex-wrap items-center gap-1 px-2 pt-2">
-            {languages.map(lang=><button key={lang.id} role="tab" aria-selected={language===lang.id} className="docs-pill-segment h-7 rounded-full px-3 text-sm" style={language===lang.id?{background:"var(--default)",color:"var(--foreground)"}:{}} onClick={()=>{setLanguage(lang.id);setFeedback("");}}>{lang.name}</button>)}
+          <div className="flex flex-wrap items-center gap-2 px-3 pt-3">
+            <span className="text-sm font-medium">{languages.find(lang=>lang.id===language)?.name} source example</span>
+            <a href="#preview" className="span-source text-xs">Change framework</a>
             <button className="docs-pill docs-pill-segment h-7 px-3 text-xs ms-auto" aria-label="Copy code" onClick={copy}>{feedback||"Copy code"}</button>
           </div>
-          <div role="tabpanel"><pre><code>{snippet.code}</code></pre></div>
+          <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><pre><code>{snippet.code}</code></pre></div>
         </div>
         <p className="span-setup mt-4">{meta.setup}</p><p className="span-setup mt-2">{meta.status} Simulator evidence does not establish every variant, physical-device behavior, pixel-perfect fidelity, or exact upstream motion parity.</p>
         <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={meta.url}>Package setup ↗</a><a className="span-source" href={meta.run}>Verification run ↗</a></div>

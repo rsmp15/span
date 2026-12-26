@@ -2,6 +2,8 @@ import {chromium,expect} from '@playwright/test';
 import {readFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const data=JSON.parse(await readFile(new URL('../src/snippets.json',import.meta.url),'utf8'));
+const nativeManifest=JSON.parse(await readFile(new URL('../public/native-videos/manifest.json',import.meta.url),'utf8'));
+const frameworkLabels={flutter:'Flutter',swiftui:'SwiftUI',kotlin:'Kotlin'};
 assert.equal(Object.keys(data).length,106);
 assert.equal(Object.keys(data).filter(id=>id.startsWith("motion-")).length,62);
 for(const [name,examples] of Object.entries(data)){assert.equal(Object.keys(examples).length,3,name);for(const s of Object.values(examples)){assert.match(s.code,/Span|Motion|dev\.span/);assert.match(s.source,/github\.com\/rsmp15\/span\/blob\//);}}
@@ -28,6 +30,31 @@ try{
  assert.equal(await page.locator('#nd-page a[href="?component=accordion"]').count(),0);
  await page.locator('#nd-page a[href="?component=button"]').click();
  await page.getByRole('heading',{name:'Button',exact:true}).waitFor();
+ await expect(page.getByRole('tab',{name:'Native video',exact:true})).toHaveAttribute('aria-selected','true');
+ // Switching framework in native mode must also update exact displayed usage code.
+ for(const [framework,key] of [['flutter','flutter'],['swiftui','swift'],['kotlin','kotlin']]){
+   await page.getByRole('tab',{name:frameworkLabels[framework],exact:true}).click();
+   await expect(page.locator('#native-usage-panel pre')).toHaveText(data.button[key].code);
+   const clip=nativeManifest.videos.find(item=>item.componentId==='button'&&item.framework===framework);
+   if(clip){
+     const video=page.locator('#native-preview-panel video');
+     await expect(video).toBeVisible();
+     await expect(video).toHaveAttribute('src','./native-videos/'+clip.file);
+   }else{
+     await expect(page.locator('[data-native-video-unavailable="true"]')).toContainText('No verified '+(framework==='kotlin'?'Kotlin Compose':frameworkLabels[framework])+' recording');
+     await expect(page.locator('#native-preview-panel video')).toHaveCount(0);
+     await expect(page.locator('#native-preview-panel .span-web-demo')).toBeVisible();
+   }
+ }
+ await page.getByRole('tab',{name:'Flutter',exact:true}).click();
+ await page.getByRole('tab',{name:'Flutter',exact:true}).press('ArrowRight');
+ await expect(page.getByRole('tab',{name:'SwiftUI',exact:true})).toHaveAttribute('aria-selected','true');
+ await expect(page.locator('#native-usage-panel pre')).toHaveText(data.button.swift.code);
+ await page.getByRole('tab',{name:'Flutter',exact:true}).click();
+ await page.getByRole('tab',{name:'Interactive web preview',exact:true}).click();
+ await expect(page.getByRole('tab',{name:'Interactive web preview',exact:true})).toHaveAttribute('aria-selected','true');
+ await expect(page.locator('#native-preview-panel video')).toHaveCount(0);
+
  await page.locator('[data-name="button"]').getByRole('button',{name:'Click me'}).waitFor();
  await page.locator('[data-name="button"]').getByRole('button',{name:'Click me'}).click();
  await expect(page.locator('.span-web-demo').getByRole('status')).toHaveText('Pressed 1 time');
@@ -46,6 +73,7 @@ try{
  // Interact with the real React example, not the static thumbnail or displayed native code.
  const openDemo = async id => {
    await page.goto('http://127.0.0.1:8766/?component='+id,{waitUntil:'domcontentloaded'});
+   await page.getByRole('tab',{name:'Interactive web preview',exact:true}).click();
    const demo=page.locator('.span-web-demo');
    await expect(demo).toBeVisible();
    return demo;
@@ -292,6 +320,29 @@ try{
 
  assert.deepEqual(failures,[], "One or more demo interactions failed");
  console.log('PASS: real pointer/keyboard interaction and observable state across button, controls, overlays, action menus, links, and input examples.');
+ // Validate actual available recordings only; no synthetic video is ever added for this test.
+ // Reduced-motion must not autoplay/loop; explicit play must still be possible on real supported media.
+ const mediaContext=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});
+ const mediaPage=await mediaContext.newPage();
+ for(const clip of nativeManifest.videos){
+   await mediaPage.goto('http://127.0.0.1:8766/?component='+clip.componentId,{waitUntil:'domcontentloaded'});
+   await mediaPage.getByRole('tab',{name:frameworkLabels[clip.framework],exact:true}).click();
+   const player=mediaPage.locator('#native-preview-panel video');
+   await expect(player).toBeVisible();
+   await player.scrollIntoViewIfNeeded();
+   await expect(player).toHaveAttribute('src','./native-videos/'+clip.file);
+   await expect.poll(()=>player.evaluate(video=>video.readyState),{timeout:15000}).toBeGreaterThanOrEqual(1);
+   assert.equal(await player.evaluate(video=>video.muted&&video.paused&&!video.loop&&video.controls),true);
+   await mediaPage.getByRole('button',{name:'Play recording',exact:true}).click();
+   await expect.poll(()=>player.evaluate(video=>video.currentTime),{timeout:10000}).toBeGreaterThan(0);
+   await mediaPage.getByRole('button',{name:'Pause recording',exact:true}).click();
+   await expect.poll(()=>player.evaluate(video=>video.paused)).toBe(true);
+   const key=clip.framework==='swiftui'?'swift':clip.framework;
+   await expect(mediaPage.locator('#native-usage-panel pre')).toHaveText(data[clip.componentId][key].code);
+   console.log('PASS actual native video playback:',clip.framework,clip.componentId);
+ }
+ await mediaContext.close();
+ console.log('PASS: '+nativeManifest.videos.length+' real recording playback tests; unavailable framework footage falls back honestly; native/video and source tabs stay in sync.');
  assert.deepEqual(pageErrors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844}});
  await mobile.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
