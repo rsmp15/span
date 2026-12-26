@@ -1,0 +1,101 @@
+[
+  {
+    "framework": "flutter",
+    "componentId": "button",
+    "sourceSha256": "34aeeb07aa7e9d9a69fa400fd4c0eb6f714664c39d74cc42fc48b4da657d02d1",
+    "responseMs": 1700,
+    "x": 0.20833,
+    "y": 0.47361,
+    "observedResponse": "Small Button; count begins to advance",
+    "captureEvidence": "Flutter capture explicitly holds Small Button, then taps Medium Button.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "flutter",
+    "componentId": "checkbox",
+    "sourceSha256": "a9ee2abf1b99791b0569d3c8479a996580e6a4110216d84b27ecf5fabc8f7803",
+    "responseMs": 1200,
+    "x": 0.90556,
+    "y": 0.36111,
+    "observedResponse": "Receive notifications checkbox switches off",
+    "captureEvidence": "First checkbox target confirmed by integration test.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "flutter",
+    "componentId": "motion-add-to-cart",
+    "sourceSha256": "783c5d29913dcc17ea8006337eac797b244c7a4f659a4bf4f6e60aa283ec26a3",
+    "responseMs": 1333,
+    "x": 0.5,
+    "y": 0.49306,
+    "observedResponse": "Add to cart expands into stepper",
+    "captureEvidence": "Add to cart action followed by increment, asserted in capture test.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "button",
+    "sourceSha256": "4237938256f49bca7e3a7e5f99c4b51f7f265221b967c3e75e679a592176610c",
+    "responseMs": 1433,
+    "x": 0.18889,
+    "y": 0.24531,
+    "observedResponse": "Primary button changes Clicks count",
+    "captureEvidence": "Capture manifest states Press primary button; verified Clicks: 1.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "checkbox",
+    "sourceSha256": "93b387c36812d4ad90ba202bd05464f72fbd1163680f25f57bd5ce8761f60674",
+    "responseMs": 933,
+    "x": 0.87222,
+    "y": 0.52031,
+    "observedResponse": "Accept terms checkbox becomes checked",
+    "captureEvidence": "Capture manifest verified checked state.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-add-to-cart",
+    "sourceSha256": "f03ffb3becfb11cdfbcb96f01a0432418d7180f69c8f2de8e680eea022786d1a",
+    "responseMs": 1133,
+    "x": 0.19444,
+    "y": 0.55469,
+    "observedResponse": "Add to cart morphs into quantity controls",
+    "captureEvidence": "Capture manifest verified Remove from cart.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "button",
+    "sourceSha256": "dcb588994b9bd52b7fe328e4a0b8d6bea84bccf7a98688ad6b8ae5f083463230",
+    "responseMs": 2867,
+    "x": 0.10833,
+    "y": 0.32695,
+    "observedResponse": "Small button; interaction count becomes 1",
+    "captureEvidence": "Capture manifest explicitly states tapped small native button.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "checkbox",
+    "sourceSha256": "25bffbf8c509c1b46d524e0c1773e437170895461fbe772bbebe6cd035be21f2",
+    "responseMs": 1867,
+    "x": 0.08056,
+    "y": 0.31801,
+    "observedResponse": "Accept terms checkbox becomes checked",
+    "captureEvidence": "Capture manifest asserts accessibility value changed to Checked.",
+    "basis": "observed-response"
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "motion-add-to-cart",
+    "sourceSha256": "227a32e7bf096bff5848a97d9fa04f9bdc394d94e90e41054508648ef82dc97b",
+    "responseMs": 1567,
+    "x": 0.23611,
+    "y": 0.32822,
+    "observedResponse": "Add to cart morphs into quantity stepper",
+    "captureEvidence": "Capture manifest asserts quantity 1.",
+    "basis": "observed-response"
+  }
+]

@@ -1,4 +1,5 @@
 import {chromium,expect} from '@playwright/test';
+import presentationEvents from '../src/native-presentation-events.json' with {type:'json'};
 import {readFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const data=JSON.parse(await readFile(new URL('../src/snippets.json',import.meta.url),'utf8'));
@@ -380,6 +381,30 @@ try{
    console.log('PASS actual native video playback:',clip.framework,clip.componentId);
  }
  await mediaContext.close();
+ // Actual source hash-verified illustrative pointer test (no fake native gesture or altered MP4).
+ const guided=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'no-preference'});
+ const gp=await guided.newPage();
+ for(const event of presentationEvents){
+  const clip=nativeManifest.videos.find(v=>v.componentId===event.componentId&&v.framework===event.framework);
+  assert.equal(clip?.sha256,event.sourceSha256,event.componentId);
+  assert.ok(event.x>0&&event.x<1&&event.y>0&&event.y<1&&event.responseMs<clip.durationMs);
+  await gp.goto('http://127.0.0.1:8766/?component='+event.componentId+'&framework='+event.framework,{waitUntil:'networkidle'});
+  const stage=gp.locator('.native-landscape-stage'),video=gp.locator('#native-preview-panel video');
+  await video.scrollIntoViewIfNeeded();await expect(stage).toHaveAttribute('data-native-presentation','true');
+  await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(1);
+  await video.evaluate((v,t)=>{v.pause();v.currentTime=t},event.responseMs/1000);
+  await expect.poll(()=>stage.evaluate(el=>Number(getComputedStyle(el).getPropertyValue('--native-presentation-scale')))).toBeGreaterThan(1.3);
+  await expect(gp.locator('.native-presentation-pointer')).toBeVisible();
+  if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:'test-output/guided-'+event.framework+'-'+event.componentId+'.png'});
+  await gp.getByRole('button',{name:'Hide guided motion'}).click();await expect(stage).toHaveAttribute('data-native-presentation','false');
+  await expect(gp.locator('.native-presentation-pointer')).toBeHidden();
+  await gp.getByRole('button',{name:'Show guided motion'}).click();
+  await gp.emulateMedia({reducedMotion:'reduce'});await expect(stage).toHaveAttribute('data-native-presentation','false');
+  await expect(gp.locator('.native-presentation-pointer')).toBeHidden();
+  await gp.emulateMedia({reducedMotion:'no-preference'});
+  console.log('PASS illustrative guided motion from verified native response:',event.framework,event.componentId);
+ }
+ await guided.close();
  console.log('PASS: '+nativeManifest.videos.length+' real recording playback tests; unavailable framework footage falls back honestly; native/video and source tabs stay in sync.');
  assert.deepEqual(pageErrors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844}});
