@@ -88,56 +88,69 @@ def locate_files(root,spec,clip):
 
 def main():
     config=P(sys.argv[1]);out=P(sys.argv[2]);out.mkdir(parents=True,exist_ok=True);cache=out.parent/"artifact-cache"
-    spec=json.loads(config.read_text());summary={"pairs":[],"limitations":"Real PTS only. Sparse comparison is not full visual/motion parity. Endpoint and region measurements are proxies, require visual review."}
+    spec=json.loads(config.read_text());summary={"pairs":[],"blocked":[],"limitations":"Real PTS only. Sparse comparison is not full visual/motion parity. Endpoint and region measurements are proxies, require visual review."}
     for assessment in spec["comparisons"]:
         name=assessment["name"]
         assert re.fullmatch(r"[a-z0-9-]+",name)
         ref,candidate=assessment["reference"],assessment["candidate"]
-        reffiles,canfiles=fetch(ref,cache),fetch(candidate,cache)
+        try:
+            reffiles,canfiles=fetch(ref,cache),fetch(candidate,cache)
+        except Exception as err:
+            summary["blocked"].append({"framework":name,"status":"EXACT_ARTIFACT_VERIFICATION_FAILED","error":str(err)[:1000]})
+            (out/"summary.json").write_text(json.dumps(summary,indent=2))
+            continue
         for clip in assessment.get("clips",CLIPS):
-            assert re.fullmatch(r"[a-z0-9-]+",clip)
-            r,c=locate_files(reffiles,ref,clip),locate_files(canfiles,candidate,clip)
-            dest=out/name/clip;dest.mkdir(parents=True,exist_ok=True)
-            regions=dest/"regions.json"
-            fixture=json.loads(r.read_text())["fixture"]
-            if fixture.startswith("motion-reference-v1"):calibration="motion-parity/calibrate.py"
-            elif fixture=="motion-popup-source-v1":calibration="motion-parity/calibrate_popup.py"
-            elif fixture=="beui-gesture-reference-v1":calibration="motion-parity/calibrate_beui_gestures.py"
-            elif fixture=="beui-action-source-v1":calibration="motion-parity/calibrate_beui_actions.py"
-            elif fixture=="motion-toast-source-v1":calibration="motion-parity/calibrate_toast.py"
-            else:calibration="motion-parity/calibrate_v2.py"
-            run(sys.executable,calibration,"--reference",r,"--candidate",c,"--out",regions)
-            run(sys.executable,"motion-parity/assess.py","--reference",r,"--candidate",c,
-                "--regions",regions,"--out",dest)
-            evidence=json.loads((dest/"assessment.json").read_text())
-            diagnostic=bool(ref.get("diagnosticPartial") or candidate.get("diagnosticPartial"))
-            if diagnostic:
-                evidence["underlyingMeasurementStatus"]=evidence["status"]
-                evidence["status"]="PARTIAL_SOURCE_RUN_DIAGNOSTIC_NOT_PARITY_CERTIFIED"
-                evidence["diagnosticPartialReason"]=ref.get("diagnosticReason") or candidate.get("diagnosticReason")
-                (dest/"assessment.json").write_text(json.dumps(evidence,indent=2))
-            summary["pairs"].append({"framework":name,"clip":clip,"status":evidence["status"],
-                "referenceArtifactId":ref["artifactId"],"candidateArtifactId":candidate["artifactId"],
-                "diagnosticPartialSourceRun":diagnostic,"underlyingMeasurementStatus":evidence.get("underlyingMeasurementStatus"),
-                "diagnosticPartialReason":evidence.get("diagnosticPartialReason"),
-                "referenceHead":ref["workflowHead"],"candidateHead":candidate["workflowHead"],
-                "referenceSampleStats":evidence["referenceSampleStats"],"candidateSampleStats":evidence["candidateSampleStats"],
-                "referenceNativePtsDiagnostics":evidence["referenceMetadata"].get("nativePtsDiagnostics"),
-                "candidateNativePtsDiagnostics":evidence["candidateMetadata"].get("nativePtsDiagnostics"),
-                "nativeClockAlignmentStatus":(evidence.get("nativeClockAlignment") or {}).get("status"),
-                "nativeClockAlignmentUniquePairs":(evidence.get("nativeClockAlignment") or {}).get("uniquePairs"),
-                "globalSettleDifferenceMs":evidence.get("globalSettleDifferenceMs"),"gestureGeometryLogical":evidence.get("gestureGeometryLogical"),
-                "metadataMismatch":evidence.get("metadataMismatch"),"referenceOnlyRegions":evidence.get("referenceOnlyRegions"),
-                "referenceCadenceWitness":{k:v for k,v in (evidence.get("referenceCadenceWitness") or {}).items() if k!="rows"},
-                "candidateCadenceWitness":{k:v for k,v in (evidence.get("candidateCadenceWitness") or {}).items() if k!="rows"},
-                "candidateOnlyRegions":evidence.get("candidateOnlyRegions"),
-                "featureStatuses":{k:{"status":f.get("status"),"uniquePairedFrames":f.get("uniquePairedFrames"),
-                    "referenceActiveQuality":f.get("referenceActiveQuality"),"candidateActiveQuality":f.get("candidateActiveQuality"),
-                    "minimumActiveCoverage":f.get("minimumActiveCoverage"),"referenceStateEvidence":f.get("referenceStateEvidence"),
-                    "candidateStateEvidence":f.get("candidateStateEvidence"),"referenceMarkerGeometryLogical":f.get("referenceMarkerGeometryLogical"),
-                    "candidateMarkerGeometryLogical":f.get("candidateMarkerGeometryLogical"),"onsetDelayAfterGlobalResponseMs":f.get("onsetDelayAfterGlobalResponseMs"),
-                    "settledDelayAfterGlobalResponseMs":f.get("settledDelayAfterGlobalResponseMs")} for k,f in evidence["features"].items()}})
+            try:
+                assert re.fullmatch(r"[a-z0-9-]+",clip)
+                r,c=locate_files(reffiles,ref,clip),locate_files(canfiles,candidate,clip)
+                dest=out/name/clip;dest.mkdir(parents=True,exist_ok=True)
+                regions=dest/"regions.json"
+                fixture=json.loads(r.read_text())["fixture"]
+                if fixture.startswith("motion-reference-v1"):calibration="motion-parity/calibrate.py"
+                elif fixture=="motion-popup-source-v1":calibration="motion-parity/calibrate_popup.py"
+                elif fixture=="beui-gesture-reference-v1":calibration="motion-parity/calibrate_beui_gestures.py"
+                elif fixture=="beui-action-source-v1":calibration="motion-parity/calibrate_beui_actions.py"
+                elif fixture=="motion-toast-source-v1":calibration="motion-parity/calibrate_toast.py"
+                else:calibration="motion-parity/calibrate_v2.py"
+                run(sys.executable,calibration,"--reference",r,"--candidate",c,"--out",regions)
+                run(sys.executable,"motion-parity/assess.py","--reference",r,"--candidate",c,
+                    "--regions",regions,"--out",dest)
+                evidence=json.loads((dest/"assessment.json").read_text())
+                diagnostic=bool(ref.get("diagnosticPartial") or candidate.get("diagnosticPartial"))
+                if diagnostic:
+                    evidence["underlyingMeasurementStatus"]=evidence["status"]
+                    evidence["status"]="PARTIAL_SOURCE_RUN_DIAGNOSTIC_NOT_PARITY_CERTIFIED"
+                    evidence["diagnosticPartialReason"]=ref.get("diagnosticReason") or candidate.get("diagnosticReason")
+                    (dest/"assessment.json").write_text(json.dumps(evidence,indent=2))
+                summary["pairs"].append({"framework":name,"clip":clip,"status":evidence["status"],
+                    "referenceArtifactId":ref["artifactId"],"candidateArtifactId":candidate["artifactId"],
+                    "diagnosticPartialSourceRun":diagnostic,"underlyingMeasurementStatus":evidence.get("underlyingMeasurementStatus"),
+                    "diagnosticPartialReason":evidence.get("diagnosticPartialReason"),
+                    "referenceHead":ref["workflowHead"],"candidateHead":candidate["workflowHead"],
+                    "referenceSampleStats":evidence["referenceSampleStats"],"candidateSampleStats":evidence["candidateSampleStats"],
+                    "referenceNativePtsDiagnostics":evidence["referenceMetadata"].get("nativePtsDiagnostics"),
+                    "candidateNativePtsDiagnostics":evidence["candidateMetadata"].get("nativePtsDiagnostics"),
+                    "nativeClockAlignmentStatus":(evidence.get("nativeClockAlignment") or {}).get("status"),
+                    "nativeClockAlignmentUniquePairs":(evidence.get("nativeClockAlignment") or {}).get("uniquePairs"),
+                    "globalSettleDifferenceMs":evidence.get("globalSettleDifferenceMs"),"gestureGeometryLogical":evidence.get("gestureGeometryLogical"),
+                    "unmatchedGestureGeometryLogical":evidence.get("unmatchedGestureGeometryLogical"),
+                    "metadataMismatch":evidence.get("metadataMismatch"),"referenceOnlyRegions":evidence.get("referenceOnlyRegions"),
+                    "referenceCadenceWitness":{k:v for k,v in (evidence.get("referenceCadenceWitness") or {}).items() if k!="rows"},
+                    "candidateCadenceWitness":{k:v for k,v in (evidence.get("candidateCadenceWitness") or {}).items() if k!="rows"},
+                    "candidateOnlyRegions":evidence.get("candidateOnlyRegions"),
+                    "featureStatuses":{k:{"status":f.get("status"),"uniquePairedFrames":f.get("uniquePairedFrames"),
+                        "referenceActiveQuality":f.get("referenceActiveQuality"),"candidateActiveQuality":f.get("candidateActiveQuality"),
+                        "minimumActiveCoverage":f.get("minimumActiveCoverage"),"referenceStateEvidence":f.get("referenceStateEvidence"),
+                        "candidateStateEvidence":f.get("candidateStateEvidence"),"referenceMarkerGeometryLogical":f.get("referenceMarkerGeometryLogical"),
+                        "candidateMarkerGeometryLogical":f.get("candidateMarkerGeometryLogical"),"onsetDelayAfterGlobalResponseMs":f.get("onsetDelayAfterGlobalResponseMs"),
+                        "settledDelayAfterGlobalResponseMs":f.get("settledDelayAfterGlobalResponseMs")} for k,f in evidence["features"].items()}})
+            except Exception as err:
+                summary["blocked"].append({"framework":name,"clip":clip,"status":"ACTUAL_CASE_ASSESSMENT_BLOCKED_NOT_SCORED","error":str(err)[:1000]})
+                print(name,clip,"actual case blocked",str(err)[:500],flush=True)
+            finally:
+                (out/"summary.json").write_text(json.dumps(summary,indent=2))
     (out/"summary.json").write_text(json.dumps(summary,indent=2))
     print(json.dumps(summary,indent=2))
+    if summary["blocked"]:raise RuntimeError("One or more exact native assessment cases blocked; actual completed evidence retained separately")
 
 if __name__=="__main__":main()
