@@ -1,0 +1,52 @@
+// Validate only genuine, supplied recordings; an empty manifest is intentionally valid.
+import {readFile,stat,readdir} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import {execFileSync} from "node:child_process";
+import assert from "node:assert/strict";
+import {fileURLToPath} from "node:url";
+const root=new URL("../public/native-videos/",import.meta.url);
+const manifest=JSON.parse(await readFile(new URL("manifest.json",root),"utf8"));
+const pins=JSON.parse(await readFile(new URL("../src/native-video-pins.json",import.meta.url),"utf8"));
+const snippets=JSON.parse(await readFile(new URL("../src/snippets.json",import.meta.url),"utf8"));
+assert.equal(manifest.schemaVersion,1);
+assert.ok(Array.isArray(manifest.videos)&&manifest.videos.length<=318);
+const seen=new Set();
+const validText=(v,min,max)=>typeof v==="string"&&v.trim().length>=min&&v.length<=max;
+const intIn=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+for(const entry of manifest.videos){
+  const {componentId,framework,file,sourceCommit,sourceRun,device,interaction,durationMs,width,height,bytes,sha256,capturedAt,theme}=entry;
+  assert.ok(Object.hasOwn(snippets,componentId), "Unknown component");
+  assert.ok(Object.hasOwn(pins,framework), "Unknown framework");
+  const canonical=framework+"/"+componentId+".mp4";
+  assert.equal(file,canonical);
+  assert.ok(!seen.has(canonical), "Duplicate recording");
+  seen.add(canonical);
+  assert.equal(sourceCommit,pins[framework], "Recording is not from the verified native implementation revision");
+  assert.match(sourceRun,/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/[0-9]+$/);
+  assert.ok(device&&["ios","android"].includes(device.platform)&&validText(device.name,1,100)&&validText(device.osVersion,1,40)&&typeof device.simulator==="boolean");
+  assert.ok(framework!=="swiftui"||device.platform==="ios");
+  assert.ok(framework!=="kotlin"||device.platform==="android");
+  assert.ok(validText(interaction,4,400));
+  assert.ok(intIn(durationMs,500,60000)&&intIn(width,240,2160)&&intIn(height,240,3840));
+  assert.ok(intIn(bytes,1024,25000000));
+  assert.match(sha256,/^[a-f0-9]{64}$/);
+  if(capturedAt!==undefined)assert.ok(typeof capturedAt==="string"&&!Number.isNaN(Date.parse(capturedAt)));
+  if(theme!==undefined)assert.ok(["light","dark"].includes(theme));
+  const target=new URL(file,root);
+  assert.equal((await stat(target)).size,bytes,"Byte count mismatch for "+file);
+  assert.equal(createHash("sha256").update(await readFile(target)).digest("hex"),sha256,"SHA-256 mismatch for "+file);
+  const probe=JSON.parse(execFileSync("ffprobe",["-v","error","-show_streams","-show_format","-of","json",fileURLToPath(target)],{encoding:"utf8"}));
+  const video=probe.streams.find(stream=>stream.codec_type==="video");
+  assert.ok(video,"No real video stream for "+file);
+  assert.equal(video.codec_name,"h264","Browser-compatible H.264 MP4 required: "+file);
+  assert.equal(video.width,width);
+  assert.equal(video.height,height);
+  assert.ok(Math.abs(Number(probe.format.duration)*1000-durationMs)<=Math.max(150,durationMs*.02),"Duration mismatch for "+file);
+  console.log("Verified real native recording:",framework,componentId,device.name,sourceCommit);
+}
+// Reject unregistered MP4s, so a captured clip cannot accidentally appear under another framework.
+for(const framework of Object.keys(pins)){
+  let files=[]; try{files=await readdir(new URL(framework+"/",root));}catch(e){if(e.code!=="ENOENT")throw e;}
+  for(const file of files.filter(file=>file.toLowerCase().endsWith(".mp4"))) assert.ok(seen.has(framework+"/"+file),"Unregistered video: "+framework+"/"+file);
+}
+console.log("PASS: "+seen.size+" verified native video entries; absent recordings remain unavailable.");

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Span native component recording manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "videos"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "videos": {
+      "type": "array",
+      "maxItems": 318,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "componentId",
+          "framework",
+          "file",
+          "sourceCommit",
+          "sourceRun",
+          "device",
+          "interaction",
+          "durationMs",
+          "width",
+          "height",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "componentId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "framework": {
+            "enum": [
+              "flutter",
+              "swiftui",
+              "kotlin"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^(flutter|swiftui|kotlin)/[a-z0-9]+(?:-[a-z0-9]+)*\\.mp4$"
+          },
+          "sourceCommit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "sourceRun": {
+            "type": "string",
+            "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+$"
+          },
+          "device": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "platform",
+              "name",
+              "osVersion",
+              "simulator"
+            ],
+            "properties": {
+              "platform": {
+                "enum": [
+                  "android",
+                  "ios"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "osVersion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "simulator": {
+                "type": "boolean"
+              }
+            }
+          },
+          "interaction": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 400
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 500,
+            "maximum": 60000
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 240,
+            "maximum": 2160
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 240,
+            "maximum": 3840
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 25000000
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "capturedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "theme": {
+            "enum": [
+              "light",
+              "dark"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
