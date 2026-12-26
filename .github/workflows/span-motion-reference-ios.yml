@@ -2,6 +2,7 @@ name: Span RN motion reference iOS
 on:
   push:
     branches: [codex/span-motion-reference-ios]
+    paths: ['motion-parity/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,14 +46,16 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_ENV"
           import json,subprocess
           d=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
-          all=[x for runtime in d.values() for x in runtime if x['name']=='iPhone 16 Pro']
-          if not all:raise RuntimeError('iPhone 16 Pro unavailable')
-          print('DEVICE='+all[-1]['udid'])
+          runtime='com.apple.CoreSimulator.SimRuntime.iOS-26-2'
+          phones=[x for x in d.get(runtime,[]) if x['name']=='iPhone 16 Pro' and x.get('isAvailable')]
+          if not phones:raise RuntimeError('Exact iPhone 16 Pro iOS 26.2 reference runtime unavailable')
+          print('DEVICE='+phones[0]['udid'])
           PY
           device=$(tail -1 "$GITHUB_ENV" | cut -d= -f2)
           xcrun simctl boot "$device" || true
           xcrun simctl bootstatus "$device" -b
-          xcodebuild build-for-testing -workspace "$workspace" -scheme "$scheme" -configuration Release -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$GITHUB_WORKSPACE/rn-motion-derived" CODE_SIGNING_ALLOWED=NO
+          xcodebuild -version
+          xcodebuild build-for-testing -workspace "$workspace" -scheme "$scheme" -configuration Release -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$GITHUB_WORKSPACE/rn-motion-derived" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)"
       - name: Record actual native RN iOS interactions and measure frames
         run: |
           brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
