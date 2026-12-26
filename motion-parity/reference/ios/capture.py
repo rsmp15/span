@@ -81,7 +81,10 @@ with (out/'test.log').open('w') as log:
                   'variant':'primary' if hold else 'default','theme':'light','reducedMotion':False,'gesture':'hold' if hold else 'tap',
                   'transition':transition,'gestureDurationMs':350 if hold else 0,'gestureBoundsPx':bounds,'widthPx':width,'heightPx':height,
                   'avgFrameRate':info['avg_frame_rate'],'rFrameRate':info['r_frame_rate'],'sourceCommit':'13a45304e1996711ab0dc15f700d24d2027a5b6a',
-                  'sourceRun':os.getenv('GITHUB_RUN_ID'),'fixture':'motion-reference-v1','platform':'ios-simulator','density':scale,
+                  'sourceRun':os.getenv('GITHUB_RUN_ID'),'fixture':'motion-reference-v1-cadence','platform':'ios-simulator','density':scale,
+                  'captureCadenceMarker':True,'cadenceWitnessNominalBoundsPx':[round(width-16*scale),round(height-16*scale),round(width-8*scale),round(height-8*scale)],
+                  'cadenceWitnessNote':'Four native UI-frame binary cells, capture harness only, excluded from every component ROI; nominal root-relative location',
+                  'deviceRuntime':'iOS-26.2','buildSDK':run('xcrun','--sdk','iphonesimulator','--show-sdk-version'),
                   'deviceUdid':a.device,'gestureDispatchSecondsAfterHostRecordStart':dispatch}
             (out/(name+'.json')).write_text(json.dumps(meta,indent=2))
         if tester.wait(timeout=180):raise RuntimeError('XCTest failed; inspect test.log')
