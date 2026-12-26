@@ -3,9 +3,10 @@
 "use client";
 
 import type {CatalogItem} from "../../catalog";
-import {useEffect,useRef,useState,type ReactNode} from "react";
+import {useEffect,useRef,useState,type ReactNode,type CSSProperties} from "react";
 import {nativeFrameworkLabels,type NativeFramework,type NativeVideoEntry} from "../../native-video-manifest";
 import {DemoFrame} from "../demo-frame";
+import presentationEvents from "../../native-presentation-events.json";
 import type {NativeStillEntry} from "../native-still-preview";
 
 function TileLink({
@@ -42,6 +43,11 @@ export function ComponentTile({item,entry,framework,still}: {item: CatalogItem;e
   const useNative=Boolean(entry&&thumbnail&&!failed);
   const animate=useNative&&Boolean(thumbnail?.animation)&&visible&&!reduced&&!animationFailed&&(hovered||focused);
   const media=animate?thumbnail?.animation:thumbnail?.poster;
+  const guide=entry&&presentationEvents.find(event=>event.componentId===item.name&&event.framework===entry.framework&&event.sourceSha256===entry.sha256&&event.basis==="observed-response");
+  const guided=Boolean(animate&&guide);
+  const suppliedBezel=entry?.device.platform==="ios";
+  const guidedOrigin=guide?{"--thumb-focus-x":((suppliedBezel ? .053333+.893333*guide.x:guide.x)*100)+"%","--thumb-focus-y":((suppliedBezel ? .025+.95*guide.y:guide.y)*100)+"%"}:{};
+
   const link=item.href+(framework!=="flutter"||item.nativeOnly?"&framework="+framework:"");
   const title = (
     <span className="order-1 flex h-5 min-w-0 items-center gap-2 text-sm font-medium text-(--docs-fg) sm:order-2">
@@ -60,11 +66,11 @@ export function ComponentTile({item,entry,framework,still}: {item: CatalogItem;e
       >
         {useNative&&entry&&media ? <>
           <div className="native-thumbnail-stage" data-device-platform={entry.device.platform}>
-            <div className="native-thumbnail-phone" data-supplied-bezel={entry.device.platform==="ios"?"true":undefined} style={{aspectRatio:entry.device.platform==="ios"?"1350/2760":media.width+"/"+media.height}}>
+            <div className="native-thumbnail-phone" data-guided-thumb={guided?"true":"false"} data-supplied-bezel={suppliedBezel?"true":undefined} style={{aspectRatio:suppliedBezel?"1350/2760":media.width+"/"+media.height,...guidedOrigin} as CSSProperties}>
               <div className="native-device-screen">{visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}</div>{visible&&entry.device.platform==="ios"&&<img className="native-device-bezel" src="./frames/user-iphone-bezel.png" alt="" aria-hidden="true" loading="lazy" decoding="async"/>}
             </div>
           </div>
-          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} {entry.interaction.startsWith("Native example presentation")?"native presentation":"native recording"}{animate?" · animated thumbnail":""}</span>
+          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} {entry.interaction.startsWith("Native example presentation")?"native presentation":"native recording"}{guided?" · guided focus":animate?" · animated thumbnail":""}</span>
         </> : still ? <div className="native-thumbnail-stage" data-device-platform={still.device.platform}>
           <div className="native-thumbnail-phone" data-supplied-bezel={still.device.platform==="ios"?"true":undefined} style={{aspectRatio:still.device.platform==="ios"?"1350/2760":still.width+"/"+still.height}}>
             <div className="native-device-screen">{visible&&<img alt="" data-native-still-thumbnail className="block size-full object-contain" width={still.width} height={still.height} loading="lazy" decoding="async" src={"./native-stills/"+still.file}/>}</div>{visible&&still.device.platform==="ios"&&<img className="native-device-bezel" src="./frames/user-iphone-bezel.png" alt="" aria-hidden="true" loading="lazy" decoding="async"/>}

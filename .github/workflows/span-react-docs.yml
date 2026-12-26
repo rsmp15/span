@@ -44,10 +44,20 @@ jobs:
           node scripts/verify-native-stills.mjs
       - name: Derive optimized thumbnails from verified recordings
         working-directory: packages/docs-web
-        run: node scripts/generate-native-thumbnails.mjs
+        run: |
+          if node -e 'process.exit(require("./public/native-videos/manifest.json").videos.every(v=>v.thumbnail)?0:1)'; then
+            echo "All existing derivative thumbnails validated in previous step; re-encoding unnecessary."
+          else
+            node scripts/generate-native-thumbnails.mjs
+          fi
       - name: Encode full native VP9 compatibility alternatives
         working-directory: packages/docs-web
-        run: node scripts/generate-native-webm.mjs
+        run: |
+          if node -e 'process.exit(require("./public/native-videos/manifest.json").videos.every(v=>v.webm)?0:1)'; then
+            echo "All existing WebM alternatives validated in previous step; re-encoding unnecessary."
+          else
+            node scripts/generate-native-webm.mjs
+          fi
       - name: Partition verified native metadata for efficient mobile loading
         working-directory: packages/docs-web
         run: node scripts/split-native-manifest.mjs

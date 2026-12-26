@@ -198,12 +198,13 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     </div>
     <div className="native-video-timeline">
       <label className="sr-only" htmlFor="native-recording-seek">Seek recording</label>
-      <input id="native-recording-seek" aria-label="Seek recording" type="range" min={0} max={Math.max(.1,seekEnd)} step={.1} value={Math.min(position,Math.max(.1,seekEnd))} disabled={!hasEntered||seekEnd<.1} aria-valuetext={timeLabel(position,true)+" of "+timeLabel(durationSeconds,true)} onChange={event=>seek(Number(event.target.value))}/>
+      <input id="native-recording-seek" aria-label="Seek recording" type="range" min={0} max={Math.max(.1,seekEnd)} step={.1} value={Math.min(position,Math.max(.1,seekEnd))} disabled={!hasEntered||seekEnd<.1} aria-describedby={seekEnd<.1?"native-seek-status":undefined} aria-valuetext={timeLabel(position,true)+" of "+timeLabel(durationSeconds,true)} onChange={event=>seek(Number(event.target.value))}/>
       <span className="span-setup" aria-hidden="true">{timeLabel(position)} / {timeLabel(durationSeconds)}</span>
     </div>
+    {seekEnd<.1&&<p id="native-seek-status" className="span-setup text-center">Seeking becomes available if the browser exposes a seekable range. Play/Pause and Original MP4 remain available.</p>}
     {hasEntered&&!mediaReady&&<p className="span-setup text-center" role="status">{playing?"Loading the native frame…":"Verified poster shown until playback."}</p>}
-    {annotation&&<p className="span-setup text-center">{annotation.nativeMarker?"Guided camera focus uses the visible touch marker from the original native capture; no duplicate cursor is placed over it.":"Illustrative pointer and camera focus use the observed native response."} Response at {Math.round(annotation.responseMs)/1000}s. Camera zoom{annotation.nativeMarker?"":" and pointer path"} are website presentation, not measured physical touch dispatch timestamps. {reduced?"Guided motion is disabled by your reduced-motion preference.":""}</p>}
-    {focused&&<p className="span-setup text-center">Magnified center of the actual recording. The top and bottom of the device may be cropped.</p>}
+    {annotation&&<><p className="span-setup text-center">{reduced?"Guided motion disabled by reduced-motion preference.":annotation.nativeMarker?"Guided focus · original captured marker preserved":"Illustrative pointer and guided focus"} · observed response {Math.round(annotation.responseMs)/1000}s.</p><details className="span-setup text-center"><summary>Guided presentation details</summary><p>Camera zoom{annotation.nativeMarker?" (no duplicate cursor)":" and pointer path"} follow the observed native response. These are website presentation, not measured physical touch dispatch timestamps. Native recording bytes remain unchanged.</p></details></>}
+    {focused&&<p className="span-setup text-center">Zoomed center of the actual recording; device edges may crop.</p>}
     {playDenied&&<p className="span-setup text-center" role="status">Autoplay is unavailable. Press Play recording.</p>}
     <div className="native-video-evidence">
       <b>{nativeFrameworkLabels[entry.framework]} · Native screen recording</b>{suppliedBezel&&<p className="span-setup">User-supplied iPhone showcase bezel; capture pixels unchanged.</p>}

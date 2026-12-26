@@ -40,11 +40,15 @@ try{
    const card=page.locator('#nd-page a[href^="?component='+availableThumb.componentId+'"]').first();
    await card.scrollIntoViewIfNeeded();
    await expect(card.locator('[data-native-thumbnail="poster"]')).toHaveAttribute('src','./native-videos/'+availableThumb.thumbnail.poster.file);
+   const originalPhone=await card.locator(".native-thumbnail-phone").boundingBox();
+   const guidedThumbnail=presentationEvents.some(e=>e.componentId===availableThumb.componentId&&e.framework===availableThumb.framework&&e.sourceSha256===availableThumb.sha256);
    await card.hover();
    await expect(card.locator('[data-native-thumbnail="animated"]')).toHaveAttribute('src','./native-videos/'+availableThumb.thumbnail.animation.file);
    await expect(card.locator('[data-native-thumbnail="animated"]')).toHaveJSProperty('complete',true);
+   if(guidedThumbnail){assert.ok(originalPhone);await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-guided-thumb","true");await expect.poll(async()=> (await card.locator(".native-thumbnail-phone").boundingBox())?.width??0).toBeGreaterThan(originalPhone.width*1.25);}
    await page.emulateMedia({reducedMotion:'reduce'});
    await expect(card.locator('[data-native-thumbnail="poster"]')).toBeVisible();
+   if(guidedThumbnail)await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-guided-thumb","false");
    await page.mouse.move(0,0);
    await page.emulateMedia({reducedMotion:'no-preference'});
    await page.locator('input[aria-label="Search components"]').fill('');
@@ -349,7 +353,7 @@ try{
  await openDemo('motion-button');
  for(const [language,run] of [['Flutter','51953692902'],['SwiftUI','51960355599'],['Kotlin','51959705693']]) {
    await page.getByRole('tab',{name:language}).click();
-   await expect(page.getByRole('link',{name:'Verification run ↗'})).toHaveAttribute('href','https://github.com/rsmp15/span/actions/runs/'+run);
+   await expect(page.getByRole('link',{name:'Verification run ↗',exact:true})).toHaveAttribute('href','https://github.com/rsmp15/span/actions/runs/'+run);
  }
  console.log('PASS: all 186 motion snippet source pins and each final native verification link.');
  for(const c of expanded){
@@ -360,7 +364,7 @@ try{
      const snippet=data[c.id][key];
      if(snippet){
        await expect(page.locator('#native-usage-panel pre')).toHaveText(snippet.code);
-       await expect(page.getByRole('link',{name:'Verification run ↗'})).toHaveAttribute('href',snippet.verification.run);
+       await expect(page.getByRole('link',{name:'Verification run ↗',exact:true})).toHaveAttribute('href',snippet.verification.run);
        const md=await page.request.get('http://127.0.0.1:8766/docs/'+framework+'/'+c.id+'.md');
        assert.equal(md.status(),200);assert.match(await md.text(),/Verification scope/);
        const still=stillManifest.stills.find(s=>s.componentId===c.id&&s.framework===framework),video=nativeManifest.videos.find(s=>s.componentId===c.id&&s.framework===framework);
