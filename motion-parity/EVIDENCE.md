@@ -508,3 +508,65 @@ Actual source native APK verified, emulator booted and client SDK bundled
 proto generated, but exact token-protected local discovery unavailable.
 Stopped before any new gesture or pixel stream, zero actual frames.
 No unsecured fallback, no retry, no source motion/parity inference.
+
+## All-source-green actual MIT gesture comparisons; revised native geometry
+
+Actual source all four state/12 media hashes genuine stepwise capture above,
+compared against original Kotlin03628b41 in exact
+`dbcad3edb04cd920e9348bd8b645013e07f59290` run52018910650,
+artifact17939322133 SHA `9f19be66880630781b6ea56d6897ed77e98a02b3eea157da877f904976b8ad1c`.
+Horizontal cases **UNMATCHED_NOT_SCORED** due actual differing input duration.
+Actual verified semantic Deck source300.19×400 vs Kotlin300.19×400.38dp,
+List371.43×72 vs371.05×72dp; verified real matching state endpoints only.
+Original same-profile Sort/Card15/4 unique active frames measured partial.
+Latest source-backed Kotlin geometry revision
+b7c31c895f4a80077764cb6bb314142975b1ff48 run52017618149
+artifact17939846037 SHA `d624ab802635e5a95921ab9c1e00e75673eb65571f6fe0fcf516c699f768f730`,
+6/6 real media hashes, exact source green Sort/Card same gesture variants.
+Assessment exact `59b7739943f608cabb26a09f42572056accee921`
+run52019096703 artifact17939348135 SHA
+`ac8a59010eda08ba535138e7c89c41f7c3c2164914b4b23b32b1aeac5713fdeb`.
+Two measured partial with14/5 unique active pairs. Actual row height
+62.095 source vs62.476dp and actual tracked label endpoint y301.143 vs302.286dp
+(old candidate296.571, error−4.57→+1.14). Card raw last frames insufficient
+settled coverage; **independent actual final PNG color silhouette**
+source373.333×103.238dp, centerY178.857, projected area1839.04dp²;
+old371.048×98.286, centerY177.524, area2060.46;
+revised373.333×102.857, centerY178.667, area1845.09dp².
+Exact source-backed outside outline geometry repair, actual width exact,
+height−0.381dp, center−0.190dp, projected marker area +0.33%. PNG hashes
+source5ff814c79a7628d355fd81e4a1253f86012841f66abab2cf1e2fe949d6ddbb03,
+old13396d4e8718d2809add2b113fbaec716913e0d5ee27b9b352afda9b3a1bc644,
+new583153ead30fe8706c5c01f5193e2993a70745f5790cb90ebbb03a198a9b3051.
+Real color-geometry projection only, not full-pixel equality or timing.
+
+Cumulative **81 fully-green scored-attempted case pairs** (72 measured partial,
+9 no reliable sustained response) plus2 explicitly mismatched profiles
+not scored; and24 failed-run diagnostics (9 measured partial,15 no sustained).
+Zero certified motion parity.
+
+## Actual pinned RN Toast source partial and separate long-swipe recovery
+
+Original actual source exact2592778d562c3ae743f2c1bc614d6e4f0f65994e run52015194540
+artifact17940046721 SHA `73121c38959bb60516ed9b9cfc079a7ad5c96a91490eb5dda4ed143d7d2a58fc`.
+Actual first/second/third stack states and short20dp return complete, 12
+media hashes verified, raw21/20/18/11. Long actual70dp swipe left actual
+source stack unchanged all3, later actions/timer not attempted. Source
+visible front title actual native y210..273px, original center→57px
+crosses system status area. Pinned source real static-view pan and
+dismiss threshold50dp/500dp/s; no source mutation. Reuse exact actual
+native assembly APK17940095019 for separate actual stepwise12 MOVE+150ms
+final dwell from independently observed front description lower interior
+(avoid original system area). Exact recapture14a7134d, current actual
+input profile explicitly distinct and any recovery via actual Dismiss
+third tap separately logged, never called successful swipe. Kotlin
+c8986930 actual native8 run52015693836 artifact17938303854 passed states,
+24 media hashes/timed actual visible screenshot. Actual first4 separate
+partial-source diagnostics queued, no claim all-source-set or timing parity.
+
+New actual distinct MIT source controls fixture0518dd13ccf1025534bd7c47e5e2b99f05b2a37c
+uses actual source RadioGroup/Switch/RangeSlider/Tabs, native 8-case full
+8Mbps profile matched to Flutter candidate. Source RangeSlider real worklet
+moveTo(localX) not HeroUI source JS translation; do not conflate source
+drag results. Source action controls native fixture26727dda separate;
+actual source/candidate artifacts required before comparison.

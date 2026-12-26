@@ -1,24 +1,28 @@
 {
   "comparisons": [
     {
-      "name": "kotlin-beui-card-sort-refined-native",
+      "name": "kotlin-toast-native-partial-source",
       "clips": [
-        "motion-sortable-stack",
-        "motion-card"
+        "toast-show-first",
+        "toast-stack-second",
+        "toast-stack-third",
+        "toast-short-return"
       ],
       "reference": {
-        "artifactId": 17939432646,
-        "runId": 52015589892,
-        "workflowHead": "8365fd51182f25262b9df4fa0c6f4ea31d9f19a9",
-        "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
-        "digest": "sha256:5012e61e0d418e9997d708d1ea37748bf78c18ba737533c1c6f586c224c03488"
+        "artifactId": 17940046721,
+        "runId": 52015194540,
+        "workflowHead": "2592778d562c3ae743f2c1bc614d6e4f0f65994e",
+        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+        "digest": "sha256:73121c38959bb60516ed9b9cfc079a7ad5c96a91490eb5dda4ed143d7d2a58fc",
+        "diagnosticPartial": true,
+        "diagnosticReason": "First four actual pinned RN Toast source state and original media endpoints completed; long actual upward swipe did not dismiss and later source cases not attempted. Explicit partial diagnostic only, no full dataset parity."
       },
       "candidate": {
-        "artifactId": 17939846037,
-        "runId": 52017618149,
-        "workflowHead": "b7c31c895f4a80077764cb6bb314142975b1ff48",
-        "captureSourceCommit": "b7c31c895f4a80077764cb6bb314142975b1ff48",
-        "digest": "sha256:d624ab802635e5a95921ab9c1e00e75673eb65571f6fe0fcf516c699f768f730"
+        "artifactId": 17938303854,
+        "runId": 52015693836,
+        "workflowHead": "c898693029e4da9fc2876eb0f3b630350ac29d45",
+        "captureSourceCommit": "c898693029e4da9fc2876eb0f3b630350ac29d45",
+        "digest": "sha256:055de7c79dff1c50bb9fb46810525e98af94bfbfab09e4698b56ba9fb57dadcf"
       }
     }
   ]
