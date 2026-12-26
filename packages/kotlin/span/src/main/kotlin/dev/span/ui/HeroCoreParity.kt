@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.PlatformTextStyle
@@ -61,6 +62,9 @@ data class SpanAccordionEntry(
     val title:String,
     val enabled:Boolean=true,
     val leading:@Composable (() -> Unit)?=null,
+    val leadingSpacing:Dp=12.dp,
+    val titleContent:@Composable ((Modifier)->Unit)?=null,
+    val accessibilityLabel:String?=null,
     val indicator:@Composable ((Boolean)->Unit)?=null,
     val indicatorSpring:SpanHeroSpring=accordionIndicator,
     val entering:SpanAccordionEnter=SpanAccordionEnter.Fade,
@@ -91,7 +95,7 @@ private fun Modifier.heroShadow(c:SpanColors,radius:Dp,enabled:Boolean):Modifier
     return this.shadow(1.dp,RoundedCornerShape(radius),clip=false,ambientColor=drop,spotColor=drop)
         .drawBehind {
             val spread=1.dp.toPx();val r=radius.toPx()+spread
-            drawRoundRect(ring,topLeft=Offset(-spread,-spread),size=Size(size.width+2*spread,size.height+2*spread),cornerRadius=CornerRadius(r,r))
+            drawRoundRect(ring,topLeft=Offset(-spread/2,-spread/2),size=Size(size.width+spread,size.height+spread),cornerRadius=CornerRadius(r-spread/2,r-spread/2),style=Stroke(spread))
         }
 }
 
@@ -120,7 +124,8 @@ private fun Modifier.heroShadow(c:SpanColors,radius:Dp,enabled:Boolean):Modifier
             }},variant,enabled&&item.enabled,disableAnimation,layoutSpring)
             if(!hideSeparator&&index<entries.lastIndex){
                 val inset=if(isSurface)12.dp else 0.dp
-                Box(Modifier.fillMaxWidth().padding(horizontal=inset).height(Dp.Hairline).drawBehind {drawRect(colors.separator)})
+                val hairline=with(LocalDensity.current){1.toDp()}
+                Box(Modifier.fillMaxWidth().padding(horizontal=inset).height(hairline).background(colors.separator))
             }
         }}
     }
@@ -137,11 +142,11 @@ private fun Modifier.heroShadow(c:SpanColors,radius:Dp,enabled:Boolean):Modifier
     Column(Modifier.fillMaxWidth().clipToBounds()){
         Row(Modifier.fillMaxWidth().background(c.foreground.copy(alpha=highlight)).clickable(
             interactionSource=interaction,indication=null,enabled=enabled,role=Role.Button,onClick=onToggle
-        ).semantics{stateDescription=if(expanded)"Expanded"else"Collapsed"}.padding(horizontal=inset,vertical=16.dp),
+        ).semantics{stateDescription=if(expanded)"Expanded"else"Collapsed";item.accessibilityLabel?.let{contentDescription=it}}.padding(horizontal=inset,vertical=16.dp),
             verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)){
-            Row(Modifier.weight(1f),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically){
+            Row(Modifier.weight(1f),horizontalArrangement=Arrangement.spacedBy(item.leadingSpacing),verticalAlignment=Alignment.CenterVertically){
                 item.leading?.invoke()
-                HeroText(item.title,Modifier.weight(1f),size=16,line=24)
+                if(item.titleContent!=null)item.titleContent.invoke(Modifier.weight(1f)) else HeroText(item.title,Modifier.weight(1f),size=16,line=24)
             }
             if(item.indicator!=null)item.indicator.invoke(expanded)
             else {
@@ -155,10 +160,11 @@ private fun Modifier.heroShadow(c:SpanColors,radius:Dp,enabled:Boolean):Modifier
         val delay=if(disableAnimation)0 else item.enteringDelayMillis
         val easing=if(item.entering==SpanAccordionEnter.Zoom)SpanHeroTiming.ExpOut else if(item.entering==SpanAccordionEnter.Fade)SpanHeroTiming.EaseOut else SpanHeroTiming.EaseInOut
         val enterFade=fadeIn(tween(fadeDuration,delay,easing))
+        val slideDistance=with(LocalDensity.current){25.dp.roundToPx()}
         val custom=when(item.entering){
             SpanAccordionEnter.Fade->EnterTransition.None
-            SpanAccordionEnter.FromRight->slideInHorizontally(tween(fadeDuration,delay,easing)){25}
-            SpanAccordionEnter.FromLeft->slideInHorizontally(tween(fadeDuration,delay,easing)){-25}
+            SpanAccordionEnter.FromRight->slideInHorizontally(tween(fadeDuration,delay,easing)){slideDistance}
+            SpanAccordionEnter.FromLeft->slideInHorizontally(tween(fadeDuration,delay,easing)){-slideDistance}
             SpanAccordionEnter.Zoom->scaleIn(tween(fadeDuration,delay,easing),initialScale=0f)
         }
         AnimatedVisibility(expanded,enter=expandVertically(layout,expandFrom=Alignment.Top,clip=true)+enterFade+custom,
@@ -234,7 +240,7 @@ data class SpanCheckboxIndicatorStyle(
     checked:Boolean,pressed:Boolean,modifier:Modifier,enabled:Boolean,invalid:Boolean,secondary:Boolean,disableAnimation:Boolean,
     style:SpanCheckboxStyle,indicatorStyle:SpanCheckboxIndicatorStyle,customIndicator:@Composable ((Boolean,Boolean)->Unit)?
 ){
-    val c=SpanTheme.colors;val noMotion=disableAnimation||!enabled
+    val c=SpanTheme.colors;val noMotion=disableAnimation
     val shape=RoundedCornerShape(style.radius)
     val scale by animateFloatAsState(if(pressed&&style.rootPressAnimation).96f else 1f,
         if(noMotion||!style.rootPressAnimation)snap()else tween(150,easing=SpanHeroTiming.Default),label="checkbox press scale")
@@ -257,9 +263,9 @@ data class SpanCheckboxIndicatorStyle(
     val color=style.color?:c.accentForeground
     val fill=style.background?:if(invalid)c.danger else c.accent
     Box(Modifier.fillMaxSize().graphicsLayer{alpha=opacity;translationX=x.toPx();translationY=style.offsetY.toPx();scaleX=scale;scaleY=scale}
-        .clip(RoundedCornerShape(radius)).background(fill),contentAlignment=Alignment.Center){
+        .background(fill,RoundedCornerShape(radius)),contentAlignment=Alignment.Center){
         if(noMotion)SpanHeroSvgPath(staticCheckPath,24f,if(style.size==18.dp)16.dp else style.size,Modifier.offset(y=1.dp),color)
-        else Canvas(Modifier.size(style.size)){
+        else Canvas(Modifier.requiredSize(style.size)){
             val path=Path().apply{moveTo(4f,9.5f);lineTo(8f,13f);lineTo(14f,6f)}
             val partial=Path();val measure=PathMeasure().apply{setPath(path,false)}
             measure.getSegment(0f,(18f*check).coerceIn(0f,measure.length),partial,true)
