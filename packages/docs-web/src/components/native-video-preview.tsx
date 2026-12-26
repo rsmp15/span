@@ -169,7 +169,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     <div className="native-video-evidence">
       <b>{nativeFrameworkLabels[entry.framework]} · Native screen recording</b>{suppliedBezel&&<p className="span-setup">User-supplied iPhone showcase bezel; capture pixels unchanged.</p>}
       <p className="span-setup">{entry.device.name} · {entry.device.platform==="ios"?"iOS":"Android"} {entry.device.osVersion} · {entry.device.simulator?(entry.device.platform==="android"?"Emulator":"Simulator"):"Physical device"}{entry.theme?" · "+entry.theme+" theme":""}</p>
-      <p id="native-recording-interaction" className="span-setup"><b>Observed interaction:</b> {entry.interaction}</p>
+      <p id="native-recording-interaction" className="span-setup"><b>Captured behavior:</b> {entry.interaction}</p>
       <div className="flex flex-wrap gap-3 text-sm">
         <a className="span-source" href={"https://github.com/rsmp15/span/commit/"+entry.sourceCommit}>Recording revision {entry.sourceCommit.slice(0,8)} ↗</a>
         {entry.implementationCommit&&<a className="span-source" href={"https://github.com/rsmp15/span/commit/"+entry.implementationCommit}>Verified implementation {entry.implementationCommit.slice(0,8)} ↗</a>}
