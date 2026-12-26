@@ -86,7 +86,14 @@ components=json.loads((span/"catalog/components.json").read_text())["components"
 snippets=json.loads((span/"packages/docs-web/src/snippets.json").read_text())
 catalog_ids={row["id"] for row in components}
 assert len(catalog_ids)==len(components) and catalog_ids==set(snippets),(len(catalog_ids),len(snippets))
-assert all(all(x in snippets[c["id"]] for x in ("flutter","kotlin","swift")) for c in components)
+framework_metadata={"flutter":"flutter","kotlin":"kotlin","swift":"swiftui"}
+for component in components:
+    entries=snippets[component["id"]]
+    advertised={lang for lang,key in framework_metadata.items() if component.get(key)}
+    assert isinstance(entries,dict) and set(entries)==advertised and advertised,(component["id"],advertised,set(entries))
+    for lang,entry in entries.items():
+        assert isinstance(entry,dict) and isinstance(entry.get("code"),str) and entry["code"].strip() and isinstance(entry.get("source"),str) and entry["source"],(component["id"],lang)
+print("Documented source coverage: "+", ".join(f"{lang}={sum(lang in v for v in snippets.values())}" for lang in framework_metadata))
 flutter_ids=json.loads(a.flutter_registry.read_text())
 assert isinstance(flutter_ids,list) and len(flutter_ids)==len(set(flutter_ids))
 assert all(isinstance(id,str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",id) for id in flutter_ids)

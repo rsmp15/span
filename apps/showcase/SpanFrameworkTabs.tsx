@@ -17,7 +17,7 @@ type NativeProps={framework:string;componentId:string;theme:string;variant:strin
 const NativeSurface=Platform.OS==='android'?requireNativeComponent<NativeProps>('SpanNativePreview'):null;
 const names:Record<Framework,string>={flutter:'Flutter',kotlin:'Kotlin',swift:'Swift'};
 const languages:Framework[]=['flutter','kotlin','swift'];
-const sourceMap=snippets as Record<string,Record<Framework,Snippet>>;
+const sourceMap=snippets as Record<string,Partial<Record<Framework,Snippet>>>;
 const recordings=(media as {videos:Recording[]}).videos??[];
 const flutterIds=new Set<string>(flutterRegistry as string[]);
 export function SpanFrameworkTabs({componentId,referenceVariant,referenceChoices,onReferenceSelect,children}:{componentId:string;referenceVariant?:string;referenceChoices?:ReferenceChoice[];onReferenceSelect?:(id:string)=>void;children?:React.ReactNode}){
@@ -42,6 +42,7 @@ export function SpanFrameworkTabs({componentId,referenceVariant,referenceChoices
  const isFocused=nativeSupported&&Boolean(referenceVariant&&focusedConfig.variants[id]?.includes(referenceVariant));
  const source=isFocused?focusedConfig.source[language]:sourceMap[id]?.[language], localRecording=recordings.find(v=>verifiedRecording(v,id));
  const recording=localRecording??(remoteRecording&&verifiedRecording(remoteRecording,id)?remoteRecording:undefined);
+ const sourceAvailable=typeof source?.code==='string'&&source.code.trim().length>0;
  useEffect(()=>{
    if(language!=='swift'||localRecording||Platform.OS!=='android')return;
    let active=true;const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),8000);
@@ -58,17 +59,17 @@ export function SpanFrameworkTabs({componentId,referenceVariant,referenceChoices
  {mode==='reference'&&children?children:<View style={[styles.panel,{paddingTop:insets.top+138,paddingBottom:insets.bottom+12}]}>
  {mode!=='reference'&&referenceChoices&&referenceChoices.length>1?<View style={{gap:4}}><Text style={{fontSize:11,color:muted}}>Reference variant</Text><ScrollView testID="reference-variant-strip" horizontal showsHorizontalScrollIndicator={false} style={{flexGrow:0}} contentContainerStyle={{gap:6}}>{referenceChoices.map(choice=><Pressable key={choice.id} testID={'variant-'+choice.id} accessibilityRole="button" accessibilityState={{selected:referenceVariant===choice.id}} onPress={()=>{setCopied(false);onReferenceSelect?.(choice.id)}} style={{backgroundColor:referenceVariant===choice.id?segment:bg,borderColor:segment,borderWidth:1,borderRadius:8,paddingHorizontal:9,paddingVertical:6}}><Text style={{color:fg,fontSize:11,fontWeight:referenceVariant===choice.id?'700':'400'}}>{choice.label}</Text></Pressable>)}</ScrollView></View>:null}
  {mode==='source'?<View style={{flex:1,gap:8}}><View style={styles.row}>
- <Text style={{color:fg,fontWeight:'700'}}>{names[language]} · {isFocused?"Focused usage source":"Family usage source"}</Text>
- <Pressable testID="copy-code" accessibilityRole="button" style={styles.action} onPress={()=>{NativeModules.SpanHost?.copyText(source?.code??'');setCopied(true)}}>
- <Text style={{color:'#0485f7',fontWeight:'700'}}>{copied?'Copied ✓':'Copy'}</Text></Pressable></View>
+ <Text style={{color:fg,fontWeight:'700'}}>{names[language]} · {sourceAvailable?(isFocused?"Focused usage source":"Family usage source"):"Source unavailable"}</Text>
+ {sourceAvailable?<Pressable testID="copy-code" accessibilityRole="button" style={styles.action} onPress={()=>{if(source?.code){NativeModules.SpanHost?.copyText(source.code);setCopied(true)}}}>
+ <Text style={{color:'#0485f7',fontWeight:'700'}}>{copied?'Copied ✓':'Copy'}</Text></Pressable>:null}</View>
  <ScrollView horizontal style={{flex:1,backgroundColor:segment,borderRadius:14}} contentContainerStyle={{flexGrow:1}}><ScrollView contentContainerStyle={{padding:12}}>
- <Text testID="source-code" selectable style={{fontFamily:'monospace',fontSize:12,lineHeight:18,color:fg}}>{source?.code??'Source unavailable'}</Text>
+ <Text testID="source-code" selectable style={{fontFamily:'monospace',fontSize:12,lineHeight:18,color:fg}}>{sourceAvailable?source!.code:'No verified source snippet for this framework in the current catalog.'}</Text>
  </ScrollView></ScrollView><Text selectable style={{fontSize:10,color:muted}}>{source?.implementation??source?.source}</Text></View>
  :live&&NativeSurface?<View style={{flex:1,gap:8}}><Text testID="native-preview-label" style={{fontSize:12,color:muted}}>{names[language]} · Live native {isFocused?"focused example":"family example"}</Text>
  <View style={{flex:1,overflow:'hidden',borderRadius:20,backgroundColor:segment}}><NativeSurface key={language+':'+id+':'+theme+':'+(isFocused?referenceVariant:'family')} framework={language} componentId={id} theme={theme} variant={referenceVariant??''} style={{flex:1}}/></View>
  {referenceVariant?<Text style={{color:muted,fontSize:10}}>Reference: {referenceVariant.replace(/-/g,' ')}. {isFocused?"This usage example has a dedicated native implementation.":"Native preview displays the supported family example."}</Text>:null}</View>
  :video&&NativeSurface?<View style={{flex:1,gap:8}}><Text style={{fontSize:12,color:muted}}>SwiftUI · Verified native iOS recording</Text><NativeSurface framework="video" componentId={id} variant="" theme={theme} file={recording!.file} sha256={recording!.sha256} bytes={recording!.bytes} style={{flex:1}}/><Text style={{fontSize:11,color:muted}}>{recording!.device?.name} · {recording!.interaction}</Text></View>
- :<View style={{flex:1,alignItems:'center',justifyContent:'center',gap:10,padding:24}}><Text style={{color:fg,fontWeight:'700',fontSize:18}}>{language==='swift'&&loadingRecording?'Checking for verified iOS preview…':language==='kotlin'&&!kotlinCatalog?'Checking native Kotlin registry…':names[language]+' preview unavailable'}</Text><Text style={{color:muted,textAlign:'center'}}>{language==='swift'?'SwiftUI runs on iOS, not Android. A genuine iOS recording will appear when published; the source is available.':names[language]+' has no live preview for this component in this build. The source remains available.'}</Text><Pressable onPress={()=>setMode('source')}><Text style={{color:'#0485f7'}}>View source</Text></Pressable></View>}
+ :<View style={{flex:1,alignItems:'center',justifyContent:'center',gap:10,padding:24}}><Text style={{color:fg,fontWeight:'700',fontSize:18}}>{language==='swift'&&loadingRecording?'Checking for verified iOS preview…':language==='kotlin'&&!kotlinCatalog?'Checking native Kotlin registry…':names[language]+' preview unavailable'}</Text><Text style={{color:muted,textAlign:'center'}}>{language==='swift'?'SwiftUI runs on iOS, not Android. A genuine iOS recording will appear when published.':names[language]+' has no live preview for this component in this build.'+(sourceAvailable?' The source remains available.':' No verified source is documented.')}</Text><Pressable onPress={()=>setMode('source')}><Text style={{color:'#0485f7'}}>View source</Text></Pressable></View>}
  </View>}
  <View style={[styles.top,{top:insets.top+48,backgroundColor:bg,borderColor:segment}]}><View style={[styles.seg,{backgroundColor:segment}]}>
  {languages.map(f=><Pressable key={f} testID={'language-'+f} accessibilityRole="tab" accessibilityState={{selected:language===f}} onPress={()=>{setLanguage(f);setMode('native');setCopied(false)}} style={[styles.tab,language===f&&{backgroundColor:bg}]}><Text style={{color:language===f?fg:muted,fontSize:13,fontWeight:language===f?'700':'500'}}>{names[f]}</Text></Pressable>)}

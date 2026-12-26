@@ -198,7 +198,7 @@ def open_catalog_component(title):
             for node in root.iter("node"):
                 if any((node.get(key) or "").strip().lower()==title.lower() for key in ("text","content-desc")):
                     tap_node(node)
-                    find("Flutter · Live native family example",60)
+                    find("language-flutter",60)
                     return
             if signature==previous:break
             previous=signature;swipe(direction)
@@ -260,39 +260,68 @@ def select_embedded_attachment(language,trigger,status):
     shot("expanded-"+language+"-attachment-picked")
     print(language,"native document picker returned seeded local filename to embedded host")
 
-def expanded_examples(documented):
-    # This gate runs whenever the exact expanded catalog and snippets are
-    # integrated; it is skipped for the earlier 106-entry host baseline.
-    if "glass-button" in documented:
+def unavailable_source(language):
+    tap("language-"+language);tap("source-mode")
+    title={"flutter":"Flutter","kotlin":"Kotlin","swift":"Swift"}[language]
+    find(title+" · Source unavailable",30);find("No verified source snippet",30)
+    assert_hidden("copy-code")
+    shot("expanded-"+language+"-source-unavailable")
+
+def expanded_examples(documentation):
+    # Test only genuine documented per-language implementations. A framework
+    # not yet documented must expose a truthful source-unavailable view.
+    def supported(id,language):
+        return bool(documentation[id].get("swiftui" if language=="swift" else language))
+    if "glass-button" in documentation:
         open_catalog_component("Glass Button")
-        find("Glass status: Ready",60);shot("expanded-flutter-glass-before")
-        tap("Glass action");find("Glass status: Pressed",30);shot("expanded-flutter-glass-after")
-        tap("language-kotlin");find("Kotlin · Live native family example",60);find("Ready",30)
-        tap("Continue");find("Pressed 1",30);shot("expanded-kotlin-glass-after")
-    if "autocomplete" in documented:
+        if supported("glass-button","flutter"):
+            find("Flutter · Live native family example",60)
+            find("Glass status: Ready",60);shot("expanded-flutter-glass-before")
+            tap("Glass action");find("Glass status: Pressed",30);shot("expanded-flutter-glass-after")
+        else:unavailable_source("flutter")
+        if supported("glass-button","kotlin"):
+            tap("language-kotlin");find("Kotlin · Live native family example",60);find("Ready",30)
+            tap("Continue");find("Pressed 1",30);shot("expanded-kotlin-glass-after")
+        else:unavailable_source("kotlin")
+        if not supported("glass-button","swift"):unavailable_source("swift")
+    if "autocomplete" in documentation:
         open_catalog_component("Autocomplete")
-        tap("Search city");adb("shell","input","text","Bo")
-        find("Boston",30);tap("Boston");find("Selected Boston",30);shot("expanded-flutter-autocomplete-after")
-        tap("language-kotlin");find("Kotlin · Live native family example",60)
-        tap("Find a place");adb("shell","input","text","Te")
-        find("Texas",30);tap("Texas");find("Selected: Texas",30);shot("expanded-kotlin-autocomplete-after")
-        # Close the keyboard only when it is present; no external navigation.
-        if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")) or re.search(r"m(InputShown|IsInputViewShown)=true",adb("shell","dumpsys","input_method").decode(errors="replace")):
-            adb("shell","input","keyevent","4")
-    if "motion-parallax-carousel" in documented:
+        if supported("autocomplete","flutter"):
+            find("Flutter · Live native family example",60)
+            tap("Search city");adb("shell","input","text","Bo")
+            find("Boston",30);tap("Boston");find("Selected Boston",30);shot("expanded-flutter-autocomplete-after")
+            if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")):adb("shell","input","keyevent","4")
+        else:unavailable_source("flutter")
+        if supported("autocomplete","kotlin"):
+            tap("language-kotlin");find("Kotlin · Live native family example",60)
+            tap("Find a place");adb("shell","input","text","Te")
+            find("Texas",30);tap("Texas");find("Selected: Texas",30);shot("expanded-kotlin-autocomplete-after")
+            if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")) or re.search(r"m(InputShown|IsInputViewShown)=true",adb("shell","dumpsys","input_method").decode(errors="replace")):
+                adb("shell","input","keyevent","4")
+        else:unavailable_source("kotlin")
+    if "motion-parallax-carousel" in documentation:
         open_catalog_component("Motion Parallax Carousel")
-        find("Card 1",60);tap("Next card");find("Card 2",40);shot("expanded-flutter-parallax-after")
-        tap("language-kotlin");find("Kotlin · Live native family example",60)
-        find("Page: coast",30);tap("Next ›");find("Page: summit",40);shot("expanded-kotlin-parallax-after")
-    if "chat-attachment" in documented:
+        if supported("motion-parallax-carousel","flutter"):
+            find("Flutter · Live native family example",60)
+            find("Card 1",60);tap("Next card");find("Card 2",40);shot("expanded-flutter-parallax-after")
+        else:unavailable_source("flutter")
+        if supported("motion-parallax-carousel","kotlin"):
+            tap("language-kotlin");find("Kotlin · Live native family example",60)
+            find("Page: coast",30);tap("Next ›");find("Page: summit",40);shot("expanded-kotlin-parallax-after")
+        else:unavailable_source("kotlin")
+    if "chat-attachment" in documentation:
         open_catalog_component("Chat Attachment")
-        find("Add attachment",60);shot("expanded-flutter-attachment-before");select_embedded_attachment("flutter","Add attachment","1 attached")
-        tap("language-kotlin");find("Kotlin · Live native family example",60)
-        find("Span-sample-note.txt",30);find("1 attachment(s)",30);shot("expanded-kotlin-attachment-before")
-        tap("Remove");find("0 attachment(s)",30);shot("expanded-kotlin-attachment-after")
-        # Validate the actual Compose ActivityResult callback with the same controlled local fixture.
-        select_embedded_attachment("kotlin","+ Attach files","1 attachment(s)")
-        tap("Remove");find("0 attachment(s)",30)
+        if supported("chat-attachment","flutter"):
+            find("Flutter · Live native family example",60)
+            find("Add attachment",60);shot("expanded-flutter-attachment-before");select_embedded_attachment("flutter","Add attachment","1 attached")
+        else:unavailable_source("flutter")
+        if supported("chat-attachment","kotlin"):
+            tap("language-kotlin");find("Kotlin · Live native family example",60)
+            find("Span-sample-note.txt",30);find("1 attachment(s)",30);shot("expanded-kotlin-attachment-before")
+            tap("Remove");find("0 attachment(s)",30);shot("expanded-kotlin-attachment-after")
+            select_embedded_attachment("kotlin","+ Attach files","1 attachment(s)")
+            tap("Remove");find("0 attachment(s)",30)
+        else:unavailable_source("kotlin")
 
 adb("shell","am","force-stop","dev.span.showcase")
 adb("shell","monkey","-p","dev.span.showcase","-c","android.intent.category.LAUNCHER","1")
@@ -339,8 +368,9 @@ tap("language-kotlin");find("Kotlin · Live native family example",60);tap("Prim
 # Return to home and reopen, ensuring view lifecycle can re-create actual native engines.
 tap("Navigate up");tap("Navigate up");tap("Components");swipe(False);tap("Button")
 find("Small Button",60);scroll_to("Pressed: 0");shot("18-reopened-flutter")
-documented={row["id"] for row in json.loads(pathlib.Path("catalog/components.json").read_text())["components"]}
-expanded_examples(documented)
+documentation={row["id"]:row for row in json.loads(pathlib.Path("catalog/components.json").read_text())["components"]}
+documented=set(documentation)
+expanded_examples(documentation)
 registry_log=adb("logcat","-d","-s","SpanHost:I","*:S").decode(errors="replace")
 registries=re.findall(r"Kotlin native registry: ([a-z0-9,-]+)",registry_log)
 assert registries,"Native Kotlin registry bridge did not report actual registry"
