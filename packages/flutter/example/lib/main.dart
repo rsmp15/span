@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'catalog_usage.dart';
 import 'package:span/span.dart';
 import 'actions_demo.dart';
 import 'fields_demo.dart';
@@ -65,7 +67,8 @@ class _GalleryHomeState extends State<GalleryHome> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Component library', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: t.foreground)),
             const SizedBox(height: 4),
-            Text('${componentDemos.length} native Flutter previews · Flutter component previews', style: TextStyle(fontSize: 13, color: t.muted)),
+            Text(kIsWeb ? '${componentDemos.length} components · Live Flutter previews and native SwiftUI / Kotlin code' : '${componentDemos.length} Flutter component previews', style: TextStyle(fontSize: 13, color: t.muted)),
+            if (kIsWeb) const Text('One design system across three native frameworks.', style: TextStyle(fontSize: 14)),
             const SizedBox(height: 16),
             TextField(key: const ValueKey('component-search'), onChanged: (v) => setState(() => query = v),
               decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: 'Find a component',
@@ -101,9 +104,40 @@ class ComponentPage extends StatelessWidget {
         key: ValueKey('page/$name'),
         padding: const EdgeInsets.all(20),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('Span · Flutter', style: TextStyle(fontSize: 12, color: t.muted)),
-          const SizedBox(height: 20),
-          if (demo != null) Builder(builder: demo) else const Text('Component not found'),
+          if (kIsWeb) ...[
+            Text('Span / Components / ${componentTitle(name)}', style: TextStyle(fontSize: 12, color: t.muted)),
+            const SizedBox(height: 12),
+            Text(componentTitle(name), style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: t.foreground)),
+            const SizedBox(height: 16),
+            if (demo != null) LayoutBuilder(builder: (context, constraints) {
+              final preview = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text('Interactive preview · Flutter web', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: t.foreground)),
+                const SizedBox(height: 8),
+                Text('Try the component here. SwiftUI and Kotlin tabs provide native source examples, not browser simulations.', style: TextStyle(fontSize: 13, color: t.muted)),
+                const SizedBox(height: 16),
+                Builder(builder: demo),
+              ]);
+              final usage = CatalogUsage(component: name);
+              if (constraints.maxWidth >= 940) {
+                return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(child: preview),
+                  const SizedBox(width: 36),
+                  Expanded(child: usage),
+                ]);
+              }
+              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                usage,
+                const SizedBox(height: 32),
+                preview,
+              ]);
+            }) else const Text('Component not found'),
+            const SizedBox(height: 28),
+            const CatalogAttribution(),
+          ] else ...[
+            Text('Span · Flutter', style: TextStyle(fontSize: 12, color: t.muted)),
+            const SizedBox(height: 20),
+            if (demo != null) Builder(builder: demo) else const Text('Component not found'),
+          ],
           const SizedBox(height: 24),
         ]),
       )),
