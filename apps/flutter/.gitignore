@@ -1,0 +1,9 @@
+android/
+ios/
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+pubspec.lock
+lib/generated/
+assets/snippets.json
+assets/variants.json
