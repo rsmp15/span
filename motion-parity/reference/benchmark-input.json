@@ -3,5 +3,6 @@
   "runId": 51998128728,
   "workflowHead": "784ce92827a271578c1c28b447c6e722d4bbc712",
   "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-  "digest": "sha256:24e0b1c175674d90ef8b5858bb15a388da9ef3a00323914f831caa7e5dda5ce9"
+  "digest": "sha256:24e0b1c175674d90ef8b5858bb15a388da9ef3a00323914f831caa7e5dda5ce9",
+  "retry": "awake-unlocked-app-startup-diagnostics"
 }
