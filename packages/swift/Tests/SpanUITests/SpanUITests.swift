@@ -83,4 +83,27 @@ final class SpanUITests: XCTestCase {
         XCTAssertEqual(SpanNativeMotion.accordionDamping, 140)
         XCTAssertEqual(SpanNativeMotion.accordionFadeDuration, 0.2)
     }
+
+    func testPhysicalNativeAccordionIntermediateTrajectory() {
+        let zero=Date(timeIntervalSince1970:100)
+        var state=SpanAccordionPhysicalMotion(expanded:false,at:zero)
+        state.select(true,at:zero)
+        XCTAssertEqual(state.layout.sample(at:zero).position,0,accuracy:0.000001)
+        let sample=state.layout.sample(at:zero.addingTimeInterval(0.05))
+        XCTAssertGreaterThan(sample.position,0.1)
+        XCTAssertLessThan(sample.position,0.9)
+        XCTAssertGreaterThan(sample.velocity,0)
+        let indicator=state.indicator.sample(at:zero.addingTimeInterval(0.1)).position
+        let omega=sqrt(1000.0/4)
+        XCTAssertEqual(indicator,1-exp(-omega*0.1)*(1+omega*0.1),accuracy:0.00001)
+        XCTAssertGreaterThan(state.opacity.value(at:zero.addingTimeInterval(0.1)),0.5)
+        let t=zero.addingTimeInterval(0.07)
+        let current=state.layout.sample(at:t).position
+        state.select(false,at:t)
+        XCTAssertEqual(state.layout.sample(at:t).position,current,accuracy:0.000001)
+        XCTAssertEqual(state.layout.sample(at:t).velocity,0,accuracy:0.000001)
+        XCTAssertLessThan(state.layout.sample(at:t.addingTimeInterval(0.07)).position,current)
+        XCTAssertEqual(state.layout.sample(at:state.deadline.addingTimeInterval(0.1)).position,0,accuracy:0.000001)
+        XCTAssertEqual(state.opacity.value(at:state.deadline.addingTimeInterval(0.1)),0,accuracy:0.000001)
+    }
 }

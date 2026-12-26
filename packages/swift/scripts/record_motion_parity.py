@@ -165,6 +165,43 @@ def record(udid, marker, runner_docs, dest, scratch, device, sha, run):
               if line and not line.startswith("#")}
     if len(hashes) < 2:
         raise RuntimeError(f"Native control ROI did not change: {identifier}")
+    follower_motion = None
+    if component == "accordion":
+        # Analysis of actual decoded native frames, not fabricated video.
+        # Crop away the cadence witness and detect the known native green
+        # follower marker from the original test fixture at every real PTS.
+        sample_w = 272
+        sample_h = max(2, round((bottom-top)*sample_w/(right-left)/2)*2)
+        raw_rgb = subprocess.check_output(["ffmpeg","-hide_banner","-loglevel","error","-i",str(raw),
+                     "-vf",f"crop={right-left}:{bottom-top}:{left}:{top},scale={sample_w}:{sample_h}:flags=area,format=rgb24",
+                     "-an","-fps_mode","passthrough","-f","rawvideo","-"],stderr=subprocess.DEVNULL)
+        size = sample_w*sample_h*3
+        if len(raw_rgb)//size != len(timestamps):
+            raise RuntimeError(f"Original decoded frame count disagrees with actual PTS: {identifier}")
+        centroids=[]
+        data=memoryview(raw_rgb)
+        for i,pts in enumerate(timestamps):
+            image=data[i*size:(i+1)*size]
+            count=0;total=0
+            for y in range(sample_h):
+                row=y*sample_w*3
+                for x in range(sample_w):
+                    at=row+x*3
+                    rr,gg,bb=image[at],image[at+1],image[at+2]
+                    if gg>100 and gg-rr>60 and gg-bb>55:
+                        count+=1;total+=y+0.5
+            centroid=top+(total/count)*(bottom-top)/sample_h if count else None
+            centroids.append([pts,centroid])
+        first,last=centroids[0][1],centroids[-1][1]
+        if first is None or last is None or abs(last-first)<20:
+            raise RuntimeError(f"Actual follower endpoint missing or stationary: {identifier}")
+        active=[[pts,y] for pts,y in centroids if y is not None and abs(y-first)>3 and abs(y-last)>3]
+        follower_motion={"firstY":first,"lastY":last,"intermediateCount":len(active),
+                         "intermediateDistinctY":len({round(y) for _,y in active}),
+                         "actualIntermediateSamples":active,"actualEveryFrameCentroids":centroids}
+        write_json(dest/f"{identifier}-follower-motion.json",follower_motion)
+        if len(active)<2 or follower_motion["intermediateDistinctY"]<2:
+            raise RuntimeError(f"No adequate true intermediate follower movement in original frames: {identifier}: {len(active)}")
     payload = {
         "componentId": component, "variant": variant, "fixture": "motion-reference-v1-cadence", "captureCadenceMarker": True,
         "theme": "light", "reducedMotion": False, "platform": "ios-simulator",
@@ -184,6 +221,7 @@ def record(udid, marker, runner_docs, dest, scratch, device, sha, run):
         "componentSampleBoundsPx": [left,top,right,bottom],
         "cadenceWitnessNote":"Diagnostic native 60Hz 8x8pt binary square outside component and follower ROIs; excluded from component frame hashes and comparison. Not a product preview.",
         "componentDistinctDecodedFrameHashes": len(hashes),
+        "accordionFollowerMotion": follower_motion,
         "captureMethod": "simctl H264 original unaltered VFR capture; XCUI token handshake; no crop/retime/held frames",
         "appFramePoints": marker["appFrame"],
         "followerBeforePx": bounds(marker["followerFrame"], scale),
@@ -229,7 +267,7 @@ def main():
                                    "-only-testing:SpanCatalogUITests/SpanCatalogUITests/testMotionParityRecording",
                                    "-resultBundlePath", str(scratch / "motion.xcresult"), "CODE_SIGNING_ALLOWED=NO"],
                                   stdout=log, stderr=subprocess.STDOUT)
-        deadline = time.monotonic() + 180
+        deadline = time.monotonic() + 600 # Permit genuine cold XCTest runner startup; strict per-gesture deadline remains 180s.
         try:
             while tester.poll() is None:
                 if time.monotonic() > deadline:

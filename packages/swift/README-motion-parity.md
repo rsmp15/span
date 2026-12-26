@@ -64,3 +64,25 @@ and all comparisons, never part of the public gallery or library.
 The native components remain unchanged; no interpolation/held frames or
 artificial control motion added. Compare actual PTS and only real
 component ROIs with the same-platform RN reference.
+
+### Explicit physical-layout correction
+
+Cadence run 52003280783 at 35e58443 improved original PTS sampling to
+137/132/149/136 for the four gestures, yet independently decoded all
+accordion frames had no intermediate follower coordinates (transition
+gaps only 108ms/66.6ms). Thus the prior native implicit SwiftUI layout
+animation was not sufficient for actual filmed geometry.
+
+The corrected accordion drives the actual SwiftUI row height, independent
+indicator rotation and content opacity on a native TimelineView. Its
+physical spring evaluates the Reanimated 4.7.1 underdamped/critical
+equations, carries velocity only toward a retargeted destination, and
+settles at the source relative energy threshold. It uses D140/K1600/M4
+for layout, D140/K1000/M4 for rotation, and 200ms out/in ease fade.
+The native control/sample content and gesture remain real and unmodified.
+The dedicated recording now rejects insufficient genuine intermediate
+follower geometry using actual original decoded ROI centroids/PTS, rather
+than counting diagnostic cadence or codec changes as component animation.
+The physical elapsed-time implementation can differ from Reanimated's
+per-frame 64ms delta clamp; compare actual same-platform frames before
+any parity claim.

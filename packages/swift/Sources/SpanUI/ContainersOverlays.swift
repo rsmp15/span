@@ -113,6 +113,8 @@ public struct SpanAccordion<Content: View>: View {
     @Environment(\.spanAccordionGroup) private var group
     @Binding var expanded: Bool
     @State private var measuredHeight: CGFloat = 0
+    @State private var model: SpanAccordionPhysicalMotion
+    @State private var animating = false
     let title: String
     let variant: SpanAccordionVariant
     let animationEnabled: Bool
@@ -128,14 +130,18 @@ public struct SpanAccordion<Content: View>: View {
         self.title = title; self._expanded = expanded; self.variant = variant
         self.animationEnabled = animationEnabled; self.leading = leading
         self.titleColor = titleColor; self.accessibilityTitle = accessibilityTitle; self.content = content()
+        self._model = State(initialValue: SpanAccordionPhysicalMotion(expanded: expanded.wrappedValue))
     }
 
     private var effectiveVariant: SpanAccordionVariant { group?.variant ?? variant }
     private var motion: Bool { animationEnabled && (group?.animationEnabled ?? true) && !reduceMotion }
     private var inset: CGFloat { effectiveVariant == .surface ? 20 : 12 }
 
-    private var row: some View {
+    private func row(at time: Date) -> some View {
         let palette = SpanPalette(dark: scheme == .dark)
+        let layout = motion ? model.layout.sample(at:time).position : (expanded ? 1:0)
+        let indicator = motion ? model.indicator.sample(at:time).position : (expanded ? 1:0)
+        let fade = motion ? model.opacity.value(at:time) : (expanded ? 1:0)
         return VStack(alignment: .leading, spacing: 0) {
             Button { expanded.toggle() } label: {
                 HStack(alignment: .center, spacing: 16) {
@@ -146,8 +152,7 @@ public struct SpanAccordion<Content: View>: View {
                     SpanAccordionChevron()
                         .stroke(palette.foreground, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
                         .frame(width: 16, height: 16)
-                        .rotationEffect(.degrees(expanded ? -180 : 0))
-                        .animation(motion ? SpanNativeMotion.accordionIndicator : nil, value: expanded)
+                        .rotationEffect(.degrees(-180 * indicator))
                         .accessibilityHidden(true)
                 }
                 .padding(.horizontal, inset)
@@ -166,20 +171,34 @@ public struct SpanAccordion<Content: View>: View {
                 .background(GeometryReader { geometry in
                     Color.clear.preference(key: SpanAccordionContentHeight.self, value: geometry.size.height)
                 })
-                .opacity(expanded ? 1 : 0)
-                .animation(motion ? SpanNativeMotion.accordionFade(expanding: expanded) : nil, value: expanded)
-                .frame(height: expanded ? (measuredHeight > 0 ? measuredHeight : nil) : 0, alignment: .top)
-                .animation(motion ? SpanNativeMotion.accordionLayout : nil, value: expanded)
+                .opacity(fade)
+                .frame(height: max(0, measuredHeight * CGFloat(layout)), alignment: .top)
                 .clipped()
                 .allowsHitTesting(expanded)
                 .accessibilityHidden(!expanded)
         }
         .onPreferenceChange(SpanAccordionContentHeight.self) { measuredHeight = $0 }
+        .transaction { $0.animation = nil }
     }
 
     public var body: some View {
-        if group == nil && effectiveVariant == .surface { SpanAccordionSurface { row } }
-        else { row }
+        TimelineView(.animation(minimumInterval: 1.0/60.0, paused: !motion || !animating)) { context in
+            if group == nil && effectiveVariant == .surface { SpanAccordionSurface { row(at:context.date) } }
+            else { row(at:context.date) }
+        }
+        .onChange(of: expanded) { value in
+            if motion { model.select(value,at:Date()); animating=true }
+            else { model=SpanAccordionPhysicalMotion(expanded:value);animating=false }
+        }
+        .onChange(of: motion) { _ in
+            model=SpanAccordionPhysicalMotion(expanded:expanded);animating=false
+        }
+        .task(id:model.revision) {
+            guard motion && animating else{return}
+            let delay=max(0,model.deadline.timeIntervalSinceNow+0.04)
+            try? await Task.sleep(nanoseconds:UInt64(delay*1_000_000_000))
+            if !Task.isCancelled {animating=false}
+        }
     }
 }
 public struct SpanListGroup<Content: View>: View {
