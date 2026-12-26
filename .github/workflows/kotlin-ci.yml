@@ -40,6 +40,7 @@ jobs:
           script: |
             mkdir -p packages/kotlin/screenshots
             gradle -p packages/kotlin --no-daemon :span:connectedDebugAndroidTest :catalog:connectedDebugAndroidTest; result=$?; adb pull /sdcard/Download/span-gallery-light.png packages/kotlin/screenshots/gallery-light.png; screenshot1=$?; adb pull /sdcard/Download/span-checkbox-detail.png packages/kotlin/screenshots/checkbox-detail.png; screenshot2=$?; adb pull /sdcard/Download/span-gallery-dark.png packages/kotlin/screenshots/gallery-dark.png; screenshot3=$?; if [ "$result" -ne 0 ]; then exit "$result"; fi; if [ "$screenshot1" -ne 0 ] || [ "$screenshot2" -ne 0 ] || [ "$screenshot3" -ne 0 ]; then exit 1; fi
+            for clip in autocomplete flip-card carousel drag; do adb pull /sdcard/Download/span-advanced-$clip.png packages/kotlin/screenshots/advanced-$clip.png || exit 1; done
       - name: Upload catalog APK
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
