@@ -32,7 +32,7 @@ extension on CatalogLanguage {
     CatalogLanguage.swift =>
       'Native SwiftUI source available. Simulator verification pending at the linked revision; not represented by the Flutter browser preview.',
     CatalogLanguage.kotlin =>
-      'Native Kotlin Compose source available. Android verification pending at the linked revision; not represented by the Flutter browser preview.',
+      'Kotlin Compose Android API 35 emulator CI passed at 05d123aa, including all 44 catalog families. Not represented by the Flutter browser preview.',
   };
 
   String get packageUrl => switch (this) {
