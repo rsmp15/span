@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'dev.span.embedfixture'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.span.embedfixture'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    debugImplementation 'dev.span.flutter_embed:flutter_debug:1.0'
+    releaseImplementation 'dev.span.flutter_embed:flutter_release:1.0'
+}
