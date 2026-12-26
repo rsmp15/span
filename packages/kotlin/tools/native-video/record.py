@@ -529,7 +529,7 @@ def main():
             failures=[]
             for attempt in range(1,4):
                 try:
-                    entry = capture(component, args.output, args.mode in ("pilot","repair"),
+                    entry = capture(component, args.output, args.mode in ("pilot","repair") or component in ("motion-sortable-stack","motion-todo-list"),
                                     sampled=(attempt>1 or component in ("button","motion-add-to-cart","motion-sortable-stack","motion-todo-list")))
                     break
                 except Exception as exc:
