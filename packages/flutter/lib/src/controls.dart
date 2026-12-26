@@ -474,6 +474,24 @@ class _SpanSliderState extends State<SpanSlider> {
         return Semantics(
           label: widget.label ?? 'Slider',
           value: values.map(_format).join(' – '),
+          increasedValue: widget.isDisabled
+              ? null
+              : <double>[
+                  _snap(values.first + widget.step)
+                      .clamp(widget.minValue,
+                          values.length > 1 ? values[1] : widget.maxValue)
+                      .toDouble(),
+                  ...values.skip(1),
+                ].map(_format).join(' – '),
+          decreasedValue: widget.isDisabled
+              ? null
+              : <double>[
+                  _snap(values.first - widget.step)
+                      .clamp(widget.minValue,
+                          values.length > 1 ? values[1] : widget.maxValue)
+                      .toDouble(),
+                  ...values.skip(1),
+                ].map(_format).join(' – '),
           enabled: !widget.isDisabled,
           onIncrease: widget.isDisabled
               ? null
