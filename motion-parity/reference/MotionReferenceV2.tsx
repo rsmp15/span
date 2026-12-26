@@ -4,6 +4,7 @@ import React, {useState} from 'react';
 import {Text, View, StatusBar} from 'react-native';
 import {registerRootComponent} from 'expo';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import {SafeAreaProvider,initialWindowMetrics} from 'react-native-safe-area-context';
 import {HeroUINativeProvider, Button, Switch, Slider, Tabs, Select} from 'heroui-native';
 import {Uniwind} from 'uniwind';
 import './global.css';
@@ -30,6 +31,7 @@ function MotionReferenceV2(){
   const [open,setOpen]=useState(false);
   return (
     <GestureHandlerRootView style={{flex:1}}>
+      <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <HeroUINativeProvider config={{devInfo:{stylingPrinciples:false}}}>
         <StatusBar barStyle="dark-content" />
         <View style={{flex:1,backgroundColor:'#fff',paddingHorizontal:20,paddingTop:90,gap:24}}>
@@ -73,6 +75,7 @@ function MotionReferenceV2(){
           </Section>
         </View>
       </HeroUINativeProvider>
+      </SafeAreaProvider>
     </GestureHandlerRootView>
   );
 }

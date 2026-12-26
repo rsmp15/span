@@ -181,7 +181,8 @@ def clock_context(meta,rows):
     intervals=[[(n-de)/1e6,(n-down)/1e6] for n in ns]
     return {"status":"VERIFIED_NATIVE_FRAME_AND_SDK_INPUT_CLOCK","nativeFrameCount":len(ns),
             "relativePtsAgreementMaxNs":clock.get("relativePtsAgreementMaxNs"),
-            "downDeliveryDurationMs":(de-down)/1e6,"upDeliveryDurationMs":(ue-up)/1e6,
+            "downSdkCallReturnIntervalMs":(de-down)/1e6,"upSdkCallReturnIntervalMs":(ue-up)/1e6,
+            "nativeInputClockNote":meta.get("nativeInputClockNote"),"nativeInputDispatchMode":meta.get("nativeInputDispatchMode"),
             "actualGestureInvocationDurationMs":(up-down)/1e6,"absoluteFrameElapsedNs":ns,
             "frameRelativeToDownInvocationMs":[v[1] for v in intervals],
             "relativeToDownDeliveryIntervalMs":intervals,
@@ -195,7 +196,7 @@ def direct_clock_compare(rm,cm,rr,cr,out):
     result={"status":"NO_MATCHED_NATIVE_SDK_CLOCK_ALIGNMENT","reference":r,"candidate":c,
        "method":"Original embedded native elapsed frame clocks relative to actual SDK DOWN injection; delivery interval propagated; no host-origin approximation."}
     if r["status"]!="VERIFIED_NATIVE_FRAME_AND_SDK_INPUT_CLOCK" or c["status"]!="VERIFIED_NATIVE_FRAME_AND_SDK_INPUT_CLOCK":return result
-    if rm.get("gestureInputMethod")!=cm.get("gestureInputMethod"):
+    if rm.get("gestureInputMethod")!=cm.get("gestureInputMethod") or rm.get("nativeInputDispatchMode")!=cm.get("nativeInputDispatchMode") or rm.get("nativeDragFinalDwellMs")!=cm.get("nativeDragFinalDwellMs"):
         result["status"]="ACTUAL_GESTURE_INPUT_METHOD_MISMATCH";return result
     if abs(r["actualGestureInvocationDurationMs"]-c["actualGestureInvocationDurationMs"])>35:
         result["status"]="ACTUAL_NATIVE_INPUT_DURATION_MISMATCH";return result

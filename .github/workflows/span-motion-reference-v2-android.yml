@@ -58,7 +58,7 @@ jobs:
           target: google_apis
           profile: pixel_7
           disable-animations: false
-          script: adb install -r upstream/example/android/app/build/outputs/apk/release/app-release.apk && python motion-parity/reference/capture_v2.py
+          script: adb install -r upstream/example/android/app/build/outputs/apk/release/app-release.apk && bash motion-parity/reference/android-helper/install.sh && SPAN_NATIVE_SDK_DUMP=1 SPAN_REFERENCE_OUT=motion-parity/evidence-v2 SPAN_CLOCKED_MODE=v2 SPAN_CLOCKED_PROFILE=540x1200 SPAN_CLOCKED_CODEC=software SPAN_CLOCKED_GESTURE_MODE=async python motion-parity/reference/capture_clocked.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

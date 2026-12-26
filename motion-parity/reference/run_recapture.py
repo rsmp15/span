@@ -11,5 +11,5 @@ if spec.get('sdkHelper'):
     subprocess.run(['bash','motion-parity/reference/android-helper/install.sh'],check=True)
     env.update(SPAN_NATIVE_SDK_DUMP='1',SPAN_NATIVE_SDK_TOUCH='1')
 if spec.get('fixtureKind')=='heroui-clocked':
-    env.update(SPAN_CLOCKED_MODE=spec['clockedMode'],SPAN_CLOCKED_PROFILE=spec.get('captureProfile','540x1200'),SPAN_CLOCKED_CODEC=spec.get('codec','default'))
+    env.update(SPAN_CLOCKED_MODE=spec['clockedMode'],SPAN_CLOCKED_PROFILE=spec.get('captureProfile','540x1200'),SPAN_CLOCKED_CODEC=spec.get('codec','default'),SPAN_CLOCKED_GESTURE_MODE=spec.get('gestureMode','sync'))
 subprocess.run([sys.executable,'motion-parity/reference/'+script],env=env,check=True)

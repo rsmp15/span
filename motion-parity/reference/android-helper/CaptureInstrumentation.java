@@ -92,25 +92,37 @@ public final class CaptureInstrumentation extends Instrumentation {
     float y2=Float.parseFloat(args.getString("y2",Float.toString(y)));
     int duration=Integer.parseInt(args.getString("duration","0"));
     if(duration<0||duration>1000)throw new IllegalArgumentException("Fixture duration outside 0-1000ms");
+    boolean async=Boolean.parseBoolean(args.getString("async","false"));
+    int finalDwell=Integer.parseInt(args.getString("finalDwell","8"));
     long down=SystemClock.uptimeMillis();
-    long[] downDelivery=sendTouch(automation,down,MotionEvent.ACTION_DOWN,x,y);
+    long[] downDelivery=sendTouch(automation,down,MotionEvent.ACTION_DOWN,x,y,!async);
     int moves=0;
     if("drag".equals(gesture)||"vertical-drag".equals(gesture)) {
       if(duration<60)throw new IllegalArgumentException("Drag duration must exceed 60ms");
-      int count=Math.max(4,duration/16);
+      if(finalDwell<8||finalDwell>=duration/2)throw new IllegalArgumentException("Invalid declared drag final dwell");
+      int movement=duration-finalDwell;
+      int count=Math.max(4,movement/16);
       for(int i=1;i<=count;i++) {
-        long target=down+Math.round((duration-8)*(i/(float)count));
+        long target=down+Math.round(movement*(i/(float)count));
         long delay=target-SystemClock.uptimeMillis();
         if(delay>0)SystemClock.sleep(delay);
         float f=i/(float)count;
-        sendTouch(automation,down,MotionEvent.ACTION_MOVE,x+(x2-x)*f,y+(y2-y)*f);
+        sendTouch(automation,down,MotionEvent.ACTION_MOVE,x+(x2-x)*f,y+(y2-y)*f,!async);
         moves++;
+      }
+      // Explicitly retain the final actual target for a declared dwell
+      // inside the total gesture duration. Stationary MOVE events ensure
+      // the recognizer can observe the actual final finger coordinate.
+      for(int t=movement+16;t<duration-8;t+=16){
+        long delay=down+t-SystemClock.uptimeMillis();if(delay>0)SystemClock.sleep(delay);
+        sendTouch(automation,down,MotionEvent.ACTION_MOVE,x2,y2,!async);moves++;
       }
     }
     long left=down+duration-SystemClock.uptimeMillis();
     if(left>0)SystemClock.sleep(left);
     long up=SystemClock.uptimeMillis();
-    long[] upDelivery=sendTouch(automation,down,MotionEvent.ACTION_UP,x2,y2);
+    long[] upDelivery=sendTouch(automation,down,MotionEvent.ACTION_UP,x2,y2,!async);
+    if(async)SystemClock.sleep(120); // allow accepted input to reach actual app before instrumentation disconnect
     result.putString("span_touch_down_ms",Long.toString(down));
     result.putString("span_touch_up_ms",Long.toString(up));
     result.putString("span_touch_down_elapsed_ns",Long.toString(downDelivery[0]));
@@ -119,13 +131,15 @@ public final class CaptureInstrumentation extends Instrumentation {
     result.putString("span_touch_up_delivery_end_elapsed_ns",Long.toString(upDelivery[1]));
     result.putString("span_touch_elapsed_ms",Long.toString(up-down));
     result.putString("span_touch_move_count",Integer.toString(moves));
+    result.putString("span_input_dispatch_mode",async?"async-queue-acceptance":"sync-processing-return");
+    result.putString("span_drag_final_dwell_ms",moves>0?Integer.toString(finalDwell):"0");
   }
 
-  private static long[] sendTouch(UiAutomation automation,long down,int action,float x,float y) throws Exception {
+  private static long[] sendTouch(UiAutomation automation,long down,int action,float x,float y,boolean sync) throws Exception {
     MotionEvent event=MotionEvent.obtain(down,SystemClock.uptimeMillis(),action,x,y,0);
     event.setSource(InputDevice.SOURCE_TOUCHSCREEN);
     long sent=SystemClock.elapsedRealtimeNanos();
-    boolean delivered=automation.injectInputEvent(event,true);
+    boolean delivered=automation.injectInputEvent(event,sync);
     long completed=SystemClock.elapsedRealtimeNanos();
     event.recycle();
     if(!delivered)throw new IllegalStateException("Native MotionEvent rejected action "+action);

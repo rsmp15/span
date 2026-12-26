@@ -4,5 +4,8 @@
   "source": "HeroUI Native public Apache-2.0",
   "cases": 9,
   "device": "Pixel 7 API35",
-  "capture": "raw native screenrecord with state assertions"
+  "capture": "raw native screenrecord with state assertions",
+  "attempt": "safe-area-provider-and-actual-async-sdk-clocked-software-encoder",
+  "inputProfile": "async-sdk-native-enqueue; drag400ms total/final50ms dwell",
+  "recordingProfile": "540x1200 c2.android.avc.encoder (actual advertised software only)"
 }

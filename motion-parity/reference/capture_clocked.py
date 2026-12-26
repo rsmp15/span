@@ -12,6 +12,7 @@ from winscope import read_winscope
 MODE=os.getenv('SPAN_CLOCKED_MODE','v2')
 PROFILE=os.getenv('SPAN_CLOCKED_PROFILE','540x1200')
 CODEC_REQUEST=os.getenv('SPAN_CLOCKED_CODEC','default')
+GESTURE_MODE=os.getenv('SPAN_CLOCKED_GESTURE_MODE','sync')
 def sdk(action,**extras):
     args=['adb','shell','am','instrument','-w','-r','-e','action',action]
     for k,v in extras.items():args+=['-e',k,str(v)]
@@ -99,7 +100,7 @@ def capture(case,codec,codec_list):
             time.sleep(.6)
             if rec.poll() is not None:raise RuntimeError('Actual screen recorder exited before SDK input')
             dispatch=time.monotonic()-started
-            receipt=sdk(gesture,x=x,y=y,x2=x2,y2=y2,duration=duration)
+            receipt=sdk(gesture,x=x,y=y,x2=x2,y2=y2,duration=duration,**{'async':'true' if GESTURE_MODE=='async' else 'false','finalDwell':50 if GESTURE_MODE=='async' and gesture=='drag' else 8})
             (ROOT/(name+'-sdk-touch.json')).write_text(json.dumps(receipt,indent=2))
             rec.wait(timeout=22)
         finally:
@@ -125,7 +126,8 @@ def capture(case,codec,codec_list):
     meta={'clip':local.name,'sha256':digest(local),'componentId':name.split('-')[0],'variant':variant,
           'theme':'light','reducedMotion':False,'gesture':gesture,'transition':name.split('-',1)[1],
           'gestureDurationMs':duration,'gestureActualElapsedMs':int(receipt['span_touch_elapsed_ms']),
-          'gestureInputMethod':'Actual Android SDK MotionEvent DOWN/MOVE/UP with elapsedRealtime delivery bounds',
+          'gestureInputMethod':'Actual Android SDK MotionEvent DOWN/MOVE/UP with elapsedRealtime acceptance bounds' if GESTURE_MODE=='async' else 'Actual Android SDK MotionEvent DOWN/MOVE/UP with elapsedRealtime delivery bounds',
+          'nativeInputDispatchMode':receipt['span_input_dispatch_mode'],'nativeDragFinalDwellMs':int(receipt['span_drag_final_dwell_ms']),
           'gestureDownElapsedNs':down,'gestureDownDeliveryEndElapsedNs':down_end,'gestureUpElapsedNs':up,'gestureUpDeliveryEndElapsedNs':up_end,
           'gestureNativeMoveCount':int(receipt['span_touch_move_count']),'gestureDispatchSecondsAfterHostRecordStart':dispatch,
           'sourceRun':os.environ['GITHUB_RUN_ID'],'sourceCommit':'13a45304e1996711ab0dc15f700d24d2027a5b6a',
@@ -143,6 +145,7 @@ def capture(case,codec,codec_list):
           'actualStateEndpointsPassed':state_ok,'rawFrames':len(pts),'nativeFirstPts':pts[0] if pts else None,'nativeLastPts':pts[-1] if pts else None,
           'avgFrameRate':stream['avg_frame_rate'],'rFrameRate':stream['r_frame_rate'],'nativeFrameClockStatus':clock['status'],
           'actualFrameClockBracketsInput':bracket,'rawSampleQualityGate':quality,
+          'nativeInputClockNote':'Asynchronous injection acceptance interval, not observed application processing completion' if GESTURE_MODE=='async' else 'Synchronous SDK input invocation through processing return interval',
           'captureMethod':'Actual native Android screenrecord MP4 VFR with original Winscope metadata track. No held, interpolated or retimed frames.'}
     if MODE=='core':
         marker=[round(native_w-16*native_density),round(native_h-16*native_density),round(native_w-8*native_density),round(native_h-8*native_density)]
