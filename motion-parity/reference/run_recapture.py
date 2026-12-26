@@ -7,4 +7,7 @@ out=P('motion-parity/evidence-recapture');out.mkdir(parents=True,exist_ok=True)
 shutil.copy('recapture-apk/provenance.json',out/'apk-provenance.json')
 subprocess.run(['adb','install','-r','recapture-apk/reference.apk'],check=True)
 env=dict(os.environ,SPAN_REFERENCE_OUT=str(out),SPAN_APK_SOURCE_RUN=str(spec['runId']),SPAN_APK_SOURCE_HEAD=spec['workflowHead'])
+if spec.get('sdkHelper'):
+    subprocess.run(['bash','motion-parity/reference/android-helper/install.sh'],check=True)
+    env.update(SPAN_NATIVE_SDK_DUMP='1',SPAN_NATIVE_SDK_TOUCH='1')
 subprocess.run([sys.executable,'motion-parity/reference/'+script],env=env,check=True)
