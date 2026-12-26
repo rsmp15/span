@@ -5,7 +5,7 @@ frame measurement, and certified equivalence. **No family is certified
 pixel-perfect/refresh-perfect.** Existing public gallery recordings remain
 truthful native examples; internal cadence-witness clips are not gallery media.
 
-## Core Android: actual original matched Ark
+## Core Android: actual matched native captures
 
 - Exact RN source `13a45304e1996711ab0dc15f700d24d2027a5b6a`, actual reference
   workflow head `784ce92827a271578c1c28b447c6e722d4bbc712`, run
