@@ -108,6 +108,20 @@ def process(pts,frames,regions,side,tracking_frame=None):
                         largest=1+int(np.argmax(stats[1:,cv2.CC_STAT_AREA]))
                         alpha=np.where(labels==largest,alpha,0)
                     else:alpha=np.zeros_like(alpha)
+                # Bright modal surface is distinguishable only while the actual
+                # independent blank backdrop has darkened. Otherwise the
+                # white page itself would be misidentified as the panel.
+                gate=config.get(side+"BackdropGate")
+                if gate:
+                    gx,gy,gw,gh=gate["roi"]
+                    patch=frame[round(gy*h):round((gy+gh)*h),round(gx*w):round((gx+gw)*w)]
+                    closed=np.asarray(gate["closedRGB"],np.float32)
+                    if not patch.size:raise ValueError("Empty actual modal backdrop gate ROI")
+                    visible=float(np.median(patch))/max(1.,float(np.median(closed)))
+                    drop=1.-visible
+                    row["independentBackdropDarkening"]=drop
+                    if drop<gate["minimumDarkening"]:
+                        alpha=np.zeros_like(alpha)
                 ys,xs=np.nonzero(alpha>.12)
                 row.update(markerCoverage=float((alpha>.12).mean()),markerMass=float(alpha.mean()),
                            opacityProxy=float(np.quantile(alpha[alpha>.12],.9)) if len(xs) else None,

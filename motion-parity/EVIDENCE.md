@@ -284,3 +284,80 @@ Cumulative 54 fully-green case-pair attempts: 48 measured partial,6 no
 reliable sustained response; plus6 failed-run explicitly partial diagnostics
 (5 measured partial,1 no reliable response), **zero certified parity**.
 Counts repeat revisions/cases, not distinct component families.
+
+## Actual matched Android prearmed device-clock comparisons
+
+Exact Kotlin prearmed harness943e5cb1d3c320363fd94501bf2e20a3294bcbbb
+(product c34e7943c63f4df9787bb3eae95d6ccf00dbe309) run52014297424
+artifact17938885202 SHA `fef13f1cc67c46b93b3e439dc2085ecb10fb209af51c2e5a4b68949b6dc94454`;
+all four actual native state, quality, clock-bracket and twelve media hashes;
+51/70/71/77 actual PTS. Same actual source prearmed RN3e4a41b (above).
+Flutter prearmed candidate b706af9a1cf7197c150918f8303938e3aca86796
+run52013389572 artifact17937358849 SHA
+`1dcac61f91313103fa1e447cd772d432ed4f3fb1781c9428b5a970064c1a39e1`.
+All four actual state/12 hashes; expansion and checkbox select fail strict
+actual native frame clock bracket, not rerated. Collapse and deselect only
+are separate accepted-case diagnostic comparisons.
+
+Actual assessment exact `c8576d0bf8c8e8dadc42c7f5071c2ca9f972019c` run
+[52015830503](https://github.com/rsmp15/span/actions/runs/52015830503),
+artifact17938801337 SHA `a02d76a7db4a603cca29158ee02fb35a417f231090add8b58edd5f02e8d1b2ab`.
+All four Kotlin measured partial, Flutter two explicit failed-run diagnostic
+partial. Direct native clock comparison refused Kotlin expand/collapse
+because actual SDK DOWN→UP durations RN51/91ms vs Kotlin105/50ms. Kotlin
+checkbox select/deselect direct actual active samples4/4 and7/8 but **zero**
+unique worst-case≤25ms frame pairs (native acceptance uncertainty + sparse
+samples). Flutter collapse actual times91/89.6ms, direct actual4/2 samples,
+zero worst-case pairs; deselect349.7/599.6ms mismatch. Onset-relative only
+1–2 sparse unique pairs, no exact timing inference. Kotlin colored tile
+346.67×96 vs345.14×96dp; follower endpoints RN208.34↔319.62 vs
+Kotlin206.86↔319.26dp. Flutter collapse closely matches actual tile and
+follower endpoints. Preserve larger native touch target.
+
+Cumulative **58 fully-green case-pair attempts**,52 measured partial,
+6 no reliable response; plus8 explicitly failed-run qualifying diagnostics,
+7 measured partial,1 no reliable response. Zero certified parity.
+
+## Further actual source capture blockers
+
+Android RN v2 corrected actual provider b85585dd715b7eb6ab339a35b41d9c79744234f2
+run52010733032 artifact17937044701 SHA
+`41ea75ab2ad7693de3f987815953cd1491b2069ebdec0ac3742a3bf881eb2e98`.
+All eight received clips and paired screenshots hash verified; Button/Switch
+and actual Select open pass strict clock/state, Tabs both and Select choose
+state passed but strict raw quality failed. Slider increase actual endpoint60
+(not75) despite23 SDK accepted MOVE calls and declared50ms final dwell;
+decrease before state therefore missing. No all-dataset green source.
+iOS source provider repair ca338d91 queued job cancelled before any steps;
+one exact retry only, no paid or local runner.
+
+MIT beUI gesture source exactce7f8da2506f14a26cb0532d8e497054cca3368b
+run52010301514 artifact17938236858 SHA
+`ae00e82d66cf9f08eff18c89b492e39ae34455f14bcb3689128bba9f034c326e`.
+Actual sortable first→last order28 original PTS and card Selected16 original
+PTS passed. Deck/List expected full swipe not observed. Actual failure XML
+shows List revealed Archive/Delete and still state Ready, not removed.
+Source exact threshold max(actionWidth+64,rowWidth×.55); retry same verified
+APK with separately declared actual 12 native MOVE sequence and 150ms final
+dwell, not same timing. Prior Flutter gesture raw valid state/clip hashes
+but old manifest list lacks per-case full theme/reduce/sdk metadata;
+comparator correctly stopped and no fabricated normalization. Requested
+actual recapture complete metadata. Separate actual source/candidate
+comparisons only after exact proven artifacts.
+
+## Modal segmentation correction
+
+Initial actual eight Kotlin popup comparisons emitted per-case files before
+later independent Flutter old gesture metadata loader failure in
+run52015684657 artifact17937563582 SHA
+`fec62aea0b35b5834e6a06e5eb50f76ae3a2e0f32327edec613d47dacc5d109b`.
+Whole comparator red, not counted above. Actual bright panel centroid
+old Kotlin y508.7dp vs RN456.96dp, verified real native modal window offset.
+Revised native Kotlin cutout/controller source149fb5f2 actual
+run52014879233 artifact17938351668, actual wrapper [53,979,1026,1421]
+vs RN[53,980,1028,1421], source window now full device dimensions.
+Old white color mask could incorrectly identify a bright closed page
+as a huge panel. Add independent actual blank backdrop darkening gate
+(4% own closed PNG luminance) for bright-panel silhouette; when brightness
+separation unavailable, report no geometry, not a fictitious giant panel.
+Rerun old and revised exact sources with corrected independent ROI.

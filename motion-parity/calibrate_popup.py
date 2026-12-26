@@ -122,7 +122,16 @@ def main():
         f={'reference':rr[k],'candidate':cr[k]}
         if k in ('radioA','radioB','popoverTrigger','menuTrigger','dialogTrigger'):
             f.update(target=[4,133,247],background=[255,255,255],colorClass='blue')
-        if k=='dialogPanel':f.update(target=[255,255,255],background=[80,80,80],colorClass='white')
+        if k=='dialogPanel':
+            rb=closed_backdrop_rgb(a.reference,rm,rr['dialogBackdrop']) if 'dialogBackdrop' in rr else None
+            cb=closed_backdrop_rgb(a.candidate,cm,cr['dialogBackdrop']) if 'dialogBackdrop' in cr else None
+            if rb is not None and cb is not None:
+                f.update(target=[255,255,255],background=[80,80,80],colorClass='white',
+                  referenceBackdropGate={'roi':rr['dialogBackdrop'],'closedRGB':rb,'minimumDarkening':.04},
+                  candidateBackdropGate={'roi':cr['dialogBackdrop'],'closedRGB':cb,'minimumDarkening':.04})
+                rn['dialogPanelGate']='Actual independent blank backdrop must darken at least 4% of its own closed screenshot luminance; otherwise bright panel is not separable from the page. No geometry inferred (null), zero measured marker coverage.'
+                cn['dialogPanelGate']=rn['dialogPanelGate']
+            else:rn['dialogPanelGate']='Missing independent closed baseline; panel ROI is change-only, not measured bright geometry.'
         if k=='dialogBackdrop':
             rb=closed_backdrop_rgb(a.reference,rm,rr[k]);cb=closed_backdrop_rgb(a.candidate,cm,cr[k])
             rn['actualClosedBackdropBackgroundRGB']=rb;cn['actualClosedBackdropBackgroundRGB']=cb
