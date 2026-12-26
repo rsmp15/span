@@ -64,7 +64,7 @@ class _GlassDemoState extends State<GlassDemo> {
   var value = .35;
   var enabled = false;
   var joined = false;
-  var plain = false;
+  var plain = const bool.fromEnvironment('SPAN_GLASS_CAPTURE_PLAIN');
   static const tabNames = ['Home', 'Explore', 'Saved'];
 
   void update(String next) => setState(() => status = next);
@@ -97,7 +97,8 @@ class _GlassDemoState extends State<GlassDemo> {
           ),
         ),
         const SizedBox(height: 16),
-        Text(status, key: const ValueKey('glass-status'), textAlign: TextAlign.center),
+        Semantics(container: true, label: 'Glass status: $status', excludeSemantics: true,
+          child: Text(status, key: const ValueKey('glass-status'), textAlign: TextAlign.center)),
         SwitchListTile(
           title: const Text('Reduce visual effects'),
           key: const ValueKey('glass-quality'),
