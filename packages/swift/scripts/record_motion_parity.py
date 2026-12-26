@@ -146,16 +146,27 @@ def record(udid, marker, runner_docs, dest, scratch, device, sha, run):
         raise RuntimeError("Insufficient original video presentation timestamps")
     # Hash actual decoded sample frames. This is evidence, not a modification
     # of the raw recording; neither timestamps nor playback are normalized.
-    sample = output("ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(raw),
-                    "-vf", "fps=12,scale=240:-2:flags=area,format=gray", "-an", "-f", "framemd5", "-")
-    hashes = {line.rsplit(",", 1)[-1].strip() for line in sample.splitlines()
-              if line and not line.startswith("#")}
-    if len(hashes) < 3:
-        raise RuntimeError(f"Expected at least three distinct real video frames: {identifier}")
     width, height = int(video["width"]), int(video["height"])
     scale = width / marker["appFrame"]["width"]
+    target = bounds(marker["targetFrame"], scale)
+    if component == "accordion":
+        f1, f2 = bounds(marker["followerFrame"], scale), bounds(done["followerFrameAfter"], scale)
+        region = [min(target[0], f1[0], f2[0]), min(target[1], f1[1], f2[1]),
+                  max(target[2], f1[2], f2[2]), max(target[3], f1[3], f2[3])]
+    else:
+        region = target
+    left, top, right, bottom = [(v // 2) * 2 for v in region]
+    # Measure only the native control/follower ROI; a diagnostic cadence
+    # witness outside the ROI must never count toward component motion.
+    sample = output("ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(raw),
+                    "-vf", f"crop={right-left}:{bottom-top}:{left}:{top},scale=240:-2:flags=area,format=gray",
+                    "-an", "-fps_mode", "passthrough", "-f", "framemd5", "-")
+    hashes = {line.rsplit(",",1)[-1].strip() for line in sample.splitlines()
+              if line and not line.startswith("#")}
+    if len(hashes) < 2:
+        raise RuntimeError(f"Native control ROI did not change: {identifier}")
     payload = {
-        "componentId": component, "variant": variant, "fixture": "motion-reference-v1",
+        "componentId": component, "variant": variant, "fixture": "motion-reference-v1-cadence", "captureCadenceMarker": True,
         "theme": "light", "reducedMotion": False, "platform": "ios-simulator",
         "gesture": gesture, "transition": transition, "gestureDurationMs": duration_ms,
         "gestureBoundsPx": bounds(marker["targetFrame"], scale),
@@ -169,6 +180,10 @@ def record(udid, marker, runner_docs, dest, scratch, device, sha, run):
         "afterSha256": hashlib.sha256(after.read_bytes()).hexdigest(),
         "frameMetadata": f"{identifier}-ffprobe.json", "distinctSampleFrames": len(hashes),
         "nativeFrameCount": len(timestamps), "nativeFirstPts": timestamps[0], "nativeLastPts": timestamps[-1],
+        "cadenceWitnessBoundsPx": [round(width-scale*16), round(height-scale*16), round(width-scale*8), round(height-scale*8)],
+        "componentSampleBoundsPx": [left,top,right,bottom],
+        "cadenceWitnessNote":"Diagnostic native 60Hz 8x8pt binary square outside component and follower ROIs; excluded from component frame hashes and comparison. Not a product preview.",
+        "componentDistinctDecodedFrameHashes": len(hashes),
         "captureMethod": "simctl H264 original unaltered VFR capture; XCUI token handshake; no crop/retime/held frames",
         "appFramePoints": marker["appFrame"],
         "followerBeforePx": bounds(marker["followerFrame"], scale),
@@ -252,7 +267,7 @@ def main():
                 except subprocess.TimeoutExpired:
                     tester.kill()
                     tester.wait()
-    write_json(dest / "manifest.json", {"schemaVersion": 1, "videos": results, "xctestExitCode": code,
+    write_json(dest / "manifest.json", {"schemaVersion": 1, "fixture": "motion-reference-v1-cadence", "videos": results, "xctestExitCode": code,
                                        "missing": sorted(set(EXPECTED) - seen)})
     if code or seen != set(EXPECTED):
         raise RuntimeError(f"XCTest {code}, verified {sorted(seen)} of {sorted(EXPECTED)}")

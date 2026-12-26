@@ -49,3 +49,18 @@ custom indicator and custom entering/with-depth Accordion variants,
 and custom-style Checkbox variants still require direct source-backed
 implementation and separate measurement. There is no claim of exact
 animation parity for these or other component families.
+
+### Measurement cadence follow-up
+
+The first exact raw capture a9365dac (run 51998541644) independently
+confirmed all endpoint states and hashes, but actual Swift accordion raw
+PTS had only initial and settled endpoint visuals: expand gap 1110ms,
+collapse gap 960ms; no active frame-by-frame layout inference. Checkbox
+did have multiple intermediate frames. A dedicated measurement-only
+native binary cadence witness (8×8pt bottom-trailing at 8pt margins, outside all
+component ROIs) now changes at TimelineView's native refresh to encourage
+continuous simulator compositor updates. It is excluded from ROI hashes
+and all comparisons, never part of the public gallery or library.
+The native components remain unchanged; no interpolation/held frames or
+artificial control motion added. Compare actual PTS and only real
+component ROIs with the same-platform RN reference.

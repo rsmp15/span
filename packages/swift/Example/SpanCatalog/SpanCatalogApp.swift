@@ -61,6 +61,33 @@ private struct SpanMotionParityFixture: View {
             .padding(.bottom, 130)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
         }
+        .overlay(alignment: .bottomTrailing) {
+            SpanCaptureCadenceWitness().padding(.trailing,8).padding(.bottom,8)
+        }
         .ignoresSafeArea()
+    }
+}
+
+/// Measurement-only native cadence witness outside all component ROIs, not
+/// part of the library/example and never used for published gallery previews.
+/// It keeps the simulator compositor updating while native SwiftUI animations
+/// occur. Each 60Hz native TimelineView tick changes binary cells; original
+/// video PTS remain untouched and the comparator excludes the witness entirely.
+private struct SpanCaptureCadenceWitness: View {
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0/60.0)) { context in
+            let tick=Int(context.date.timeIntervalSinceReferenceDate*60) & 15
+            VStack(spacing:0) {
+                ForEach(0..<2,id:\.self) { row in
+                    HStack(spacing:0) {
+                        ForEach(0..<2,id:\.self) { column in
+                            Rectangle().fill((tick & (1 << (row*2+column))) != 0 ? Color.black : .white)
+                                .frame(width:4,height:4)
+                        }
+                    }
+                }
+            }
+        }.frame(width:8,height:8)
+         .accessibilityHidden(true).allowsHitTesting(false)
     }
 }
