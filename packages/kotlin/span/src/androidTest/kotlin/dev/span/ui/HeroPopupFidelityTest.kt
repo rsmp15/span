@@ -75,4 +75,28 @@ class HeroPopupFidelityTest {
         compose.waitUntil(5000){compose.onAllNodesWithText("Dialog surface").fetchSemanticsNodes().isEmpty()}
         compose.onNodeWithText("Dialog status Closed").assertExists()
     }
+    @Test fun selectUsesSourceSpecificPopoverRowsAndActualSelection(){
+        compose.setContent{SpanTheme(false){
+            var selected by remember{mutableStateOf(setOf("one"))}
+            Column(Modifier.padding(20.dp)){
+                SpanSelect(listOf(SpanOption("one","One",accessibilityLabel="geometry one"),SpanOption("two","Two",accessibilityLabel="geometry two")),
+                    selected,{selected=it},accessibilityLabel="geometry select")
+                Text("Choice: "+selected.single())
+            }
+        }}
+        val trigger=compose.onNodeWithContentDescription("geometry select")
+        val triggerWidth=trigger.fetchSemanticsNode().boundsInRoot.width
+        trigger.performTouchInput{click()}
+        val option=compose.onNodeWithContentDescription("geometry two")
+        option.assertIsDisplayed()
+        val bounds=option.fetchSemanticsNode().boundsInRoot
+        val expectedInset=with(compose.density){24.dp.toPx()}
+        val expectedHeight=with(compose.density){48.dp.toPx()}
+        val tolerance=with(compose.density){2.dp.toPx()}
+        check(kotlin.math.abs(triggerWidth-bounds.width-expectedInset)<=tolerance){"Select width inset: "+(triggerWidth-bounds.width)}
+        check(kotlin.math.abs(bounds.height-expectedHeight)<=tolerance){"Select row height: "+bounds.height}
+        option.performTouchInput{click()}
+        compose.onNodeWithText("Choice: two").assertExists()
+        option.assertDoesNotExist()
+    }
 }

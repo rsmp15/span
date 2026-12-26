@@ -321,3 +321,43 @@ jobs:
           name: kotlin-aggregate-popup-videos
           path: aggregate-popup-videos/
           if-no-files-found: error
+
+  select-source-geometry:
+    if: github.ref == 'refs/heads/feat/kotlin-select-insets'
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: span-compose-debug-apk
+          path: capture-apk
+      - name: Enable native emulator and media tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: false
+          script: |
+            adb install -r capture-apk/catalog-debug.apk
+            python3 packages/kotlin/tools/motion-parity/select_geometry.py
+            python3 packages/kotlin/tools/aggregate-popup-video/record.py --ids select --output select-gallery
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: kotlin-select-source-geometry
+          path: select-geometry/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: kotlin-select-showcase-video
+          path: select-gallery/
+          if-no-files-found: warn
