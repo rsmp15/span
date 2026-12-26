@@ -835,3 +835,27 @@ partial,14 no reliable sustained raw response); 9 explicit unmatched
 profiles and28 failed-run diagnostic pairs (13 measured partial,15 no
 reliable response). Repeated variants and revisions, not unique families.
 **Zero certified frame parity.**
+
+## Bounded final native Toast contrast and retained rear layout reserve
+
+Exact Kotlin c455b963ac5ed5921b2c4d0840d1948813356ad2 run52024889182
+native source/reference GREEN artifact17941837719 SHA
+`cf7d023bbdf12547d62270f88f11ff5c9acfd250ee53dd947a2534b5c97b4b6e`.
+Independently verified all24 original media hashes, all8 genuine state
+labels, original raw33/15/29/26/13/11/8/32 PTS. Separate true gallery
+artifact17942750487 SHA `186f64e1ef9463847f95a799d9bdae68dcb5ac2a7bcf5b551c09db58ca587cd0`,
+not matched source fixture. Source RN actual archive reverified24/24 media.
+Actual native third-stack after PNG source SHA
+12a6a2091a3071e6b430387377a0137bb24f436eecc6ed825c517b1b2cf4d220,
+final Kotlin b43ded1137383b8652586d06dacb08f927f249a56cf33162fd172ab1707fbade.
+Independent center strip x515..564, each y..y+3 median RGB grayscale:
+source actual troughs y367–369=245,395–400=243,418–419=240;
+final Kotlin y371–372=240,395–396=240,418–419=239.
+Three rear-depth geometric bands distinct; trough positions within5px
+(~1.90dp) and contrast minima slightly darker1–5 luminance units. Same
+coordinate y370/400/420 source246/243/241, Kotlin247/246/242. Wider
+falloff remains narrower: y450 source248 vs254, y480252 vs255; not exact
+CSS multilayer shadow. Actual dominant tertiary action backing RGB
+(235,235,236) and glyph(24,24,27) exact source and port. No timing retune.
+Final same-source comparison queued, source long swipe duration2183ms
+vs candidate350ms remains explicit no temporal score.

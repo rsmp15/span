@@ -1,7 +1,7 @@
 {
   "comparisons": [
     {
-      "name": "kotlin-hero-toast-revised-native",
+      "name": "kotlin-hero-toast-final-contrast-native",
       "clips": [
         "toast-show-first",
         "toast-stack-second",
@@ -20,11 +20,11 @@
         "digest": "sha256:3cc42e0412dd9c30d2fe526d555e8006de91999604b00d322fb06d4423e3ff86"
       },
       "candidate": {
-        "artifactId": 17941039420,
-        "runId": 52023290909,
-        "workflowHead": "9a19cbaec2e3d898142605778bc72fe941c72581",
-        "captureSourceCommit": "9a19cbaec2e3d898142605778bc72fe941c72581",
-        "digest": "sha256:7f36ea6e033bcb178331fe89435f7aabac5142378c0a2573accab833b44f2162"
+        "artifactId": 17941837719,
+        "runId": 52024889182,
+        "workflowHead": "c455b963ac5ed5921b2c4d0840d1948813356ad2",
+        "captureSourceCommit": "c455b963ac5ed5921b2c4d0840d1948813356ad2",
+        "digest": "sha256:cf7d023bbdf12547d62270f88f11ff5c9acfd250ee53dd947a2534b5c97b4b6e"
       }
     }
   ]
