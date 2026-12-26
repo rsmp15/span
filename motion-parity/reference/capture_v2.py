@@ -23,12 +23,19 @@ def match_state(xml,expected):
     return None
 def wait_state(expected,timeout=20):
     end=time.monotonic()+timeout
+    xml=''
     while time.monotonic()<end:
         try:
             xml=snapshot();actual=match_state(xml,expected)
             if actual:return xml,actual
         except (ET.ParseError,subprocess.CalledProcessError):pass
         time.sleep(.4)
+    (ROOT/'failure-state.xml').write_text(xml)
+    screen(ROOT/'failure-screen.png')
+    try:
+        labels=[(n.get('text'),n.get('content-desc')) for n in get_nodes(xml) if n.get('text') or n.get('content-desc')]
+        print('Actual fixture labels at failed endpoint:',labels,flush=True)
+    except ET.ParseError:pass
     raise RuntimeError('Native state not observed: '+str(expected))
 def screen(path):
     path.write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']))
@@ -44,7 +51,12 @@ def support_bounds(xml):
 
 def capture(name,label,gesture,duration,before_states,after_states,variant,extra=None,*,component_id=None,transition=None,fixture='motion-reference-v2',source_commit='13a45304e1996711ab0dc15f700d24d2027a5b6a'):
     before_xml,before_state=wait_state(before_states)
-    b=bounds(before_xml,label);x,y=center(b); x2,y2=x,y
+    try:b=bounds(before_xml,label)
+    except RuntimeError:
+        (ROOT/(name+'-target-missing.xml')).write_text(before_xml)
+        screen(ROOT/(name+'-target-missing.png'))
+        raise
+    x,y=center(b); x2,y2=x,y
     density_info=adb('shell','wm','density');density=float(re.findall(r'density:\s*(\d+)',density_info)[-1])/160
     size=adb('shell','wm','size');width_px=int(re.findall(r'(\d+)x\d+',size)[-1])
     track=None;visual_track=None
@@ -106,8 +118,10 @@ def capture(name,label,gesture,duration,before_states,after_states,variant,extra
     return meta
 
 def main():
+    adb('shell','input','keyevent','KEYCODE_WAKEUP')
+    adb('shell','wm','dismiss-keyguard')
     adb('shell','cmd','uimode','night','no')
-    adb('shell','am','start','-W','-n','dev.span.motionref/.MainActivity')
+    print('Native launch:',adb('shell','am','start','-W','-n','dev.span.motionref/.MainActivity'),flush=True)
     wait_state(['Button state: Count 0'])
     plan=[
       ('button-press','motion button','hold',350,['Button state: Count 0'],['Button state: Count 1'],'primary',None),
