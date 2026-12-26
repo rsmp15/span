@@ -63,6 +63,7 @@ public struct SpanMotionComponentExample: View {
             SpanMotionBouncyAccordion(titles:["What is motion?","How does it work?"],descriptions:["A spring-driven native component.","Tap a row to reveal more."],selected:$accordion)
         case .button:
             SpanMotionButton("Primary",icon:"arrow.right") { count += 1 }
+            SpanMotionButton("Secondary",variant:.secondary) { count += 1 }
             SpanMotionButton("Outline",variant:.outline) { count += 1 }
             SpanMotionButton("Ghost",variant:.ghost) { count += 1 }
         case .card:
@@ -126,7 +127,8 @@ public struct SpanMotionComponentExample: View {
         case .muteToggle:
             SpanMotionMuteToggle(muted:$selected)
         case .notificationBell:
-            SpanMotionNotificationBell(enabled:$selected)
+            SpanMotionNotificationBell(count:$count)
+            SpanMotionButton("New notification") { count += 1 }
         case .number:
             SpanMotionNumber(100+count*73)
             SpanMotionButton("Increase") { count += 1 }
