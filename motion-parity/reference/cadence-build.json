@@ -1,0 +1,7 @@
+{
+  "fixture": "motion-reference-v1-cadence",
+  "upstream": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+  "device": "iPhone 16 Pro iOS26.2",
+  "cases": 4,
+  "marker": "8x8pt internal native cadence witness only, separate clips from baseline"
+}
