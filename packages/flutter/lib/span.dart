@@ -11,3 +11,4 @@ export 'src/motion.dart';
 export 'src/motion_effects.dart';
 
 export 'src/beui_fidelity.dart';
+export 'src/beui_gestures.dart';

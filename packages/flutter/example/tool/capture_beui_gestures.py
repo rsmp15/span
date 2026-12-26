@@ -1,0 +1,68 @@
+"""Record four actual device gesture surfaces and observed before/after states."""
+import hashlib,json,os,pathlib,re,subprocess,time,xml.etree.ElementTree as ET
+ROOT=pathlib.Path(os.environ['SPAN_GESTURE_OUT']);ROOT.mkdir(parents=True,exist_ok=True)
+def adb(*args):return subprocess.check_output(['adb',*map(str,args)],text=True).strip()
+def snapshot():
+    adb('shell','uiautomator','dump','/sdcard/span-gesture.xml')
+    return adb('shell','cat','/sdcard/span-gesture.xml')
+def bounds(xml,label):
+    for n in ET.fromstring(xml).iter('node'):
+        if any(label in (field or '').splitlines() for field in (n.get('text'),n.get('content-desc'))):
+            b=[int(v) for v in re.findall(r'\d+',n.get('bounds',''))]
+            if len(b)==4 and b[2]>b[0] and b[3]>b[1]:return b
+    return None
+def require(label):
+    for _ in range(12):
+        xml=snapshot()
+        b=bounds(xml,label)
+        if b:return xml,b
+        time.sleep(.5)
+    raise RuntimeError('Actual visible semantic node missing: '+label)
+def tap(label):
+    _,b=require(label);adb('shell','input','tap',(b[0]+b[2])//2,(b[1]+b[3])//2)
+def screen(name):
+    f=ROOT/name;f.write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']))
+    return {'file':name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+def capture(component,label,result,kind):
+    require('Ready')
+    xml,b=require(label)
+    (ROOT/(component+'-before.xml')).write_text(xml)
+    before=screen(component+'-before.png')
+    size=adb('shell','wm','size');w,h=map(int,re.findall(r'(\d+)x(\d+)',size)[-1])
+    x,y=(b[0]+b[2])//2,(b[1]+b[3])//2
+    x2,y2=x,y
+    if kind=='right':x=max(40,int(w*.22));x2=int(w*.9)
+    if kind=='left':x=min(w-40,int(w*.86));x2=int(w*.10)
+    if kind=='down':y2=y+min(380,int(h*.16))
+    remote='/sdcard/'+component+'.mp4';f=ROOT/(component+'.mp4')
+    adb('shell','rm','-f',remote)
+    rec=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','6',remote])
+    time.sleep(1.2)
+    if kind=='tap':adb('shell','input','tap',x,y)
+    else:adb('shell','input','swipe',x,y,x2,y2,500)
+    rec.wait(timeout=15)
+    if rec.returncode:raise RuntimeError('screenrecord failed '+component)
+    xml,_=require(result)
+    (ROOT/(component+'-after.xml')).write_text(xml)
+    after=screen(component+'-after.png')
+    adb('pull',remote,f)
+    meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(f)]))['streams'][0]
+    return {'id':component,'sourceCommit':os.environ['GITHUB_SHA'],'sourceRun':os.environ['GITHUB_RUN_ID'],
+            'gesture':kind,'gestureBoundsPx':b,'startPx':[x,y],'endPx':[x2,y2],'assertedBefore':'Ready','assertedAfter':result,
+            'video':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'widthPx':meta['width'],'heightPx':meta['height'],
+            'before':before,'after':after,'captureMethod':'original native Android screenrecord, no normalized frames'}
+adb('shell','cmd','uimode','night','no')
+adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
+plan=[
+ ('motion-swipe-deck','Maya, card 1 of 5','Liked Maya','right'),
+ ('motion-swipeable-list','Inspect data flow','Delete Inspect data flow','left'),
+ ('motion-sortable-stack','Drag item Inspect data flow','Reordered','down'),
+ ('motion-card','Press to select this surface.','Selected','tap'),
+]
+entries=[]
+for i,case in enumerate(plan):
+    require(case[0])
+    entries.append(capture(*case))
+    if i+1<len(plan):tap('Next gesture demo')
+(ROOT/'manifest.json').write_text(json.dumps(entries,indent=2))
+print('Actual recorded gesture surfaces:',len(entries))

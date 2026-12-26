@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'motion_effects.dart';
 import 'beui_fidelity.dart';
+import 'beui_gestures.dart';
 
 /// Independently named native Flutter motion families in the public source tree.
 const spanMotionFamilies = <String>[
@@ -255,17 +256,29 @@ class _FamilyState extends State<SpanMotionFamily> {
   Widget stage(String kind,String label)=>col([SpanMotionStage(kind:kind,active:busy,level:position),action(busy?'Stop $label':'Start $label',()=>change(busy?'Stopped':'Running',()=>busy=!busy),icon:busy?Icons.stop:Icons.play_arrow)]);
   Widget approval(String title)=>panel(col([status(title),Text('Review the details and choose before continuing.'),AnimatedSwitcher(duration:_motionDuration,child:Text(selected?'Approved':opened?'Declined':'Awaiting approval',key:ValueKey('$selected/$opened'))),Row(children:[Expanded(child:action('Approve',()=>change('Approved',(){selected=true;opened=false;}),icon:Icons.check)),const SizedBox(width:8),Expanded(child:SpanMotionPress(onPressed:()=>change('Declined',(){opened=true;selected=false;}),child:const Text('Decline')))])]));
   Widget sheet(String title,{bool morph=false})=>action('Open $title',() async {change('Opened');if(!mounted)return;await showModalBottomSheet<void>(context:context,showDragHandle:true,isScrollControlled:true,builder:(ctx)=>_MotionSheet(title:title,morph:morph));if(mounted)change('Closed');});
-  Widget swipeList()=>col([
-    for(final item in List<String>.of(items))Dismissible(key:ValueKey(item),direction:DismissDirection.endToStart,background:Container(color:Colors.red,alignment:Alignment.centerRight,padding:const EdgeInsets.all(12),child:const Icon(Icons.delete,color:Colors.white)),onDismissed:(_)=>change('Removed $item',()=>items.remove(item)),child:ListTile(title:Text(item))),
-    action('Remove first',()=>change(items.isEmpty?'Empty':'Removed ${items.first}',(){if(items.isNotEmpty)items.removeAt(0);})),
-  ]);
-  Widget reorder()=>col([
-    ReorderableListView(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),onReorderItem:(old,next)=>change('Reordered',(){items.insert(next,items.removeAt(old));}),children:[for(final item in items)ListTile(key:ValueKey(item),title:Text(item),leading:const Icon(Icons.drag_handle))]),
-    action('Move first to last',()=>change('Reordered',(){if(items.isNotEmpty)items.add(items.removeAt(0));})),
-  ]);
-  Widget swipeDeck()=>col([SizedBox(height:160,child:Stack(alignment:Alignment.center,children:[
-    for(var i=2;i>=0;i--)Positioned(top:i*8,left:i*8,right:i*8,bottom:0,child:GestureDetector(onHorizontalDragEnd:(_)=>change('Swiped',()=>index++),child:AnimatedSwitcher(duration:_motionDuration,transitionBuilder:(c,a)=>SlideTransition(position:Tween(begin:const Offset(.5,0),end:Offset.zero).animate(a),child:c),child:Container(key:ValueKey('$i/$index'),alignment:Alignment.center,decoration:BoxDecoration(color:accent.withValues(alpha:1-i*.15),borderRadius:BorderRadius.circular(20)),child:Text('Card ${index+i+1}',style:const TextStyle(color:Colors.white,fontSize:24)))))),
-  ])),action('Swipe card',()=>change('Swiped',()=>index++)),TextButton(onPressed:()=>change('Undo',(){if(index>0)index--;}),child:const Text('Undo'))]);
+  Widget swipeList()=>SpanBeUiSwipeableList(
+    items:[for(var i=0;i<items.length;i++)SpanBeUiSwipeItem(items[i],items[i],
+      description:'Swipe to reveal actions',actionKey:i==0?const ValueKey('motion-action'):null,
+      leftActions:const [SpanBeUiSwipeAction('pin','Pin',Icons.push_pin_outlined)],
+      rightActions:const [SpanBeUiSwipeAction('archive','Archive',Icons.archive_outlined,color:Color(0xff059669)),SpanBeUiSwipeAction('delete','Delete',Icons.delete_outline,color:Color(0xffdc2626))])],
+    onItemPress:(item)=>change('Opened ${item.title}'),
+    onAction:(result)=>change('${result.action.label} ${result.item.title}',(){if(result.action.id!='pin')items.remove(result.item.id);}),
+  );
+  Widget reorder()=>SpanBeUiSortableStack(
+    actionKey:const ValueKey('motion-action'),
+    items:[for(final item in items)SpanBeUiSortableItem(item,item,Text(item))],
+    onChanged:(ordered)=>change('Reordered',(){items..clear()..addAll(ordered.map((item)=>item.id));}),
+  );
+  Widget swipeDeck()=>Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:300),child:SpanBeUiSwipeDeck(
+    actionKey:const ValueKey('motion-action'),
+    items:[for(var i=0;i<names.length;i++)SpanBeUiDeckItem('$i',names[i],
+      DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,
+        colors:[[const Color(0xff315f91),const Color(0xff087c86),const Color(0xff98516b),const Color(0xff6151a1),const Color(0xff527a5f)][i],const Color(0xff1d2836)])),
+        child:Center(child:Column(mainAxisSize:MainAxisSize.min,children:[const Icon(Icons.landscape_outlined,color:Colors.white,size:52),
+          const SizedBox(height:12),Text(names[i],style:const TextStyle(color:Colors.white,fontSize:24,fontWeight:FontWeight.w600))]))))],
+    onSwipe:(item,direction)=>change(direction==SpanSwipeDirection.right?'Liked ${item.label}':'Passed ${item.label}'),
+    onUndo:(item,direction)=>change('Restored ${item.label}'),
+  )));
   Widget slide()=>LayoutBuilder(builder:(context,c)=>GestureDetector(onHorizontalDragUpdate:(d)=>setState(()=>position=(position+d.delta.dx/c.maxWidth).clamp(0,1).toDouble()),onHorizontalDragEnd:(_)=>change(position>.8?'Confirmed':'Cancelled',(){selected=position>.8;position=selected?1:0;}),child:Stack(children:[
     Container(height:52,decoration:BoxDecoration(color:Theme.of(context).colorScheme.surfaceContainerHighest,borderRadius:BorderRadius.circular(28)),alignment:Alignment.center,child:Text(selected?'Confirmed':'Slide to confirm')),
     AnimatedPositioned(duration:_motionDuration,left:position*math.max(0,c.maxWidth-52),top:0,child:GestureDetector(key:const ValueKey('motion-action'),onTap:()=>change('Confirmed',(){position=1;selected=true;}),child:CircleAvatar(radius:26,backgroundColor:accent,child:Icon(selected?Icons.check:Icons.arrow_forward,color:Colors.white)))),
@@ -286,7 +299,7 @@ class _FamilyState extends State<SpanMotionFamily> {
       SpanBeUiAccordionItem('two','Can I use it in my app?',content:Text('Use the native component and supply your own content.'))
     ]);
     case 'button':return col([toggle('Save changes','Saved',Icons.save_outlined,Icons.check),SpanMotionPress(onPressed:()=>change('Secondary'),child:const Text('Secondary button'))]);
-    case 'card':return panel(col([status('Project card'),const Text('Press to select this surface.'),toggle('Select','Selected',Icons.circle_outlined,Icons.check_circle)]));
+    case 'card':return SpanBeUiSelectableCard(key:const ValueKey('motion-action'),selected:selected,onChanged:(v)=>change(v?'Selected':'Unselected',()=>selected=v),child:col([status('Project card'),const Text('Press to select this surface.') ]));
     case 'checkbox':return Align(alignment:Alignment.centerLeft,child:SpanBeUiCheckbox(key:const ValueKey('motion-action'),checked:selected,label:'Accept terms',onChanged:(v)=>change(v?'Accepted':'Unchecked',()=>selected=v)));
     case 'citations':return disclosure('Sources · 3',col([for(var i=0;i<3;i++)ListTile(leading:Text('${i+1}'),title:Text(['Flutter documentation','Dart language guide','Accessibility reference'][i]))]));
     case 'code-block':return col([panel(const Text('main.dart\nvoid main() {\n  runApp(const App());\n}',style:TextStyle(fontFamily:'monospace'))),action('Copy code',(){Clipboard.setData(const ClipboardData(text:'void main() {}'));change('Copied');},icon:Icons.copy)]);
