@@ -57,3 +57,15 @@ native Android API35 Pixel 7 emulator raw 18Mbps screenrecord, separate
 gesture bounds, dimensions, source SHA256, and frame rates. No video
 synthetic animation or frame conversion. Final numerical comparison can be
 performed only once both matched native artifacts are verified.
+
+## Next native controls (source-based, frame comparison pending)
+
+The five v2 controls use the actual SDK Compose widgets and source-target motion values from the same pinned HeroUI commit:
+
+- Button / PressableFeedback: 300ms outgoing Easing.ease scale (.985) for default reference, 200ms highlight timing; size-specific 14/16/20dp horizontal padding, 40/48/56dp height, 6/8/10dp gap and medium labels. Android hover colors are derived from Span semantic palette rather than claiming exact upstream color interpolation. Disabled motion snaps.
+- Switch: 48×24dp root, 28×20dp thumb, 2→18dp leading offset, 150ms .96 press scale, 175ms CSS cubic(.25,.1,.25,1) color, physical spring k1600 c120 m2. White unselected thumb, accent foreground selected.
+- Slider: real Material Slider semantics/drag/steps, customized 20dp track, 28×20dp thumb container, native draw with accent fill, knob .9 drag scale spring k200 c15 m.5. The native Material track geometry can differ from the React Native implementation and must be measured; no fake matching.
+- Tabs: measured actual unequal trigger widths/heights/offsets, spring k1200 c120 normalized mass1, primary fill + rounded indicator, secondary 2dp indicator and animated adjacent divider opacity. No fixed-width fake movement.
+- Select: actual Material popup, trigger-width menu, 16dp source SVG indicator 0→−180° physical spring k1000 c140 m4; controlled state callbacks.
+
+Debug-only MotionParityActivity fixture v2 uses the original deterministic five-section arrangement, exact shared labels and Android runtime gestures against the actual controls. CI records original VFR MP4, before/after screenshots, XML, ffprobe per-frame PTS, real asserted states, density, related actual accessibility bounds and exact revision. Inferred slider thumb bounds if semantics merge are explicitly identified as inferred; comparator should use pixels for final geometry. Nine gestures include held button press, held switch both directions, 400ms stepped slider drag in both directions, unequal tab changes, and select open/choose. Native and reference frame comparison must finish before stating any measured match.

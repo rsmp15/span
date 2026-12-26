@@ -1,6 +1,8 @@
 package dev.span.ui
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -12,10 +14,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -33,11 +38,20 @@ import androidx.compose.ui.unit.sp
 }
 @Composable fun SpanFieldError(text: String, modifier: Modifier = Modifier) { SpanText(text, modifier, SpanTheme.colors.danger, 14) }
 
-@Composable fun SpanPressableFeedback(onClick: () -> Unit, modifier: Modifier=Modifier, enabled:Boolean=true, content:@Composable ()->Unit) {
+@Composable fun SpanPressableFeedback(onClick: () -> Unit, modifier: Modifier=Modifier, enabled:Boolean=true, content:@Composable ()->Unit) =
+    HeroPressableFeedback(onClick,modifier,enabled,SpanTheme.colors.foreground.copy(alpha=.12f),content)
+
+@Composable private fun HeroPressableFeedback(onClick:()->Unit,modifier:Modifier,enabled:Boolean,highlightColor:Color,content:@Composable ()->Unit) {
     val interaction=remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(if(pressed) .985f else 1f,label="press")
-    Box(modifier.scale(scale).alpha(if(enabled) 1f else .5f).clickable(interactionSource=interaction, indication=null, enabled=enabled, role=Role.Button,onClick=onClick)){content()}
+    val scale by animateFloatAsState(if(pressed&&enabled) .985f else 1f,
+        if(enabled)tween(300,easing=SpanHeroTiming.EaseOut)else snap(),label="press scale")
+    val highlight by animateFloatAsState(if(pressed&&enabled)1f else 0f,
+        if(enabled)tween(200,easing=SpanHeroTiming.Default)else snap(),label="press highlight")
+    // Scale the complete background/shape rather than just its child.
+    Box(Modifier.scale(scale).alpha(if(enabled)1f else .5f).then(modifier).drawBehind{
+        if(highlight>0f)drawRect(highlightColor.copy(alpha=highlightColor.alpha*highlight))
+    }.clickable(interactionSource=interaction,indication=null,enabled=enabled,role=Role.Button,onClick=onClick)){content()}
 }
 
 @Composable fun SpanButton(onClick: () -> Unit, modifier: Modifier=Modifier, variant:SpanVariant=SpanVariant.Primary,size:SpanSize=SpanSize.Medium, enabled:Boolean=true, loading:Boolean=false, iconOnly:Boolean=false, content:@Composable RowScope.()->Unit) {
@@ -47,11 +61,24 @@ import androidx.compose.ui.unit.sp
     val height=when(size){SpanSize.Small->40;SpanSize.Medium->48;SpanSize.Large->56}
     val shape=RoundedCornerShape(if(size==SpanSize.Large)32.dp else 24.dp)
     val sizing=if(iconOnly) Modifier.size(height.dp) else Modifier.height(height.dp)
-    SpanPressableFeedback(onClick,modifier.then(sizing).clip(shape).background(bg).then(if(variant==SpanVariant.Outline) Modifier.border(1.dp,c.border,shape) else Modifier),enabled&&!loading){
-        Box(Modifier.fillMaxHeight().padding(horizontal=if(iconOnly)0.dp else 16.dp),contentAlignment=Alignment.Center){
-            CompositionLocalProvider(LocalContentColor provides fg){ Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                if(loading) CircularProgressIndicator(Modifier.size(18.dp),color=fg,strokeWidth=2.dp)
-                content()
+    val highlight=when(variant) {
+        SpanVariant.Primary->lerp(c.accent,c.foreground,.11f)
+        SpanVariant.Secondary,SpanVariant.Tertiary->lerp(c.default,c.foreground,.10f)
+        SpanVariant.Outline,SpanVariant.Ghost->lerp(c.default,c.foreground,.10f).copy(alpha=.3f)
+        SpanVariant.Danger->lerp(c.danger,c.foreground,.10f)
+        SpanVariant.DangerSoft->c.danger.copy(alpha=.20f)
+    }
+    HeroPressableFeedback(onClick,modifier.then(sizing).clip(shape).background(bg).then(if(variant==SpanVariant.Outline) Modifier.border(1.dp,c.border,shape) else Modifier),enabled&&!loading,highlight){
+        val padding=when(size){SpanSize.Small->14.dp;SpanSize.Medium->16.dp;SpanSize.Large->20.dp}
+        val gap=when(size){SpanSize.Small->6.dp;SpanSize.Medium->8.dp;SpanSize.Large->10.dp}
+        val labelSize=when(size){SpanSize.Small->14.sp;SpanSize.Medium->16.sp;SpanSize.Large->18.sp}
+        val lineHeight=when(size){SpanSize.Small->20.sp;SpanSize.Medium->24.sp;SpanSize.Large->28.sp}
+        Box(Modifier.fillMaxHeight().padding(horizontal=if(iconOnly)0.dp else padding),contentAlignment=Alignment.Center){
+            CompositionLocalProvider(LocalContentColor provides fg){ ProvideTextStyle(TextStyle(fontSize=labelSize,lineHeight=lineHeight,fontWeight=FontWeight.Medium)){
+                Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(gap)){
+                    if(loading) CircularProgressIndicator(Modifier.size(18.dp),color=fg,strokeWidth=2.dp)
+                    content()
+                }
             }}
         }
     }
