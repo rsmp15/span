@@ -68,6 +68,7 @@ def process(pts,frames,regions,side):
                     if color_class=='magenta':hue=(red-green>12)&(blue-green>12)
                     elif color_class=='green':hue=(green-red>12)&(green-blue>12)
                     elif color_class=='blue':hue=(blue-red>18)&(blue-green>8)
+                    elif color_class=='white':hue=(red>247)&(green>247)&(blue>247)
                     else:raise ValueError(f'Unknown marker color class {color_class}')
                     alpha=np.where(hue,alpha,0)
                     count,labels,stats,_=cv2.connectedComponentsWithStats((alpha>.12).astype(np.uint8),connectivity=8)
