@@ -14,8 +14,9 @@ private struct SpanFlipPresentation<Front:View,Back:View>:View,Animatable {
     }
     var body:some View {
         ZStack {
-            front.opacity(degrees<90 ? 1:0)
-            back.rotation3DEffect(.degrees(180),axis:(x:0,y:1,z:0)).opacity(degrees>=90 ? 1:0)
+            front.opacity(degrees<90 ? 1:0).accessibilityHidden(degrees>=90)
+            back.rotation3DEffect(.degrees(180),axis:(x:0,y:1,z:0))
+                .opacity(degrees>=90 ? 1:0).accessibilityHidden(degrees<90)
         }.rotation3DEffect(.degrees(degrees),axis:(x:0,y:1,z:0),perspective:0.55)
     }
 }
@@ -40,8 +41,10 @@ public struct SpanFlipCard<Front:View,Back:View>:View {
                 SpanFlipPresentation(degrees:flipped ? 180:0,front:front,back:back)
             }
         }.buttonStyle(.plain)
-         .accessibilityElement(children:.ignore)
+         // Keep the actual native Button accessibility role. An artificial
+         // wrapper Other can otherwise expose the hidden faces instead.
          .accessibilityLabel("Flip card").accessibilityValue(flipped ? "Back":"Front")
+         .accessibilityIdentifier("span-flip-card")
     }
 }
 

@@ -65,3 +65,11 @@ native card drag/swipes and paging. Actual screenshots are exported;
 a successful build or static source is not counted as interactive
 verification without the complete exact test run. No pixel-perfect
 Pro comparison asserted.
+
+The first actual simulator run 52004331256 verified original inputs,
+selection, progress, graphical date picker, native gesture controls and
+local attachment flows; the flip card initially exposed an accessibility
+wrapper Other instead of the actual Button. The native source now keeps
+that Button's semantics and hides the invisible rotating face. The runtime
+check asserts the actual button role, label and bound value in both directions,
+with screenshots only after the real flip settles.

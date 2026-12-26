@@ -276,10 +276,19 @@ final class SpanCatalogUITests: XCTestCase {
         if !day.isHittable {app.swipeUp()}
         day.tap();advancedState("Date: 2027-01-20",app);advancedCapture("date-picker",app);back(app)
         openAdvanced("flip-card",app)
-        advancedButton("Flip card",app).tap()
-        advancedState("Back",app);advancedCapture("flip-card-back",app)
-        advancedButton("Flip card",app).tap()
-        advancedState("Front",app);advancedCapture("flip-card-front",app)
+        let flip=advancedButton("span-flip-card",app)
+        XCTAssertEqual(flip.label,"Flip card")
+        XCTAssertEqual(flip.value as? String,"Front")
+        flip.tap()
+        advancedState("Back",app)
+        XCTAssertEqual(flip.value as? String,"Back")
+        Thread.sleep(forTimeInterval:0.8)
+        advancedCapture("flip-card-back",app)
+        flip.tap()
+        advancedState("Front",app)
+        XCTAssertEqual(flip.value as? String,"Front")
+        Thread.sleep(forTimeInterval:0.8)
+        advancedCapture("flip-card-front",app)
     }
     func testAdvancedTimelineModelAndLocalAttachments() {
         let app=XCUIApplication();app.launch()
