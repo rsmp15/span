@@ -7,10 +7,28 @@ import {registerRootComponent} from 'expo';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {HeroUINativeProvider, Accordion, Checkbox} from 'heroui-native';
 import {Uniwind} from 'uniwind';
+import Animated,{useSharedValue,useAnimatedStyle,useFrameCallback} from 'react-native-reanimated';
 import './global.css';
 
 Uniwind.setTheme('light');
 
+// Internal sample-density witness only. Four binary cells visibly change
+// every UI-frame in the bottom-right corner outside all measured regions.
+// No update to the React component subtree, and no generated motion frames.
+function CadenceWitness() {
+  const phase=useSharedValue(0);
+  useFrameCallback(()=>{phase.value=(phase.value+1)%16;});
+  const a=useAnimatedStyle(()=>({backgroundColor:phase.value&1?'#000':'#fff'}));
+  const b=useAnimatedStyle(()=>({backgroundColor:phase.value&2?'#000':'#fff'}));
+  const c=useAnimatedStyle(()=>({backgroundColor:phase.value&4?'#000':'#fff'}));
+  const d=useAnimatedStyle(()=>({backgroundColor:phase.value&8?'#000':'#fff'}));
+  const cell={width:4,height:4};
+  return <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants"
+      accessibilityElementsHidden style={{position:'absolute',right:8,bottom:8,width:8,height:8,flexDirection:'row',flexWrap:'wrap'}}>
+    <Animated.View style={[cell,a]}/><Animated.View style={[cell,b]}/>
+    <Animated.View style={[cell,c]}/><Animated.View style={[cell,d]}/>
+  </View>;
+}
 function MotionReference() {
   const [checked, setChecked] = useState(false);
   return (
@@ -44,6 +62,7 @@ function MotionReference() {
             <Checkbox accessibilityLabel="motion checkbox" accessibilityValue={{text:checked ? "selected" : "unselected"}} isSelected={checked}
               onSelectedChange={setChecked} />
           </View>
+          <CadenceWitness/>
         </View>
       </HeroUINativeProvider>
     </GestureHandlerRootView>
