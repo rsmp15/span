@@ -310,6 +310,43 @@ def write_actual_pair_sheet(path,feature,config,rf,cf,pairs):
     return {"file":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"displayedUniquePairs":len(examples),"allUniquePairs":len(pairs),
             "method":"Actual decoded original native frame crops, same visualization scale, deterministic sample subset, not an animation or retimed clip."}
 
+def write_actual_endpoint_sheet(path,rm,cm,rpath,cpath,regions):
+    """Actual paired native screenshot endpoints, separate from raw movie PTS."""
+    images=[];hashes={}
+    for side,meta,manifest in (("RN",rm,rpath),("Port",cm,cpath)):
+        for state in ("before","after"):
+            filename=meta.get(state);expected=meta.get(state+"Sha256")
+            if not isinstance(filename,str) or not expected:return {"status":"ACTUAL_NATIVE_SCREENSHOT_PAIR_UNAVAILABLE"}
+            data=(P(manifest).parent/filename).read_bytes()
+            if hashlib.sha256(data).hexdigest()!=expected:raise ValueError("Actual endpoint screenshot digest mismatch")
+            image=cv2.imdecode(np.frombuffer(data,np.uint8),cv2.IMREAD_COLOR)
+            if image is None:raise ValueError("Actual endpoint screenshot decode failed")
+            images.append(image);hashes[side+state]=expected
+    if len({im.shape for im in images})!=1:return {"status":"ACTUAL_NATIVE_ENDPOINT_RASTER_MISMATCH_NO_STATIC_SHEET"}
+    h,w=images[0].shape[:2]
+    # Same viewport crop across both frameworks and both observed states, so
+    # their actual layout offsets remain visible; no per-side registration.
+    bounds=[entry[k] for entry in regions.values() for k in ("reference","candidate")]
+    x1=max(0,round(min(x[0] for x in bounds)*w));y1=max(0,round(min(x[1] for x in bounds)*h))
+    x2=min(w,round(max(x[0]+x[2] for x in bounds)*w));y2=min(h,round(max(x[1]+x[3] for x in bounds)*h))
+    if x2<=x1 or y2<=y1:return {"status":"ACTUAL_NATIVE_ENDPOINT_CROP_EMPTY"}
+    factor=min(3.,520/(x2-x1),440/(y2-y1));nw=max(1,round((x2-x1)*factor));nh=max(1,round((y2-y1)*factor))
+    cw=max(300,nw+14);ch=nh+35;canvas=np.full((55+2*ch,2*cw+16,3),247,np.uint8)
+    def caption(text,x,y,size=.44):
+        cv2.putText(canvas,text,(x,y),cv2.FONT_HERSHEY_SIMPLEX,size,(24,24,24),1,cv2.LINE_AA)
+    caption("ACTUAL NATIVE SCREENSHOTS - STATIC ENDPOINTS, NO MOVIE PTS",8,18,.46)
+    caption(f"Same viewport crop [{x1},{y1},{x2},{y2}], common display scale {factor:.2f}x",8,38,.42)
+    for index,img in enumerate(images):
+        side=index//2;state=index%2;left=8+side*cw;top=55+state*ch
+        name=("RN source" if side==0 else "Native port")+(" actual before" if state==0 else " actual after")
+        caption(name,left,top+17)
+        crop=cv2.resize(img[y1:y2,x1:x2],(nw,nh),interpolation=cv2.INTER_NEAREST if factor>=1 else cv2.INTER_AREA)
+        xx=left+(cw-nw)//2;yy=top+24;canvas[yy:yy+nh,xx:xx+nw]=crop
+    if not cv2.imwrite(str(path),canvas):raise ValueError("Actual endpoint static review write failed")
+    return {"status":"ACTUAL_NATIVE_ENDPOINTS_VISUAL_REVIEW","file":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"imageHashes":hashes,
+            "viewportCropPx":[x1,y1,x2,y2],"commonDisplayScale":factor,
+            "method":"Original paired native screenshot crops (same viewport and scale), no movie PTS, no generated or inferred state."}
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--reference",required=True);p.add_argument("--candidate",required=True)
@@ -353,6 +390,7 @@ def main():
     if rm.get("fixture")=="beui-gesture-reference-v1" and rm.get("componentId")=="motion-sortable-stack":
         ro=rm.get("actualFinalRowOrder");co=cm.get("actualFinalRowOrder") or cm.get("actualAfterOrder")
         if not ro or ro!=co:report["metadataMismatch"].append("actualFinalNativeRowOrder")
+    report["actualEndpointReviewSheet"]=write_actual_endpoint_sheet(out/"actual-native-endpoints.png",rm,cm,a.reference,a.candidate,config["features"])
     if report["metadataMismatch"] and (rm["widthPx"],rm["heightPx"])==(cm["widthPx"],cm["heightPx"]):
         # Explicitly unmatched profile: record observed semantic endpoint
         # geometry only, never compute temporal pair/score.

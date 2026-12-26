@@ -134,7 +134,7 @@ def main():
                     "nativeClockAlignmentStatus":(evidence.get("nativeClockAlignment") or {}).get("status"),
                     "nativeClockAlignmentUniquePairs":(evidence.get("nativeClockAlignment") or {}).get("uniquePairs"),
                     "globalSettleDifferenceMs":evidence.get("globalSettleDifferenceMs"),"gestureGeometryLogical":evidence.get("gestureGeometryLogical"),
-                    "unmatchedGestureGeometryLogical":evidence.get("unmatchedGestureGeometryLogical"),"gestureTravelLogical":evidence.get("gestureTravelLogical"),
+                    "actualEndpointReviewSheet":evidence.get("actualEndpointReviewSheet"),"unmatchedGestureGeometryLogical":evidence.get("unmatchedGestureGeometryLogical"),"gestureTravelLogical":evidence.get("gestureTravelLogical"),
                     "metadataMismatch":evidence.get("metadataMismatch"),"referenceOnlyRegions":evidence.get("referenceOnlyRegions"),
                     "referenceCadenceWitness":{k:v for k,v in (evidence.get("referenceCadenceWitness") or {}).items() if k!="rows"},
                     "candidateCadenceWitness":{k:v for k,v in (evidence.get("candidateCadenceWitness") or {}).items() if k!="rows"},
