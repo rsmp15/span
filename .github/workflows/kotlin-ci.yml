@@ -361,3 +361,73 @@ jobs:
           name: kotlin-select-showcase-video
           path: select-gallery/
           if-no-files-found: warn
+
+  hero-toast-reference:
+    if: github.ref == 'refs/heads/feat/kotlin-toast-stack-depth'
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: span-compose-debug-apk
+          path: capture-apk
+      - name: Enable KVM and actual media tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          script: |
+            adb install -r capture-apk/catalog-debug.apk
+            adb shell wm size 1080x2400
+            adb shell wm density 420
+            bash motion-parity/reference/android-helper/install.sh
+            SPAN_NATIVE_SDK_DUMP=1 SPAN_APK_SOURCE_RUN=$GITHUB_RUN_ID SPAN_REFERENCE_OUT=toast-evidence python3 packages/kotlin/tools/hero-toast-reference/capture_toast.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: kotlin-toast-depth-reference
+          path: toast-evidence/
+          if-no-files-found: warn
+
+  toast-depth-gallery:
+    if: github.ref == 'refs/heads/feat/kotlin-toast-stack-depth'
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: span-compose-debug-apk
+          path: capture-apk
+      - name: Enable native emulator and media tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: false
+          script: |
+            adb install -r capture-apk/catalog-debug.apk
+            python3 packages/kotlin/tools/toast-depth-gallery/record.py --output toast-gallery
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: kotlin-toast-depth-gallery
+          path: toast-gallery/
+          if-no-files-found: warn
