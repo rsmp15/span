@@ -6,6 +6,9 @@ on:
   pull_request:
     paths: ["packages/swift/**", ".github/workflows/swift-ci.yml"]
   workflow_dispatch:
+concurrency:
+  group: swift-native-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
