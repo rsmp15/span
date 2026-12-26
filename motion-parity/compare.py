@@ -90,6 +90,18 @@ def onset(rows):
             return rows[i]['tMs']
     return None
 
+def settle_proxy(rows, start):
+    if start is None or len(rows)<4:return None
+    final=float(np.median([r['meanDelta'] for r in rows[-3:]]))
+    peak=max(r['meanDelta'] for r in rows)
+    tol=max(.003,peak*.05)
+    # First time after onset whose remaining baseline-change signal stays
+    # within 5% of peak from settled final signal. Scalar proxy only.
+    for i,row in enumerate(rows):
+        if row['tMs'] >= start and all(abs(v['meanDelta']-final)<=tol for v in rows[i:]):
+            return row['tMs']-start
+    return None
+
 def sample_stats(pts):
     gap=np.diff(pts)*1000
     return {'decodedFrames':len(pts),'durationMs':float(pts[-1]*1000),
@@ -108,7 +120,7 @@ def main():
     rm,rt,rf=load_clip(a.reference); rr=process(rt,rf,config['features'],'reference')
     report={'status':'REFERENCE_ONLY','reference':sample_stats(rt),'referenceMetadata':rm,'features':{}}
     for name,rows in rr.items():
-        report['features'][name]={'referenceOnsetMs':onset(rows)}
+        report['features'][name]={'referenceOnsetMs':onset(rows),'referenceSettleProxyMs':settle_proxy(rows,onset(rows))}
         with (out/f'reference-{name}.csv').open('w') as f:
             writer=csv.DictWriter(f,fieldnames=rows[0]); writer.writeheader(); writer.writerows(rows)
     if a.candidate:
@@ -130,6 +142,11 @@ def main():
                 if ro is None or co is None:
                     d['comparison']='NO_MEASURABLE_ONSET';continue
                 d['captureOnsetOffsetMs']=co-ro
+                d['candidateSettleProxyMs']=settle_proxy(crows,co)
+                rs,cs=d['referenceSettleProxyMs'],d['candidateSettleProxyMs']
+                d['settleProxyDifferenceMs']=abs(rs-cs) if rs is not None and cs is not None else None
+                d['settleProxyToleranceMs']=50
+                d['settleProxyWithinTolerance']=d['settleProxyDifferenceMs']<=50 if d['settleProxyDifferenceMs'] is not None else None
                 metrics=[k for k in rrows[0] if k!='tMs']
                 err={k:[] for k in metrics}; table=[]
                 ctimes=np.asarray([r['tMs']-co for r in crows])
@@ -150,6 +167,11 @@ def main():
                         writer=csv.DictWriter(f,fieldnames=table[0]);writer.writeheader();writer.writerows(table)
                 d['pairedReferenceFrames']=len(table)
                 d['errors']={k:{'mae':float(np.mean(v)),'max':float(max(v)),'n':len(v)} for k,v in err.items() if v}
+                # Engineering targets, not pixels or a whole-component score.
+                for k,e in d['errors'].items():
+                    tolerance=10 if k=='rotationDegreesCCW' else .10 if k=='opacityProxy' else .05
+                    e['maeTolerance']=tolerance
+                    e['withinMaeTolerance']=e['mae']<=tolerance
                 d['endpoints']={k:{'referenceStart':rrows[0].get(k),'candidateStart':crows[0].get(k),
                                    'referenceEnd':rrows[-1].get(k),'candidateEnd':crows[-1].get(k)} for k in metrics}
     (out/'report.json').write_text(json.dumps(report,indent=2))
