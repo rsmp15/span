@@ -1,32 +1,30 @@
 {
   "comparisons": [
     {
-      "name": "flutter-beui-actions-native-full",
+      "name": "flutter-beui-controls-native-full",
       "clips": [
-        "motion-button-activate",
-        "motion-bookmark-button-activate",
-        "motion-like-button-activate",
-        "motion-follow-button-activate",
-        "motion-lock-toggle-activate",
-        "motion-mute-toggle-activate",
-        "motion-notification-bell-activate",
-        "motion-notification-bell-clear",
-        "motion-copy-button-activate",
-        "motion-upvote-button-activate"
+        "motion-radio-select",
+        "motion-radio-return",
+        "motion-switch-enable",
+        "motion-switch-disable",
+        "motion-range-slider-increase",
+        "motion-range-slider-decrease",
+        "motion-tabs-select",
+        "motion-tabs-return"
       ],
       "reference": {
-        "artifactId": 17941140056,
-        "runId": 52020943833,
-        "workflowHead": "d7a0c0665f2b90c450f853c1707e35bc66a9cd4f",
+        "artifactId": 17941026074,
+        "runId": 52019334748,
+        "workflowHead": "0518dd13ccf1025534bd7c47e5e2b99f05b2a37c",
         "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
-        "digest": "sha256:63a8737431ec14a3c5c5e00c57f84b3bd3e89371958e324c532309a8ebfc5355"
+        "digest": "sha256:539a9673130a8c9156de61c20ee2086ff6ef70f51401b62304c56eada0a0d37e"
       },
       "candidate": {
-        "artifactId": 17937894946,
-        "runId": 52016783434,
-        "workflowHead": "da16739862d554fb05e1d299a3ea0ce53b8b8fe8",
-        "captureSourceCommit": "da16739862d554fb05e1d299a3ea0ce53b8b8fe8",
-        "digest": "sha256:33e0b6ce2a5ab7e03d43a28cbe1d8627bdc8b286d077dcfde647cfc2d29f93c2"
+        "artifactId": 17940286588,
+        "runId": 52019350612,
+        "workflowHead": "6a21b5cd8b1f4ca085419741cdbd67ff294f18d8",
+        "captureSourceCommit": "6a21b5cd8b1f4ca085419741cdbd67ff294f18d8",
+        "digest": "sha256:2dde54f5d3940c5bca639e71eb3f1cd8d62071efa7e44a297549551dd9c037bb"
       }
     }
   ]

@@ -715,3 +715,12 @@ Flutter 914638f90d77695e3c73a100f43c2275f34fbeb237e8ce581102e4434ecb4cb0.
 Actual before/after PNG review sheets added separately: exact SHA of each
 endpoint PNG verified, same viewport crop and common display scale, no
 movie timestamp or temporal inference from endpoint screenshots.
+
+Actual separate MIT source controls all8 GREEN exact0518dd13ccf1025534bd7c47e5e2b99f05b2a37c
+run52019334748 artifact17941026074 SHA `539a9673130a8c9156de61c20ee2086ff6ef70f51401b62304c56eada0a0d37e`.
+Verified 24/24 actual media hashes, full native state evidence Radio A↔B,
+Switch Off↔On, actual real 400ms slider drag x310↔771, 25↔75,
+Tabs Short↔Longer tab. Actual raw19/24/26/23/20/23/23/21 PTS.
+This is separate pinned MIT worklet source, not the HeroUI JS slider
+reference whose actual state endpoint remains unverified. Candidate exact
+6a21b5cd8 already green; eight same-family comparisons pending.
