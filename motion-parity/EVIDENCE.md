@@ -746,3 +746,13 @@ Cumulative **107 fully-green matched case attempts** (96 measured partial,
 11 no reliable sustained response),6 explicit profile-mismatched endpoint
 cases,28 failed-run diagnostics (13 partial,15 no reliable response).
 Counts repeat exact revisions/cases. **Zero certified frame parity.**
+
+Exact revised Flutter same-stepwise actual profile6d41ddb2523b9fc10f72337281b25f144f2afea9
+run52021342294 GREEN artifact17941171587 SHA `e4fa1b275966c8407feb43caac6e1af60b05dabeec0d146662fc5f5ce2435763`.
+Verified 12/12 actual raw/PNG hashes and all four native state callbacks,
+original raw21/37/29/8 PTS. Actual horizontal host command duration2628/2529ms
+vs RN4063/3072, despite same twelve native motion event commands and scheduled
+waits; physical displacement matches, but actual duration still unmatched.
+Sort real 380px vertical input matches source and actual order first→last;
+nominal930ms original input profile, actual host2371ms not native delivery.
+Card real matched tap. Exact comparison next; no timing parity claim.
