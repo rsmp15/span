@@ -1,6 +1,6 @@
 # Native motion reference coverage (source-specific, not release certification)
 
-Snapshot: 2026-12-26 23:14 UTC. Full evidence ledger: [EVIDENCE.md](EVIDENCE.md).
+Snapshot: 2026-12-26 23:13 UTC. Full evidence ledger: [EVIDENCE.md](EVIDENCE.md).
 Public source revisions: HeroUI Native Apache-2.0 `13a45304e1996711ab0dc15f700d24d2027a5b6a`;
 beUI Native MIT `2398ef944a08417486b57e2882cb7d887a8b1c3e`. The separate
 source inventory exact d38bb4aa/run51999349931 artifact17931766639 indexed
@@ -21,7 +21,7 @@ scored as matched frame timings.
 | HeroUI Button | Android actual full and half individual holds pass; source v2 overall fails on Slider | Flutter/Kotlin Android explicit partial-source diagnostic; SwiftUI iOS first-three-holds partial source. Actual raw no sustained response for latest Android reference; actual PNG normal endpoint geometry separate |
 | HeroUI Switch | Android actual source state changes pass hold; iOS first-three-holds genuine partial | Flutter/Kotlin Android raw latest source not reliable; static actual after PNG switch geometry near/exact; SwiftUI iOS measured partial, no certified |
 | HeroUI Tabs | Android source individual state cases actual full/half; overall Slider failure | Flutter/Kotlin actual full source diagnostic no reliable raw source transition; actual PNG indicator geometry documented |
-| HeroUI Select | Android source native provider repair, actual open/choose states pass; overall Slider failure | Flutter/Kotlin actual full state/geometry diagnostics; Kotlin source-only 12dp popup inset correction staged |
+| HeroUI Select | Android source native provider repair, actual open/choose states pass; overall Slider failure | Flutter/Kotlin actual full state/geometry diagnostics; Kotlin corrected full1080×2400 native endpoint static geometry source anchor gap53px exact; rows/inset within1px; no raw timing score |
 | HeroUI Slider | Actual source native movement observed, required25→75 endpoint fails (60/70 Android,72 iOS) | Flutter/Kotlin/Swift real independent candidate states; **no matched source drag score**. Do not change source or replace gesture |
 | HeroUI Radio | Actual Android source popup fixture green | Flutter, Kotlin actual sparse partial comparisons |
 | HeroUI Popover | Actual Android source open/dismiss green | Flutter, Kotlin actual sparse partial |

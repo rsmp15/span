@@ -780,3 +780,24 @@ actual trigger [20,483,300,531], popup[20,355,300,475], option rows y367..415
 and415..463. 12dp horizontal inset,48dp height, nearest row gap20dp from
 trigger top, actual Closed One→Open→Closed Two. Overall run failure retained,
 not counted as matched. Full same-raster exact SDK capture pending.
+
+## Corrected Kotlin Select exact matched-profile static geometry
+
+Immutable product80897e302a349e3d28e2319f9975aecc1eaa4cff actual native full
+catalog gate passed; separate exact capture3c7ed7ad988481130b33e14c16cfc0171cb29561
+run52022680553 GREEN artifact17940604039 SHA
+`b3cc491f524b1a3ee151c61104f376c853da2ff98a7c45aba0732ba23d68cd2f`.
+Physical1080×2400, density2.625. All3 actual PNG hashes independently
+verified, actual Closed One→open→Closed Two. Exact RN native full Select
+state cases from failed broader v2 source run52017502930 artifact17938907091
+SHA `9d361365f33c5d7e381838b5ac0a736f9774bfb9f7ecb57a0dd01ca0369c33ff`,
+4 actual before/after PNG hashes verified. Actual source RN trigger
+[53,1270,1028,1396], option1[85,1449,997,1575], option2[85,1575,997,1701].
+Kotlin corrected trigger[53,1255,1027,1381], option1[85,1434,995,1561],
+option2[85,1561,995,1687]. Relative below anchor gap53px=20.190dp exact both;
+left inset32px both, right31/32px (0.381dp); row126/126 vs127/126px,
+zero inter-row gap. Absolute y offset−15px (−5.714dp) reflects cumulative
+fixture text/section geometry, not popup anchor/offset. Prior old Kotlin
+missing12dp content vertical inset repaired. Actual static PNG/XML/state
+endpoint comparison only, source broad v2 failure retained, not a raw frame
+score and not included in green matched count. Native gallery separate.
