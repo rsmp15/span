@@ -5,10 +5,14 @@ p = Xcodeproj::Project.open(file)
 app = p.targets.find { |x| x.product_type == 'com.apple.product-type.application' }
 raise 'No main application target' unless app
 target = p.new_target(:ui_test_bundle, 'MotionReferenceUITests', :ios, '16.0')
+target.product_name = 'MotionReferenceUITests'
+target.product_reference.path = 'MotionReferenceUITests.xctest'
 target.add_dependency(app)
 source = p.main_group.new_file('MotionReferenceUITests.swift')
 target.source_build_phase.add_file_reference(source)
 target.build_configurations.each do |config|
+  config.build_settings['PRODUCT_NAME'] = 'MotionReferenceUITests'
+  config.build_settings['PRODUCT_MODULE_NAME'] = 'MotionReferenceUITests'
   config.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'dev.span.motionref.uitests'
   config.build_settings['TEST_TARGET_NAME'] = app.name
   config.build_settings['SWIFT_VERSION'] = '5.0'
