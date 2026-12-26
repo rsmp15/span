@@ -700,3 +700,18 @@ Cumulative **99 green-source/candidate matched case attempts** (88 measured
 partial,11 no reliable response),6 explicit mismatched profiles not scored,
 28 failed-run diagnostic pairs (13 measured partial,15 no reliable response).
 Counts repeat exact revisions/cases. Zero certified frame parity.
+
+Actual independent hash-verified AFTER PNG action color clarification:
+RN Bookmark/Lock interior plain pixels RGB(229,243,254), Flutter
+(229,236,254); glyph dominant actual RGB(2,133,247) exact both.
+Flutter Lock exterior actual RGB(254,247,255), source exterior white255;
+primary/10 overlay composites to exactly observed difference. This is a
+fixture backing-color difference rather than a glyph motion defect; the
+broad blue-area raw mask must not be used to infer exact glyph paint.
+Source native Bookmark after SHA d3061c28bc145f51203da88927865f21ba13a38a1879baea9123755c1561eb5c,
+Flutter 7bb9284b7ab7b66772a82e8e2ac4f7a102791155bea1898f22bff5f1d28614d2,
+source Lock efa9a89e0a72cdee86e785a443ca5eb91062411e6fed283de0e4e5d0f8b95caa,
+Flutter 914638f90d77695e3c73a100f43c2275f34fbeb237e8ce581102e4434ecb4cb0.
+Actual before/after PNG review sheets added separately: exact SHA of each
+endpoint PNG verified, same viewport crop and common display scale, no
+movie timestamp or temporal inference from endpoint screenshots.
