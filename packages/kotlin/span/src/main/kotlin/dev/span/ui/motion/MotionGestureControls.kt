@@ -359,7 +359,7 @@ data class MotionSortItem(val id:String,val label:String)
                             var committed=false
                             try{
                                 move(id,first.position.y-down.position.y);first.consume()
-                                var previous=first
+                                var previous:androidx.compose.ui.input.pointer.PointerInputChange=first
                                 var tracking=true
                                 while(tracking){
                                     val next=awaitPointerEvent().changes.firstOrNull{it.id==down.id}
