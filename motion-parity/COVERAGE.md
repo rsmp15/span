@@ -1,6 +1,6 @@
 # Native motion reference coverage (source-specific, not release certification)
 
-Snapshot: 2026-12-26 22:59 UTC. Full evidence ledger: [EVIDENCE.md](EVIDENCE.md).
+Snapshot: 2026-12-26 23:05 UTC. Full evidence ledger: [EVIDENCE.md](EVIDENCE.md).
 Public source revisions: HeroUI Native Apache-2.0 `13a45304e1996711ab0dc15f700d24d2027a5b6a`;
 beUI Native MIT `2398ef944a08417486b57e2882cb7d887a8b1c3e`. The separate
 source inventory exact d38bb4aa/run51999349931 artifact17931766639 indexed
@@ -27,15 +27,15 @@ scored as matched frame timings.
 | HeroUI Popover | Actual Android source open/dismiss green | Flutter, Kotlin actual sparse partial |
 | HeroUI Menu | Actual Android source open/select green | Flutter, Kotlin actual sparse partial; source selection often no reliable visual trajectory |
 | HeroUI Dialog | Actual Android source open/short return/long dismiss green | Kotlin and Flutter native actual centered placement repairs verified; backdrop relative20%; sparse samples only |
-| HeroUI Toast | Actual source all8 state green on unchanged APK recapture, long distinct stepwise actual2183ms input; actual default4s timer visible/callbacks | Kotlin actual all8 independent states; first4 actual partial source comparison, source-backed stack/action/shadow corrections staged. Seven original-profile and1 explicit duration-mismatch comparison pending |
+| HeroUI Toast | Actual source all8 state green on unchanged APK recapture, long distinct stepwise actual2183ms input; actual default4s timer visible/callbacks | Kotlin actual all8 independent states; first4 actual partial source comparison, source-backed stack/action/shadow corrections staged. Seven original-profile (6 partial,1 no sustained) and1 explicit duration-mismatch comparison complete |
 | beUI Checkbox | Actual Android MIT source 8-state fixture green | Flutter/Kotlin actual sparse original/revised; geometry fixes verified. Deselect often no sustained raw response |
 | beUI BouncyAccordion | Actual Android MIT source green | Flutter/Kotlin actual source-backed geometry; sparse raw, no exact curve |
 | beUI AddToCart | Actual Android MIT source green | Flutter/Kotlin actual sparse original/revised; visual geometry improved |
-| beUI SwipeDeck | Actual unchanged source APK stepwise visible swipe→Liked Maya green | Kotlin actual same source geometry and endpoint; original horizontal input profile mismatched, no frame score. Flutter independent candidate native state recorded |
+| beUI SwipeDeck | Actual unchanged source APK stepwise visible swipe→Liked Maya green | Kotlin actual same source geometry and endpoint; original horizontal input profile mismatched, no frame score. Flutter actual state and same geometry; original input duration unmatched, new stepwise candidate pending |
 | beUI SwipeableList | Actual unchanged source APK stepwise full swipe→Delete row green | Kotlin actual same source row geometry/state; original horizontal input profile mismatched, no frame score. Flutter independent candidate state recorded |
-| beUI SortableList | Actual source leading grip first→last green | Kotlin original/revised same-profile partial; revised actual endpoint label position within~1.14dp. Flutter candidate recorded, complete metadata recapture pending |
-| beUI Card | Actual source native selected green | Kotlin original/revised same-profile partial; revised actual static blue ring width exact, height within0.38dp. Flutter candidate recorded, metadata recapture pending |
-| beUI Button, Bookmark, Like, Follow, Lock, Mute, NotificationBell, Copy, Upvote | Actual pinned native source unchanged APK recapture all10 full state green, raw full8Mbps. Real clipboard callback verified | Flutter matched full native 10 state/30 hashes; actual frame comparisons queued |
+| beUI SortableList | Actual source leading grip first→last green | Kotlin original/revised same-profile partial; revised actual endpoint label position within~1.14dp. Flutter actual travel mismatch30.48dp, no timing score; new stepwise candidate pending |
+| beUI Card | Actual source native selected green | Kotlin original/revised same-profile partial; revised actual static blue ring width exact, height within0.38dp. Flutter actual matched tap but no reliable sustained raw response |
+| beUI Button, Bookmark, Like, Follow, Lock, Mute, NotificationBell, Copy, Upvote | Actual pinned native source unchanged APK recapture all10 full state green, raw full8Mbps. Real clipboard callback verified | Flutter matched full native 10 state/30 hashes; all10 measured partial,19 genuine paired-frame contact sheets; no certified |
 | beUI Radio, Switch, RangeSlider, Tabs | Actual separate exact pinned native source 8 cases build pending | Flutter distinct actual native 8 state/24 hashes green, source actual native build pending; not HeroUI same-name variants |
 
 ## Capture quality and genuine UI checks
@@ -57,8 +57,8 @@ scored as matched frame timings.
   to their own exact commits/CI evidence. No protected Pro source/media.
 
 Latest cumulative comparison ledger before pending subsequent results:
-88 fully-green scored-attempted native case pairs (78 measured partial,
-10 no reliable sustained response); 3 explicit mismatched-profile endpoints
+99 fully-green scored-attempted native case pairs (88 measured partial,
+11 no reliable sustained response); 6 explicit mismatched-profile endpoints
 not temporally scored; 28 failed-source/failed-candidate diagnostic cases
 (13 measured partial,15 no reliable response). Counts repeat revisions and
 cases. **0 certified frame parity.**

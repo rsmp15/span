@@ -669,3 +669,34 @@ all8 real state/24 media hashes, actual full1080×2400/8Mbps and genuine
 nominal400ms slider25→75→25, eight native PTS13/20/16/20/20/21/18/19.
 Actual source separate MIT native run0518dd pending, not HeroUI control
 source substitute.
+
+## Actual Flutter action and old gesture comparisons
+
+Exact 8d368085a34d030e84ef4e652e238a410ffd12da run52021459147,
+artifact17940018111 SHA `4950730ada146f7ff98fb7d972b7121639541aa13551903323a06153cd0c1b74`.
+Original Flutter b23ed6 has independently verified states. Deck/List duration
+mismatch; Sort actual displacement144.76 vs175.24dp mismatch; all three
+UNMATCHED_NOT_SCORED. Deck and List semantic width/height exact300.19×400
+and371.43×72dp. Matched Card no reliable sustained response (17 vs7 actual
+PTS, gap1158/1128ms). Actual raw endpoint color extent373.33×102.88 vs
+371.43×101.31dp, not full pixel equality. New exact stepwise capture pending.
+
+Actual source/candidate full10-state action comparison exact
+`e6598c334673e8ea1d86745d5dd0466d221a11ee` run52021690409,
+artifact17941011723 SHA `7bd558e5925d1b016c272743edbaea412a959f8408b79d36fc602cc3290d18e9`.
+All10 measured partial,19 actual paired-frame contact sheets, zero certified.
+Raw actual source/Flutter counts23/20,22/12,17/10,32/22,24/14,18/10,
+22/16,20/10,18/19,20/13. Actual source accessibility heights36/40/44dp
+vs Flutter48dp, preserve touch usability; separately painted Button height
+39.47 vs39.95dp; Like rose icon16.06×14.86 vs16.45×14.40dp; Bell red badge
+16.09×16.09 vs16.09×15.92dp (170.3 vs150.5dp²). Bookmark/Lock broad blue
+marker areas differ73/79 vs585/623dp²; source color mask spans control,
+not exact glyph. Copy last raw green marker19 vs0dp² may be different timer
+phase; do not infer motion defect or retune from sparse raw. Source genuine
+clipboard callback confirmed independently. Unique actual pairs2–8 per
+feature, no matching native input clock and gaps too large for exact timing.
+
+Cumulative **99 green-source/candidate matched case attempts** (88 measured
+partial,11 no reliable response),6 explicit mismatched profiles not scored,
+28 failed-run diagnostic pairs (13 measured partial,15 no reliable response).
+Counts repeat exact revisions/cases. Zero certified frame parity.
