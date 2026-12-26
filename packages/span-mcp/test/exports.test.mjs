@@ -24,7 +24,7 @@ test('all available Markdown examples preserve exact snippets, source URLs and n
       assert((await get('docs/'+f+'/getting-started.md')).includes('source package'));
       assert((await get('docs/'+f+'/implementation.md')).includes('implementation'));
     }
-    for(const p of ['llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md'])assert((await get(p)).length>100);
+    for(const p of ['llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','docs/performance.md','docs/native-format-benchmark.json'])assert((await get(p)).length>100);
     const m=JSON.parse(await get('docs/manifest.json'));
     assert.deepEqual(m.counts,snapshot.counts);
     assert.equal(m.counts.core,44);

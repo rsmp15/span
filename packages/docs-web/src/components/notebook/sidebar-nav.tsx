@@ -23,6 +23,7 @@ export function SidebarNav({component,guide}: {component:string|null;guide?:stri
     <SidebarItem href="./" data-active={!component&&!guide}>Overview</SidebarItem>
     {["flutter","swiftui","kotlin"].map((id,i)=><SidebarItem key={id} href={"?guide="+id} data-active={guide===id}>{["Flutter","SwiftUI","Kotlin Compose"][i]}</SidebarItem>)}
     <SidebarItem href="?guide=implementation" data-active={guide==="implementation"}>Implementation</SidebarItem>
+    <SidebarItem href="?guide=performance" data-active={guide==="performance"}>Media performance</SidebarItem>
     <SidebarItem href="?guide=mcp" data-active={guide==="mcp"}>AI tools & MCP</SidebarItem>
     <SidebarItem href="?guide=licenses" data-active={guide==="licenses"}>Licenses</SidebarItem>
     <SidebarItem href="./#components">All Components</SidebarItem>
