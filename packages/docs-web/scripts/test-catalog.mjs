@@ -4,6 +4,7 @@ import {readFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const data=JSON.parse(await readFile(new URL('../src/snippets.json',import.meta.url),'utf8'));
 const nativeManifest=JSON.parse(await readFile(new URL('../public/native-videos/manifest.json',import.meta.url),'utf8'));
+const stillManifest=JSON.parse(await readFile(new URL('../src/native-stills.json',import.meta.url),'utf8'));
 const catalogMetadata=JSON.parse(await readFile(new URL('../../../catalog/components.json',import.meta.url),'utf8')).components;
 const baseline=catalogMetadata.filter(c=>['core','motion'].includes(c.family));
 const motionIds=baseline.filter(c=>c.family==='motion').map(c=>c.id);
@@ -358,6 +359,15 @@ try{
        await expect(page.getByRole('link',{name:'Verification run ↗'})).toHaveAttribute('href',snippet.verification.run);
        const md=await page.request.get('http://127.0.0.1:8766/docs/'+framework+'/'+c.id+'.md');
        assert.equal(md.status(),200);assert.match(await md.text(),/Verification scope/);
+       const still=stillManifest.stills.find(s=>s.componentId===c.id&&s.framework===framework),video=nativeManifest.videos.find(s=>s.componentId===c.id&&s.framework===framework);
+       if(still&&!video){
+        await expect(page.getByRole('tab',{name:'Native preview',exact:true})).toBeVisible();
+        const img=page.locator('[data-native-still] img');
+        await expect(img).toHaveAttribute('src','./native-stills/'+still.file);
+        await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth===still.width)).toBe(true);
+        await expect(page.locator('[data-native-still]')).toContainText('Native screenshot (still image)');
+        await expect(page.locator('#native-preview-panel video')).toHaveCount(0);
+       }
      }else{
        await expect(page.locator('#native-usage-panel')).toContainText('No verified source-backed example');
        await expect(page.getByRole('button',{name:'Copy code',exact:true})).toHaveCount(0);
@@ -420,16 +430,34 @@ try{
   const stage=gp.locator('.native-landscape-stage'),video=gp.locator('#native-preview-panel video');
   await video.scrollIntoViewIfNeeded();await expect(stage).toHaveAttribute('data-native-presentation','true');
   await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(1);
-  // Pause via the visible player control. Wait for native playback state, then seek to the recorded response. Avoid a racing browser autoplay request undoing a test-only media.pause().
-  if(await gp.getByRole("button",{name:"Play recording",exact:true}).isVisible())await gp.getByRole("button",{name:"Play recording",exact:true}).click();
+  // Exercise genuine sequential playback at the observed native response timestamp.
+  // Static test HTTP servers may not support media Range requests; direct paused seeks
+  // can snap to zero even though ordinary decoded playback is correct. Sample the actual
+  // media clock, pointer and focus together without an invented clock or synthetic frames.
   await expect(gp.getByRole("button",{name:"Pause recording",exact:true})).toBeVisible();
-  await gp.getByRole("button",{name:"Pause recording",exact:true}).click();
-  await expect.poll(()=>video.evaluate(v=>v.paused)).toBe(true);
-  await video.evaluate((v,t)=>{v.currentTime=t},event.responseMs/1000);
-  await expect.poll(()=>video.evaluate((v,t)=>v.paused&&!v.seeking&&Math.abs(v.currentTime-t)<0.08,event.responseMs/1000)).toBe(true);
+  const observed=await stage.evaluate((el,event)=>new Promise((resolve,reject)=>{
+    const media=el.querySelector("video"),pointer=el.querySelector(".native-presentation-pointer");
+    const started=performance.now();let last;
+    const sample=()=>{
+      const style=getComputedStyle(el),time=media.currentTime*1000;
+      const scale=Number(style.getPropertyValue("--native-presentation-scale"));
+      const opacity=Number(getComputedStyle(pointer).opacity);
+      const x=parseFloat(style.getPropertyValue("--native-presentation-x"))/100;
+      const y=parseFloat(style.getPropertyValue("--native-presentation-y"))/100;
+      last={time,scale,opacity,x,y,paused:media.paused,seeking:media.seeking,duration:media.duration,readyState:media.readyState,source:media.currentSrc};
+      if(time>=event.responseMs-100&&time<=event.responseMs+220&&scale>1.3&&opacity>.1&&Math.abs(x-event.x)<.11&&Math.abs(y-event.y)<.11&&!media.paused){
+        // Hold actual decoded frame straight from the player's media clock for the screenshot.
+        media.pause();resolve(last);return;
+      }
+      if(performance.now()-started>15000){reject(Error("Guided motion did not follow real playback: "+JSON.stringify(last)));return;}
+      requestAnimationFrame(sample);
+    };
+    sample();
+  }),event);
+  assert.ok(observed.scale>1.3&&observed.opacity>.1&&Math.abs(observed.time-event.responseMs)<=220);
   await expect(stage).toHaveAttribute("data-native-presentation","true");
-  await expect.poll(async()=>stage.evaluate(el=>Number(getComputedStyle(el).getPropertyValue("--native-presentation-scale"))),{message:"Guided focus must follow decoded media clock: "+event.framework+" "+event.componentId}).toBeGreaterThan(1.3);
   await expect(gp.locator('.native-presentation-pointer')).toBeVisible();
+  console.log("Actual guided response frame",event.framework,event.componentId,observed.time,observed.scale,observed.x,observed.y);
   if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:'test-output/guided-'+event.framework+'-'+event.componentId+'.png'});
   await gp.getByRole('button',{name:'Hide guided motion'}).click();await expect(stage).toHaveAttribute('data-native-presentation','false');
   await expect(gp.locator('.native-presentation-pointer')).toBeHidden();

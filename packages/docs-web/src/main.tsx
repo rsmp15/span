@@ -5,6 +5,7 @@ import {Toast} from "@heroui/react";
 import {WebDemo,getDemoSource} from "./demos";
 import {ComponentPreviewContainer} from "./components/component-preview-container";
 import {NativeVideoPreview,useNativeRecording} from "./components/native-video-preview";
+import {NativeStillPreview,nativeStillFor} from "./components/native-still-preview";
 import type {NativeFramework} from "./native-video-manifest";
 import {catalog} from "./catalog";
 import snippets from "./snippets.json";
@@ -37,7 +38,7 @@ const motionLanguages:Record<Framework,{setup:string;status:string;url:string;ru
 function Brand(){return <a className="span-brand" href="./"><svg className="span-brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M4 16 14 4h14l-6 7H17l-5 6H4Z"/><path d="M28 16 18 28H4l6-7h5l5-6h8Z"/></svg><span className="span-wordmark">span<span>.</span></span></a>}
 function SidebarHeader(){return <><Brand/><div className="docs-pill flex items-center gap-2 h-9 px-3 text-[13px]"><span>Native components</span><span className="ms-auto text-xs">{items.length}</span></div><div className="flex items-center flex-wrap gap-1 text-xs text-(--docs-fg-muted)"><span>Flutter</span><span>·</span><span>SwiftUI</span><span>·</span><span>Kotlin</span></div></>}
 function Setup(){return <section className="mt-12" id="setup"><h2 className="scroll-m-28 text-xl font-semibold mb-4">Quick Start</h2><div className="grid gap-3">{languages.map(lang=><article className="rounded-xl bg-(--docs-card) p-4" key={lang.id}><h3 className="font-semibold">{lang.name}</h3><p className="span-setup mt-2">{lang.setup}</p><a className="span-source text-sm mt-2 inline-block" href={lang.url}>Package source ↗</a></article>)}</div></section>}
-function Attribution(){return <p className="text-[13px] leading-6 text-(--docs-fg-muted) mt-10" id="attribution">Span is an independent adaptation of HeroUI Native (Apache-2.0) and public beUI Native motion families (MIT). The docs layout uses adapted open-source HeroUI docs code; selected motion web demos reuse MIT beUI React source. <a className="span-source" href="?guide=licenses">NOTICE</a> · <a className="span-source" href="./LICENSE">License</a>.</p>}
+function Attribution(){return <p className="text-[13px] leading-6 text-(--docs-fg-muted) mt-10" id="attribution">Span is an independent adaptation of HeroUI Native (Apache-2.0) and public beUI Native motion families (MIT). The docs layout uses adapted open-source HeroUI docs code; selected motion web demos reuse MIT beUI React source. Additional Glass and Advanced components are original Span native examples, not proprietary Pro components. <a className="span-source" href="?guide=licenses">NOTICE</a> · <a className="span-source" href="./LICENSE">License</a>.</p>}
 function Overview(){return <><LandingIntro/><DocsTitle id="components">All Components</DocsTitle><DocsDescription>Explore all {items.length} Span families: 44 core, 62 motion{items.length>106?", and "+(items.length-106)+" new native families":""}. Browse available Flutter, SwiftUI and Kotlin Compose source examples.</DocsDescription><DocsBody className="mt-2"><PageActions title="All Components" framework="native" markdown="./llms-components.txt"/><ComponentsIndex/><Setup/><Attribution/></DocsBody></>}
 function PreviewTabs({label,prefix,panel,options,value,onChange}:{label:string;prefix:string;panel:string;options:{id:string;label:string}[];value:string;onChange:(value:string)=>void}){
   function move(event:React.KeyboardEvent<HTMLButtonElement>,index:number){
@@ -69,6 +70,7 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
   const [feedback,setFeedback]=useState("");
   const [previewMode,setPreviewMode]=useState<"native"|"web">("native");
   const recording=useNativeRecording(component,videoFramework[language],componentIds);
+  const still=nativeStillFor(component,videoFramework[language]);
   const item=items.find(i=>i.name===component)!;
   const snippet=data[component][language];
   const hasWebReference=!item.nativeOnly;
@@ -79,14 +81,14 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
   const webReference=hasWebReference ? <>
     <ComponentPreviewContainer name={component}><WebDemo id={component}/></ComponentPreviewContainer>
     <p className="span-setup mt-3">{isMotion ? (demoSource?"Actual MIT beUI React web source adapted for Span.":"Independent React web visual reference based on public beUI Native behavior (MIT).") : (demoSource?"Actual open-source HeroUI React demo adapted for Span.":"Independent React web visual reference for this native-only component.")} This interactive web example is not native device footage. {demoSource?<a href={demoSource} className="span-source">Web demo source ↗</a>:null}</p>
-  </> : <div className="native-video-notice" role="status">No interactive React reference for this native-only family. Use the verified native source and recordings where available.</div>;
+  </> : still ? <NativeStillPreview still={still}/> : <div className="native-video-notice" role="status">No interactive React reference for this native-only family. Use the verified native source and recordings where available.</div>;
   return <><DocsTitle>{item.title}</DocsTitle><DocsDescription>Native screen recordings and source-backed examples where verified{hasWebReference?", plus a separate interactive React reference":""}.</DocsDescription>
     {snippet&&<PageActions key={language} title={item.title} framework={languages.find(l=>l.id===language)!.name} markdown={"./docs/"+videoFramework[language]+"/"+component+".md"}/>} 
     <DocsBody className="mt-4">
       <section id="preview"><h2 className="scroll-m-28 text-xl font-semibold mb-3">Preview</h2>
         <div className="native-preview-toolbar">
           <PreviewTabs label="Framework" prefix="native-framework-" panel="native-usage-panel" options={languages.map(lang=>({id:lang.id,label:lang.name}))} value={language} onChange={selectFramework}/>
-          <PreviewTabs label="Preview type" prefix="preview-" panel="native-preview-panel" options={hasWebReference?[{id:"native",label:"Native video"},{id:"web",label:"Interactive web preview"}]:[{id:"native",label:"Native video"}]} value={previewMode} onChange={value=>setPreviewMode(value as "native"|"web")}/>
+          <PreviewTabs label="Preview type" prefix="preview-" panel="native-preview-panel" options={hasWebReference?[{id:"native",label:"Native video"},{id:"web",label:"Interactive web preview"}]:[{id:"native",label:"Native preview"}]} value={previewMode} onChange={value=>setPreviewMode(value as "native"|"web")}/>
         </div>
         {item.nativeOnly&&<p className="span-setup mt-2">Verified source: {languages.filter(lang=>data[component][lang.id]).map(lang=>lang.name).join(" · ")}</p>}
         <div role="tabpanel" aria-labelledby={"preview-"+previewMode} id="native-preview-panel">

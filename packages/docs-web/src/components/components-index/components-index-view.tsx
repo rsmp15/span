@@ -14,13 +14,14 @@ import {SearchField, Tabs} from "@heroui/react";
 import {cn} from "../../utils/cn";
 
 import {ComponentTile} from "./component-tile";
+import {nativeStillFor,nativeStills} from "../native-still-preview";
 import {parseNativeManifest,nativeFrameworkLabels,type NativeFramework,type NativeVideoEntry} from "../../native-video-manifest";
 
 type License = "all" | "interactive" | "display";
 
 const LICENSES: License[] = ["all", "interactive", "display"];
 const FILTER_LABELS = {all:"All", interactive:"Interactive", display:"Display & Layout"};
-const INTERACTIVE = new Set(["buttons","forms","navigation","overlays","collections","controls","motion-actions","motion-fields","motion-layouts","motion-agents-and-feedback"]);
+const INTERACTIVE = new Set(["buttons","forms","navigation","overlays","collections","controls","motion-actions","motion-fields","motion-layouts","motion-agents-and-feedback","glass","advanced"]);
 
 function matchesQuery(item: CatalogItem, query: string) {
   if (!query) return true;
@@ -43,7 +44,7 @@ function CategorySection({category, isFirst, recordings, framework}: {category: 
       </h2>
       <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {category.items.map((item) => (
-          <ComponentTile key={item.name} item={item} entry={recordings.get(item.name)} framework={framework} />
+          <ComponentTile key={item.name} item={item} entry={recordings.get(item.name)} framework={framework} still={nativeStillFor(item.name,framework)} />
         ))}
       </div>
     </section>
@@ -120,7 +121,7 @@ export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
         </SearchField>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 mt-4 text-sm"><label htmlFor="native-thumbnail-framework">Native thumbnails</label><select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>{Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><span className="span-setup">{[...recordings.values()].filter(entry=>entry.thumbnail).length} native thumbnails · hover or focus to animate. Unavailable thumbnails show React reference images where verified, or source availability for native-only families.</span></div>
+      <div className="flex flex-wrap items-center gap-2 mt-4 text-sm"><label htmlFor="native-thumbnail-framework">Native thumbnails</label><select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>{Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><span className="span-setup">{[...recordings.values()].filter(entry=>entry.thumbnail).length} native video thumbnails · {nativeStills.filter(s=>s.framework===framework).length} genuine still screenshots · hover or focus to animate recordings. Unavailable thumbnails show React reference images where verified, or source availability for native-only families.</span></div>
       {visibleCategories.map((category, index) => (
         <CategorySection key={category.id} category={category} isFirst={index === 0} recordings={recordings} framework={framework} />
       ))}
