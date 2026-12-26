@@ -1,0 +1,2432 @@
+{
+  "method": "Actual independently hash-verified PNG actual state endpoints; no PTS or temporal claims. Native XML/fixture bounds and projected largest connected color component. SwitchThumb central strip is a probe only, not knob diameter.",
+  "sources": [
+    {
+      "artifactId": 17938907091,
+      "archiveSha256": "9d361365f33c5d7e381838b5ac0a736f9774bfb9f7ecb57a0dd01ca0369c33ff",
+      "cases": {
+        "button-press": {
+          "sourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+          "actualBeforeState": "Button state: Count 0",
+          "actualAfterState": "Button state: Count 1",
+          "actualGestureBoundsDp": [
+            20.19,
+            122.667,
+            391.619,
+            170.667
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              106.286,
+              308.19,
+              134.476,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              105.905,
+              308.19,
+              133.714,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "31e3c744d4e98bb0914104033c019a3aefd61ac8694d06f3d3e0c1df47fb6ac6",
+              "actualGeometry": {
+                "button": {
+                  "centerXDp": 205.932,
+                  "centerYDp": 146.669,
+                  "widthDp": 371.429,
+                  "heightDp": 48,
+                  "projectedAreaDp2": 17049.485
+                }
+              }
+            },
+            "after": {
+              "sha256": "163fd060965704f52afc86b73e5f71cc56c7a02df3e937c93884641a56a7cf7e",
+              "actualGeometry": {
+                "button": {
+                  "centerXDp": 205.932,
+                  "centerYDp": 146.669,
+                  "widthDp": 371.429,
+                  "heightDp": 48,
+                  "projectedAreaDp2": 17049.485
+                }
+              }
+            }
+          }
+        },
+        "switch-select": {
+          "sourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+          "actualBeforeState": "Switch state: Off",
+          "actualAfterState": "Switch state: On",
+          "actualGestureBoundsDp": [
+            20.19,
+            227.429,
+            68.19,
+            251.429
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              106.286,
+              308.19,
+              134.476,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              106.286,
+              308.19,
+              134.476,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "7f8ea7f4a9e3849c233045f9fac931cd7aa2fa0e95dc4cc8fe0a402722ede389",
+              "actualGeometry": {
+                "switchTrack": null,
+                "switchThumbCentralProbe": {
+                  "centerXDp": 36.812,
+                  "centerYDp": 239.419,
+                  "widthDp": 25.524,
+                  "heightDp": 11.81,
+                  "projectedAreaDp2": 292.99
+                }
+              }
+            },
+            "after": {
+              "sha256": "88448451a81ae2ffb322c36e6bb6e146d699fbf61b2637870531a1c95d171842",
+              "actualGeometry": {
+                "switchTrack": {
+                  "centerXDp": 38.047,
+                  "centerYDp": 239.578,
+                  "widthDp": 48,
+                  "heightDp": 24,
+                  "projectedAreaDp2": 558.434
+                },
+                "switchThumbCentralProbe": {
+                  "centerXDp": 51.453,
+                  "centerYDp": 239.415,
+                  "widthDp": 25.905,
+                  "heightDp": 11.81,
+                  "projectedAreaDp2": 250.787
+                }
+              }
+            }
+          }
+        },
+        "switch-deselect": {
+          "sourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+          "actualBeforeState": "Switch state: On",
+          "actualAfterState": "Switch state: Off",
+          "actualGestureBoundsDp": [
+            20.19,
+            227.429,
+            68.19,
+            251.429
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              106.286,
+              308.19,
+              134.476,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              105.905,
+              308.19,
+              133.714,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "7975271363352eddcfb0a2a3b302ae5cbb3eb0edfa6dab67c3759bdf2ea114c4",
+              "actualGeometry": {
+                "switchTrack": {
+                  "centerXDp": 38.047,
+                  "centerYDp": 239.578,
+                  "widthDp": 48,
+                  "heightDp": 24,
+                  "projectedAreaDp2": 558.434
+                },
+                "switchThumbCentralProbe": {
+                  "centerXDp": 51.453,
+                  "centerYDp": 239.415,
+                  "widthDp": 25.905,
+                  "heightDp": 11.81,
+                  "projectedAreaDp2": 250.787
+                }
+              }
+            },
+            "after": {
+              "sha256": "806c86b4d349f0a513e6dd843a7000b35b9a834355d81a1f068a37c9a1213d45",
+              "actualGeometry": {
+                "switchTrack": null,
+                "switchThumbCentralProbe": {
+                  "centerXDp": 36.812,
+                  "centerYDp": 239.419,
+                  "widthDp": 25.524,
+                  "heightDp": 11.81,
+                  "projectedAreaDp2": 292.99
+                }
+              }
+            }
+          }
+        },
+        "tabs-long": {
+          "sourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+          "actualBeforeState": "Tabs state: Short",
+          "actualAfterState": "Tabs state: Longer label",
+          "actualGestureBoundsDp": [
+            89.905,
+            388.19,
+            201.524,
+            424
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              105.905,
+              308.19,
+              133.714,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              105.905,
+              308.19,
+              133.714,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "806c86b4d349f0a513e6dd843a7000b35b9a834355d81a1f068a37c9a1213d45",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 54.761,
+                  "centerYDp": 406.058,
+                  "widthDp": 62.857,
+                  "heightDp": 32,
+                  "projectedAreaDp2": 1621.281
+                }
+              }
+            },
+            "after": {
+              "sha256": "004625cec4615203855bd8cbdece89b1aaddccab0d170b62ae12dd03c62febdf",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 145.54,
+                  "centerYDp": 405.945,
+                  "widthDp": 111.619,
+                  "heightDp": 32,
+                  "projectedAreaDp2": 2915.08
+                }
+              }
+            }
+          }
+        },
+        "tabs-short": {
+          "sourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+          "actualBeforeState": "Tabs state: Longer label",
+          "actualAfterState": "Tabs state: Short",
+          "actualGestureBoundsDp": [
+            23.238,
+            388.19,
+            86.095,
+            424
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              105.905,
+              308.19,
+              133.714,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              105.905,
+              308.19,
+              133.714,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "004625cec4615203855bd8cbdece89b1aaddccab0d170b62ae12dd03c62febdf",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 145.54,
+                  "centerYDp": 405.945,
+                  "widthDp": 111.619,
+                  "heightDp": 32,
+                  "projectedAreaDp2": 2915.08
+                }
+              }
+            },
+            "after": {
+              "sha256": "5e7f92c72a87c3d21493e1794c58b8a7d54de7befc82db11ca757b52e31c0f9d",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 54.761,
+                  "centerYDp": 406.058,
+                  "widthDp": 62.857,
+                  "heightDp": 32,
+                  "projectedAreaDp2": 1621.281
+                }
+              }
+            }
+          }
+        },
+        "select-open": {
+          "sourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+          "actualBeforeState": "Select state: Closed One",
+          "actualAfterState": "motion option two",
+          "actualGestureBoundsDp": [
+            20.19,
+            483.81,
+            391.619,
+            531.81
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              105.905,
+              308.19,
+              133.714,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              105.905,
+              308.19,
+              133.714,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ],
+            "motion option one": [
+              32.381,
+              552,
+              379.81,
+              600
+            ],
+            "motion option two": [
+              32.381,
+              600,
+              379.81,
+              648
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "5e7f92c72a87c3d21493e1794c58b8a7d54de7befc82db11ca757b52e31c0f9d",
+              "actualGeometry": {}
+            },
+            "after": {
+              "sha256": "1ae87e5fbccbabb5cb0b95939060dc375da9bf78e780ea2e41e0b99cff8c46e1",
+              "actualGeometry": {}
+            }
+          }
+        },
+        "select-choose": {
+          "sourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
+          "actualBeforeState": "motion option two",
+          "actualAfterState": "Select state: Closed Two",
+          "actualGestureBoundsDp": [
+            32.381,
+            600,
+            379.81,
+            648
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              106.286,
+              308.19,
+              134.476,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ],
+            "motion option one": [
+              32.381,
+              552,
+              379.81,
+              600
+            ],
+            "motion option two": [
+              32.381,
+              600,
+              379.81,
+              648
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              122.667,
+              391.619,
+              170.667
+            ],
+            "motion switch": [
+              20.19,
+              227.429,
+              68.19,
+              251.429
+            ],
+            "motion slider track": [
+              20.19,
+              308.19,
+              391.619,
+              328.381
+            ],
+            "motion slider thumb": [
+              105.905,
+              308.19,
+              133.714,
+              328.381
+            ],
+            "motion tab short": [
+              23.238,
+              388.19,
+              86.095,
+              424
+            ],
+            "motion tab long": [
+              89.905,
+              388.19,
+              201.524,
+              424
+            ],
+            "motion select": [
+              20.19,
+              483.81,
+              391.619,
+              531.81
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "09db1113ab46e12a58878543d34d039fd000483612a543287156f9d73cf4aff5",
+              "actualGeometry": {}
+            },
+            "after": {
+              "sha256": "93116e026bdfd3970837848786c2b5586f411f7898e1c4f075beee683032df75",
+              "actualGeometry": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "artifactId": 17934080745,
+      "archiveSha256": "c3c7d4aa5008608e78899494b222189e5870b074461b6eca3094431dd3ae8b6c",
+      "cases": {
+        "button-press": {
+          "sourceCommit": "05d6322bf5ef0d35bad50cb88ca010da3d60555e",
+          "actualBeforeState": "Button state: Count 0",
+          "actualAfterState": "Button state: Count 1",
+          "actualGestureBoundsDp": [
+            20.19,
+            124.19,
+            391.619,
+            172.19
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "92ebadb79277a35f104f9470178dd197c14579178defea903131b936da1fee38",
+              "actualGeometry": {
+                "button": {
+                  "centerXDp": 205.738,
+                  "centerYDp": 148.172,
+                  "widthDp": 371.429,
+                  "heightDp": 48,
+                  "projectedAreaDp2": 17027.393
+                }
+              }
+            },
+            "after": {
+              "sha256": "fc0637833385f6eafdb41a04f2dc391450aaf761e6cb61988017455e8bdb49c2",
+              "actualGeometry": {
+                "button": {
+                  "centerXDp": 205.738,
+                  "centerYDp": 148.172,
+                  "widthDp": 371.429,
+                  "heightDp": 48,
+                  "projectedAreaDp2": 17027.393
+                }
+              }
+            }
+          }
+        },
+        "switch-select": {
+          "sourceCommit": "05d6322bf5ef0d35bad50cb88ca010da3d60555e",
+          "actualBeforeState": "Switch state: Off",
+          "actualAfterState": "Switch state: On",
+          "actualGestureBoundsDp": [
+            20.19,
+            230.095,
+            68.19,
+            254.095
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "fc0637833385f6eafdb41a04f2dc391450aaf761e6cb61988017455e8bdb49c2",
+              "actualGeometry": {
+                "switchTrack": null,
+                "switchThumbCentralProbe": {
+                  "centerXDp": 36.873,
+                  "centerYDp": 242.09,
+                  "widthDp": 25.524,
+                  "heightDp": 11.81,
+                  "projectedAreaDp2": 294.893
+                }
+              }
+            },
+            "after": {
+              "sha256": "4da804a352b9b7892a6c3b44cee31a5505561157d0278c9dbb1f749fab98e0fe",
+              "actualGeometry": {
+                "switchTrack": {
+                  "centerXDp": 37.111,
+                  "centerYDp": 242.073,
+                  "widthDp": 47.619,
+                  "heightDp": 24,
+                  "projectedAreaDp2": 548.074
+                },
+                "switchThumbCentralProbe": {
+                  "centerXDp": 51.318,
+                  "centerYDp": 242.09,
+                  "widthDp": 25.905,
+                  "heightDp": 11.81,
+                  "projectedAreaDp2": 253.748
+                }
+              }
+            }
+          }
+        },
+        "switch-deselect": {
+          "sourceCommit": "05d6322bf5ef0d35bad50cb88ca010da3d60555e",
+          "actualBeforeState": "Switch state: On",
+          "actualAfterState": "Switch state: Off",
+          "actualGestureBoundsDp": [
+            20.19,
+            230.095,
+            68.19,
+            254.095
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "4da804a352b9b7892a6c3b44cee31a5505561157d0278c9dbb1f749fab98e0fe",
+              "actualGeometry": {
+                "switchTrack": {
+                  "centerXDp": 37.111,
+                  "centerYDp": 242.073,
+                  "widthDp": 47.619,
+                  "heightDp": 24,
+                  "projectedAreaDp2": 548.074
+                },
+                "switchThumbCentralProbe": {
+                  "centerXDp": 51.318,
+                  "centerYDp": 242.09,
+                  "widthDp": 25.905,
+                  "heightDp": 11.81,
+                  "projectedAreaDp2": 253.748
+                }
+              }
+            },
+            "after": {
+              "sha256": "c7f537b5aef7709174de562b7da737ca73b8ce09866e2ed928482b62765fe242",
+              "actualGeometry": {
+                "switchTrack": null,
+                "switchThumbCentralProbe": {
+                  "centerXDp": 36.873,
+                  "centerYDp": 242.09,
+                  "widthDp": 25.524,
+                  "heightDp": 11.81,
+                  "projectedAreaDp2": 294.893
+                }
+              }
+            }
+          }
+        },
+        "tabs-long": {
+          "sourceCommit": "05d6322bf5ef0d35bad50cb88ca010da3d60555e",
+          "actualBeforeState": "Tabs state: Short",
+          "actualAfterState": "Tabs state: Longer label",
+          "actualGestureBoundsDp": [
+            91.429,
+            393.143,
+            206.476,
+            428.952
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "eab4f78549b2e7a37e7031bbe63e20e6abb6e4c108699b02d3019a91a4601a27",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 55.256,
+                  "centerYDp": 411.066,
+                  "widthDp": 64.381,
+                  "heightDp": 32,
+                  "projectedAreaDp2": 1652.447
+                }
+              }
+            },
+            "after": {
+              "sha256": "e431fb84246742f1dfa3dc1b28fcc9f3936527e4e1c366d3f1720d408a89f481",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 148.692,
+                  "centerYDp": 410.969,
+                  "widthDp": 115.048,
+                  "heightDp": 32,
+                  "projectedAreaDp2": 2984.503
+                }
+              }
+            }
+          }
+        },
+        "tabs-short": {
+          "sourceCommit": "05d6322bf5ef0d35bad50cb88ca010da3d60555e",
+          "actualBeforeState": "Tabs state: Longer label",
+          "actualAfterState": "Tabs state: Short",
+          "actualGestureBoundsDp": [
+            22.857,
+            393.143,
+            87.238,
+            428.952
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "e431fb84246742f1dfa3dc1b28fcc9f3936527e4e1c366d3f1720d408a89f481",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 148.692,
+                  "centerYDp": 410.969,
+                  "widthDp": 115.048,
+                  "heightDp": 32,
+                  "projectedAreaDp2": 2984.503
+                }
+              }
+            },
+            "after": {
+              "sha256": "eab4f78549b2e7a37e7031bbe63e20e6abb6e4c108699b02d3019a91a4601a27",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 55.256,
+                  "centerYDp": 411.066,
+                  "widthDp": 64.381,
+                  "heightDp": 32,
+                  "projectedAreaDp2": 1652.447
+                }
+              }
+            }
+          }
+        },
+        "select-open": {
+          "sourceCommit": "05d6322bf5ef0d35bad50cb88ca010da3d60555e",
+          "actualBeforeState": "Select state: Closed One",
+          "actualAfterState": "motion option two",
+          "actualGestureBoundsDp": [
+            20.19,
+            489.905,
+            391.619,
+            537.143
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion option one": [
+              32,
+              556.952,
+              379.429,
+              604.19
+            ],
+            "motion option two": [
+              32,
+              604.19,
+              379.429,
+              651.048
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "eab4f78549b2e7a37e7031bbe63e20e6abb6e4c108699b02d3019a91a4601a27",
+              "actualGeometry": {}
+            },
+            "after": {
+              "sha256": "d23bcdd780744bc348cf53a0234ede39adf30d556ce8a7fdbf753f9579b86c10",
+              "actualGeometry": {}
+            }
+          }
+        },
+        "select-choose": {
+          "sourceCommit": "05d6322bf5ef0d35bad50cb88ca010da3d60555e",
+          "actualBeforeState": "motion option two",
+          "actualAfterState": "Select state: Closed Two",
+          "actualGestureBoundsDp": [
+            32,
+            604.19,
+            379.429,
+            651.048
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion option one": [
+              32,
+              556.952,
+              379.429,
+              604.19
+            ],
+            "motion option two": [
+              32,
+              604.19,
+              379.429,
+              651.048
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              124.19,
+              391.619,
+              172.19
+            ],
+            "motion switch": [
+              20.19,
+              230.095,
+              68.19,
+              254.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              312,
+              133.714,
+              332.19
+            ],
+            "motion tab short": [
+              22.857,
+              393.143,
+              87.238,
+              428.952
+            ],
+            "motion tab long": [
+              91.429,
+              393.143,
+              206.476,
+              428.952
+            ],
+            "motion select": [
+              20.19,
+              489.905,
+              391.619,
+              537.143
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "b5e06a78f15c8bcd5f29859c597ba783670d34a50640ca3797a93ad4abda6284",
+              "actualGeometry": {}
+            },
+            "after": {
+              "sha256": "bf78093a29b81f0331ce63b60c34f32eaa5e15e90eb1fc6c54d896307435a7b3",
+              "actualGeometry": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "artifactId": 17935006211,
+      "archiveSha256": "2b3e5412b2ea2eecdf0fb2c30960a9d701efdcee31826922bdc6e27c013cb9a2",
+      "cases": {
+        "button-press": {
+          "sourceCommit": "7ccc9f32217079d5b2d82c9f74af43fdd75daddd",
+          "actualBeforeState": "Button state: Count 0",
+          "actualAfterState": "Button state: Count 1",
+          "actualGestureBoundsDp": [
+            20.19,
+            121.905,
+            391.238,
+            169.905
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "5b529d012949b3bf58cc5316557e1479bfc613ee42d5958dcbbef728422f453a",
+              "actualGeometry": {
+                "button": {
+                  "centerXDp": 205.744,
+                  "centerYDp": 145.901,
+                  "widthDp": 371.048,
+                  "heightDp": 48,
+                  "projectedAreaDp2": 17006.147
+                }
+              }
+            },
+            "after": {
+              "sha256": "2785569e9325c493b33287b46c0d4d00d06f3e447ad3ee57586788f494a60789",
+              "actualGeometry": {
+                "button": {
+                  "centerXDp": 205.744,
+                  "centerYDp": 145.901,
+                  "widthDp": 371.048,
+                  "heightDp": 48,
+                  "projectedAreaDp2": 17006.147
+                }
+              }
+            }
+          }
+        },
+        "switch-select": {
+          "sourceCommit": "7ccc9f32217079d5b2d82c9f74af43fdd75daddd",
+          "actualBeforeState": "Switch state: Off",
+          "actualAfterState": "Switch state: On",
+          "actualGestureBoundsDp": [
+            20.19,
+            214.095,
+            68.19,
+            262.095
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "2785569e9325c493b33287b46c0d4d00d06f3e447ad3ee57586788f494a60789",
+              "actualGeometry": {
+                "switchTrack": null,
+                "switchThumbCentralProbe": {
+                  "centerXDp": 36.96,
+                  "centerYDp": 238.084,
+                  "widthDp": 25.905,
+                  "heightDp": 12.19,
+                  "projectedAreaDp2": 306.294
+                }
+              }
+            },
+            "after": {
+              "sha256": "96cf63aeb11bcc740fc5c506a64cae3ba98b2fe3e67bfb34ceb5cbb340356599",
+              "actualGeometry": {
+                "switchTrack": {
+                  "centerXDp": 37.494,
+                  "centerYDp": 237.905,
+                  "widthDp": 48,
+                  "heightDp": 24,
+                  "projectedAreaDp2": 543.527
+                },
+                "switchThumbCentralProbe": {
+                  "centerXDp": 51.469,
+                  "centerYDp": 238.084,
+                  "widthDp": 25.905,
+                  "heightDp": 12.19,
+                  "projectedAreaDp2": 258.791
+                }
+              }
+            }
+          }
+        },
+        "switch-deselect": {
+          "sourceCommit": "7ccc9f32217079d5b2d82c9f74af43fdd75daddd",
+          "actualBeforeState": "Switch state: On",
+          "actualAfterState": "Switch state: Off",
+          "actualGestureBoundsDp": [
+            20.19,
+            214.095,
+            68.19,
+            262.095
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "96cf63aeb11bcc740fc5c506a64cae3ba98b2fe3e67bfb34ceb5cbb340356599",
+              "actualGeometry": {
+                "switchTrack": {
+                  "centerXDp": 37.494,
+                  "centerYDp": 237.905,
+                  "widthDp": 48,
+                  "heightDp": 24,
+                  "projectedAreaDp2": 543.527
+                },
+                "switchThumbCentralProbe": {
+                  "centerXDp": 51.469,
+                  "centerYDp": 238.084,
+                  "widthDp": 25.905,
+                  "heightDp": 12.19,
+                  "projectedAreaDp2": 258.791
+                }
+              }
+            },
+            "after": {
+              "sha256": "cc6a0906028cc3fb0f17232238d21709d3f4904d279c0f3404a63c70ce875024",
+              "actualGeometry": {
+                "switchTrack": null,
+                "switchThumbCentralProbe": {
+                  "centerXDp": 36.96,
+                  "centerYDp": 238.084,
+                  "widthDp": 25.905,
+                  "heightDp": 12.19,
+                  "projectedAreaDp2": 306.294
+                }
+              }
+            }
+          }
+        },
+        "tabs-long": {
+          "sourceCommit": "7ccc9f32217079d5b2d82c9f74af43fdd75daddd",
+          "actualBeforeState": "Tabs state: Short",
+          "actualAfterState": "Tabs state: Longer label",
+          "actualGestureBoundsDp": [
+            91.048,
+            385.143,
+            204.571,
+            419.048
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "fe40f68b8a1b14c164aa48e13d434bc0d8ca4c202d97b43fd0c0ff472d680a34",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 55.167,
+                  "centerYDp": 401.926,
+                  "widthDp": 63.619,
+                  "heightDp": 30.095,
+                  "projectedAreaDp2": 1527.103
+                }
+              }
+            },
+            "after": {
+              "sha256": "fd23ec64294122d0cc92098d574b439fb71581f6920283780566bf9ab0f77a21",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 147.595,
+                  "centerYDp": 401.744,
+                  "widthDp": 113.524,
+                  "heightDp": 30.095,
+                  "projectedAreaDp2": 2730.662
+                }
+              }
+            }
+          }
+        },
+        "tabs-short": {
+          "sourceCommit": "7ccc9f32217079d5b2d82c9f74af43fdd75daddd",
+          "actualBeforeState": "Tabs state: Longer label",
+          "actualAfterState": "Tabs state: Short",
+          "actualGestureBoundsDp": [
+            23.238,
+            385.143,
+            86.857,
+            419.048
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "fd23ec64294122d0cc92098d574b439fb71581f6920283780566bf9ab0f77a21",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 147.595,
+                  "centerYDp": 401.744,
+                  "widthDp": 113.524,
+                  "heightDp": 30.095,
+                  "projectedAreaDp2": 2730.662
+                }
+              }
+            },
+            "after": {
+              "sha256": "d7a0b0e186783e1035072fd7464af0e95ebbeff5855bb7928078c1ca8e0bed16",
+              "actualGeometry": {
+                "tabsIndicator": {
+                  "centerXDp": 55.167,
+                  "centerYDp": 401.926,
+                  "widthDp": 63.619,
+                  "heightDp": 30.095,
+                  "projectedAreaDp2": 1527.103
+                }
+              }
+            }
+          }
+        },
+        "select-open": {
+          "sourceCommit": "7ccc9f32217079d5b2d82c9f74af43fdd75daddd",
+          "actualBeforeState": "Select state: Closed One",
+          "actualAfterState": "motion option two",
+          "actualGestureBoundsDp": [
+            20.19,
+            478.095,
+            391.238,
+            526.095
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion option one": [
+              20.19,
+              534.095,
+              391.238,
+              582.095
+            ],
+            "motion option two": [
+              20.19,
+              582.095,
+              391.238,
+              630.095
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "d7a0b0e186783e1035072fd7464af0e95ebbeff5855bb7928078c1ca8e0bed16",
+              "actualGeometry": {}
+            },
+            "after": {
+              "sha256": "6f51cc0e00b2a1453f2423dac413e251d146ec397eed6a709a128d46d75104a2",
+              "actualGeometry": {}
+            }
+          }
+        },
+        "select-choose": {
+          "sourceCommit": "7ccc9f32217079d5b2d82c9f74af43fdd75daddd",
+          "actualBeforeState": "motion option two",
+          "actualAfterState": "Select state: Closed Two",
+          "actualGestureBoundsDp": [
+            20.19,
+            582.095,
+            391.238,
+            630.095
+          ],
+          "relatedBoundsBeforeDp": {
+            "motion option one": [
+              20.19,
+              534.095,
+              391.238,
+              582.095
+            ],
+            "motion option two": [
+              20.19,
+              582.095,
+              391.238,
+              630.095
+            ]
+          },
+          "relatedBoundsAfterDp": {
+            "motion button": [
+              20.19,
+              121.905,
+              391.238,
+              169.905
+            ],
+            "motion switch": [
+              20.19,
+              214.095,
+              68.19,
+              262.095
+            ],
+            "motion slider track": [
+              20.19,
+              305.905,
+              391.238,
+              326.095
+            ],
+            "motion tab short": [
+              23.238,
+              385.143,
+              86.857,
+              419.048
+            ],
+            "motion tab long": [
+              91.048,
+              385.143,
+              204.571,
+              419.048
+            ],
+            "motion select": [
+              20.19,
+              478.095,
+              391.238,
+              526.095
+            ],
+            "motion slider thumb": [
+              105.905,
+              305.905,
+              134.095,
+              326.095
+            ]
+          },
+          "screenshots": {
+            "before": {
+              "sha256": "6f51cc0e00b2a1453f2423dac413e251d146ec397eed6a709a128d46d75104a2",
+              "actualGeometry": {}
+            },
+            "after": {
+              "sha256": "bd6a1b3313ce72a7102bae9ff53e2c76390f692e76eb89961d2033b616d01d7e",
+              "actualGeometry": {}
+            }
+          }
+        }
+      }
+    }
+  ]
+}

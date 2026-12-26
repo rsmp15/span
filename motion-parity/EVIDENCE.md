@@ -439,3 +439,72 @@ clock verified but endpoint failed. Decrease before missing. No target
 tolerance changes or replacement by a tap. Native existing source exact
 full1080×2400 ADB recapture separate (ea3bd287) to match archived full
 Flutter and Kotlin v2 source variants; no claim matched clock.
+
+## Actual centered Flutter native modal comparison
+
+Exact assessment `692692e7c07f5d14188ad5da3be7e2b44635ea02` run
+[52018114371](https://github.com/rsmp15/span/actions/runs/52018114371),
+artifact17939482169 SHA `383f30552af60278320fcf948149b5909f321a9f7f4f8c05e986faf95801dcd9`.
+Actual backdrop-gated Flutter silhouette center y456.761 vs RN456.960dp,
+error−0.199dp (old +13.71). Native wrapper exactly source; actual visible
+mask width369.704 vs371.609 and height167.007 vs168.151dp, small paint
+edge differences. Actual backdrop relative20% both. Open raw5 no reliable
+sustained response; short6 and long4 unique native pairs measured partial.
+No timing certification. Cumulative 77 fully-green case-pair attempts,
+68 measured partial/9 no reliable sustained response; zero parity certified.
+
+## Actual full original Android v2 source, independent native endpoint PNGs
+
+Exact native full original ADB source recapture ea3bd2874e4c8410a152f3d24256c62c0f25ee45
+run52017502930 artifact17938907091 SHA
+`9d361365f33c5d7e381838b5ac0a736f9774bfb9f7ecb57a0dd01ca0369c33ff`.
+Actual seven source Button/Switch/Tabs/Select state screenshot/raw hashes
+(21/21), raw8/9/12/11/11/24/13. Source Slider25→60 actual state failed
+required75, decrease unavailable; full source run terminal red. Actual
+candidate exact Flutter05d632 artifact17934080745 and Kotlin7ccc artifact17935006211
+same actual full raster and seven actual state screenshot/raw hash assertions.
+Explicit partial-source assessment exact648513202b9be66d4bb97a21da07ed8399576bd8
+run [52018220836](https://github.com/rsmp15/span/actions/runs/52018220836),
+artifact17938853921 SHA `a9e4fd79e2f756fe7ef67f23d66ac1aaceead4308b48958fc8b60ff0d735e238`:
+all14 lacked reliable sustained visual response/settle. Actual source movie
+last switch/tab samples still old selection despite actual after native PNG
+and XML proven state. Do not infer source visual trajectory from raw absent
+transition; no manufactured frame PTS or timing score.
+
+Separate **actual native static endpoint PNG** measurements (no temporal
+information) reproducible in `measure_v2_static_endpoints.py`, exact
+generated results `evidence-v2-static-endpoints.json` (3 immutable archive
+SHA and every actual PNG SHA checked). Source selected switch visible
+48×24dp, Kotlin exact, Flutter47.619×24dp. Normal Button source371.429×48,
+Flutter exact, Kotlin371.048×48. Tab long source visible111.619×32dp,
+Flutter115.048×32, Kotlin113.524×30.095; cumulative fixture top offsets
+~4–6dp. Actual source Select option x32.381..379.810dp, Flutter32..379.429
+matching source12dp content inset. Kotlin20.190..391.238dp (missing inset);
+source trigger-bottom→option-top20.190dp vs Flutter19.81 and Kotlin8dp
+(missing12dp vertical content padding). Actionable source-backed native
+Select layout correction sent Kotlin; touch targets preserved, no empirical
+timing fit. Static screenshot geometry is explicitly **not** movie frame
+parity. Cumulative 24 failed-run diagnostic attempts: 9 measured partial,
+15 no reliable visual response. Counts across repeated revisions.
+
+## Genuine MIT source gestures and bounded renderer probe conclusion
+
+Unchanged verified MIT source APK recapture exact8365fd51182f25262b9df4fa0c6f4ea31d9f19a9
+run52015589892 GREEN artifact17939432646 SHA
+`5012e61e0d418e9997d708d1ea37748bf78c18ba737533c1c6f586c224c03488`.
+All four true native states and12/12 original media hashes independently
+verified; actual raw31/38/28/17 frames. Deck/List original source input
+profile failed; new separately declared 12 actual ADB MOVE+150ms final
+dwell obtains real Liked Maya and Delete Inspect data flow states. Actual
+host elapsed4063/3072ms versus old nominal500ms; **not matching gesture
+timing**. Actual Sort/Card still original matched input (nominal930/0),
+new all-source-green dataset. Compare Deck/List endpoint semantic geometry
+only, explicitly reject temporal profile mismatch.
+
+Bounded official actual emulator renderer pixel probe exact539c6e0 run
+52017933968 failure artifact17939541203 SHA
+`04e96bbc3344fbf9e59053d688cf3b99da282b9738f4fbacacd6ace4f6802922`.
+Actual source native APK verified, emulator booted and client SDK bundled
+proto generated, but exact token-protected local discovery unavailable.
+Stopped before any new gesture or pixel stream, zero actual frames.
+No unsecured fallback, no retry, no source motion/parity inference.

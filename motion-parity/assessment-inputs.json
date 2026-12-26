@@ -1,59 +1,26 @@
 {
   "comparisons": [
     {
-      "name": "flutter-v2-native-full-partial-source",
+      "name": "kotlin-beui-native-stepwise-reference",
       "clips": [
-        "button-press",
-        "switch-select",
-        "switch-deselect",
-        "tabs-long",
-        "tabs-short",
-        "select-open",
-        "select-choose"
+        "motion-swipe-deck",
+        "motion-swipeable-list",
+        "motion-sortable-stack",
+        "motion-card"
       ],
       "reference": {
-        "artifactId": 17938907091,
-        "runId": 52017502930,
-        "workflowHead": "ea3bd2874e4c8410a152f3d24256c62c0f25ee45",
-        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:9d361365f33c5d7e381838b5ac0a736f9774bfb9f7ecb57a0dd01ca0369c33ff",
-        "diagnosticPartial": true,
-        "diagnosticReason": "Actual native source original full profile seven independent Button/Switch/Tabs/Select state assertions and 21 original media hashes verified, exact source run terminal failure on actual slider25→60 not75. Only seven completed cases, no slider scored or whole dataset parity."
+        "artifactId": 17939432646,
+        "runId": 52015589892,
+        "workflowHead": "8365fd51182f25262b9df4fa0c6f4ea31d9f19a9",
+        "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
+        "digest": "sha256:5012e61e0d418e9997d708d1ea37748bf78c18ba737533c1c6f586c224c03488"
       },
       "candidate": {
-        "artifactId": 17934080745,
-        "runId": 52002411310,
-        "workflowHead": "05d6322bf5ef0d35bad50cb88ca010da3d60555e",
-        "captureSourceCommit": "05d6322bf5ef0d35bad50cb88ca010da3d60555e",
-        "digest": "sha256:c3c7d4aa5008608e78899494b222189e5870b074461b6eca3094431dd3ae8b6c"
-      }
-    },
-    {
-      "name": "kotlin-v2-native-full-partial-source",
-      "clips": [
-        "button-press",
-        "switch-select",
-        "switch-deselect",
-        "tabs-long",
-        "tabs-short",
-        "select-open",
-        "select-choose"
-      ],
-      "reference": {
-        "artifactId": 17938907091,
-        "runId": 52017502930,
-        "workflowHead": "ea3bd2874e4c8410a152f3d24256c62c0f25ee45",
-        "captureSourceCommit": "13a45304e1996711ab0dc15f700d24d2027a5b6a",
-        "digest": "sha256:9d361365f33c5d7e381838b5ac0a736f9774bfb9f7ecb57a0dd01ca0369c33ff",
-        "diagnosticPartial": true,
-        "diagnosticReason": "Actual native source original full profile seven independent Button/Switch/Tabs/Select state assertions and 21 original media hashes verified, exact source run terminal failure on actual slider25→60 not75. Only seven completed cases, no slider scored or whole dataset parity."
-      },
-      "candidate": {
-        "artifactId": 17935006211,
-        "runId": 52006487208,
-        "workflowHead": "7ccc9f32217079d5b2d82c9f74af43fdd75daddd",
-        "captureSourceCommit": "7ccc9f32217079d5b2d82c9f74af43fdd75daddd",
-        "digest": "sha256:2b3e5412b2ea2eecdf0fb2c30960a9d701efdcee31826922bdc6e27c013cb9a2"
+        "artifactId": 17938432491,
+        "runId": 52014663145,
+        "workflowHead": "03628b41c8f16187d8d7d2cb67463cb2ee121e02",
+        "captureSourceCommit": "03628b41c8f16187d8d7d2cb67463cb2ee121e02",
+        "digest": "sha256:1ad8b68e17d712bd0b8405fd52bebe8978c10f3cebb9290178aa54618bb7b89c"
       }
     }
   ]
