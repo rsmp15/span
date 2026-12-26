@@ -27,6 +27,9 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.ViewConfiguration
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -39,7 +42,10 @@ import kotlin.math.sqrt
     val interaction=remember{MutableInteractionSource()};val pressed by interaction.collectIsPressedAsState()
     val pressScale by animateFloatAsState(if(pressed&&!no).92f else 1f,if(no)snap()else MotionPhysics.press(),label="check press scale")
     val presence by animateFloatAsState(if(active)1f else 0f,if(no)snap()else tween(160,easing=MotionPhysics.easeOut),label="mark presence")
-    val fill by animateColorAsState(if(active)c.primary else c.surface,if(no)snap()else tween(200,easing=MotionPhysics.easeInOut),label="check fill")
+    val fill by animateColorAsState(if(active)c.primary else c.background,if(no)snap()else tween(200,easing=MotionPhysics.easeInOut),label="check fill")
+    val border by animateColorAsState(if(active)c.primary else c.muted.copy(alpha=.5f),if(no)snap()else tween(200,easing=MotionPhysics.easeInOut),label="check border")
+    val cfg=LocalViewConfiguration.current
+    val hitTarget=remember(cfg){object:ViewConfiguration by cfg{override val minimumTouchTargetSize=DpSize(48.dp,48.dp)}}
     var lastDash by remember{mutableStateOf(indeterminate)}
     val draw=remember{Animatable(if(active&&no)1f else 0f)}
     LaunchedEffect(active,indeterminate,no){
@@ -49,9 +55,11 @@ import kotlin.math.sqrt
             if(!no){delay(40);draw.animateTo(1f,tween(if(indeterminate)200 else 300,easing=MotionPhysics.easeOut))}
         }else if(no)draw.snapTo(1f)
     }
-    Row(modifier.heightIn(min=48.dp).alpha(if(enabled)1f else .5f).triStateToggleable(if(indeterminate)ToggleableState.Indeterminate else if(checked)ToggleableState.On else ToggleableState.Off,
-        interactionSource=interaction,indication=null,enabled=enabled,role=Role.Checkbox,onClick={onChange(!checked)}),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
-        Box(Modifier.scale(pressScale).size(20.dp).clip(RoundedCornerShape(5.dp)).background(fill).border(1.dp,if(active)c.primary else c.borderStrong,RoundedCornerShape(5.dp)),contentAlignment=Alignment.Center){
+    // Keep the 20dp visual layout and source 48dp interactive target without occupying 48dp layout height.
+    CompositionLocalProvider(LocalViewConfiguration provides hitTarget){
+    Row(modifier.heightIn(min=20.dp).alpha(if(enabled)1f else .6f).triStateToggleable(if(indeterminate)ToggleableState.Indeterminate else if(checked)ToggleableState.On else ToggleableState.Off,
+        interactionSource=interaction,indication=null,enabled=enabled,role=Role.Checkbox,onClick={onChange(!checked)}),verticalAlignment=if(description==null)Alignment.CenterVertically else Alignment.Top,horizontalArrangement=Arrangement.spacedBy(12.dp)){
+        Box(Modifier.scale(pressScale).size(20.dp).clip(RoundedCornerShape(6.dp)).background(fill).border(2.dp,border,RoundedCornerShape(6.dp)),contentAlignment=Alignment.Center){
             Canvas(Modifier.size(12.dp).alpha(presence.coerceIn(0f,1f)).scale(.5f+.5f*presence)){
                 // MIT beUI Native checkbox path at 24-unit viewbox, rendered at 12dp.
                 val points=if(lastDash) listOf(Offset(6f,12f),Offset(18f,12f)) else listOf(Offset(5f,13f),Offset(9f,17f),Offset(19f,7f))
@@ -65,7 +73,11 @@ import kotlin.math.sqrt
                 }
             }
         }
-        Column{MotionText(label);description?.let{MotionText(it,color=c.muted,size=12)}}
+        Column(verticalArrangement=Arrangement.spacedBy(2.dp)){
+            Text(label,color=c.foreground,fontSize=14.sp,lineHeight=20.sp)
+            description?.let{Text(it,color=c.muted,fontSize=12.sp,lineHeight=16.sp)}
+        }
+    }
     }
 }
 @Composable fun MotionRadio(options:List<String>,selected:String,onChange:(String)->Unit,modifier:Modifier=Modifier,disabled:Set<String> = emptySet()){
@@ -112,7 +124,7 @@ private val minusPaths=listOf("M5 12h14")
     val width by animateDpAsState(if(inCart)112.dp else addWidth,if(no)snap()else MotionPhysics.swap(),label="pill width")
     val transition by animateFloatAsState(if(inCart)1f else 0f,if(no)snap()else if(inCart)MotionPhysics.swap()else tween(140,easing=MotionPhysics.easeOut),label="stepper spread")
     val amount=transition.coerceIn(0f,1f)
-    Box(modifier.heightIn(min=48.dp).alpha(if(enabled)1f else .5f),contentAlignment=Alignment.CenterStart){
+    Box(modifier.height(40.dp).alpha(if(enabled)1f else .5f),contentAlignment=Alignment.CenterStart){
         Box(Modifier.width(width.coerceAtLeast(40.dp)).height(40.dp).clip(CircleShape).background(c.primary),contentAlignment=Alignment.Center){
             if(!inCart||amount<.999f){
                 val semanticsModifier=if(inCart)Modifier.clearAndSetSemantics{} else Modifier.clickable(enabled=enabled&&max>0,role=Role.Button){onChange(1)}

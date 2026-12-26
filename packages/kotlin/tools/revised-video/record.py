@@ -8,15 +8,15 @@ IDS=['accordion','checkbox','button','switch','slider','tabs','select',
 PLAY={
  'accordion':('How do I place an order?','tap','Expanded'),
  'checkbox':('Marketing communications','tap','Checked'),
- 'button':('Primary','tap','Clicks: 1'),
- 'switch':('switch','tap','Checked'),
+ 'button':('Primary','hold','Clicks: 1'),
+ 'switch':('switch','toggle-sequence','Checked'),
  'slider':('slider','slider','Volume '),
  'tabs':('Appearance','tap','Tab: appearance'),
  'select':('Select an option','three-taps','Express selected'),
  'motion-checkbox':('Accept terms','tap','Checked'),
- 'motion-add-to-cart':('Add to cart','tap','Quantity 1'),
+ 'motion-add-to-cart':('Add to cart','cart-sequence','Quantity 1'),
  'motion-bouncy-accordion':('What is Span?','tap','Expanded'),
- 'motion-card':('Project','tap','Selected'),
+ 'motion-card':('Project','toggle-sequence','Selected'),
  'motion-swipe-deck':('revised-deck','deck','First removed'),
  'motion-swipeable-list':('revised-list','swipe-tap','First removed'),
  'motion-sortable-stack':('revised-sort','long-drag','Order: Second,First,Third,Fourth')
@@ -64,6 +64,10 @@ def prepare(cid,data):
         touch(b);time.sleep(.55);extra=find(xml(),'Express')
         touch(extra);time.sleep(.4);third=find(xml(),'Done')
         data=launch(cid);b=find(data,label)
+    elif kind=='cart-sequence':
+        touch(b);time.sleep(.7);extra=find(xml(),'Add one')
+        touch(extra);time.sleep(.7);third=find(xml(),'Remove one')
+        data=launch(cid);b=find(data,label)
     elif kind=='swipe-tap':
         row=find(data,'First',False);y=pt(row)[1]
         first_x=pt(b,.65)[0];last_x=pt(b,.45)[0]
@@ -76,7 +80,13 @@ def prepare(cid,data):
         drag_points=[x,y1,x,y2];extra=second
     def action():
         if kind=='tap':touch(b)
-        elif kind=='three-taps':
+        elif kind=='hold':
+            x,y=pt(b);shell('input','swipe',x,y,x,y,350)
+        elif kind=='toggle-sequence':
+            for n in range(3):
+                touch(b)
+                if n<2:time.sleep(.7)
+        elif kind in ('three-taps','cart-sequence'):
             touch(b);time.sleep(.8);touch(extra);time.sleep(.65);touch(third)
         elif kind=='slider':sweep(b,.3,.78,450)
         elif kind=='deck':

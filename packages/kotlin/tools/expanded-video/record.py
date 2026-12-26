@@ -119,7 +119,12 @@ def launch(component):
     for n in range(8):
         try:
             data=xml();last=data
-            if any(field(x,'text')=='Live preview' for x in nodes(data)):return data
+            title=' '.join(w.capitalize() if w!='otp' else 'OTP' for w in component.removeprefix('motion-').split('-'))
+            labels=[field(x,'text') for x in nodes(data)]
+            library=('SPAN / GLASS' if component.startswith('glass-') and component!='glass-view' else
+                'SPAN / ADVANCED' if component in ('autocomplete','combo-box','morph-tabs','number-stepper','progress-bar','progress-circle','date-picker','flip-card','timeline','model-selector','chat-attachment','motion-parallax-carousel','motion-stack-carousel','motion-swipe-actions','motion-draggable-card') else
+                'SPAN / MOTION' if component.startswith('motion-') else 'SPAN / CORE')
+            if 'Live preview' in labels and title in labels and library in labels:return data
         except Exception as exc:err=repr(exc)
         time.sleep(.5)
     labels=[(field(x,'text'),field(x,'content-desc')) for x in nodes(last) if field(x,'text') or field(x,'content-desc')] if last else []
@@ -213,7 +218,7 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
     remote='/sdcard/span-expanded-'+component+'.mp4'
     shell('rm','-f',remote)
     # Multistep native flows need time for actual platform popup/IME transitions.
-    seconds=7 if kind in ('two-taps','three-taps','type-select','type','swipe-tap','long-drag') else 5
+    seconds=7 if kind in ('two-taps','three-taps','cart-sequence','toggle-sequence','type-select','type','swipe-tap','long-drag') else 5
     with tempfile.TemporaryDirectory() as tmp:
         raw=pathlib.Path(tmp)/'raw.mp4'
         sampling={}
