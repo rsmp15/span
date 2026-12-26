@@ -34,7 +34,7 @@ const metadata={
   scope:snapshot.scope,
   licenseDistribution:'Root Apache-2.0 and complete applicable MIT notices included. The export contains documentation and source-backed native examples only, not upstream videos, Pro material, user-supplied assets, device bezels, commercial content, or runtime library dependencies. No assertion about ownership or license of any user-provided asset.',
   licenseFiles:licenseFiles.map(([p,sourcePath])=>({path:'/docs/'+p,sourcePath,sha256:hash(files.get('docs/'+p))})),
-  mcp:{name:'span-local-docs',version:'0.1.0',sdk:'@modelcontextprotocol/sdk@1.30.0',transport:'stdio',distribution:'/mcp/span-mcp.zip',publishedToRegistry:false,license:'Apache-2.0'}
+  mcp:{name:'span-local-docs',version:'0.1.0',sdk:'@modelcontextprotocol/sdk@1.32.0',transport:'stdio',distribution:'/mcp/span-mcp.zip',publishedToRegistry:false,license:'Apache-2.0'}
 };
 docs('docs/manifest.json',JSON.stringify(metadata,null,2));
 const licenseNote='Licensing: see [Apache-2.0](../LICENSE), [NOTICE](../NOTICE), '+ '[beUI Native MIT](../licenses/beui-native-docs-MIT.txt). No user-supplied assets are included or relicensed.';
