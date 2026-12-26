@@ -167,6 +167,10 @@ def main():
     if 'package:com.google.android.apps.nexuslauncher' in adb('shell','pm','list','packages','com.google.android.apps.nexuslauncher'):
         adb('shell','am','force-stop','com.google.android.apps.nexuslauncher')
     adb('shell','am','force-stop','dev.span.motionref')
+    for package in ('com.google.android.googlesdksetup','com.google.android.apps.nexuslauncher'):
+        if 'package:'+package in adb('shell','pm','list','packages',package):
+            print('Stop observed disposable emulator infrastructure:',package,flush=True)
+            adb('shell','am','force-stop',package)
     print('Native launch:',adb('shell','am','start','-W','-n','dev.span.catalog/.MotionParityActivity','--es','fixture','motion-popup-source-v1'),flush=True)
     wait_state(['Radio state: A'])
     plan=[

@@ -207,7 +207,8 @@ jobs:
             adb install -r capture-apk/catalog-debug.apk
             adb shell wm size 1080x2400
             adb shell wm density 420
-            SPAN_REFERENCE_OUT=popup-evidence python3 packages/kotlin/tools/hero-popup-reference/capture_popup.py
+            bash motion-parity/reference/android-helper/install.sh
+            SPAN_NATIVE_SDK_DUMP=1 SPAN_APK_SOURCE_RUN=$GITHUB_RUN_ID SPAN_APK_SOURCE_HEAD=$GITHUB_SHA SPAN_REFERENCE_OUT=popup-evidence python3 packages/kotlin/tools/hero-popup-reference/capture_popup.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

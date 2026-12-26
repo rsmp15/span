@@ -1,5 +1,9 @@
 package dev.span.ui
 
+import android.os.Build
+import android.view.Gravity
+import android.view.WindowManager
+import androidx.core.view.WindowCompat
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -15,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -114,7 +119,7 @@ private class SpanAnchorPositionProvider(
     val c=SpanTheme.colors;val interaction=remember{MutableInteractionSource()};val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if(pressed&&!disableAnimation).98f else 1f,if(disableAnimation)snap()else tween(150,easing=SpanHeroTiming.EaseOut),label="menu item scale")
     val tint by animateFloatAsState(if(pressed)1f else 0f,if(disableAnimation)snap()else tween(150,easing=SpanHeroTiming.EaseOut),label="menu item press")
-    Row(Modifier.fillMaxWidth().scale(scale).alpha(if(option.enabled)1f else .5f).clip(RoundedCornerShape(16.dp))
+    Row(Modifier.fillMaxWidth().heightIn(min=40.dp).scale(scale).alpha(if(option.enabled)1f else .5f).clip(RoundedCornerShape(16.dp))
         .background(c.default.copy(alpha=tint)).semantics{option.accessibilityLabel?.let{contentDescription=it}}
         .clickable(enabled=option.enabled,role=Role.Button,interactionSource=interaction,indication=null,onClick=onClick)
         .padding(horizontal=10.dp,vertical=8.dp),horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically){
@@ -149,7 +154,25 @@ private class SpanAnchorPositionProvider(
         Dialog(onDismissRequest={if(open&&!releaseClosing)dismiss()},
             properties=DialogProperties(dismissOnBackPress=true,dismissOnClickOutside=true,usePlatformDefaultWidth=false,decorFitsSystemWindows=false)){
             val view=LocalView.current
-            SideEffect{(view.parent as? DialogWindowProvider)?.window?.setDimAmount(0f)}
+            SideEffect{
+                (view.parent as? DialogWindowProvider)?.window?.let{window->
+                    // A Pixel7 cutout can otherwise push the entire native Dialog window
+                    // below the status area while retaining full physical height. Permit this
+                    // full-screen modal to lay out in the display cutout, like the Activity.
+                    WindowCompat.setDecorFitsSystemWindows(window,false)
+                    val windowAttrs=window.attributes
+                    if(Build.VERSION.SDK_INT>=30)windowAttrs.layoutInDisplayCutoutMode=WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                    else if(Build.VERSION.SDK_INT>=28)windowAttrs.layoutInDisplayCutoutMode=WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                    windowAttrs.gravity=Gravity.CENTER;windowAttrs.x=0;windowAttrs.y=0
+                    window.attributes=windowAttrs
+                    window.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN)
+                    window.setLayout(WindowManager.LayoutParams.MATCH_PARENT,WindowManager.LayoutParams.MATCH_PARENT)
+                    window.setDimAmount(0f)
+                    val insets=WindowCompat.getInsetsController(window,window.decorView)
+                    insets.isAppearanceLightStatusBars=c.background.luminance()>.5f
+                    insets.isAppearanceLightNavigationBars=c.background.luminance()>.5f
+                }
+            }
             BoxWithConstraints(Modifier.fillMaxSize()){
                 val screenHeight=with(density){maxHeight.toPx()}
                 val maxTravel=((screenHeight+panelHeight)/2f).coerceAtLeast(1f)

@@ -37,7 +37,7 @@ import dev.span.ui.*
                 SpanButton({popover=true},Modifier.fillMaxWidth().semantics{contentDescription="Open popover"}){Text("Open popover")}
                 SpanPopover(popover,{popover=false},width=240.dp){
                     Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally){
-                        PopupFixtureText("Popover content",size=14);SpanButton({popover=false},variant=SpanVariant.Ghost){Text("Close popover")}
+                        PopupFixtureText("Popover content",size=14);SpanButton({popover=false},Modifier.semantics{contentDescription="Close popover"},variant=SpanVariant.Ghost){Text("Close popover")}
                     }
                 }
             }
@@ -53,7 +53,7 @@ import dev.span.ui.*
             SpanButton({dialog=true},Modifier.fillMaxWidth().semantics{contentDescription="Open dialog"}){Text("Open dialog")}
             SpanDialogSurface(dialog,{dialog=false},Modifier.semantics(mergeDescendants=true){contentDescription="Dialog surface"}){
                 Box(Modifier.fillMaxWidth().height(80.dp),contentAlignment=Alignment.Center){PopupFixtureText("Dialog surface",size=14)}
-                Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally){SpanButton({dialog=false},variant=SpanVariant.Ghost){Text("Close dialog")}}
+                Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally){SpanButton({dialog=false},Modifier.semantics{contentDescription="Close dialog"},variant=SpanVariant.Ghost){Text("Close dialog")}}
             }
         }
     }
