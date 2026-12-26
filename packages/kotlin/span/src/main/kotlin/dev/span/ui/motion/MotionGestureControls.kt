@@ -3,6 +3,7 @@ package dev.span.ui.motion
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -46,7 +47,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.semantics.customAccessibilityActions
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.text.TextStyle
@@ -88,7 +89,7 @@ import androidx.compose.ui.unit.Dp
     val shape=RoundedCornerShape(16.dp);val pad=if(compact)16.dp else 24.dp
     Box(modifier.fillMaxWidth().scale(scale).clip(shape).background(if(muted)c.surface else c.background)
         .border(1.dp,if(muted)Color.Transparent else c.border,shape)
-        .then(if(onClick==null)Modifier else Modifier.clickable(interactionSource=interaction,indication=null,role=role,onClick=onClick))
+        .then(if(onClick==null)Modifier else if(role==Role.Checkbox)Modifier.toggleable(value=selected,interactionSource=interaction,indication=null,role=role,onValueChange={onClick()})else Modifier.clickable(interactionSource=interaction,indication=null,role=role,onClick=onClick))
         .semantics{if(accessibilityLabel!=null)contentDescription=accessibilityLabel;stateDescription=if(selected)"Selected"else"Not selected";this.selected=selected}){
         Column(Modifier.fillMaxWidth().padding(pad),verticalArrangement=Arrangement.spacedBy(if(compact)16.dp else 24.dp),content=content)
         Box(Modifier.matchParentSize().background(c.foreground.copy(alpha=touch)).border(2.dp,c.primary.copy(alpha=ring),shape))
@@ -148,7 +149,7 @@ data class MotionDeckItem(val id:String,val label:String)
                         }.clip(shape).background(c.surface).border(1.dp,c.border,shape)
                             .then(if(front)Modifier.semantics{
                                 contentDescription="${item.label}, card ${if(callerRemovesSwiped)1 else decisions.size+1} of ${items.size}"
-                                customAccessibilityActions=listOf(CustomAccessibilityAction("Pass"){leave(false);true},CustomAccessibilityAction("Like"){leave(true);true})+
+                                customActions=listOf(CustomAccessibilityAction("Pass"){leave(false);true},CustomAccessibilityAction("Like"){leave(true);true})+
                                     if(!callerRemovesSwiped&&decisions.isNotEmpty())listOf(CustomAccessibilityAction("Undo"){undo();true})else emptyList()
                             }.pointerInput(item.id,w,no){
                                 detectHorizontalDragGestures(onDragStart={at->if(!busy){tracker.resetTracking();grip=if(at.y<size.height/2)1f else -1f}},
@@ -250,7 +251,7 @@ data class MotionSwipeRow(val id:String,val title:String,val description:String?
                 val source=remember{MutableInteractionSource()};val pressed by source.collectIsPressedAsState()
                 val highlight by animateFloatAsState(if(pressed).05f else 0f,tween(if(no)0 else if(pressed)80 else 200),label="row highlight")
                 Row(Modifier.fillMaxSize().graphicsLayer{translationX=dx}.clip(shape).background(c.surface).border(1.dp,c.border,shape)
-                    .semantics{contentDescription=item.title;if(!item.enabled)disabled();customAccessibilityActions=(left+right).filter{it.enabled}.map{a->CustomAccessibilityAction(a.label){callback(item,a,false);true}}}
+                    .semantics{contentDescription=item.title;if(!item.enabled)disabled();customActions=(left+right).filter{it.enabled}.map{a->CustomAccessibilityAction(a.label){callback(item,a,false);true}}}
                     .clickable(enabled=item.enabled,interactionSource=source,indication=null){if(dx!=0f)close()else itemPress?.invoke(item)}
                     .pointerInput(item,fullSwipe,no){
                         if(item.enabled)detectHorizontalDragGestures(onDragStart={if(!busy){dragging=true;from=dx;tracker.resetTracking();if(opened?.first!=item.id)opened=null}},
@@ -336,7 +337,7 @@ data class MotionSortItem(val id:String,val label:String)
                     Row(Modifier.fillMaxWidth().wrapContentHeight(unbounded=true).heightIn(min=60.dp).onSizeChanged{heights[id]=it.height.toFloat()}.zIndex(if(active)2f else 0f)
                         .offset{IntOffset(0,if(active)(startTop+dragY).roundToInt()else animatedY.roundToInt())}.scale(lift)
                         .shadow(if(active)6.dp else 0.dp,shape).clip(shape).background(c.background).border(1.dp,if(active)c.borderStrong else c.border,shape)
-                        .semantics{contentDescription=item.label;customAccessibilityActions=listOfNotNull(
+                        .semantics{contentDescription=item.label;customActions=listOfNotNull(
                             if(i>0)CustomAccessibilityAction("Move up"){accessibleMove(id,i-1)}else null,
                             if(i>0)CustomAccessibilityAction("Move to top"){accessibleMove(id,0)}else null,
                             if(i<working.lastIndex)CustomAccessibilityAction("Move down"){accessibleMove(id,i+1)}else null,
