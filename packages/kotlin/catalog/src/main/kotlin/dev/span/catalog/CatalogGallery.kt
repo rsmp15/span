@@ -32,7 +32,7 @@ import dev.span.ui.*
 import dev.span.ui.motion.MotionTheme
 
 internal enum class GalleryGroup(val label:String,val glyph:String){
-    Actions("Actions","↗"), Forms("Forms","✓"), Layout("Layout","▦"), Overlays("Overlays","▤"),
+    Glass("Glass","◇"), Advanced("Advanced","✣"), Actions("Actions","↗"), Forms("Forms","✓"), Layout("Layout","▦"), Overlays("Overlays","▤"),
     Display("Display","◐"), Motion("Motion","≈"), Agents("AI & Chat","✳")
 }
 internal data class GalleryEntry(val id:String,val title:String,val group:GalleryGroup,val motion:Boolean,val summary:String)
@@ -77,10 +77,12 @@ private val summaries=mapOf(
     "tool-approval" to "Permission decision", "tool-result" to "Tool output", "upvote-button" to "Vote and count",
     "voice-orb" to "Voice activity", "wheel-picker" to "Scrollable choices"
 )
+private val glassSummaries=mapOf("glass-button" to "Glass action pill","glass-toolbar" to "Glass action toolbar","glass-tab-bar" to "Glass tab navigation","glass-navigation-bar" to "Glass navigation controls","glass-morphing-controls" to "Morphing glass actions","glass-sheet" to "Glass overlay panel","glass-search-bar" to "Glass search field","glass-segmented-control" to "Glass sliding selection","glass-slider" to "Glass value adjustment","glass-switch" to "Glass lens toggle","glass-menu" to "Glass action menu","glass-card" to "Glass content surface")
+private val advancedSummaries=mapOf("autocomplete" to "Searchable suggestion list","combo-box" to "Editable choice with custom values","morph-tabs" to "Spring selection indicator","number-stepper" to "Bounded quantity","progress-bar" to "Determinate horizontal progress","progress-circle" to "Determinate circular progress","date-picker" to "Android calendar picker","flip-card" to "Animated two-sided card","timeline" to "Selectable event timeline","model-selector" to "Search and choose a model","chat-attachment" to "Android document picker","parallax-carousel" to "Swipe cards with parallax","stack-carousel" to "Layered swipe gallery","swipe-actions" to "Drag to reveal actions","draggable-card" to "Freeform bounded drag")
 private fun galleryTitle(slug:String)=slug.split("-").joinToString(" "){if(it=="otp")"OTP" else it.replaceFirstChar(Char::uppercase)}
-internal val galleryEntries=(componentIds+motionComponentIds).map{id->
+internal val galleryEntries=(componentIds+motionComponentIds+glassComponentIds+advancedComponentIds).map{id->
     val slug=id.removePrefix("motion-")
-    GalleryEntry(id,galleryTitle(slug),groupsBySlug.entries.firstOrNull{slug in it.value}?.key?:GalleryGroup.Display,id.startsWith("motion-"),summaries[slug]?:"Native component")
+    GalleryEntry(id,galleryTitle(slug),if(id in glassComponentIds)GalleryGroup.Glass else if(id in advancedComponentIds)GalleryGroup.Advanced else groupsBySlug.entries.firstOrNull{slug in it.value}?.key?:GalleryGroup.Display,id.startsWith("motion-") && id !in advancedComponentIds,summaries[slug]?:if(id in glassComponentIds)glassSummaries[slug]?:"Android native glass" else if(id in advancedComponentIds)advancedSummaries[slug]?:"Original native control" else "Native component")
 }
 private val galleryAccent=Color(0xFF166BDA)
 @Composable private fun LibraryPill(label:String,motion:Boolean,modifier:Modifier=Modifier){
@@ -124,7 +126,7 @@ private fun SpanColors.darkMode()=background.red<.25f
             GalleryThumbnail(entry,Modifier.width(62.dp))
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)){
                 Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
-                    LibraryPill(if(entry.motion)"MOTION"else"CORE",entry.motion)
+                    LibraryPill(if(entry.group==GalleryGroup.Glass)"GLASS"else if(entry.group==GalleryGroup.Advanced)"ADVANCED"else if(entry.motion)"MOTION"else"CORE",entry.motion)
                     Text(entry.title,color=c.foreground,fontSize=14.sp,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
                 }
                 Text(entry.summary,color=c.muted,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
@@ -133,7 +135,7 @@ private fun SpanColors.darkMode()=background.red<.25f
         }
     }else Column(outer,verticalArrangement=Arrangement.spacedBy(7.dp)){
         GalleryThumbnail(entry)
-        LibraryPill(if(entry.motion)"MOTION"else"CORE",entry.motion)
+        LibraryPill(if(entry.group==GalleryGroup.Glass)"GLASS"else if(entry.group==GalleryGroup.Advanced)"ADVANCED"else if(entry.motion)"MOTION"else"CORE",entry.motion)
         Text(entry.title,color=c.foreground,fontSize=15.sp,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
         Text(entry.summary,color=c.muted,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
         OpenExampleAction(onOpen)
@@ -146,7 +148,7 @@ private fun SpanColors.darkMode()=background.red<.25f
         Text("›",fontSize=20.sp,color=c.muted)
     }
 }
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class,ExperimentalLayoutApi::class)
 @Composable fun Catalog(){
     var current by rememberSaveable{mutableStateOf<String?>(null)}
     var dark by rememberSaveable{mutableStateOf(false)}
@@ -174,13 +176,13 @@ private fun SpanColors.darkMode()=background.red<.25f
                 title={if(selected==null)Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
                     Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(galleryAccent),contentAlignment=Alignment.Center){Text("S",color=Color.White,fontWeight=FontWeight.Bold,fontSize=19.sp)}
                     Column{Text("Span",fontSize=20.sp,fontWeight=FontWeight.Bold);Text("Component library",fontSize=11.sp,color=c.muted)}
-                }else Column{Text(selected.title,fontSize=19.sp,fontWeight=FontWeight.SemiBold);Text(if(selected.motion)"Motion / ${selected.group.label}"else"Core / ${selected.group.label}",fontSize=11.sp,color=c.muted)}},
+                }else Column{Text(selected.title,fontSize=19.sp,fontWeight=FontWeight.SemiBold);Text(if(selected.group==GalleryGroup.Glass)"Glass / Native"else if(selected.group==GalleryGroup.Advanced)"Advanced / Native"else if(selected.motion)"Motion / ${selected.group.label}"else"Core / ${selected.group.label}",fontSize=11.sp,color=c.muted)}},
                 navigationIcon={if(selected!=null)TextButton({current=null},Modifier.testTag("catalog-back")){Text("‹ Back")}},
                 actions={TextButton({dark=!dark},Modifier.testTag("theme-toggle")){Text(if(dark)"☀ Light"else"◐ Dark",color=c.foreground)}})
         }){padding->
             if(selected==null){
                 val results=remember(query,group,library){galleryEntries.filter{entry->
-                    (library=="All"||((library=="Motion")==entry.motion))&&(group==null||group==entry.group)&&
+                    (library=="All"||(library=="Glass"&&entry.group==GalleryGroup.Glass)||(library=="Advanced"&&entry.group==GalleryGroup.Advanced)||(library=="Motion"&&entry.motion)||(library=="Core"&&!entry.motion&&entry.group!=GalleryGroup.Advanced&&entry.group!=GalleryGroup.Glass))&&(group==null||group==entry.group)&&
                     (query.isBlank()||listOf(entry.title,entry.id,entry.summary,entry.group.label).any{it.contains(query.trim(),ignoreCase=true)})
                 }}
                 Box(Modifier.padding(padding).fillMaxSize()){
@@ -191,13 +193,13 @@ private fun SpanColors.darkMode()=background.red<.25f
                             Column(Modifier.padding(top=14.dp,bottom=1.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
                                 Text("Explore components",fontSize=27.sp,lineHeight=32.sp,fontWeight=FontWeight.Bold,color=c.foreground)
                                 Text("Native Android · Jetpack Compose",fontSize=14.sp,color=c.muted)
-                                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){LibraryPill("44 CORE",false);LibraryPill("62 MOTION",true)}
+                                FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(5.dp)){LibraryPill("44 CORE",false);LibraryPill("62 MOTION",true);LibraryPill("12 GLASS",false);LibraryPill("15 ADVANCED",false)}
                             }
                         }
-                        item("search"){OutlinedTextField(query,{query=it},Modifier.fillMaxWidth().testTag("catalog-search"),singleLine=true,placeholder={Text("Search 106 components",fontSize=14.sp)},leadingIcon={Text("⌕",fontSize=22.sp,color=c.muted)},trailingIcon={if(query.isNotEmpty())TextButton({query=""}){Text("Clear")}},shape=RoundedCornerShape(13.dp),colors=OutlinedTextFieldDefaults.colors(focusedContainerColor=c.surface,unfocusedContainerColor=c.surface,focusedBorderColor=galleryAccent,unfocusedBorderColor=c.border))}
+                        item("search"){OutlinedTextField(query,{query=it},Modifier.fillMaxWidth().testTag("catalog-search"),singleLine=true,placeholder={Text("Search ${galleryEntries.size} components",fontSize=14.sp)},leadingIcon={Text("⌕",fontSize=22.sp,color=c.muted)},trailingIcon={if(query.isNotEmpty())TextButton({query=""}){Text("Clear")}},shape=RoundedCornerShape(13.dp),colors=OutlinedTextFieldDefaults.colors(focusedContainerColor=c.surface,unfocusedContainerColor=c.surface,focusedBorderColor=galleryAccent,unfocusedBorderColor=c.border))}
                         item("library"){
-                            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.surface).border(1.dp,c.border,RoundedCornerShape(12.dp)).padding(4.dp),horizontalArrangement=Arrangement.spacedBy(4.dp)){
-                                listOf("All","Core","Motion").forEach{value->val chosen=library==value
+                            FlowRow(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.surface).border(1.dp,c.border,RoundedCornerShape(12.dp)).padding(4.dp),horizontalArrangement=Arrangement.spacedBy(4.dp),verticalArrangement=Arrangement.spacedBy(3.dp),maxItemsInEachRow=if(availableWidth<390)3 else 5){
+                                listOf("All","Core","Motion","Glass","Advanced").forEach{value->val chosen=library==value
                                     Box(Modifier.weight(1f).heightIn(min=40.dp).testTag("library-${value.lowercase()}").clip(RoundedCornerShape(9.dp)).background(if(chosen)c.foreground else Color.Transparent).clickable(role=Role.Tab){focus.clearFocus();keyboard?.hide();library=value},contentAlignment=Alignment.Center){Text(value,color=if(chosen)c.background else c.muted,fontWeight=if(chosen)FontWeight.SemiBold else FontWeight.Medium,fontSize=13.sp)}
                                 }
                             }
@@ -225,7 +227,7 @@ private fun SpanColors.darkMode()=background.red<.25f
             }else key(selected.id){
                 Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal=16.dp,vertical=20.dp).testTag("example-"+selected.id),verticalArrangement=Arrangement.spacedBy(16.dp)){
                     Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-                        LibraryPill(if(selected.motion)"MOTION COMPONENT"else"CORE COMPONENT",selected.motion)
+                        LibraryPill(if(selected.group==GalleryGroup.Glass)"GLASS COMPONENT"else if(selected.group==GalleryGroup.Advanced)"ADVANCED COMPONENT"else if(selected.motion)"MOTION COMPONENT"else"CORE COMPONENT",selected.motion)
                         Text(selected.title,fontSize=28.sp,fontWeight=FontWeight.Bold,color=c.foreground)
                         Text(selected.summary+".",fontSize=14.sp,color=c.muted)
                     }
@@ -236,9 +238,9 @@ private fun SpanColors.darkMode()=background.red<.25f
                     val shape=RoundedCornerShape(18.dp)
                     // Preview framing only; original core and motion demo contents remain untouched.
                     Column(Modifier.fillMaxWidth().clip(shape).background(c.surface).border(1.dp,c.border,shape).padding(15.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
-                        key(reset){if(selected.motion)MotionTheme(dark){MotionExample(selected.id.removePrefix("motion-"))}else ComponentExample(selected.id)}
+                        key(reset){if(selected.group==GalleryGroup.Glass)GlassExample(selected.id)else if(selected.group==GalleryGroup.Advanced)AdvancedExample(selected.id)else if(selected.motion)MotionTheme(dark){MotionExample(selected.id.removePrefix("motion-"))}else ComponentExample(selected.id)}
                     }
-                    Text(if(selected.motion)"Motion design · beUI Native adaptation"else"Core design · HeroUI Native adaptation",fontSize=11.sp,color=c.muted)
+                    Text(if(selected.group==GalleryGroup.Glass)"Original Span Android glass"else if(selected.group==GalleryGroup.Advanced)"Original Span native design"else if(selected.motion)"Motion design · beUI Native adaptation"else"Core design · HeroUI Native adaptation",fontSize=11.sp,color=c.muted)
                 }
             }
         }
