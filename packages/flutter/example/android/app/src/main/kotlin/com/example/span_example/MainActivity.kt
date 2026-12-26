@@ -1,4 +1,4 @@
-package com.example.spankit_example
+package com.example.span_example
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:spankit_example/main.dart';
+import 'package:span_example/main.dart';
 void main() {
   testWidgets('gallery exposes component list and filtering', (tester) async {
     await tester.pumpWidget(const GalleryApp());

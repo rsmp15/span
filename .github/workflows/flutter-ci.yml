@@ -1,4 +1,4 @@
-name: SpanKit Flutter CI
+name: Span Flutter CI
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: spankit-flutter-${{ github.ref }}
+  group: span-flutter-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   widget:

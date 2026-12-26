@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:spankit/spankit.dart';
+import 'package:span/span.dart';
 
 Widget _column(List<Widget> children) => Column(
   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -183,7 +183,7 @@ Map<String, WidgetBuilder> containersDemos() => {
       variant: SpanSurfaceVariant.secondary,
       child: _column([
         const Text(
-          'SpanKit',
+          'Span',
           style: TextStyle(fontWeight: FontWeight.w500),
         ),
         const Text('A modern React Native component library.'),

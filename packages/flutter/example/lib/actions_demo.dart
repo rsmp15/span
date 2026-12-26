@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:spankit/spankit.dart';
+import 'package:span/span.dart';
 
 Map<String, WidgetBuilder> actionsDemos() => {
   'button': (_) => const _ButtonDemo(),

@@ -1,5 +1,5 @@
-name: spankit
-description: "Flutter port of the SpanKit component system"
+name: span
+description: "Flutter port of the Span component system"
 version: 0.0.1
 homepage:
 

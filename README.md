@@ -1,8 +1,8 @@
-# SpanKit
+# Span
 
 One design system. Multiple native frameworks.
 
-SpanKit is an independent cross-platform UI component project providing
+Span is an independent cross-platform UI component project providing
 framework-specific code and consistent semantic styling. Each component is
 intended to have individually inspectable examples and device checks.
 

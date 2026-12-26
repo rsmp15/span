@@ -26,7 +26,7 @@ class _FieldState extends InheritedWidget {
       oldWidget.control != control;
 }
 
-/// SpanKit TextField root: inherits validity, required and disabled
+/// Span TextField root: inherits validity, required and disabled
 /// states by its compound children, with the native 6 dp vertical gap.
 class SpanTextField extends StatelessWidget {
   const SpanTextField({

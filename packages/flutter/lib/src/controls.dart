@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'tokens.dart';
 
-/// SpanKit control variants.
+/// Span control variants.
 enum SpanControlVariant { primary, secondary }
 
 class _ControlTap extends StatelessWidget {
@@ -356,7 +356,7 @@ class SpanSwitch extends StatelessWidget {
   }
 }
 
-/// A native-sized SpanKit slider, supporting single or range values, stepped
+/// A native-sized Span slider, supporting single or range values, stepped
 /// gestures and vertical tracks. Controlled by a single value or a value list.
 class SpanSlider extends StatefulWidget {
   const SpanSlider({

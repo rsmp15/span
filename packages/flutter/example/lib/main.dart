@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:spankit/spankit.dart';
+import 'package:span/span.dart';
 import 'actions_demo.dart';
 import 'fields_demo.dart';
 import 'controls_demo.dart';
@@ -32,7 +32,7 @@ class _GalleryAppState extends State<GalleryApp> {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    title: 'SpanKit',
+    title: 'Span',
     theme: spanTheme(),
     darkTheme: spanTheme(brightness: Brightness.dark),
     themeMode: _dark ? ThemeMode.dark : ThemeMode.light,
@@ -57,7 +57,7 @@ class _GalleryHomeState extends State<GalleryHome> {
     final t = SpanTokens.of(context);
     final names = componentDemos.keys.where((n) => n.contains(query.toLowerCase().replaceAll(' ', '-'))).toList()..sort();
     return Scaffold(
-      appBar: AppBar(title: const Text('SpanKit', style: TextStyle(fontWeight: FontWeight.w700)),
+      appBar: AppBar(title: const Text('Span', style: TextStyle(fontWeight: FontWeight.w700)),
         actions: [IconButton(tooltip: widget.dark ? 'Light theme' : 'Dark theme', onPressed: widget.toggle,
           icon: Icon(widget.dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined))]),
       body: SafeArea(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -101,7 +101,7 @@ class ComponentPage extends StatelessWidget {
         key: ValueKey('page/$name'),
         padding: const EdgeInsets.all(20),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('SpanKit · Flutter', style: TextStyle(fontSize: 12, color: t.muted)),
+          Text('Span · Flutter', style: TextStyle(fontSize: 12, color: t.muted)),
           const SizedBox(height: 20),
           if (demo != null) Builder(builder: demo) else const Text('Component not found'),
           const SizedBox(height: 24),

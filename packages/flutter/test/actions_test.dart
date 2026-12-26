@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:spankit/src/actions.dart';
-import 'package:spankit/src/tokens.dart';
+import 'package:span/src/actions.dart';
+import 'package:span/src/tokens.dart';
 
 Widget host(Widget child) => MaterialApp(
   theme: spanTheme(),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:spankit/spankit.dart';
+import 'package:span/span.dart';
 
 Map<String, WidgetBuilder> overlaysDemos() => {
   'alert': (_) => const _AlertDemo(),
@@ -448,7 +448,7 @@ class _ToastDemo extends StatelessWidget {
           SpanStatus.normal,
           'Default toast',
           'Join a team',
-          'Junior Garcia sent you an invitation to join SpanKit team!',
+          'Junior Garcia sent you an invitation to join Span team!',
         ),
         (
           SpanStatus.accent,
@@ -460,13 +460,13 @@ class _ToastDemo extends StatelessWidget {
           SpanStatus.success,
           'Success toast',
           'Plan upgraded',
-          'You can continue using SpanKit Chat and more',
+          'You can continue using Span Chat and more',
         ),
         (
           SpanStatus.warning,
           'Warning toast',
           'No credits left',
-          'Upgrade to a paid plan to continue using SpanKit Chat',
+          'Upgrade to a paid plan to continue using Span Chat',
         ),
         (
           SpanStatus.danger,

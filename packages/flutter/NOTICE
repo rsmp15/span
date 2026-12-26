@@ -1,4 +1,4 @@
-SpanKit — independent cross-platform UI toolkit.
+Span — independent cross-platform UI toolkit.
 
 Acknowledgment of upstream source:
 HeroUI Native, heroui-inc/heroui-native, v1.1.2, commit
@@ -9,4 +9,4 @@ Copyright remains with the respective upstream contributors.
 
 The Flutter implementation adapts the upstream component designs, styling
 tokens and behavior into Dart/Flutter, with modifications and limitations.
-SpanKit is independent and is not an official or endorsed upstream package.
+Span is independent and is not an official or endorsed upstream package.

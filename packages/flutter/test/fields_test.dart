@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:spankit/src/fields.dart';
-import 'package:spankit/src/tokens.dart';
+import 'package:span/src/fields.dart';
+import 'package:span/src/tokens.dart';
 
 Widget wrap(Widget widget) => MaterialApp(
   theme: spanTheme(),

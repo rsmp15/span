@@ -1,4 +1,4 @@
-# spankit_example
+# span_example
 
 A new Flutter project.
 

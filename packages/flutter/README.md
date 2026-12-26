@@ -1,9 +1,9 @@
-# SpanKit for Flutter
+# Span for Flutter
 
 A Dart/Flutter component library with a searchable example gallery, light and dark
 semantic tokens, interactive component examples and individual device tests.
 
-- `lib/spankit.dart`: public exports
+- `lib/span.dart`: public exports
 - `lib/src/`: component families and tokens
 - `example/lib/`: interactive code examples
 - `test/`: widget and interaction tests
