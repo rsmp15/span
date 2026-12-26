@@ -1,14 +1,14 @@
 name: Span existing native APK recapture
 on:
   push:
-    branches: [codex/span-motion-comparison]
+    branches: [codex/span-motion-reference-popup]
     paths: ['motion-parity/reference/recapture-input.json']
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: span-existing-native-apk-recapture
+  group: span-existing-native-popup-recapture
   cancel-in-progress: false
 jobs:
   recapture:
@@ -37,6 +37,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rn-native-recapture-evidence
+          name: rn-native-popup-recapture-evidence
           path: motion-parity/evidence-recapture/
           if-no-files-found: warn

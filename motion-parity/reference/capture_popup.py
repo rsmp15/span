@@ -161,6 +161,12 @@ def main():
     adb('shell','wm','dismiss-keyguard')
     adb('shell','settings','put','global','stay_on_while_plugged_in','7')
     adb('shell','cmd','uimode','night','no')
+    # Prior actual screenshot showed Pixel Launcher ANR blocking our source
+    # fixture. Stop only that observed infrastructure package on disposable
+    # CI emulator; never suppress or dismiss actual reference-app ANRs.
+    if 'package:com.google.android.apps.nexuslauncher' in adb('shell','pm','list','packages','com.google.android.apps.nexuslauncher'):
+        adb('shell','am','force-stop','com.google.android.apps.nexuslauncher')
+    adb('shell','am','force-stop','dev.span.motionref')
     print('Native launch:',adb('shell','am','start','-W','-n','dev.span.motionref/.MainActivity'),flush=True)
     wait_state(['Radio state: A'])
     plan=[
