@@ -17,8 +17,12 @@ def adb(*args):
     return subprocess.check_output(['adb',*map(str,args)], text=True).strip()
 
 def read_nodes():
-    adb('shell','uiautomator','dump','/sdcard/glass.xml')
-    return list(ET.fromstring(adb('shell','cat','/sdcard/glass.xml')).iter('node'))
+    for i in range(6):
+        adb('shell','rm','-f','/sdcard/glass.xml')
+        adb('shell','uiautomator','dump','/sdcard/glass.xml')
+        try:return list(ET.fromstring(adb('shell','cat','/sdcard/glass.xml')).iter('node'))
+        except (ET.ParseError,subprocess.CalledProcessError):time.sleep(.5)
+    raise RuntimeError('Actual fresh native hierarchy unavailable')
 
 def locate(label, nodes=None):
     for node in sorted(nodes if nodes is not None else read_nodes(), key=lambda n:n.get('clickable')!='true'):
@@ -59,6 +63,8 @@ def diagnostic(name):
 def restart():
     adb('shell','am','force-stop','com.example.span_example')
     adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
+    adb('shell','input','keyevent','KEYCODE_WAKEUP')
+    adb('shell','wm','dismiss-keyguard')
     await_label('glass-button')
 
 def navigate(index):
@@ -112,8 +118,9 @@ for family,(targets,result) in interactions.items():
             remote='/sdcard/'+component+'.mp4'
             local=out/(component+('-attempt-'+str(attempt+1) if attempt else '')+'.mp4')
             adb('shell','rm','-f',remote)
-            proc=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','5',remote])
+            proc=subprocess.Popen(['adb','shell','screenrecord','--size','540x1200','--bit-rate','4000000','--time-limit','5',remote])
             time.sleep(1.3)
+            print(component, target,'native target',b,'gesture',x,y,flush=True)
             adb('shell','input','tap',x,y)
             proc.wait(timeout=15)
             if proc.returncode: raise RuntimeError('Native screen recording failed')
