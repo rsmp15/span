@@ -92,7 +92,9 @@ def main():
                 "featureStatuses":{k:{"status":f.get("status"),"uniquePairedFrames":f.get("uniquePairedFrames"),
                     "referenceActiveQuality":f.get("referenceActiveQuality"),"candidateActiveQuality":f.get("candidateActiveQuality"),
                     "minimumActiveCoverage":f.get("minimumActiveCoverage"),"referenceStateEvidence":f.get("referenceStateEvidence"),
-                    "candidateStateEvidence":f.get("candidateStateEvidence")} for k,f in evidence["features"].items()}})
+                    "candidateStateEvidence":f.get("candidateStateEvidence"),"referenceMarkerGeometryLogical":f.get("referenceMarkerGeometryLogical"),
+                    "candidateMarkerGeometryLogical":f.get("candidateMarkerGeometryLogical"),"onsetDelayAfterGlobalResponseMs":f.get("onsetDelayAfterGlobalResponseMs"),
+                    "settledDelayAfterGlobalResponseMs":f.get("settledDelayAfterGlobalResponseMs")} for k,f in evidence["features"].items()}})
     (out/"summary.json").write_text(json.dumps(summary,indent=2))
     print(json.dumps(summary,indent=2))
 
