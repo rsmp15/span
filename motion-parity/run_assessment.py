@@ -77,7 +77,7 @@ def main():
             dest=out/name/clip;dest.mkdir(parents=True,exist_ok=True)
             regions=dest/"regions.json"
             fixture=json.loads(r.read_text())["fixture"]
-            calibration="motion-parity/calibrate.py" if fixture=="motion-reference-v1" else "motion-parity/calibrate_v2.py"
+            calibration="motion-parity/calibrate.py" if fixture.startswith("motion-reference-v1") else "motion-parity/calibrate_v2.py"
             run(sys.executable,calibration,"--reference",r,"--candidate",c,"--out",regions)
             run(sys.executable,"motion-parity/assess.py","--reference",r,"--candidate",c,
                 "--regions",regions,"--out",dest)
@@ -88,6 +88,8 @@ def main():
                 "referenceSampleStats":evidence["referenceSampleStats"],"candidateSampleStats":evidence["candidateSampleStats"],
                 "globalSettleDifferenceMs":evidence.get("globalSettleDifferenceMs"),"gestureGeometryLogical":evidence.get("gestureGeometryLogical"),
                 "metadataMismatch":evidence.get("metadataMismatch"),"referenceOnlyRegions":evidence.get("referenceOnlyRegions"),
+                "referenceCadenceWitness":{k:v for k,v in (evidence.get("referenceCadenceWitness") or {}).items() if k!="rows"},
+                "candidateCadenceWitness":{k:v for k,v in (evidence.get("candidateCadenceWitness") or {}).items() if k!="rows"},
                 "candidateOnlyRegions":evidence.get("candidateOnlyRegions"),
                 "featureStatuses":{k:{"status":f.get("status"),"uniquePairedFrames":f.get("uniquePairedFrames"),
                     "referenceActiveQuality":f.get("referenceActiveQuality"),"candidateActiveQuality":f.get("candidateActiveQuality"),
