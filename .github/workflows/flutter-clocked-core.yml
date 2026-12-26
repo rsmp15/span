@@ -15,12 +15,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: rsmp15/span
-          ref: f71df19af8ead1915cc4847e670b5df7f9714a6d
-          path: reference-helper
-          persist-credentials: false
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
         with:
           flutter-version: '3.47.0'
@@ -39,6 +33,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: rsmp15/span
+          ref: f71df19af8ead1915cc4847e670b5df7f9714a6d
+          path: reference-helper
+          persist-credentials: false
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
         with:
           flutter-version: '3.47.0'
@@ -66,12 +66,13 @@ jobs:
           disable-animations: false
           script: |
             adb install -r packages/flutter/example/build/app/outputs/flutter-apk/app-debug.apk
-            SPAN_PARITY_OUT="${{ runner.temp }}/span-flutter-cadence" python3 -u packages/flutter/example/tool/capture_motion_cadence.py
+            (cd reference-helper && bash motion-parity/reference/android-helper/install.sh)
+            SPAN_REFERENCE_HELPER="$PWD/reference-helper" SPAN_FLUTTER_CLOCKED_OUT="${{ runner.temp }}/span-flutter-clocked-core" python3 -u packages/flutter/example/tool/capture_clocked_flutter.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: span-flutter-clocked-core
-          path: ${{ runner.temp }}/span-flutter-cadence
+          path: ${{ runner.temp }}/span-flutter-clocked-core
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
