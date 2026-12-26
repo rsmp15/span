@@ -21,6 +21,7 @@ catalog=json.loads(pathlib.Path('catalog/components.json').read_text())['compone
 if len(catalog)!=106:raise RuntimeError('Unexpected catalog length')
 aliases={
     'sub-menu':['src/components/menu','src/components/sub-menu'],
+    'portal':['src/primitives/portal'],
     'theme-background':['src/helpers/internal/components/theme-background.tsx','src/helpers/internal/components/theme-background'],
     'glass-view':['src/helpers/internal/components/glass-view.tsx','src/components/glass-view'],
     'text':['src/components/typography','src/components/text','src/helpers/internal/components'],
