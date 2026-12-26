@@ -40,13 +40,37 @@ def shot(name):
     dump()
     (out/(name+".png")).write_bytes(adb("exec-out","screencap","-p"))
     (out/(name+".xml")).write_bytes(adb("shell","cat","/sdcard/span-ui.xml"))
+def control_bounds(n):
+    return tuple(int(x) for x in re.findall(r"\d+",n.get("bounds","")))
+def checkable(n):
+    return n.get("checkable")=="true" and n.get("enabled")=="true" and n.get("clickable")=="true"
+def labelled_control(root,label_name):
+    # Compose may expose the accessible label on the checkable parent OR a
+    # child after the checkmark is added. Resolve that same control in both states.
+    return next((n for n in root.iter("node") if checkable(n) and
+         any(matches(child,label_name) for child in n.iter("node"))),None)
+def await_control(predicate,description,timeout=30):
+    until=time.monotonic()+timeout
+    while time.monotonic()<until:
+        try:
+            result=predicate(dump())
+            if result is not None:return result
+        except Exception:pass
+        time.sleep(.6)
+    (out/"last-ui.xml").write_bytes(adb("shell","cat","/sdcard/span-ui.xml"))
+    raise AssertionError("Expected control state not found: "+description)
 def toggle(label_name,name):
-    def checkable(n):return n.get("checkable")=="true" and n.get("enabled")=="true"
-    n=find(label_name,30,checkable)
-    state=n.get("checked")
+    n=await_control(lambda root:labelled_control(root,label_name),label_name)
+    state=n.get("checked");bounds=control_bounds(n)
+    assert len(bounds)==4 and state in ("true","false"),(bounds,state)
     shot(name+"-before");tap_node(n)
-    n=find(label_name,30,lambda x:checkable(x) and x.get("checked")!=state)
-    shot(name+"-after");print(name, state,"=>",n.get("checked"))
+    def same_control(root):
+        return next((x for x in root.iter("node") if checkable(x)
+            and control_bounds(x)==bounds
+            and any(matches(child,label_name) for child in x.iter("node"))
+            and x.get("checked")!=state),None)
+    n=await_control(same_control,label_name+" at "+str(bounds)+" to change from "+state)
+    shot(name+"-after");print(name, bounds, state,"=>",n.get("checked"))
 def navigate_component(component):
     tap("Navigate up")
     tap_node(scroll_to(component))
@@ -88,5 +112,5 @@ find("Save changes",45);shot("15-flutter-motion-before");tap("Save changes");fin
 tap("language-kotlin");find("Kotlin · Live native family example",60);tap("Primary");scroll_to("Clicks: 1");shot("17-kotlin-motion-after")
 # Return to home and reopen, ensuring view lifecycle can re-create actual native engines.
 tap("Navigate up");tap("Navigate up");tap("Components");swipe(False);tap("Button")
-find("Small Button",60);shot("18-reopened-flutter")
+find("Small Button",60);scroll_to("Pressed: 0");shot("18-reopened-flutter")
 print("Actual native state changes verified: Flutter + Kotlin button counters, checkbox and switch toggles, source links and copy.")
