@@ -169,6 +169,7 @@ def bounds(node):
 def find(root, label):
     label_lower = label.lower()
     candidates = []
+    parents = {child: parent for parent in root.iter() for child in parent}
     for node in root.iter("node"):
         if node.attrib.get("enabled") == "false" or not bounds(node):
             continue
@@ -178,24 +179,37 @@ def find(root, label):
         resource_id = node.attrib.get("resource-id", "")
         state = node.attrib.get("state-desc", "")
         fields = [text, desc, class_name, resource_id, state]
+        rank = None
         if label == "EditText" and class_name.endswith("EditText"):
-            candidates.append((0, node))
+            rank = 0
         elif label == "slider" and class_name.endswith("SeekBar"):
-            candidates.append((0, node))
+            rank = 0
+        elif any(label == field for field in fields):
+            rank = 1
         elif any(label_lower == field.lower() for field in fields):
-            candidates.append((1, node))
+            rank = 2
         elif any(label_lower in field.lower() for field in [text, desc] if field):
-            candidates.append((2, node))
+            rank = 3
+        if rank is None:
+            continue
+        # Compose may expose children separately from their actionable parent.
+        target = node
+        actionable = False
+        ancestor = node
+        while ancestor is not None and ancestor.tag == "node":
+            if ancestor.attrib.get("clickable") == "true" or ancestor.attrib.get("checkable") == "true":
+                if bounds(ancestor):
+                    target = ancestor
+                    actionable = True
+                break
+            ancestor = parents.get(ancestor)
+        candidates.append((0 if actionable else 1, rank, target, node))
     if not candidates:
         raise ValueError(f"Visible accessibility target not found: {label!r}")
-    # Prefer the actual actionable semantics over duplicate visible headings
-    # (e.g. the screen title "Checkbox" also matches the checkbox name).
-    candidates.sort(key=lambda pair: (
-        0 if pair[1].attrib.get("clickable") == "true" or pair[1].attrib.get("checkable") == "true" else 1,
-        pair[0],
-    ))
-    return candidates[0][1]
-
+    candidates.sort(key=lambda candidate: candidate[:2])
+    _,_,target,node = candidates[0]
+    print(f"Touch target {label!r}: match={node.attrib.get('text')!r}/{node.attrib.get('content-desc')!r}, target={target.attrib.get('class')!r} bounds={bounds(target)}", flush=True)
+    return target
 
 def tap_box(box):
     x1, y1, x2, y2 = box
@@ -372,12 +386,30 @@ def probe(path):
 def capture(component, output, strict, sampled=False):
     launch(component)
     action, description, expected, interacted = prepare(component, strict)
+    if strict:
+        diagnostics = output / "diagnostics"
+        diagnostics.mkdir(exist_ok=True)
+        try:
+            (diagnostics / f"{component}-before.xml").write_text(ET.tostring(hierarchy(),encoding="unicode"))
+        except Exception as exc:
+            print(f"Before hierarchy diagnostic failed: {exc!r}",flush=True)
     device_file = f"/sdcard/Download/span-{component}.mp4"
     with tempfile.TemporaryDirectory() as tmp:
         source = Path(tmp) / "capture.mp4"
         sampling = None
         if sampled:
-            sampling = record_sampled_frames(source, tmp, action, interacted)
+            try:
+                sampling = record_sampled_frames(source, tmp, action, interacted)
+            finally:
+                if strict:
+                    try:
+                        (diagnostics / f"{component}-after.xml").write_text(ET.tostring(hierarchy(),encoding="unicode"))
+                        frames=sorted(Path(tmp).glob("frame-*.png"))
+                        if frames:
+                            shutil.copyfile(frames[0],diagnostics/f"{component}-first.png")
+                            shutil.copyfile(frames[-1],diagnostics/f"{component}-last.png")
+                    except Exception as exc:
+                        print(f"Native frame diagnostic failed: {exc!r}",flush=True)
         else:
             record(device_file, action)
             adb("pull", device_file, str(source))

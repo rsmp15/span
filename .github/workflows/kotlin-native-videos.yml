@@ -67,7 +67,7 @@ jobs:
           path: native-pilot/
           if-no-files-found: warn
   remaining:
-    needs: pilot
+    needs: build
     strategy:
       fail-fast: false
       matrix:
