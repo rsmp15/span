@@ -7,7 +7,7 @@ P=pathlib.Path
 helper=P(os.environ['SPAN_REFERENCE_HELPER']).resolve()
 sys.path.insert(0,str(helper/'motion-parity/reference'))
 os.environ['SPAN_CLOCKED_MODE']='core'
-os.environ['SPAN_NATIVE_SDK_DUMP']='0'
+os.environ['SPAN_NATIVE_SDK_DUMP']='1'
 os.environ['SPAN_CLOCKED_CODEC']='software'
 os.environ['SPAN_CLOCKED_PROFILE']='540x1200'
 os.environ['SPAN_REFERENCE_OUT']=os.environ['SPAN_FLUTTER_CLOCKED_OUT']
@@ -19,14 +19,6 @@ original_adb=c.base.adb
 def adb(*args):
     return original_adb(*['com.example.span_example/.MainActivity' if v=='dev.span.motionref/.MainActivity' else v for v in args])
 c.base.adb=adb
-# The pinned Flutter cadence run verified this actual native hierarchy path.
-# SDK active-window helper may disconnect before Flutter publishes semantics;
-# keep SDK touch+Winscope frame clocks identical, but use fresh Android XML.
-def snapshot():
-    adb('shell','rm','-f','/sdcard/span-motion-v2.xml')
-    adb('shell','uiautomator','dump','/sdcard/span-motion-v2.xml')
-    return adb('shell','cat','/sdcard/span-motion-v2.xml')
-c.base.snapshot=snapshot
 original_capture=c.capture
 def measure_witness(path,w,h):
     # Passthrough decode samples only real VFR frames, no normalized duplicates.
@@ -48,7 +40,7 @@ def capture(*args):
     if 'clip' not in m:return m
     m['sourceCommit']=os.environ['GITHUB_SHA']
     m['referenceSourceCommit']='13a45304e1996711ab0dc15f700d24d2027a5b6a'
-    m['actualStateHierarchyMethod']='Fresh native Android UiAutomator XML; SDK MotionEvent input/elapsed clock unchanged'
+    m['actualStateHierarchyMethod']='Exact shared SDK UiAutomation active native hierarchy and MotionEvent elapsed clock'
     m['captureHarnessReferenceCommit']='f71df19af8ead1915cc4847e670b5df7f9714a6d'
     native=m.get('cadenceWitnessBoundsPx')
     m['cadenceWitnessNominalBoundsPx']=native
@@ -63,4 +55,17 @@ def capture(*args):
     (ROOT/(P(m['clip']).stem+'.json')).write_text(json.dumps(m,indent=2))
     return m
 c.capture=capture
-if __name__=='__main__':c.main()
+def clear_observed_ci_launcher_anr():
+    # The actual verified failed APK capture showed Android system dialog:
+    # Pixel Launcher isn't responding (not the Flutter product).
+    # Disposable emulator only; force-stop that observed infrastructure
+    # package, then relaunch target. Never suppress a product-app ANR.
+    known='com.google.android.apps.nexuslauncher'
+    if 'package:'+known in adb('shell','pm','list','packages',known).splitlines():
+        adb('shell','am','force-stop',known)
+    adb('shell','input','keyevent','KEYCODE_WAKEUP')
+    adb('shell','wm','dismiss-keyguard')
+    adb('shell','am','force-stop','com.example.span_example')
+if __name__=='__main__':
+    clear_observed_ci_launcher_anr()
+    c.main()
