@@ -110,6 +110,72 @@ final class SpanCatalogUITests: XCTestCase {
     // control, which disappears before the host starts recording the simulator.
     private let recordingPilot = ["button","checkbox","switch","accordion","select","motion-checkbox","motion-bouncy-accordion","motion-add-to-cart"]
 
+    // Full capture attempts visible controls without typing/obscuring the demo.
+    // Every actual performed tap is logged and included in the final manifest;
+    // absent or off-screen controls remain honest initial-render-only footage.
+    private let optionalRecordingActions: [String: String] = [
+        "alert": "Retry",
+        "bottom-sheet": "Open sheet",
+        "card": "Open project",
+        "close-button": "Close",
+        "dialog": "Open dialog",
+        "link-button": "Terms",
+        "list-group": "Account",
+        "menu": "Show menu",
+        "popover": "Show popover",
+        "portal": "Show overlay",
+        "radio": "Option A",
+        "radio-group": "Travel",
+        "skeleton-group": "Toggle loading",
+        "sub-menu": "Options",
+        "tabs": "Travel",
+        "tag-group": "Travel",
+        "toast": "Show toast",
+        "motion-agent-activity": "Next step",
+        "motion-alert": "Dismiss",
+        "motion-animated-badge": "Change status",
+        "motion-approval-card": "Yes",
+        "motion-avatar-group": "Maya Chen",
+        "motion-bookmark-button": "Save",
+        "motion-bottom-sheet": "Open sheet",
+        "motion-button": "Save",
+        "motion-card": "Review order",
+        "motion-citations": "Sources (2)",
+        "motion-code-block": "Copy",
+        "motion-color-picker": "Pick color",
+        "motion-confetti": "Celebrate",
+        "motion-copy-button": "Copy",
+        "motion-expandable-control": "New item",
+        "motion-file-diff": "main.swift",
+        "motion-follow-button": "Follow",
+        "motion-image-generation": "Complete preview",
+        "motion-input": "Toggle error",
+        "motion-keypad": "7",
+        "motion-like-button": "Like",
+        "motion-lock-toggle": "Unlocked",
+        "motion-menu": "Actions",
+        "motion-message-scroller": "Add message",
+        "motion-morphing-modal": "Open details",
+        "motion-multi-select": "Build",
+        "motion-mute-toggle": "Sound on",
+        "motion-notification-bell": "New notification",
+        "motion-number": "Increase",
+        "motion-radio": "Build",
+        "motion-select": "Design",
+        "motion-star-rating": "4 stars",
+        "motion-streaming-response": "Replay",
+        "motion-swipe-deck": "Like",
+        "motion-switch": "Notifications",
+        "motion-tabs": "Build",
+        "motion-text-animation": "Replay",
+        "motion-toast": "Show toast",
+        "motion-todo-list": "Build",
+        "motion-tool-approval": "View details",
+        "motion-tool-result": "terminal.run",
+        "motion-upvote-button": "412",
+        "motion-voice-orb": "Pause"
+    ]
+
     private func capture(_ id: String, _ app: XCUIApplication) {
         app.terminate()
         app.launchArguments = ["--span-capture", id]
@@ -164,8 +230,15 @@ final class SpanCatalogUITests: XCTestCase {
             XCTAssertTrue(qty.waitForExistence(timeout:3))
             XCTAssertEqual(qty.label,"1")
         default:
-            // Initial/rendered native example; no gesture is claimed.
-            break
+            if let label = optionalRecordingActions[id] {
+                let exact = app.buttons[label]
+                let fallback = app.buttons.matching(NSPredicate(format:"label BEGINSWITH[c] %@", label)).firstMatch
+                let button = exact.exists ? exact : fallback
+                if button.exists && button.isHittable {
+                    button.tap()
+                    print("SPAN_CAPTURE_TAP|\\(id)|\\(label)")
+                }
+            }
         }
         // Do not terminate the app while the host capture is still running.
         Thread.sleep(forTimeInterval: 6.5)
