@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity(){
                 navigationIcon={if(current!=null)TextButton({current=null}){Text("Back")}},
                 actions={TextButton({dark=!dark}){Text(if(dark)"Light" else "Dark")}})
         }){padding->
-            if(current==null) LazyColumn(Modifier.padding(padding).fillMaxSize().padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+            if(current==null) LazyColumn(Modifier.testTag("catalog-list").padding(padding).fillMaxSize().padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
                 items(componentIds){id->SpanCard(Modifier.testTag("catalog-$id"),title=id){SpanLinkButton("Open example",{current=id})}}
             }else key(current){Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("example-"+current),verticalArrangement=Arrangement.spacedBy(16.dp)){
                 SpanDescription("Native Jetpack Compose component • independent Span adaptation")
