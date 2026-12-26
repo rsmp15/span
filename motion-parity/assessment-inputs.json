@@ -15,6 +15,39 @@
         "workflowHead": "c681337f06864f2d71eb762dad03dc5f895d4d15",
         "captureSourceCommit": "89028100d758778a82bb92db1cf066f6c714a6dc",
         "digest": "sha256:62f9eec4c071e712b7fdb0ee6c7c12abc54801c213bbb4c617c213c71bf2e0f0"
+      },
+      "clips": [
+        "radio-select",
+        "popover-open",
+        "popover-dismiss",
+        "menu-open",
+        "menu-select",
+        "dialog-open",
+        "dialog-short-return",
+        "dialog-long-dismiss"
+      ]
+    },
+    {
+      "name": "flutter-beui-gesture-partial-source",
+      "clips": [
+        "motion-sortable-stack",
+        "motion-card"
+      ],
+      "reference": {
+        "artifactId": 17938236858,
+        "runId": 52010301514,
+        "workflowHead": "ce7f8da2506f14a26cb0532d8e497054cca3368b",
+        "captureSourceCommit": "2398ef944a08417486b57e2882cb7d887a8b1c3e",
+        "digest": "sha256:ae00e82d66cf9f08eff18c89b492e39ae34455f14bcb3689128bba9f034c326e",
+        "diagnosticPartial": true,
+        "diagnosticReason": "Source native Sortable and Card actual asserted states and original raw media completed; Deck and List actual full swipe expected endpoint not achieved; whole source run terminal failure. Separate partial diagnostic."
+      },
+      "candidate": {
+        "artifactId": 17936328224,
+        "runId": 52011317315,
+        "workflowHead": "dc002bf71e4eb29d480bb39e81e5e4b0e3f8953d",
+        "captureSourceCommit": "dc002bf71e4eb29d480bb39e81e5e4b0e3f8953d",
+        "digest": "sha256:0d0cbe84bb687d600f8af396ad24a2b472a524bea09b99a889c675def2171f4c"
       }
     }
   ]
