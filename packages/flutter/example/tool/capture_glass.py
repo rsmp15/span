@@ -1,0 +1,103 @@
+"""Capture actual Flutter glass hardware-rendered components on Android."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+out = Path(os.environ["SPAN_GLASS_OUT"])
+out.mkdir(parents=True, exist_ok=True)
+families = ['button','toolbar','tab-bar','navigation-bar','morphing-controls','sheet',
+            'search-bar','segmented-control','slider','switch','menu','card']
+
+def adb(*args):
+    return subprocess.check_output(['adb',*map(str,args)], text=True).strip()
+
+def read_nodes():
+    adb('shell','uiautomator','dump','/sdcard/glass.xml')
+    return list(ET.fromstring(adb('shell','cat','/sdcard/glass.xml')).iter('node'))
+
+def locate(label, nodes=None):
+    for node in nodes if nodes is not None else read_nodes():
+        if any(label in (field or '').splitlines() for field in (node.get('text'),node.get('content-desc'))):
+            b=list(map(int, re.findall(r'\d+',node.get('bounds',''))))
+            if len(b)==4 and b[2]>b[0] and b[3]>b[1]:
+                return b
+    raise RuntimeError(f'Actual accessible node missing: {label}')
+
+def tap(label):
+    b=locate(label)
+    adb('shell','input','tap',(b[0]+b[2])//2,(b[1]+b[3])//2)
+    return b
+
+def screenshot(name):
+    path=out/(name+'.png')
+    path.write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']))
+    if path.stat().st_size < 10000 or path.read_bytes()[:8]!=b'\x89PNG\r\n\x1a\n':
+        raise RuntimeError('Invalid native screenshot: '+name)
+    return {'file':path.name,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+
+def await_label(label):
+    for i in range(12):
+        try:
+            locate(label)
+            return
+        except (RuntimeError, subprocess.CalledProcessError, ET.ParseError):
+            time.sleep(.4)
+    raise RuntimeError('Native page not reached: '+label)
+
+adb('shell','cmd','uimode','night','no')
+adb('shell','am','start','-W','-n','com.example.span_example/.MainActivity')
+await_label('glass-button')
+manifest=[]
+for index, family in enumerate(families):
+    component='glass-'+family
+    await_label(component)
+    time.sleep(1.5)
+    nodes=read_nodes()
+    labels={node.get('text') or node.get('content-desc') for node in nodes}
+    tier='liquid' if 'Optical glass' in labels else 'plain' if 'Translucent fallback' in labels else None
+    if not tier:
+        raise RuntimeError('Renderer capability label absent: '+component)
+    entry={
+        'id':component,'tier':tier,'sourceCommit':os.environ['GITHUB_SHA'],
+        'sourceRun':os.environ['GITHUB_RUN_ID'],
+        'screen':adb('shell','wm','size'),'density':adb('shell','wm','density'),
+        'screenshot':screenshot(component),
+    }
+    # Capture real representative touch input with observable response.
+    interactions={
+        'button':('Continue','Pressed'),
+        'morphing-controls':('Join glass controls','Joined'),
+        'card':('Save collection','Saved'),
+    }
+    if family in interactions:
+        target, result=interactions[family]
+        remote='/sdcard/'+component+'.mp4'
+        local=out/(component+'.mp4')
+        b=locate(target)
+        adb('shell','rm','-f',remote)
+        proc=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','8000000','--time-limit','5',remote])
+        time.sleep(1.3)
+        adb('shell','input','tap',(b[0]+b[2])//2,(b[1]+b[3])//2)
+        proc.wait(timeout=15)
+        if proc.returncode: raise RuntimeError('Native screen recording failed')
+        await_label(result)
+        adb('pull',remote,local)
+        meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(local)]))['streams'][0]
+        entry['interaction']={
+            'target':target,'result':result,'gestureBoundsPx':b,
+            'video':local.name,'sha256':hashlib.sha256(local.read_bytes()).hexdigest(),
+            'widthPx':meta['width'],'heightPx':meta['height'],'avgFrameRate':meta['avg_frame_rate'],
+            'after':screenshot(component+'-after'),
+        }
+    manifest.append(entry)
+    if index+1 < len(families):
+        tap('Next glass demo')
+(out/'manifest.json').write_text(json.dumps(manifest,indent=2))
+assert len(manifest)==12
+print(json.dumps({'glassScreens':len(manifest),'tiers':sorted({m['tier'] for m in manifest}),
+                  'recordings':sum('interaction' in m for m in manifest)}))

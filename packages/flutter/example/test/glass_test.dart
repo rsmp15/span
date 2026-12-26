@@ -1,0 +1,113 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:span/span.dart';
+import 'package:span_example/glass_demo.dart';
+import 'package:span_example/main.dart';
+
+Future<void> verifyGlassInteractions(WidgetTester tester) async {
+  Future<void> open(String family) async {
+    await tester.pumpWidget(GalleryApp(
+      key: ValueKey(family), initialComponent: 'glass-$family',
+    ));
+    await tester.pump(const Duration(milliseconds: 500));
+  }
+
+  Future<void> activate(Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.tap(finder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(tester.takeException(), isNull);
+  }
+
+  void status(String value) => expect(
+    tester.widget<Text>(find.byKey(const ValueKey('glass-status'))).data,
+    value,
+  );
+
+  await open('button');
+  await activate(find.text('Continue'));
+  status('Pressed');
+
+  await open('toolbar');
+  await activate(find.text('Like'));
+  status('Liked');
+
+  await open('tab-bar');
+  await activate(find.text('Explore').first);
+  status('Explore');
+
+  await open('navigation-bar');
+  await activate(find.byIcon(Icons.more_horiz).first);
+  status('More');
+
+  await open('morphing-controls');
+  await activate(find.byTooltip('Join glass controls'));
+  status('Joined');
+  await activate(find.byTooltip('Separate glass controls'));
+  status('Separated');
+
+  await open('sheet');
+  await activate(find.text('Open sheet'));
+  expect(find.text('Choose appearance'), findsOneWidget);
+  await activate(find.text('Dark').first);
+  status('Dark');
+
+  await open('search-bar');
+  final editing = find.byType(EditableText).first;
+  await tester.enterText(editing, 'Mountains');
+  await tester.pump(const Duration(milliseconds: 400));
+  status('Search: Mountains');
+  tester.testTextInput.hide();
+  await tester.pump();
+
+  await open('segmented-control');
+  await activate(find.text('Saved').first);
+  status('Saved');
+
+  await open('slider');
+  final slider = find.byType(SpanGlassSlider);
+  await tester.ensureVisible(slider);
+  final box = tester.getRect(slider);
+  await tester.tapAt(Offset(box.right - 12, box.center.dy));
+  await tester.pump(const Duration(milliseconds: 600));
+  expect(tester.widget<SpanGlassSlider>(slider).value, greaterThan(.35));
+  expect(tester.takeException(), isNull);
+
+  await open('switch');
+  await activate(find.byType(SpanGlassSwitch));
+  status('On');
+
+  await open('menu');
+  await activate(find.text('Actions'));
+  await activate(find.text('Rename').first);
+  status('Rename');
+
+  await open('card');
+  await activate(find.text('Save collection'));
+  status('Saved');
+}
+
+void main() {
+  testWidgets('12 glass showcase families register and render in default and fallback', (tester) async {
+    for (final family in glassFamilies) {
+      await tester.pumpWidget(GalleryApp(
+        key: ValueKey(family), initialComponent: 'glass-$family',
+      ));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(ValueKey('glass-stage/$family')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: family);
+      final toggle = find.byKey(const ValueKey('glass-quality'));
+      await tester.ensureVisible(toggle);
+      await tester.tap(toggle);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Translucent fallback'), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: '$family fallback');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    }
+  });
+
+  testWidgets('glass controls perform real state changes, menus, input and modal routes',
+      verifyGlassInteractions);
+}

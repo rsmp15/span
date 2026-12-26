@@ -10,3 +10,8 @@ Copyright remains with the respective upstream contributors.
 The Flutter implementation adapts the upstream component designs, styling
 tokens and behavior into Dart/Flutter, with modifications and limitations.
 Span is independent and is not an official or endorsed upstream package.
+
+Liquid glass collection: uses FluidGlass 0.6.1 (Apache-2.0),
+https://github.com/TIANLI0/FluidGlass/tree/v0.6.1 and its listed Apache-2.0
+upstream projects. See FLUID-GLASS-NOTICE and FLUID-GLASS-THIRD-PARTY.md.
+Span's adapters and demo artwork are original; no Apple assets or APIs used.
