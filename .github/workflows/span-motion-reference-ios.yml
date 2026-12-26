@@ -2,7 +2,7 @@ name: Span RN motion reference iOS
 on:
   push:
     branches: [codex/span-motion-reference-ios]
-    paths: ['motion-parity/**']
+    paths: ['motion-parity/**','.github/workflows/span-motion-reference-ios.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Select Xcode 26 or newer required by pinned Expo Swift package
+        run: |
+          set -euo pipefail
+          DEVELOPER_DIR="$(python3 - <<'PY'
+          import glob,os,re,subprocess
+          tools=[]
+          for app in glob.glob('/Applications/Xcode*.app'):
+              dev=app+'/Contents/Developer'
+              result=subprocess.run(['xcodebuild','-version'],env=dict(os.environ,DEVELOPER_DIR=dev),text=True,capture_output=True)
+              match=re.search(r'Xcode (\d+(?:\.\d+)*)',result.stdout)
+              if result.returncode==0 and match:
+                  v=tuple(map(int,match.group(1).split('.')))
+                  if v[0]>=26:tools.append((v,dev))
+          if not tools: raise SystemExit('Pinned Expo requires Swift tools 6.2; no Xcode 26+ installed')
+          exact=[x for x in tools if x[0][:2]==(26,2)]
+          print(sorted(exact or tools)[-1][1])
+          PY
+          )"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR
+          xcodebuild -version
+          xcrun swift --version
       - name: Prepare pinned RN Expo reference
         run: |
           cp motion-parity/reference/MotionReference.tsx upstream/example/motion-reference.tsx
