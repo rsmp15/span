@@ -424,7 +424,11 @@ class _BeSwipeRowState extends State<_BeSwipeRow> with TickerProviderStateMixin{
   @override
   Widget build(BuildContext context)=>LayoutBuilder(builder:(context,constraints){
     _width=constraints.maxWidth;
-    return ClipRRect(borderRadius:BorderRadius.circular(16),child:SizedBox(height:68,child:AnimatedBuilder(
+    final scaler=MediaQuery.textScalerOf(context);
+    final rowHeight=math.max(72.0,24+scaler.scale(20)+(widget.item.description==null?0:2+scaler.scale(16)));
+    final ink=Theme.of(context).brightness==Brightness.dark?const Color(0xfff2f2f2):const Color(0xff0b0b0b);
+    final muted=Theme.of(context).brightness==Brightness.dark?const Color(0xff868686):const Color(0xff636363);
+    return ClipRRect(borderRadius:BorderRadius.circular(16),child:SizedBox(height:rowHeight,child:AnimatedBuilder(
       animation:Listenable.merge([_x,_arm]),builder:(context,_)=>Stack(clipBehavior:Clip.hardEdge,children:[
         if(_left>0)Positioned(left:0,top:0,bottom:0,child:_panel(SpanBeUiSwipeSide.left)),
         if(_right>0)Positioned(right:0,top:0,bottom:0,child:_panel(SpanBeUiSwipeSide.right)),
@@ -440,13 +444,13 @@ class _BeSwipeRowState extends State<_BeSwipeRow> with TickerProviderStateMixin{
             onTap:widget.item.disabled?null:(){
               if(widget.open!=null){widget.onOpen(null);_settle(0);}else{widget.onPress?.call(widget.item);}
             },
-            child:Material(color:_surface(context),child:Padding(padding:const EdgeInsets.symmetric(horizontal:16),
+            child:Material(color:_surface(context),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16),side:BorderSide(color:Theme.of(context).brightness==Brightness.dark?const Color(0xff343434):const Color(0xffe5e5e5))),child:Padding(padding:const EdgeInsets.symmetric(horizontal:16,vertical:12),
               child:Row(children:[
                 if(widget.item.leading!=null)...[widget.item.leading!,const SizedBox(width:12)],
                 Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.start,children:[
-                  Text(widget.item.title,style:const TextStyle(fontWeight:FontWeight.w600,fontSize:15)),
-                  if(widget.item.description!=null)Text(widget.item.description!,maxLines:1,overflow:TextOverflow.ellipsis,
-                    style:const TextStyle(color:Colors.grey,fontSize:13)),
+                  Text(widget.item.title,style:TextStyle(color:ink,fontWeight:FontWeight.w500,fontSize:14,height:20/14)),
+                  if(widget.item.description!=null)...[const SizedBox(height:2),Text(widget.item.description!,maxLines:1,overflow:TextOverflow.ellipsis,
+                    style:TextStyle(color:muted,fontSize:12,height:16/12))],
                 ])),
               ]),
             )),
@@ -519,11 +523,11 @@ class _SpanBeUiSortableStackState extends State<SpanBeUiSortableStack>{
               child:Material(color:_background(context),shape:RoundedRectangleBorder(
                 borderRadius:BorderRadius.circular(16),side:BorderSide(color:Theme.of(context).brightness==Brightness.dark?const Color(0xff343434):const Color(0xffe5e5e5))),
                 child:Padding(padding:const EdgeInsetsDirectional.fromSTEB(4,8,12,8),child:Row(children:[
-                  Semantics(label:'Drag item ${_items[i].label}',child:ReorderableDragStartListener(index:i,
+                  Semantics(label:'Drag item ${_items[i].label}',child:MediaQuery(data:MediaQuery.of(context).copyWith(gestureSettings:const DeviceGestureSettings(touchSlop:4)),child:ReorderableDragStartListener(index:i,
                     key:ValueKey('beui-sortable-grip/${_items[i].id}'),
                     child:SizedBox.square(dimension:44,child:Center(child:CustomPaint(
                       size:const Size(18,18),painter:_BeGripPainter(Theme.of(context).brightness==Brightness.dark?const Color(0xff868686):const Color(0xff636363)),
-                    ))))),
+                    )))))),
                   const SizedBox(width:4),
                   Expanded(child:_ShortLongPressListener(index:i,child:_items[i].child)),
                 ])),

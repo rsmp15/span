@@ -44,8 +44,9 @@ def capture(component,label,result,kind):
     time.sleep(1.2)
     if kind=='tap':adb('shell','input','tap',x,y)
     elif kind=='down':
-        # Reorder handle uses a 220ms delayed native recognizer. Establish a
-        # stationary down before moving; an immediate swipe loses the arena.
+        # Hold the actual leading grip, then move the native pointer. The
+        # source handle pan uses 4dp slop; the row long-press is 220ms.
+        # This profile intentionally matches the reference held-grip drag.
         adb('shell','input','motionevent','DOWN',x,y)
         time.sleep(.45)
         for step in range(1,9):
@@ -72,8 +73,18 @@ def capture(component,label,result,kind):
         if [name for _,name in sorted(rows)]!=expected:
             raise RuntimeError('Actual dragged order did not place first item last: '+str(rows))
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(f)]))['streams'][0]
-    return {'id':component,'sourceCommit':os.environ['GITHUB_SHA'],'sourceRun':os.environ['GITHUB_RUN_ID'],
-            'gesture':kind,'gestureBoundsPx':b,'startPx':[x,y],'endPx':[x2,y2],'assertedBefore':'Ready','assertedAfter':result,
+    transition={'motion-swipe-deck':'swipe-right','motion-swipeable-list':'full-swipe-delete','motion-sortable-stack':'reorder','motion-card':'select'}[component]
+    nominal_ms={'right':500,'left':500,'down':930,'tap':0}[kind]
+    return {'id':component,'componentId':component,'variant':'default','fixture':'beui-gesture-reference-v1','transition':transition,
+            'sourceCommit':os.environ['GITHUB_SHA'],'sourceRun':os.environ['GITHUB_RUN_ID'],
+            'referenceSourceCommit':'2398ef944a08417486b57e2882cb7d887a8b1c3e',
+            'platform':'android-emulator','density':adb('shell','wm','density'),
+            'gesture':kind,'gestureDurationMs':nominal_ms,'gestureDurationBasis':'Nominal ADB duration or 450ms hold + 8 scheduled 60ms moves; native delivery overhead not measured',
+            'gestureMethod':'ADB motionevent actual DOWN/MOVE/UP' if kind=='down' else 'ADB input actual tap/swipe',
+            'gestureBoundsPx':b,'startPx':[x,y],'endPx':[x2,y2],'gestureStartPx':[x,y],'gestureEndPx':[x2,y2],
+            'assertedBefore':'Ready','assertedAfter':result,
+            'assertedBeforeOrder':['Inspect data flow','Build component','Verify behavior'] if kind=='down' else None,
+            'assertedAfterOrder':expected if kind=='down' else None,
             'video':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'widthPx':meta['width'],'heightPx':meta['height'],
             'before':before,'after':after,'captureMethod':'original native Android screenrecord, no normalized frames'}
 adb('shell','cmd','uimode','night','no')
