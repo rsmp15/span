@@ -1,0 +1,75 @@
+name: Exact Kotlin expanded four-clip repair
+on:
+  push:
+    branches: ['feat/kotlin-expanded-repair']
+    paths: ['motion-parity/kotlin-expanded-repair/**', '.github/workflows/kotlin-expanded-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  SPAN_KOTLIN_SOURCE_COMMIT: 3831c7a17e81f2f476fb33d327717c20df8322b6
+  SPAN_KOTLIN_SOURCE_RUN: https://github.com/rsmp15/span/actions/runs/52005053502
+  SPAN_KOTLIN_SOURCE_ARTIFACT: '17933689702'
+jobs:
+  repair-identical-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Load immutable successful native APK from exact source run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: span-compose-debug-apk
+          path: capture-apk
+          github-token: ${{ github.token }}
+          repository: rsmp15/span
+          run-id: '52005053502'
+      - name: Record exact APK file digest and enable emulator
+        run: |
+          test -s capture-apk/catalog-debug.apk
+          echo "SPAN_KOTLIN_APK_SHA256=$(sha256sum capture-apk/catalog-debug.apk | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: false
+          script: |
+            adb install -r capture-apk/catalog-debug.apk
+            python3 motion-parity/kotlin-expanded-repair/record.py --output repaired --ids glass-switch glass-card chat-attachment date-picker
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: kotlin-expanded-repair
+          path: repaired/
+          if-no-files-found: warn
+  aggregate-exact-source:
+    needs: repair-identical-apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Keep 23 already genuine exact-source recordings
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: kotlin-expanded-shard-*
+          path: captured
+          github-token: ${{ github.token }}
+          repository: rsmp15/span
+          run-id: '52005053502'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: kotlin-expanded-repair
+          path: captured/kotlin-expanded-repair
+      - name: Verify exact source, all 27 clips and before/after hashes
+        run: python3 motion-parity/kotlin-expanded-repair/merge.py --input captured --output expanded-videos
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: kotlin-expanded-videos
+          path: expanded-videos/
+          if-no-files-found: error
