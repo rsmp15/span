@@ -53,19 +53,19 @@ def main():
             run(*adb, "shell", "rm", "-f", remote)
             target = output / f"{component}.mp4"
             run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw),
-                "-an", "-vf", "scale=320:640:flags=lanczos,setsar=1",
+                "-an", "-vf", "scale=320:640:flags=lanczos,setsar=1,fps=30",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23",
                 "-preset", "fast", "-movflags", "+faststart", str(target))
             raw.unlink()
             meta = json.loads(run("ffprobe", "-v", "error", "-show_streams",
                 "-show_format", "-of", "json", str(target), capture_output=True).stdout)
             streams = meta["streams"]
-            assert len(streams) == 1 and streams[0]["codec_name"] == "h264"
+            assert len(streams) == 1 and streams[0]["codec_name"] == "h264", (component, "video codec or stream count", streams)
             video = streams[0]
-            assert video["pix_fmt"] == "yuv420p" and (video["width"], video["height"]) == (320, 640)
+            assert video["pix_fmt"] == "yuv420p" and (video["width"], video["height"]) == (320, 640), (component, "format", video)
             duration = float(meta["format"]["duration"])
             assert 2 <= duration <= 5, (component, duration)
-            assert int(video.get("nb_frames", 0)) >= 30
+            assert int(video.get("nb_frames", 0)) >= 30, (component, "frame count", video.get("nb_frames"))
             # Verify full decode and ensure recording is not a frozen frame.
             run("ffmpeg", "-v", "error", "-i", str(target), "-f", "null", "-")
             hashes = run("ffmpeg", "-v", "error", "-i", str(target), "-f", "framemd5", "-",
@@ -81,7 +81,7 @@ def main():
                 "pixel_format": "yuv420p", "silent": True})
             print(f"CAPTURE_VALIDATED {component} {duration:.3f}s {target.stat().st_size} bytes", flush=True)
         except Exception as exc:
-            errors.append(str(exc))
+            errors.append(f"{component}: {type(exc).__name__}: {exc}")
     threads = []
     def handle_marker(line):
         match = re.search(r"SPAN_VIDEO_(READY|PASS):([a-z0-9-]+)", line)
