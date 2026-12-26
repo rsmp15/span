@@ -1,6 +1,7 @@
 package dev.span.catalog
 
 import android.os.Bundle
+import android.content.pm.ApplicationInfo
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
@@ -27,7 +28,15 @@ val componentIds = listOf(
     "text-field","theme-background","toast"
 )
 class MainActivity : ComponentActivity(){
-    override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{Catalog()}}
+    override fun onCreate(savedInstanceState:Bundle?){
+        super.onCreate(savedInstanceState)
+        // A validated debug-only route for native screen recording. Release builds
+        // ignore this extra, and both paths use the same real catalog view.
+        val captureId=if((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE)!=0)
+            intent.getStringExtra("span_capture_component")?.takeIf{it in componentIds || it in motionComponentIds}
+            else null
+        setContent{Catalog(initialComponent=captureId)}
+    }
 }
 private val options=listOf(SpanOption("standard","Standard","5–7 business days"),SpanOption("express","Express","2–3 business days"),SpanOption("next","Next-day",enabled=false))
 
