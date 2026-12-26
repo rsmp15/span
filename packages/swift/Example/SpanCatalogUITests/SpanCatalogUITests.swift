@@ -236,7 +236,7 @@ final class SpanCatalogUITests: XCTestCase {
                 let button = exact.exists ? exact : fallback
                 if button.exists && button.isHittable {
                     button.tap()
-                    print("SPAN_CAPTURE_TAP|\\(id)|\\(label)")
+                    print("SPAN_CAPTURE_TAP|\(id)|\(label)")
                 }
             }
         }
