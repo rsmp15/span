@@ -164,14 +164,22 @@ public struct SpanGlassNavigationBar<Content: View, Items: ToolbarContent>: View
     let title: String
     let content: Content
     let items: Items
-    public init(_ title: String, @ViewBuilder content: () -> Content,
+    let usesExistingNavigationStack: Bool
+    /// Prefer the host's actual NavigationStack for screens already inside
+    /// navigation. A second stack nested in a path destination can reset the
+    /// outer SwiftUI path, leaving the user on the preceding screen.
+    public init(_ title: String, usesExistingNavigationStack: Bool = false,
+                @ViewBuilder content: () -> Content,
                 @ToolbarContentBuilder toolbar: () -> Items) {
         self.title = title; self.content = content(); self.items = toolbar()
+        self.usesExistingNavigationStack = usesExistingNavigationStack
     }
-    public var body: some View {
-        NavigationStack {
-            content.navigationTitle(title).toolbar { items }
-        }
+    private var page: some View {
+        content.navigationTitle(title).toolbar { items }
+    }
+    @ViewBuilder public var body: some View {
+        if usesExistingNavigationStack { page }
+        else { NavigationStack { page } }
     }
 }
 
@@ -297,14 +305,19 @@ public struct SpanGlassSearchBar<Content: View>: View {
     let title: String
     let prompt: String
     let content: Content
+    let usesExistingNavigationStack: Bool
     public init(text: Binding<String>, title: String = "Search", prompt: String = "Search",
+                usesExistingNavigationStack: Bool = false,
                 @ViewBuilder content: () -> Content) {
         self._text = text; self.title = title; self.prompt = prompt; self.content = content()
+        self.usesExistingNavigationStack = usesExistingNavigationStack
     }
-    public var body: some View {
-        NavigationStack {
-            content.navigationTitle(title).searchable(text: $text, prompt: Text(prompt))
-        }
+    private var page: some View {
+        content.navigationTitle(title).searchable(text: $text, prompt: Text(prompt))
+    }
+    @ViewBuilder public var body: some View {
+        if usesExistingNavigationStack { page }
+        else { NavigationStack { page } }
     }
 }
 

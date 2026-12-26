@@ -33,3 +33,12 @@ The shared IDs are intentionally separate from the 106 existing HeroUI/beUI
 families. Native iOS 26+/SDK CI and actual simulator screenshots/interaction
 assertions are required before publishing this pack as verified. Newer iOS
 versions and physical-device behavior are not assumed from source alone.
+
+**Embedding in an existing native navigation hierarchy:** Pass
+`usesExistingNavigationStack: true` to `SpanGlassNavigationBar` or
+`SpanGlassSearchBar` when the surrounding application already owns its
+NavigationStack. This mounts the real system toolbar/navigation/search
+on that stack; the default standalone initializer continues to create
+one native stack. Avoid competing nested stacks in an active route.
+The catalog uses this mode to preserve real back navigation and search
+focus across all pages.

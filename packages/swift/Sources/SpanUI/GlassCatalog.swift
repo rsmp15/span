@@ -32,7 +32,7 @@ public struct SpanGlassComponentExample: View {
     private let names = ["Ocean", "Mountains", "Forest", "City", "Desert"]
     public init(_ component: SpanGlassComponent) { self.component = component }
 
-    public var body: some View {
+    private var page: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 SpanText(component.rawValue, type: .h2)
@@ -44,8 +44,29 @@ public struct SpanGlassComponentExample: View {
             .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+
         .background(SpanPalette(dark: scheme == .dark).background)
-        .navigationTitle(component.rawValue)
+    }
+
+    @ViewBuilder public var body: some View {
+        if component == .navigationBar {
+            // Actual system navigation/bar mounted on the already active
+            // catalog stack, rather than embedding a competing stack in a
+            // scrollable path destination.
+            SpanGlassNavigationBar(component.rawValue, usesExistingNavigationStack: true) {
+                page
+            } toolbar: {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { count += 1 } label: { Image(systemName: "plus") }
+                        .accessibilityLabel("Add navigation")
+                }
+            }
+        } else if component == .searchBar {
+            SpanGlassSearchBar(text: $query, title: component.rawValue, prompt: "Find a place",
+                               usesExistingNavigationStack: true) { page }
+        } else {
+            page.navigationTitle(component.rawValue)
+        }
     }
 
     private var glassBackdrop: some View {
@@ -107,20 +128,15 @@ public struct SpanGlassComponentExample: View {
             Text("Selected: " + selectedTab).accessibilityIdentifier("glass-tab-selection")
 
         case .navigationBar:
-            SpanGlassNavigationBar("Collection") {
-                VStack(alignment: .leading, spacing: 12) {
+            SpanLiquidGlassCard {
+                VStack(alignment: .leading, spacing: 16) {
                     Text("Native navigation and toolbar").font(.headline)
-                    NavigationLink("Open details") { Text("Navigation details").navigationTitle("Details") }
-                    Spacer()
-                }.padding()
-            } toolbar: {
-                ToolbarItem(placement: .primaryAction) {
-                    Button { count += 1 } label: { Image(systemName: "plus") }
-                        .accessibilityLabel("Add navigation")
+                    Text("Use the system action in the navigation bar or push the next screen.")
+                    NavigationLink("Open details") {
+                        Text("Navigation details").navigationTitle("Details")
+                    }
                 }
             }
-            .frame(height: 250)
-            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
 
         case .morphingControls:
             ZStack {
@@ -144,13 +160,13 @@ public struct SpanGlassComponentExample: View {
             }
 
         case .searchBar:
-            SpanGlassSearchBar(text: $query, title: "Places", prompt: "Find a place") {
-                List(names.filter { query.isEmpty || $0.localizedCaseInsensitiveContains(query) }, id: \.self) { item in
-                    Text(item)
+            SpanLiquidGlassCard {
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(names.filter { query.isEmpty || $0.localizedCaseInsensitiveContains(query) }, id: \.self) { name in
+                        Text(name).frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
             }
-            .frame(height: 300)
-            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
 
         case .segmentedControl:
             SpanGlassSegmentedControl(options: ["Day", "Week", "Month"], selection: $selectedSegment)
