@@ -53,7 +53,7 @@ class _MotionFixtureState extends State<_MotionFixture> {
             children: [
               const Text('Accordion · normal motion', style: heading),
               const SizedBox(height: 12),
-              const SpanAccordion(items: [
+              SpanAccordion(items: [
                 SpanAccordionItem(
                   value: 'one', semanticLabel: 'motion accordion',
                   title: Text('Motion probe', style: title),
