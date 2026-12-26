@@ -71,50 +71,107 @@ def configure_xctestrun(derived):
         plistlib.dump(config,f)
     return xctestrun
 
-def record(udid, component, scratch, output):
-    raw = scratch / f"{component}.mov"
-    log = scratch / f"{component}-record.log"
-    with log.open("w") as f:
-        process = subprocess.Popen(["xcrun","simctl","io",udid,"recordVideo","--codec=h264","--force",str(raw)],stdout=f,stderr=subprocess.STDOUT)
+def write_json(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    temporary=path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data))
+    os.replace(temporary,path)
+
+def matching_marker(path, token, timeout):
+    deadline=time.monotonic()+timeout
+    while time.monotonic()<deadline:
         try:
-            time.sleep(5.25)
+            value=json.loads(path.read_text())
+            if value.get("token")==token:
+                return value
+        except (OSError,json.JSONDecodeError):
+            pass
+        time.sleep(.08)
+    raise RuntimeError(f"Missing token-specific acknowledgment: {path.name}")
+
+def record(udid, component, token, runner_docs, app_docs, scratch, output):
+    raw=scratch/f"{component}.mov"
+    log=scratch/f"{component}-record.log"
+    evidence=output/"evidence"
+    evidence.mkdir(parents=True,exist_ok=True)
+    runner_command=runner_docs/"span-capture-command.json"
+    app_command=app_docs/"span-capture-present.json"
+    before=evidence/f"{component}-before.png"
+    after=evidence/f"{component}-after.png"
+    with log.open("w") as f:
+        process=subprocess.Popen(["xcrun","simctl","io",udid,"recordVideo","--codec=h264","--force",str(raw)],stdout=f,stderr=subprocess.STDOUT)
+        action_started=False
+        completed=False
+        try:
+            deadline=time.monotonic()+25
+            while time.monotonic()<deadline:
+                if "Recording started" in log.read_text(errors="replace"):
+                    break
+                if process.poll() is not None:
+                    raise RuntimeError("simctl recordVideo exited before acknowledgment")
+                time.sleep(.1)
+            else:
+                raise RuntimeError("simctl did not acknowledge recording start")
+            # Force a real native presentation frame (not synthetic pixels).
+            write_json(app_command,{"id":component,"token":token})
+            matching_marker(app_docs/"span-capture-presented.json",token,20)
+            # Host observes the exact initial screen while the test waits.
+            command("xcrun","simctl","io",udid,"screenshot",str(before),capture_output=True)
+            write_json(runner_command,{"token":token,"phase":"perform"})
+            action_started=True
+            matching_marker(runner_docs/"span-capture-done.json",token,30)
+            # Test has asserted actual state and remains in this exact screen.
+            command("xcrun","simctl","io",udid,"screenshot",str(after),capture_output=True)
+            time.sleep(.6)
+            completed=True
         finally:
             if process.poll() is None:
                 process.send_signal(signal.SIGINT)
             try:
-                process.wait(timeout=12)
+                process.wait(timeout=20)
             except subprocess.TimeoutExpired:
                 process.terminate()
                 process.wait(timeout=10)
-    if not raw.exists() or raw.stat().st_size == 0:
+            # Do not release the XCTest runner until simctl has fully exited.
+            wrote="Wrote video to:" in log.read_text(errors="replace")
+            write_json(runner_command,{"token":token,"phase":"finished" if completed and wrote else "failed"})
+        if not completed or not wrote or not action_started:
+            raise RuntimeError(f"Recorder handshake incomplete: {component}")
+    if not raw.exists() or raw.stat().st_size==0:
         raise RuntimeError(f"No simulator video {component}; {log.read_text()}")
-    # simctl can coalesce unchanged frames, so source timestamps may stop at
-    # the final animation frame. Extend only that real settled frame; never
-    # interpolate or manufacture motion. Report both captured and display time.
-    raw_probe = json.loads(get_output("ffprobe","-v","error","-show_streams","-show_format","-of","json",str(raw)))
-    captured_ms = round(float(raw_probe["format"]["duration"])*1000)
-    sample_md5 = get_output("ffmpeg","-hide_banner","-loglevel","error","-i",str(raw),"-vf","fps=10,scale=180:-2:flags=area,format=gray","-an","-f","framemd5","-")
-    distinct_frames = len({line.rsplit(",",1)[-1].strip() for line in sample_md5.splitlines() if line and not line.startswith("#")})
-    if captured_ms <= 0 or (component in PILOT and (captured_ms < 250 or distinct_frames < 2)):
-        raise RuntimeError(f"Insufficient actual simulator frames: {component} {captured_ms}ms {distinct_frames} distinct samples")
-    mp4 = output / "swiftui" / f"{component}.mp4"
-    command("ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(raw),"-t","5.0","-vf","scale=720:-2:flags=lanczos,fps=30,tpad=stop_mode=clone:stop_duration=5.0","-an","-c:v","libx264","-pix_fmt","yuv420p","-crf","22","-preset","fast","-movflags","+faststart",str(mp4))
-    probe = json.loads(get_output("ffprobe","-v","error","-show_streams","-show_format","-of","json",str(mp4)))
-    streams = probe["streams"]
-    videos = [s for s in streams if s["codec_type"]=="video"]
-    if len(videos)!=1 or any(s["codec_type"]=="audio" for s in streams):
+    raw_probe=json.loads(get_output("ffprobe","-v","error","-show_streams","-show_format","-of","json",str(raw)))
+    captured_ms=round(float(raw_probe["format"]["duration"])*1000)
+    sample_md5=get_output("ffmpeg","-hide_banner","-loglevel","error","-i",str(raw),"-vf","fps=10,scale=180:-2:flags=area,format=gray","-an","-f","framemd5","-")
+    distinct_frames=len({line.rsplit(",",1)[-1].strip() for line in sample_md5.splitlines() if line and not line.startswith("#")})
+    if captured_ms<250 or distinct_frames<2:
+        raise RuntimeError(f"Insufficient actual simulator frames: {component} {captured_ms}ms {distinct_frames} distinct")
+    mp4=output/"swiftui"/f"{component}.mp4"
+    # Native footage stays at original playback speed. A final actual frame
+    # may be held when simctl omitted the unchanged tail. If the run takes
+    # longer than the intended clip, reject rather than cut off an interaction.
+    if captured_ms>7500:
+        raise RuntimeError(f"Native action recording exceeded 7.5 seconds: {component} {captured_ms}ms")
+    display_seconds=max(5.0,captured_ms/1000)
+    command("ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(raw),"-t",str(display_seconds),"-vf","scale=720:-2:flags=lanczos,fps=30,tpad=stop_mode=clone:stop_duration=5.0","-an","-c:v","libx264","-pix_fmt","yuv420p","-crf","22","-preset","fast","-movflags","+faststart",str(mp4))
+    probe=json.loads(get_output("ffprobe","-v","error","-show_streams","-show_format","-of","json",str(mp4)))
+    streams=probe["streams"]
+    videos=[v for v in streams if v["codec_type"]=="video"]
+    if len(videos)!=1 or any(v["codec_type"]=="audio" for v in streams):
         raise RuntimeError("Expected exactly one silent video stream")
-    v=videos[0]
-    duration = round(float(probe["format"]["duration"])*1000)
-    if not 2000<=duration<=5000 or v["codec_name"]!="h264" or v["pix_fmt"]!="yuv420p" or v["height"]<=v["width"]:
+    v=videos[0]; duration=round(float(probe["format"]["duration"])*1000)
+    if not 2000<=duration<=7534 or v["codec_name"]!="h264" or v["pix_fmt"]!="yuv420p" or v["height"]<=v["width"]:
         raise RuntimeError(f"Invalid video metadata {component}: {probe}")
-    digest = hashlib.sha256(mp4.read_bytes()).hexdigest()
+    contact=evidence/f"{component}-contact.jpg"
+    command("ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(mp4),"-vf","fps=1,scale=180:-2,tile=5x1","-frames:v","1",str(contact))
+    digest=hashlib.sha256(mp4.read_bytes()).hexdigest()
     return {"componentId":component,"framework":"swiftui","file":f"swiftui/{component}.mp4",
-            "interaction":PILOT.get(component,"Native example presented with a recording-route settle; no component gesture performed."),
+            "interaction":PILOT.get(component,"Native example presentation; no component gesture performed."),
             "durationMs":duration,"width":v["width"],"height":v["height"],"bytes":mp4.stat().st_size,"sha256":digest,
             "theme":"light","capturedAt":datetime.now(timezone.utc).isoformat(),
-            "presentation": "native capture-route settle (not component animation)" if component not in PILOT else "actual native interaction",
-            "sourceDurationMs":captured_ms,"heldLastFrameMs":max(0,duration-captured_ms),"distinctSampleFrames":distinct_frames}
+            "presentation":"native capture-route settle (not component animation)",
+            "sourceDurationMs":captured_ms,"heldLastFrameMs":max(0,duration-captured_ms),"distinctSampleFrames":distinct_frames,
+            "recordingBoundary":"token-specific host/XCTest and actual native before/after screenshots",
+            "evidence":{"before":f"evidence/{component}-before.png","after":f"evidence/{component}-after.png","contact":f"evidence/{component}-contact.jpg"}}
 
 def main():
     parser=argparse.ArgumentParser()
@@ -140,9 +197,14 @@ def main():
     run_url=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     app=derived/"Build"/"Products"/"Debug-iphonesimulator"/"SpanCatalog.app"
     command("xcrun","simctl","install",args.device,str(app))
-    container=Path(get_output("xcrun","simctl","get_app_container",args.device,BUNDLE,"data"))
-    ready=container/"Documents"/"span-capture-ready.json"
-    ready.unlink(missing_ok=True)
+    app_docs=Path(get_output("xcrun","simctl","get_app_container",args.device,BUNDLE,"data"))/"Documents"
+    for name in ["span-capture-present.json","span-capture-presented.json"]:
+        (app_docs/name).unlink(missing_ok=True)
+    runner_app=derived/"Build"/"Products"/"Debug-iphonesimulator"/"SpanCatalogUITests-Runner.app"
+    with (runner_app/"Info.plist").open("rb") as runner_info:
+        runner_bundle=plistlib.load(runner_info)["CFBundleIdentifier"]
+    runner_docs=None
+    ready=None
     xctestrun=configure_xctestrun(derived)
     test="testRecordPilot" if args.mode=="pilot" else "testRecordAll"
     logfile=scratch/"xcode-recording-tests.log"
@@ -158,15 +220,13 @@ def main():
             while tester.poll() is None:
                 if time.monotonic()-last_ready>180:
                     raise RuntimeError("No recording arm marker received for 180 seconds")
-                if not ready.exists():
-                    # Xcode can replace the application container at startup.
-                    if int(time.monotonic()-last_ready)%5==0:
-                        try:
-                            container=Path(get_output("xcrun","simctl","get_app_container",args.device,BUNDLE,"data"))
-                            ready=container/"Documents"/"span-capture-ready.json"
-                        except subprocess.CalledProcessError:
-                            pass
-                    time.sleep(.1)
+                if runner_docs is None or ready is None or not ready.exists():
+                    try:
+                        runner_docs=Path(get_output("xcrun","simctl","get_app_container",args.device,runner_bundle,"data"))/"Documents"
+                        ready=runner_docs/"span-capture-ready.json"
+                    except subprocess.CalledProcessError:
+                        pass
+                    time.sleep(.2)
                     continue
                 try:
                     marker=json.loads(ready.read_text())
@@ -184,7 +244,9 @@ def main():
                 last_ready=time.monotonic()
                 print(f"Recording {component} on {device['name']}",flush=True)
                 try:
-                    meta=record(args.device,component,scratch,candidates)
+                    # Both sandboxes are selected explicitly by installed bundle ID.
+                    app_docs=Path(get_output("xcrun","simctl","get_app_container",args.device,BUNDLE,"data"))/"Documents"
+                    meta=record(args.device,component,token,runner_docs,app_docs,scratch,candidates)
                     meta.update({"device":device,"sourceCommit":sha,"sourceRun":run_url})
                     records.append(meta)
                 except (RuntimeError,subprocess.CalledProcessError) as error:
@@ -214,6 +276,9 @@ def main():
             label = tapped[component].strip()
             meta["interaction"] = f"Native example presentation plus tapped control {label}; specific resulting state was not asserted."
         shutil.copy2(candidates / meta["file"], output / meta["file"])
+        (output/"evidence").mkdir(exist_ok=True)
+        for path in meta["evidence"].values():
+            shutil.copy2(candidates / path, output / path)
     (output/"manifest.json").write_text(json.dumps({"schemaVersion":1,"videos":sorted(records,key=lambda x:x["componentId"])},indent=2)+"\n")
     missing=sorted(expected_set-{meta["componentId"] for meta in records})
     (output/"capture-report.json").write_text(json.dumps({"expected":len(expected),"verified":len(records),"missing":missing,"captureErrors":errors,"xctestExitCode":code},indent=2)+"\n")
