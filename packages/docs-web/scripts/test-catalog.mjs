@@ -372,7 +372,7 @@ try{
         await expect(page.getByRole('tab',{name:'Native preview',exact:true})).toBeVisible();
         const img=page.locator('[data-native-still] [data-native-still-image]');
         await expect(img).toHaveAttribute('src','./native-stills/'+still.file);
-        await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth===still.width)).toBe(true);
+        await expect.poll(()=>img.evaluate((el,width)=>el.complete&&el.naturalWidth===width,still.width)).toBe(true);
         await expect(page.locator('[data-native-still]')).toContainText('Native screenshot (still image)');
         await expect(page.locator('#native-preview-panel video')).toHaveCount(0);
        }

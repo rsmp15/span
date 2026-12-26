@@ -61,9 +61,9 @@ jobs:
       - name: Partition verified native metadata for efficient mobile loading
         working-directory: packages/docs-web
         run: node scripts/split-native-manifest.mjs
-      - name: Benchmark genuine native pilot formats
+      - name: Use exact reviewed pilot benchmark or remeasure changed native sources
         working-directory: packages/docs-web
-        run: node scripts/benchmark-native-formats.mjs --id=button --id=checkbox --id=motion-add-to-cart
+        run: node scripts/use-reviewed-native-benchmark.mjs
       - name: Generate source-backed Markdown and local MCP bundle
         run: node packages/span-mcp/scripts/export-docs.mjs
       - name: Include source and dependency licenses
