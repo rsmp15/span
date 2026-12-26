@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   native:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -20,13 +20,13 @@ jobs:
         run: |
           set -euo pipefail
           # Standard free public macOS runner alternate pool; retain the
-          # previously verified compiler and actual same simulator runtime.
-          DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer
+          # previously verified native SDK family and exact same simulator runtime.
+          DEVELOPER_DIR=/Applications/Xcode_26.2.app/Contents/Developer
           test -d "$DEVELOPER_DIR"
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           export DEVELOPER_DIR
           xcodebuild -version
-          xcodebuild -version | grep -x 'Xcode 26.3'
+          xcodebuild -version | grep -x 'Xcode 26.2'
           xcodebuild -showsdks
           xcrun swift --version
       - name: Package tests including older-runtime fallback
