@@ -45,6 +45,12 @@ class SpanPreviewPackage:ReactPackage {
 class SpanHost(context:ReactApplicationContext):ReactContextBaseJavaModule(context){
  override fun getName()="SpanHost"
  @ReactMethod fun copyText(value:String){(reactApplicationContext.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Span source",value))}
+ @ReactMethod fun getKotlinCatalog(promise:Promise){
+   // This is the actual Android catalog registry from the package compiled into
+   // the host. The JS shell must never call an unavailable native component.
+   val result=Arguments.createArray();val ids=(componentIds+motionComponentIds).distinct().sorted()
+   ids.forEach{result.pushString(it)};android.util.Log.i("SpanHost","Kotlin native registry: "+ids.joinToString(","));promise.resolve(result)
+ }
 }
 class SpanNativePreviewManager:SimpleViewManager<SpanNativePreview>(){
  override fun getName()="SpanNativePreview"
@@ -66,7 +72,8 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
  private fun params()=LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT)
  fun update(){
   val key=listOf(framework,componentId,theme,if(hasFocusedVariant(componentId,variant))variant else "",file,sha256,bytes.toString()).joinToString(":")
-  if(key==previousKey||componentId !in componentIds && componentId !in motionComponentIds)return
+  if(key==previousKey||!componentId.matches(Regex("[a-z0-9]+(?:-[a-z0-9]+)*")))return
+  if(framework=="kotlin"&&componentId !in componentIds&&componentId !in motionComponentIds)return
   previousKey=key;release()
   when(framework){
    "flutter"->{val e=FlutterEngine(reactContext);engine=e

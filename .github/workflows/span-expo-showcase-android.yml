@@ -1,8 +1,8 @@
 name: Span Expo Showcase Android
 on:
   push:
-    branches: [feat/expo-showcase-host, feat/expo-showcase-focused-variants]
-    paths: ['apps/showcase/**', 'catalog/showcase-reference.json', '.github/workflows/span-expo-showcase-android.yml']
+    branches: [main, feat/expo-showcase-host, feat/expo-showcase-focused-variants]
+    paths: ['apps/showcase/**', 'catalog/showcase-reference.json', 'catalog/components.json', 'packages/flutter/**', 'packages/kotlin/**', 'packages/docs-web/src/snippets.json', '.github/workflows/span-expo-showcase-android.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,12 +45,19 @@ jobs:
           ref: 0f9d575f3e974462876ec114e6f36d1148d6a41d
           path: flutter-embed-reference
           persist-credentials: false
+      - name: Resolve actual embedded Flutter registry
+        run: |
+          mkdir -p packages/flutter/example/test
+          cp apps/showcase/flutter_registry_test.dart packages/flutter/example/test/span_host_registry_test.dart
+          cd packages/flutter/example
+          flutter pub get
+          SPAN_FLUTTER_REGISTRY="$RUNNER_TEMP/span-flutter-registry.json" flutter test test/span_host_registry_test.dart
       - name: Assemble original app with Span overlays
         run: |
           mkdir -p "$HOST"
           git -C upstream-reference archive HEAD | tar -x -C "$HOST"
           python -m pip install --disable-pip-version-check Pillow==11.3.0
-          python apps/showcase/prepare_host.py --host "$HOST" --span "$GITHUB_WORKSPACE"
+          python apps/showcase/prepare_host.py --host "$HOST" --span "$GITHUB_WORKSPACE" --flutter-registry "$RUNNER_TEMP/span-flutter-registry.json"
       - name: Build real Flutter release AAR from pinned module
         run: |
           cp -R flutter-embed-reference/packages/flutter_embed packages/flutter_embed

@@ -111,15 +111,27 @@ private data class FocusField(val title:String,val detail:String,val initial:Boo
     Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(16.dp)){
         when(usage){
             "width-alignment"->{
-                SpanButton({count++},modifier=Modifier.fillMaxWidth()){Text("Full Width Button")}
+                SpanButton({count++},modifier=Modifier.fillMaxWidth()){Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.Center){Text("Full Width Button")}}
                 listOf("Start" to Alignment.Start,"Center" to Alignment.CenterHorizontally,"End" to Alignment.End).forEach{(label,align)->
-                    SpanButton({count++},modifier=Modifier.align(align),variant=SpanVariant.Secondary,size=SpanSize.Small){Text(label)}
+                    SpanButton({count++},modifier=Modifier.align(align),variant=SpanVariant.Secondary,size=SpanSize.Small){Text(label,color=SpanTheme.colors.accent)}
                 }
             }
             "with-icons"->{
-                SpanButton({count++},modifier=Modifier.fillMaxWidth()){FocusIcon("add");Text("Add Member")}
-                SpanButton({count++},modifier=Modifier.fillMaxWidth(),variant=SpanVariant.Secondary){Text("Download");FocusIcon("download")}
-                SpanButton({count++},modifier=Modifier.fillMaxWidth(),variant=SpanVariant.Danger){FocusIcon("delete",15);Text("Delete")}
+                SpanButton({count++},modifier=Modifier.fillMaxWidth()){
+                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp,Alignment.CenterHorizontally),verticalAlignment=Alignment.CenterVertically){
+                        FocusIcon("add");Text("Add Member")
+                    }
+                }
+                SpanButton({count++},modifier=Modifier.fillMaxWidth(),variant=SpanVariant.Secondary){
+                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp,Alignment.CenterHorizontally),verticalAlignment=Alignment.CenterVertically){
+                        Text("Download",color=SpanTheme.colors.accent);FocusIcon("download",tint=SpanTheme.colors.accent)
+                    }
+                }
+                SpanButton({count++},modifier=Modifier.fillMaxWidth(),variant=SpanVariant.Danger){
+                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp,Alignment.CenterHorizontally),verticalAlignment=Alignment.CenterVertically){
+                        FocusIcon("delete",15);Text("Delete")
+                    }
+                }
             }
             "icon-only"->{
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){

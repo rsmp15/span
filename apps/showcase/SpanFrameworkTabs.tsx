@@ -5,6 +5,7 @@ import {useAppTheme} from '../../contexts/app-theme-context';
 import snippets from '../../span-data/snippets.json';
 import media from '../../span-data/manifest.json';
 import focused from '../../span-data/focused.json';
+import flutterRegistry from '../../span-data/flutter-registry.json';
 
 type Framework='flutter'|'kotlin'|'swift';
 type Snippet={code:string;source:string;implementation?:string};
@@ -18,6 +19,7 @@ const names:Record<Framework,string>={flutter:'Flutter',kotlin:'Kotlin',swift:'S
 const languages:Framework[]=['flutter','kotlin','swift'];
 const sourceMap=snippets as Record<string,Record<Framework,Snippet>>;
 const recordings=(media as {videos:Recording[]}).videos??[];
+const flutterIds=new Set<string>(flutterRegistry as string[]);
 export function SpanFrameworkTabs({componentId,referenceVariant,referenceChoices,onReferenceSelect,children}:{componentId:string;referenceVariant?:string;referenceChoices?:ReferenceChoice[];onReferenceSelect?:(id:string)=>void;children?:React.ReactNode}){
  const insets=useSafeAreaInsets(), {isDark}=useAppTheme();
  const [language,setLanguage]=useState<Framework>('flutter');
@@ -25,9 +27,19 @@ export function SpanFrameworkTabs({componentId,referenceVariant,referenceChoices
  const [copied,setCopied]=useState(false);
  const [remoteRecording,setRemoteRecording]=useState<Recording>();
  const [loadingRecording,setLoadingRecording]=useState(false);
+ const [kotlinCatalog,setKotlinCatalog]=useState<string[]>();
+ useEffect(()=>{
+   let active=true;
+   if(Platform.OS!=='android')return;
+   Promise.resolve(NativeModules.SpanHost?.getKotlinCatalog?.()).then(ids=>{
+     if(active)setKotlinCatalog(Array.isArray(ids)?ids.filter(id=>typeof id==='string'):[]);
+   }).catch(()=>{if(active)setKotlinCatalog([])});
+   return()=>{active=false};
+ },[]);
  const id=componentId==='typography'?'text':componentId, theme=isDark?'dark':'light';
  const focusedConfig=(focused as {variants:Record<string,string[]>;source:Partial<Record<Framework,Snippet>>});
- const isFocused=language!=='swift'&&Boolean(referenceVariant&&focusedConfig.variants[id]?.includes(referenceVariant));
+ const nativeSupported=language==='flutter'?flutterIds.has(id):language==='kotlin'?Boolean(kotlinCatalog?.includes(id)):false;
+ const isFocused=nativeSupported&&Boolean(referenceVariant&&focusedConfig.variants[id]?.includes(referenceVariant));
  const source=isFocused?focusedConfig.source[language]:sourceMap[id]?.[language], localRecording=recordings.find(v=>verifiedRecording(v,id));
  const recording=localRecording??(remoteRecording&&verifiedRecording(remoteRecording,id)?remoteRecording:undefined);
  useEffect(()=>{
@@ -40,7 +52,7 @@ export function SpanFrameworkTabs({componentId,referenceVariant,referenceChoices
    return()=>{active=false;abort.abort();clearTimeout(timer)};
  },[language,id,localRecording]);
  const fg=isDark?'#fafafa':'#18181b',bg=isDark?'#18181b':'#ffffff',muted=isDark?'#a1a1aa':'#71717a',segment=isDark?'#27272a':'#eeeef0';
- const live=Platform.OS==='android'&&(language==='flutter'||language==='kotlin');
+ const live=Platform.OS==='android'&&nativeSupported;
  const video=Platform.OS==='android'&&language==='swift'&&!!recording;
  return <View style={{flex:1,backgroundColor:bg}}>
  {mode==='reference'&&children?children:<View style={[styles.panel,{paddingTop:insets.top+138,paddingBottom:insets.bottom+12}]}>
@@ -56,7 +68,7 @@ export function SpanFrameworkTabs({componentId,referenceVariant,referenceChoices
  <View style={{flex:1,overflow:'hidden',borderRadius:20,backgroundColor:segment}}><NativeSurface key={language+':'+id+':'+theme+':'+(isFocused?referenceVariant:'family')} framework={language} componentId={id} theme={theme} variant={referenceVariant??''} style={{flex:1}}/></View>
  {referenceVariant?<Text style={{color:muted,fontSize:10}}>Reference: {referenceVariant.replace(/-/g,' ')}. {isFocused?"This usage example has a dedicated native implementation.":"Native preview displays the supported family example."}</Text>:null}</View>
  :video&&NativeSurface?<View style={{flex:1,gap:8}}><Text style={{fontSize:12,color:muted}}>SwiftUI · Verified native iOS recording</Text><NativeSurface framework="video" componentId={id} variant="" theme={theme} file={recording!.file} sha256={recording!.sha256} bytes={recording!.bytes} style={{flex:1}}/><Text style={{fontSize:11,color:muted}}>{recording!.device?.name} · {recording!.interaction}</Text></View>
- :<View style={{flex:1,alignItems:'center',justifyContent:'center',gap:10,padding:24}}><Text style={{color:fg,fontWeight:'700',fontSize:18}}>{language==='swift'&&loadingRecording?'Checking for verified iOS preview…':names[language]+' preview unavailable'}</Text><Text style={{color:muted,textAlign:'center'}}>SwiftUI runs on iOS, not Android. A genuine iOS recording will appear when published; the source is available.</Text><Pressable onPress={()=>setMode('source')}><Text style={{color:'#0485f7'}}>View source</Text></Pressable></View>}
+ :<View style={{flex:1,alignItems:'center',justifyContent:'center',gap:10,padding:24}}><Text style={{color:fg,fontWeight:'700',fontSize:18}}>{language==='swift'&&loadingRecording?'Checking for verified iOS preview…':language==='kotlin'&&!kotlinCatalog?'Checking native Kotlin registry…':names[language]+' preview unavailable'}</Text><Text style={{color:muted,textAlign:'center'}}>{language==='swift'?'SwiftUI runs on iOS, not Android. A genuine iOS recording will appear when published; the source is available.':names[language]+' has no live preview for this component in this build. The source remains available.'}</Text><Pressable onPress={()=>setMode('source')}><Text style={{color:'#0485f7'}}>View source</Text></Pressable></View>}
  </View>}
  <View style={[styles.top,{top:insets.top+48,backgroundColor:bg,borderColor:segment}]}><View style={[styles.seg,{backgroundColor:segment}]}>
  {languages.map(f=><Pressable key={f} testID={'language-'+f} accessibilityRole="tab" accessibilityState={{selected:language===f}} onPress={()=>{setLanguage(f);setMode('native');setCopied(false)}} style={[styles.tab,language===f&&{backgroundColor:bg}]}><Text style={{color:language===f?fg:muted,fontSize:13,fontWeight:language===f?'700':'500'}}>{names[f]}</Text></Pressable>)}

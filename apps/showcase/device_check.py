@@ -1,5 +1,5 @@
 """Native runtime assertions. Screenshots/XML are captured after each assertion."""
-import pathlib, subprocess, time, xml.etree.ElementTree as E, re, sys
+import pathlib, subprocess, time, xml.etree.ElementTree as E, re, sys, json
 out=pathlib.Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 def adb(*args):return subprocess.check_output(["adb",*args])
 def dump():
@@ -111,6 +111,23 @@ def unavailable_toggle(label_name,name):
     n=await_control(lookup,label_name+" stays disabled")
     assert control_bounds(n)==bounds and n.get("checked")==state,(state,n.attrib)
     shot(name+"-after");print(name,bounds,"disabled and unchanged",state)
+def assert_centered_kotlin_label(label_text,tolerance_fraction):
+    # The Compose accessibility tree exposes both the clickable button bounds
+    # and its separate text child, so reject left aligned full-width content.
+    def lookup(root):
+        for parent in root.iter("node"):
+            if parent.get("clickable")!="true" or parent.get("enabled")!="true":continue
+            for child in parent.iter("node"):
+                if child is not parent and child.get("text")==label_text:
+                    return parent,child
+        return None
+    parent,child=await_control(lookup,"clickable Compose button with label "+label_text)
+    button=control_bounds(parent);title=control_bounds(child)
+    assert len(button)==4 and len(title)==4
+    width=button[2]-button[0]
+    delta=abs((title[0]+title[2])/2-(button[0]+button[2])/2)
+    assert width>0 and delta<=width*tolerance_fraction,(label_text,button,title,delta)
+    print("Centered Kotlin label", label_text, "anchor drift",round(delta,1),"px of",width)
 def focused_button_examples(language):
     counter="Pressed" if language=="flutter" else "Clicks"
     name=language.capitalize()
@@ -123,6 +140,9 @@ def focused_button_examples(language):
         tap_variant(variant);find(name+" · Live native focused example",60)
         find("Reference: "+variant.replace("-"," "),30)
         for control in controls:find(control,30)
+        if language=="kotlin" and variant=="width-alignment":assert_centered_kotlin_label("Full Width Button",.05)
+        if language=="kotlin" and variant=="with-icons":
+            for label_text in controls:assert_centered_kotlin_label(label_text,.10)
         find(counter+": 0",30);shot("button-"+language+"-"+variant+"-before")
         tap(action);find(counter+": 1",30);shot("button-"+language+"-"+variant+"-after")
         print(language,variant,"counter 0->1")
@@ -170,4 +190,11 @@ tap("language-kotlin");find("Kotlin · Live native family example",60);tap("Prim
 # Return to home and reopen, ensuring view lifecycle can re-create actual native engines.
 tap("Navigate up");tap("Navigate up");tap("Components");swipe(False);tap("Button")
 find("Small Button",60);scroll_to("Pressed: 0");shot("18-reopened-flutter")
+registry_log=adb("logcat","-d","-s","SpanHost:I","*:S").decode(errors="replace")
+registries=re.findall(r"Kotlin native registry: ([a-z0-9,-]+)",registry_log)
+assert registries,"Native Kotlin registry bridge did not report actual registry"
+actual=set(registries[-1].split(","));documented={row["id"] for row in json.loads(pathlib.Path("catalog/components.json").read_text())["components"]}
+assert {"button","checkbox","switch","motion-button"}<=actual
+(out/"kotlin-runtime-registry.json").write_text(json.dumps({"registered":sorted(actual),"documented":sorted(documented),"registeredAndDocumented":sorted(actual&documented),"missingFromRuntime":sorted(documented-actual)},indent=2)+"\n")
+print(f"Kotlin runtime registry: {len(actual&documented)} of {len(documented)} documented families; missing {sorted(documented-actual)}")
 print("Actual native state changes verified: Flutter + Kotlin button counters, focused width/icon controls, checkbox + switch toggles and disabled states, source links and copy.")

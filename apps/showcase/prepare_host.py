@@ -4,6 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 p=argparse.ArgumentParser()
 p.add_argument("--host",required=True,type=pathlib.Path)
 p.add_argument("--span",required=True,type=pathlib.Path)
+p.add_argument("--flutter-registry",required=True,type=pathlib.Path)
 a=p.parse_args();host=a.host.resolve();span=a.span.resolve()
 overlay=span/"apps/showcase";example=host/"example";src=example/"src"
 def rep(path,old,new):
@@ -83,8 +84,16 @@ for path in src.rglob("*.tsx"):
 data=src/"span-data";data.mkdir(exist_ok=True)
 components=json.loads((span/"catalog/components.json").read_text())["components"]
 snippets=json.loads((span/"packages/docs-web/src/snippets.json").read_text())
-assert len(components)==106 and len(snippets)==106
+catalog_ids={row["id"] for row in components}
+assert len(catalog_ids)==len(components) and catalog_ids==set(snippets),(len(catalog_ids),len(snippets))
 assert all(all(x in snippets[c["id"]] for x in ("flutter","kotlin","swift")) for c in components)
+flutter_ids=json.loads(a.flutter_registry.read_text())
+assert isinstance(flutter_ids,list) and len(flutter_ids)==len(set(flutter_ids))
+assert all(isinstance(id,str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",id) for id in flutter_ids)
+assert {"button","motion-button"}<=set(flutter_ids)
+flutter_supported=sorted(set(flutter_ids)&catalog_ids)
+(data/"flutter-registry.json").write_text(json.dumps(flutter_supported,indent=2)+"\n")
+print(f"Actual Flutter native registry: {len(flutter_supported)} of {len(catalog_ids)} documented families")
 for name,file in [("snippets.json",span/"packages/docs-web/src/snippets.json"),("components.json",span/"catalog/components.json"),("reference.json",span/"catalog/showcase-reference.json")]:shutil.copy2(file,data/name)
 media_root=span/"packages/docs-web/public/native-videos";bundled=host/"span-native-media";bundled.mkdir(exist_ok=True)
 manifest={"schemaVersion":1,"videos":[]}
@@ -101,6 +110,7 @@ if (media_root/"manifest.json").is_file():
 head=subprocess.check_output(["git","-C",str(span),"rev-parse","HEAD"],text=True).strip()
 focused={"variants":{"button":["sizes","variants","disabled-state","width-alignment","with-icons","icon-only"],"checkbox":["basic-usage","states"],"switch":["default","states"]},"source":{}}
 reference=json.loads((data/"reference.json").read_text())
+assert {row["spanComponentId"] for row in reference["components"]}<=catalog_ids
 by_component={row["spanComponentId"]:{v["id"] for v in row["variantEntries"]} for row in reference["components"]}
 for component,variants in focused["variants"].items():
     assert set(variants)<=by_component[component],(component,variants)
@@ -138,8 +148,8 @@ rep(list_path,"      </ListGroup>\n    </ScreenScrollView>",'''
       </ListGroup>
     </ScreenScrollView>''')
 extra=src/"app/(home)/components/span";extra.mkdir(exist_ok=True);shutil.copy2(overlay/"SpanExtraRoute.tsx",extra/"[id].tsx")
-rep(src/"app/(home)/index.tsx","count: COMPONENTS.length,","count: 106,")
+rep(src/"app/(home)/index.tsx","count: COMPONENTS.length,",f"count: {len(components)},")
 shutil.copy2(span/"NOTICE",host/"SPAN-NOTICE")
 shutil.copy2(span/"packages/kotlin/LICENSE.beui-MIT",host/"SPAN-MOTION-LICENSE")
-(host/"SPAN-SOURCE-PROVENANCE.json").write_text(json.dumps({"upstream":"https://github.com/heroui-inc/heroui-native","upstreamCommit":"13a45304e1996711ab0dc15f700d24d2027a5b6a","licensedSource":"Apache-2.0","referenceScreens":38,"componentCatalogCount":106,"referenceVariantEntries":197,"replacedArtwork":assets,"replacedRemoteMedia":len(remote),"focusedReferenceVariants":focused["variants"],"scope":"Original RN reference app. Actual Flutter/Compose family previews and independently ported focused usages listed above. Swift source or verified iOS recording. No complete variant-level native parity claim."},indent=2)+"\n")
-print(f"Prepared exact original Expo host: 38 references, 106 routes, {len(assets)} local illustrations, {len(remote)} replaced remote sample media")
+(host/"SPAN-SOURCE-PROVENANCE.json").write_text(json.dumps({"upstream":"https://github.com/heroui-inc/heroui-native","upstreamCommit":"13a45304e1996711ab0dc15f700d24d2027a5b6a","licensedSource":"Apache-2.0","referenceScreens":reference["referenceComponentCount"],"componentCatalogCount":len(components),"referenceVariantEntries":reference["referenceVariantEntryCount"],"flutterRegisteredCount":len(flutter_supported),"kotlinRegistry":"Resolved at runtime by SpanHost.getKotlinCatalog","replacedArtwork":assets,"replacedRemoteMedia":len(remote),"focusedReferenceVariants":focused["variants"],"scope":"Original RN reference app. Actual Flutter/Compose family previews and independently ported focused usages listed above. Swift source or verified iOS recording. No complete variant-level native parity claim."},indent=2)+"\n")
+print(f"Prepared exact original Expo host: {reference['referenceComponentCount']} references, {len(components)} routes, {len(assets)} local illustrations, {len(remote)} replaced remote sample media")
