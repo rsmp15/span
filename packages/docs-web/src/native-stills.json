@@ -1135,7 +1135,16 @@
       "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
       "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
       "assertedBefore": "Glass status: Ready",
-      "assertedAfter": "Glass status: Search: Mountains"
+      "assertedAfter": "Glass status: Search: Mountains",
+      "thumbnail": {
+        "file": "flutter/glass-search-bar.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 10826,
+        "sha256": "a031bc74191274ee7959333fab2c03b94f280d8884aced0d0a786ea6ef7d850d",
+        "sourceSha256": "401fd91c01292f9409e880827364e7d878bd64b09cb5e1454d72ca6211159c26",
+        "ssim": 0.990915
+      }
     },
     {
       "componentId": "glass-slider",
@@ -1161,7 +1170,16 @@
       "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
       "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
       "assertedBefore": "Glass status: Ready",
-      "assertedAfter": "Glass status: Volume 85%"
+      "assertedAfter": "Glass status: Volume 85%",
+      "thumbnail": {
+        "file": "flutter/glass-slider.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 5270,
+        "sha256": "cdf731974ea457f0cff94ea5e1ccb9bafefe22fa65bd3cfaa3db96014f4beb54",
+        "sourceSha256": "ed4bcc04847433b34cf752d8a514e07caaa8ec42a7f32fde4f72cd5595ae1059",
+        "ssim": 0.994212
+      }
     },
     {
       "componentId": "glass-switch",
@@ -1187,7 +1205,16 @@
       "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
       "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
       "assertedBefore": "Glass status: Ready",
-      "assertedAfter": "Glass status: On"
+      "assertedAfter": "Glass status: On",
+      "thumbnail": {
+        "file": "flutter/glass-switch.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 5228,
+        "sha256": "9a9e6e6d9ad63a0d9e4ce7249e42edd20bee6d2adb3108b39f3681a5455b10fa",
+        "sourceSha256": "ba9e84c5cb693a6bfefee69effa30142cdb92c7ceabf33045614e98441e41ace",
+        "ssim": 0.994254
+      }
     },
     {
       "componentId": "glass-menu",
@@ -1213,7 +1240,16 @@
       "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
       "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
       "assertedBefore": "Glass status: Ready",
-      "assertedAfter": "Glass status: Rename"
+      "assertedAfter": "Glass status: Rename",
+      "thumbnail": {
+        "file": "flutter/glass-menu.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 5190,
+        "sha256": "d82d515afa631bfdc021cadb1ad63c55c0bc733d9901be285ef5a8a6c5e9df3e",
+        "sourceSha256": "74b15c031fa3c761865d3af1382736d665f0b300d33cb3f9bcf5b577c75e8cd8",
+        "ssim": 0.993891
+      }
     },
     {
       "componentId": "glass-card",
@@ -1239,7 +1275,16 @@
       "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
       "captureHarnessCommit": "d7b04539b1fe42e58ff64f1a3c19f3e84d5cc86f",
       "assertedBefore": "Glass status: Ready",
-      "assertedAfter": "Glass status: Saved"
+      "assertedAfter": "Glass status: Saved",
+      "thumbnail": {
+        "file": "flutter/glass-card.thumb.webp",
+        "width": 220,
+        "height": 488,
+        "bytes": 5948,
+        "sha256": "03ad0c92b981ced7589befb1c4850ae9112cf0fcfadafff58ebb1b4a2821ff8f",
+        "sourceSha256": "f4694aaaa9a04d62ea74434e69489897e8cb17f64f66e89cf89c6ca390ed4ac9",
+        "ssim": 0.993837
+      }
     }
   ]
 }

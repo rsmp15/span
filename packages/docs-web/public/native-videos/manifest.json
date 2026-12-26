@@ -20723,6 +20723,647 @@
           "maxTimestampDeltaUs": 0
         }
       }
+    },
+    {
+      "componentId": "glass-button",
+      "framework": "flutter",
+      "file": "flutter/glass-button.mp4",
+      "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "osVersion": "15 (API 35)",
+        "simulator": true
+      },
+      "interaction": "Android translucent fallback: actual Continue tap changes Ready to Pressed. Original measured native screenrecord; not optical glass or iOS evidence.",
+      "durationMs": 4679,
+      "width": 540,
+      "height": 1200,
+      "bytes": 55078,
+      "sha256": "c2fcb341b7961cf664bbee28efc7bdce713e7730c8fe39c857ebb040e39c54a6",
+      "theme": "light",
+      "implementationCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "captureNote": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 4679 ms; delivered 4679 ms; timeline scale 1; 11 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Glass status: Ready",
+        "assertedAfter": "Glass status: Pressed",
+        "beforeSha256": "f64c4619a77799647aeef2ea53dc568d9b0a82e0d03555d0e27ce08188c04697",
+        "afterSha256": "06477452f229e7581cc341d252cdcf4793ee1cc0dcc35cfa5302220bf4063507",
+        "gestureBoundsPx": [
+          211,
+          321,
+          329,
+          384
+        ],
+        "gestureDeviceSizePx": [
+          540,
+          1200
+        ],
+        "originalArtifactId": 17936233343,
+        "originalArtifactSha256": "02b670da660cc954cfab4110a0a642f3cefd55fe4bef15a89c91bcc41d77e8fb",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17936233343",
+        "apkSourceRun": "52011198987",
+        "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+        "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "recording": {
+          "method": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 4679,
+          "timelineScale": 1,
+          "normalizedDurationMs": 4679,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 11,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 11,
+          "maxOriginalPresentationPtsErrorMs": 0,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940084294,
+        "artifactSha256": "31eff27e73b6b38fddf3b36b344a3077c290bea7f831c171cb67c851ed03b6d3",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52021829391/artifacts/17940084294"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/glass-button.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 4392,
+          "sha256": "f1da162de13e8a3de0e1379ac6de62b30e3ed9f8edcb02d1f25a233d444c67f8"
+        },
+        "animation": {
+          "file": "flutter/glass-button.animated.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 5738,
+          "sha256": "20aea9eecc51af7cd7d3d7580a1f095d95b7adc44a72c508bd017638274a3820"
+        },
+        "durationMs": 4625,
+        "sourceSha256": "c2fcb341b7961cf664bbee28efc7bdce713e7730c8fe39c857ebb040e39c54a6"
+      },
+      "webm": {
+        "file": "flutter/glass-button.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 4679,
+        "bytes": 22570,
+        "sha256": "5c33751d6463d4d80b41a7f97b67d55449ee9ff6662de41c1e71a3bd5d9f1295",
+        "sourceSha256": "c2fcb341b7961cf664bbee28efc7bdce713e7730c8fe39c857ebb040e39c54a6",
+        "ssim": 0.998232181818182,
+        "timelineVerification": {
+          "frameCount": 11,
+          "maxTimestampDeltaUs": 378
+        }
+      }
+    },
+    {
+      "componentId": "glass-toolbar",
+      "framework": "flutter",
+      "file": "flutter/glass-toolbar.mp4",
+      "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "osVersion": "15 (API 35)",
+        "simulator": true
+      },
+      "interaction": "Android translucent fallback: actual Like action changes Ready to Liked. Original measured native screenrecord; not optical glass or iOS evidence.",
+      "durationMs": 3383,
+      "width": 540,
+      "height": 1200,
+      "bytes": 53718,
+      "sha256": "84517e722e4a49feb298e4288192ee9c1dbc762f25d7138a95977bd42b59ad73",
+      "theme": "light",
+      "implementationCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "captureNote": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 3383 ms; delivered 3383 ms; timeline scale 1; 8 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Glass status: Ready",
+        "assertedAfter": "Glass status: Liked",
+        "beforeSha256": "e484959b4c5d5b83b60cbef6ce3a5bf7a73e75633651d2298777ebb8013a09d7",
+        "afterSha256": "c6b6726190d97b345e0f9d8da858eaddcbe74412a75d40a09ef41fc37cc104f8",
+        "gestureBoundsPx": [
+          264,
+          337,
+          303,
+          367
+        ],
+        "gestureDeviceSizePx": [
+          540,
+          1200
+        ],
+        "originalArtifactId": 17936233343,
+        "originalArtifactSha256": "02b670da660cc954cfab4110a0a642f3cefd55fe4bef15a89c91bcc41d77e8fb",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17936233343",
+        "apkSourceRun": "52011198987",
+        "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+        "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "recording": {
+          "method": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 3383,
+          "timelineScale": 1,
+          "normalizedDurationMs": 3383,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 8,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 8,
+          "maxOriginalPresentationPtsErrorMs": 0,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940084294,
+        "artifactSha256": "31eff27e73b6b38fddf3b36b344a3077c290bea7f831c171cb67c851ed03b6d3",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52021829391/artifacts/17940084294"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/glass-toolbar.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 4646,
+          "sha256": "0fb3df2ed3beeaa9cb89bd10ab92d9fb2cf9d4f00d0692d15970f2dfab78d55d"
+        },
+        "animation": {
+          "file": "flutter/glass-toolbar.animated.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 6464,
+          "sha256": "37c15ef5a59508157c2f10b518d128ce09e2e14f076de3ada48daf4c4b1ca8f1"
+        },
+        "durationMs": 3375,
+        "sourceSha256": "84517e722e4a49feb298e4288192ee9c1dbc762f25d7138a95977bd42b59ad73"
+      },
+      "webm": {
+        "file": "flutter/glass-toolbar.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 3383,
+        "bytes": 23173,
+        "sha256": "c3637150a44f6a66913fa0c13fa5962bc1bee210e69db5c5329a4a991f58f2a4",
+        "sourceSha256": "84517e722e4a49feb298e4288192ee9c1dbc762f25d7138a95977bd42b59ad73",
+        "ssim": 0.998444875,
+        "timelineVerification": {
+          "frameCount": 8,
+          "maxTimestampDeltaUs": 433
+        }
+      }
+    },
+    {
+      "componentId": "glass-tab-bar",
+      "framework": "flutter",
+      "file": "flutter/glass-tab-bar.mp4",
+      "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "osVersion": "15 (API 35)",
+        "simulator": true
+      },
+      "interaction": "Android translucent fallback: actual Explore tab selection. Original measured native screenrecord; not optical glass or iOS evidence.",
+      "durationMs": 4449,
+      "width": 540,
+      "height": 1200,
+      "bytes": 121823,
+      "sha256": "0ae1da1b93821cd498eb41c0f7587acc99990b35d6d4070184efdbca2876a06b",
+      "theme": "light",
+      "implementationCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "captureNote": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 4449 ms; delivered 4449 ms; timeline scale 1; 22 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Glass status: Ready",
+        "assertedAfter": "Glass status: Explore",
+        "beforeSha256": "e11841fde15c8b2b8ea8177db2e5c45afb4f18f5f296b5a6122cc265aa58ba64",
+        "afterSha256": "33f4539b45f47baf63c59552377c4043f4d1a1359c472aa99dcdbe687c04f9f1",
+        "gestureBoundsPx": [
+          194,
+          315,
+          346,
+          389
+        ],
+        "gestureDeviceSizePx": [
+          540,
+          1200
+        ],
+        "originalArtifactId": 17936233343,
+        "originalArtifactSha256": "02b670da660cc954cfab4110a0a642f3cefd55fe4bef15a89c91bcc41d77e8fb",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17936233343",
+        "apkSourceRun": "52011198987",
+        "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+        "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "recording": {
+          "method": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 4449,
+          "timelineScale": 1,
+          "normalizedDurationMs": 4449,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 22,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 22,
+          "maxOriginalPresentationPtsErrorMs": 0,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940084294,
+        "artifactSha256": "31eff27e73b6b38fddf3b36b344a3077c290bea7f831c171cb67c851ed03b6d3",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52021829391/artifacts/17940084294"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/glass-tab-bar.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 4506,
+          "sha256": "3aed8e1c8813dd2ccb41204cc260455e0e32566fc1e77112348e8b93aa0dd386"
+        },
+        "animation": {
+          "file": "flutter/glass-tab-bar.animated.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 13440,
+          "sha256": "d2275c71e540f32b3d497b49ae7f620c37d242b25378bcee542903b8b1e124fe"
+        },
+        "durationMs": 4500,
+        "sourceSha256": "0ae1da1b93821cd498eb41c0f7587acc99990b35d6d4070184efdbca2876a06b"
+      },
+      "webm": {
+        "file": "flutter/glass-tab-bar.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 4449,
+        "bytes": 33884,
+        "sha256": "1166f9f7b35b9da9c785224417cfdf47fd06eb8bbc556218ad61ca1b0bf74df2",
+        "sourceSha256": "0ae1da1b93821cd498eb41c0f7587acc99990b35d6d4070184efdbca2876a06b",
+        "ssim": 0.9960886363636363,
+        "timelineVerification": {
+          "frameCount": 22,
+          "maxTimestampDeltaUs": 478
+        }
+      }
+    },
+    {
+      "componentId": "glass-navigation-bar",
+      "framework": "flutter",
+      "file": "flutter/glass-navigation-bar.mp4",
+      "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "osVersion": "15 (API 35)",
+        "simulator": true
+      },
+      "interaction": "Android translucent fallback: actual More action changes Ready to More. Original measured native screenrecord; not optical glass or iOS evidence.",
+      "durationMs": 3747,
+      "width": 540,
+      "height": 1200,
+      "bytes": 54847,
+      "sha256": "642a1f7dc44978f270e85227edde7d0d09ea675385102f06a422b779287003af",
+      "theme": "light",
+      "implementationCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "captureNote": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 3747 ms; delivered 3747 ms; timeline scale 1; 11 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Glass status: Ready",
+        "assertedAfter": "Glass status: More",
+        "beforeSha256": "0302051bdc046d36e49077145af5994e8698521561b61c1be5e1fd022349c917",
+        "afterSha256": "d02877601d8e37214c78564752721b37a9bc7c63b14774123990ad7dcf9d79a6",
+        "gestureBoundsPx": [
+          419,
+          195,
+          482,
+          258
+        ],
+        "gestureDeviceSizePx": [
+          540,
+          1200
+        ],
+        "originalArtifactId": 17937356138,
+        "originalArtifactSha256": "6321da9564847cba80357b9c6630485ca721193ee2186c82616115294bf0d2bc",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17937356138",
+        "apkSourceRun": "52011198987",
+        "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+        "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "recording": {
+          "method": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 3747,
+          "timelineScale": 1,
+          "normalizedDurationMs": 3747,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 11,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 11,
+          "maxOriginalPresentationPtsErrorMs": 0,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940084294,
+        "artifactSha256": "31eff27e73b6b38fddf3b36b344a3077c290bea7f831c171cb67c851ed03b6d3",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52021829391/artifacts/17940084294"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/glass-navigation-bar.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 4652,
+          "sha256": "a0f0b20d999c3b0e6edfae64723838d03fbfe64bc764e2d45c3ea5207f7b646d"
+        },
+        "animation": {
+          "file": "flutter/glass-navigation-bar.animated.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 6708,
+          "sha256": "6f77560dfbcb46e9839ac2415af5bd3acdc1c1dc27aa8fc11113a8e2f849cf74"
+        },
+        "durationMs": 3750,
+        "sourceSha256": "642a1f7dc44978f270e85227edde7d0d09ea675385102f06a422b779287003af"
+      },
+      "webm": {
+        "file": "flutter/glass-navigation-bar.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 3746,
+        "bytes": 22742,
+        "sha256": "f419129f13c9d5ec8fca4d256f418f090efac0277c3ddd8324d7937665f19d84",
+        "sourceSha256": "642a1f7dc44978f270e85227edde7d0d09ea675385102f06a422b779287003af",
+        "ssim": 0.9982719999999999,
+        "timelineVerification": {
+          "frameCount": 11,
+          "maxTimestampDeltaUs": 489
+        }
+      }
+    },
+    {
+      "componentId": "glass-morphing-controls",
+      "framework": "flutter",
+      "file": "flutter/glass-morphing-controls.mp4",
+      "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "osVersion": "15 (API 35)",
+        "simulator": true
+      },
+      "interaction": "Android translucent fallback: actual native control state changes Ready to Joined. Original measured native screenrecord; not optical glass or iOS evidence.",
+      "durationMs": 4172,
+      "width": 540,
+      "height": 1200,
+      "bytes": 96587,
+      "sha256": "16d71f00a4891d5cb57a9daab33375c99465edcbe33effcd26f4d869f3d93544",
+      "theme": "light",
+      "implementationCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "captureNote": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 4172 ms; delivered 4172 ms; timeline scale 1; 18 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Glass status: Ready",
+        "assertedAfter": "Glass status: Joined",
+        "beforeSha256": "ae29732752b4bbb3cf7a173d52211cedcef48fa104d821edf1af6bf5a76d27b5",
+        "afterSha256": "a7a33c426369e47a9da44dc28433ca5c113f2c39cdbdfb18e6baf07379841f62",
+        "gestureBoundsPx": [
+          152,
+          318,
+          225,
+          386
+        ],
+        "gestureDeviceSizePx": [
+          540,
+          1200
+        ],
+        "originalArtifactId": 17937356138,
+        "originalArtifactSha256": "6321da9564847cba80357b9c6630485ca721193ee2186c82616115294bf0d2bc",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17937356138",
+        "apkSourceRun": "52011198987",
+        "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+        "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "recording": {
+          "method": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 4172,
+          "timelineScale": 1,
+          "normalizedDurationMs": 4172,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 18,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 25,
+          "maxOriginalPresentationPtsErrorMs": 0,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940084294,
+        "artifactSha256": "31eff27e73b6b38fddf3b36b344a3077c290bea7f831c171cb67c851ed03b6d3",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52021829391/artifacts/17940084294"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/glass-morphing-controls.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 4882,
+          "sha256": "18ca2cd015d99fa8a9112cb6e9e3dc07d392e1f3f55f2412b66a06b15401f124"
+        },
+        "animation": {
+          "file": "flutter/glass-morphing-controls.animated.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 8874,
+          "sha256": "86fe1f89932787fd9472140b9e01050edcd0f1227a284800baa230ec681783f5"
+        },
+        "durationMs": 4125,
+        "sourceSha256": "16d71f00a4891d5cb57a9daab33375c99465edcbe33effcd26f4d869f3d93544"
+      },
+      "webm": {
+        "file": "flutter/glass-morphing-controls.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 4172,
+        "bytes": 28324,
+        "sha256": "deac81616c5785a9a28c16e1f38119b36c4ba1a88927a60399d68b8058acc5c8",
+        "sourceSha256": "16d71f00a4891d5cb57a9daab33375c99465edcbe33effcd26f4d869f3d93544",
+        "ssim": 0.99679688,
+        "timelineVerification": {
+          "frameCount": 25,
+          "maxTimestampDeltaUs": 433
+        }
+      }
+    },
+    {
+      "componentId": "glass-sheet",
+      "framework": "flutter",
+      "file": "flutter/glass-sheet.mp4",
+      "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "osVersion": "15 (API 35)",
+        "simulator": true
+      },
+      "interaction": "Android translucent fallback: actual appearance sheet opens and native Dark selection is applied. Original measured native screenrecord; not optical glass or iOS evidence.",
+      "durationMs": 8357,
+      "width": 540,
+      "height": 1200,
+      "bytes": 260326,
+      "sha256": "2384975049b4f190d98115d253f21526a7ae44eff72531199f28b447cc31b719",
+      "theme": "light",
+      "implementationCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "captureNote": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 8357 ms; delivered 8357 ms; timeline scale 1; 29 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Glass status: Ready",
+        "assertedAfter": "Glass status: Dark",
+        "beforeSha256": "a5641941a190604aa2bf468c88980622d4b21bb6e23cd26a5bb60cde3ae86b80",
+        "afterSha256": "33ddc1080a2f88cef7d473588da0bc43a5a3c35ca07ba894af14f6184c6eac96",
+        "gestureBoundsPx": [
+          201,
+          321,
+          339,
+          384
+        ],
+        "secondaryGestureBoundsPx": [
+          0,
+          1011,
+          540,
+          1084
+        ],
+        "gestureDeviceSizePx": [
+          540,
+          1200
+        ],
+        "originalArtifactId": 17937356138,
+        "originalArtifactSha256": "6321da9564847cba80357b9c6630485ca721193ee2186c82616115294bf0d2bc",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52011198987/artifacts/17937356138",
+        "apkSourceRun": "52011198987",
+        "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+        "captureHarnessCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+        "recording": {
+          "method": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 8357,
+          "timelineScale": 1,
+          "normalizedDurationMs": 8357,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 29,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 31,
+          "maxOriginalPresentationPtsErrorMs": 0,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940084294,
+        "artifactSha256": "31eff27e73b6b38fddf3b36b344a3077c290bea7f831c171cb67c851ed03b6d3",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52021829391/artifacts/17940084294"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/glass-sheet.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 4412,
+          "sha256": "f6c73c0c2d9a4a8c854c540f67c2e35c3ab819ed74e5fae83285f53dbd65f261"
+        },
+        "sourceSha256": "2384975049b4f190d98115d253f21526a7ae44eff72531199f28b447cc31b719"
+      },
+      "webm": {
+        "file": "flutter/glass-sheet.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 8357,
+        "bytes": 47722,
+        "sha256": "3c27a03cc4e4dad41bda418bbf4243c8e6044054857e001c7e6efb84d4348f6a",
+        "sourceSha256": "2384975049b4f190d98115d253f21526a7ae44eff72531199f28b447cc31b719",
+        "ssim": 0.9928672187499998,
+        "timelineVerification": {
+          "frameCount": 31,
+          "maxTimestampDeltaUs": 489
+        }
+      }
+    },
+    {
+      "componentId": "glass-segmented-control",
+      "framework": "flutter",
+      "file": "flutter/glass-segmented-control.mp4",
+      "sourceCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52013726539",
+      "device": {
+        "platform": "android",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
+        "osVersion": "15 (API 35)",
+        "simulator": true
+      },
+      "interaction": "Android translucent fallback: actual Saved segment selected. Original measured native screenrecord; not optical glass or iOS evidence.",
+      "durationMs": 12942,
+      "width": 540,
+      "height": 1200,
+      "bytes": 97077,
+      "sha256": "917581cf4466d72e0f5e27b2104bd0c2b5fddf9fb145c6d0cb657c21079821db",
+      "theme": "light",
+      "implementationCommit": "7325d052d5aacc8fddd6694e2569d80f95f0abf5",
+      "captureNote": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold; final still hold 0 ms. Source capture reported 12942 ms; delivered 12942 ms; timeline scale 1; 21 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Glass status: Ready",
+        "assertedAfter": "Glass status: Saved",
+        "beforeSha256": "85c6cc4995f340ee695895e8c49c88019dc4ba9c305ce067cccd96e9f8b29881",
+        "afterSha256": "c81baddc9a98ff38ba45bd3d84c7ca5ed088a36cb01256641b2a7fb59c20b9f6",
+        "gestureBoundsPx": [
+          346,
+          326,
+          499,
+          378
+        ],
+        "gestureDeviceSizePx": [
+          540,
+          1200
+        ],
+        "originalArtifactId": 17937479489,
+        "originalArtifactSha256": "8ec038d8419e0588fcdb6c6003b21e9d69cfe0802c86d34351ac3b4a8e3ddd27",
+        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52013726539/artifacts/17937479489",
+        "apkSourceRun": "52011198987",
+        "apkSha256": "d2accfc02884c1db26cb36bb1c2022e5361f1a1011926452afce30273afa54ce",
+        "captureHarnessCommit": "612b4781af316e8a902a7fee71e5418a78bb4acf",
+        "recording": {
+          "method": "Original native Android screenrecord, unchanged raw H.264 capture bytes; no generated frames, retiming, re-encoding or artificial final hold",
+          "nativeSourceDurationMs": 12942,
+          "timelineScale": 1,
+          "normalizedDurationMs": 12942,
+          "finalFrameHoldMs": 0,
+          "distinctDecodedFrames": 21,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 27,
+          "maxOriginalPresentationPtsErrorMs": 0,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940084294,
+        "artifactSha256": "31eff27e73b6b38fddf3b36b344a3077c290bea7f831c171cb67c851ed03b6d3",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52021829391/artifacts/17940084294"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "flutter/glass-segmented-control.poster.webp",
+          "width": 252,
+          "height": 560,
+          "bytes": 4996,
+          "sha256": "7bd4d3e226fa1f09995a87eb8843d57ee58cc6cb1d1e83eb9739eedf9fddfd07"
+        },
+        "sourceSha256": "917581cf4466d72e0f5e27b2104bd0c2b5fddf9fb145c6d0cb657c21079821db"
+      },
+      "webm": {
+        "file": "flutter/glass-segmented-control.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 540,
+        "height": 1200,
+        "durationMs": 12942,
+        "bytes": 72873,
+        "sha256": "b4d39733efecdffd5991b0f6112afcec9f50edcc7933a50dd5080ad890514d24",
+        "sourceSha256": "917581cf4466d72e0f5e27b2104bd0c2b5fddf9fb145c6d0cb657c21079821db",
+        "ssim": 0.9972983214285713,
+        "timelineVerification": {
+          "frameCount": 27,
+          "maxTimestampDeltaUs": 311
+        }
+      }
     }
   ]
 }
