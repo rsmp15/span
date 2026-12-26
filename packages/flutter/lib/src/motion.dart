@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'motion_effects.dart';
+import 'beui_fidelity.dart';
 
 /// Independently named native Flutter motion families in the public source tree.
 const spanMotionFamilies = <String>[
@@ -271,7 +272,7 @@ class _FamilyState extends State<SpanMotionFamily> {
   ])));
   Widget toast()=>col([action('Show toast',()=>change('Toast shown',()=>count++),icon:Icons.notifications),AnimatedSize(duration:_motionDuration,child:Column(children:[for(var i=0;i<math.min(count-2,3);i++)Dismissible(key:ValueKey(i+count),onDismissed:(_)=>change('Dismissed',()=>count--),child:panel(Row(children:[const Icon(Icons.check),const SizedBox(width:8),Expanded(child:Text('Changes saved ${i+1}'))])))]))]);
   Widget buildFamily(){switch(widget.family){
-    case 'add-to-cart':return AnimatedSize(duration:_motionDuration,curve:_motionCurve,child:quantity==0?action('Add to cart',()=>change('Quantity: 1',()=>quantity=1),icon:Icons.shopping_cart):Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[IconButton(onPressed:()=>change('Quantity: ${quantity-1}',()=>quantity--),icon:Icon(quantity==1?Icons.delete_outline:Icons.remove)),SpanMotionNumber(value:quantity),IconButton(key:const ValueKey('motion-action'),onPressed:()=>change('Quantity: ${quantity+1}',()=>quantity++),icon:const Icon(Icons.add))]));
+    case 'add-to-cart':return Align(alignment:Alignment.centerLeft,child:SpanBeUiAddToCart(key:const ValueKey('motion-action'),quantity:quantity,onChanged:(v)=>change('Quantity: $v',()=>quantity=v)));
     case 'agent-activity':return col([progress('Agent activity'),for(var i=0;i<3;i++)ListTile(leading:Icon(busy&&i==1?Icons.sync:Icons.check_circle_outline),title:Text(items[i]))]);
     case 'alert':return col([action(opened?'Show alert':'Dismiss alert',()=>change(opened?'Shown':'Dismissed',()=>opened=!opened)),AnimatedSize(duration:_motionDuration,child:opened?const SizedBox.shrink():panel(const Text('Your changes have been saved.')))]);
     case 'animated-badge':return col([Center(child:AnimatedContainer(duration:_motionDuration,padding:const EdgeInsets.all(10),decoration:BoxDecoration(color:selected?Colors.green.shade100:Colors.orange.shade100,borderRadius:BorderRadius.circular(20)),child:AnimatedSwitcher(duration:_motionDuration,child:Text(selected?'Synced':'Syncing',key:ValueKey(selected),style:const TextStyle(color:Colors.black))))),toggle('Sync','Synced',Icons.sync,Icons.check)]);
@@ -280,10 +281,13 @@ class _FamilyState extends State<SpanMotionFamily> {
     case 'before-after':return col([SpanMotionBeforeAfter(before:widget.before??Container(color:Colors.blueGrey,alignment:Alignment.centerLeft,child:const Text('Before')),after:widget.after??Container(color:Colors.teal,alignment:Alignment.centerRight,child:const Text('After')),position:position,onChanged:(v)=>change('Reveal ${(v*100).round()}%',()=>position=v)),action('Reveal after',()=>change('Revealed',()=>position=0))]);
     case 'bookmark-button':return toggle('Save','Saved',Icons.bookmark_border,Icons.bookmark);
     case 'bottom-sheet':return sheet('Bottom sheet');
-    case 'bouncy-accordion':return disclosure('Does it work in Flutter?',const Text('This native motion surface expands with a spring curve.'));
+    case 'bouncy-accordion':return SpanBeUiAccordion(value:opened?(index==0?'one':'two'):null,onChanged:(v)=>change(v==null?'Collapsed':'Expanded',(){opened=v!=null;index=v=='two'?1:0;}),items:const [
+      SpanBeUiAccordionItem('one','Does it work in Flutter?',actionKey:ValueKey('motion-action'),content:Text('This native motion surface expands with a spring curve.')),
+      SpanBeUiAccordionItem('two','Can I use it in my app?',content:Text('Use the native component and supply your own content.'))
+    ]);
     case 'button':return col([toggle('Save changes','Saved',Icons.save_outlined,Icons.check),SpanMotionPress(onPressed:()=>change('Secondary'),child:const Text('Secondary button'))]);
     case 'card':return panel(col([status('Project card'),const Text('Press to select this surface.'),toggle('Select','Selected',Icons.circle_outlined,Icons.check_circle)]));
-    case 'checkbox':return toggle('Accept terms','Accepted',Icons.check_box_outline_blank,Icons.check_box);
+    case 'checkbox':return Align(alignment:Alignment.centerLeft,child:SpanBeUiCheckbox(key:const ValueKey('motion-action'),checked:selected,label:'Accept terms',onChanged:(v)=>change(v?'Accepted':'Unchecked',()=>selected=v)));
     case 'citations':return disclosure('Sources · 3',col([for(var i=0;i<3;i++)ListTile(leading:Text('${i+1}'),title:Text(['Flutter documentation','Dart language guide','Accessibility reference'][i]))]));
     case 'code-block':return col([panel(const Text('main.dart\nvoid main() {\n  runApp(const App());\n}',style:TextStyle(fontFamily:'monospace'))),action('Copy code',(){Clipboard.setData(const ClipboardData(text:'void main() {}'));change('Copied');},icon:Icons.copy)]);
     case 'color-picker':return col([AnimatedContainer(duration:_motionDuration,height:80,decoration:BoxDecoration(color:HSVColor.fromAHSV(1,position*360,.75,.9).toColor(),borderRadius:BorderRadius.circular(12))),Slider(value:position,onChanged:(v)=>change('Hue ${(v*360).round()}',()=>position=v)),action('Next hue',()=>change('Hue changed',()=>position=(position+.25)%1))]);
