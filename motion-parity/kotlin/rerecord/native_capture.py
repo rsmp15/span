@@ -376,8 +376,10 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
             assert len(raw_pts)==sampling['sampleCount'] and sample_error<=1.05,f'Actual sample timestamp mismatch {sample_error}ms'
         else:sample_error=None
         assert duration+1>=round(output_pts[-1]*1000),'Container duration shorter than actual final presentation PTS'
-        hashes=run('ffmpeg','-v','error','-i',str(path),'-f','framemd5','-',timeout=50)
-        unique=len({line.rsplit(',',1)[-1].strip() for line in hashes.splitlines() if line and not line.startswith('#')})
+        hashes=run('ffmpeg','-v','error','-i',str(path),'-map','0:v:0','-fps_mode','passthrough','-enc_time_base','1:90000','-f','framemd5','-',timeout=50)
+        decoded_lines=[line for line in hashes.splitlines() if line and not line.startswith('#')]
+        assert len(decoded_lines)==len(output_pts),'Explicit passthrough frame MD5 count differs from actual presentation PTS count'
+        unique=len({line.rsplit(',',1)[-1].strip() for line in decoded_lines})
         if unique<(3 if autonomous else 1 if presentation else 4 if transient else 2):raise RuntimeError("Native video lacks actual state-change frames")
         if component.startswith('motion-') and not presentation and not sampled and (len(raw_pts)<8 or unique<3):raise RuntimeError('Sparse original native motion capture; retry actual measured framebuffer acquisition')
         # Actual last decoded frame and pre/post screen evidence, for visual review.
@@ -392,12 +394,13 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
         if end_diff>10:raise RuntimeError(f'Actual recorded terminal frame differs materially from observed settled state: {end_diff:.2f}')
         original=dest/'raw';original.mkdir(exist_ok=True)
         rawfile=original/(component+'.mp4');shutil.copyfile(raw,rawfile)
-        raw_hashes=run('ffmpeg','-v','error','-i',str(raw),'-map','0:v:0','-f','framemd5','-',timeout=60)
+        raw_hashes=run('ffmpeg','-v','error','-i',str(raw),'-map','0:v:0','-fps_mode','passthrough','-enc_time_base','1:90000','-f','framemd5','-',timeout=60)
+        assert len([line for line in raw_hashes.splitlines() if line and not line.startswith('#')])==len(raw_pts),'Explicit passthrough original decoded hash count differs from actual coded PTS count'
         native_clock=None
         if not sampled:
             try:native_clock=read_winscope(raw)
             except Exception as exc:native_clock={'status':'UNAVAILABLE','reason':str(exc)}
-        raw_receipt=original/(component+'-frames.json');raw_receipt.write_text(json.dumps({'originalPresentationPtsSeconds':raw_pts,'decodedFrameMd5':raw_hashes.splitlines(),'presentationPtsSeconds':output_pts,'actualInputs':INPUTS,'nativeFrameClock':native_clock},indent=2)+'\n')
+        raw_receipt=original/(component+'-frames.json');raw_receipt.write_text(json.dumps({'originalPresentationPtsSeconds':raw_pts,'decodedFrameMd5':raw_hashes.splitlines(),'decodedFrameMd5Mode':'ffmpeg -fps_mode passthrough -enc_time_base 1:90000; one real decoded checksum per original presentation frame, separately retained native coded PTS','presentationPtsSeconds':output_pts,'actualInputs':INPUTS,'nativeFrameClock':native_clock},indent=2)+'\n')
         sampled_zip=None
         if sampled:
             sampled_zip=original/(component+'-framebuffer.zip')
