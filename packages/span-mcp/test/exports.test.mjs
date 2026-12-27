@@ -18,6 +18,7 @@ test('all available Markdown examples preserve exact snippets, source URLs and n
       assert(md.includes(ex.source),c.id+' '+f+' provenance missing');
       assert(md.includes(ex.sha256),c.id+' '+f+' code hash missing');
       if(ex.implementation)assert(md.includes(ex.implementation));
+      if(ex.copyValidation){assert.equal(ex.copyValidation.sourceSha256,hash(ex.code));assert(md.includes(ex.copyValidation.sourceSha256));assert(md.includes(ex.copyValidation.status));assert(md.includes(ex.copyValidation.job??ex.copyValidation.run));}
     }
     for(const f of Object.keys(snapshot.frameworks)) {
       assert.equal((await readdir(path.join(temp,'docs',f))).length,snapshot.components.filter(c=>Boolean(c.examples[f])).length+2);
@@ -28,6 +29,7 @@ test('all available Markdown examples preserve exact snippets, source URLs and n
     for(const p of ['llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','docs/performance.md','docs/native-format-benchmark.json','docs/native-format-benchmark-revised.json'])assert((await get(p)).length>100);
     const m=JSON.parse(await get('docs/manifest.json'));
     assert.deepEqual(m.counts,snapshot.counts);
+    assert.equal(m.counts.copyValidatedExamples,snapshot.components.reduce((n,c)=>n+Object.values(c.examples).filter(e=>e.copyValidation).length,0));
     assert.equal(hash(await readFile(path.join(temp,'docs/native-format-benchmark-revised.json'))),'1215fd6a08d5b096592b390ade3c7a3ecfd177b1bd53f49b88c7c829c3dba448');
     assert.equal(m.counts.core,44);
     assert.equal(m.counts.motion,62);

@@ -536,7 +536,10 @@
                     }
                   },
                   "encodedBFrames": {
-                    "const": 0
+                    "enum": [
+                      0,
+                      1
+                    ]
                   },
                   "originalPresentationFrameCount": {
                     "type": "integer",
@@ -598,6 +601,261 @@
                     "minimum": 0
                   }
                 }
+              },
+              "nativeRawCompatibility": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sourceFile",
+                  "method",
+                  "sourceTimeBase",
+                  "originalMovieTicks",
+                  "nativeMediaTicks",
+                  "nativePtsTicks",
+                  "nativeFinalSampleDurationTicks",
+                  "containerEdits",
+                  "allEncodedPacketPayloadHashesAndPtsDtsEqual",
+                  "allDecodedFramePixelHashesAndPtsEqual",
+                  "sameSampleTableBytes",
+                  "rawSha256",
+                  "mp4Sha256",
+                  "rawBytes",
+                  "mp4Bytes",
+                  "frameCount",
+                  "width",
+                  "height",
+                  "bFrames",
+                  "webmPresentationPtsMs",
+                  "webmPresentationDurationMs"
+                ],
+                "properties": {
+                  "sourceFile": {
+                    "type": "string",
+                    "pattern": "^raw/swiftui/[a-z0-9]+(?:-[a-z0-9]+)*\\.mov$"
+                  },
+                  "method": {
+                    "type": "string",
+                    "minLength": 4,
+                    "maxLength": 300
+                  },
+                  "sourceTimeBase": {
+                    "const": "1/600"
+                  },
+                  "originalMovieTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 36000000
+                  },
+                  "nativeMediaTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 36000000
+                  },
+                  "nativePtsTicks": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 36000000
+                    }
+                  },
+                  "nativeFinalSampleDurationTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 36000000
+                  },
+                  "containerEdits": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "from",
+                          "to",
+                          "offsets"
+                        ],
+                        "properties": {
+                          "field": {
+                            "const": "ftyp major/compatible brand"
+                          },
+                          "from": {
+                            "const": "qt  "
+                          },
+                          "to": {
+                            "const": "isom"
+                          },
+                          "offsets": {
+                            "const": [
+                              8,
+                              16
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "offset",
+                          "fromTicks",
+                          "toTicks"
+                        ],
+                        "properties": {
+                          "field": {
+                            "const": "mvhd duration"
+                          },
+                          "offset": {
+                            "type": "integer",
+                            "minimum": 20,
+                            "maximum": 25000000
+                          },
+                          "fromTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          },
+                          "toTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "offset",
+                          "fromTicks",
+                          "toTicks"
+                        ],
+                        "properties": {
+                          "field": {
+                            "const": "tkhd duration"
+                          },
+                          "offset": {
+                            "type": "integer",
+                            "minimum": 20,
+                            "maximum": 25000000
+                          },
+                          "fromTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          },
+                          "toTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "offset",
+                          "fromTicks",
+                          "toTicks"
+                        ],
+                        "properties": {
+                          "field": {
+                            "const": "elst duration"
+                          },
+                          "offset": {
+                            "type": "integer",
+                            "minimum": 20,
+                            "maximum": 25000000
+                          },
+                          "fromTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          },
+                          "toTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "allEncodedPacketPayloadHashesAndPtsDtsEqual": {
+                    "const": true
+                  },
+                  "allDecodedFramePixelHashesAndPtsEqual": {
+                    "const": true
+                  },
+                  "sameSampleTableBytes": {
+                    "const": true
+                  },
+                  "rawSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "mp4Sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "rawBytes": {
+                    "type": "integer",
+                    "minimum": 1024,
+                    "maximum": 25000000
+                  },
+                  "mp4Bytes": {
+                    "type": "integer",
+                    "minimum": 1024,
+                    "maximum": 25000000
+                  },
+                  "frameCount": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 240,
+                    "maximum": 2160
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 240,
+                    "maximum": 3840
+                  },
+                  "bFrames": {
+                    "const": 1
+                  },
+                  "webmPresentationPtsMs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 60000
+                    }
+                  },
+                  "webmPresentationDurationMs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 60000
+                    }
+                  }
+                }
               }
             },
             "dependentRequired": {
@@ -617,7 +875,54 @@
                 "apkSha256",
                 "captureHarnessCommit"
               ]
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "nativeRawCompatibility"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "originalArtifactId",
+                    "originalArtifactUrl",
+                    "originalArtifactSha256"
+                  ],
+                  "properties": {
+                    "recording": {
+                      "required": [
+                        "encodedBFrames",
+                        "originalPresentationFrameCount",
+                        "maxOriginalPresentationPtsErrorMs"
+                      ],
+                      "properties": {
+                        "encodedBFrames": {
+                          "const": 1
+                        },
+                        "finalFrameHoldMs": {
+                          "const": 0
+                        },
+                        "maxOriginalPresentationPtsErrorMs": {
+                          "const": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "recording": {
+                      "properties": {
+                        "encodedBFrames": {
+                          "const": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         "allOf": [

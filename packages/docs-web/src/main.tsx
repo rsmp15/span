@@ -24,7 +24,7 @@ const languages: {id:Framework;name:string;setup:string;status:string;url:string
   {id:"swift",name:"SwiftUI",setup:"For iOS 16+, add the local packages/swift package to your Xcode project, link SpanUI and display ExampleView().",status:"Verified at a0aa81b4: all 106 catalog entries traversed, 4 iOS simulator UI tests and 5 Swift package unit tests passed; 62 motion screenshot attachments exported. The web preview is React, not SwiftUI.",url:"https://github.com/rsmp15/span/tree/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift",run:"https://github.com/rsmp15/span/actions/runs/51960355599"},
   {id:"kotlin",name:"Kotlin",setup:"Use JDK 17, Android SDK 35 and Gradle 8.9. Include packages/kotlin :span as an implementation dependency. Call Example() from setContent.",status:"Verified at e4fbf9b5: all 106 catalog navigations and 8 Android API 35 emulator tests passed, with build and unit checks. The web preview is React, not Kotlin.",url:"https://github.com/rsmp15/span/tree/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin",run:"https://github.com/rsmp15/span/actions/runs/51959705693"},
 ];
-type ExampleSnippet={code:string;source:string;implementation?:string;verification?:{status:string;setup:string;packageSource:string;run:string}};
+type ExampleSnippet={code:string;source:string;implementation?:string;copyValidation?:{kind:"flutter-analyze"|"android-compose-compile"|"ios-sdk-compile";run:string;job?:string;sourceCommit:string;sourceSha256:string;status:string};verification?:{status:string;setup:string;packageSource:string;run:string}};
 const data = snippets as Record<string,Partial<Record<Framework,ExampleSnippet>>>;
 const docsRoot="https://github.com/rsmp15/span";
 const items = catalog.categories.flatMap(category=>category.items);
@@ -94,6 +94,7 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
         <div role="tabpanel" aria-labelledby={"preview-"+previewMode} id="native-preview-panel">
           {!snippet?<div className="native-video-notice" role="status">No verified {languages.find(l=>l.id===language)!.name} source or recording is available for {item.title} yet.</div>:previewMode==="native" ? <NativeVideoPreview key={component+"/"+language} recording={recording} title={item.title} fallback={webReference} hasWebReference={hasWebReference}/> : webReference}
         </div>
+        {previewMode==="native"&&recording.status==="available"&&still&&<p className="span-setup mt-3">Separate verified native still: {still.device.name} · {still.width} × {still.height}. <a className="span-source" href={"./native-stills/"+still.file} download>Original screenshot ↓</a></p>}
       </section>
       <section id="usage" className="mt-10"><h2 className="scroll-m-28 text-xl font-semibold mb-3">Usage</h2>
       {snippet?<><div className="span-code overflow-hidden">
@@ -105,7 +106,7 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
           <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><pre><code>{snippet.code}</code></pre></div>
         </div>
         <p className="span-setup mt-4">{meta.setup}</p><p className="span-setup mt-2">{meta.status} Simulator evidence does not establish every variant, physical-device behavior, pixel-perfect fidelity, or exact upstream motion parity.</p>
-        <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={meta.url}>Package setup ↗</a><a className="span-source" href={meta.run}>Verification run ↗</a></div></>: <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><p className="span-setup">No verified source-backed example for this framework. Choose {languages.filter(lang=>data[component][lang.id]).map(lang=>lang.name).join(" or ")}.</p></div>}
+        <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={meta.url}>Package setup ↗</a><a className="span-source" href={meta.run}>Verification run ↗</a></div>{snippet.copyValidation&&<details className="span-setup mt-3" data-source-copy-validation><summary>Copied source SDK validation</summary><p>{snippet.copyValidation.status}</p><p>Exact copied text SHA‑256: <code className="native-video-checksum">{snippet.copyValidation.sourceSha256}</code></p><p><a className="span-source" href={snippet.copyValidation.job||snippet.copyValidation.run}>Actual SDK validation evidence ↗</a> · source revision <code>{snippet.copyValidation.sourceCommit.slice(0,8)}</code>. This checks copied source only; native execution and recording evidence remain separate.</p></details>}</>: <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><p className="span-setup">No verified source-backed example for this framework. Choose {languages.filter(lang=>data[component][lang.id]).map(lang=>lang.name).join(" or ")}.</p></div>}
       </section>
       <Attribution/>
     </DocsBody></>

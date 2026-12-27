@@ -118,6 +118,11 @@
       "captureCommit": "8dfc33a9d607d1845bb78fe53a75229538a14327",
       "implementationCommit": "a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da",
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/51997173991"
+    },
+    {
+      "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+      "implementationCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814"
     }
   ]
 }

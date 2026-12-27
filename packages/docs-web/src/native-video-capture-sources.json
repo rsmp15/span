@@ -2249,5 +2249,101 @@
         }
       }
     }
+  },
+  {
+    "framework": "swiftui",
+    "artifactId": 17944069991,
+    "artifactSha256": "0c11648af63689eab4531167c6b0d4b57681cd26b74a12b7c57f8ab59ce9418e",
+    "artifactRun": "52031136441",
+    "implementationCommit": "be21082fcac0b236d76fd8718e3a8f8776a8e91d",
+    "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+    "nativeRawCompatibility": true,
+    "originalArtifact": {
+      "id": 17943267078,
+      "sha256": "3d51ca131932938ffea3cd4d70337fdb4ae241c17bfa2962fc02b581fefa2cff",
+      "run": "52024403814"
+    },
+    "componentIds": [
+      "glass-button",
+      "glass-card",
+      "glass-menu",
+      "glass-navigation-bar",
+      "glass-search-bar",
+      "glass-segmented-control",
+      "glass-sheet",
+      "glass-slider",
+      "glass-switch",
+      "glass-tab-bar",
+      "glass-toolbar"
+    ],
+    "entries": {
+      "glass-button": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "b95a30fe3fb094184b74b77f478fd4884dce83e2c614fc422ed7ba10280f9fe8",
+        "rawSha256": "5d79eea249c0cb73b8c420f00823155de131dc08a322828e9d20e2767504809c"
+      },
+      "glass-card": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "a456ccce91cc83b2cc324e5ad12d0f03e28280440bee9750d5e5034433656e58",
+        "rawSha256": "5bf44b9386647c9445f80e5d0e556b76c80fafc6ca409dbfe065f80d6a3a1253"
+      },
+      "glass-menu": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "83fc4d5ee65cc2224ac1048b1c6da371e845959994b51b82340aa4ba6ebc3d15",
+        "rawSha256": "f28094ac257a3a821ad3975f61a3a9836385f7e6448c101604fc767e8a7f454a"
+      },
+      "glass-navigation-bar": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "3c820c988f99e0c2ac4dabb300d838c79f772f75677ccadf1d67cb5f6fd00975",
+        "rawSha256": "65a4b651e97d1c1a46dfd2eb61f89cd0bcefe2e0c1e45125711c024551546fb4"
+      },
+      "glass-search-bar": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "e3d5cf3015791940419389e089b82f72b3e359160c8faadefadd83e549c6e10a",
+        "rawSha256": "fc07808ec98a04372587a1320511c20d61507f6093895ea5c96b9b41d6eb3ce1"
+      },
+      "glass-segmented-control": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "43dc614be529ced444fa6a6c8deaadbf9b20f89e02c486ae2141ae52ddf20ed5",
+        "rawSha256": "a2fa3e49e107401a73dc8538d7143b8f563bd2d5df606ee32ea75e1719fc847f"
+      },
+      "glass-sheet": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "79c8094a0ea59d0c5f120d8ac0bec57f2420699e100861adfa1f2a819a48361b",
+        "rawSha256": "7940011b9d95eb64565c8093a4b9fb17e47bd6d971e8199b83c88047c7832f45"
+      },
+      "glass-slider": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "8d08829366ca2be3b9f46bf35af9ef1c5ade2b61e37712951c9264513de68781",
+        "rawSha256": "2de1eb3c0a02609c3548e3f15128bef3e482c4473a08932da722859b2a7ebcef"
+      },
+      "glass-switch": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "0b9d9be52dd7c3102baf45e5b829b51ada27d8f7af160cdb9ff5e3c38c1938cf",
+        "rawSha256": "f996625766e69b89e47378c1e0308dac81e49f350c0f6ba395aec3fc77d99123"
+      },
+      "glass-tab-bar": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "42dd80cb57fedf0258046b190af14f6dc16c994b28808bac21b4820681c924da",
+        "rawSha256": "00a1195d87cccf5c144cf1b563f423d6f8f123ceb997c56526d7226bd282172e"
+      },
+      "glass-toolbar": {
+        "captureCommit": "f00663c06d0f379f7fbe3f4abdbf2aac95e1b016",
+        "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024403814",
+        "sha256": "d51018071dbd245930e7af013c397dd45633789b28dd5f1a5b623e4bcce3229b",
+        "rawSha256": "9d5a2aceb57c9363702457fb237c2fb0fdd439ec48b85e73fd58771784b5529e"
+      }
+    }
   }
 ]

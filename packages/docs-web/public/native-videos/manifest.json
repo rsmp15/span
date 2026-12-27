@@ -108,59 +108,6 @@
       }
     },
     {
-      "componentId": "dialog",
-      "framework": "kotlin",
-      "file": "kotlin/dialog.mp4",
-      "sourceCommit": "d739baf048f2eb7dfae88138ce74a5438a05846c",
-      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51981380816",
-      "device": {
-        "platform": "android",
-        "name": "sdk_gphone64_x86_64",
-        "osVersion": "15",
-        "simulator": true
-      },
-      "interaction": "Open confirmation dialog; native touch and frame change observed (semantic outcome not separately asserted)",
-      "durationMs": 3800,
-      "width": 720,
-      "height": 1280,
-      "bytes": 38273,
-      "sha256": "c394539097688b729cd5f80aa63d03b0a57a567ea5371c8d00a87fc9e29c4f08",
-      "capturedAt": "2026-12-26T17:23:59.134161+00:00",
-      "theme": "light",
-      "implementationCommit": "e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc",
-      "captureNote": "Android screenrecord, unchanged native playback speed; optional final-frame hold; final still hold 0 ms.",
-      "thumbnail": {
-        "poster": {
-          "file": "kotlin/dialog.poster.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 1900,
-          "sha256": "d4816dbf8c185cac5ae0be0e5952882d4a0759e2f84a77b0c5ddc4f23d39c009"
-        },
-        "animation": {
-          "file": "kotlin/dialog.animated.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 7114,
-          "sha256": "8b3952f277624dbcdca90cfdfc4c965860356f19ef82f022818a8bb1b75b1afa"
-        },
-        "durationMs": 3750,
-        "sourceSha256": "c394539097688b729cd5f80aa63d03b0a57a567ea5371c8d00a87fc9e29c4f08"
-      },
-      "webm": {
-        "file": "kotlin/dialog.webm",
-        "codec": "vp9",
-        "purpose": "compatibility",
-        "width": 720,
-        "height": 1280,
-        "durationMs": 3800,
-        "bytes": 38893,
-        "sha256": "620f95d28567c19c6ed230772452721823519c44cab85c61fd4242266a0ddddc",
-        "sourceSha256": "c394539097688b729cd5f80aa63d03b0a57a567ea5371c8d00a87fc9e29c4f08",
-        "ssim": 0.9991831304347815
-      }
-    },
-    {
       "componentId": "input-group",
       "framework": "kotlin",
       "file": "kotlin/input-group.mp4",
@@ -1274,112 +1221,6 @@
       }
     },
     {
-      "componentId": "menu",
-      "framework": "kotlin",
-      "file": "kotlin/menu.mp4",
-      "sourceCommit": "d739baf048f2eb7dfae88138ce74a5438a05846c",
-      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51981380816",
-      "device": {
-        "platform": "android",
-        "name": "sdk_gphone64_x86_64",
-        "osVersion": "15",
-        "simulator": true
-      },
-      "interaction": "Open menu; native touch and frame change observed (semantic outcome not separately asserted)",
-      "durationMs": 3800,
-      "width": 720,
-      "height": 1280,
-      "bytes": 21200,
-      "sha256": "f41f00935e55217bfd36e1569af8ac56f952e249b2925b45971c96786ab8ed26",
-      "capturedAt": "2026-12-26T17:24:04.770240+00:00",
-      "theme": "light",
-      "implementationCommit": "e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc",
-      "captureNote": "Android screenrecord, unchanged native playback speed; optional final-frame hold; final still hold 2413 ms.",
-      "thumbnail": {
-        "poster": {
-          "file": "kotlin/menu.poster.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 1892,
-          "sha256": "61d9045600ea6fb86a71c068655306b13bd104f597be3f4630982f53e9f45582"
-        },
-        "animation": {
-          "file": "kotlin/menu.animated.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 2938,
-          "sha256": "64946015a7613b99080f3b1b3b0c15d0ce80f8430cdfd47ece7be77c9188451a"
-        },
-        "durationMs": 3750,
-        "sourceSha256": "f41f00935e55217bfd36e1569af8ac56f952e249b2925b45971c96786ab8ed26"
-      },
-      "webm": {
-        "file": "kotlin/menu.webm",
-        "codec": "vp9",
-        "purpose": "compatibility",
-        "width": 720,
-        "height": 1280,
-        "durationMs": 3800,
-        "bytes": 20395,
-        "sha256": "281febc468bea64b018a0909d7a422f5d6f2f0b43404eb6252c313a540675fcc",
-        "sourceSha256": "f41f00935e55217bfd36e1569af8ac56f952e249b2925b45971c96786ab8ed26",
-        "ssim": 0.9997384695652154
-      }
-    },
-    {
-      "componentId": "radio",
-      "framework": "kotlin",
-      "file": "kotlin/radio.mp4",
-      "sourceCommit": "d739baf048f2eb7dfae88138ce74a5438a05846c",
-      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51981380816",
-      "device": {
-        "platform": "android",
-        "name": "sdk_gphone64_x86_64",
-        "osVersion": "15",
-        "simulator": true
-      },
-      "interaction": "Toggle radio choice; native touch and frame change observed (semantic outcome not separately asserted)",
-      "durationMs": 3800,
-      "width": 720,
-      "height": 1280,
-      "bytes": 12867,
-      "sha256": "902dc965ee10aefd024be03a4261ca5fb4ab4890a7649f1f06db90165018cf68",
-      "capturedAt": "2026-12-26T17:24:17.052547+00:00",
-      "theme": "light",
-      "implementationCommit": "e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc",
-      "captureNote": "Android screenrecord, unchanged native playback speed; optional final-frame hold; final still hold 1949 ms.",
-      "thumbnail": {
-        "poster": {
-          "file": "kotlin/radio.poster.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 1290,
-          "sha256": "265105d381958edeb617d29b3569fcfa20cb902eab50a97a2fc0b19e13032fb8"
-        },
-        "animation": {
-          "file": "kotlin/radio.animated.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 2130,
-          "sha256": "bf38620a7465fb498e5a2479630c896686c8b7f4c82ece3075273c10b3cb9c20"
-        },
-        "durationMs": 3750,
-        "sourceSha256": "902dc965ee10aefd024be03a4261ca5fb4ab4890a7649f1f06db90165018cf68"
-      },
-      "webm": {
-        "file": "kotlin/radio.webm",
-        "codec": "vp9",
-        "purpose": "smaller",
-        "width": 720,
-        "height": 1280,
-        "durationMs": 3800,
-        "bytes": 10595,
-        "sha256": "c72eba953c00495e6efa7a5337c97db18ba2bb84a62b68ab7006e5b5ef6961d1",
-        "sourceSha256": "902dc965ee10aefd024be03a4261ca5fb4ab4890a7649f1f06db90165018cf68",
-        "ssim": 0.9999298521739152
-      }
-    },
-    {
       "componentId": "separator",
       "framework": "kotlin",
       "file": "kotlin/separator.mp4",
@@ -2477,112 +2318,6 @@
       }
     },
     {
-      "componentId": "popover",
-      "framework": "kotlin",
-      "file": "kotlin/popover.mp4",
-      "sourceCommit": "d739baf048f2eb7dfae88138ce74a5438a05846c",
-      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51981380816",
-      "device": {
-        "platform": "android",
-        "name": "sdk_gphone64_x86_64",
-        "osVersion": "15",
-        "simulator": true
-      },
-      "interaction": "Open popover; native touch and frame change observed (semantic outcome not separately asserted)",
-      "durationMs": 3800,
-      "width": 720,
-      "height": 1280,
-      "bytes": 14547,
-      "sha256": "0ecb2fc5671d9ef32c25e60b4d67d79658785fb3bb2b102e96204d02293eb347",
-      "capturedAt": "2026-12-26T17:23:59.326848+00:00",
-      "theme": "light",
-      "implementationCommit": "e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc",
-      "captureNote": "Android screenrecord, unchanged native playback speed; optional final-frame hold; final still hold 2465 ms.",
-      "thumbnail": {
-        "poster": {
-          "file": "kotlin/popover.poster.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 1676,
-          "sha256": "4f6f60efc9cdbaef0c9b1f4943d40b6f6dc5166b32039e6602573020873efebc"
-        },
-        "animation": {
-          "file": "kotlin/popover.animated.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 1946,
-          "sha256": "75652238b2ddaefbde15a8730edc9e77c80e3df48b8ea2ff3fa9dcb622ca2aa1"
-        },
-        "durationMs": 3750,
-        "sourceSha256": "0ecb2fc5671d9ef32c25e60b4d67d79658785fb3bb2b102e96204d02293eb347"
-      },
-      "webm": {
-        "file": "kotlin/popover.webm",
-        "codec": "vp9",
-        "purpose": "compatibility",
-        "width": 720,
-        "height": 1280,
-        "durationMs": 3800,
-        "bytes": 12489,
-        "sha256": "dc4dac4344254f1cf8a37c3bf63146e3161459fe0bb17155e84f4baf2368fb48",
-        "sourceSha256": "0ecb2fc5671d9ef32c25e60b4d67d79658785fb3bb2b102e96204d02293eb347",
-        "ssim": 0.9999227043478245
-      }
-    },
-    {
-      "componentId": "radio-group",
-      "framework": "kotlin",
-      "file": "kotlin/radio-group.mp4",
-      "sourceCommit": "d739baf048f2eb7dfae88138ce74a5438a05846c",
-      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51981380816",
-      "device": {
-        "platform": "android",
-        "name": "sdk_gphone64_x86_64",
-        "osVersion": "15",
-        "simulator": true
-      },
-      "interaction": "Select radio option; native touch and frame change observed (semantic outcome not separately asserted)",
-      "durationMs": 3800,
-      "width": 720,
-      "height": 1280,
-      "bytes": 21696,
-      "sha256": "b0cbe0d73e5816a5adee01501f873a81cf2be8171e525bfc864d23de3ef64083",
-      "capturedAt": "2026-12-26T17:24:10.010816+00:00",
-      "theme": "light",
-      "implementationCommit": "e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc",
-      "captureNote": "Android screenrecord, unchanged native playback speed; optional final-frame hold; final still hold 1914 ms.",
-      "thumbnail": {
-        "poster": {
-          "file": "kotlin/radio-group.poster.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 2460,
-          "sha256": "dec235e2966f9e2aa20d94a932185a89c9d120a054ad2618b75a97666b8a55a4"
-        },
-        "animation": {
-          "file": "kotlin/radio-group.animated.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 5322,
-          "sha256": "18c9fa3c2f1a406c920ff8ad9be4fe5806949588c4417755a1bd8a384b00871c"
-        },
-        "durationMs": 3750,
-        "sourceSha256": "b0cbe0d73e5816a5adee01501f873a81cf2be8171e525bfc864d23de3ef64083"
-      },
-      "webm": {
-        "file": "kotlin/radio-group.webm",
-        "codec": "vp9",
-        "purpose": "compatibility",
-        "width": 720,
-        "height": 1280,
-        "durationMs": 3800,
-        "bytes": 18855,
-        "sha256": "239e1fddcc04365d2cd2fbb85f98167475613d0103f0688dc8888ac1d96a691a",
-        "sourceSha256": "b0cbe0d73e5816a5adee01501f873a81cf2be8171e525bfc864d23de3ef64083",
-        "ssim": 0.9998773652173903
-      }
-    },
-    {
       "componentId": "skeleton",
       "framework": "kotlin",
       "file": "kotlin/skeleton.mp4",
@@ -2739,59 +2474,6 @@
         "sha256": "e5a563652b86d539d3424cd35a6726baeef62eb32360c11be899a0282b592f95",
         "sourceSha256": "f7c78d6b5a1d3c974347de58b8bad349b11c266bb68257c5e19dd0679ae3c765",
         "ssim": 0.9999662695652172
-      }
-    },
-    {
-      "componentId": "toast",
-      "framework": "kotlin",
-      "file": "kotlin/toast.mp4",
-      "sourceCommit": "d739baf048f2eb7dfae88138ce74a5438a05846c",
-      "sourceRun": "https://github.com/rsmp15/span/actions/runs/51981380816",
-      "device": {
-        "platform": "android",
-        "name": "sdk_gphone64_x86_64",
-        "osVersion": "15",
-        "simulator": true
-      },
-      "interaction": "Show toast; native touch and frame change observed (semantic outcome not separately asserted)",
-      "durationMs": 3800,
-      "width": 720,
-      "height": 1280,
-      "bytes": 15959,
-      "sha256": "5173022c7befd6c9c7164357ec999028871a70e27369c3b75ab97d843c7f1bc6",
-      "capturedAt": "2026-12-26T17:25:19.427312+00:00",
-      "theme": "light",
-      "implementationCommit": "e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc",
-      "captureNote": "Android framebuffer screen captures at measured real timestamps, unchanged native playback speed; optional final-frame hold; final still hold 0 ms.",
-      "thumbnail": {
-        "poster": {
-          "file": "kotlin/toast.poster.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 1586,
-          "sha256": "76e6da568ede3c38224550a522716438373e9de64cad047a14e97fdf79a77a0e"
-        },
-        "animation": {
-          "file": "kotlin/toast.animated.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 3660,
-          "sha256": "262295514630c81794eb2033834a44e76865bab44a67c0357c42a22227b02f80"
-        },
-        "durationMs": 3750,
-        "sourceSha256": "5173022c7befd6c9c7164357ec999028871a70e27369c3b75ab97d843c7f1bc6"
-      },
-      "webm": {
-        "file": "kotlin/toast.webm",
-        "codec": "vp9",
-        "purpose": "compatibility",
-        "width": 720,
-        "height": 1280,
-        "durationMs": 3800,
-        "bytes": 16601,
-        "sha256": "edf4472732353c8aa3f2accfac6d54367cb59c6896137ffc852323634a40ee97",
-        "sourceSha256": "5173022c7befd6c9c7164357ec999028871a70e27369c3b75ab97d843c7f1bc6",
-        "ssim": 0.9996946695652149
       }
     },
     {
@@ -4356,7 +4038,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Complete build task and collapse checklist; verified Tasks \u00b7 2 of 3",
+      "interaction": "Complete build task and collapse checklist; verified Tasks · 2 of 3",
       "durationMs": 3800,
       "width": 720,
       "height": 1280,
@@ -15433,7 +15115,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native type-select; actual state 'No selection' \u2192 'Selected: Texas'",
+      "interaction": "Native type-select; actual state 'No selection' → 'Selected: Texas'",
       "durationMs": 3072,
       "width": 720,
       "height": 1280,
@@ -15523,7 +15205,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native picker-cancel-remove; actual state '1 attachment(s)' \u2192 '0 attachment(s)'",
+      "interaction": "Native picker-cancel-remove; actual state '1 attachment(s)' → '0 attachment(s)'",
       "durationMs": 6720,
       "width": 720,
       "height": 1280,
@@ -15664,7 +15346,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native type-select; actual state 'No selection' \u2192 'Selected: Lisbon'",
+      "interaction": "Native type-select; actual state 'No selection' → 'Selected: Lisbon'",
       "durationMs": 2953,
       "width": 720,
       "height": 1280,
@@ -15754,7 +15436,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native date-live-confirm; actual state 'No date selected' \u2192 'Date selected'",
+      "interaction": "Native date-live-confirm; actual state 'No date selected' → 'Date selected'",
       "durationMs": 4873,
       "width": 720,
       "height": 1280,
@@ -15848,7 +15530,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Front' \u2192 'Back'",
+      "interaction": "Native tap; actual state 'Front' → 'Back'",
       "durationMs": 4800,
       "width": 720,
       "height": 1280,
@@ -15971,7 +15653,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Ready' \u2192 'Pressed 1'",
+      "interaction": "Native tap; actual state 'Ready' → 'Pressed 1'",
       "durationMs": 5394,
       "width": 720,
       "height": 1280,
@@ -16069,7 +15751,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native three-same; actual state 'Ready' \u2192 'Details 3'",
+      "interaction": "Native three-same; actual state 'Ready' → 'Details 3'",
       "durationMs": 4366,
       "width": 720,
       "height": 1280,
@@ -16157,7 +15839,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native two-taps; actual state 'Ready' \u2192 'Share'",
+      "interaction": "Native two-taps; actual state 'Ready' → 'Share'",
       "durationMs": 2400,
       "width": 720,
       "height": 1280,
@@ -16247,7 +15929,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native two-taps; actual state 'Ready' \u2192 'Photo'",
+      "interaction": "Native two-taps; actual state 'Ready' → 'Photo'",
       "durationMs": 4456,
       "width": 720,
       "height": 1280,
@@ -16351,7 +16033,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Ready' \u2192 'Done'",
+      "interaction": "Native tap; actual state 'Ready' → 'Done'",
       "durationMs": 4058,
       "width": 720,
       "height": 1280,
@@ -16449,7 +16131,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native type; actual state 'Ready' \u2192 'Search: Notes'",
+      "interaction": "Native type; actual state 'Ready' → 'Search: Notes'",
       "durationMs": 7000,
       "width": 720,
       "height": 1280,
@@ -16533,7 +16215,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Ready' \u2192 'Week'",
+      "interaction": "Native tap; actual state 'Ready' → 'Week'",
       "durationMs": 3714,
       "width": 720,
       "height": 1280,
@@ -16617,7 +16299,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native two-taps; actual state 'Ready' \u2192 'Done'",
+      "interaction": "Native two-taps; actual state 'Ready' → 'Done'",
       "durationMs": 7086,
       "width": 720,
       "height": 1280,
@@ -16721,7 +16403,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native slider; actual state 'Ready' \u2192 'Volume 79%'",
+      "interaction": "Native slider; actual state 'Ready' → 'Volume 79%'",
       "durationMs": 2980,
       "width": 720,
       "height": 1280,
@@ -16805,7 +16487,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Ready' \u2192 'On'",
+      "interaction": "Native toggle-sequence; actual state 'Ready' → 'On'",
       "durationMs": 3746,
       "width": 720,
       "height": 1280,
@@ -16893,7 +16575,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Ready' \u2192 'Saved'",
+      "interaction": "Native tap; actual state 'Ready' → 'Saved'",
       "durationMs": 4390,
       "width": 720,
       "height": 1280,
@@ -16991,7 +16673,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Ready' \u2192 'Share'",
+      "interaction": "Native tap; actual state 'Ready' → 'Share'",
       "durationMs": 4434,
       "width": 720,
       "height": 1280,
@@ -17075,7 +16757,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native two-taps; actual state 'Mode: fast' \u2192 'Mode: deep'",
+      "interaction": "Native two-taps; actual state 'Mode: fast' → 'Mode: deep'",
       "durationMs": 2328,
       "width": 720,
       "height": 1280,
@@ -17165,7 +16847,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'View: day' \u2192 'View: week'",
+      "interaction": "Native tap; actual state 'View: day' → 'View: week'",
       "durationMs": 4760,
       "width": 720,
       "height": 1280,
@@ -17282,7 +16964,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native drag; actual state 'Not moved' \u2192 'Dropped: 14, 43'",
+      "interaction": "Native drag; actual state 'Not moved' → 'Dropped: 14, 43'",
       "durationMs": 4680,
       "width": 720,
       "height": 1280,
@@ -17399,7 +17081,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native left; actual state 'Page: coast' \u2192 'Page: summit'",
+      "interaction": "Native left; actual state 'Page: coast' → 'Page: summit'",
       "durationMs": 4680,
       "width": 720,
       "height": 1280,
@@ -17509,7 +17191,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native left; actual state 'Page: coast' \u2192 'Page: summit'",
+      "interaction": "Native left; actual state 'Page: coast' → 'Page: summit'",
       "durationMs": 2535,
       "width": 720,
       "height": 1280,
@@ -17593,7 +17275,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native swipe-tap; actual state 'No action' \u2192 'Saved'",
+      "interaction": "Native swipe-tap; actual state 'No action' → 'Saved'",
       "durationMs": 6720,
       "width": 720,
       "height": 1280,
@@ -17736,7 +17418,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Quantity: 2' \u2192 'Quantity: 3'",
+      "interaction": "Native tap; actual state 'Quantity: 2' → 'Quantity: 3'",
       "durationMs": 4760,
       "width": 720,
       "height": 1280,
@@ -17862,7 +17544,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Progress: 35%' \u2192 'Progress: 55%'",
+      "interaction": "Native tap; actual state 'Progress: 35%' → 'Progress: 55%'",
       "durationMs": 4680,
       "width": 720,
       "height": 1280,
@@ -17985,7 +17667,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Progress: 35%' \u2192 'Progress: 55%'",
+      "interaction": "Native tap; actual state 'Progress: 35%' → 'Progress: 55%'",
       "durationMs": 4800,
       "width": 720,
       "height": 1280,
@@ -18101,7 +17783,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Selected: ordered' \u2192 'Selected: shipped'",
+      "interaction": "Native tap; actual state 'Selected: ordered' → 'Selected: shipped'",
       "durationMs": 4760,
       "width": 720,
       "height": 1280,
@@ -18218,7 +17900,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Collapsed' \u2192 'Expanded'",
+      "interaction": "Native tap; actual state 'Collapsed' → 'Expanded'",
       "durationMs": 3651,
       "width": 720,
       "height": 1280,
@@ -18291,104 +17973,6 @@
       }
     },
     {
-      "componentId": "button",
-      "framework": "kotlin",
-      "file": "kotlin/button.mp4",
-      "sourceCommit": "095619657e967583a49a598ad53a7fd7f428cdd6",
-      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52008513412",
-      "device": {
-        "platform": "android",
-        "name": "sdk_gphone64_x86_64",
-        "osVersion": "15",
-        "simulator": true
-      },
-      "interaction": "Native hold; actual state 'Clicks: 0' \u2192 'Clicks: 1'",
-      "durationMs": 2995,
-      "width": 720,
-      "height": 1280,
-      "bytes": 33149,
-      "sha256": "b730a8aa992d0426f56e5cee2bdd02a0416c1038086d70509903de6fa4203c99",
-      "capturedAt": "2026-12-26T21:14:21.389192+00:00",
-      "theme": "light",
-      "implementationCommit": "095619657e967583a49a598ad53a7fd7f428cdd6",
-      "captureNote": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only; final still hold 0 ms. Source capture reported 2909 ms; delivered 2995 ms; timeline scale 1.0; 23 distinct decoded frames.",
-      "captureDetails": {
-        "assertedBefore": "Clicks: 0",
-        "assertedAfter": "Clicks: 1",
-        "beforeSha256": "76936eeba69dc472ae4b49fe6a50c0814ace2d28471dc86e9ad1287e77d9789a",
-        "afterSha256": "fe3f96b9d32ce170d32012056e945affd8de817b02d64747d3a4e3d6adff6a29",
-        "gestureBoundsPx": [
-          78,
-          283,
-          193,
-          343
-        ],
-        "gestureDispatchSecondsAfterHostRecordStart": 0.9011892190000026,
-        "recording": {
-          "nativeSourceDurationMs": 2909,
-          "timelineScale": 1,
-          "normalizedDurationMs": 2995,
-          "finalFrameHoldMs": 0,
-          "method": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only",
-          "distinctDecodedFrames": 23,
-          "containerTimingCorrection": {
-            "originalSha256": "bd7af972d2319b200ac38d9ded78b351d24d01378993f04be74ceaf00e1075f5",
-            "originalDurationMs": 2739,
-            "correctedDurationMs": 2995,
-            "newSha256": "b730a8aa992d0426f56e5cee2bdd02a0416c1038086d70509903de6fa4203c99",
-            "method": "ISO-BMFF final stts decode-duration metadata correction to existing mvhd presentation extent; no re-encoding",
-            "allEncodedPacketPayloadHashesAndPtsDtsEqual": true,
-            "allDecodedFramePixelHashesAndPtsEqual": true,
-            "frameCount": 23,
-            "oldFinalDecodeSampleDeltaMs": 86,
-            "newFinalDecodeSampleDeltaMs": 342,
-            "sttsRowSplit": false
-          }
-        },
-        "artifactId": 17936527944,
-        "artifactSha256": "49604a6a1bab4aa23b6fd54977ac5ddab55fdbe3c39505ee6b1a702420063d68",
-        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52010914759/artifacts/17936527944",
-        "originalArtifactId": 17936645780,
-        "originalArtifactSha256": "98bcc3b45f35ba6e2495fbacc89f3e837b36d5e2f47e57be9a442b9bb78d4a9d",
-        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52010105942/artifacts/17936645780",
-        "containerCorrectionRun": "https://github.com/rsmp15/span/actions/runs/52010914759"
-      },
-      "thumbnail": {
-        "poster": {
-          "file": "kotlin/button.poster.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 4386,
-          "sha256": "fc0232d883656dc2094875ecbf1d40f572825a29dc91e9c4aa73d11ff9d0ef4f"
-        },
-        "animation": {
-          "file": "kotlin/button.animated.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 13736,
-          "sha256": "960141a06c03af3099563779faacb9e2cb3c8de64da53cd9732f2a1d8268ab02"
-        },
-        "durationMs": 3000,
-        "sourceSha256": "b730a8aa992d0426f56e5cee2bdd02a0416c1038086d70509903de6fa4203c99"
-      },
-      "webm": {
-        "file": "kotlin/button.webm",
-        "codec": "vp9",
-        "purpose": "smaller",
-        "width": 720,
-        "height": 1280,
-        "durationMs": 2994,
-        "bytes": 24469,
-        "sha256": "ef569b80dbf70cf5072905dd8e395a8100b163a470c3238973c3917c2d41dcbd",
-        "sourceSha256": "b730a8aa992d0426f56e5cee2bdd02a0416c1038086d70509903de6fa4203c99",
-        "ssim": 0.999551695652174,
-        "timelineVerification": {
-          "frameCount": 23,
-          "maxTimestampDeltaUs": 0
-        }
-      }
-    },
-    {
       "componentId": "checkbox",
       "framework": "kotlin",
       "file": "kotlin/checkbox.mp4",
@@ -18400,7 +17984,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Unchecked' \u2192 'Checked'",
+      "interaction": "Native tap; actual state 'Unchecked' → 'Checked'",
       "durationMs": 3450,
       "width": 720,
       "height": 1280,
@@ -18498,7 +18082,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native cart-sequence; actual state 'Quantity 0' \u2192 'Quantity 1'",
+      "interaction": "Native cart-sequence; actual state 'Quantity 0' → 'Quantity 1'",
       "durationMs": 2833,
       "width": 720,
       "height": 1280,
@@ -18588,7 +18172,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Collapsed' \u2192 'Expanded'",
+      "interaction": "Native tap; actual state 'Collapsed' → 'Expanded'",
       "durationMs": 4800,
       "width": 720,
       "height": 1280,
@@ -18715,7 +18299,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Unchecked' \u2192 'Checked'",
+      "interaction": "Native toggle-sequence; actual state 'Unchecked' → 'Checked'",
       "durationMs": 2697,
       "width": 720,
       "height": 1280,
@@ -18792,96 +18376,6 @@
       }
     },
     {
-      "componentId": "select",
-      "framework": "kotlin",
-      "file": "kotlin/select.mp4",
-      "sourceCommit": "095619657e967583a49a598ad53a7fd7f428cdd6",
-      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52008513412",
-      "device": {
-        "platform": "android",
-        "name": "sdk_gphone64_x86_64",
-        "osVersion": "15",
-        "simulator": true
-      },
-      "interaction": "Native three-taps; actual state 'No selection' \u2192 'Express selected'",
-      "durationMs": 3815,
-      "width": 720,
-      "height": 1280,
-      "bytes": 35167,
-      "sha256": "8a59952c33a7ca09b5f4235347497eb0d987e9ee0d2754843edf986277cb64f8",
-      "capturedAt": "2026-12-26T21:15:26.227294+00:00",
-      "theme": "light",
-      "implementationCommit": "095619657e967583a49a598ad53a7fd7f428cdd6",
-      "captureNote": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only; final still hold 0 ms. Source capture reported 3709 ms; delivered 3815 ms; timeline scale 1.0; 43 distinct decoded frames.",
-      "captureDetails": {
-        "assertedBefore": "No selection",
-        "assertedAfter": "Express selected",
-        "beforeSha256": "01497133b17eef283bcecb496a57bbb5f49788ce26ea656f885b888c348c24db",
-        "afterSha256": "2771df3196bc5b248b3bc5ba1271be57980fb600152ea7baa9ac51ac092f123e",
-        "gestureBoundsPx": [
-          78,
-          606,
-          642,
-          666
-        ],
-        "secondaryGestureBoundsPx": [
-          78,
-          736,
-          642,
-          796
-        ],
-        "gestureDispatchSecondsAfterHostRecordStart": 0.9004929609999976,
-        "recording": {
-          "nativeSourceDurationMs": 3709,
-          "timelineScale": 1,
-          "normalizedDurationMs": 3815,
-          "finalFrameHoldMs": 0,
-          "method": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only",
-          "distinctDecodedFrames": 43
-        },
-        "artifactId": 17936527944,
-        "artifactSha256": "49604a6a1bab4aa23b6fd54977ac5ddab55fdbe3c39505ee6b1a702420063d68",
-        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52010914759/artifacts/17936527944",
-        "originalArtifactId": 17936645780,
-        "originalArtifactSha256": "98bcc3b45f35ba6e2495fbacc89f3e837b36d5e2f47e57be9a442b9bb78d4a9d",
-        "originalArtifactUrl": "https://github.com/rsmp15/span/actions/runs/52010105942/artifacts/17936645780"
-      },
-      "thumbnail": {
-        "poster": {
-          "file": "kotlin/select.poster.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 1918,
-          "sha256": "f125a7da60fba63f013761957f85d5a72b35192ef4b3027ba19832eb641bdc5e"
-        },
-        "animation": {
-          "file": "kotlin/select.animated.webp",
-          "width": 316,
-          "height": 560,
-          "bytes": 11408,
-          "sha256": "c93c257712197979aa04ed0623c24622bbc58408d375451aa202a15efc8226b9"
-        },
-        "durationMs": 3875,
-        "sourceSha256": "8a59952c33a7ca09b5f4235347497eb0d987e9ee0d2754843edf986277cb64f8"
-      },
-      "webm": {
-        "file": "kotlin/select.webm",
-        "codec": "vp9",
-        "purpose": "compatibility",
-        "width": 720,
-        "height": 1280,
-        "durationMs": 3814,
-        "bytes": 33880,
-        "sha256": "140cd5adc432ce4b96be388a030ff2ce7abec429ffc6bfa09b7dc6cd3c2727ac",
-        "sourceSha256": "8a59952c33a7ca09b5f4235347497eb0d987e9ee0d2754843edf986277cb64f8",
-        "ssim": 0.9996977083333337,
-        "timelineVerification": {
-          "frameCount": 48,
-          "maxTimestampDeltaUs": 0
-        }
-      }
-    },
-    {
       "componentId": "slider",
       "framework": "kotlin",
       "file": "kotlin/slider.mp4",
@@ -18893,7 +18387,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native slider; actual state 'Volume 30' \u2192 'Volume 79'",
+      "interaction": "Native slider; actual state 'Volume 30' → 'Volume 79'",
       "durationMs": 4800,
       "width": 720,
       "height": 1280,
@@ -19004,7 +18498,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Unchecked' \u2192 'Checked'",
+      "interaction": "Native toggle-sequence; actual state 'Unchecked' → 'Checked'",
       "durationMs": 2918,
       "width": 720,
       "height": 1280,
@@ -19088,7 +18582,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Tab: standard' \u2192 'Tab: appearance'",
+      "interaction": "Native tap; actual state 'Tab: standard' → 'Tab: appearance'",
       "durationMs": 4800,
       "width": 720,
       "height": 1280,
@@ -19213,7 +18707,7 @@
         "osVersion": "16 (API 36)",
         "simulator": true
       },
-      "interaction": "Actual native physical left swipe: Highland \u2192 Coastline, Card 2.",
+      "interaction": "Actual native physical left swipe: Highland → Coastline, Card 2.",
       "durationMs": 2427,
       "width": 540,
       "height": 1200,
@@ -19299,7 +18793,7 @@
         "osVersion": "16 (API 36)",
         "simulator": true
       },
-      "interaction": "Actual native physical left swipe: Highland \u2192 Coastline, Card 2.",
+      "interaction": "Actual native physical left swipe: Highland → Coastline, Card 2.",
       "durationMs": 2325,
       "width": 540,
       "height": 1200,
@@ -19557,7 +19051,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Saved: No' \u2192 'Saved: Yes'",
+      "interaction": "Native toggle-sequence; actual state 'Saved: No' → 'Saved: Yes'",
       "durationMs": 7086,
       "width": 720,
       "height": 1280,
@@ -19642,7 +19136,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Copies: 0' \u2192 'Copies: 1'",
+      "interaction": "Native tap; actual state 'Copies: 0' → 'Copies: 1'",
       "durationMs": 4600,
       "width": 720,
       "height": 1280,
@@ -19727,7 +19221,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Likes: 128' \u2192 'Likes: 129'",
+      "interaction": "Native toggle-sequence; actual state 'Likes: 128' → 'Likes: 129'",
       "durationMs": 6963,
       "width": 720,
       "height": 1280,
@@ -19843,7 +19337,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Lock: Locked' \u2192 'Lock: Unlocked'",
+      "interaction": "Native toggle-sequence; actual state 'Lock: Locked' → 'Lock: Unlocked'",
       "durationMs": 3878,
       "width": 720,
       "height": 1280,
@@ -19928,7 +19422,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Audio: Unmuted' \u2192 'Audio: Muted'",
+      "interaction": "Native toggle-sequence; actual state 'Audio: Unmuted' → 'Audio: Muted'",
       "durationMs": 6907,
       "width": 720,
       "height": 1280,
@@ -20057,7 +19551,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native tap; actual state 'Unread: 0' \u2192 'Unread: 1'",
+      "interaction": "Native tap; actual state 'Unread: 0' → 'Unread: 1'",
       "durationMs": 4887,
       "width": 720,
       "height": 1280,
@@ -20183,7 +19677,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Votes: 412' \u2192 'Votes: 413'",
+      "interaction": "Native toggle-sequence; actual state 'Votes: 412' → 'Votes: 413'",
       "durationMs": 5716,
       "width": 720,
       "height": 1280,
@@ -20268,7 +19762,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native follow; actual state 'Subscription: Not following' \u2192 'Subscription: Following'",
+      "interaction": "Native follow; actual state 'Subscription: Not following' → 'Subscription: Following'",
       "durationMs": 3538,
       "width": 720,
       "height": 1280,
@@ -20353,7 +19847,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native deck; actual state 'Deck: Ready' \u2192 'Deck: Liked Maya'",
+      "interaction": "Native deck; actual state 'Deck: Ready' → 'Deck: Liked Maya'",
       "durationMs": 3380,
       "width": 720,
       "height": 1280,
@@ -20438,7 +19932,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native stepwise-full-swipe; actual state 'Action: Ready' \u2192 'Action: Delete Inspect data flow'",
+      "interaction": "Native stepwise-full-swipe; actual state 'Action: Ready' → 'Action: Delete Inspect data flow'",
       "durationMs": 6818,
       "width": 720,
       "height": 1280,
@@ -20566,7 +20060,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native long-drag; actual state 'Order: Inspect data flow,Build component,Verify behavior' \u2192 'Order: Build component,Verify behavior,Inspect data flow'",
+      "interaction": "Native long-drag; actual state 'Order: Inspect data flow,Build component,Verify behavior' → 'Order: Build component,Verify behavior,Inspect data flow'",
       "durationMs": 7224,
       "width": 720,
       "height": 1280,
@@ -20651,7 +20145,7 @@
         "osVersion": "15",
         "simulator": true
       },
-      "interaction": "Native toggle-sequence; actual state 'Card: Not selected' \u2192 'Card: Selected'",
+      "interaction": "Native toggle-sequence; actual state 'Card: Not selected' → 'Card: Selected'",
       "durationMs": 2831,
       "width": 720,
       "height": 1280,
@@ -20732,7 +20226,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -20825,7 +20319,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -20918,7 +20412,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -21011,7 +20505,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -21104,7 +20598,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -21197,7 +20691,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52011198987",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -21288,7 +20782,7 @@
       "sourceRun": "https://github.com/rsmp15/span/actions/runs/52013726539",
       "device": {
         "platform": "android",
-        "name": "Pixel 7 Android emulator (API 35; 540\u00d71200 capture override)",
+        "name": "Pixel 7 Android emulator (API 35; 540×1200 capture override)",
         "osVersion": "15 (API 35)",
         "simulator": true
       },
@@ -21362,6 +20856,801 @@
         "timelineVerification": {
           "frameCount": 27,
           "maxTimestampDeltaUs": 311
+        }
+      }
+    },
+    {
+      "componentId": "button",
+      "framework": "kotlin",
+      "file": "kotlin/button.mp4",
+      "sourceCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52018564320",
+      "device": {
+        "platform": "android",
+        "name": "sdk_gphone64_x86_64",
+        "osVersion": "15",
+        "simulator": true
+      },
+      "interaction": "Native hold; actual state 'Clicks: 0' → 'Clicks: 1'",
+      "durationMs": 2915,
+      "width": 720,
+      "height": 1280,
+      "bytes": 32397,
+      "sha256": "fa7dda4e5a11b3d3bd0ada6ff2f916f3dcf9e301f8fa1166e3bfa004b84103d7",
+      "capturedAt": "2026-12-26T22:40:57.221002+00:00",
+      "theme": "light",
+      "implementationCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "captureNote": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only; final still hold 0 ms. Source capture reported 3115 ms; delivered 2915 ms; timeline scale 1.0; 20 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Clicks: 0",
+        "assertedAfter": "Clicks: 1",
+        "beforeSha256": "73fb95bd41e406b79e279d668ce41010f8522904ddafc6e7fd7fa30a3f3a0489",
+        "afterSha256": "951bcb940fdb21f5a6549e432e37f66f0f891adb05dd1f52b58bcf50d7382fe9",
+        "gestureBoundsPx": [
+          78,
+          283,
+          189,
+          343
+        ],
+        "gestureDispatchSecondsAfterHostRecordStart": 0.9018013790000055,
+        "recording": {
+          "nativeSourceDurationMs": 3115,
+          "timelineScale": 1,
+          "normalizedDurationMs": 2915,
+          "finalFrameHoldMs": 0,
+          "method": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only",
+          "distinctDecodedFrames": 20,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 31,
+          "maxOriginalPresentationPtsErrorMs": 0.5,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940247253,
+        "artifactSha256": "4a5ee3d355aac2be9193ba98067374814dd600f4742cd2ed0278bebaf7911f88",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52020290863/artifacts/17940247253"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "kotlin/button.poster.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 4328,
+          "sha256": "861ce9cd018e9f1e8be95dac637ce3da572f1cc5cc41752c2f589dbce1a574fe"
+        },
+        "animation": {
+          "file": "kotlin/button.animated.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 8020,
+          "sha256": "09f8616a7c2589419a9d2fd4ed88a16b7b9fe065156614537ffd598b904822d8"
+        },
+        "durationMs": 2875,
+        "sourceSha256": "fa7dda4e5a11b3d3bd0ada6ff2f916f3dcf9e301f8fa1166e3bfa004b84103d7"
+      },
+      "webm": {
+        "file": "kotlin/button.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 720,
+        "height": 1280,
+        "durationMs": 2915,
+        "bytes": 23885,
+        "sha256": "4898846e241b58ca3b45516e4053071345f92a10a71a207d8e89f84c62a8c547",
+        "sourceSha256": "fa7dda4e5a11b3d3bd0ada6ff2f916f3dcf9e301f8fa1166e3bfa004b84103d7",
+        "ssim": 0.9996154838709678,
+        "timelineVerification": {
+          "frameCount": 31,
+          "maxTimestampDeltaUs": 0
+        }
+      }
+    },
+    {
+      "componentId": "dialog",
+      "framework": "kotlin",
+      "file": "kotlin/dialog.mp4",
+      "sourceCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52018564320",
+      "device": {
+        "platform": "android",
+        "name": "sdk_gphone64_x86_64",
+        "osVersion": "15",
+        "simulator": true
+      },
+      "interaction": "Native long-drag; actual state 'Dialog: Closed' → 'Dialog: Dismissed'",
+      "durationMs": 3043,
+      "width": 720,
+      "height": 1280,
+      "bytes": 70245,
+      "sha256": "d67cac917057ea091f6988510ec90345dc5136be88b4c1d7921fcd8f84905e12",
+      "capturedAt": "2026-12-26T22:42:35.655065+00:00",
+      "theme": "light",
+      "implementationCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "captureNote": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only; final still hold 0 ms. Source capture reported 3026 ms; delivered 3043 ms; timeline scale 1.0; 41 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Dialog: Closed",
+        "assertedAfter": "Dialog: Dismissed",
+        "beforeSha256": "a99bfe8dcb3d4db37542044297e7554e37c5b68307093fe6bbdf70284bf66ce9",
+        "afterSha256": "d6d8dbbbc1ecf54c9787782db9cf548ae6bbd37a3a8a22a4aded22439eee6b04",
+        "gestureBoundsPx": [
+          78,
+          636,
+          224,
+          696
+        ],
+        "secondaryGestureBoundsPx": [
+          50,
+          565,
+          244,
+          595
+        ],
+        "gestureDispatchSecondsAfterHostRecordStart": 0.9006648209999639,
+        "recording": {
+          "nativeSourceDurationMs": 3026,
+          "timelineScale": 1,
+          "normalizedDurationMs": 3043,
+          "finalFrameHoldMs": 0,
+          "method": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only",
+          "distinctDecodedFrames": 41,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 62,
+          "maxOriginalPresentationPtsErrorMs": 0.478,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940247253,
+        "artifactSha256": "4a5ee3d355aac2be9193ba98067374814dd600f4742cd2ed0278bebaf7911f88",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52020290863/artifacts/17940247253"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "kotlin/dialog.poster.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 2224,
+          "sha256": "e87d22e8563af257c5595656d3205c41b137448225440e0ae23b98a70838eb89"
+        },
+        "animation": {
+          "file": "kotlin/dialog.animated.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 19486,
+          "sha256": "57d0add823456cefb0894c45002c06a9f104a9b52803e1e65c49c1fc170b0b52"
+        },
+        "durationMs": 3000,
+        "sourceSha256": "d67cac917057ea091f6988510ec90345dc5136be88b4c1d7921fcd8f84905e12"
+      },
+      "webm": {
+        "file": "kotlin/dialog.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1280,
+        "durationMs": 3043,
+        "bytes": 80481,
+        "sha256": "09eab08d1a1a6e0d9c86e68bf1f8598747d9f6e3c7647621de91bd1fe2aba360",
+        "sourceSha256": "d67cac917057ea091f6988510ec90345dc5136be88b4c1d7921fcd8f84905e12",
+        "ssim": 0.9995143064516128,
+        "timelineVerification": {
+          "frameCount": 62,
+          "maxTimestampDeltaUs": 0
+        }
+      }
+    },
+    {
+      "componentId": "menu",
+      "framework": "kotlin",
+      "file": "kotlin/menu.mp4",
+      "sourceCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52018564320",
+      "device": {
+        "platform": "android",
+        "name": "sdk_gphone64_x86_64",
+        "osVersion": "15",
+        "simulator": true
+      },
+      "interaction": "Native two-taps; actual state 'Selected: standard' → 'Selected: express'",
+      "durationMs": 6915,
+      "width": 720,
+      "height": 1280,
+      "bytes": 21069,
+      "sha256": "15a935076bce53c3a51342c89eeed859128bc8294597485ae3b7e0c60f3be302",
+      "capturedAt": "2026-12-26T22:42:42.225100+00:00",
+      "theme": "light",
+      "implementationCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "captureNote": "Actual Android framebuffer captures at measured real timestamps; VFR H264 encoding, no synthetic frames or tail hold; final still hold 0 ms. Source capture reported 6718 ms; delivered 6915 ms; timeline scale 1.0; 12 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Selected: standard",
+        "assertedAfter": "Selected: express",
+        "beforeSha256": "fb82baa447120347a545926b90e096e51299592e3ac547f36e9cddb6cc4f74a1",
+        "afterSha256": "7c6f2cac407a616942a591d37ac1a5ab68236afc99f5c85ec183b82019354dd5",
+        "gestureBoundsPx": [
+          78,
+          658,
+          220,
+          718
+        ],
+        "secondaryGestureBoundsPx": [
+          23,
+          822,
+          407,
+          895
+        ],
+        "gestureDispatchSecondsAfterHostRecordStart": 0.9000929569999983,
+        "recording": {
+          "nativeSourceDurationMs": 6718,
+          "timelineScale": 1,
+          "normalizedDurationMs": 6915,
+          "finalFrameHoldMs": 0,
+          "method": "Actual Android framebuffer captures at measured real timestamps; VFR H264 encoding, no synthetic frames or tail hold",
+          "distinctDecodedFrames": 12,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 34,
+          "maxOriginalPresentationPtsErrorMs": 0,
+          "maxSampleTimestampErrorMs": 0.499,
+          "sampleCount": 34,
+          "distinctSourceFrames": 5,
+          "captureElapsedMs": 6717,
+          "sampleElapsedMs": [
+            0,
+            194.935,
+            386.578,
+            581.165,
+            774.995,
+            1061.774,
+            1405.136,
+            1667.156,
+            1896.451,
+            2112.132,
+            2301.501,
+            2487.995,
+            2678.465,
+            2874.151,
+            3069.176,
+            3264.955,
+            3462.885,
+            3658.226,
+            3852.443,
+            4038.006,
+            4226.562,
+            4422.903,
+            4615.522,
+            4807.95,
+            5000.1,
+            5191.916,
+            5387.01,
+            5576.266,
+            5762.131,
+            5956.217,
+            6151.789,
+            6339.636,
+            6525.753,
+            6717.364
+          ]
+        },
+        "artifactId": 17940247253,
+        "artifactSha256": "4a5ee3d355aac2be9193ba98067374814dd600f4742cd2ed0278bebaf7911f88",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52020290863/artifacts/17940247253"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "kotlin/menu.poster.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 1974,
+          "sha256": "608e46a0478d953f58b8615fc40b1c79a6ca3868f06a90eccd99215567d9eaa0"
+        },
+        "animation": {
+          "file": "kotlin/menu.animated.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 4812,
+          "sha256": "9381f7945ebfc00db05671d4ab314b528d49ae6e71b470b063e1182f303039ba"
+        },
+        "durationMs": 6875,
+        "sourceSha256": "15a935076bce53c3a51342c89eeed859128bc8294597485ae3b7e0c60f3be302"
+      },
+      "webm": {
+        "file": "kotlin/menu.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 720,
+        "height": 1280,
+        "durationMs": 6915,
+        "bytes": 16632,
+        "sha256": "ca3ac15bc992179c6baa25bff9f37a4c5d3b83732010edb981abcf45b1c8b483",
+        "sourceSha256": "15a935076bce53c3a51342c89eeed859128bc8294597485ae3b7e0c60f3be302",
+        "ssim": 0.9998877058823524,
+        "timelineVerification": {
+          "frameCount": 34,
+          "maxTimestampDeltaUs": 0
+        }
+      }
+    },
+    {
+      "componentId": "popover",
+      "framework": "kotlin",
+      "file": "kotlin/popover.mp4",
+      "sourceCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52020290863",
+      "device": {
+        "platform": "android",
+        "name": "sdk_gphone64_x86_64",
+        "osVersion": "15",
+        "simulator": true
+      },
+      "interaction": "Native toggle-sequence; actual state 'Popover: Closed' → 'Popover: Open'",
+      "durationMs": 6264,
+      "width": 720,
+      "height": 1280,
+      "bytes": 37668,
+      "sha256": "c5684ee18d108bfbd6d41c5d258cb2e050b4add8d2cdfa12b8a00a4be0891564",
+      "capturedAt": "2026-12-26T22:49:23.862824+00:00",
+      "theme": "light",
+      "implementationCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "captureNote": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only; final still hold 0 ms. Source capture reported 6216 ms; delivered 6264 ms; timeline scale 1.0; 16 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Popover: Closed",
+        "assertedAfter": "Popover: Open",
+        "beforeSha256": "001db1acf6c494aee70510dcc2d1e21f47621c51f029f8b2e1bb558df349f451",
+        "afterSha256": "7bf0ff316596070d816803f8169641f94c7c92b96c88cbf0b387b1b2ff1e4176",
+        "gestureBoundsPx": [
+          78,
+          658,
+          232,
+          718
+        ],
+        "secondaryGestureBoundsPx": [
+          35,
+          774,
+          125,
+          834
+        ],
+        "gestureDispatchSecondsAfterHostRecordStart": 0.900677126000005,
+        "captureHarnessCommit": "10513000849b1667b619a531ec8ad012026f8ce8",
+        "apkSourceRun": "52018564320",
+        "apkSha256": "ae2aae0a6769a9d378d970f91896524a13018bb7fb9dc9e9e87aea74e83fcb45",
+        "gestureSequenceBoundsPx": [
+          [
+            78,
+            658,
+            232,
+            718
+          ],
+          [
+            35,
+            774,
+            125,
+            834
+          ],
+          [
+            78,
+            658,
+            232,
+            718
+          ]
+        ],
+        "recording": {
+          "nativeSourceDurationMs": 6216,
+          "timelineScale": 1,
+          "normalizedDurationMs": 6264,
+          "finalFrameHoldMs": 0,
+          "method": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only",
+          "distinctDecodedFrames": 16,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 53,
+          "maxOriginalPresentationPtsErrorMs": 0.478,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940247253,
+        "artifactSha256": "4a5ee3d355aac2be9193ba98067374814dd600f4742cd2ed0278bebaf7911f88",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52020290863/artifacts/17940247253"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "kotlin/popover.poster.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 2096,
+          "sha256": "8f0e0f6540b304cdaa7251b628314b419278d2d561510d5fdd9dfa5247161647"
+        },
+        "animation": {
+          "file": "kotlin/popover.animated.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 5552,
+          "sha256": "497209ae492c1ee5ded9ce5266fdd747063b69b48eab764954e5db5a6edc06e9"
+        },
+        "durationMs": 6250,
+        "sourceSha256": "c5684ee18d108bfbd6d41c5d258cb2e050b4add8d2cdfa12b8a00a4be0891564"
+      },
+      "webm": {
+        "file": "kotlin/popover.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1280,
+        "durationMs": 6264,
+        "bytes": 47943,
+        "sha256": "e837e51eb009d1b55827fd0c4ebc9869cc6456f65f4b4d60de84ec07f70e06a2",
+        "sourceSha256": "c5684ee18d108bfbd6d41c5d258cb2e050b4add8d2cdfa12b8a00a4be0891564",
+        "ssim": 0.9997918490566039,
+        "timelineVerification": {
+          "frameCount": 53,
+          "maxTimestampDeltaUs": 0
+        }
+      }
+    },
+    {
+      "componentId": "radio",
+      "framework": "kotlin",
+      "file": "kotlin/radio.mp4",
+      "sourceCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52018564320",
+      "device": {
+        "platform": "android",
+        "name": "sdk_gphone64_x86_64",
+        "osVersion": "15",
+        "simulator": true
+      },
+      "interaction": "Native toggle-sequence; actual state 'Radio: Off' → 'Radio: On'",
+      "durationMs": 5586,
+      "width": 720,
+      "height": 1280,
+      "bytes": 18909,
+      "sha256": "21eb6d243720f0523985e9069afe50f8ab2e0c705a8fa9f732fb1c8939429a9d",
+      "capturedAt": "2026-12-26T22:41:20.705114+00:00",
+      "theme": "light",
+      "implementationCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "captureNote": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only; final still hold 0 ms. Source capture reported 5505 ms; delivered 5586 ms; timeline scale 1.0; 24 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Radio: Off",
+        "assertedAfter": "Radio: On",
+        "beforeSha256": "1e5ba97546e64ea82bc14b324bae3161905055141b1f5f710584bfc6ab4bbfab",
+        "afterSha256": "e80eb46cfbd3ecfe21e11ac79354501fccd3099186700e8f92f00afc435b0079",
+        "gestureBoundsPx": [
+          63,
+          613,
+          123,
+          658
+        ],
+        "gestureDispatchSecondsAfterHostRecordStart": 0.9016560819999881,
+        "recording": {
+          "nativeSourceDurationMs": 5505,
+          "timelineScale": 1,
+          "normalizedDurationMs": 5586,
+          "finalFrameHoldMs": 0,
+          "method": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only",
+          "distinctDecodedFrames": 24,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 48,
+          "maxOriginalPresentationPtsErrorMs": 0.433,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940247253,
+        "artifactSha256": "4a5ee3d355aac2be9193ba98067374814dd600f4742cd2ed0278bebaf7911f88",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52020290863/artifacts/17940247253"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "kotlin/radio.poster.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 1926,
+          "sha256": "c11cc7eca55cbe540a5f5ad74a9809cb8fed0e1c25ead3a1aa325e162df9ac34"
+        },
+        "animation": {
+          "file": "kotlin/radio.animated.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 5574,
+          "sha256": "8a1e36f65590eb44f5e03e26e165775775315fdbeb84b6db794d2aad4294afb6"
+        },
+        "durationMs": 5625,
+        "sourceSha256": "21eb6d243720f0523985e9069afe50f8ab2e0c705a8fa9f732fb1c8939429a9d"
+      },
+      "webm": {
+        "file": "kotlin/radio.webm",
+        "codec": "vp9",
+        "purpose": "compatibility",
+        "width": 720,
+        "height": 1280,
+        "durationMs": 5586,
+        "bytes": 29641,
+        "sha256": "dee50c895ade0c2609e36a3750a34b9dbc7b85b34f941dad1350f8ac9ec173af",
+        "sourceSha256": "21eb6d243720f0523985e9069afe50f8ab2e0c705a8fa9f732fb1c8939429a9d",
+        "ssim": 0.9999133749999998,
+        "timelineVerification": {
+          "frameCount": 48,
+          "maxTimestampDeltaUs": 0
+        }
+      }
+    },
+    {
+      "componentId": "radio-group",
+      "framework": "kotlin",
+      "file": "kotlin/radio-group.mp4",
+      "sourceCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52018564320",
+      "device": {
+        "platform": "android",
+        "name": "sdk_gphone64_x86_64",
+        "osVersion": "15",
+        "simulator": true
+      },
+      "interaction": "Native tap; actual state 'Radio group: standard' → 'Radio group: express'",
+      "durationMs": 3550,
+      "width": 720,
+      "height": 1280,
+      "bytes": 25548,
+      "sha256": "821fd29adad4bebb654949d22ac51c1788bddf702b0e72f5c33f8d47c3406449",
+      "capturedAt": "2026-12-26T22:41:17.840203+00:00",
+      "theme": "light",
+      "implementationCommit": "8c3c959956e8b8a796fde0ad63f8390ed0e619d7",
+      "captureNote": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only; final still hold 0 ms. Source capture reported 3490 ms; delivered 3550 ms; timeline scale 1.0; 10 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Radio group: standard",
+        "assertedAfter": "Radio group: express",
+        "beforeSha256": "7328e9b92e8329d47ef66c8ac5e4ec02744b0c1da08ce7de1df364d7e4c0ee63",
+        "afterSha256": "301f1159902f7931c5bf8a6838d29eafcb3d5167a054eb0f25e95b9a7d97d86e",
+        "gestureBoundsPx": [
+          78,
+          673,
+          642,
+          733
+        ],
+        "gestureDispatchSecondsAfterHostRecordStart": 0.9007357939999849,
+        "recording": {
+          "nativeSourceDurationMs": 3490,
+          "timelineScale": 1,
+          "normalizedDurationMs": 3550,
+          "finalFrameHoldMs": 0,
+          "method": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only",
+          "distinctDecodedFrames": 10,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 32,
+          "maxOriginalPresentationPtsErrorMs": 0.5,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940247253,
+        "artifactSha256": "4a5ee3d355aac2be9193ba98067374814dd600f4742cd2ed0278bebaf7911f88",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52020290863/artifacts/17940247253"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "kotlin/radio-group.poster.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 2784,
+          "sha256": "a0ac5d41e70703a402d2237db9003be5de63bc97fa9d3424fd9a9b14dec5747b"
+        },
+        "animation": {
+          "file": "kotlin/radio-group.animated.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 5818,
+          "sha256": "bd447b36c00eed04937ff0c4227a327be4ada9719c0e493e1551b48bfb092a93"
+        },
+        "durationMs": 3500,
+        "sourceSha256": "821fd29adad4bebb654949d22ac51c1788bddf702b0e72f5c33f8d47c3406449"
+      },
+      "webm": {
+        "file": "kotlin/radio-group.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 720,
+        "height": 1280,
+        "durationMs": 3550,
+        "bytes": 19797,
+        "sha256": "c5a405a39a89303d8c8df71c877f5d8d95b6ab6bc005fac50028d51bc98c3c37",
+        "sourceSha256": "821fd29adad4bebb654949d22ac51c1788bddf702b0e72f5c33f8d47c3406449",
+        "ssim": 0.9997056875000001,
+        "timelineVerification": {
+          "frameCount": 32,
+          "maxTimestampDeltaUs": 0
+        }
+      }
+    },
+    {
+      "componentId": "select",
+      "framework": "kotlin",
+      "file": "kotlin/select.mp4",
+      "sourceCommit": "80897e302a349e3d28e2319f9975aecc1eaa4cff",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52022680553",
+      "device": {
+        "platform": "android",
+        "name": "sdk_gphone64_x86_64",
+        "osVersion": "15",
+        "simulator": true
+      },
+      "interaction": "Native three-taps; actual state 'No selection' → 'Express selected'",
+      "durationMs": 3865,
+      "width": 720,
+      "height": 1280,
+      "bytes": 27443,
+      "sha256": "bb5ba2abc3d8cfb0d3522a620ddf329494ec65bdb78cb40f6a52f81f95c2adbc",
+      "capturedAt": "2026-12-26T23:11:41.815133+00:00",
+      "theme": "light",
+      "implementationCommit": "80897e302a349e3d28e2319f9975aecc1eaa4cff",
+      "captureNote": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only; final still hold 0 ms. Source capture reported 3906 ms; delivered 3865 ms; timeline scale 1.0; 25 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "No selection",
+        "assertedAfter": "Express selected",
+        "beforeSha256": "d3d21e65f31766f9d15a70cb3098325dcac5245ba4ddd0abf1109f90096e87da",
+        "afterSha256": "fe03f95517492ccfe1b26b95c5be9a8f6c6d9c71ec8a7f0c0bd9e571e081ba42",
+        "gestureBoundsPx": [
+          78,
+          627,
+          642,
+          687
+        ],
+        "secondaryGestureBoundsPx": [
+          93,
+          800,
+          627,
+          888
+        ],
+        "gestureDispatchSecondsAfterHostRecordStart": 0.900599719000013,
+        "captureHarnessCommit": "3c7ed7ad988481130b33e14c16cfc0171cb29561",
+        "apkSourceRun": "52019487903",
+        "apkSha256": "26c8349069fbc88d1b3ad44131a7f70847fff7b69c869a98a15bf2b3647b9d87",
+        "recording": {
+          "nativeSourceDurationMs": 3906,
+          "timelineScale": 1,
+          "normalizedDurationMs": 3865,
+          "finalFrameHoldMs": 0,
+          "method": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only",
+          "distinctDecodedFrames": 25,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 38,
+          "maxOriginalPresentationPtsErrorMs": 0.489,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17940379729,
+        "artifactSha256": "199c81d57e88951c69244a0d99f4872cba6055cc5c5b01af7a17e32d73b375eb",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52022680553/artifacts/17940379729"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "kotlin/select.poster.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 2054,
+          "sha256": "9ab38cc2d578349a053f69b5f6b2bb623c30befded9067e6ec5e22ec2da4d60a"
+        },
+        "animation": {
+          "file": "kotlin/select.animated.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 6154,
+          "sha256": "a1c53782a8bbe8f4d6063f468dfa6853a443d3c7f19104b3d23fea4145dac4f0"
+        },
+        "durationMs": 3875,
+        "sourceSha256": "bb5ba2abc3d8cfb0d3522a620ddf329494ec65bdb78cb40f6a52f81f95c2adbc"
+      },
+      "webm": {
+        "file": "kotlin/select.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 720,
+        "height": 1280,
+        "durationMs": 3865,
+        "bytes": 22264,
+        "sha256": "3b56e178952bdca7f976265f369d7292c7ec4cec9f5d8be749d90a0afbcc18cb",
+        "sourceSha256": "bb5ba2abc3d8cfb0d3522a620ddf329494ec65bdb78cb40f6a52f81f95c2adbc",
+        "ssim": 0.999714605263158,
+        "timelineVerification": {
+          "frameCount": 38,
+          "maxTimestampDeltaUs": 0
+        }
+      }
+    },
+    {
+      "componentId": "toast",
+      "framework": "kotlin",
+      "file": "kotlin/toast.mp4",
+      "sourceCommit": "c455b963ac5ed5921b2c4d0840d1948813356ad2",
+      "sourceRun": "https://github.com/rsmp15/span/actions/runs/52024889182",
+      "device": {
+        "platform": "android",
+        "name": "sdk_gphone64_x86_64",
+        "osVersion": "15",
+        "simulator": true
+      },
+      "interaction": "Native toggle-sequence; actual state 'Toasts: 0' → 'Toasts: 3'",
+      "durationMs": 3523,
+      "width": 720,
+      "height": 1280,
+      "bytes": 54535,
+      "sha256": "45c5c6cfaa6276b9b802b4eeeb6483db5926c6c8962a8b82141dfef01bbfc527",
+      "capturedAt": "2026-12-26T23:37:17.448486+00:00",
+      "theme": "light",
+      "implementationCommit": "c455b963ac5ed5921b2c4d0840d1948813356ad2",
+      "captureNote": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only; final still hold 0 ms. Source capture reported 3533 ms; delivered 3523 ms; timeline scale 1.0; 26 distinct decoded frames.",
+      "captureDetails": {
+        "assertedBefore": "Toasts: 0",
+        "assertedAfter": "Toasts: 3",
+        "beforeSha256": "0488b331943035be051824cac2ce3e1cbbeccfe6c6952b9fdd3cad74379b3004",
+        "afterSha256": "dea5d5c280966b1e7b0d4274051c2e03dbdb26b1675a5e7950290de9d5cec5e3",
+        "gestureBoundsPx": [
+          78,
+          613,
+          218,
+          673
+        ],
+        "secondaryGestureBoundsPx": [
+          78,
+          564,
+          218,
+          624
+        ],
+        "gestureDispatchSecondsAfterHostRecordStart": 0.9008135059999915,
+        "gestureSequenceBoundsPx": [
+          [
+            78,
+            613,
+            218,
+            673
+          ],
+          [
+            78,
+            564,
+            218,
+            624
+          ],
+          [
+            78,
+            558,
+            218,
+            618
+          ]
+        ],
+        "recording": {
+          "nativeSourceDurationMs": 3533,
+          "timelineScale": 1,
+          "normalizedDurationMs": 3523,
+          "finalFrameHoldMs": 0,
+          "method": "Actual Android screenrecord, original VFR timestamps; H264 compatible encode only",
+          "distinctDecodedFrames": 26,
+          "encodedBFrames": 0,
+          "originalPresentationFrameCount": 41,
+          "maxOriginalPresentationPtsErrorMs": 0.489,
+          "maxSampleTimestampErrorMs": null
+        },
+        "artifactId": 17942750487,
+        "artifactSha256": "186f64e1ef9463847f95a799d9bdae68dcb5ac2a7bcf5b551c09db58ca587cd0",
+        "artifactUrl": "https://github.com/rsmp15/span/actions/runs/52024889182/artifacts/17942750487"
+      },
+      "thumbnail": {
+        "poster": {
+          "file": "kotlin/toast.poster.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 1970,
+          "sha256": "26e69aa2baa9518a2c17204140ea0ef72da03750dc13aae334b930cde39ae101"
+        },
+        "animation": {
+          "file": "kotlin/toast.animated.webp",
+          "width": 316,
+          "height": 560,
+          "bytes": 21728,
+          "sha256": "c924aac29e569bc74983dc40eeb7789ac51e55f6d8f04aae7d18375e2fdc8c62"
+        },
+        "durationMs": 3500,
+        "sourceSha256": "45c5c6cfaa6276b9b802b4eeeb6483db5926c6c8962a8b82141dfef01bbfc527"
+      },
+      "webm": {
+        "file": "kotlin/toast.webm",
+        "codec": "vp9",
+        "purpose": "smaller",
+        "width": 720,
+        "height": 1280,
+        "durationMs": 3523,
+        "bytes": 44443,
+        "sha256": "789e3a8441037afbf62695c1b32a6e5b9b622e90ac45cd89af2c881a44afc482",
+        "sourceSha256": "45c5c6cfaa6276b9b802b4eeeb6483db5926c6c8962a8b82141dfef01bbfc527",
+        "ssim": 0.9993032682926831,
+        "timelineVerification": {
+          "frameCount": 41,
+          "maxTimestampDeltaUs": 0
         }
       }
     }

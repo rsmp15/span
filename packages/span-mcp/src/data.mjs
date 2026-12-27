@@ -39,7 +39,7 @@ export const baselineFamilies=Object.freeze({core:44,motion:62});
 export const optionalFamilies=Object.freeze(["glass","advanced"]);
 export const familyNames=Object.freeze([...Object.keys(baselineFamilies),...optionalFamilies]);
 const own=(object,key)=>Object.hasOwn(object,key);
-export const scope = 'Source-backed examples from the Span catalog; independent native adaptations. Source distribution only: not published to pub.dev, Swift package registry, Maven Central or npm. Catalog rendering and representative interactions do not establish exhaustive API, variant, pixel, frame, accessibility, or production parity.';
+export const scope = 'Source-backed examples from the Span catalog; independent native adaptations. Source distribution only: not published to pub.dev, Swift package registry, Maven Central or npm. Catalog rendering and representative interactions do not establish exhaustive API, variant, pixel, frame, accessibility, or production parity. Copied-text SDK validation, when present, is distinct from native execution and recording evidence.';
 export const hash = value => createHash('sha256').update(value).digest('hex');
 export const readJson = async file => JSON.parse(await readFile(file, 'utf8'));
 const sourceUrl = /^https:\/\/github\.com\/rsmp15\/span\/blob\/[a-f0-9]{40}\/packages\/(flutter|swift|kotlin)\/.+(?:#L\d+(?:-L\d+)?)?$/;
@@ -68,8 +68,10 @@ export async function buildSnapshot(root = repoRoot) {
         if(typeof c[meta.catalogKey]!=="string"||!c[meta.catalogKey].trim()||!v||typeof v.status!=="string"||!v.status.trim()||!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/.test(v.run)||!/^https:\/\/github\.com\/rsmp15\/span\/tree\/[a-f0-9]{40}\/packages\/(flutter|swift|kotlin)$/.test(v.packageSource)||!v.packageSource.includes('/tree/'+item.source.split('/blob/')[1].split('/')[0]+'/packages/'+nativePath)||typeof v.setup!=="string"||!v.setup.trim())throw Error('New '+f+' example lacks verified run, setup, or immutable package source: '+c.id);
       }
       if (item.implementation && !sourceUrl.test(item.implementation)) throw Error('Invalid implementation source: '+c.id);
+      const copy=item.copyValidation;const kind={flutter:"flutter-analyze",swiftui:"ios-sdk-compile",kotlin:"android-compose-compile"}[f];
+      if(copy&&(copy.kind!==kind||copy.sourceCommit!==item.source.split("/blob/")[1].split("/")[0]||copy.sourceSha256!==hash(item.code)||!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/.test(copy.run)||!(typeof copy.status==="string"&&copy.status.length>4)||(copy.job&&(!copy.job.match(/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/job\/\d+$/)||!copy.job.startsWith(copy.run+"/job/")))))throw Error("Copied-text SDK validation metadata mismatch: "+c.id+" "+f);
       examples[f] = { code:item.code, source:item.source, ...(item.implementation?{implementation:item.implementation}:{}), language:meta.language,
-        verification:c[meta.catalogKey]??'not recorded', ...(item.verification?{verifiedRun:item.verification.run,verifiedStatus:item.verification.status,packageSource:item.verification.packageSource,setup:item.verification.setup}:{}), sha256:hash(item.code) };
+        verification:c[meta.catalogKey]??'not recorded', ...(copy?{copyValidation:copy}:{}), ...(item.verification?{verifiedRun:item.verification.run,verifiedStatus:item.verification.status,packageSource:item.verification.packageSource,setup:item.verification.setup}:{}), sha256:hash(item.code) };
     }
     if(Object.keys(examples).length===0)throw Error('No verified source available for '+c.id);
     const provenance=c.family==='motion'?upstream.beui:c.family==='core'?upstream.hero:{repository:'https://github.com/rsmp15/span',version:'Original Span native implementation',license:'Apache-2.0'};
@@ -90,7 +92,7 @@ export async function buildSnapshot(root = repoRoot) {
   try { docsRevision=execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(); } catch { docsRevision=null; }
   return { schemaVersion:1,docsRevision,catalogSha256:hash(await readFile(path.join(root,'catalog/components.json'))),
     snippetsSha256:hash(await readFile(path.join(root,'packages/docs-web/src/snippets.json'))),
-    scope,upstream,frameworks:recommendedFrameworks,components,counts:{families:components.length,examples:components.reduce((n,c)=>n+Object.keys(c.examples).length,0),...Object.fromEntries(familyNames.map(f=>[f,components.filter(c=>c.family===f).length]))} };
+    scope,upstream,frameworks:recommendedFrameworks,components,counts:{families:components.length,examples:components.reduce((n,c)=>n+Object.keys(c.examples).length,0),copyValidatedExamples:components.reduce((n,c)=>n+Object.values(c.examples).filter(e=>e.copyValidation).length,0),...Object.fromEntries(familyNames.map(f=>[f,components.filter(c=>c.family===f).length]))} };
 }
 export async function loadSnapshot() {
   // Bundled offline snapshot wins; in an actual repository read only the two
@@ -98,7 +100,7 @@ export async function loadSnapshot() {
   try { return await readJson(path.join(packageRoot,'snapshot.json')); }
   catch (e) { if (e.code!=='ENOENT') throw e; return buildSnapshot(); }
 }
-export const summary = c => ({ id:c.id,title:c.title,family:c.family,frameworks:Object.keys(c.examples),verification:Object.fromEntries(Object.entries(c.examples).map(([f,v])=>[f,v.verification])) });
+export const summary = c => ({ id:c.id,title:c.title,family:c.family,frameworks:Object.keys(c.examples),copyValidatedFrameworks:Object.entries(c.examples).filter(([,e])=>e.copyValidation).map(([f])=>f),verification:Object.fromEntries(Object.entries(c.examples).map(([f,v])=>[f,v.verification])) });
 export function search(snapshot, query, family, limit=20) {
   const terms=query.toLowerCase().trim().split(/[^a-z0-9]+/).filter(Boolean);
   const score=c=>terms.reduce((n,t)=>n+(c.id===t?100:c.id.includes(t)?10:0),0);

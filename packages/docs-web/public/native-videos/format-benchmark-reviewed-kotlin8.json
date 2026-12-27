@@ -1,0 +1,902 @@
+[
+  {
+    "framework": "flutter",
+    "componentId": "button",
+    "sourceSha256": "34aeeb07aa7e9d9a69fa400fd4c0eb6f714664c39d74cc42fc48b4da657d02d1",
+    "resolution": "280x560",
+    "fps": 8,
+    "durationSeconds": 6,
+    "network": {
+      "rttMs": 80,
+      "downKbps": 1500,
+      "upKbps": 750,
+      "coldCache": true
+    },
+    "formats": {
+      "sample.mp4": {
+        "bytes": 10808,
+        "ssim": 0.9995347916666669,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 152
+            },
+            {
+              "supported": true,
+              "ms": 149
+            },
+            {
+              "supported": true,
+              "ms": 144
+            }
+          ],
+          "medianMs": 149
+        }
+      },
+      "sample.webm": {
+        "bytes": 8208,
+        "ssim": 0.9994402291666676,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 130
+            },
+            {
+              "supported": true,
+              "ms": 131
+            },
+            {
+              "supported": true,
+              "ms": 129
+            }
+          ],
+          "medianMs": 130
+        }
+      },
+      "sample.webp": {
+        "bytes": 10186,
+        "ssim": null,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 139
+            },
+            {
+              "supported": true,
+              "ms": 134
+            },
+            {
+              "supported": true,
+              "ms": 136
+            }
+          ],
+          "medianMs": 136
+        }
+      },
+      "sample.gif": {
+        "bytes": 39743,
+        "ssim": 0.9691626530612236,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 292
+            },
+            {
+              "supported": true,
+              "ms": 296
+            },
+            {
+              "supported": true,
+              "ms": 299
+            }
+          ],
+          "medianMs": 296
+        }
+      }
+    }
+  },
+  {
+    "framework": "flutter",
+    "componentId": "checkbox",
+    "sourceSha256": "a9ee2abf1b99791b0569d3c8479a996580e6a4110216d84b27ecf5fabc8f7803",
+    "resolution": "280x560",
+    "fps": 8,
+    "durationSeconds": 6,
+    "network": {
+      "rttMs": 80,
+      "downKbps": 1500,
+      "upKbps": 750,
+      "coldCache": true
+    },
+    "formats": {
+      "sample.mp4": {
+        "bytes": 12549,
+        "ssim": 0.9997072708333329,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 156
+            },
+            {
+              "supported": true,
+              "ms": 156
+            },
+            {
+              "supported": true,
+              "ms": 156
+            }
+          ],
+          "medianMs": 156
+        }
+      },
+      "sample.webm": {
+        "bytes": 10356,
+        "ssim": 0.9995545833333334,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 148
+            },
+            {
+              "supported": true,
+              "ms": 148
+            },
+            {
+              "supported": true,
+              "ms": 146
+            }
+          ],
+          "medianMs": 148
+        }
+      },
+      "sample.webp": {
+        "bytes": 10448,
+        "ssim": null,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 146
+            },
+            {
+              "supported": true,
+              "ms": 147
+            },
+            {
+              "supported": true,
+              "ms": 143
+            }
+          ],
+          "medianMs": 146
+        }
+      },
+      "sample.gif": {
+        "bytes": 34548,
+        "ssim": 0.9634966938775514,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 269
+            },
+            {
+              "supported": true,
+              "ms": 272
+            },
+            {
+              "supported": true,
+              "ms": 276
+            }
+          ],
+          "medianMs": 272
+        }
+      }
+    }
+  },
+  {
+    "framework": "flutter",
+    "componentId": "motion-add-to-cart",
+    "sourceSha256": "783c5d29913dcc17ea8006337eac797b244c7a4f659a4bf4f6e60aa283ec26a3",
+    "resolution": "280x560",
+    "fps": 8,
+    "durationSeconds": 6,
+    "network": {
+      "rttMs": 80,
+      "downKbps": 1500,
+      "upKbps": 750,
+      "coldCache": true
+    },
+    "formats": {
+      "sample.mp4": {
+        "bytes": 6252,
+        "ssim": 0.9998774583333335,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 124
+            },
+            {
+              "supported": true,
+              "ms": 126
+            },
+            {
+              "supported": true,
+              "ms": 126
+            }
+          ],
+          "medianMs": 126
+        }
+      },
+      "sample.webm": {
+        "bytes": 4744,
+        "ssim": 0.999800958333334,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 113
+            },
+            {
+              "supported": true,
+              "ms": 117
+            },
+            {
+              "supported": true,
+              "ms": 115
+            }
+          ],
+          "medianMs": 115
+        }
+      },
+      "sample.webp": {
+        "bytes": 3508,
+        "ssim": null,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 105
+            },
+            {
+              "supported": true,
+              "ms": 107
+            },
+            {
+              "supported": true,
+              "ms": 105
+            }
+          ],
+          "medianMs": 105
+        }
+      },
+      "sample.gif": {
+        "bytes": 23120,
+        "ssim": 0.944524979591837,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 210
+            },
+            {
+              "supported": true,
+              "ms": 212
+            },
+            {
+              "supported": true,
+              "ms": 211
+            }
+          ],
+          "medianMs": 211
+        }
+      }
+    }
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "button",
+    "sourceSha256": "dcb588994b9bd52b7fe328e4a0b8d6bea84bccf7a98688ad6b8ae5f083463230",
+    "resolution": "258x560",
+    "fps": 8,
+    "durationSeconds": 5,
+    "network": {
+      "rttMs": 80,
+      "downKbps": 1500,
+      "upKbps": 750,
+      "coldCache": true
+    },
+    "formats": {
+      "sample.mp4": {
+        "bytes": 19830,
+        "ssim": 0.998819575,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 197
+            },
+            {
+              "supported": true,
+              "ms": 197
+            },
+            {
+              "supported": true,
+              "ms": 197
+            }
+          ],
+          "medianMs": 197
+        }
+      },
+      "sample.webm": {
+        "bytes": 13617,
+        "ssim": 0.9989679500000002,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 159
+            },
+            {
+              "supported": true,
+              "ms": 162
+            },
+            {
+              "supported": true,
+              "ms": 164
+            }
+          ],
+          "medianMs": 162
+        }
+      },
+      "sample.webp": {
+        "bytes": 32492,
+        "ssim": null,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 253
+            },
+            {
+              "supported": true,
+              "ms": 252
+            },
+            {
+              "supported": true,
+              "ms": 253
+            }
+          ],
+          "medianMs": 253
+        }
+      },
+      "sample.gif": {
+        "bytes": 115936,
+        "ssim": 0.9561474878048782,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 707
+            },
+            {
+              "supported": true,
+              "ms": 701
+            },
+            {
+              "supported": true,
+              "ms": 701
+            }
+          ],
+          "medianMs": 701
+        }
+      }
+    }
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "checkbox",
+    "sourceSha256": "25bffbf8c509c1b46d524e0c1773e437170895461fbe772bbebe6cd035be21f2",
+    "resolution": "258x560",
+    "fps": 8,
+    "durationSeconds": 5,
+    "network": {
+      "rttMs": 80,
+      "downKbps": 1500,
+      "upKbps": 750,
+      "coldCache": true
+    },
+    "formats": {
+      "sample.mp4": {
+        "bytes": 12388,
+        "ssim": 0.999698475,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 157
+            },
+            {
+              "supported": true,
+              "ms": 156
+            },
+            {
+              "supported": true,
+              "ms": 157
+            }
+          ],
+          "medianMs": 157
+        }
+      },
+      "sample.webm": {
+        "bytes": 8167,
+        "ssim": 0.9996312749999998,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 134
+            },
+            {
+              "supported": true,
+              "ms": 134
+            },
+            {
+              "supported": true,
+              "ms": 134
+            }
+          ],
+          "medianMs": 134
+        }
+      },
+      "sample.webp": {
+        "bytes": 14962,
+        "ssim": null,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 170
+            },
+            {
+              "supported": true,
+              "ms": 164
+            },
+            {
+              "supported": true,
+              "ms": 164
+            }
+          ],
+          "medianMs": 164
+        }
+      },
+      "sample.gif": {
+        "bytes": 54853,
+        "ssim": 0.9546371463414633,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 379
+            },
+            {
+              "supported": true,
+              "ms": 373
+            },
+            {
+              "supported": true,
+              "ms": 378
+            }
+          ],
+          "medianMs": 378
+        }
+      }
+    }
+  },
+  {
+    "framework": "swiftui",
+    "componentId": "motion-add-to-cart",
+    "sourceSha256": "227a32e7bf096bff5848a97d9fa04f9bdc394d94e90e41054508648ef82dc97b",
+    "resolution": "258x560",
+    "fps": 8,
+    "durationSeconds": 5,
+    "network": {
+      "rttMs": 80,
+      "downKbps": 1500,
+      "upKbps": 750,
+      "coldCache": true
+    },
+    "formats": {
+      "sample.mp4": {
+        "bytes": 12893,
+        "ssim": 0.9995889499999994,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 157
+            },
+            {
+              "supported": true,
+              "ms": 150
+            },
+            {
+              "supported": true,
+              "ms": 152
+            }
+          ],
+          "medianMs": 152
+        }
+      },
+      "sample.webm": {
+        "bytes": 10335,
+        "ssim": 0.9994400999999999,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 148
+            },
+            {
+              "supported": true,
+              "ms": 153
+            },
+            {
+              "supported": true,
+              "ms": 142
+            }
+          ],
+          "medianMs": 148
+        }
+      },
+      "sample.webp": {
+        "bytes": 12328,
+        "ssim": null,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 155
+            },
+            {
+              "supported": true,
+              "ms": 149
+            },
+            {
+              "supported": true,
+              "ms": 147
+            }
+          ],
+          "medianMs": 149
+        }
+      },
+      "sample.gif": {
+        "bytes": 49047,
+        "ssim": 0.9693549512195123,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 340
+            },
+            {
+              "supported": true,
+              "ms": 346
+            },
+            {
+              "supported": true,
+              "ms": 342
+            }
+          ],
+          "medianMs": 342
+        }
+      }
+    }
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "checkbox",
+    "sourceSha256": "7725aa54986fc2ffc180c5c61e690f6230ca81afd8ec3f4cdd2f3c2f494b9653",
+    "resolution": "316x560",
+    "fps": 8,
+    "durationSeconds": 3.45,
+    "network": {
+      "rttMs": 80,
+      "downKbps": 1500,
+      "upKbps": 750,
+      "coldCache": true
+    },
+    "formats": {
+      "sample.mp4": {
+        "bytes": 11496,
+        "ssim": 0.9994535000000001,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 147
+            },
+            {
+              "supported": true,
+              "ms": 151
+            },
+            {
+              "supported": true,
+              "ms": 151
+            }
+          ],
+          "medianMs": 151
+        }
+      },
+      "sample.webm": {
+        "bytes": 10239,
+        "ssim": 0.9994661428571422,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 139
+            },
+            {
+              "supported": true,
+              "ms": 141
+            },
+            {
+              "supported": true,
+              "ms": 140
+            }
+          ],
+          "medianMs": 140
+        }
+      },
+      "sample.webp": {
+        "bytes": 6032,
+        "ssim": null,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 116
+            },
+            {
+              "supported": true,
+              "ms": 124
+            },
+            {
+              "supported": true,
+              "ms": 124
+            }
+          ],
+          "medianMs": 124
+        }
+      },
+      "sample.gif": {
+        "bytes": 39357,
+        "ssim": 0.9573150000000001,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 299
+            },
+            {
+              "supported": true,
+              "ms": 294
+            },
+            {
+              "supported": true,
+              "ms": 292
+            }
+          ],
+          "medianMs": 294
+        }
+      }
+    }
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "motion-add-to-cart",
+    "sourceSha256": "b20bc202b55e975729211b04bbf5ec5337a07bc243a2495f73053330a0ad3117",
+    "resolution": "316x560",
+    "fps": 8,
+    "durationSeconds": 2.833,
+    "network": {
+      "rttMs": 80,
+      "downKbps": 1500,
+      "upKbps": 750,
+      "coldCache": true
+    },
+    "formats": {
+      "sample.mp4": {
+        "bytes": 5437,
+        "ssim": 0.9997693043478262,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 115
+            },
+            {
+              "supported": true,
+              "ms": 114
+            },
+            {
+              "supported": true,
+              "ms": 113
+            }
+          ],
+          "medianMs": 114
+        }
+      },
+      "sample.webm": {
+        "bytes": 4503,
+        "ssim": 0.9997858260869563,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 116
+            },
+            {
+              "supported": true,
+              "ms": 110
+            },
+            {
+              "supported": true,
+              "ms": 116
+            }
+          ],
+          "medianMs": 116
+        }
+      },
+      "sample.webp": {
+        "bytes": 3982,
+        "ssim": null,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 106
+            },
+            {
+              "supported": true,
+              "ms": 103
+            },
+            {
+              "supported": true,
+              "ms": 102
+            }
+          ],
+          "medianMs": 103
+        }
+      },
+      "sample.gif": {
+        "bytes": 19597,
+        "ssim": 0.9616232173913043,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 195
+            },
+            {
+              "supported": true,
+              "ms": 189
+            },
+            {
+              "supported": true,
+              "ms": 194
+            }
+          ],
+          "medianMs": 194
+        }
+      }
+    }
+  },
+  {
+    "framework": "kotlin",
+    "componentId": "button",
+    "sourceSha256": "fa7dda4e5a11b3d3bd0ada6ff2f916f3dcf9e301f8fa1166e3bfa004b84103d7",
+    "resolution": "316x560",
+    "fps": 8,
+    "durationSeconds": 2.915,
+    "network": {
+      "rttMs": 80,
+      "downKbps": 1500,
+      "upKbps": 750,
+      "coldCache": true
+    },
+    "formats": {
+      "sample.mp4": {
+        "bytes": 10364,
+        "ssim": 0.9991684347826085,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 145
+            },
+            {
+              "supported": true,
+              "ms": 150
+            },
+            {
+              "supported": true,
+              "ms": 150
+            }
+          ],
+          "medianMs": 150
+        }
+      },
+      "sample.webm": {
+        "bytes": 8634,
+        "ssim": 0.9992483478260871,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 131
+            },
+            {
+              "supported": true,
+              "ms": 134
+            },
+            {
+              "supported": true,
+              "ms": 132
+            }
+          ],
+          "medianMs": 132
+        }
+      },
+      "sample.webp": {
+        "bytes": 8020,
+        "ssim": null,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 129
+            },
+            {
+              "supported": true,
+              "ms": 124
+            },
+            {
+              "supported": true,
+              "ms": 131
+            }
+          ],
+          "medianMs": 129
+        }
+      },
+      "sample.gif": {
+        "bytes": 42575,
+        "ssim": 0.9671320434782608,
+        "firstFrame": {
+          "samples": [
+            {
+              "supported": true,
+              "ms": 308
+            },
+            {
+              "supported": true,
+              "ms": 314
+            },
+            {
+              "supported": true,
+              "ms": 309
+            }
+          ],
+          "medianMs": 309
+        }
+      }
+    }
+  }
+]

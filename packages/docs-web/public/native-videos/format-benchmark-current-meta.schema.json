@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Span exact source-matched controlled lab benchmark metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "scope",
+    "measurement",
+    "buildRun",
+    "buildSourceCommit",
+    "evidenceSha256",
+    "sourceSamples",
+    "fps",
+    "network",
+    "medians"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 20
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "run",
+        "measuredDate",
+        "setupSha256"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "measured-this-build",
+            "reused-exact-reviewed"
+          ]
+        },
+        "run": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d+$"
+        },
+        "measuredDate": {
+          "type": "string",
+          "minLength": 10
+        },
+        "setupSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceFile": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+\\.json$"
+        }
+      }
+    },
+    "buildRun": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d+$"
+    },
+    "buildSourceCommit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "evidenceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceSamples": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "framework",
+          "componentId",
+          "sourceSha256"
+        ],
+        "properties": {
+          "framework": {
+            "enum": [
+              "flutter",
+              "kotlin",
+              "swiftui"
+            ]
+          },
+          "componentId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "sourceSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "fps": {
+      "const": 8
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rttMs",
+        "downKbps",
+        "upKbps",
+        "coldCache"
+      ],
+      "properties": {
+        "rttMs": {
+          "const": 80
+        },
+        "downKbps": {
+          "const": 1500
+        },
+        "upKbps": {
+          "const": 750
+        },
+        "coldCache": {
+          "const": true
+        }
+      }
+    },
+    "medians": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "format",
+          "bytes",
+          "firstFrameMs"
+        ],
+        "properties": {
+          "format": {
+            "enum": [
+              "H.264 MP4",
+              "WebM VP9",
+              "Animated WebP",
+              "GIF"
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "firstFrameMs": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Span exact source and independent native visual evidence coverage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "scope",
+    "catalogFamilies",
+    "provenance",
+    "frameworks",
+    "totals"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 20
+    },
+    "catalogFamilies": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalogSha256",
+        "snippetsSha256",
+        "nativeVideoManifestSha256",
+        "nativeStillManifestSha256"
+      ],
+      "properties": {
+        "catalogSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "snippetsSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "nativeVideoManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "nativeStillManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "frameworks": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "framework",
+          "sourceBacked",
+          "recordingPairs",
+          "stillOnlyPairs",
+          "stillRecordingOverlaps",
+          "actualNativeVisualPairs",
+          "noMediaPairs",
+          "copySdkValidatedPairs",
+          "noCopySdkProofPairs",
+          "stillOnlyComponents",
+          "withoutMediaComponents",
+          "withoutCopySdkProofComponents"
+        ],
+        "properties": {
+          "framework": {
+            "enum": [
+              "flutter",
+              "kotlin",
+              "swiftui"
+            ]
+          },
+          "sourceBacked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "recordingPairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stillOnlyPairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stillRecordingOverlaps": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "actualNativeVisualPairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "noMediaPairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "copySdkValidatedPairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "noCopySdkProofPairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stillOnlyComponents": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          "withoutMediaComponents": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          "withoutCopySdkProofComponents": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceBacked",
+        "recordingPairs",
+        "stillOnlyPairs",
+        "stillRecordingOverlaps",
+        "actualNativeVisualPairs",
+        "noMediaPairs",
+        "copySdkValidatedPairs",
+        "noCopySdkProofPairs"
+      ],
+      "properties": {
+        "sourceBacked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recordingPairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stillOnlyPairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stillRecordingOverlaps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actualNativeVisualPairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "noMediaPairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "copySdkValidatedPairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "noCopySdkProofPairs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

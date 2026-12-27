@@ -10,6 +10,7 @@ const expected=new Set(frameworks.flatMap(f=>ids.map(id=>f+"/"+id)));
 const benchmarkScriptDigest=createHash("sha256").update(await readFile(new URL("./benchmark-native-formats.mjs",import.meta.url))).digest("hex");
 const reviewedSetupDigest="59777d26f4655ef752873dfdcca33ddaad22739853ddb9cf7d72db33cc130931";
 const snapshots=[
+ {file:"format-benchmark-reviewed-kotlin8.json",sha256:"7a0670309ac986aa725e3bafde194b03a846989969d41c1e6ff9d5225217d2fd",run:"52028393129",measuredDate:"2026-12-27T00:06:40.561Z"},
  {file:"format-benchmark-reviewed-revised.json",sha256:"1215fd6a08d5b096592b390ade3c7a3ecfd177b1bd53f49b88c7c829c3dba448",run:"52013158261",measuredDate:"2026-12-26"},
  {file:"format-benchmark-reviewed.json",sha256:"6546e6ad4a0e2177f6d273668e14f8f0c1c1c6af18daa15e0e765f4b064bf4d0",run:"52002007341",measuredDate:"2026-12-26"}
 ];

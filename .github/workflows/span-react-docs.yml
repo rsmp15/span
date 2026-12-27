@@ -94,9 +94,24 @@ jobs:
       - name: Partition verified native metadata for efficient mobile loading
         working-directory: packages/docs-web
         run: node scripts/split-native-manifest.mjs
+      - name: Generate exact independent source, native recording and still-only coverage summary
+        working-directory: packages/docs-web
+        run: node scripts/generate-native-coverage.mjs
       - name: Use exact reviewed pilot benchmark or remeasure changed native sources
         working-directory: packages/docs-web
         run: node scripts/use-reviewed-native-benchmark.mjs
+      - name: Verify machine-readable source coverage and current controlled benchmark metadata schemas
+        working-directory: packages/docs-web
+        run: |
+          /tmp/span-schema-verify/bin/python - <<'PY'
+          import json,pathlib
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path("public")
+          for stem in ["native-coverage","native-videos/format-benchmark-current-meta"]:
+              schema=json.loads((root/(stem+".schema.json")).read_text());data=json.loads((root/(stem+".json")).read_text())
+              Draft202012Validator.check_schema(schema);Draft202012Validator(schema).validate(data)
+              print("PASS exact generated "+stem+" schema")
+          PY
       - name: Generate source-backed Markdown and local MCP bundle
         run: node packages/span-mcp/scripts/export-docs.mjs
       - name: Include source and dependency licenses

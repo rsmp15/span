@@ -749,7 +749,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "glass-toolbar",
@@ -757,7 +757,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "glass-tab-bar",
@@ -765,7 +765,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "glass-navigation-bar",
@@ -773,7 +773,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "glass-morphing-controls",
@@ -789,7 +789,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "glass-search-bar",
@@ -797,7 +797,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "glass-segmented-control",
@@ -805,7 +805,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "glass-slider",
@@ -813,7 +813,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "glass-switch",
@@ -821,7 +821,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "glass-menu",
@@ -829,7 +829,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "glass-card",
@@ -837,7 +837,7 @@
       "family": "glass",
       "kotlin": "android-api35-real-emulator-interaction-verified",
       "flutter": "android-api35-native-translucent-fallback-state-verified",
-      "swiftui": "ios26-system-native-renderer-interaction-and-baseline-still-verified"
+      "swiftui": "ios26-system-native-renderer-interaction-baseline-still-and-exact-source-recording-verified"
     },
     {
       "id": "autocomplete",

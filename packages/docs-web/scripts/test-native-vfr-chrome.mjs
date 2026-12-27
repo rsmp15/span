@@ -7,7 +7,7 @@ import {fileURLToPath} from "node:url";
 import {decodedPresentationTimeline} from "./native-frame-timeline.mjs";
 const root=new URL("../public/native-videos/",import.meta.url);
 const manifest=JSON.parse(await readFile(new URL("manifest.json",root),"utf8"));
-const rows=manifest.videos.filter(v=>["kotlin","flutter"].includes(v.framework)&&v.captureDetails);
+const rows=manifest.videos.filter(v=>(["kotlin","flutter"].includes(v.framework)&&v.captureDetails)||v.captureDetails?.nativeRawCompatibility);
 const output=new URL("../test-output/",import.meta.url);
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true,channel:"chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
@@ -31,14 +31,14 @@ try{
    assert.equal(actual.width,e.width);assert.equal(actual.height,e.height);
    const timeline=decodedPresentationTimeline(fileURLToPath(new URL(clip.file,root))),lastFramePTS=timeline.pts.at(-1)/1000,lastSampleEnd=lastFramePTS+timeline.lastSampleDurationUs/1000;
    // Chrome can expose the final display timestamp instead of the final sample extent.
-   assert.ok(Math.min(Math.abs(actual.duration*1000-clip.durationMs),Math.abs(actual.duration*1000-lastFramePTS),Math.abs(actual.duration*1000-lastSampleEnd))<=3,"Chrome media timeline mismatch: "+clip.file+" browser="+actual.duration+" report="+clip.durationMs+" lastPTS="+lastFramePTS);
+   assert.ok((e.captureDetails.nativeRawCompatibility?Math.abs(actual.duration*1000-clip.durationMs):Math.min(Math.abs(actual.duration*1000-clip.durationMs),Math.abs(actual.duration*1000-lastFramePTS),Math.abs(actual.duration*1000-lastSampleEnd)))<=3,"Chrome media timeline mismatch: "+clip.file+" browser="+actual.duration+" report="+clip.durationMs+" lastPTS="+lastFramePTS);
    await v.evaluate(v=>v.play());
    await page.waitForFunction(()=>{const v=document.querySelector("video");return v.currentTime>.15&&!v.paused&&v.getVideoPlaybackQuality().totalVideoFrames>0;});
    await v.evaluate(v=>v.pause());
-   const nearEnd=await v.evaluate(async v=>{const t=Math.max(0,v.duration-.08);await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error("seek timeout")),5000);v.addEventListener("seeked",()=>{clearTimeout(timer);resolve();},{once:true});v.currentTime=t;});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {time:v.currentTime,duration:v.duration,decoded:v.getVideoPlaybackQuality().totalVideoFrames,ready:v.readyState,seekable:v.seekable.length?v.seekable.end(v.seekable.length-1):null};});
-   assert.ok(nearEnd.decoded>0&&nearEnd.ready>=2&&nearEnd.time>=nearEnd.duration-.12&&nearEnd.seekable!==null,"Actual Chrome playback/near-end decode failed "+clip.file);
+   const nearEnd=await v.evaluate(async (v,{native,lastPts})=>{const t=native?(lastPts+v.duration)/2:Math.max(0,v.duration-.08);await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error("seek timeout")),5000);v.addEventListener("seeked",()=>{clearTimeout(timer);resolve();},{once:true});v.currentTime=t;});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {time:v.currentTime,duration:v.duration,decoded:v.getVideoPlaybackQuality().totalVideoFrames,ready:v.readyState,seekable:v.seekable.length?v.seekable.end(v.seekable.length-1):null};},{native:Boolean(e.captureDetails.nativeRawCompatibility),lastPts:lastFramePTS/1000});
+   assert.ok(nearEnd.decoded>0&&nearEnd.ready>=2&&nearEnd.time>=(e.captureDetails.nativeRawCompatibility?lastFramePTS/1000:nearEnd.duration-.12)&&nearEnd.seekable!==null,"Actual Chrome playback/near-end decode failed "+clip.file);
    if(e.captureDetails.recording.containerTimingCorrection||e.componentId.startsWith("glass-"))await v.screenshot({path:new URL("vfr-final-"+e.framework+"-"+e.componentId+"-"+clip.format+".png",output).pathname});
-   const result={framework:e.framework,id:e.componentId,format:clip.format,sha256:clip.sha256,declaredDurationMs:clip.durationMs,lastDecodedPresentationTimestampMs:lastFramePTS,lastDecodedSampleExtentMs:lastSampleEnd,browserDurationMs:Math.round(actual.duration*1000),nearEnd};
+   const result={framework:e.framework,id:e.componentId,format:clip.format,sha256:clip.sha256,declaredDurationMs:clip.durationMs,lastDecodedPresentationTimestampMs:lastFramePTS,lastDecodedSampleExtentMs:e.captureDetails.nativeRawCompatibility?clip.durationMs:lastSampleEnd,browserDurationMs:Math.round(actual.duration*1000),nearEnd};
    results.push(result);console.log("PASS actual Chrome native "+clip.format,JSON.stringify(result));
   }
  }
