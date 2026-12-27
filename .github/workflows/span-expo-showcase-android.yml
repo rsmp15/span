@@ -108,6 +108,21 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/showcase-output"
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/showcase-output/Span-Showcase.apk"
           sha256sum "$GITHUB_WORKSPACE/showcase-output/Span-Showcase.apk"
+      - name: Require actual native file selector in packaged universal APK
+        run: |
+          python apps/showcase/verify_embedded_picker_apk.py showcase-output/Span-Showcase.apk --report showcase-output/provenance/embedded-picker-universal.json
+          (cd showcase-output/provenance && sha256sum embedded-picker-universal.json >> SHA256SUMS.txt)
+      - name: Build smaller arm64-only APK for supported Android phones
+        continue-on-error: true
+        run: |
+          cd "$HOST/example/android"
+          ./gradlew --no-daemon :app:assembleRelease -PspanArm64Only=true -PreactNativeArchitectures=arm64-v8a
+          cp app/build/outputs/apk/release/app-release.apk /tmp/Span-Showcase-arm64.apk
+          python -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); abi={s.split("/")[1] for s in z.namelist() if s.startswith("lib/") and s.endswith(".so")}; assert abi=={"arm64-v8a"},abi; assert any(s=="lib/arm64-v8a/libflutter.so" for s in z.namelist())' /tmp/Span-Showcase-arm64.apk
+          python "$GITHUB_WORKSPACE/apps/showcase/verify_embedded_picker_apk.py" /tmp/Span-Showcase-arm64.apk --arm64 --report "$GITHUB_WORKSPACE/showcase-output/provenance/embedded-picker-arm64.json"
+          cp /tmp/Span-Showcase-arm64.apk "$GITHUB_WORKSPACE/showcase-output/Span-Showcase-arm64.apk"
+          sha256sum "$GITHUB_WORKSPACE/showcase-output/Span-Showcase-arm64.apk"
+          (cd "$GITHUB_WORKSPACE/showcase-output/provenance" && sha256sum embedded-picker-arm64.json >> SHA256SUMS.txt)
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -122,15 +137,6 @@ jobs:
           profile: pixel_7
           disable-animations: false
           script: adb install -r showcase-output/Span-Showcase.apk && python apps/showcase/device_check.py showcase-output/evidence
-      - name: Build smaller arm64-only APK for supported Android phones
-        continue-on-error: true
-        run: |
-          cd "$HOST/example/android"
-          ./gradlew --no-daemon :app:assembleRelease -PspanArm64Only=true -PreactNativeArchitectures=arm64-v8a
-          cp app/build/outputs/apk/release/app-release.apk /tmp/Span-Showcase-arm64.apk
-          python -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); abi={s.split("/")[1] for s in z.namelist() if s.startswith("lib/") and s.endswith(".so")}; assert abi=={"arm64-v8a"},abi; assert any(s=="lib/arm64-v8a/libflutter.so" for s in z.namelist())' /tmp/Span-Showcase-arm64.apk
-          cp /tmp/Span-Showcase-arm64.apk "$GITHUB_WORKSPACE/showcase-output/Span-Showcase-arm64.apk"
-          sha256sum "$GITHUB_WORKSPACE/showcase-output/Span-Showcase-arm64.apk"
       - name: Export reproducible assembled source
         if: always()
         run: |
@@ -158,6 +164,6 @@ jobs:
         if: ${{ failure() && hashFiles('showcase-output/Span-Showcase.apk') != '' }}
         with:
           name: span-showcase-android-unverified-diagnostic
-          path: showcase-output/Span-Showcase.apk
+          path: showcase-output/Span-Showcase*.apk
           if-no-files-found: error
           retention-days: 7

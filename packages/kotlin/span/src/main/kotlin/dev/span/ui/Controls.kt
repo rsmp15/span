@@ -180,7 +180,7 @@ enum class SpanSelectPresentation{Popover,Dialog,BottomSheet}
     }
     val items:@Composable ()->Unit={
         Column {
-            options.forEach{option->SpanPopupMenuItem(option,{choose(option.id)},selected=option.id in selected)}
+            options.forEach{option->SpanPopupMenuItem(option,{choose(option.id)},selected=option.id in selected,selectItem=true)}
             if(multiple)SpanButton({changeOpen(false)},variant=SpanVariant.Secondary){Text("Done")}
         }
     }
@@ -191,7 +191,7 @@ enum class SpanSelectPresentation{Popover,Dialog,BottomSheet}
             val rotation by animateFloatAsState(if(expanded)-180f else 0f,if(enabled)SpanHeroTiming.physical(1000f,140f,4f,.1f)else snap(),label="select chevron")
             SpanHeroSvgPath("M4.455 8.205a1.125 1.125 0 0 1 1.59 0L12 14.16l5.955-5.955a1.125 1.125 0 1 1 1.59 1.59l-6.75 6.75a1.125 1.125 0 0 1-1.59 0l-6.75-6.75a1.125 1.125 0 0 1 0-1.59",24f,16.dp,Modifier.rotate(rotation),c.muted)
         }
-        if(presentation==SpanSelectPresentation.Popover)SpanAnchoredPopup(expanded,{changeOpen(false)},width=triggerWidth.takeIf{it>0.dp},horizontalPadding=6.dp){items()}
+        if(presentation==SpanSelectPresentation.Popover)SpanAnchoredPopup(expanded,{changeOpen(false)},width=triggerWidth.takeIf{it>0.dp},offset=8.dp,horizontalPadding=12.dp,verticalPadding=12.dp){items()}
     }
     if(presentation==SpanSelectPresentation.Dialog) SpanDialogSurface(expanded,{changeOpen(false)}){SpanText(placeholder,size=18,weight=FontWeight.Medium);items();SpanButton({changeOpen(false)},variant=SpanVariant.Ghost){Text("Close")}}
     if(expanded&&presentation==SpanSelectPresentation.BottomSheet) ModalBottomSheet(onDismissRequest={changeOpen(false)},containerColor=c.overlay){items()}

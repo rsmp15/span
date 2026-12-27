@@ -138,6 +138,9 @@ internal class SpanToastRecord(val id:String,val message:SpanToastMessage){
     var frontHeight by remember{mutableIntStateOf(0)};var dragging by remember{mutableStateOf<String?>(null)}
     val sign=if(placement==SpanToastPlacement.Top)1f else -1f
     val align=if(sign>0)Alignment.TopCenter else Alignment.BottomCenter
+    // Reserve exactly the visible stack's rear travel in inline layouts. The
+    // aligned edge stays fixed, while the rear layers remain inside the host.
+    val rearReserve=(10f*(active.size.coerceAtMost(count)-1).coerceAtLeast(0)).dp
     val frontNow by rememberUpdatedState(front)
     val tracker=remember{VelocityTracker()};val offsets=remember{mutableStateMapOf<String,Float>()}
     val decay=rememberSplineBasedDecay<Float>();val screenPx=with(density){LocalConfiguration.current.screenHeightDp.dp.toPx()}.coerceAtLeast(1f)
@@ -151,7 +154,7 @@ internal class SpanToastRecord(val id:String,val message:SpanToastMessage){
             scope.launch{animate(start,0f,animationSpec=if(disableAnimation)snap()else SpanHeroTiming.physical(900f,120f,4f,.1f)){p,_->offsets[id]=p};offsets.remove(id)}
         }
     }
-    Box(modifier.fillMaxWidth().pointerInput(disableAnimation){
+    Box(modifier.fillMaxWidth().padding(top=if(sign<0f)rearReserve else 0.dp,bottom=if(sign>0f)rearReserve else 0.dp).pointerInput(disableAnimation){
         if(!disableAnimation)awaitEachGesture{
             awaitFirstDown(requireUnconsumed=false);val held=frontNow?.id
             if(held!=null)state.pause(held)
@@ -193,8 +196,9 @@ internal class SpanToastRecord(val id:String,val message:SpanToastMessage){
             val entry=remember{Animatable(if(firstEntry&&!disableAnimation)-100f*sign else 0f)}
             val exitOpacity by animateFloatAsState(if(record.active)1f else .5f,if(disableAnimation)snap()else tween(150,easing=CubicBezierEasing(.4f,0f,1f,1f)),label="toast exit opacity")
             val stackOpacity by animateFloatAsState(if(!record.active||depth<count)1f else 0f,if(disableAnimation)snap()else tween(300),label="toast visible stack")
-            val stackOffset by animateFloatAsState(if(depth>0)10f*sign else 0f,if(disableAnimation)snap()else tween(300),label="toast stack offset")
-            val stackScale by animateFloatAsState(if(depth>0||!record.active).97f else 1f,if(disableAnimation)snap()else tween(if(record.active)300 else 150),label="toast stack scale")
+            // Pinned source interpolation extends 10dp and .03 scale per live stack depth.
+            val stackOffset by animateFloatAsState(10f*depth*sign,if(disableAnimation)snap()else tween(300),label="toast stack offset")
+            val stackScale by animateFloatAsState(if(!record.active).97f else (1f-.03f*depth).coerceAtLeast(.01f),if(disableAnimation)snap()else tween(if(record.active)300 else 150),label="toast stack scale")
             val cover by animateFloatAsState(if(record.active&&!isFront&&dragging!=front?.id)1f else 0f,if(disableAnimation)snap()else tween(150),label="toast cover")
             val measuredHeight=with(density){frontHeight.toDp()}
             val behindHeight by animateDpAsState(measuredHeight,if(disableAnimation)snap()else SpanHeroTiming.physical(1200f,100f,3f,.05.dp),label="toast follows front height")
@@ -216,14 +220,20 @@ internal class SpanToastRecord(val id:String,val message:SpanToastMessage){
                     alpha=stackOpacity*exitOpacity
                     translationY=(entry.value+stackOffset).dp.toPx()+dy
                     scaleX=stackScale*dragScale;scaleY=scaleX
-                }.shadow(8.dp,shape).clip(shape).background(c.overlay)
+                }.then(if(dark)Modifier else Modifier
+                    // Native approximation of the pinned soft multi-radius overlay shadow:
+                    // a wider low-alpha layer plus a closer controlled edge shadow.
+                    .shadow(10.dp,shape,clip=false,ambientColor=Color.Black.copy(alpha=.18f),spotColor=Color.Black.copy(alpha=.18f))
+                    .shadow(4.dp,shape,clip=false,ambientColor=Color.Black.copy(alpha=.45f),spotColor=Color.Black.copy(alpha=.45f)))
+                .clip(shape).background(c.overlay)
+                .then(if(dark)Modifier.border(1.dp,Color.White.copy(alpha=.20f),shape)else Modifier)
                 .then(if(isFront&&record.active)Modifier.semantics{contentDescription=record.message.title;liveRegion=LiveRegionMode.Polite}else Modifier.clearAndSetSemantics{})){
                 Row(Modifier.fillMaxWidth().padding(16.dp),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically){
                     Column(Modifier.weight(1f)){
                         HeroText(record.message.title,color=titleTone(record.message.status),weight=FontWeight.Medium)
                         record.message.description?.let{SpanDescription(it)}
                     }
-                    if(record.message.actionLabel!=null)SpanButton({record.message.onAction?.invoke(state,record.id)},size=SpanSize.Small,variant=SpanVariant.Secondary){androidx.compose.material3.Text(record.message.actionLabel)}
+                    if(record.message.actionLabel!=null)SpanButton({record.message.onAction?.invoke(state,record.id)},size=SpanSize.Small,variant=if(record.message.status==SpanStatus.Danger)SpanVariant.Danger else SpanVariant.Tertiary){androidx.compose.material3.Text(record.message.actionLabel)}
                     if(record.message.dismissButton)SpanCloseButton({state.hide(record.id)},Modifier.semantics{contentDescription="Dismiss ${record.message.title}"})
                 }
                 if(!isFront&&record.active){

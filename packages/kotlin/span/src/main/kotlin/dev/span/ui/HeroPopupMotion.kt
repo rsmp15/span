@@ -115,14 +115,15 @@ private class SpanAnchorPositionProvider(
     }
 }
 
-@Composable internal fun SpanPopupMenuItem(option:SpanOption,onClick:()->Unit,selected:Boolean=false,disableAnimation:Boolean=false){
+@Composable internal fun SpanPopupMenuItem(option:SpanOption,onClick:()->Unit,selected:Boolean=false,disableAnimation:Boolean=false,selectItem:Boolean=false){
+    // Select's pinned source differs from Menu: 48dp rows, 8/12dp inline/block padding.
     val c=SpanTheme.colors;val interaction=remember{MutableInteractionSource()};val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if(pressed&&!disableAnimation).98f else 1f,if(disableAnimation)snap()else tween(150,easing=SpanHeroTiming.EaseOut),label="menu item scale")
     val tint by animateFloatAsState(if(pressed)1f else 0f,if(disableAnimation)snap()else tween(150,easing=SpanHeroTiming.EaseOut),label="menu item press")
-    Row(Modifier.fillMaxWidth().heightIn(min=40.dp).scale(scale).alpha(if(option.enabled)1f else .5f).clip(RoundedCornerShape(16.dp))
+    Row(Modifier.fillMaxWidth().heightIn(min=if(selectItem)48.dp else 40.dp).scale(scale).alpha(if(option.enabled)1f else .5f).clip(RoundedCornerShape(16.dp))
         .background(c.default.copy(alpha=tint)).semantics{option.accessibilityLabel?.let{contentDescription=it}}
         .clickable(enabled=option.enabled,role=Role.Button,interactionSource=interaction,indication=null,onClick=onClick)
-        .padding(horizontal=10.dp,vertical=8.dp),horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically){
+        .padding(horizontal=if(selectItem)8.dp else 10.dp,vertical=if(selectItem)12.dp else 8.dp),horizontalArrangement=Arrangement.spacedBy(if(selectItem)8.dp else 10.dp),verticalAlignment=Alignment.CenterVertically){
         Column(Modifier.weight(1f)){HeroText(option.label,weight=FontWeight.Medium);option.description?.let{SpanDescription(it)}}
         if(selected)SpanText("✓",color=c.accent)
     }

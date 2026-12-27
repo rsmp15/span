@@ -14,3 +14,4 @@ export 'src/glass.dart';
 export 'src/advanced.dart';
 export 'src/advanced_motion.dart';
 export 'src/beui_actions.dart';
+export 'src/beui_controls.dart';

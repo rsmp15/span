@@ -42,6 +42,7 @@ import dev.span.catalog.GlassExample
 import dev.span.catalog.AdvancedExample
 import dev.span.ui.SpanTheme
 import dev.span.ui.motion.MotionTheme
+import dev.flutter.packages.file_selector_android.FileSelectorAndroidPlugin
 import io.flutter.embedding.android.FlutterTextureView
 import io.flutter.embedding.android.ExclusiveAppComponent
 import io.flutter.embedding.android.FlutterView
@@ -89,6 +90,11 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
   previousKey=key;release()
   when(framework){
    "flutter"->{val e=FlutterEngine(reactContext);engine=e
+     // Add the real ActivityAware plugin by direct type reference if automatic
+     // generated registration did not occur. Reflection-only registration can
+     // be stripped by the Expo host R8 build (observed exact78a DEX).
+     if(!e.plugins.has(FileSelectorAndroidPlugin::class.java))e.plugins.add(FileSelectorAndroidPlugin())
+     android.util.Log.i("SpanHost","Flutter file selector registered: "+e.plugins.has(FileSelectorAndroidPlugin::class.java))
      val route=Uri.Builder().path("/preview").appendQueryParameter("componentId",componentId).appendQueryParameter("theme",theme).appendQueryParameter("variant",variant).build().toString()
      e.navigationChannel.setInitialRoute(route);attachFlutterActivity(e);e.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault())
      val v=FlutterView(reactContext,FlutterTextureView(reactContext));flutter=v;v.attachToFlutterEngine(e);addView(v,params());e.lifecycleChannel.appIsResumed()}
@@ -102,16 +108,20 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
  // Activity, not merely a FlutterView connected to its renderer. Flutter 3.47
  // ActivityControlSurface + RN 0.88 ActivityEventListener forward results.
  private fun attachFlutterActivity(e:FlutterEngine){
-   val host=reactContext.currentActivity ?: return
-   val lifecycle=(host as? LifecycleOwner)?.lifecycle ?: return
+   val host=reactContext.currentActivity ?: run{android.util.Log.e("SpanHost","Flutter activity unavailable");return}
+   val lifecycle=(host as? LifecycleOwner)?.lifecycle ?: run{android.util.Log.e("SpanHost","Flutter activity lifecycle unavailable");return}
    e.activityControlSurface.attachToActivity(object:ExclusiveAppComponent<Activity>{
      override fun getAppComponent():Activity=host
      override fun detachFromFlutterEngine(){activityAttached=false;flutter?.detachFromFlutterEngine()}
    },lifecycle)
-   activityAttached=true
+   activityAttached=true;android.util.Log.i("SpanHost","Flutter ActivityControlSurface attached")
  }
  override fun onActivityResult(activity:Activity,requestCode:Int,resultCode:Int,data:Intent?){
-   if(activityAttached&&activity===reactContext.currentActivity)engine?.activityControlSurface?.onActivityResult(requestCode,resultCode,data)
+   if(activityAttached&&activity===reactContext.currentActivity){
+     val handled=engine?.activityControlSurface?.onActivityResult(requestCode,resultCode,data)?:false
+     // No URI, filename, or user data in the native diagnostic.
+     android.util.Log.i("SpanHost","Flutter activity result request="+requestCode+" result="+resultCode+" handled="+handled)
+   }
  }
  override fun onNewIntent(intent:Intent){if(activityAttached)engine?.activityControlSurface?.onNewIntent(intent)}
  override fun onUserLeaveHint(activity:Activity){if(activityAttached&&activity===reactContext.currentActivity)engine?.activityControlSurface?.onUserLeaveHint()}

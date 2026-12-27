@@ -8,6 +8,7 @@ import 'motion_effects.dart';
 import 'beui_fidelity.dart';
 import 'beui_gestures.dart';
 import 'beui_actions.dart';
+import 'beui_controls.dart';
 
 /// Independently named native Flutter motion families in the public source tree.
 const spanMotionFamilies = <String>[
@@ -212,7 +213,7 @@ class SpanMotionFamily extends StatefulWidget {
 class _FamilyState extends State<SpanMotionFamily> {
   bool selected=false,opened=false,busy=false;
   int quantity=0,index=0,rating=0,count=2;
-  double position=.5;
+  double position=.5,rangeValue=25;
   String state='Ready';
   String text='';
   final controller=TextEditingController();
@@ -331,8 +332,8 @@ class _FamilyState extends State<SpanMotionFamily> {
     case 'number':return roll('Rolling number');
     case 'otp-input':return col([SpanMotionOtpSlots(controller:controller,invalid:state=='Invalid',success:state=='Success',onChanged:(v)=>change(v.isEmpty?'Ready':v,()=>text=v)),action('Validate',()=>change(text.length==6?'Success':'Invalid',()=>selected=text.length==6),icon:Icons.check)]);
     case 'prompt-input':return input(hint:'Ask anything',prompt:true);
-    case 'radio':return choices(radio:true);
-    case 'range-slider':return col([SpanMotionNumber(value:(position*100).round()),Slider(value:position,divisions:10,onChanged:(v)=>change('Value ${(v*100).round()}',()=>position=v)),action('Next step',()=>change('Value changed',()=>position=(position+.1)%1))]);
+    case 'radio':return Align(alignment:Alignment.centerLeft,child:SpanBeUiRadioGroup(value:names[index%3],onChanged:(v)=>change(v,()=>index=names.indexOf(v)),items:[for(var i=0;i<3;i++)SpanBeUiRadioItem(names[i],names[i],actionKey:i==1?const ValueKey('motion-action'):null)]));
+    case 'range-slider':return col([SpanMotionNumber(value:rangeValue.round()),SpanBeUiRangeSlider(key:const ValueKey('motion-action'),value:rangeValue,step:5,onChanged:(v)=>change('Value ${v.round()}',()=>rangeValue=v),label:'Volume',formatValue:(v)=>'${v.round()}%')]);
     case 'select':return disclosure('Select option',choices());
     case 'slide-button':return slide();
     case 'sortable-stack':return reorder();
@@ -341,8 +342,8 @@ class _FamilyState extends State<SpanMotionFamily> {
     case 'streaming-response':return col([AnimatedSwitcher(duration:_motionDuration,child:Text(busy?'Generating a response…':'Here is the completed response.',key:ValueKey(busy))),progress('Assistant response')]);
     case 'swipe-deck':return swipeDeck();
     case 'swipeable-list':return swipeList();
-    case 'switch':return col([SwitchListTile(value:selected,onChanged:(v)=>change(v?'Enabled':'Disabled',()=>selected=v),title:const Text('Enable notifications')),toggle('Enable','Enabled',Icons.toggle_off,Icons.toggle_on)]);
-    case 'tabs':return choices(tabs:true);
+    case 'switch':return Align(alignment:Alignment.centerLeft,child:SpanBeUiSwitch(key:const ValueKey('motion-action'),checked:selected,label:'Enable notifications',onChanged:(v)=>change(v?'Enabled':'Disabled',()=>selected=v)));
+    case 'tabs':return SpanBeUiTabs(value:names[index%3],onChanged:(v)=>change(v,()=>index=names.indexOf(v)),tabs:[for(var i=0;i<3;i++)SpanBeUiTab(names[i],names[i],actionKey:i==1?const ValueKey('motion-action'):null)],contentBuilder:(_,v)=>Text(v));
     case 'text-animation':return col([SpanMotionTextEffect(text:'Motion belongs in context.',variant:SpanMotionTextVariant.values[index%SpanMotionTextVariant.values.length]),Text(SpanMotionTextVariant.values[index%SpanMotionTextVariant.values.length].name),action('Next text treatment',()=>change('Text treatment changed',()=>index=(index+1)%SpanMotionTextVariant.values.length),icon:Icons.replay)]);
     case 'toast':return toast();
     case 'todo-list':return col([for(var i=0;i<items.length;i++)CheckboxListTile(value:i<index,onChanged:(_)=>change('Completed ${i+1}',()=>index=i+1),title:Text(items[i])),action('Complete next',()=>change('Completed',()=>index=math.min(index+1,items.length)))]);

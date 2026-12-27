@@ -57,12 +57,12 @@ def prepare(cid,data):
             shell('input','swipe',x,y,x,y+round(120*density),350)
     return data,b,second,action,expected,cid,kind
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=2)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=2);p.add_argument('--ids',nargs='+',choices=tuple(PLAY))
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True);(a.output/'kotlin').mkdir(exist_ok=True)
     shell('wm','size','720x1280');shell('wm','density','200')
     for key in ('window_animation_scale','transition_animation_scale','animator_duration_scale'):shell('settings','put','global',key,'1')
     shell('settings','put','system','show_touches','1');entries=[];errors={}
-    ids=[cid for i,cid in enumerate(PLAY) if i%a.shards==a.shard]
+    ids=a.ids or [cid for i,cid in enumerate(PLAY) if i%a.shards==a.shard]
     for cid in ids:
         for attempt in range(3):
             try:

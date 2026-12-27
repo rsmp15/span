@@ -64,6 +64,12 @@ dependencies {
 }
 """.replace("COORD",coord)
 build.write_text(text)
+# FlutterEngine's automatic generated registrant is reflective. The native
+# Expo release shrinker must keep the actual Android plugin/Pigeon channel.
+# Direct real plugin registration in SpanPreviewPackage is also mandatory.
+proguard=app/"proguard-rules.pro"
+assert proguard.is_file(),"Missing generated host ProGuard configuration"
+proguard.write_text(proguard.read_text()+"\n# Span embedded native plugin registration (real Flutter file_selector)\n-keep class io.flutter.plugins.GeneratedPluginRegistrant { *; }\n-keep class dev.flutter.packages.file_selector_android.** { *; }\n")
 main=app/"src/main/java"
 names=list(main.rglob("MainApplication.kt"))
 if len(names)!=1:raise RuntimeError(f"Expected one generated MainApplication.kt: {names}")

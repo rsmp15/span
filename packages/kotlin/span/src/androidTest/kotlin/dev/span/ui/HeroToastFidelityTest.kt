@@ -5,6 +5,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.*
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import org.junit.Rule
@@ -70,5 +71,44 @@ class HeroToastFidelityTest {
         compose.onNodeWithText("Shown first,Hidden first,Shown second").assertExists()
         compose.onNodeWithText("Count: 1").assertExists()
         compose.onNodeWithContentDescription("Second").assertIsDisplayed()
+    }
+    @Test fun inlineHostReservesVisibleRearDepthWithoutMovingFront(){
+        compose.setContent{SpanTheme(false){
+            val state=rememberSpanToastState()
+            Column(Modifier.padding(20.dp)){
+                SpanButton({state.show(SpanToastMessage("Notification","Saved",durationMillis=null))}){Text("Add toast")}
+                SpanToastHost(state,Modifier.testTag("inline-toast-host"),disableAnimation=true)
+            }
+        }}
+        compose.onNodeWithText("Add toast").performTouchInput{click()}
+        val host=compose.onNodeWithTag("inline-toast-host")
+        val front=compose.onNodeWithContentDescription("Notification")
+        val beforeHost=host.fetchSemanticsNode().boundsInRoot
+        val beforeFront=front.fetchSemanticsNode().boundsInRoot
+        repeat(2){compose.onNodeWithText("Add toast").performTouchInput{click()}}
+        val afterHost=host.fetchSemanticsNode().boundsInRoot
+        val afterFront=front.fetchSemanticsNode().boundsInRoot
+        val reserve=with(compose.density){20.dp.toPx()}
+        val tolerance=with(compose.density){1.dp.toPx()}
+        check(kotlin.math.abs(afterHost.height-beforeHost.height-reserve)<=tolerance){"Actual host reserve: "+(afterHost.height-beforeHost.height)}
+        check(kotlin.math.abs(afterFront.top-beforeFront.top)<=tolerance){"Actual front moved"}
+    }
+    @Test fun bottomOverlayKeepsFrontAnchoredWhenRearDepthGrows(){
+        compose.setContent{SpanTheme(false){
+            val state=rememberSpanToastState()
+            SpanToastLayer(state,placement=SpanToastPlacement.Bottom,disableAnimation=true){
+                Box(Modifier.fillMaxSize().padding(20.dp)){
+                    SpanButton({state.show(SpanToastMessage("Notification","Saved",durationMillis=null))}){Text("Add bottom toast")}
+                }
+            }
+        }}
+        compose.onNodeWithText("Add bottom toast").performTouchInput{click()}
+        val front=compose.onNodeWithContentDescription("Notification")
+        val before=front.fetchSemanticsNode().boundsInRoot
+        repeat(2){compose.onNodeWithText("Add bottom toast").performTouchInput{click()}}
+        val after=front.fetchSemanticsNode().boundsInRoot
+        val tolerance=with(compose.density){1.dp.toPx()}
+        check(kotlin.math.abs(after.bottom-before.bottom)<=tolerance){"Actual bottom front moved"}
+        check(kotlin.math.abs(after.height-before.height)<=tolerance){"Actual front resized"}
     }
 }

@@ -236,28 +236,54 @@ def focused_button_examples(language):
         print(language,variant,"counter 0->1")
 
 def open_catalog_component(title):
-    tap("Navigate up")
+    # A real autocomplete selection may leave the IME open or auto-dismiss it.
+    # Never send an unconditional Android BACK here. Inspect whether the host is
+    # currently at a preview, the actual Components list, or the Home tile.
+    list_ready=False
+    for _ in range(6):
+        root=dump()
+        nodes=list(root.iter("node"))
+        preview=any(n.get("resource-id")=="language-flutter" for n in nodes)
+        up=next((n for n in nodes if n.get("content-desc")=="Navigate up" and n.get("clickable")=="true"),None)
+        components=any(n.get("text")=="Components" and n.get("class")=="android.view.View" for n in nodes)
+        if components and up is not None and not preview:
+            list_ready=True;break
+        if preview and up is not None:
+            tap_node(up);continue
+        home=next((n for n in nodes if n.get("clickable")=="true" and
+            (n.get("content-desc") or "").startswith("Components, Explore all components")),None)
+        if home is not None:
+            tap_node(home);continue
+        time.sleep(.8)
+    assert list_ready,"Could not reach actual Components list"
     for direction in (False,True):
-        previous=None
-        for _ in range(24):
+        previous=None;unchanged=0
+        for _ in range(26):
             root=dump()
             signature=tuple((n.get("text"),n.get("content-desc"),n.get("bounds")) for n in root.iter("node"))
-            for node in root.iter("node"):
-                if any((node.get(key) or "").strip().lower()==title.lower() for key in ("text","content-desc")):
-                    tap_node(node)
-                    find("language-flutter",60)
-                    return
-            if signature==previous:break
+            target=next((n for n in root.iter("node") if n.get("clickable")=="true" and n.get("enabled")=="true"
+                and any(any((child.get(key) or "").strip().lower()==title.lower() for key in ("text","content-desc")) for child in n.iter("node"))),None)
+            if target is not None:
+                tap_node(target);find("language-flutter",60);return
+            unchanged=unchanged+1 if signature==previous else 0
+            if unchanged>=2:break
             previous=signature;swipe(direction)
     raise AssertionError("Unable to reach documented component "+title)
 
-def picker_candidate(root,words,include_id=False):
-    for node in sorted(root.iter("node"),key=lambda n:n.get("clickable")!="true"):
-        fields=[node.get("text") or "",node.get("content-desc") or ""]
-        if include_id:fields.append(node.get("resource-id") or "")
-        if any(word.lower() in field.lower() for word in words for field in fields):
-            bounds=control_bounds(node)
-            if len(bounds)==4 and bounds[2]>bounds[0] and bounds[3]>bounds[1]:return node
+def picker_candidate(root,words,include_id=False,exact=False):
+    # Use the actual enabled clickable OS row/control, never a nonclickable
+    # generic Downloads toolbar heading. A visible label may be its child.
+    for node in root.iter("node"):
+        if node.get("clickable")!="true" or node.get("enabled")!="true":continue
+        if "documentsui" not in (node.get("package") or "").lower():continue
+        if "Preview the file" in (node.get("content-desc") or ""):continue
+        bounds=control_bounds(node)
+        if len(bounds)!=4 or bounds[2]<=bounds[0] or bounds[3]<=bounds[1]:continue
+        for label in node.iter("node"):
+            fields=[label.get("text") or "",label.get("content-desc") or ""]
+            if include_id:fields.append(label.get("resource-id") or "")
+            if any((word.lower()==field.strip().lower()) if exact else (word.lower() in field.lower()) for word in words for field in fields):
+                return node
     return None
 
 def seeded_attachment():
@@ -273,22 +299,32 @@ def seeded_attachment():
 def select_embedded_attachment(language,trigger,status):
     filename=seeded_attachment()
     tap(trigger);time.sleep(2);shot("expanded-"+language+"-picker-open")
+    root=dump()
+    assert not any(matches(node,"Could not open file picker") for node in root.iter("node")),"Actual Flutter picker launch failed"
+    active=adb("shell","dumpsys","activity","activities").decode(errors="replace")
+    resumed=[line for line in active.splitlines() if "mResumedActivity" in line or "topResumedActivity" in line]
+    assert any("documentsui" in line.lower() for line in resumed),"No actual DocumentsUI activity on picker launch"
+    assert any("documentsui" in (node.get("package") or "").lower() for node in root.iter("node")),"No actual DocumentsUI accessibility package"
     selected=False
     for _ in range(10):
         root=dump()
-        item=next((n for n in root.iter("node") if n.get("text")==filename and
-            "Preview the file" not in (n.get("content-desc") or "")),None)
+        item=picker_candidate(root,[filename],exact=True)
         if item is not None:
-            bounds=control_bounds(item)
-            if len(bounds)==4 and bounds[2]>bounds[0] and bounds[3]>bounds[1]:
-                tap_node(item);selected=True;break
-        folder=picker_candidate(root,["downloads"])
+            # Confirm visible exact text separately and tap its physical center.
+            label=next((n for n in item.iter("node") if n.get("text")==filename and
+                "documentsui" in (n.get("package") or "").lower() and
+                "Preview the file" not in (n.get("content-desc") or "")),None)
+            if label is not None:
+                bounds=control_bounds(label)
+                if len(bounds)==4 and bounds[2]>bounds[0] and bounds[3]>bounds[1]:
+                    tap_node(label);selected=True;break
+        folder=picker_candidate(root,["Downloads"],exact=True)
         if folder is not None:tap_node(folder);continue
         nav=picker_candidate(root,["show roots","open navigation drawer","show navigation drawer","toolbar_navigation","navigation_button"],include_id=True)
         if nav is not None:tap_node(nav);continue
         internal=picker_candidate(root,["internal storage","pixel","emulated"])
         if internal is not None:tap_node(internal);continue
-        download=picker_candidate(root,["download"])
+        download=picker_candidate(root,["Download"],exact=True)
         if download is not None:tap_node(download);continue
         time.sleep(.8)
     assert selected,"Native embedded "+language+" document picker did not expose seeded file"
@@ -305,7 +341,26 @@ def select_embedded_attachment(language,trigger,status):
     (out/("expanded-"+language+"-picker-return-focus.txt")).write_text(focus)
     assert any("dev.span.showcase" in line for line in focus.splitlines() if "mResumedActivity" in line or "topResumedActivity" in line),"Actual file picker did not return to embedded host"
     shot("expanded-"+language+"-attachment-picked")
+    if language=="flutter":
+        native_log=adb("logcat","-d","-s","SpanHost:I","*:S").decode(errors="replace")
+        assert "Flutter file selector registered: true" in native_log
+        assert "Flutter ActivityControlSurface attached" in native_log
+        assert "Flutter activity result request=222 result=-1 handled=true" in native_log,"Actual Flutter file_selector OS callback not forwarded/handled"
+        (out/"expanded-flutter-picker-bridge.txt").write_text("\n".join(line for line in native_log.splitlines() if "Flutter file selector registered" in line or "Flutter ActivityControlSurface attached" in line or "Flutter activity result request=" in line))
     print(language,"native document picker returned seeded local filename to embedded host")
+
+def tap_native_editable(hint):
+    # Actual Flutter Android baseline evidence exposes a single clickable
+    # android.widget.EditText with the hint omitted from text/content-desc.
+    # Resolve that native field, never tap guessed coordinates or a label only.
+    def lookup(root):
+        fields=[n for n in root.iter("node") if n.get("class")=="android.widget.EditText"
+            and n.get("enabled")=="true" and n.get("clickable")=="true"]
+        named=[n for n in fields if matches(n,hint)]
+        if len(named)==1:return named[0]
+        return fields[0] if len(fields)==1 else None
+    n=await_control(lookup,"unique actual Android editable field for "+hint,45)
+    print("Native editable target",hint,control_bounds(n));tap_node(n)
 
 def unavailable_source(language):
     tap("language-"+language);tap("source-mode")
@@ -333,27 +388,27 @@ def expanded_examples(documentation,flutter_registered,kotlin_registered):
             tiers=[name for name in ("Optical glass","Translucent fallback") if any(matches(node,name) for node in tier_root.iter("node"))]
             assert len(tiers)==1,tiers
             print("Embedded Flutter actual glass tier:",tiers[0]);shot("expanded-flutter-glass-before")
-            tap("Glass action");find("Glass status: Pressed",30);shot("expanded-flutter-glass-after")
+            tap_node(find("Continue",30,lambda n:n.get("clickable")=="true" and n.get("enabled")=="true"));find("Glass status: Pressed",30);shot("expanded-flutter-glass-after")
         if not supported("glass-button","flutter"):unavailable_source("flutter")
         if actual("glass-button","kotlin"):
             tap("language-kotlin");find("Kotlin · Live native family example",60);find("Ready",30)
             tap("Continue");find("Pressed 1",30);shot("expanded-kotlin-glass-after")
         if not supported("glass-button","kotlin"):unavailable_source("kotlin")
         if not supported("glass-button","swift"):unavailable_source("swift")
+        else:
+            tap("language-swift");tap("source-mode");find("Swift · Family usage source",30)
+            find("packages/swift/",30);tap("copy-code");find("Copied",30);shot("expanded-swift-glass-source")
     if "autocomplete" in documentation:
         open_catalog_component("Autocomplete")
         if actual("autocomplete","flutter"):
             find("Flutter · Live native family example",60)
-            tap("Search city");adb("shell","input","text","Bo")
+            tap_native_editable("Search city");adb("shell","input","text","Bo")
             find("Boston",30);tap("Boston");find("Selected Boston",30);shot("expanded-flutter-autocomplete-after")
-            if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")):adb("shell","input","keyevent","4")
         if not supported("autocomplete","flutter"):unavailable_source("flutter")
         if actual("autocomplete","kotlin"):
             tap("language-kotlin");find("Kotlin · Live native family example",60)
-            tap("Find a place");adb("shell","input","text","Te")
+            tap_native_editable("Find a place");adb("shell","input","text","Te")
             find("Texas",30);tap("Texas");find("Selected: Texas",30);shot("expanded-kotlin-autocomplete-after")
-            if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")) or re.search(r"m(InputShown|IsInputViewShown)=true",adb("shell","dumpsys","input_method").decode(errors="replace")):
-                adb("shell","input","keyevent","4")
         if not supported("autocomplete","kotlin"):unavailable_source("kotlin")
     if "motion-parallax-carousel" in documentation:
         open_catalog_component("Motion Parallax Carousel")
@@ -426,12 +481,14 @@ tap("Navigate up");tap("Navigate up");tap("Components");swipe(False);tap("Button
 find("Small Button",60);scroll_to("Pressed: 0");shot("18-reopened-flutter")
 documentation={row["id"]:row for row in json.loads(pathlib.Path("catalog/components.json").read_text())["components"]}
 documented=set(documentation)
+assert len(documented)==133 and all(row.get("flutter") and row.get("kotlin") and row.get("swiftui") for row in documentation.values()),"Exact complete 399 source availability map required"
 registry_log=adb("logcat","-d","-s","SpanHost:I","*:S").decode(errors="replace")
 registries=re.findall(r"Kotlin native registry: ([a-z0-9,-]+)",registry_log)
 assert registries,"Native Kotlin registry bridge did not report actual registry"
 actual=set(registries[-1].split(","))
 flutter_actual=set(json.loads((out.parent/"provenance/flutter-native-registry.json").read_text()))
-assert {"button","checkbox","switch","motion-button"}<=flutter_actual
+assert flutter_actual==documented,("Flutter actual native registry mismatch",sorted(documented-flutter_actual),sorted(flutter_actual-documented))
+assert actual==documented,("Kotlin actual native registry mismatch",sorted(documented-actual),sorted(actual-documented))
 expanded_examples(documentation,flutter_actual,actual)
 print(f"Flutter embedded registry: {len(flutter_actual&documented)} of {len(documented)} documented families; missing {sorted(documented-flutter_actual)}")
 assert {"button","checkbox","switch","motion-button"}<=actual
