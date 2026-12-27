@@ -2,7 +2,7 @@ import json
 import unittest
 
 from catalog import SNIPPETS
-from evidence import JOBS, copies, verify, verify_job
+from evidence import JOBS, checkout_revision, copies, verify, verify_job
 
 
 class EvidenceTests(unittest.TestCase):
@@ -47,3 +47,11 @@ class EvidenceTests(unittest.TestCase):
             data[first.id]["swift"][key] += " changed"
             with self.subTest(field=key), self.assertRaisesRegex(ValueError, "Stale source"):
                 verify(data)
+
+    def test_checkout_must_be_unambiguous(self):
+        head = self.example.revision
+        pair = "[command]/usr/bin/git log -1 --format=%H\n" + head + "\n"
+        self.assertEqual(checkout_revision(pair), head)
+        for bad in ("", head, pair * 2, pair.replace(head, "partial")):
+            with self.subTest(log=bad), self.assertRaises(ValueError):
+                checkout_revision(bad)

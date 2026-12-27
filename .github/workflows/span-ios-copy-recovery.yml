@@ -1,0 +1,95 @@
+name: Span iOS consumer recovery
+on:
+  push:
+    branches: ['codex/span-sdk-copy-399']
+    paths: ['.github/workflows/span-ios-copy-recovery.yml']
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Native consumer run to check for unassigned iOS jobs
+        required: true
+        default: '52076846033'
+permissions:
+  contents: read
+  actions: read
+env:
+  DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+jobs:
+  inspect:
+    name: Find cancelled iOS consumers on the original verification branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      revision: ${{ steps.status.outputs.revision }}
+      swift: ${{ steps.status.outputs.swift }}
+      flutter: ${{ steps.status.outputs.flutter }}
+    steps:
+      - id: status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run || '52076846033' }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$RUN"
+          # Do not duplicate work on another runner while an earlier job is active.
+          run="$(gh api "$endpoint")"
+          jq -e --arg repo "$GITHUB_REPOSITORY" '
+              .event=="push" and .head_repository.full_name==$repo and
+              .head_branch=="codex/span-sdk-copy-399" and
+              .path==".github/workflows/span-sdk-copy.yml" and
+              (.head_sha|test("^[0-9a-f]{40}$"))' <<<"$run" >/dev/null
+          if [[ "$(jq -r .status <<<"$run")" != completed ]]; then
+            echo "Earlier jobs still active. No recovery needed."
+            exit 0
+          fi
+          echo "revision=$(jq -r .head_sha <<<"$run")" >> "$GITHUB_OUTPUT"
+          jobs="$(gh api "$endpoint/jobs")"
+          unassigned() {
+            jq -r --arg name "$1" 'any(.jobs[];
+              .name==$name and .conclusion=="cancelled" and ((.steps // [])|length)==0)' <<<"$jobs"
+          }
+          echo "swift=$(unassigned 'SwiftUI · isolated iOS consumers')" >> "$GITHUB_OUTPUT"
+          echo "flutter=$(unassigned 'Flutter · 133 iOS consumer tests')" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+  swift:
+    needs: inspect
+    if: needs.inspect.outputs.swift == 'true'
+    name: SwiftUI · isolated iOS consumers
+    runs-on: macos-26-intel
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.inspect.outputs.revision }}
+          persist-credentials: false
+      - name: Run the original SwiftUI consumer tests
+        run: |
+          xcodebuild -version
+          device="$(xcrun simctl create 'Span Copy' com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-2)"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          python3 tools/sdk-copy/swift.py --fetch --device "$device"
+  flutter:
+    needs: inspect
+    if: needs.inspect.outputs.flutter == 'true'
+    name: Flutter · 133 iOS consumer tests
+    runs-on: macos-26-intel
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.inspect.outputs.revision }}
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Run the original Flutter consumer tests
+        run: |
+          xcodebuild -version
+          device="$(xcrun simctl create 'Span Flutter Copy' com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-2)"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          python3 tools/sdk-copy/flutter.py --fetch --device "$device"

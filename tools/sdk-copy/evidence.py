@@ -83,19 +83,33 @@ def scope_description(ex):
     return status
 
 
+def checkout_revision(raw_log):
+    """Read the actual checkout, even when a recovery job pins an earlier ref."""
+    lines = [re.sub(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z ", "", line)
+             for line in raw_log.splitlines()]
+    heads = [lines[i+1].strip() for i, line in enumerate(lines[:-1])
+             if line.startswith("[command]") and line.endswith("git log -1 --format=%H")]
+    if len(heads) != 1 or not re.fullmatch("[0-9a-f]{40}", heads[0]):
+        raise ValueError("Missing or ambiguous source checkout in the SDK job log")
+    return heads[0]
+
+
 def refresh(data, ids, directory=None):
-    links = {}
+    links, revisions = {}, {}
     for key, job_id in ids.items():
         metadata, log = job_files(job_id, directory)
         links[key] = verify_job(key, job_id, metadata, log, copies(JOBS[key][0]))
-    if links["android"].split("/job/")[0] != links["ios"].split("/job/")[0]:
-        raise ValueError("Flutter device jobs must belong to the same workflow run")
+        revisions[key] = checkout_revision(log)
+    if revisions["android"] != revisions["ios"]:
+        raise ValueError("Flutter jobs must test the same source checkout")
     for sdk, kind in KINDS.items():
-        job = links["android" if sdk == "flutter" else sdk]
+        key = "android" if sdk == "flutter" else sdk
+        job = links[key]
         for ex in copies(sdk):
             data[ex.id][sdk]["copyValidation"] = {
                 "kind": kind, "run": job.split("/job/")[0], "job": job,
                 **({"iosJob": links["ios"]} if sdk == "flutter" else {}),
+                "consumerCommit": revisions[key],
                 "sourceCommit": ex.revision, "sourceSha256": ex.digest,
                 "setupSha256": ex.setup_digest, "status": scope_description(ex),
             }
@@ -115,14 +129,16 @@ def verify(data):
             proof = item.get("copyValidation", {})
             job = proof.get("iosJob" if key == "ios" else "job", "")
             match = re.fullmatch(r"(" + re.escape(ACTIONS) + r"[1-9]\d*)/job/([1-9]\d*)", job)
-            if (not match or match[1] != proof.get("run") or proof.get("kind") != KINDS[sdk]
+            revision = proof.get("consumerCommit", "")
+            if (not match or (key != "ios" and match[1] != proof.get("run"))
+                    or not re.fullmatch("[0-9a-f]{40}", revision) or proof.get("kind") != KINDS[sdk]
                     or proof.get("sourceCommit") != ex.revision or proof.get("sourceSha256") != ex.digest
                     or proof.get("setupSha256") != ex.setup_digest or proof.get("status") != scope_description(ex)):
                 raise ValueError(f"Missing or stale {key} proof for {ex.id}")
-            jobs.add((proof["run"], int(match[2])))
+            jobs.add((match[1], revision, int(match[2])))
         if len(jobs) != 1:
             raise ValueError(f"Expected one complete {key} job, got {jobs}")
-        _, ids[key] = jobs.pop()
+        _, _, ids[key] = jobs.pop()
     if len(set(ids.values())) != len(JOBS):
         raise ValueError("Each platform needs its own successful job")
     return ids

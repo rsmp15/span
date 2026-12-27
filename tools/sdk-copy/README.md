@@ -58,7 +58,8 @@ installation object from the shared documentation helper.
 
 After changing code or setup, remove affected stale copyValidation entries
 and run the native tests. Use the GitHub CLI to read four successful job IDs.
-Both Flutter jobs must belong to the same run. An optional `--input DIRECTORY`
+Both Flutter jobs must check out the same source commit. The verifier reads
+that commit from the checkout command in each job log. An optional `--input DIRECTORY`
 reads GitHub job metadata and logs saved as JOB_ID.json and JOB_ID.log.
 
 ```sh
