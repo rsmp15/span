@@ -1,0 +1,51 @@
+name: Qualify fresh Flutter native Light and Dark recordings without retiming
+on:
+  push:
+    branches: ['codex/span-docs-fresh-flutter-native-compatibility']
+    paths: ['.github/workflows/span-docs-fresh-flutter-native-compatibility.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-vfr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [light, dark]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Fetch independently reviewed immutable actual native theme archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52050589918 --jq .head_sha)" = "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5"
+          config=packages/docs-web/scripts/fresh-flutter-${{ matrix.theme }}.json
+          artifact=$(jq -r .artifactId "$config")
+          gh api repos/rsmp15/span/actions/artifacts/$artifact/zip >/tmp/fresh-flutter-source.zip
+          echo "$(jq -r .artifactSha256 "$config")  /tmp/fresh-flutter-source.zip" | sha256sum -c
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Actual native source sample and exact VP9 qualification
+        run: python3 packages/docs-web/scripts/pack-fresh-flutter-themes.py packages/docs-web/scripts/fresh-flutter-${{ matrix.theme }}.json /tmp/fresh-flutter-source.zip /tmp/flutter-fresh-canonical
+      - name: Install browser verifier dependencies
+        working-directory: packages/docs-web
+        run: |
+          npm install --no-audit --no-fund
+          if ! command -v google-chrome >/dev/null; then npx playwright install chrome; fi
+      - name: Real Chrome paired H264 VP9 original native end and pixel checks
+        working-directory: packages/docs-web
+        run: node scripts/verify-fresh-flutter-theme-chrome.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flutter-fresh-${{ matrix.theme }}-canonical
+          path: /tmp/flutter-fresh-canonical
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: flutter-fresh-${{ matrix.theme }}-diagnostic
+          path: /tmp/flutter-fresh-canonical
+          if-no-files-found: ignore
+          retention-days: 7

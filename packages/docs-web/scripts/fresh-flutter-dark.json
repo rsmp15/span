@@ -1,0 +1,21 @@
+{
+  "artifactId": 17953036107,
+  "artifactSha256": "0b955b84a71f7707c9945fe9f9ee82c8ff60b613e0352df47f606ebe9392a5e8",
+  "theme": "dark",
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "sourceRun": "52050589918",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "ids": [
+    "checkbox",
+    "accordion",
+    "radio",
+    "radio-group",
+    "switch",
+    "select",
+    "tabs",
+    "motion-button",
+    "motion-checkbox",
+    "glass-button"
+  ]
+}
