@@ -1,0 +1,296 @@
+{
+  "qualifiedIndependentReviewCandidate": true,
+  "originalManifestQualified": false,
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "sourceApkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "artifactId": 17953424779,
+  "artifactZipSha256": "60196ba434eb61270b833717aa869966b16e7c3f2a976a9589f6fe366603b668",
+  "componentId": "glass-sheet",
+  "theme": "light",
+  "rendererTier": "plain fallback",
+  "rawVideo": "glass-sheet-light.mp4",
+  "rawVideoSha256": "7c020b776227ada82237e679535ec956036725cd8c0be9f3f46fb4a2e9241020",
+  "beforePngSha256": "25102d07149c83949affbc32044a15a2771b5d76264dc578c16116a15acb82d9",
+  "afterPngSha256": "ba6b76aee6e6094bb42c1d427da89a8ff87eefccf28c4bdd4a1d4bd07904cd52",
+  "beforeXmlSha256": "e3116230cf021355ba85121ee4b4f15567d7996d6aca0103a7065b9893aa40b6",
+  "afterXmlSha256": "22c2b048c95bee491ebb9c8f68af158f7ac5741095f5b7d28ca409a6b621b017",
+  "actualBeforeStatus": "Glass status: Ready",
+  "actualAfterStatus": "Glass status: Dark (selection label only; app remains light)",
+  "themeSourceProof": {
+    "productGlassSourceBlob": "225030e38f26644952b53a00ad0357a2191e758f",
+    "productSourcePath": "packages/flutter/lib/src/glass.dart",
+    "sourceBehavior": "showModalBottomSheet; LiquidGlassColors.forBrightness(Theme.of(sheetContext).brightness)",
+    "sdkRepository": "flutter/flutter",
+    "sdkRevision": "4cf2416426",
+    "sdkPath": "packages/flutter/lib/src/material/bottom_sheet.dart",
+    "sdkBlob": "0fba5686f288c3c5801eab1519481130ccd6231b",
+    "sdkDefaultBarrier": "Colors.black54",
+    "exactActualBeforeAfterScaffoldRgb": [
+      245,
+      245,
+      245
+    ],
+    "expectedSourceDimMarginApprox": 112.69999999999999,
+    "actualModalDimFrames": [
+      {
+        "index": 18,
+        "pts": 2.570189,
+        "marginMedian": 111
+      },
+      {
+        "index": 19,
+        "pts": 2.663156,
+        "marginMedian": 110
+      },
+      {
+        "index": 20,
+        "pts": 2.704244,
+        "marginMedian": 110
+      },
+      {
+        "index": 21,
+        "pts": 2.733156,
+        "marginMedian": 110
+      },
+      {
+        "index": 22,
+        "pts": 2.743511,
+        "marginMedian": 110
+      },
+      {
+        "index": 23,
+        "pts": 2.864644,
+        "marginMedian": 110
+      },
+      {
+        "index": 24,
+        "pts": 2.873022,
+        "marginMedian": 110
+      },
+      {
+        "index": 25,
+        "pts": 2.917267,
+        "marginMedian": 110
+      },
+      {
+        "index": 26,
+        "pts": 2.936556,
+        "marginMedian": 110
+      },
+      {
+        "index": 27,
+        "pts": 2.992456,
+        "marginMedian": 110
+      },
+      {
+        "index": 28,
+        "pts": 3.037133,
+        "marginMedian": 110
+      },
+      {
+        "index": 29,
+        "pts": 3.299822,
+        "marginMedian": 110
+      },
+      {
+        "index": 30,
+        "pts": 3.321289,
+        "marginMedian": 110
+      },
+      {
+        "index": 31,
+        "pts": 3.343244,
+        "marginMedian": 110
+      },
+      {
+        "index": 32,
+        "pts": 3.517078,
+        "marginMedian": 110
+      },
+      {
+        "index": 33,
+        "pts": 3.5285,
+        "marginMedian": 110
+      },
+      {
+        "index": 34,
+        "pts": 3.567444,
+        "marginMedian": 110
+      },
+      {
+        "index": 35,
+        "pts": 3.5978,
+        "marginMedian": 110
+      },
+      {
+        "index": 36,
+        "pts": 3.687067,
+        "marginMedian": 110
+      }
+    ],
+    "actualModalPanelSampleCoordinates": [
+      [
+        30,
+        950
+      ],
+      [
+        250,
+        1050
+      ],
+      [
+        500,
+        1100
+      ]
+    ],
+    "actualModalPanelRgb": [
+      [
+        166,
+        166,
+        166
+      ],
+      [
+        166,
+        166,
+        166
+      ],
+      [
+        166,
+        166,
+        166
+      ]
+    ],
+    "actualModalDecodedOcr": "Choose appeai\n\nice\n\nLight\n\nDark\n\nSystem",
+    "actualDecodedMarginMinMax": [
+      110,
+      243
+    ]
+  },
+  "actualBeforeFrame": {
+    "rawDecodedFrameIndex": 0,
+    "rawPtsSeconds": 0,
+    "fullDecodedRgbSha256": "66a29dfe76311a04fc29fa2b2d5fb3a4fab3ba73ad01da58d7152e7c291f41a6",
+    "actualMarginMedian": 243
+  },
+  "actualModalFrame": {
+    "rawDecodedFrameIndex": 25,
+    "rawPtsSeconds": 2.917267,
+    "fullDecodedRgbSha256": "01d71656058a1ec3083508fd43d780bbf36f16a0c5d09d9c9ecc19eea79e78fd",
+    "actualMarginMedian": 110
+  },
+  "actualAfterFrame": {
+    "rawDecodedFrameIndex": 53,
+    "rawPtsSeconds": 5.162167,
+    "fullDecodedRgbSha256": "38076020f1bb4ce72ad88fd66a1bfe3324b2fa3895766ca413fcf7435c937e36",
+    "actualMarginMedian": 243
+  },
+  "rawFrames": 54,
+  "firstPts": 0,
+  "lastPts": 5.162167,
+  "inputEvents": [
+    {
+      "gesture": "tap",
+      "targetActualNode": {
+        "text": "",
+        "content-desc": "Open sheet",
+        "hint-text": "",
+        "focused": "false",
+        "selection-start": "-1",
+        "selection-end": "-1",
+        "class": "android.widget.Button",
+        "package": "com.example.span_example",
+        "resource-id": "",
+        "bounds": "[201,374][339,437]",
+        "visible-to-user": "true",
+        "clickable": "true",
+        "checkable": "false",
+        "checked": "false",
+        "selected": "false",
+        "enabled": "true",
+        "focusable": "true"
+      },
+      "boundsPx": [
+        201,
+        374,
+        339,
+        437
+      ],
+      "startPx": [
+        270,
+        405
+      ],
+      "endPx": [
+        270,
+        405
+      ],
+      "nominalDurationMs": 0,
+      "hostDispatchStartSeconds": 1.5695403679999913,
+      "hostDispatchEndSeconds": 2.043641915999956,
+      "nativeSdkReceipt": {
+        "span_touch_down_delivery_end_elapsed_ns": "130384941435",
+        "span_touch_down_elapsed_ns": "130329201689",
+        "span_touch_down_ms": "130327",
+        "span_touch_elapsed_ms": "57",
+        "span_touch_move_count": "0",
+        "span_touch_up_delivery_end_elapsed_ns": "130448508128",
+        "span_touch_up_elapsed_ns": "130385027673",
+        "span_touch_up_ms": "130384"
+      },
+      "actualOverlayAnchorPtsSeconds": 1.791964789,
+      "actualInputClockBrackets": true
+    },
+    {
+      "gesture": "tap",
+      "targetActualNode": {
+        "text": "",
+        "content-desc": "Dark",
+        "hint-text": "",
+        "focused": "false",
+        "selection-start": "-1",
+        "selection-end": "-1",
+        "class": "android.widget.Button",
+        "package": "com.example.span_example",
+        "resource-id": "",
+        "bounds": "[0,1011][540,1084]",
+        "visible-to-user": "true",
+        "clickable": "true",
+        "checkable": "false",
+        "checked": "false",
+        "selected": "false",
+        "enabled": "true",
+        "focusable": "true"
+      },
+      "boundsPx": [
+        0,
+        1011,
+        540,
+        1084
+      ],
+      "startPx": [
+        270,
+        1047
+      ],
+      "endPx": [
+        270,
+        1047
+      ],
+      "nominalDurationMs": 0,
+      "hostDispatchStartSeconds": 3.1074261569999635,
+      "hostDispatchEndSeconds": 3.6681239669999854,
+      "nativeSdkReceipt": {
+        "span_touch_down_delivery_end_elapsed_ns": "131894430999",
+        "span_touch_down_elapsed_ns": "131829882462",
+        "span_touch_down_ms": "131829",
+        "span_touch_elapsed_ms": "65",
+        "span_touch_move_count": "0",
+        "span_touch_up_delivery_end_elapsed_ns": "131959517317",
+        "span_touch_up_elapsed_ns": "131894527082",
+        "span_touch_up_ms": "131894"
+      },
+      "actualOverlayAnchorPtsSeconds": 3.292645562,
+      "actualInputClockBrackets": true
+    }
+  ],
+  "basis": "Actual native light route opens a real light sheet with source SDK default black54 dimmed backdrop, then restores same light route after choosing Dark label. Original false manifest is preserved. No general threshold relaxation, no transformed media."
+}
