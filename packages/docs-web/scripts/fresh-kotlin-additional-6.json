@@ -1,0 +1,27 @@
+{
+  "artifactId": 17952929557,
+  "artifactSha256": "671c6a1827ad1187aaea4bf4328a561ca74a9ff894f7342ca4ed148bbba66399",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "54a9fb48153782d051659cbc7b60c386fe3fbcd0",
+  "ids": [
+    "portal/light",
+    "portal/dark",
+    "search-field/light"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52054617993",
+  "sourceRun": "52054617993",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "portal": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Overlays.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L91-L91"
+    },
+    "search-field": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Fields.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L101-L101"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {}
+}

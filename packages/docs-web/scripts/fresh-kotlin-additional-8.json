@@ -1,0 +1,49 @@
+{
+  "artifactId": 17953483533,
+  "artifactSha256": "faaed5f8d3b9f824daf6efb7be2efe6765a2a480727b161d9d83a3d5aa81cb27",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "54a9fb48153782d051659cbc7b60c386fe3fbcd0",
+  "ids": [
+    "pressable-feedback/light",
+    "pressable-feedback/dark",
+    "separator/light",
+    "separator/dark",
+    "sub-menu/light",
+    "sub-menu/dark",
+    "text-area/light",
+    "text-area/dark"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52054617993",
+  "sourceRun": "52054617993",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "pressable-feedback": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Actions.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L92-L92"
+    },
+    "separator": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Containers.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L103-L103"
+    },
+    "sub-menu": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Overlays.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L108-L108"
+    },
+    "text-area": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Fields.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L118-L118"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {
+    "pressable-feedback/light": {
+      "sha256": "879d343b66b5641b22463009476f4c2ad7e701ba1f9bbbe29883f1ecd50367cf",
+      "sourceTimeBase": "1/90000",
+      "sourceReportedExtentMs": 3168.245,
+      "sourceReportedFinalPacketDurationMs": 648.589,
+      "actualNativeExtentTicks": 285141,
+      "actualNativeFinalPacketDurationTicks": 58372
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "artifactId": 17954153493,
+  "artifactSha256": "f8d73906bc5f7f869506b777f017d3b698d49ddb830cc98ce4d9d59f9d93d97e",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "54a9fb48153782d051659cbc7b60c386fe3fbcd0",
+  "ids": [
+    "radio/light",
+    "radio/dark",
+    "skeleton/light",
+    "skeleton/dark",
+    "surface/light",
+    "surface/dark",
+    "text-field/light",
+    "text-field/dark"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52054617993",
+  "sourceRun": "52054617993",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "radio": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Controls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L93-L98"
+    },
+    "skeleton": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Containers.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L104-L104"
+    },
+    "surface": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Containers.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L109-L109"
+    },
+    "text-field": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Fields.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L119-L119"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {}
+}

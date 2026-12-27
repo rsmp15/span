@@ -1,0 +1,40 @@
+{
+  "artifactId": 17955546666,
+  "artifactSha256": "38e91ebeec7d49ebb28b230eecbefdadffe6eb5c1cd983f624b1c382b233144c",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "9120b63917a8265a870c685a180a62c7d035ac38",
+  "ids": [
+    "motion-animated-badge/light",
+    "motion-animated-badge/dark",
+    "motion-bookmark-button/light",
+    "motion-bookmark-button/dark",
+    "motion-card/light",
+    "motion-card/dark",
+    "motion-color-picker/light",
+    "motion-color-picker/dark"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52057774964",
+  "sourceRun": "52057774964",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "motion-animated-badge": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionVisuals.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L97-L97"
+    },
+    "motion-bookmark-button": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionActionControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L101-L101"
+    },
+    "motion-card": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionGestureControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L110-L110"
+    },
+    "motion-color-picker": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionInputs.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L114-L114"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {}
+}

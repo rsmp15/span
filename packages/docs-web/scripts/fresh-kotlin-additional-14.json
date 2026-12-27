@@ -1,0 +1,34 @@
+{
+  "artifactId": 17954876475,
+  "artifactSha256": "a944d39993e4767514d93ae6e009cec7ad310f555a8ee5a88fa1110d9c202939",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "c3519047c8e54f0fbef4dd95935110a41c02c7ad",
+  "ids": [
+    "morph-tabs/light",
+    "morph-tabs/dark",
+    "chat-attachment/light",
+    "chat-attachment/dark",
+    "motion-draggable-card/light",
+    "motion-draggable-card/dark"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52055825392",
+  "sourceRun": "52055825392",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "morph-tabs": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L50-L54"
+    },
+    "chat-attachment": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L97-L97"
+    },
+    "motion-draggable-card": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedMotion.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L106-L110"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {}
+}

@@ -28,7 +28,7 @@ try {
   for(const format of ['mp4','webm']){
    const result=await page.evaluate(async({id,format,durationMs,width,height,lastPtsMs})=>{
     const v=document.querySelector('video'),can=document.querySelector('canvas'),ctx=can.getContext('2d',{willReadFrequently:true});can.width=120;can.height=260;
-    const event=(name)=>new Promise((ok,rej)=>{let timer=setTimeout(()=>{cleanup();rej(Error(name+' timeout'))},15000);const on=()=>{cleanup();ok()},err=()=>{cleanup();rej(Error(v.error?.message||'video error'))},cleanup=()=>{clearTimeout(timer);v.removeEventListener(name,on);v.removeEventListener('error',err)};v.addEventListener(name,on,{once:true});v.addEventListener('error',err,{once:true});});
+    const event=(name,timeout=15000)=>new Promise((ok,rej)=>{let timer=setTimeout(()=>{cleanup();rej(Error(name+' timeout'))},timeout);const on=()=>{cleanup();ok()},err=()=>{cleanup();rej(Error(v.error?.message||'video error'))},cleanup=()=>{clearTimeout(timer);v.removeEventListener(name,on);v.removeEventListener('error',err)};v.addEventListener(name,on,{once:true});v.addEventListener('error',err,{once:true});});
     v.pause();v.removeAttribute('src');v.load();
     let loaded=event('loadeddata');v.src='kotlin/'+id+'.'+format;v.load();await loaded;
     const duration=v.duration;
@@ -39,18 +39,20 @@ try {
      for(let i=0;i<actual.length;i++)if(i%4!==3)sum+=Math.abs(actual[i]-expected[i]);
      return {mae:sum/(120*260*3),actualPng};
     };
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); // Real loaded video frame, not pre paint canvas.
     const initial=await compare('first');
     // The true last native sample is available before its original measured end, not a synthetic freeze.
     const seeked=event('seeked');v.currentTime=(lastPtsMs+durationMs)/2000;await seeked;
     if(v.readyState<2)await event('loadeddata');
     const terminal=await compare('last');
     const at=v.currentTime;
-    const ended=event('ended');await v.play();await ended;
+    const restart=event('seeked');v.currentTime=0;await restart;if(v.readyState<2)await event('loadeddata');
+    const playbackStart=v.currentTime;const ended=event('ended',Math.max(15000,Math.ceil(duration*1000)+8000));await v.play();await ended;
     const after=await compare('last');
-    return {durationMs:duration*1000,initialMAE:initial.mae,terminalMAE:terminal.mae,endedMAE:after.mae,initialPng:initial.actualPng,terminalPng:terminal.actualPng,endedPng:after.actualPng,seekMs:at*1000,width:v.videoWidth,height:v.videoHeight,ended:v.ended,decoded:v.getVideoPlaybackQuality().totalVideoFrames};
+    return {durationMs:duration*1000,initialMAE:initial.mae,terminalMAE:terminal.mae,endedMAE:after.mae,initialPng:initial.actualPng,terminalPng:terminal.actualPng,endedPng:after.actualPng,playbackStartMs:playbackStart*1000,seekMs:at*1000,width:v.videoWidth,height:v.videoHeight,ended:v.ended,decoded:v.getVideoPlaybackQuality().totalVideoFrames};
    },{id:row.componentId+"."+row.theme,format,durationMs:row.durationMs,width:row.width,height:row.height,lastPtsMs:row.captureDetails.nativePresentationExtent.nativePtsTicks.at(-1)*1000/Number(row.captureDetails.nativePresentationExtent.sourceTimeBase.split('/')[1])});
    for(const phase of ["initial","terminal","ended"]){await writeFile(root+"/evidence/"+row.componentId+"."+row.theme+"-"+format+"-chrome-"+phase+".png",Buffer.from(result[phase+"Png"].split(",")[1],"base64"));delete result[phase+"Png"];}
-   if(!(Math.abs(result.durationMs-row.durationMs)<=2&&result.width===row.width&&result.height===row.height&&result.ended&&result.decoded>0&&result.initialMAE<8&&result.terminalMAE<8&&result.endedMAE<8))errors.push({id:row.componentId,theme:row.theme,format,result});
+   if(!(Math.abs(result.durationMs-row.durationMs)<=2&&result.width===row.width&&result.height===row.height&&result.ended&&result.decoded>0&&result.playbackStartMs<=1&&result.initialMAE<8&&result.terminalMAE<8&&result.endedMAE<8))errors.push({id:row.componentId,theme:row.theme,format,result});
    results.push({componentId:row.componentId,theme:row.theme,format,...result});console.log(row.componentId,format,'PASS',result);
   }
  }

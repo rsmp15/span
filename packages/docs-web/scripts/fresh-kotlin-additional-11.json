@@ -1,0 +1,40 @@
+{
+  "artifactId": 17954187660,
+  "artifactSha256": "935eeaaaa3cefd18f6211064737e0425640f04e996b7337269fb45631fd74b0e",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "c3519047c8e54f0fbef4dd95935110a41c02c7ad",
+  "ids": [
+    "autocomplete/light",
+    "autocomplete/dark",
+    "progress-bar/light",
+    "progress-bar/dark",
+    "timeline/light",
+    "timeline/dark",
+    "motion-stack-carousel/light",
+    "motion-stack-carousel/dark"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52055825392",
+  "sourceRun": "52055825392",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "autocomplete": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L44-L49"
+    },
+    "progress-bar": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L59-L66"
+    },
+    "timeline": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L81-L89"
+    },
+    "motion-stack-carousel": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedMotion.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L98-L101"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {}
+}

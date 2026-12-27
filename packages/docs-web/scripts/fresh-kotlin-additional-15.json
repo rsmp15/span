@@ -1,0 +1,55 @@
+{
+  "artifactId": 17954898904,
+  "artifactSha256": "00de65db36ded029d914416168cf6152662fdd71556a22312ece341cb18404de",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "9120b63917a8265a870c685a180a62c7d035ac38",
+  "ids": [
+    "motion-add-to-cart/light",
+    "motion-add-to-cart/dark",
+    "motion-approval-card/light",
+    "motion-approval-card/dark",
+    "motion-bottom-sheet/light",
+    "motion-bottom-sheet/dark",
+    "motion-checkbox/light",
+    "motion-checkbox/dark"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52057774964",
+  "sourceRun": "52057774964",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "motion-add-to-cart": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionToggles.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L94-L94"
+    },
+    "motion-approval-card": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionAgents.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L98-L98"
+    },
+    "motion-bottom-sheet": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionSurfaces.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L102-L102"
+    },
+    "motion-checkbox": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionToggles.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L111-L111"
+    }
+  },
+  "approvedAfterMarginExceptions": {
+    "motion-bottom-sheet/light": {
+      "sha256": "13583e881077bd3c11acf9f3c2469ef02b722587562bffc4b95f93ad92d7f63b",
+      "afterSha256": "eccd77d918c0da72d1f52110e68472100ddfe5319f53a95bd5a0ea3b6ce67309",
+      "fraction": 0
+    }
+  },
+  "approvedDecimalMetadataDiagnostics": {
+    "motion-add-to-cart/light": {
+      "sha256": "9470c7f0a65dd3f0be8ae53c9c23753f0eb1923c244105a8db377ecbc1e23ec8",
+      "sourceTimeBase": "1/90000",
+      "sourceReportedExtentMs": 2738.389,
+      "sourceReportedFinalPacketDurationMs": 19.067,
+      "actualNativeExtentTicks": 246454,
+      "actualNativeFinalPacketDurationTicks": 1715
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "artifactId": 17955456914,
+  "artifactSha256": "16ed7218befd360ad2339a86e727693499b15a3bc21e52c1cc8699d569ebc73b",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "9120b63917a8265a870c685a180a62c7d035ac38",
+  "ids": [
+    "motion-alert/light",
+    "motion-alert/dark",
+    "motion-before-after/light",
+    "motion-before-after/dark",
+    "motion-button/light",
+    "motion-button/dark",
+    "motion-code-block/light",
+    "motion-code-block/dark"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52057774964",
+  "sourceRun": "52057774964",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "motion-alert": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionSurfaces.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L96-L96"
+    },
+    "motion-before-after": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionVisuals.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L100-L100"
+    },
+    "motion-button": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionTheme.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L109-L109"
+    },
+    "motion-code-block": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionAgents.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L113-L113"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {
+    "motion-alert/light": {
+      "sha256": "37f01bf6992da6c5b9bdf3746866c44838f470f59434fc308260d539b85dbe7d",
+      "sourceTimeBase": "1/90000",
+      "sourceReportedExtentMs": 4137.067,
+      "sourceReportedFinalPacketDurationMs": 530.6,
+      "actualNativeExtentTicks": 372335,
+      "actualNativeFinalPacketDurationTicks": 47753
+    },
+    "motion-alert/dark": {
+      "sha256": "6db6301aff2a5f7c7f1c98651e8edf9fc482e03e5dc9786eb5bd627bb65a5529",
+      "sourceTimeBase": "1/90000",
+      "sourceReportedExtentMs": 3223.967,
+      "sourceReportedFinalPacketDurationMs": 15.867,
+      "actualNativeExtentTicks": 290156,
+      "actualNativeFinalPacketDurationTicks": 1427
+    }
+  }
+}

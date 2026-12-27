@@ -1,0 +1,49 @@
+{
+  "artifactId": 17954527882,
+  "artifactSha256": "403a9a2b3a9c20cdfcb13d6d64d83403dfc292e831a654b76b9d46b69d74aaed",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "c3519047c8e54f0fbef4dd95935110a41c02c7ad",
+  "ids": [
+    "combo-box/light",
+    "combo-box/dark",
+    "progress-circle/light",
+    "progress-circle/dark",
+    "model-selector/light",
+    "model-selector/dark",
+    "motion-swipe-actions/light",
+    "motion-swipe-actions/dark"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52055825392",
+  "sourceRun": "52055825392",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "combo-box": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L44-L49"
+    },
+    "progress-circle": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L59-L66"
+    },
+    "model-selector": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L90-L96"
+    },
+    "motion-swipe-actions": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedMotion.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L102-L105"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {
+    "model-selector/light": {
+      "sha256": "5275cf38d1d17d1212f9612e903f353552d66853c7cea0fc05a5512396b25c69",
+      "sourceTimeBase": "1/90000",
+      "sourceReportedExtentMs": 2164.067,
+      "sourceReportedFinalPacketDurationMs": 15.856,
+      "actualNativeExtentTicks": 194765,
+      "actualNativeFinalPacketDurationTicks": 1426
+    }
+  }
+}

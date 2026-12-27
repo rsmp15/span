@@ -1,0 +1,39 @@
+{
+  "artifactId": 17955351095,
+  "artifactSha256": "001f7253dc94e89036e0ff66faec74976b4b800d43ba15c493f6c03d1f7f3542",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "c3519047c8e54f0fbef4dd95935110a41c02c7ad",
+  "ids": [
+    "search-field/dark",
+    "spinner/light",
+    "spinner/dark",
+    "text/light",
+    "text/dark",
+    "toast/light",
+    "toast/dark"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52055825392",
+  "sourceRun": "52055825392",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "search-field": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Fields.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L101-L101"
+    },
+    "spinner": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Containers.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L107-L107"
+    },
+    "text": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Actions.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L117-L117"
+    },
+    "toast": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/HeroToastStack.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L121-L127"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {}
+}

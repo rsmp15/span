@@ -1,0 +1,34 @@
+{
+  "artifactId": 17955265660,
+  "artifactSha256": "fafd8375799415e83e81e5aefa8739873535a7dcdd19b0a6350c91e6d8aa153a",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "c3519047c8e54f0fbef4dd95935110a41c02c7ad",
+  "ids": [
+    "number-stepper/light",
+    "number-stepper/dark",
+    "flip-card/light",
+    "flip-card/dark",
+    "motion-parallax-carousel/light",
+    "motion-parallax-carousel/dark"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52055825392",
+  "sourceRun": "52055825392",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "number-stepper": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L55-L58"
+    },
+    "flip-card": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L71-L80"
+    },
+    "motion-parallax-carousel": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedMotion.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L98-L101"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {}
+}

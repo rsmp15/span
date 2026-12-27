@@ -1,0 +1,21 @@
+{
+  "artifactId": 17955222975,
+  "artifactSha256": "b9873ebb445d1d9f3ddc5069c731426f8966aeda4fb35e5c33343e468eaf73fc",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "9120b63917a8265a870c685a180a62c7d035ac38",
+  "ids": [
+    "date-picker/light"
+  ],
+  "run": "https://github.com/rsmp15/span/actions/runs/52057774964",
+  "sourceRun": "52057774964",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "date-picker": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/AdvancedControls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt#L67-L70"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {}
+}
