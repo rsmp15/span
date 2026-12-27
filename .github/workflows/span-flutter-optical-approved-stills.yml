@@ -1,0 +1,184 @@
+name: Package only independently approved Flutter iOS optical native stills
+on:
+  push:
+    branches: ['codex/span-flutter-optical-approved-stills']
+    paths: ['.github/workflows/span-flutter-optical-approved-stills.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download exact capture-only archive, retain partial native state boundaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52035196371 --jq .head_sha)" = "d3f00e998707481a224251c0cf9cb95a0c4f40e4"
+          test "$(gh api repos/rsmp15/span/actions/runs/52035196371 --jq .conclusion)" = failure
+          test "$(gh api repos/rsmp15/span/actions/runs/52022660964 --jq .head_sha)" = "8921e3392aa9320b6921a963b149fd9d5c5da0d0"
+          test "$(gh api repos/rsmp15/span/actions/runs/52022660964 --jq .conclusion)" = success
+          gh api repos/rsmp15/span/actions/artifacts/17947169307/zip >/tmp/flutter-optical-original.zip
+          echo "f5ad0c0d72d56e428a6bb72395e6ee39d0ffa14fe747867a335432a5df1e020b  /tmp/flutter-optical-original.zip" | sha256sum -c
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Verify only 13 approved actual settled snapshots and static derivatives
+        run: |
+          cat >/tmp/approved-optical.json <<'JSON'
+          [
+            {
+              "name": "glass-button-before",
+              "title": "Glass Button",
+              "status": "Ready",
+              "file": "glass-button-before.png",
+              "sha256": "00521e099eef1ee15424de923b788c8981b8a9244ae2397673e7c9282cf64819",
+              "previousStableFile": "previous-stable-display/glass-button-before.png",
+              "previousStableSha256": "00521e099eef1ee15424de923b788c8981b8a9244ae2397673e7c9282cf64819"
+            },
+            {
+              "name": "glass-button-after",
+              "title": "Glass Button",
+              "status": "Pressed",
+              "file": "glass-button-after.png",
+              "sha256": "cb72ebcce3679f6f63344d4d83a83474a23cdd89ec6da7870e4f20e9ee855d83",
+              "previousStableFile": "previous-stable-display/glass-button-after.png",
+              "previousStableSha256": "cb72ebcce3679f6f63344d4d83a83474a23cdd89ec6da7870e4f20e9ee855d83"
+            },
+            {
+              "name": "glass-toolbar-before",
+              "title": "Glass Toolbar",
+              "status": "Ready",
+              "file": "glass-toolbar-before.png",
+              "sha256": "78032f1fe6110ca1f3b8d0535304cf4f7c35842bfc672889f846c7ccab2d9839",
+              "previousStableFile": "previous-stable-display/glass-toolbar-before.png",
+              "previousStableSha256": "78032f1fe6110ca1f3b8d0535304cf4f7c35842bfc672889f846c7ccab2d9839"
+            },
+            {
+              "name": "glass-toolbar-after",
+              "title": "Glass Toolbar",
+              "status": "Liked",
+              "file": "glass-toolbar-after.png",
+              "sha256": "07b9d9d84626d642b788496e3a6e1efdd5006df474662495f511732d153ecd9d",
+              "previousStableFile": "previous-stable-display/glass-toolbar-after.png",
+              "previousStableSha256": "07b9d9d84626d642b788496e3a6e1efdd5006df474662495f511732d153ecd9d"
+            },
+            {
+              "name": "glass-tab-bar-before",
+              "title": "Glass Tab Bar",
+              "status": "Ready",
+              "file": "glass-tab-bar-before.png",
+              "sha256": "04c155e3afba36ed482060d5c38ae5885ba923e8f95bdf94c23f7e04acce2272",
+              "previousStableFile": "previous-stable-display/glass-tab-bar-before.png",
+              "previousStableSha256": "04c155e3afba36ed482060d5c38ae5885ba923e8f95bdf94c23f7e04acce2272"
+            },
+            {
+              "name": "glass-tab-bar-after",
+              "title": "Glass Tab Bar",
+              "status": "Explore",
+              "file": "glass-tab-bar-after.png",
+              "sha256": "f8e1eba4920a81d1a4b9c5d59bb6d5eab40c3e661fd697fd61874dc79415b866",
+              "previousStableFile": "previous-stable-display/glass-tab-bar-after.png",
+              "previousStableSha256": "f8e1eba4920a81d1a4b9c5d59bb6d5eab40c3e661fd697fd61874dc79415b866"
+            },
+            {
+              "name": "glass-navigation-bar-before",
+              "title": "Glass Navigation Bar",
+              "status": "Ready",
+              "file": "glass-navigation-bar-before.png",
+              "sha256": "7c083769c89c79be265f9945415856eaf5b24aa7cef2e1a5d6c164a0065aa30c",
+              "previousStableFile": "previous-stable-display/glass-navigation-bar-before.png",
+              "previousStableSha256": "7c083769c89c79be265f9945415856eaf5b24aa7cef2e1a5d6c164a0065aa30c"
+            },
+            {
+              "name": "glass-navigation-bar-after",
+              "title": "Glass Navigation Bar",
+              "status": "More",
+              "file": "glass-navigation-bar-after.png",
+              "sha256": "55897c92b6ec56d65cfd4b72d62655b40d72a2c6f3219dfe3df8648fb536416c",
+              "previousStableFile": "previous-stable-display/glass-navigation-bar-after.png",
+              "previousStableSha256": "55897c92b6ec56d65cfd4b72d62655b40d72a2c6f3219dfe3df8648fb536416c"
+            },
+            {
+              "name": "glass-morphing-controls-before",
+              "title": "Glass Morphing Controls",
+              "status": "Ready",
+              "file": "glass-morphing-controls-before.png",
+              "sha256": "f7b7931e6cd8651485e1c188afbdf7d2497c463b1e7d31076656ada418d66382",
+              "previousStableFile": "previous-stable-display/glass-morphing-controls-before.png",
+              "previousStableSha256": "f7b7931e6cd8651485e1c188afbdf7d2497c463b1e7d31076656ada418d66382"
+            },
+            {
+              "name": "glass-morphing-controls-after",
+              "title": "Glass Morphing Controls",
+              "status": "Separated",
+              "file": "glass-morphing-controls-after.png",
+              "sha256": "ea7746647e4bb66923e9cd9312afd5de353e5da745455d44ccf0b5a48325ad4c",
+              "previousStableFile": "previous-stable-display/glass-morphing-controls-after.png",
+              "previousStableSha256": "ea7746647e4bb66923e9cd9312afd5de353e5da745455d44ccf0b5a48325ad4c"
+            },
+            {
+              "name": "glass-sheet-before",
+              "title": "Glass Sheet",
+              "status": "Ready",
+              "file": "glass-sheet-before.png",
+              "sha256": "8bb110c54def14058d210dc6e55711c377f8843a9d43f9c732b911dae92b4066",
+              "previousStableFile": "previous-stable-display/glass-sheet-before.png",
+              "previousStableSha256": "8bb110c54def14058d210dc6e55711c377f8843a9d43f9c732b911dae92b4066"
+            },
+            {
+              "name": "glass-sheet-after",
+              "title": "Glass Sheet",
+              "status": "Dark",
+              "file": "glass-sheet-after.png",
+              "sha256": "90f79b2296ced56df7dddb13fce07e74eace6ce6fa5f7c0252e0de9b7ce213d6",
+              "previousStableFile": "previous-stable-display/glass-sheet-after.png",
+              "previousStableSha256": "90f79b2296ced56df7dddb13fce07e74eace6ce6fa5f7c0252e0de9b7ce213d6"
+            },
+            {
+              "name": "glass-search-bar-before",
+              "title": "Glass Search Bar",
+              "status": "Ready",
+              "file": "glass-search-bar-before.png",
+              "sha256": "ad9add19d6700aa7c5bb2fdade7cfd3d9d2ac005a8b8e49b44c7d37d22a03b9a",
+              "previousStableFile": "previous-stable-display/glass-search-bar-before.png",
+              "previousStableSha256": "ad9add19d6700aa7c5bb2fdade7cfd3d9d2ac005a8b8e49b44c7d37d22a03b9a"
+            }
+          ]
+          JSON
+          python3 - <<'PY'
+          import hashlib,json,pathlib as P,zipfile,subprocess as S,struct,re
+          src=P.Path("/tmp/flutter-optical-original.zip");out=P.Path("/tmp/flutter-optical-approved");(out/"flutter").mkdir(parents=True)
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert sha(src.read_bytes())=="f5ad0c0d72d56e428a6bb72395e6ee39d0ffa14fe747867a335432a5df1e020b"
+          z=zipfile.ZipFile(src);index={r["name"]:r for r in json.loads(z.read("native-display-index.json"))}
+          approved=json.loads(P.Path("/tmp/approved-optical.json").read_text());assert len(approved)==13
+          assert "Using the Impeller rendering backend (Metal)" in z.read("backend.log").decode()
+          assert "iPhone 17 Pro" in z.read("booted-device.json").decode()
+          stills=[]
+          for q in approved:
+           r=index[q["name"]];assert all(r[k]==q[k] for k in q)
+           assert r["tier"]=="Optical glass" and r["meanSampleDifference"]==0 and r["fractionSampleDifferenceOver12"]==0
+           raw=z.read(q["file"]);prev=z.read(q["previousStableFile"]);assert raw==prev and sha(raw)==q["sha256"]==q["previousStableSha256"]
+           assert raw[:8]==bytes.fromhex("89504e470d0a1a0a") and struct.unpack(">II",raw[16:24])==(1206,2622)
+           cid,phase=q["name"].rsplit("-",1);assert phase in ("before","after")
+           path="flutter/"+cid+"."+phase+".png";target=out/path;target.write_bytes(raw)
+           thumbpath="flutter/"+cid+"."+phase+".thumb.webp";thumb=out/thumbpath;quality=None
+           for ql in (85,80,75,70):
+            S.run(["ffmpeg","-v","error","-y","-i",str(target),"-vf","scale=220:-2:flags=lanczos","-frames:v","1","-c:v","libwebp","-quality",str(ql),str(thumb)],check=True)
+            score=S.run(["ffmpeg","-hide_banner","-loglevel","info","-i",str(target),"-i",str(thumb),"-lavfi","[0:v]scale=220:-2:flags=lanczos,format=yuv420p[a];[1:v]format=yuv420p[b];[a][b]ssim=stats_file=-","-frames:v","1","-f","null","-"],capture_output=True,text=True,check=True)
+            ssim=float(re.search(r"All:([\d.]+)",score.stdout).group(1))
+            if thumb.stat().st_size<=30000 and ssim>=.97:quality=ql;break
+           assert quality is not None
+           pr=json.loads(S.check_output(["ffprobe","-v","error","-show_streams","-of","json",str(thumb)]))["streams"][0];assert pr["width"]==220 and 64<=pr["height"]<=560
+           stills.append({"componentId":cid,"framework":"flutter","phase":phase,"visibleState":q["status"],"title":q["title"],"renderer":"Optical glass — actual Flutter Impeller Metal iOS simulator","device":{"platform":"ios","name":"iPhone 17 Pro","osVersion":"26.5","simulator":True},"implementationCommit":"8921e3392aa9320b6921a963b149fd9d5c5da0d0","captureCommit":"d3f00e998707481a224251c0cf9cb95a0c4f40e4","sourceRun":"https://github.com/rsmp15/span/actions/runs/52035196371","runtimeVerificationRun":"https://github.com/rsmp15/span/actions/runs/52022660964","sourceArtifactId":17947169307,"sourceArtifactSha256":"f5ad0c0d72d56e428a6bb72395e6ee39d0ffa14fe747867a335432a5df1e020b","file":path,"bytes":len(raw),"width":1206,"height":2622,"sha256":sha(raw),"nativeOcrTier":r["tier"],"previousStableSha256":sha(prev),"meanSampleDifference":0,"thumbnail":{"file":thumbpath,"bytes":thumb.stat().st_size,"width":pr["width"],"height":pr["height"],"sha256":sha(thumb.read_bytes()),"sourceSha256":sha(raw),"ssim":ssim}})
+           print(cid,phase,q["status"],len(raw),thumb.stat().st_size,ssim)
+          assert len(stills)==13 and len({r["componentId"] for r in stills})==7
+          (out/"manifest.json").write_text(json.dumps({"schemaVersion":1,"scope":"Supplemental approved actual optical iOS stills only; not moving previews, not primary gallery/source pairs or fresh dual-theme recordings. Capture-only overall run incomplete; only explicitly approved stable native states included.","stills":stills},indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flutter-optical-approved-native-stills
+          path: /tmp/flutter-optical-approved
+          if-no-files-found: error
+          retention-days: 30
