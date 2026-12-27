@@ -33,7 +33,7 @@ function matchesLicense(category: CatalogCategory, license: License) {
   return license === "all" || (license === "interactive") === INTERACTIVE.has(category.id);
 }
 
-function CategorySection({category, isFirst, recordings, framework, framed}: {category: CatalogCategory; isFirst: boolean; recordings:Map<string,NativeVideoEntry>;framework:NativeFramework;framed:boolean}) {
+function CategorySection({category, isFirst, recordings, framework, framed, playing}: {playing:boolean; category: CatalogCategory; isFirst: boolean; recordings:Map<string,NativeVideoEntry>;framework:NativeFramework;framed:boolean}) {
   return (
     <section className={cn("flex flex-col gap-4", isFirst ? "pt-9" : "pt-12")}>
       <h2
@@ -44,7 +44,7 @@ function CategorySection({category, isFirst, recordings, framework, framed}: {ca
       </h2>
       <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {category.items.map((item) => (
-          <ComponentTile key={item.name} item={item} entry={recordings.get(item.name)} framework={framework} framed={framed} still={nativeStillFor(item.name,framework)} />
+          <ComponentTile key={item.name} item={item} entry={recordings.get(item.name)} framework={recordings.get(item.name)?.framework??framework} playing={playing} framed={framed} still={nativeStillFor(item.name,recordings.get(item.name)?.framework??framework)} />
         ))}
       </div>
     </section>
@@ -55,14 +55,37 @@ export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
   const [framework,setFramework]=useState<NativeFramework>("flutter");
   const [framed,setFramed]=useState(true);
   const [nativeEntries,setNativeEntries]=useState<NativeVideoEntry[]>([]);
+  const [playing,setPlaying]=useState(false);
+  const [hidden,setHidden]=useState(false);
+  useEffect(()=>{
+    const preference=matchMedia("(prefers-reduced-motion: reduce)");
+    const motion=()=>setPlaying(!preference.matches);
+    const visibility=()=>setHidden(document.hidden);
+    motion();visibility();
+    preference.addEventListener("change",motion);
+    document.addEventListener("visibilitychange",visibility);
+    return ()=>{
+      preference.removeEventListener("change",motion);
+      document.removeEventListener("visibilitychange",visibility);
+    };
+  },[]);
   const ids=useMemo(()=>new Set(catalog.categories.flatMap(category=>category.items.map(item=>item.name))),[catalog]);
   useEffect(()=>{
     const controller=new AbortController();
     setNativeEntries([]);
-    fetch("./native-videos/frameworks/"+framework+".json",{cache:"no-cache",signal:controller.signal}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json();}).then(value=>setNativeEntries(parseNativeManifest(value,ids).videos)).catch(()=>{});
+    const load=async (platform:NativeFramework)=>{
+      const response=await fetch("./native-videos/frameworks/"+platform+".json",{cache:"no-cache",signal:controller.signal});
+      if(!response.ok)throw Error("Unavailable");
+      return parseNativeManifest(await response.json(),ids).videos.filter(v=>v.framework===platform);
+    };
+    // Only Compose covers every family. Always label and open the SDK actually shown.
+    const platforms:NativeFramework[]=framed&&framework!=="kotlin"?["kotlin",framework]:[framework];
+    Promise.all(platforms.map(key=>load(key).catch(()=>[]))).then(groups=>{
+      if(!controller.signal.aborted)setNativeEntries(groups.flat());
+    });
     return ()=>controller.abort();
-  },[ids,framework]);
-  const recordings=useMemo(()=>new Map(nativeEntries.filter(item=>item.framework===framework).map(item=>[item.componentId,item])),[nativeEntries,framework]);
+  },[ids,framework,framed]);
+  const recordings=useMemo(()=>new Map(nativeEntries.map(item=>[item.componentId,item])),[nativeEntries]);
   const [license, setLicense] = useState<License>("all");
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query.trim().toLowerCase());
@@ -123,9 +146,23 @@ export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
         </SearchField>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 mt-4 text-sm"><label htmlFor="native-thumbnail-framework">Preview platform</label><select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>{Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><label htmlFor="native-thumbnail-frame">Presentation</label><select id="native-thumbnail-frame" aria-label="Device presentation frame" className="docs-pill h-8 px-3" value={framed?"provided":"unframed"} onChange={event=>setFramed(event.target.value==="provided")}><option value="provided">Phone frame</option><option value="unframed">Screen only</option></select></div>
+      <div className="gallery-settings">
+        <label>Preferred platform
+          <select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>
+            {Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}
+          </select>
+        </label>
+        <label>Presentation
+          <select id="native-thumbnail-frame" aria-label="Device presentation frame" className="docs-pill h-8 px-3" value={framed?"provided":"unframed"} onChange={event=>setFramed(event.target.value==="provided")}>
+            <option value="provided">Phone demo</option><option value="unframed">Screen only</option>
+          </select>
+        </label>
+        <button type="button" className="docs-pill h-8 px-3" onClick={()=>setPlaying(value=>!value)}>
+          {playing?"Pause previews":"Play previews"}
+        </button>
+      </div>
       {visibleCategories.map((category, index) => (
-        <CategorySection key={category.id} category={category} isFirst={index === 0} recordings={recordings} framework={framework} framed={framed} />
+        <CategorySection key={category.id} category={category} isFirst={index === 0} recordings={recordings} framework={framework} framed={framed} playing={playing&&!hidden} />
       ))}
 
       {visibleCategories.length === 0 ? (

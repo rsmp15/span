@@ -1,0 +1,1837 @@
+{
+ "flutter/accordion.mp4": [
+  505,
+  1.7,
+  -16.44121739130429
+ ],
+ "flutter/alert.mp4": [
+  505,
+  1.189542213232802,
+  -12.94247787610615
+ ],
+ "flutter/avatar.mp4": [
+  415,
+  1.7,
+  0.0
+ ],
+ "flutter/bottom-sheet.mp4": [
+  471,
+  1.168854522567884,
+  -4.239130434782595
+ ],
+ "flutter/button.mp4": [
+  444,
+  1.7,
+  -20.551521739130358
+ ],
+ "flutter/card.mp4": [
+  447,
+  1.2146229225479515,
+  -23.493975903614377
+ ],
+ "flutter/checkbox.mp4": [
+  451,
+  1.7,
+  -32.88243478260858
+ ],
+ "flutter/chip.mp4": [
+  415,
+  1.2219842735936965,
+  -26.590909090909115
+ ],
+ "flutter/close-button.mp4": [
+  445,
+  1.7,
+  -24.66182608695643
+ ],
+ "flutter/control-field.mp4": [
+  447,
+  1.7,
+  2.055152173913036
+ ],
+ "flutter/description.mp4": [
+  441,
+  1.7,
+  6.165456521739108
+ ],
+ "flutter/dialog.mp4": [
+  444,
+  1.7,
+  -16.44121739130429
+ ],
+ "flutter/field-error.mp4": [
+  444,
+  1.348678295270635,
+  4.89130434782607
+ ],
+ "flutter/glass-button.mp4": [
+  330,
+  1.7,
+  333.77205
+ ],
+ "flutter/glass-morphing-controls.mp4": [
+  300,
+  1.7,
+  333.77205
+ ],
+ "flutter/glass-navigation-bar.mp4": [
+  274,
+  1.7,
+  333.77205
+ ],
+ "flutter/glass-segmented-control.mp4": [
+  826,
+  1.7,
+  333.77205
+ ],
+ "flutter/glass-sheet.mp4": [
+  551,
+  1.0789921880965583,
+  -5.104712041884821
+ ],
+ "flutter/glass-tab-bar.mp4": [
+  316,
+  1.7,
+  333.77205
+ ],
+ "flutter/glass-toolbar.mp4": [
+  252,
+  1.7,
+  333.77205
+ ],
+ "flutter/glass-view.mp4": [
+  415,
+  1.7,
+  -18.496369565217325
+ ],
+ "flutter/input-group.mp4": [
+  438,
+  1.4771238472011718,
+  5.357142857142839
+ ],
+ "flutter/input-otp.mp4": [
+  442,
+  1.168854522567884,
+  -4.239130434782595
+ ],
+ "flutter/input.mp4": [
+  426,
+  1.1722523554823252,
+  -5.668604651162771
+ ],
+ "flutter/label.mp4": [
+  438,
+  1.7,
+  18.496369565217325
+ ],
+ "flutter/link-button.mp4": [
+  445,
+  1.7,
+  -18.496369565217325
+ ],
+ "flutter/list-group.mp4": [
+  444,
+  1.5217162652298863,
+  -152.68867924528308
+ ],
+ "flutter/menu.mp4": [
+  444,
+  1.7,
+  240.452804347826
+ ],
+ "flutter/motion-add-to-cart.mp4": [
+  444,
+  1.7,
+  -14.386065217391252
+ ],
+ "flutter/motion-agent-activity.mp4": [
+  447,
+  1.7,
+  -18.496369565217325
+ ],
+ "flutter/motion-alert.mp4": [
+  444,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-animated-badge.mp4": [
+  447,
+  1.7,
+  -10.275760869565179
+ ],
+ "flutter/motion-approval-card.mp4": [
+  445,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-avatar-group.mp4": [
+  450,
+  1.7,
+  0.0
+ ],
+ "flutter/motion-before-after.mp4": [
+  441,
+  1.7,
+  -10.275760869565179
+ ],
+ "flutter/motion-bookmark-button.mp4": [
+  447,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-bottom-sheet.mp4": [
+  444,
+  1.7,
+  -308.27282608695634
+ ],
+ "flutter/motion-bouncy-accordion.mp4": [
+  445,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-button.mp4": [
+  441,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-card.mp4": [
+  447,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-checkbox.mp4": [
+  444,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-citations.mp4": [
+  450,
+  1.7,
+  -14.386065217391252
+ ],
+ "flutter/motion-code-block.mp4": [
+  445,
+  1.7,
+  -250.7285652173912
+ ],
+ "flutter/motion-color-picker.mp4": [
+  447,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-confetti.mp4": [
+  444,
+  1.7,
+  -59.59941304347821
+ ],
+ "flutter/motion-copy-button.mp4": [
+  447,
+  1.7,
+  -308.27282608695634
+ ],
+ "flutter/motion-donut.mp4": [
+  441,
+  1.7,
+  -30.827282608695537
+ ],
+ "flutter/motion-draggable-card.mp4": [
+  217,
+  1.7,
+  402.13499999999993
+ ],
+ "flutter/motion-expandable-control.mp4": [
+  447,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-file-diff.mp4": [
+  441,
+  1.7,
+  -18.496369565217325
+ ],
+ "flutter/motion-follow-button.mp4": [
+  456,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-image-generation.mp4": [
+  441,
+  1.7,
+  -14.386065217391252
+ ],
+ "flutter/motion-image-viewer.mp4": [
+  444,
+  1.7,
+  -16.44121739130429
+ ],
+ "flutter/motion-input.mp4": [
+  444,
+  1.7,
+  -6.165456521739108
+ ],
+ "flutter/motion-keypad.mp4": [
+  447,
+  1.7,
+  -22.606673913043394
+ ],
+ "flutter/motion-like-button.mp4": [
+  441,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-line-chart.mp4": [
+  450,
+  1.7,
+  -24.66182608695643
+ ],
+ "flutter/motion-loader.mp4": [
+  445,
+  1.7,
+  -18.496369565217485
+ ],
+ "flutter/motion-loading-states.mp4": [
+  447,
+  1.7,
+  -57.544260869565335
+ ],
+ "flutter/motion-lock-toggle.mp4": [
+  445,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-menu.mp4": [
+  445,
+  1.7,
+  -14.386065217391252
+ ],
+ "flutter/motion-message-bubble.mp4": [
+  450,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-message-scroller.mp4": [
+  444,
+  1.7,
+  -59.599413043478364
+ ],
+ "flutter/motion-message.mp4": [
+  444,
+  1.7,
+  -26.71697826086963
+ ],
+ "flutter/motion-morphing-modal.mp4": [
+  444,
+  1.7,
+  -308.27282608695634
+ ],
+ "flutter/motion-multi-select.mp4": [
+  441,
+  1.7,
+  -28.772130434782504
+ ],
+ "flutter/motion-mute-toggle.mp4": [
+  450,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-notification-bell.mp4": [
+  444,
+  1.7,
+  -18.496369565217325
+ ],
+ "flutter/motion-number.mp4": [
+  447,
+  1.7,
+  -16.44121739130429
+ ],
+ "flutter/motion-otp-input.mp4": [
+  439,
+  1.7,
+  -14.386065217391252
+ ],
+ "flutter/motion-parallax-carousel.mp4": [
+  238,
+  1.7,
+  369.96419999999995
+ ],
+ "flutter/motion-prompt-input.mp4": [
+  447,
+  1.7,
+  -4.110304347826072
+ ],
+ "flutter/motion-radio.mp4": [
+  444,
+  1.7,
+  -30.827282608695537
+ ],
+ "flutter/motion-range-slider.mp4": [
+  450,
+  1.7,
+  -20.551521739130358
+ ],
+ "flutter/motion-select.mp4": [
+  444,
+  1.7,
+  -14.386065217391252
+ ],
+ "flutter/motion-slide-button.mp4": [
+  450,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-sortable-stack.mp4": [
+  441,
+  1.7,
+  -32.88243478260858
+ ],
+ "flutter/motion-sparkline.mp4": [
+  450,
+  1.7,
+  -26.716978260869464
+ ],
+ "flutter/motion-stack-carousel.mp4": [
+  225,
+  1.7,
+  345.83610000000004
+ ],
+ "flutter/motion-star-rating.mp4": [
+  445,
+  1.7,
+  -26.716978260869464
+ ],
+ "flutter/motion-streaming-response.mp4": [
+  445,
+  1.7,
+  -18.496369565217325
+ ],
+ "flutter/motion-swipe-actions.mp4": [
+  199,
+  1.7,
+  536.8502249999999
+ ],
+ "flutter/motion-swipe-deck.mp4": [
+  441,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-swipeable-list.mp4": [
+  445,
+  1.7,
+  -8.220608695652144
+ ],
+ "flutter/motion-switch.mp4": [
+  445,
+  1.7,
+  -22.606673913043394
+ ],
+ "flutter/motion-tabs.mp4": [
+  451,
+  1.7,
+  -10.275760869565179
+ ],
+ "flutter/motion-text-animation.mp4": [
+  447,
+  1.7,
+  -20.551521739130358
+ ],
+ "flutter/motion-toast.mp4": [
+  450,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-todo-list.mp4": [
+  444,
+  1.7,
+  -28.772130434782667
+ ],
+ "flutter/motion-tool-approval.mp4": [
+  450,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-tool-result.mp4": [
+  444,
+  1.7,
+  -20.551521739130358
+ ],
+ "flutter/motion-upvote-button.mp4": [
+  447,
+  1.7,
+  -12.330913043478215
+ ],
+ "flutter/motion-voice-orb.mp4": [
+  444,
+  1.7,
+  -22.606673913043558
+ ],
+ "flutter/motion-wheel-picker.mp4": [
+  453,
+  1.7,
+  8.220608695652144
+ ],
+ "flutter/popover.mp4": [
+  444,
+  1.7,
+  230.17704347826086
+ ],
+ "flutter/portal.mp4": [
+  447,
+  1.7,
+  232.23219565217386
+ ],
+ "flutter/pressable-feedback.mp4": [
+  445,
+  1.7,
+  -16.44121739130429
+ ],
+ "flutter/radio-group.mp4": [
+  441,
+  1.7,
+  -24.661826086956594
+ ],
+ "flutter/radio.mp4": [
+  450,
+  1.7,
+  -32.88243478260874
+ ],
+ "flutter/scroll-shadow.mp4": [
+  445,
+  1.7,
+  -14.386065217391252
+ ],
+ "flutter/search-field.mp4": [
+  450,
+  1.1756700008335856,
+  -7.106413994169071
+ ],
+ "flutter/select.mp4": [
+  447,
+  1.7,
+  -22.606673913043394
+ ],
+ "flutter/separator.mp4": [
+  415,
+  1.7,
+  -36.992739130434806
+ ],
+ "flutter/skeleton-group.mp4": [
+  447,
+  1.7,
+  -32.88243478260858
+ ],
+ "flutter/skeleton.mp4": [
+  459,
+  1.7,
+  -34.93758695652177
+ ],
+ "flutter/slider.mp4": [
+  447,
+  1.3008219686642577,
+  -25.16129032258056
+ ],
+ "flutter/spinner.mp4": [
+  522,
+  1.7,
+  -18.496369565217325
+ ],
+ "flutter/sub-menu.mp4": [
+  444,
+  1.7,
+  -244.56310869565223
+ ],
+ "flutter/surface.mp4": [
+  409,
+  1.515995527390676,
+  -14.661654135338292
+ ],
+ "flutter/switch.mp4": [
+  447,
+  1.7,
+  -32.88243478260858
+ ],
+ "flutter/tabs.mp4": [
+  439,
+  1.7,
+  -24.66182608695643
+ ],
+ "flutter/tag-group.mp4": [
+  445,
+  1.3532040613621472,
+  -16.359060402684637
+ ],
+ "flutter/text-area.mp4": [
+  453,
+  1.1756700008335856,
+  -7.106413994169071
+ ],
+ "flutter/text-field.mp4": [
+  444,
+  1.1722523554823252,
+  -5.668604651162771
+ ],
+ "flutter/text.mp4": [
+  409,
+  1.2146229225479515,
+  11.746987951807247
+ ],
+ "flutter/theme-background.mp4": [
+  415,
+  1.7,
+  -20.551521739130358
+ ],
+ "flutter/toast.mp4": [
+  438,
+  1.4935363343922958,
+  129.99999999999997
+ ],
+ "kotlin/accordion.mp4": [
+  322,
+  1.7,
+  0.0
+ ],
+ "kotlin/alert.mp4": [
+  342,
+  1.7,
+  0.0
+ ],
+ "kotlin/autocomplete.mp4": [
+  323,
+  1.7,
+  -191.12915217391296
+ ],
+ "kotlin/avatar.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/bottom-sheet.mp4": [
+  309,
+  1.7,
+  -244.56310869565223
+ ],
+ "kotlin/button.mp4": [
+  306,
+  1.471732884255182,
+  0.0
+ ],
+ "kotlin/card.mp4": [
+  345,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/chat-attachment.mp4": [
+  498,
+  1.7,
+  201.40491304347825
+ ],
+ "kotlin/checkbox.mp4": [
+  306,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/chip.mp4": [
+  343,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/close-button.mp4": [
+  336,
+  1.7,
+  0.0
+ ],
+ "kotlin/combo-box.mp4": [
+  337,
+  1.7,
+  -191.12915217391296
+ ],
+ "kotlin/control-field.mp4": [
+  325,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/date-picker.mp4": [
+  387,
+  1.7,
+  -8.220608695652144
+ ],
+ "kotlin/description.mp4": [
+  283,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/dialog.mp4": [
+  299,
+  1.7,
+  -193.18430434782604
+ ],
+ "kotlin/field-error.mp4": [
+  307,
+  1.7,
+  -232.23219565217383
+ ],
+ "kotlin/flip-card.mp4": [
+  370,
+  1.7,
+  0.0
+ ],
+ "kotlin/glass-button.mp4": [
+  435,
+  1.7,
+  2.055152173912999
+ ],
+ "kotlin/glass-card.mp4": [
+  360,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/glass-menu.mp4": [
+  234,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/glass-morphing-controls.mp4": [
+  383,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/glass-navigation-bar.mp4": [
+  356,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/glass-search-bar.mp4": [
+  520,
+  1.639247196284227,
+  -130.7926829268293
+ ],
+ "kotlin/glass-segmented-control.mp4": [
+  329,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/glass-sheet.mp4": [
+  521,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/glass-slider.mp4": [
+  298,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/glass-switch.mp4": [
+  336,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/glass-tab-bar.mp4": [
+  381,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/glass-toolbar.mp4": [
+  372,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/glass-view.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/input-group.mp4": [
+  277,
+  1.7,
+  -244.56310869565223
+ ],
+ "kotlin/input-otp.mp4": [
+  294,
+  1.7,
+  -244.56310869565223
+ ],
+ "kotlin/input.mp4": [
+  330,
+  1.7,
+  -244.56310869565223
+ ],
+ "kotlin/label.mp4": [
+  327,
+  1.7,
+  -232.23219565217383
+ ],
+ "kotlin/link-button.mp4": [
+  325,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/list-group.mp4": [
+  325,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/menu.mp4": [
+  517,
+  1.7,
+  -106.8679130434783
+ ],
+ "kotlin/model-selector.mp4": [
+  228,
+  1.7,
+  -73.98547826086958
+ ],
+ "kotlin/morph-tabs.mp4": [
+  370,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-add-to-cart.mp4": [
+  260,
+  1.7,
+  -12.330913043478288
+ ],
+ "kotlin/motion-agent-activity.mp4": [
+  330,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-alert.mp4": [
+  324,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-animated-badge.mp4": [
+  330,
+  1.7,
+  -8.220608695652144
+ ],
+ "kotlin/motion-approval-card.mp4": [
+  327,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-avatar-group.mp4": [
+  325,
+  1.7,
+  -6.16545652173907
+ ],
+ "kotlin/motion-before-after.mp4": [
+  331,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-bookmark-button.mp4": [
+  546,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-bottom-sheet.mp4": [
+  300,
+  1.7,
+  -244.56310869565223
+ ],
+ "kotlin/motion-bouncy-accordion.mp4": [
+  375,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-button.mp4": [
+  333,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/motion-card.mp4": [
+  274,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/motion-checkbox.mp4": [
+  254,
+  1.7,
+  -12.330913043478288
+ ],
+ "kotlin/motion-citations.mp4": [
+  319,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/motion-code-block.mp4": [
+  324,
+  1.7,
+  -191.12915217391296
+ ],
+ "kotlin/motion-color-picker.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-confetti.mp4": [
+  330,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-copy-button.mp4": [
+  381,
+  1.7,
+  -236.34249999999994
+ ],
+ "kotlin/motion-donut.mp4": [
+  283,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-draggable-card.mp4": [
+  382,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-expandable-control.mp4": [
+  333,
+  1.7,
+  -8.22060869565229
+ ],
+ "kotlin/motion-file-diff.mp4": [
+  283,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-follow-button.mp4": [
+  331,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-image-generation.mp4": [
+  333,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-image-viewer.mp4": [
+  319,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-input.mp4": [
+  327,
+  1.7,
+  -244.56310869565223
+ ],
+ "kotlin/motion-keypad.mp4": [
+  333,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/motion-like-button.mp4": [
+  501,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-line-chart.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-loader.mp4": [
+  390,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-loading-states.mp4": [
+  390,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-lock-toggle.mp4": [
+  344,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-menu.mp4": [
+  315,
+  1.7,
+  -106.8679130434783
+ ],
+ "kotlin/motion-message-bubble.mp4": [
+  283,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-message-scroller.mp4": [
+  315,
+  1.7,
+  -8.220608695652144
+ ],
+ "kotlin/motion-message.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-morphing-modal.mp4": [
+  327,
+  1.7,
+  -8.22060869565229
+ ],
+ "kotlin/motion-multi-select.mp4": [
+  315,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/motion-mute-toggle.mp4": [
+  517,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/motion-notification-bell.mp4": [
+  400,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-number.mp4": [
+  330,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-otp-input.mp4": [
+  303,
+  1.7,
+  -244.56310869565223
+ ],
+ "kotlin/motion-parallax-carousel.mp4": [
+  356,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/motion-prompt-input.mp4": [
+  318,
+  1.7,
+  -205.5152173913043
+ ],
+ "kotlin/motion-radio.mp4": [
+  324,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-range-slider.mp4": [
+  331,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-select.mp4": [
+  301,
+  1.7,
+  -131.52973913043488
+ ],
+ "kotlin/motion-slide-button.mp4": [
+  324,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-sortable-stack.mp4": [
+  545,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/motion-sparkline.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-stack-carousel.mp4": [
+  255,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-star-rating.mp4": [
+  325,
+  1.7,
+  -10.275760869565216
+ ],
+ "kotlin/motion-streaming-response.mp4": [
+  324,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-swipe-actions.mp4": [
+  498,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-swipe-deck.mp4": [
+  302,
+  1.639247196284227,
+  0.0
+ ],
+ "kotlin/motion-swipeable-list.mp4": [
+  472,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-switch.mp4": [
+  315,
+  1.7,
+  -8.22060869565229
+ ],
+ "kotlin/motion-tabs.mp4": [
+  321,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/motion-text-animation.mp4": [
+  336,
+  1.7,
+  -6.16545652173907
+ ],
+ "kotlin/motion-toast.mp4": [
+  333,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-todo-list.mp4": [
+  327,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-tool-approval.mp4": [
+  331,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/motion-tool-result.mp4": [
+  390,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-upvote-button.mp4": [
+  452,
+  1.7,
+  0.0
+ ],
+ "kotlin/motion-voice-orb.mp4": [
+  283,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/motion-wheel-picker.mp4": [
+  325,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/number-stepper.mp4": [
+  375,
+  1.7,
+  0.0
+ ],
+ "kotlin/popover.mp4": [
+  500,
+  1.7,
+  -47.26849999999993
+ ],
+ "kotlin/portal.mp4": [
+  327,
+  1.7,
+  -8.220608695652144
+ ],
+ "kotlin/pressable-feedback.mp4": [
+  333,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/progress-bar.mp4": [
+  368,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/progress-circle.mp4": [
+  370,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/radio-group.mp4": [
+  310,
+  1.7,
+  0.0
+ ],
+ "kotlin/radio.mp4": [
+  457,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/scroll-shadow.mp4": [
+  331,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/search-field.mp4": [
+  315,
+  1.7,
+  -207.5703695652174
+ ],
+ "kotlin/select.mp4": [
+  334,
+  1.7,
+  -121.2539782608695
+ ],
+ "kotlin/separator.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/skeleton-group.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/skeleton.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/slider.mp4": [
+  387,
+  1.7,
+  0.0
+ ],
+ "kotlin/spinner.mp4": [
+  387,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/sub-menu.mp4": [
+  327,
+  1.7,
+  -2.0551521739130725
+ ],
+ "kotlin/surface.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/switch.mp4": [
+  289,
+  1.7,
+  -4.110304347826145
+ ],
+ "kotlin/tabs.mp4": [
+  370,
+  1.7,
+  0.0
+ ],
+ "kotlin/tag-group.mp4": [
+  333,
+  1.7,
+  -6.16545652173907
+ ],
+ "kotlin/text-area.mp4": [
+  325,
+  1.7,
+  -226.06673913043474
+ ],
+ "kotlin/text-field.mp4": [
+  325,
+  1.7,
+  -224.01158695652182
+ ],
+ "kotlin/text.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/theme-background.mp4": [
+  283,
+  1.7,
+  0.0
+ ],
+ "kotlin/timeline.mp4": [
+  373,
+  1.7,
+  0.0
+ ],
+ "kotlin/toast.mp4": [
+  308,
+  1.7,
+  0.0
+ ],
+ "swiftui/accordion.mp4": [
+  433,
+  1.7,
+  402.13499999999993
+ ],
+ "swiftui/alert.mp4": [
+  438,
+  1.2544457004218246,
+  72.67080745341616
+ ],
+ "swiftui/avatar.mp4": [
+  441,
+  1.7,
+  369.30765306122447
+ ],
+ "swiftui/bottom-sheet.mp4": [
+  441,
+  1.0800307902027475,
+  -5.213903743315457
+ ],
+ "swiftui/button.mp4": [
+  432,
+  1.2240348955631137,
+  59.090909090909086
+ ],
+ "swiftui/card.mp4": [
+  432,
+  1.7,
+  354.9456887755102
+ ],
+ "swiftui/checkbox.mp4": [
+  432,
+  1.7,
+  383.66961734693876
+ ],
+ "swiftui/chip.mp4": [
+  439,
+  1.1915383939109956,
+  44.57964601769911
+ ],
+ "swiftui/close-button.mp4": [
+  441,
+  1.7,
+  385.7213265306122
+ ],
+ "swiftui/control-field.mp4": [
+  426,
+  1.7,
+  441.1174744897958
+ ],
+ "swiftui/description.mp4": [
+  444,
+  1.7,
+  391.87645408163263
+ ],
+ "swiftui/dialog.mp4": [
+  433,
+  1.0829263151094572,
+  -3.9209115281501528
+ ],
+ "swiftui/field-error.mp4": [
+  445,
+  1.7,
+  461.63456632653066
+ ],
+ "swiftui/glass-button.mp4": [
+  267,
+  1.7,
+  285.9169565217391
+ ],
+ "swiftui/glass-card.mp4": [
+  267,
+  1.7,
+  275.63217391304346
+ ],
+ "swiftui/glass-menu.mp4": [
+  578,
+  1.7,
+  357.91043478260866
+ ],
+ "swiftui/glass-navigation-bar.mp4": [
+  319,
+  1.080163747979076,
+  -5.227882037533489
+ ],
+ "swiftui/glass-search-bar.mp4": [
+  936,
+  1.0602659947268298,
+  -14.111842105263122
+ ],
+ "swiftui/glass-segmented-control.mp4": [
+  225,
+  1.7,
+  415.5052173913043
+ ],
+ "swiftui/glass-sheet.mp4": [
+  357,
+  1.080163747979076,
+  -5.227882037533489
+ ],
+ "swiftui/glass-slider.mp4": [
+  280,
+  1.7,
+  415.5052173913043
+ ],
+ "swiftui/glass-switch.mp4": [
+  255,
+  1.7,
+  417.5621739130434
+ ],
+ "swiftui/glass-tab-bar.mp4": [
+  259,
+  1.3797982123157375,
+  128.5530821917808
+ ],
+ "swiftui/glass-toolbar.mp4": [
+  306,
+  1.7,
+  275.63217391304346
+ ],
+ "swiftui/glass-view.mp4": [
+  438,
+  1.7,
+  328.27346938775503
+ ],
+ "swiftui/input-group.mp4": [
+  432,
+  1.7,
+  434.9623469387755
+ ],
+ "swiftui/input-otp.mp4": [
+  438,
+  1.7,
+  398.03158163265306
+ ],
+ "swiftui/input.mp4": [
+  429,
+  1.7,
+  309.80808673469386
+ ],
+ "swiftui/label.mp4": [
+  432,
+  1.7,
+  422.65209183673466
+ ],
+ "swiftui/link-button.mp4": [
+  435,
+  1.7,
+  422.65209183673466
+ ],
+ "swiftui/list-group.mp4": [
+  444,
+  1.7,
+  365.20423469387754
+ ],
+ "swiftui/menu.mp4": [
+  439,
+  1.7,
+  361.1008163265306
+ ],
+ "swiftui/motion-add-to-cart.mp4": [
+  438,
+  1.7,
+  447.27260204081625
+ ],
+ "swiftui/motion-agent-activity.mp4": [
+  441,
+  1.6971912417471746,
+  270.37815126050424
+ ],
+ "swiftui/motion-alert.mp4": [
+  441,
+  1.7,
+  356.99739795918373
+ ],
+ "swiftui/motion-animated-badge.mp4": [
+  447,
+  1.7,
+  389.8247448979592
+ ],
+ "swiftui/motion-approval-card.mp4": [
+  445,
+  1.7,
+  315.9632142857143
+ ],
+ "swiftui/motion-avatar-group.mp4": [
+  445,
+  1.7,
+  404.18670918367343
+ ],
+ "swiftui/motion-before-after.mp4": [
+  439,
+  1.7,
+  285.18757653061226
+ ],
+ "swiftui/motion-bookmark-button.mp4": [
+  445,
+  1.7,
+  437.01405612244895
+ ],
+ "swiftui/motion-bottom-sheet.mp4": [
+  450,
+  1.0800307902027475,
+  -5.213903743315457
+ ],
+ "swiftui/motion-bouncy-accordion.mp4": [
+  355,
+  1.7,
+  340.58372448979594
+ ],
+ "swiftui/motion-button.mp4": [
+  435,
+  1.4850423365287775,
+  175.64338235294113
+ ],
+ "swiftui/motion-card.mp4": [
+  445,
+  1.7,
+  398.03158163265306
+ ],
+ "swiftui/motion-checkbox.mp4": [
+  444,
+  1.7,
+  447.27260204081625
+ ],
+ "swiftui/motion-citations.mp4": [
+  439,
+  1.7,
+  352.89397959183674
+ ],
+ "swiftui/motion-code-block.mp4": [
+  438,
+  1.7,
+  369.30765306122447
+ ],
+ "swiftui/motion-color-picker.mp4": [
+  445,
+  1.609288906517241,
+  231.1254980079681
+ ],
+ "swiftui/motion-confetti.mp4": [
+  447,
+  1.7,
+  293.3944132653062
+ ],
+ "swiftui/motion-copy-button.mp4": [
+  444,
+  1.7,
+  437.01405612244895
+ ],
+ "swiftui/motion-donut.mp4": [
+  450,
+  1.7,
+  350.84227040816324
+ ],
+ "swiftui/motion-expandable-control.mp4": [
+  444,
+  1.7,
+  404.18670918367343
+ ],
+ "swiftui/motion-file-diff.mp4": [
+  447,
+  1.7,
+  346.7388520408163
+ ],
+ "swiftui/motion-follow-button.mp4": [
+  438,
+  1.7,
+  439.06576530612244
+ ],
+ "swiftui/motion-image-generation.mp4": [
+  444,
+  1.5902815572276674,
+  222.63779527559063
+ ],
+ "swiftui/motion-image-viewer.mp4": [
+  444,
+  1.7,
+  348.7905612244898
+ ],
+ "swiftui/motion-input.mp4": [
+  438,
+  1.7,
+  346.7388520408163
+ ],
+ "swiftui/motion-keypad.mp4": [
+  433,
+  1.6157260621433098,
+  233.99999999999994
+ ],
+ "swiftui/motion-like-button.mp4": [
+  439,
+  1.7,
+  437.01405612244895
+ ],
+ "swiftui/motion-line-chart.mp4": [
+  441,
+  1.7,
+  326.22176020408165
+ ],
+ "swiftui/motion-loader.mp4": [
+  453,
+  1.3419651678931146,
+  111.75249169435217
+ ],
+ "swiftui/motion-loading-states.mp4": [
+  453,
+  1.7,
+  420.60038265306116
+ ],
+ "swiftui/motion-lock-toggle.mp4": [
+  439,
+  1.7,
+  439.06576530612244
+ ],
+ "swiftui/motion-menu.mp4": [
+  427,
+  1.6830479813992816,
+  264.06250000000006
+ ],
+ "swiftui/motion-message-bubble.mp4": [
+  444,
+  1.7,
+  371.3593622448979
+ ],
+ "swiftui/motion-message-scroller.mp4": [
+  441,
+  1.6157260621433098,
+  233.99999999999994
+ ],
+ "swiftui/motion-message.mp4": [
+  438,
+  1.7,
+  338.5320153061225
+ ],
+ "swiftui/motion-morphing-modal.mp4": [
+  432,
+  1.7,
+  379.56619897959183
+ ],
+ "swiftui/motion-multi-select.mp4": [
+  447,
+  1.648700063411541,
+  248.72448979591846
+ ],
+ "swiftui/motion-mute-toggle.mp4": [
+  447,
+  1.7,
+  437.01405612244895
+ ],
+ "swiftui/motion-notification-bell.mp4": [
+  444,
+  1.7,
+  371.3593622448979
+ ],
+ "swiftui/motion-number.mp4": [
+  445,
+  1.7,
+  381.61790816326527
+ ],
+ "swiftui/motion-otp-input.mp4": [
+  444,
+  1.7,
+  426.75551020408153
+ ],
+ "swiftui/motion-prompt-input.mp4": [
+  450,
+  1.7,
+  383.66961734693876
+ ],
+ "swiftui/motion-radio.mp4": [
+  409,
+  1.7,
+  354.9456887755102
+ ],
+ "swiftui/motion-range-slider.mp4": [
+  427,
+  1.7,
+  398.03158163265306
+ ],
+ "swiftui/motion-select.mp4": [
+  447,
+  1.7,
+  322.11834183673477
+ ],
+ "swiftui/motion-slide-button.mp4": [
+  438,
+  1.7,
+  430.8589285714285
+ ],
+ "swiftui/motion-sortable-stack.mp4": [
+  438,
+  1.7,
+  336.48030612244895
+ ],
+ "swiftui/motion-sparkline.mp4": [
+  447,
+  1.7,
+  437.01405612244895
+ ],
+ "swiftui/motion-star-rating.mp4": [
+  439,
+  1.7,
+  439.06576530612244
+ ],
+ "swiftui/motion-streaming-response.mp4": [
+  439,
+  1.7,
+  299.54954081632656
+ ],
+ "swiftui/motion-swipe-deck.mp4": [
+  438,
+  1.6760643798167114,
+  260.94398340248955
+ ],
+ "swiftui/motion-swipeable-list.mp4": [
+  447,
+  1.7,
+  328.27346938775503
+ ],
+ "swiftui/motion-switch.mp4": [
+  445,
+  1.7,
+  437.01405612244895
+ ],
+ "swiftui/motion-tabs.mp4": [
+  438,
+  1.7,
+  398.03158163265306
+ ],
+ "swiftui/motion-text-animation.mp4": [
+  441,
+  1.7,
+  365.20423469387754
+ ],
+ "swiftui/motion-toast.mp4": [
+  441,
+  1.7,
+  385.7213265306122
+ ],
+ "swiftui/motion-todo-list.mp4": [
+  444,
+  1.7,
+  297.49783163265306
+ ],
+ "swiftui/motion-tool-approval.mp4": [
+  439,
+  1.7,
+  289.2909948979592
+ ],
+ "swiftui/motion-tool-result.mp4": [
+  445,
+  1.7,
+  334.4285969387755
+ ],
+ "swiftui/motion-upvote-button.mp4": [
+  441,
+  1.7,
+  439.06576530612244
+ ],
+ "swiftui/motion-voice-orb.mp4": [
+  456,
+  1.5778574825618261,
+  217.08984375
+ ],
+ "swiftui/motion-wheel-picker.mp4": [
+  444,
+  1.7,
+  279.0324489795919
+ ],
+ "swiftui/popover.mp4": [
+  439,
+  1.2583536309527337,
+  74.41588785046729
+ ],
+ "swiftui/portal.mp4": [
+  441,
+  1.7,
+  332.3768877551021
+ ],
+ "swiftui/pressable-feedback.mp4": [
+  439,
+  1.5717179592833757,
+  214.34824902723742
+ ],
+ "swiftui/radio-group.mp4": [
+  420,
+  1.7,
+  356.99739795918373
+ ],
+ "swiftui/radio.mp4": [
+  435,
+  1.7,
+  414.44525510204085
+ ],
+ "swiftui/scroll-shadow.mp4": [
+  439,
+  1.648700063411541,
+  248.72448979591846
+ ],
+ "swiftui/search-field.mp4": [
+  438,
+  1.7,
+  398.03158163265306
+ ],
+ "swiftui/select.mp4": [
+  441,
+  1.7,
+  301.60125
+ ],
+ "swiftui/separator.mp4": [
+  429,
+  1.7,
+  342.63543367346944
+ ],
+ "swiftui/skeleton-group.mp4": [
+  444,
+  1.7,
+  295.4461224489796
+ ],
+ "swiftui/skeleton.mp4": [
+  445,
+  1.7,
+  328.27346938775503
+ ],
+ "swiftui/slider.mp4": [
+  451,
+  1.7,
+  412.3935459183673
+ ],
+ "swiftui/spinner.mp4": [
+  451,
+  1.7,
+  439.06576530612244
+ ],
+ "swiftui/sub-menu.mp4": [
+  438,
+  1.7,
+  402.13499999999993
+ ],
+ "swiftui/surface.mp4": [
+  435,
+  1.7,
+  297.49783163265306
+ ],
+ "swiftui/switch.mp4": [
+  433,
+  1.7,
+  422.65209183673466
+ ],
+ "swiftui/tabs.mp4": [
+  439,
+  1.7,
+  348.7905612244898
+ ],
+ "swiftui/tag-group.mp4": [
+  441,
+  1.7,
+  391.87645408163263
+ ],
+ "swiftui/text-area.mp4": [
+  438,
+  1.7,
+  332.3768877551021
+ ],
+ "swiftui/text-field.mp4": [
+  444,
+  1.7,
+  387.77303571428575
+ ],
+ "swiftui/text.mp4": [
+  441,
+  1.2352645735040597,
+  64.10550458715598
+ ],
+ "swiftui/theme-background.mp4": [
+  444,
+  1.3928672949511294,
+  134.48275862068965
+ ],
+ "swiftui/toast.mp4": [
+  441,
+  1.7,
+  330.3251785714286
+ ]
+}

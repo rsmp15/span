@@ -6,8 +6,8 @@ const path="test-output/films/";
 await mkdir(path,{recursive:true});
 const browser=await chromium.launch({channel:"chrome"});
 try {
-  for (const width of [1440,390,320,430]) {
-    const page=await browser.newPage({viewport:{width,height:width===1440?980:844},permissions:["clipboard-read","clipboard-write"]});
+  for (const width of [1440,602,390,320,430]) {
+    const page=await browser.newPage({viewport:{width,height:width===1440?980:width===602?732:844},permissions:["clipboard-read","clipboard-write"]});
     const errors=[];
     page.on("pageerror",e=>errors.push(String(e)));
     await page.goto(root+"?theme="+(width===390?"light":"dark"));
@@ -17,7 +17,26 @@ try {
     await loaded();
     await page.getByRole("button",{name:"Pause demo"}).click();
     await page.evaluate(()=>document.fonts.ready);
+    if(width!==390)await expect(group.locator("[data-composited]")).toHaveCount(3);
     await page.screenshot({path:path+"home-"+width+".png"});
+    if(width===602||width===1440){
+      const bg=()=>page.locator(".compare-stage").evaluate(el=>getComputedStyle(el).backgroundColor);
+      const times=()=>group.locator("video").evaluateAll(v=>v.map(n=>n.currentTime));
+      const before=await times();
+      assert.equal(await bg(),"rgb(21, 21, 22)");
+      await page.getByRole("button",{name:"Dark mode. Switch to light"}).click();
+      await expect(group.locator("[data-composited]")).toHaveCount(0);
+      assert.equal(await bg(),"rgb(244, 244, 244)");
+      await page.screenshot({path:path+"light-"+width+".png"});
+      await page.getByRole("button",{name:"Light mode. Switch to dark"}).click();
+      await expect(group.locator("[data-composited]")).toHaveCount(3);
+      assert.deepEqual(await times(),before);
+      assert(await group.locator("canvas").evaluateAll(nodes=>nodes.every(el=>{
+        const ctx=el.getContext('2d');
+        const pixel=(x,y)=>ctx.getImageData(x,y,1,1).data;
+        return pixel(0,540)[3]===0&&pixel(480,540)[3]===255;
+      })));
+    }
     await expect(group.locator("video")).toHaveCount(3);
     assert(await group.locator("video").evaluateAll(nodes=>nodes.every(v=>v.paused&&v.clientWidth/v.clientHeight>.72)));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -34,6 +53,38 @@ try {
         assert(await group.locator("video").evaluateAll((nodes,name)=>nodes.every(v=>v.currentSrc.endsWith("/"+name+".mp4")),value));
       }
     }
+    if(width===602||width===1440||width===390){
+      const cards=page.locator(".gallery-card[data-demo]");
+      await expect(cards).toHaveCount(133);
+      const preferred=page.locator("#native-thumbnail-framework");
+      const card=id=>page.locator('.gallery-card[data-demo="'+id+'"]');
+      const button=card("flutter/button.mp4");
+      await button.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+      await expect.poll(()=>button.locator("video").evaluate(v=>v.currentTime)).toBeGreaterThan(2.15);
+      if(width!==390)await expect(button.locator("[data-composited]")).toHaveCount(1);
+      await page.screenshot({path:path+"gallery-"+width+".png"});
+      const active=page.locator(".gallery-card video");
+      assert((await active.count())>0&&(await active.count())<12);
+      assert(await active.evaluateAll(nodes=>nodes.every(v=>v.currentSrc.includes("/demos/")&&v.clientWidth/v.clientHeight>.775)));
+      await expect(button.locator("img")).toHaveCount(0);
+      await page.getByRole("button",{name:"Pause previews"}).click();
+      await expect.poll(()=>active.evaluateAll(nodes=>nodes.every(v=>v.paused))).toBe(true);
+      if(width===602){
+        await page.getByRole("button",{name:"Play previews"}).click();
+        for(const f of ["swiftui","kotlin","flutter"]){
+          await preferred.selectOption(f);
+          await expect(card(f+"/button.mp4")).toHaveCount(1);
+          await expect(cards).toHaveCount(133);
+          await card(f+"/button.mp4").evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+          await expect.poll(()=>card(f+"/button.mp4").locator("video").evaluate(v=>v.videoWidth)).toBe(1920);
+          await expect(card("kotlin/autocomplete.mp4").locator("a")).toHaveAttribute("href","?component=autocomplete&framework=kotlin");
+          await expect(card("kotlin/autocomplete.mp4").locator("small")).toHaveText("Kotlin Compose · Android");
+        }
+      }
+      await group.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+      await loaded();
+      console.log("PASS theme, caption, real video cards, offscreen suspension, pause",width);
+    }
     await group.getByRole("link",{name:"Open Switch in SwiftUI"}).click();
     for(const f of ["swiftui","kotlin","flutter"]){
       await page.locator("#native-framework-"+(f==="swiftui"?"swift":f)).click();
@@ -43,6 +94,7 @@ try {
       await page.getByRole("button",{name:"Pause demo"}).click();
       await page.getByRole("slider",{name:"Seek demo"}).press("End");
       await page.getByRole("slider",{name:"Seek demo"}).press("Home");
+      if(width!==390)await expect(page.locator(".component-film [data-composited]")).toHaveCount(1);
       await expect(page.locator(".film-links a")).toHaveAttribute("href","./demos/"+f+"/switch.mp4");
       await expect(page.locator("[data-example-setup]")).toBeVisible();
     }
@@ -58,5 +110,9 @@ try {
   await page.goto(root);
   await expect(page.locator(".compare-phone video")).toHaveCount(3);
   assert(await page.locator(".compare-phone video").evaluateAll(nodes=>nodes.every(v=>v.paused)));
+  const start=page.locator('.gallery-card[data-demo="flutter/button.mp4"]');
+  await start.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+  await expect(start.locator("video")).toHaveCount(1);
+  assert(await start.locator("video").evaluate(v=>v.paused));
   console.log("PASS reduced motion");
 }finally{await browser.close()}

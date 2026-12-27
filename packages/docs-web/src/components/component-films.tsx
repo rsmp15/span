@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect, useRef, useState} from "react";
+import {FilmVideo} from "./film-video";
 import {ChevronDown, Pause, Play, RotateCcw} from "lucide-react";
 import type {NativeVideoEntry, NativeFramework} from "../native-video-manifest";
 
@@ -66,7 +67,7 @@ function ComparePhone({framework,label,os,id,title}:{framework:NativeFramework;l
   const stem=framework+"/"+id;
   return <a href={"?component="+id+"&framework="+framework} aria-label={"Open "+title+" in "+label} className="compare-phone">
     {error?<img className="compare-fallback" src={"./native-videos/"+stem+".poster.webp"} alt=""/>:
-    <video loop muted playsInline preload="auto" aria-label={label+" "+title+" on "+os} src={film(stem+".mp4")} onError={()=>setError(true)}/>}
+    <FilmVideo preload="auto" aria-label={label+" "+title+" on "+os} file={stem+".mp4"} onError={()=>setError(true)}/>}
     <span>{label}<small>{os}</small></span>
   </a>
 }
@@ -109,7 +110,7 @@ export function ComponentFilm({entry,title,onOriginal,onFailure}:{entry:NativeVi
   const [time,setTime]=useState(0);
   const label=entry.framework==="kotlin"?"Kotlin Compose":entry.framework==="flutter"?"Flutter":"SwiftUI";
   return <div ref={stage} className="component-film" data-film={entry.file}>
-    <video ref={player} loop playsInline muted preload="auto" src={film(entry.file)} onTimeUpdate={e=>setTime(e.currentTarget.currentTime)}
+    <FilmVideo ref={player} preload="auto" file={entry.file} onTimeUpdate={e=>setTime(e.currentTarget.currentTime)}
       onLoadedMetadata={e=>setDuration(e.currentTarget.duration)} aria-label={title+" in "+label} onError={onFailure}/>
     <div className="film-transport">{controls}
       <input aria-label="Seek demo" type="range" min={0} max={duration||1} step={1/60} value={time}

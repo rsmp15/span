@@ -3,10 +3,10 @@
 "use client";
 
 import type {CatalogItem} from "../../catalog";
-import {useEffect,useRef,useState,type ReactNode,type CSSProperties} from "react";
+import {useEffect,useRef,useState,type ReactNode} from "react";
 import {nativeFrameworkLabels,type NativeFramework,type NativeVideoEntry} from "../../native-video-manifest";
 import {DemoFrame} from "../demo-frame";
-import presentationEvents from "../../native-presentation-events.json";
+import {FilmVideo} from "../film-video";
 import type {NativeStillEntry} from "../native-still-preview";
 import {NativeDeviceFrame} from "../native-device-frame";
 
@@ -25,17 +25,14 @@ function TileLink({
 }
 
 /** A component card on the components index and in Related Components. */
-export function ComponentTile({item,entry,framework,still,framed=true}: {item: CatalogItem;entry?:NativeVideoEntry;framework:NativeFramework;still?:NativeStillEntry;framed?:boolean}) {
+export function ComponentTile({item,entry,framework,still,framed=true,playing=false}: {playing?:boolean;item: CatalogItem;entry?:NativeVideoEntry;framework:NativeFramework;still?:NativeStillEntry;framed?:boolean}) {
   const stage=useRef<HTMLDivElement>(null);
-  const [visible,setVisible]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[reduced,setReduced]=useState(true),[failed,setFailed]=useState(false),[animationFailed,setAnimationFailed]=useState(false);
+  const player=useRef<HTMLVideoElement>(null);
+  const [visible,setVisible]=useState(false),[failed,setFailed]=useState(false);
+  const [filmFailed,setFilmFailed]=useState(false),[animationFailed,setAnimationFailed]=useState(false);
   const [stillThumbFailed,setStillThumbFailed]=useState(false),[stillOriginalFailed,setStillOriginalFailed]=useState(false);
-  useEffect(()=>{setFailed(false);setAnimationFailed(false);},[entry?.thumbnail?.poster.file]);
+  useEffect(()=>{setFailed(false);setFilmFailed(false);setAnimationFailed(false);},[entry?.file]);
   useEffect(()=>{setStillThumbFailed(false);setStillOriginalFailed(false);},[still?.thumbnail?.file,still?.file]);
-  useEffect(()=>{
-    const query=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update=()=>setReduced(query.matches);
-    update();query.addEventListener("change",update);return ()=>query.removeEventListener("change",update);
-  },[]);
   useEffect(()=>{
     if(!stage.current)return;
     if(!("IntersectionObserver" in window)){setVisible(true);return;}
@@ -44,33 +41,41 @@ export function ComponentTile({item,entry,framework,still,framed=true}: {item: C
   },[]);
   const thumbnail=entry?.thumbnail;
   const useNative=Boolean(entry&&thumbnail&&!failed);
-  const animate=useNative&&Boolean(thumbnail?.animation)&&visible&&!reduced&&!animationFailed&&(hovered||focused);
+  const useFilm=Boolean(entry&&framed&&!filmFailed);
+  const animate=useNative&&!framed&&Boolean(thumbnail?.animation)&&visible&&playing&&!animationFailed;
+  useEffect(()=>{
+    const video=player.current;
+    if(!video)return;
+    if(visible&&playing)void video.play().catch(()=>{/* Native autoplay policy can leave the first frame paused. */});
+    else video.pause();
+    return ()=>video.pause();
+  },[visible,playing,useFilm,entry?.file]);
   const media=animate?thumbnail?.animation:thumbnail?.poster;
   const optimizedStill=Boolean(still?.thumbnail&&!stillThumbFailed);
   const stillMedia=optimizedStill?still?.thumbnail:still;
-  const guide=entry&&presentationEvents.find(event=>event.componentId===item.name&&event.framework===entry.framework&&event.sourceSha256===entry.sha256&&event.basis==="observed-response");
-  const guided=Boolean(animate&&guide);
-  const guidedOrigin=guide?{"--thumb-focus-x":(guide.x*100)+"%","--thumb-focus-y":(guide.y*100)+"%"}:{};
-
   const link=item.href+(framework!=="flutter"||item.nativeOnly?"&framework="+framework:"");
   const title = (
-    <span className="order-1 flex h-5 min-w-0 items-center gap-2 text-sm font-medium text-(--docs-fg) sm:order-2">
-      <span className="truncate">{item.title.replace(/^Motion /,"")}</span>
+    <span className="gallery-caption order-1 sm:order-2">
+      <span>{item.title.replace(/^Motion /,"")}</span>
+      {useFilm&&entry&&<small>{nativeFrameworkLabels[entry.framework]} · {entry.device.platform==="ios"?"iOS":"Android"}</small>}
     </span>
   );
 
   return (
-    <div ref={stage} onPointerEnter={()=>setHovered(true)} onPointerLeave={()=>setHovered(false)} onFocus={()=>setFocused(true)} onBlur={()=>setFocused(false)}>
+    <div ref={stage} className="gallery-card" data-demo={useFilm?entry?.file:undefined}>
     <TileLink className="group flex flex-col gap-[9px] rounded-[18px]" item={item} href={link}>
       {title}
       <DemoFrame
         className="order-2 sm:order-1"
         size="sm"
-        stageClassName="h-[300px]"
+        stageClassName="gallery-stage"
       >
-        {useNative&&entry&&media ? <>
+        {useFilm&&entry ? (
+          visible&&<FilmVideo key={entry.file} ref={player} file={entry.file} preload="auto"
+            aria-label={item.title+" in "+nativeFrameworkLabels[entry.framework]} onError={()=>setFilmFailed(true)}/>
+        ) : useNative&&entry&&media ? <>
           <div className="native-thumbnail-stage" data-device-platform={entry.device.platform}>
-            <NativeDeviceFrame kind="gallery" framed={framed} guided={guided} sourceWidth={media.width} sourceHeight={media.height} sourcePlatform={entry.device.platform} sourceTheme={entry.theme} sourceIdentity={entry.sha256} style={guidedOrigin as CSSProperties}>
+            <NativeDeviceFrame kind="gallery" framed={framed} sourceWidth={media.width} sourceHeight={media.height} sourcePlatform={entry.device.platform} sourceTheme={entry.theme} sourceIdentity={entry.sha256}>
               {visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}
             </NativeDeviceFrame>
           </div>

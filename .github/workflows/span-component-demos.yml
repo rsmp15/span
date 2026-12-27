@@ -31,7 +31,8 @@ jobs:
           import hashlib,json,os
           v=json.load(open('public/native-videos/manifest.json'))['videos']
           cues=json.load(open('../../tools/demos/cues.json'))
-          assert len(v)==len(cues)==367
+          tracks=json.load(open("src/film-geometry.json"))
+          assert len(v)==len(cues)==367 and tracks.keys()==cues.keys()
           for c in v:
               r=cues[c['file']]
               assert r['source']==c['sha256']==hashlib.sha256((Path('public/native-videos')/c['file']).read_bytes()).hexdigest()
@@ -55,16 +56,17 @@ jobs:
           path: ${{ runner.temp }}/shell/
           if-no-files-found: error
           retention-days: 14
-      - name: Render the comparison clips from native MP4s
+      - name: Render comparison and gallery clips from native MP4s
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libyuv0 python3-pil python3-numpy
           R="$RUNNER_TEMP/render"
-          /usr/bin/python3 ../../tools/demos/decode.py "$R/analysis" switch accordion checkbox tabs motion-add-to-cart select
+          /usr/bin/python3 ../../tools/demos/decode.py "$R/analysis" switch accordion checkbox tabs motion-add-to-cart select button close-button link-button autocomplete
           /usr/bin/python3 ../../tools/demos/render.py "$R" setup
           JOBS=2 /usr/bin/python3 ../../tools/demos/render.py "$R" swiftui kotlin flutter
+          /usr/bin/python3 ../../tools/demos/geometry.py "$R"
           cp -r "$R/output" out/demos
-          test "$(find out/demos -name '*.mp4' | wc -l)" -eq 18
+          test "$(find out/demos -name '*.mp4' | wc -l)" -eq 28
       - name: Exercise the real comparison and detail routes
         run: |
           node scripts/serve-static.mjs 8766 >"$RUNNER_TEMP/serve.log" 2>&1 &
