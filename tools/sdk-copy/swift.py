@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 
@@ -23,6 +24,8 @@ def check_source(ex, lines):
     entry = "ExampleView" if ex.family in ("core", "motion") else "Example"
     if not {"import SwiftUI", "import SpanUI", f"struct {entry}: View {{"}.issubset(copied):
         raise ValueError(f"Missing SwiftUI imports or public example entry for {ex.id}")
+    if entry == "ExampleView" and "count += 1" in ex.code and "Interaction count:" not in ex.code:
+        raise ValueError(f"Missing native action feedback for {ex.id}")
     return entry
 
 
@@ -74,6 +77,37 @@ let package = Package(
 """)
 
 
+def prepare_interaction(root, batch):
+    targets = {
+        "button": ("sm", "interaction-count", "Interaction count: 0", "Interaction count: 1"),
+        "motion-button": ("Secondary", "motion-interaction-count", "Interaction count: 0", "Interaction count: 1"),
+        "glass-button": ("Regular glass action", "interaction-count", "Interaction count: 0", "Interaction count: 1"),
+        "number-stepper": ("Increase value", "advanced-state", "Quantity: 2", "Quantity: 3"),
+    }
+    ex, = [ex for ex in batch if ex.id in targets]
+    button, status, before, after = targets[ex.id]
+    # Reuse just the Xcode project settings. Link the consumer module, without
+    # running any gallery tests or importing a catalog view into the app.
+    project = root / "Example"
+    original = root / "packages/swift/Example"
+    shutil.copytree(original / "SpanCatalog.xcodeproj", project / "SpanCatalog.xcodeproj")
+    config = project / "SpanCatalog.xcodeproj/project.pbxproj"
+    config.write_text(config.read_text().replace("productName = SpanUI;", "productName = SpanCopies;"))
+    (project / "SpanCatalog").mkdir()
+    (project / "SpanCatalog/SpanCatalogApp.swift").write_text(
+        "import SwiftUI\nimport SpanCopies\n@main struct CopyApp: App {\n"
+        f"    var body: some Scene {{ WindowGroup {{ Copies.show_{ex.symbol}() }} }}\n}}\n")
+    tests = project / "SpanCatalogUITests"
+    tests.mkdir()
+    for source in (original / "SpanCatalogUITests").glob("*.swift"):
+        (tests / source.name).write_text("// No gallery tests in the standalone app.\n")
+    test = Path(__file__).with_name("InteractionTests.swift").read_text()
+    (tests / "SpanCatalogUITests.swift").write_text(
+        test.replace("ACTION", ex.symbol).replace("BUTTON", button).replace("STATUS", status)
+            .replace("BEFORE", before).replace("AFTER", after))
+    return ex
+
+
 def check_results(report_json, batch):
     def cases(node):
         if node.get("nodeType") == "Test Case":
@@ -98,6 +132,19 @@ def run(root, batch, device):
                                        "tests", "--path", str(bundle)])
     check_results(json.loads(results), batch)
     report(batch, "ios-simulator-layout")
+    interaction = prepare_interaction(root, batch)
+    bundle = root / "Interaction.xcresult"
+    subprocess.run(["xcodebuild", "-quiet", "-project", "SpanCatalog.xcodeproj",
+                    "-scheme", "SpanCatalog", "-destination", f"platform=iOS Simulator,id={device}",
+                    "-derivedDataPath", str(root / "DerivedData"),
+                    "-resultBundlePath", str(bundle), "-parallel-testing-enabled", "NO",
+                    "-only-testing:SpanCatalogUITests/CopyInteractionTests",
+                    "CODE_SIGNING_ALLOWED=NO", "ONLY_ACTIVE_ARCH=YES", "test"],
+                   cwd=root / "Example", check=True)
+    results = subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results",
+                                       "tests", "--path", str(bundle)])
+    check_results(json.loads(results), [interaction])
+    print(f"UI-PASS swift {interaction.id} {interaction.digest}", flush=True)
 
 
 if __name__ == "__main__":

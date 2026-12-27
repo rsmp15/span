@@ -14,7 +14,7 @@ class SwiftValidationTests(unittest.TestCase):
     def test_copy_requires_declared_entry_and_imports(self):
         lines = ["case .button:", 'SpanButton("Disabled") { count += 1 }.disabled(true)']
         self.assertEqual(check_source(self.button, lines), "ExampleView")
-        for part in ["import SpanUI", "import SwiftUI", "ExampleView", 'SpanButton("Disabled")']:
+        for part in ["import SpanUI", "import SwiftUI", "ExampleView", "Interaction count:", 'SpanButton("Disabled")']:
             changed = replace(self.button, code=self.button.code.replace(part, "Missing"))
             with self.subTest(part=part), self.assertRaises(ValueError):
                 check_source(changed, lines)

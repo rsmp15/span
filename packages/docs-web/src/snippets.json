@@ -14,7 +14,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanFlowLayout { ForEach(SpanSize.allCases,id:\\.self) { size in SpanButton(size.rawValue,size:size) { count += 1 } } }\n            SpanFlowLayout { ForEach(SpanButtonVariant.allCases,id:\\.self) { variant in SpanButton(variant.rawValue,variant:variant) { count += 1 } } }\n            SpanButton(\"Disabled\") { count += 1 }.disabled(true)\n            SpanButton(\"Full width\",fullWidth:true) { count += 1 }\n            SpanButton(iconOnly:true,action:{count += 1}) { Image(systemName:\"plus\") }.accessibilityLabel(\"Add\")\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanFlowLayout { ForEach(SpanSize.allCases,id:\\.self) { size in SpanButton(size.rawValue,size:size) { count += 1 } } }\n            SpanFlowLayout { ForEach(SpanButtonVariant.allCases,id:\\.self) { variant in SpanButton(variant.rawValue,variant:variant) { count += 1 } } }\n            SpanButton(\"Disabled\") { count += 1 }.disabled(true)\n            SpanButton(\"Full width\",fullWidth:true) { count += 1 }\n            SpanButton(iconOnly:true,action:{count += 1}) { Image(systemName:\"plus\") }.accessibilityLabel(\"Add\")\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L73-L78"
     },
     "kotlin": {
@@ -52,7 +52,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var expanded=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            if !expanded { SpanControlField(\"Dismiss this message\") { SpanCloseButton { expanded=true;count += 1 } } }\n            SpanButton(\"Restore\",variant:.secondary) { expanded=false }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var expanded=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            if !expanded { SpanControlField(\"Dismiss this message\") { SpanCloseButton { expanded=true;count += 1 } } }\n            SpanButton(\"Restore\",variant:.secondary) { expanded=false }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L90-L92"
     },
     "kotlin": {
@@ -83,7 +83,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanLinkButton(\"Terms\",underline:true) { count += 1 }\n            SpanLinkButton(\"Privacy policy\") { count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanLinkButton(\"Terms\",underline:true) { count += 1 }\n            SpanLinkButton(\"Privacy policy\") { count += 1 }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L118-L120"
     },
     "kotlin": {
@@ -114,7 +114,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            ForEach(SpanFeedback.allCases,id:\\.self) { feedback in SpanPressableFeedback(feedback:feedback,action:{count += 1}) { SpanSurface { SpanText(feedback.rawValue) } } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            ForEach(SpanFeedback.allCases,id:\\.self) { feedback in SpanPressableFeedback(feedback:feedback,action:{count += 1}) { SpanSurface { SpanText(feedback.rawValue) } } }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L129-L130"
     },
     "kotlin": {
@@ -207,7 +207,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected=\"News\"\n    @State private var options: Set<String> = [\"news\"]\n    @State private var tags=[SpanTag(\"news\",title:\"News\"),SpanTag(\"travel\",title:\"Travel\"),SpanTag(\"gaming\",title:\"Gaming\")]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanTagGroup(tags:tags,selected:$options,onRemove:{ id in tags.removeAll { $0.id == id };options.remove(id) })\n            SpanButton(\"Reset tags\",variant:.secondary) { tags=[SpanTag(\"news\",title:\"News\"),SpanTag(\"travel\",title:\"Travel\"),SpanTag(\"gaming\",title:\"Gaming\")];options=[\"news\"] }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var options: Set<String> = [\"news\"]\n    @State private var tags=[SpanTag(\"news\",title:\"News\"),SpanTag(\"travel\",title:\"Travel\"),SpanTag(\"gaming\",title:\"Gaming\")]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanTagGroup(tags:tags,selected:$options,onRemove:{ id in tags.removeAll { $0.id == id };options.remove(id) })\n            SpanButton(\"Reset tags\",variant:.secondary) { tags=[SpanTag(\"news\",title:\"News\"),SpanTag(\"travel\",title:\"Travel\"),SpanTag(\"gaming\",title:\"Gaming\")];options=[\"news\"] }\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L166-L168"
     },
     "kotlin": {
@@ -362,7 +362,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var code=\"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanInputOTP(code:$code)\n            SpanDescription(\"Digits entered: \" + String(code.count)).accessibilityIdentifier(\"otp-count\")\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var code=\"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanInputOTP(code:$code)\n            SpanDescription(\"Digits entered: \" + String(code.count)).accessibilityIdentifier(\"otp-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L112-L114"
     },
     "kotlin": {
@@ -517,7 +517,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var text=\"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanTextArea(\"Enter a message\",text:$text);SpanDescription(String(text.count) + \" characters\")\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var text=\"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanTextArea(\"Enter a message\",text:$text);SpanDescription(String(text.count) + \" characters\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L171-L172"
     },
     "kotlin": {
@@ -617,7 +617,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var checked=false\n    @State private var selected=\"News\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanRadio(\"Option A\",selected:checked) { checked=true;count += 1 }\n            SpanRadio(\"Option B\",selected:!checked) { checked=false;count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var checked=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanRadio(\"Option A\",selected:checked) { checked=true;count += 1 }\n            SpanRadio(\"Option B\",selected:!checked) { checked=false;count += 1 }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L131-L133"
     },
     "kotlin": {
@@ -655,7 +655,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected=\"News\"\n    @State private var options: Set<String> = [\"news\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanRadioGroup(options:[\"News\",\"Travel\",\"Gaming\"],selection:$selected)\n            SpanDescription(\"Selected: \" + selected)\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected=\"News\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanRadioGroup(options:[\"News\",\"Travel\",\"Gaming\"],selection:$selected)\n            SpanDescription(\"Selected: \" + selected)\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L134-L136"
     },
     "kotlin": {
@@ -769,7 +769,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected=\"News\"\n    @State private var options: Set<String> = [\"news\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanSelect(options:[\"News\",\"Travel\",\"Gaming\"],selection:$selected)\n            SpanDescription(\"Selected: \" + selected)\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected=\"News\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanSelect(options:[\"News\",\"Travel\",\"Gaming\"],selection:$selected)\n            SpanDescription(\"Selected: \" + selected)\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L142-L144"
     },
     "kotlin": {
@@ -883,7 +883,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanCard(title:\"Project\",subtitle:\"Manage your workspace\") { SpanButton(\"Open project\") { count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanCard(title:\"Project\",subtitle:\"Manage your workspace\") { SpanButton(\"Open project\") { count += 1 } }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L79-L80"
     },
     "kotlin": {
@@ -914,7 +914,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanListGroup { SpanListRow(\"Account\",icon:\"person\") { count += 1 }; SpanSeparator(); SpanListRow(\"Settings\",icon:\"gearshape\") { count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanListGroup { SpanListRow(\"Account\",icon:\"person\") { count += 1 }; SpanSeparator(); SpanListRow(\"Settings\",icon:\"gearshape\") { count += 1 } }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L121-L122"
     },
     "kotlin": {
@@ -1169,7 +1169,7 @@
       "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L117"
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanAlert(\"Information\",detail:\"A message with context.\")\n            SpanAlert(\"Success\",detail:\"Your changes were saved.\",color:.success)\n            SpanAlert(\"Warning\",detail:\"Review before continuing.\",color:.warning)\n            SpanAlert(\"Error\",detail:\"Try again later.\",color:.danger) { SpanButton(\"Retry\",variant:.secondary) { count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanAlert(\"Information\",detail:\"A message with context.\")\n            SpanAlert(\"Success\",detail:\"Your changes were saved.\",color:.success)\n            SpanAlert(\"Warning\",detail:\"Review before continuing.\",color:.warning)\n            SpanAlert(\"Error\",detail:\"Try again later.\",color:.danger) { SpanButton(\"Retry\",variant:.secondary) { count += 1 } }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L64-L68"
     },
     "kotlin": {
@@ -1200,7 +1200,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var isPresented=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanBottomSheet(presented:$isPresented) { SpanButton(\"Open sheet\") { isPresented = true } } content: { SpanText(\"Sheet content\",type:.h3); SpanButton(\"Close\") { isPresented = false; count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var isPresented=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanBottomSheet(presented:$isPresented) { SpanButton(\"Open sheet\") { isPresented = true } } content: { SpanText(\"Sheet content\",type:.h3); SpanButton(\"Close\") { isPresented = false; count += 1 } }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L71-L72"
     },
     "kotlin": {
@@ -1231,7 +1231,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var isPresented=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanDialog(\"Delete item?\",presented:$isPresented) { SpanButton(\"Open dialog\") { isPresented=true } } content: { SpanDescription(\"This action cannot be undone.\"); SpanButton(\"Delete\",variant:.danger) { count += 1;isPresented=false } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var isPresented=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanDialog(\"Delete item?\",presented:$isPresented) { SpanButton(\"Open dialog\") { isPresented=true } } content: { SpanDescription(\"This action cannot be undone.\"); SpanButton(\"Delete\",variant:.danger) { count += 1;isPresented=false } }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L99-L100"
     },
     "kotlin": {
@@ -1261,7 +1261,7 @@
       "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L309"
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMenu { Button(\"Edit\") { count += 1 }; Button(\"Delete\",role:.destructive) { count += 1 } } label: { SpanText(\"Show menu\") }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMenu { Button(\"Edit\") { count += 1 }; Button(\"Delete\",role:.destructive) { count += 1 } } label: { SpanText(\"Show menu\") }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L123-L124"
     },
     "kotlin": {
@@ -1291,7 +1291,7 @@
       "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L367"
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMenu { SpanSubMenu(\"Move to\") { Button(\"Archive\") { count += 1 }; Button(\"Inbox\") { count += 1 } } } label: { SpanText(\"Options\") }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMenu { SpanSubMenu(\"Move to\") { Button(\"Archive\") { count += 1 }; Button(\"Inbox\") { count += 1 } } } label: { SpanText(\"Options\") }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L158-L159"
     },
     "kotlin": {
@@ -1314,7 +1314,7 @@
       "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L440"
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var isPresented=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanPopover(presented:$isPresented) { SpanButton(\"Show popover\") { isPresented=true } } content: { SpanText(\"Popover content\"); SpanButton(\"Dismiss\") { isPresented=false;count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var isPresented=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanPopover(presented:$isPresented) { SpanButton(\"Show popover\") { isPresented=true } } content: { SpanText(\"Popover content\"); SpanButton(\"Dismiss\") { isPresented=false;count += 1 } }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L125-L126"
     },
     "kotlin": {
@@ -1344,7 +1344,7 @@
       "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L501"
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var toast:String?\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanToast(message:$toast) { SpanButton(\"Show toast\") { toast=\"Changes saved\";count += 1 }.frame(height:160,alignment:.top) }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var toast:String?\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanToast(message:$toast) { SpanButton(\"Show toast\") { toast=\"Changes saved\";count += 1 }.frame(height:160,alignment:.top) }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L177-L178"
     },
     "kotlin": {
@@ -1374,7 +1374,7 @@
       "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L550"
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var isPresented=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanPortal(shown:$isPresented) { SpanButton(\"Show overlay\") { isPresented=true }.frame(height:160) } overlay: { SpanSurface { SpanText(\"Portal overlay\"); SpanButton(\"Close\") { isPresented=false;count += 1 } }.padding(12) }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var isPresented=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanPortal(shown:$isPresented) { SpanButton(\"Show overlay\") { isPresented=true }.frame(height:160) } overlay: { SpanSurface { SpanText(\"Portal overlay\"); SpanButton(\"Close\") { isPresented=false;count += 1 } }.padding(12) }\n            SpanText(\"Interaction count: \" + String(count),type:.bodySm,muted:true).accessibilityIdentifier(\"interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/84109813a76757ff8d9eff78f353da96efe3433d/packages/swift/Sources/SpanUI/Catalog.swift#L127-L128"
     },
     "kotlin": {
@@ -1455,7 +1455,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var visible = true\n    @State private var color:Color = .blue\n    @Environment(\\.accessibilityReduceMotion) private var reduced\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionAlert(\"Saved successfully\",detail:\"Your changes are ready.\",color:.green,visible:$visible)\n            SpanMotionButton(\"Show alert\",variant:.outline) { withAnimation(reduced ? nil : SpanMotion.layout) { visible = true; count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var visible = true\n    @Environment(\\.accessibilityReduceMotion) private var reduced\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionAlert(\"Saved successfully\",detail:\"Your changes are ready.\",color:.green,visible:$visible)\n            SpanMotionButton(\"Show alert\",variant:.outline) { withAnimation(reduced ? nil : SpanMotion.layout) { visible = true; count += 1 } }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L46-L48"
     },
     "flutter": {
@@ -1477,7 +1477,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var color:Color = .blue\n    @Environment(\\.accessibilityReduceMotion) private var reduced\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionAnimatedBadge(selected ? \"Complete\" : \"Working\",icon:selected ? \"checkmark.circle\" : \"clock\",color:selected ? .green : .blue)\n            SpanMotionButton(\"Change status\") { withAnimation(reduced ? nil : SpanMotion.swap) { selected.toggle();count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @Environment(\\.accessibilityReduceMotion) private var reduced\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionAnimatedBadge(selected ? \"Complete\" : \"Working\",icon:selected ? \"checkmark.circle\" : \"clock\",color:selected ? .green : .blue)\n            SpanMotionButton(\"Change status\") { withAnimation(reduced ? nil : SpanMotion.swap) { selected.toggle();count += 1 } }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L49-L51"
     },
     "flutter": {
@@ -1499,7 +1499,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionApprovalCard(questions:[\"What should we build?\",\"Ready to proceed?\"],options:[\"Yes\",\"No\"]) { _ in count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionApprovalCard(questions:[\"What should we build?\",\"Ready to proceed?\"],options:[\"Yes\",\"No\"]) { _ in count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L52-L53"
     },
     "flutter": {
@@ -1602,7 +1602,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var show = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionBottomSheet(open:$show) { Text(\"Nearby places\").font(.title2);Text(\"Drag to change the sheet height.\");SpanMotionButton(\"Done\") { show = false;count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var show = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionBottomSheet(open:$show) { Text(\"Nearby places\").font(.title2);Text(\"Drag to change the sheet height.\");SpanMotionButton(\"Done\") { show = false;count += 1 } }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L61-L62"
     },
     "flutter": {
@@ -1631,7 +1631,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    @State private var accordion:Int? = nil\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionBouncyAccordion(titles:[\"What is motion?\",\"How does it work?\"],descriptions:[\"A spring-driven native component.\",\"Tap a row to reveal more.\"],selected:$accordion)\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var accordion:Int? = nil\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionBouncyAccordion(titles:[\"What is motion?\",\"How does it work?\"],descriptions:[\"A spring-driven native component.\",\"Tap a row to reveal more.\"],selected:$accordion)\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L63-L64"
     },
     "flutter": {
@@ -1653,7 +1653,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var buttonStatus:SpanMotionStatefulButton.Status = .idle\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionButton(\"Primary\",icon:\"arrow.right\") { count += 1 }\n            SpanMotionButton(\"Secondary\",variant:.secondary) { count += 1 }\n            SpanMotionButton(\"Outline\",variant:.outline) { count += 1 }\n            SpanMotionButton(\"Ghost\",variant:.ghost) { count += 1 }\n            SpanMotionStatefulButton(\"Save\",status:buttonStatus) {\n                buttonStatus = .loading\n                Task { try? await Task.sleep(nanoseconds:650_000_000);buttonStatus = .success;count += 1 }\n            }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var buttonStatus:SpanMotionStatefulButton.Status = .idle\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionButton(\"Primary\",icon:\"arrow.right\") { count += 1 }\n            SpanMotionButton(\"Secondary\",variant:.secondary) { count += 1 }\n            SpanMotionButton(\"Outline\",variant:.outline) { count += 1 }\n            SpanMotionButton(\"Ghost\",variant:.ghost) { count += 1 }\n            SpanMotionStatefulButton(\"Save\",status:buttonStatus) {\n                buttonStatus = .loading\n                Task { try? await Task.sleep(nanoseconds:650_000_000);buttonStatus = .success;count += 1 }\n            }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L65-L73"
     },
     "flutter": {
@@ -1755,7 +1755,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionCodeBlock(filename:\"main.swift\",code:\"let count = 42\\nprint(count)\")\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionCodeBlock(filename:\"main.swift\",code:\"let count = 42\\nprint(count)\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L80-L81"
     },
     "flutter": {
@@ -1799,7 +1799,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var seed = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            ZStack { SpanMotionButton(\"Celebrate\") { seed += 1;count += 1 };SpanMotionConfetti(trigger:seed) }.frame(height:200)\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var seed = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            ZStack { SpanMotionButton(\"Celebrate\") { seed += 1;count += 1 };SpanMotionConfetti(trigger:seed) }.frame(height:200)\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L84-L85"
     },
     "flutter": {
@@ -1945,7 +1945,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @ViewBuilder private var sampleImage:some View {\n        ZStack { LinearGradient(colors:[.indigo,.cyan],startPoint:.topLeading,endPoint:.bottomTrailing); Image(systemName:\"mountain.2.fill\").font(.system(size:68)).foregroundStyle(.white.opacity(0.8)) }\n            .frame(height:150).clipShape(RoundedRectangle(cornerRadius:16))\n    }\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionImageGeneration(prompt:\"Sunset in the mountains\",complete:selected) { sampleImage }\n            SpanMotionButton(\"Complete preview\") { selected.toggle();count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @ViewBuilder private var sampleImage:some View {\n        ZStack { LinearGradient(colors:[.indigo,.cyan],startPoint:.topLeading,endPoint:.bottomTrailing); Image(systemName:\"mountain.2.fill\").font(.system(size:68)).foregroundStyle(.white.opacity(0.8)) }\n            .frame(height:150).clipShape(RoundedRectangle(cornerRadius:16))\n    }\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionImageGeneration(prompt:\"Sunset in the mountains\",complete:selected) { sampleImage }\n            SpanMotionButton(\"Complete preview\") { selected.toggle();count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L96-L98"
     },
     "flutter": {
@@ -1989,7 +1989,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var text = \"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionInput(\"Email\",text:$text,error:selected,success:!text.isEmpty && !selected)\n            SpanMotionButton(\"Toggle error\",variant:.outline) { selected.toggle();count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var text = \"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionInput(\"Email\",text:$text,error:selected,success:!text.isEmpty && !selected)\n            SpanMotionButton(\"Toggle error\",variant:.outline) { selected.toggle();count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L101-L103"
     },
     "flutter": {
@@ -2040,7 +2040,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionLikeButton(selected:$selected,count:128)\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionLikeButton(selected:$selected,count:128)\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L106-L107"
     },
     "flutter": {
@@ -2179,7 +2179,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var text = \"\"\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMessage(sender:\"Assistant\",text:\"A native motion message.\")\n            SpanMotionMessage(sender:\"You\",text:\"Looks good!\",outgoing:true)\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMessage(sender:\"Assistant\",text:\"A native motion message.\")\n            SpanMotionMessage(sender:\"You\",text:\"Looks good!\",outgoing:true)\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L119-L121"
     },
     "flutter": {
@@ -2223,7 +2223,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var messages = [\"Hello! Let's build the native catalog.\",\"Great, we can start with the design.\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMessageScroller(messages:messages)\n            SpanMotionButton(\"Add message\") { messages.append(\"Message \\(messages.count+1)\");count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var messages = [\"Hello! Let's build the native catalog.\",\"Great, we can start with the design.\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionMessageScroller(messages:messages)\n            SpanMotionButton(\"Add message\") { messages.append(\"Message \\(messages.count+1)\");count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L125-L127"
     },
     "flutter": {
@@ -2325,7 +2325,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionNotificationBell(count:$count)\n            SpanMotionButton(\"New notification\") { count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionNotificationBell(count:$count)\n            SpanMotionButton(\"New notification\") { count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L134-L136"
     },
     "flutter": {
@@ -2347,7 +2347,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionNumber(100+count*73)\n            SpanMotionButton(\"Increase\") { count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionNumber(100+count*73)\n            SpanMotionButton(\"Increase\") { count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L137-L139"
     },
     "flutter": {
@@ -2399,7 +2399,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var text = \"\"\n    @State private var messages = [\"Hello! Let's build the native catalog.\",\"Great, we can start with the design.\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionPromptInput(text:$text) { value in messages.append(value);count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var text = \"\"\n    @State private var messages = [\"Hello! Let's build the native catalog.\",\"Great, we can start with the design.\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionPromptInput(text:$text) { value in messages.append(value);count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L142-L143"
     },
     "flutter": {
@@ -2487,7 +2487,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionSlideButton(\"Slide to confirm\") { count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionSlideButton(\"Slide to confirm\") { count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L151-L152"
     },
     "flutter": {
@@ -2582,7 +2582,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var text = \"\"\n    @State private var seed = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionStreamingResponse(\"This response streams text into the native SwiftUI view.\",streaming:!selected).id(seed)\n            SpanMotionButton(\"Replay\") { seed += 1;count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var seed = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionStreamingResponse(\"This response streams text into the native SwiftUI view.\",streaming:!selected).id(seed)\n            SpanMotionButton(\"Replay\") { seed += 1;count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L159-L161"
     },
     "flutter": {
@@ -2684,7 +2684,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    @State private var choice = \"Design\"\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionTabs(items,selected:$choice)\n            Text(choice)\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var choice = \"Design\"\n    @State private var items = [\"Design\",\"Build\",\"Review\"]\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionTabs(items,selected:$choice)\n            Text(choice)\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L168-L170"
     },
     "flutter": {
@@ -2706,7 +2706,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var seed = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionTextAnimation(\"Motion should feel natural and alive.\").id(seed)\n            SpanMotionButton(\"Replay\") { seed += 1;count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var seed = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionTextAnimation(\"Motion should feel natural and alive.\").id(seed)\n            SpanMotionButton(\"Replay\") { seed += 1;count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L171-L173"
     },
     "flutter": {
@@ -2728,7 +2728,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var show = false\n    @Environment(\\.accessibilityReduceMotion) private var reduced\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionToast(\"Changes saved\",shown:$show)\n            SpanMotionButton(\"Show toast\") { withAnimation(reduced ? nil : SpanMotion.layout) { show = true;count += 1 } }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var show = false\n    @Environment(\\.accessibilityReduceMotion) private var reduced\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionToast(\"Changes saved\",shown:$show)\n            SpanMotionButton(\"Show toast\") { withAnimation(reduced ? nil : SpanMotion.layout) { show = true;count += 1 } }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L174-L176"
     },
     "flutter": {
@@ -2772,7 +2772,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionToolApproval(title:\"Run local checks?\",command:\"swift test\") { count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionToolApproval(title:\"Run local checks?\",command:\"swift test\") { count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L179-L180"
     },
     "flutter": {
@@ -2823,7 +2823,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionUpvoteButton(selected:$selected,count:412)\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var selected = false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionUpvoteButton(selected:$selected,count:412)\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L183-L184"
     },
     "flutter": {
@@ -2845,7 +2845,7 @@
       }
     },
     "swift": {
-      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var number = 0.5\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionVoiceOrb(activity:number,active:!selected)\n            Slider(value:$number,in:0...1).accessibilityLabel(\"Voice activity\")\n            SpanMotionButton(selected ? \"Resume\" : \"Pause\") { selected.toggle();count += 1 }\n        }\n        .padding()\n    }\n}",
+      "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count = 0\n    @State private var selected = false\n    @State private var number = 0.5\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMotionVoiceOrb(activity:number,active:!selected)\n            Slider(value:$number,in:0...1).accessibilityLabel(\"Voice activity\")\n            SpanMotionButton(selected ? \"Resume\" : \"Pause\") { selected.toggle();count += 1 }\n            Text(\"Interaction count: \\(count)\").font(.caption).accessibilityIdentifier(\"motion-interaction-count\")\n        }\n        .padding()\n    }\n}",
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L185-L188"
     },
     "flutter": {
