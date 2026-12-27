@@ -1,0 +1,384 @@
+{
+  "qualifiedIndependentReviewCandidate": true,
+  "originalManifestQualified": false,
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "25c2b6c21088eab8e87812bda6e68c566332ccd8",
+  "sourceRun": "52060360817",
+  "sourceApkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "artifactId": 17956735486,
+  "artifactZipSha256": "6ab9b763474d15376dfe644a03a8e28b329ebfd6287aa937194505ebbe0307df",
+  "componentId": "date-picker",
+  "theme": "light",
+  "rawVideo": "date-picker-light.mp4",
+  "rawVideoSha256": "770b577697cf7c74cc5ce501d4d8e81eca3ca59a48dd352db6a59523b387951b",
+  "beforePngSha256": "40b4c87c93d27996a6026ec4e9e8722cd166cbff48e9110a2d23274df35c43c0",
+  "afterPngSha256": "8f3c3e39d30d8bda543f3eca6af4c1e0c697211ce841b89ace3a66c082d181ed",
+  "beforeXmlSha256": "d782646a8c540a336837cfbaec7e70829ef114e997635db9db5b8b9293c17c3d",
+  "afterXmlSha256": "a64f4de22652afe4b7d09ecd2af25a161d9dc6ad52370cb56aa78b7aca43b085",
+  "actualBeforeStatus": "Ready / Tue Jan 12",
+  "actualAfterStatus": "Date Fri, Jan 15",
+  "themeSourceProof": {
+    "productSourcePath": "packages/flutter/lib/src/advanced.dart",
+    "productSourceBlob": "d971fe3ca411da1e48b35b4ca5ff9ada3f3cf751",
+    "sourceBehavior": "SpanDatePicker invokes real Flutter showDatePicker; SDK forwards barrierColor to showDialog",
+    "sdkRevision": "4cf2416426",
+    "sdkDatePickerPath": "packages/flutter/lib/src/material/date_picker.dart",
+    "sdkDatePickerBlob": "819184f3b598e189179f6b2678f92ac67411b20c",
+    "sdkDialogPath": "packages/flutter/lib/src/material/dialog.dart",
+    "sdkDialogBlob": "49519f221507e54a94b0dd181327989d42562ac1",
+    "sdkDefaultBarrier": "Colors.black54",
+    "exactActualBeforeAfterScaffoldRgb": [
+      245,
+      245,
+      245
+    ],
+    "expectedSourceDimMarginApprox": 112.69999999999999,
+    "actualDimFrames": [
+      {
+        "index": 10,
+        "pts": 2.259822,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 11,
+        "pts": 2.268522,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 12,
+        "pts": 2.324822,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 13,
+        "pts": 2.415889,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 14,
+        "pts": 2.435878,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 15,
+        "pts": 2.466189,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 16,
+        "pts": 2.515867,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 17,
+        "pts": 2.548511,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 18,
+        "pts": 2.6489,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 19,
+        "pts": 2.664378,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 20,
+        "pts": 2.730533,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 21,
+        "pts": 3.031933,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 22,
+        "pts": 3.046033,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 23,
+        "pts": 3.071833,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 24,
+        "pts": 3.139422,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 25,
+        "pts": 3.197856,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 26,
+        "pts": 3.228867,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 27,
+        "pts": 3.367322,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 28,
+        "pts": 3.382256,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 29,
+        "pts": 3.733122,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 30,
+        "pts": 3.777844,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 31,
+        "pts": 3.804867,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 32,
+        "pts": 3.897889,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 33,
+        "pts": 3.983822,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 34,
+        "pts": 4.016867,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 35,
+        "pts": 4.2888,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 36,
+        "pts": 4.300867,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 37,
+        "pts": 4.352144,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 38,
+        "pts": 4.463889,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 39,
+        "pts": 4.476389,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 40,
+        "pts": 4.563856,
+        "actualMarginMedian": 110
+      }
+    ],
+    "actualLightCalendarPanelSampleCoordinate": [
+      60,
+      300
+    ],
+    "actualLightCalendarPanelRgb": [
+      229,
+      230,
+      235
+    ],
+    "actualSelectedDateModalOcr": "Select date\n\nFri, Jan 15\n\noO\n\nJanuary 2027 ~\n\n<\n\n>\n\nM\n\n10\n\n11\n\n12\n\n13\n\n14\n\n16\n\n7\n\n18\n\n19\n\n20\n\n21\n\n22\n\n23\n\n24\n\n25\n\n26\n\n27\n\n28\n\n29\n\n30\n\n31"
+  },
+  "actualBeforeFrame": {
+    "rawDecodedFrameIndex": 0,
+    "rawPtsSeconds": 0,
+    "fullDecodedRgbSha256": "f6e7034b437bd6014e2a834aed89e054cd64fb33a3c7c33fb3f6347052e533ea",
+    "actualMarginMedian": 243
+  },
+  "actualSelectedDateModalFrame": {
+    "rawDecodedFrameIndex": 28,
+    "rawPtsSeconds": 3.382256,
+    "fullDecodedRgbSha256": "d7619e281b2b7c6faf0cd1355b4b0e223639705f275ef4946f4adabae03860ab",
+    "actualMarginMedian": 110
+  },
+  "actualAfterFrame": {
+    "rawDecodedFrameIndex": 64,
+    "rawPtsSeconds": 6.2459,
+    "fullDecodedRgbSha256": "6d2fc9149c35786da269a90a108f3c26659b9ae7d5d02f5aa34a04348aff9edc",
+    "actualMarginMedian": 243
+  },
+  "rawFrames": 65,
+  "firstPts": 0,
+  "lastPts": 6.2459,
+  "inputEvents": [
+    {
+      "gesture": "tap",
+      "targetActualNode": {
+        "text": "",
+        "content-desc": "Date · Tue, Jan 12",
+        "hint-text": "",
+        "focused": "false",
+        "selection-start": "-1",
+        "selection-end": "-1",
+        "class": "android.widget.Button",
+        "package": "com.example.span_example",
+        "resource-id": "",
+        "bounds": "[26,185][514,248]",
+        "visible-to-user": "true",
+        "clickable": "true",
+        "checkable": "false",
+        "checked": "false",
+        "selected": "false",
+        "enabled": "true",
+        "focusable": "true"
+      },
+      "boundsPx": [
+        26,
+        185,
+        514,
+        248
+      ],
+      "startPx": [
+        270,
+        216
+      ],
+      "endPx": [
+        270,
+        216
+      ],
+      "nominalDurationMs": 0,
+      "hostDispatchStartSeconds": 1.2006053750000092,
+      "hostDispatchEndSeconds": 1.7725615780000226,
+      "nativeSdkReceipt": {
+        "span_touch_down_delivery_end_elapsed_ns": "185645027764",
+        "span_touch_down_elapsed_ns": "185519538452",
+        "span_touch_down_ms": "185519",
+        "span_touch_elapsed_ms": "126",
+        "span_touch_move_count": "0",
+        "span_touch_up_delivery_end_elapsed_ns": "185736942660",
+        "span_touch_up_elapsed_ns": "185645107387",
+        "span_touch_up_ms": "185645"
+      },
+      "targetBasis": "actual before XML observed before recorder",
+      "actualOverlayAnchorPtsSeconds": 1.310776518,
+      "actualInputClockBrackets": true
+    },
+    {
+      "gesture": "tap",
+      "targetActualNode": {
+        "text": "",
+        "content-desc": "15, Friday, January 15, 2027",
+        "hint-text": "",
+        "focused": "false",
+        "selection-start": "-1",
+        "selection-end": "-1",
+        "class": "android.widget.Button",
+        "package": "com.example.span_example",
+        "resource-id": "",
+        "bounds": "[365,645][428,708]",
+        "visible-to-user": "true",
+        "clickable": "true",
+        "checkable": "false",
+        "checked": "false",
+        "selected": "false",
+        "enabled": "true",
+        "focusable": "true"
+      },
+      "boundsPx": [
+        365,
+        645,
+        428,
+        708
+      ],
+      "startPx": [
+        396,
+        676
+      ],
+      "endPx": [
+        396,
+        676
+      ],
+      "nominalDurationMs": 0,
+      "hostDispatchStartSeconds": 2.8399896920000174,
+      "hostDispatchEndSeconds": 3.354509033999989,
+      "nativeSdkReceipt": {
+        "span_touch_down_delivery_end_elapsed_ns": "187321255790",
+        "span_touch_down_elapsed_ns": "187201607244",
+        "span_touch_down_ms": "187201",
+        "span_touch_elapsed_ms": "120",
+        "span_touch_move_count": "0",
+        "span_touch_up_delivery_end_elapsed_ns": "187370132840",
+        "span_touch_up_elapsed_ns": "187321339674",
+        "span_touch_up_ms": "187321"
+      },
+      "targetBasis": "actual fresh native hierarchy",
+      "actualOverlayAnchorPtsSeconds": 2.99284531,
+      "actualInputClockBrackets": true
+    },
+    {
+      "gesture": "tap",
+      "targetActualNode": {
+        "text": "",
+        "content-desc": "OK",
+        "hint-text": "",
+        "focused": "false",
+        "selection-start": "-1",
+        "selection-end": "-1",
+        "class": "android.widget.Button",
+        "package": "com.example.span_example",
+        "resource-id": "",
+        "bounds": "[412,910][496,973]",
+        "visible-to-user": "true",
+        "clickable": "true",
+        "checkable": "false",
+        "checked": "false",
+        "selected": "false",
+        "enabled": "true",
+        "focusable": "true"
+      },
+      "boundsPx": [
+        412,
+        910,
+        496,
+        973
+      ],
+      "startPx": [
+        454,
+        941
+      ],
+      "endPx": [
+        454,
+        941
+      ],
+      "nominalDurationMs": 0,
+      "hostDispatchStartSeconds": 4.061767087000021,
+      "hostDispatchEndSeconds": 4.550820287999954,
+      "nativeSdkReceipt": {
+        "span_touch_down_delivery_end_elapsed_ns": "188558021615",
+        "span_touch_down_elapsed_ns": "188483151858",
+        "span_touch_down_ms": "188483",
+        "span_touch_elapsed_ms": "75",
+        "span_touch_move_count": "0",
+        "span_touch_up_delivery_end_elapsed_ns": "188599594001",
+        "span_touch_up_elapsed_ns": "188558104324",
+        "span_touch_up_ms": "188558"
+      },
+      "targetBasis": "actual fresh native hierarchy",
+      "actualOverlayAnchorPtsSeconds": 4.274389924,
+      "actualInputClockBrackets": true
+    }
+  ],
+  "basis": "Actual light native DatePicker opens a real light calendar under SDK black54 dim backdrop, user selects Jan15 and confirms OK, actual light route restores. Original false manifest stays unchanged; no generic detector relaxation, transformed media or inferred state."
+}
