@@ -6,6 +6,61 @@ assert sha(archive.read_bytes())==cfg["artifactSha256"];z=zipfile.ZipFile(archiv
 assert manifest["schemaVersion"]==2 and manifest["productSourceCommit"]==cfg["sourceCommit"] and manifest["captureHarnessCommit"]==cfg["captureHarnessCommit"]
 (out/"kotlin").mkdir(parents=True,exist_ok=True);(out/"diagnostics").mkdir(exist_ok=True);(out/"evidence").mkdir(exist_ok=True)
 run=f"https://github.com/rsmp15/span/actions/runs/{cfg['sourceRun']}"
+# Explicit WebM/Matroska BlockDuration mux of already encoded original-sample VP9 payloads.
+# No re-encoding, interpolation or timing changes: every input encoded payload and rounded PTS is copied.
+def explicit_webm(ivf,webm,ptsms,durations,width,height,color,packet_flags):
+ import struct
+ def idbytes(i):return i.to_bytes((i.bit_length()+7)//8,"big")
+ def siz(n):
+  for k in range(1,9):
+   if n<(1<<(7*k))-1:return ((1<<(7*k))|n).to_bytes(k,"big")
+  raise ValueError("Element too large")
+ def el(i,data):return idbytes(i)+siz(len(data))+data
+ def uint(i,n,fixed=None):return el(i,n.to_bytes(fixed or max(1,(n.bit_length()+7)//8),"big"))
+ def signed(i,n):
+  for k in range(1,9):
+   if -(1<<(8*k-1))<=n<(1<<(8*k-1)):return el(i,n.to_bytes(k,"big",signed=True))
+  raise ValueError("signed EBML too large")
+ def string(i,s):return el(i,s.encode("utf-8"))
+ d=ivf.read_bytes();assert d[:4]==b"DKIF" and struct.unpack_from("<II",d,16)==(1000,1)
+ pos=32;frames=[]
+ while pos<len(d):
+  n,t=struct.unpack_from("<IQ",d,pos);pos+=12;payload=d[pos:pos+n];pos+=n;assert len(payload)==n;frames.append((t,payload))
+ assert pos==len(d) and [t for t,_ in frames]==ptsms and len(frames)==len(durations)==len(packet_flags)
+ header=el(0x1A45DFA3,uint(0x4286,1)+uint(0x42F7,1)+uint(0x42F2,4)+uint(0x42F3,8)+string(0x4282,"webm")+uint(0x4287,4)+uint(0x4285,2))
+ info=el(0x1549A966,uint(0x2AD7B1,1000000)+el(0x4489,struct.pack(">d",float(ptsms[-1]+durations[-1])))+string(0x4D80,"Span exact sample mux")+string(0x5741,"Span exact sample mux"))
+ colour=b""
+ if color.get("color_space")=="bt709" and color.get("color_transfer")=="bt709" and color.get("color_primaries")=="bt709":
+  colour=el(0x55B0,uint(0x55B1,1)+uint(0x55B2,8)+uint(0x55B9,1 if color.get("color_range")=="tv" else 2)+uint(0x55BA,1)+uint(0x55BB,1))
+ video=el(0xE0,uint(0xB0,width)+uint(0xBA,height)+colour)
+ tracks=el(0x1654AE6B,el(0xAE,uint(0xD7,1)+uint(0x73C5,1)+uint(0x83,1)+uint(0x9C,0)+string(0x86,"V_VP9")+video))
+ clusters=[];base=None;parts=[];base_is_key=False
+ def close():
+  if base is not None:clusters.append((base,base_is_key,el(0x1F43B675,uint(0xE7,base)+b"".join(parts))))
+ for i,((t,payload),duration,flags) in enumerate(zip(frames,durations,packet_flags)):
+  key="K" in flags
+  if base is None or key or t-base>30000:
+   close();base=t;base_is_key=key;parts=[]
+  block=el(0xA1,b"\x81"+struct.pack(">hB",t-base,0)+payload)+uint(0x9B,duration)
+  if not key:
+   assert i>0
+   block+=signed(0xFB,ptsms[i-1]-t)
+  parts.append(el(0xA0,block))
+ close()
+ assert clusters and clusters[0][1]
+ # Fixed-width seek positions ensure deterministic offset bookkeeping.
+ def seek(entries):
+  return el(0x114D9B74,b"".join(el(0x4DBB,el(0x53AB,idbytes(i))+uint(0x53AC,o,8)) for i,o in entries))
+ seek0=seek([(0x1549A966,0),(0x1654AE6B,0),(0x1F43B675,0),(0x1C53BB6B,0)])
+ pos=len(seek0)+len(info)+len(tracks);first_cluster=pos;cues=[]
+ for time,key,cl in clusters:
+  if key:cues.append(el(0xBB,uint(0xB3,time)+el(0xB7,uint(0xF7,1)+uint(0xF1,pos))))
+  pos+=len(cl)
+ cue_data=el(0x1C53BB6B,b"".join(cues))
+ seek_data=seek([(0x1549A966,len(seek0)),(0x1654AE6B,len(seek0)+len(info)),(0x1F43B675,first_cluster),(0x1C53BB6B,pos)])
+ assert len(seek_data)==len(seek0)
+ webm.write_bytes(header+el(0x18538067,seek_data+info+tracks+b"".join(x[2] for x in clusters)+cue_data))
+
 videos=[]
 for r in manifest["videos"]:
  cid=r["componentId"];theme=r["theme"];stem=cid+"."+theme;key=cid+"/"+theme
@@ -53,7 +108,7 @@ for r in manifest["videos"]:
  assert struct.unpack_from("<II",ivf.read_bytes(),16)==(1000,1)
  def packetProbe(p):return json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_packets","-show_streams","-show_format","-show_data_hash","sha256","-of","json",str(p)]))
  ipv=packetProbe(ivf)
- subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",str(ivf),"-map","0:v:0","-c:v","copy","-r","1000","-bsf:v","setts=duration="+expr(0,len(durations)),str(webm)],check=True)
+ explicit_webm(ivf,webm,ms[:-1],durations,r["width"],r["height"],st,[f["flags"] for f in ipv["packets"]])
  ivf.unlink();w=packetProbe(webm)
  assert [(int(f["pts"]),int(f["duration"])) for f in w["packets"]]==list(zip(ms,durations))
  assert [f["data_hash"] for f in ipv["packets"]]==[f["data_hash"] for f in w["packets"]]
@@ -64,6 +119,7 @@ for r in manifest["videos"]:
  import re
  sr=subprocess.run(["ffmpeg","-nostdin","-hide_banner","-i",str(path),"-i",str(webm),"-filter_complex","[0:v]settb=AVTB,setpts=N[a];[1:v]settb=AVTB,setpts=N[b];[a][b]ssim","-fps_mode","passthrough","-f","null","-"],capture_output=True,text=True,check=True)
  score=float(re.findall(r"All:([0-9.]+)",sr.stderr)[-1]);assert score>=.97
+ (out/"diagnostics"/f"{stem}-vp9-packet-mux-proof.json").write_text(json.dumps({"method":"Original encoded VP9 IVF payloads copied to explicit WebM BlockGroup/BlockDuration with exact rounded source intervals. No encoded payload or sample PTS changed.","inputEncodedPayloadSha256":[f["data_hash"] for f in ipv["packets"]],"outputEncodedPayloadSha256":[f["data_hash"] for f in w["packets"]],"ptsAndDurationsMs":list(zip(ms,durations)),"allEqual":True},indent=2)+"\n")
  for label,i in [("first",0),("last",len(frames)-1)]:
   dest=out/"evidence"/f"{stem}-decoded-{label}.png"
   subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",str(path),"-vf",f"select=eq(n\\,{i}),"+("zscale=w=120:h=260:transfer=bt709,format=gbrp" if st.get("color_transfer")=="bt709" else "scale=120:260"),"-frames:v","1",str(dest)],check=True)
