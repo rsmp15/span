@@ -1,0 +1,76 @@
+name: Persist exact verified native video and static still gallery assets
+on:
+  push:
+    branches: ['codex/span-persist-native-367-swift-vfr']
+    paths: ['.github/workflows/span-persist-native-swift-vfr-assets.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  persist:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download exact verified site and preserve only source-bound media assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52032434201 --jq .head_sha)" = "9b8c05d13f6ffe48842f351f05457de77b6fdeea"
+          test "$(gh api repos/rsmp15/span/actions/runs/52032434201 --jq .conclusion)" = "success"
+          gh api repos/rsmp15/span/actions/artifacts/17945821218/zip > /tmp/span-verified-site.zip
+          echo "12bf522c034d92a02bd14ae47019b100860bd69f0a52f4c85e1ea6e2fc881e8b  /tmp/span-verified-site.zip" | sha256sum -c
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re,zipfile
+          public=pathlib.Path("packages/docs-web/public");videos=public/"native-videos";stills=public/"native-stills"
+          with zipfile.ZipFile("/tmp/span-verified-site.zip") as z:
+              raw=z.read("native-videos/manifest.json");manifest=json.loads(raw)
+              assert manifest["schemaVersion"]==1 and len(manifest["videos"])==367
+              assert {f:sum(v["framework"]==f for v in manifest["videos"]) for f in ("flutter","kotlin","swiftui")}=={"flutter":117,"kotlin":133,"swiftui":117}
+              for v in manifest["videos"]:
+                  assert v["thumbnail"]["sourceSha256"]==v["sha256"] and v["webm"]["sourceSha256"]==v["sha256"]
+                  assets=[v,v["thumbnail"]["poster"],v["webm"]]
+                  if v["thumbnail"].get("animation"):assets.append(v["thumbnail"]["animation"])
+                  for a in assets:
+                      p=a["file"];assert re.fullmatch(r"(flutter|kotlin|swiftui)/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.(?:poster|animated))?\.(mp4|webp|webm)",p)
+                      data=z.read("native-videos/"+p);assert len(data)==a["bytes"] and hashlib.sha256(data).hexdigest()==a["sha256"]
+                      target=videos/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+              for v in manifest["videos"]:
+                  proof=v.get("captureDetails",{}).get("nativeRawCompatibility")
+                  if proof:
+                      path=proof["sourceFile"];assert re.fullmatch(r"raw/swiftui/[a-z0-9]+(?:-[a-z0-9]+)*\.mov",path)
+                      data=z.read("native-videos/"+path);assert len(data)==proof["rawBytes"] and hashlib.sha256(data).hexdigest()==proof["rawSha256"]
+                      target=videos/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+              assert sum(bool(v.get("captureDetails",{}).get("nativeRawCompatibility")) for v in manifest["videos"])==11
+              (videos/"manifest.json").write_bytes(raw)
+              raw=z.read("native-stills/manifest.json");manifest=json.loads(raw)
+              assert manifest["schemaVersion"]==1 and len(manifest["stills"])==54
+              for s in manifest["stills"]:
+                  assert s["thumbnail"]["sourceSha256"]==s["sha256"]
+                  for a in [s,s["thumbnail"]]:
+                      p=a["file"];assert re.fullmatch(r"(flutter|kotlin|swiftui)/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.thumb)?\.(png|webp)",p)
+                      data=z.read("native-stills/"+p);assert len(data)==a["bytes"] and hashlib.sha256(data).hexdigest()==a["sha256"]
+                      target=stills/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+              (stills/"manifest.json").write_bytes(raw)
+              pathlib.Path("packages/docs-web/src/native-stills.json").write_bytes(raw)
+              stats=z.read("native-stills/thumbnail-stats.json");value=json.loads(stats)
+              assert value["stillCount"]==54 and value["optimizedCount"]==54
+              assert value["originalBytes"]==sum(s["bytes"] for s in manifest["stills"]) and value["galleryBytes"]==sum(s["thumbnail"]["bytes"] for s in manifest["stills"])
+              (stills/"thumbnail-stats.json").write_bytes(stats)
+              measured=z.read("native-videos/format-benchmark-current.json")
+              meta=json.loads(z.read("native-videos/format-benchmark-current-meta.json"))
+              assert meta["measurement"]["kind"]=="reused-exact-reviewed" and meta["measurement"]["run"]=="52028393129" and meta["buildRun"]=="52032434201" and meta["buildSourceCommit"]=="9b8c05d13f6ffe48842f351f05457de77b6fdeea"
+              assert meta["evidenceSha256"]==hashlib.sha256(measured).hexdigest()=="7a0670309ac986aa725e3bafde194b03a846989969d41c1e6ff9d5225217d2fd"
+              assert measured==(videos/"format-benchmark-reviewed-kotlin8.json").read_bytes()
+          PY
+      - name: Verify exact persistent native media, original still and derived static WebP checksums
+        run: |
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          node packages/docs-web/scripts/verify-native-videos.mjs
+          node packages/docs-web/scripts/verify-native-stills.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f packages/docs-web/public/native-videos packages/docs-web/public/native-stills packages/docs-web/src/native-stills.json
+          git commit -m "Persist exact 367 native recordings including 11 original Swift MOVs, 54 actual still-derived gallery WebPs and source-matched benchmark evidence from successful source build 52032434201"
+          git push origin HEAD:refs/heads/codex/span-native-assets-367-swift-vfr
+          git rev-parse HEAD
