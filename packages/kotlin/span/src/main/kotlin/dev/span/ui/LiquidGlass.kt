@@ -21,6 +21,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -49,7 +50,8 @@ private val LocalGlassBackdrop = staticCompositionLocalOf<GlassBackdrop?> { null
     var origin by remember { mutableStateOf(Offset.Zero) }
     var size by remember { mutableStateOf(IntSize.Zero) }
     Box(modifier.onGloballyPositioned { origin = it.positionInRoot(); size = it.size }) {
-        Box(Modifier.matchParentSize(), content = backdrop)
+        // Bound only the visual backdrop; interactive content and optical sampling stay unchanged.
+        Box(Modifier.matchParentSize().clipToBounds(), content = backdrop)
         CompositionLocalProvider(LocalGlassBackdrop provides GlassBackdrop(origin, size, backdrop)) { content() }
     }
 }

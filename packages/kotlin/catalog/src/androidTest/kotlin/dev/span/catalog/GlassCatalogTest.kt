@@ -66,7 +66,7 @@ class GlassCatalogTest {
             }
             if(expected!=null) compose.onNodeWithTag("glass-feedback").assertTextEquals(expected)
             else error("Interaction feedback must be explicit")
-            if(id=="glass-tab-bar" || id=="glass-card" || id=="glass-switch") screenshot(id.removePrefix("glass-"))
+            if(id=="glass-button" || id=="glass-tab-bar" || id=="glass-card" || id=="glass-switch") screenshot(id.removePrefix("glass-"))
             compose.onNodeWithTag("catalog-back").performClick()
             compose.waitForIdle()
         }
