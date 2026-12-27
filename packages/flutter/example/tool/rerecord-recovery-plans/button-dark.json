@@ -1,0 +1,24 @@
+{
+  "button": {
+    "before": [
+      {
+        "label": "Pressed: 0"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Scale"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Pressed: 1"
+      }
+    ],
+    "preScroll": true,
+    "prearmFirst": true
+  }
+}

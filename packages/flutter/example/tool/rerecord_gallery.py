@@ -1,5 +1,5 @@
 """Actual native Flutter source-gallery preview recordings. No rendered mock, retime, or overlay."""
-import base64, collections, hashlib, json, os, pathlib, re, statistics, subprocess, sys, time, xml.etree.ElementTree as ET
+import base64, collections, hashlib, json, os, pathlib, re, select, statistics, subprocess, sys, time, xml.etree.ElementTree as ET
 
 OUT=pathlib.Path(os.environ['SPAN_RECORD_OUT']);OUT.mkdir(parents=True,exist_ok=True)
 THEME=os.environ['SPAN_RECORD_THEME'];SOURCE=os.environ['SPAN_PRODUCT_SHA']
@@ -18,6 +18,55 @@ def sdk(action,**extras):
             k,_,v=line[len('INSTRUMENTATION_RESULT: '):].partition('=');result[k]=v
     if 'span_capture_error' in result or 'INSTRUMENTATION_CODE: -1' not in out:raise RuntimeError('Actual SDK '+action+' failed: '+out[-900:])
     return result
+def pull_raw(remote,local):
+    errors=[]
+    for attempt in range(4):
+        try:
+            if adb('get-state',timeout=8)!='device':
+                adb('wait-for-device',timeout=30)
+            adb('pull',remote,local,timeout=35)
+            if not local.exists() or local.stat().st_size<100:raise RuntimeError('Pulled raw file is absent or short')
+            return {'attempts':attempt+1,'priorErrors':errors,'rawPulledBytes':local.stat().st_size}
+        except Exception as e:
+            errors.append(str(e))
+            try:adb('wait-for-device',timeout=25)
+            except Exception as offline:errors.append(str(offline))
+            time.sleep(.6)
+    raise RuntimeError('Actual original raw transport recovery exhausted: '+str(errors))
+def prearm_tap(name,node):
+    b=rect(node);x=(b[0]+b[2])//2;y=(b[1]+b[3])//2
+    args=['adb','shell','am','instrument','-w','-r','-e','action','scheduled','-e','gate',name,'-e','gesture','tap']
+    for k,v in {'x':x,'y':y,'x2':x,'y2':y,'duration':0,'async':'true','finalDwell':8}.items():args+=['-e',k,str(v)]
+    proc=subprocess.Popen(args+['dev.span.nativecapture/.CaptureInstrumentation'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0)
+    buf=b'';needle=('INSTRUMENTATION_STATUS: span_ready='+name).encode();until=time.monotonic()+45
+    try:
+        while needle not in buf:
+            left=until-time.monotonic()
+            if left<=0:raise RuntimeError('Actual SDK prearm readiness timeout')
+            available,_,_=select.select([proc.stdout],[],[],left)
+            if not available:raise RuntimeError('Actual SDK prearm readiness timeout')
+            data=os.read(proc.stdout.fileno(),4096)
+            if not data:raise RuntimeError('Actual SDK prearm exited before readiness: '+buf.decode(errors='replace')[-800:])
+            buf+=data
+        return (proc,buf,name,node)
+    except Exception:
+        if proc.poll() is None:proc.terminate()
+        raise
+def finish_armed(armed,started):
+    proc,initial,name,node=armed;b=rect(node);x=(b[0]+b[2])//2;y=(b[1]+b[3])//2
+    t=time.monotonic()-started
+    adb('shell','run-as','dev.span.nativecapture','touch','files/native-gates/'+name)
+    rest,_=proc.communicate(timeout=45)
+    output=(initial+rest).decode(errors='replace');result={}
+    for line in output.splitlines():
+        if line.startswith('INSTRUMENTATION_RESULT: '):
+            k,sep,v=line[len('INSTRUMENTATION_RESULT: '):].partition('=')
+            if sep and k.startswith('span_'):result[k]=v
+    if 'span_capture_error' in result or 'INSTRUMENTATION_CODE: -1' not in output:
+        raise RuntimeError('Actual prearmed native input failed '+output[-1000:])
+    return {'gesture':'tap','targetActualNode':dict(node.attrib),'boundsPx':b,'startPx':[x,y],'endPx':[x,y],
+        'nominalDurationMs':0,'hostDispatchStartSeconds':t,'hostDispatchEndSeconds':time.monotonic()-started,
+        'nativeSdkReceipt':result,'targetBasis':'actual before XML, native SDK prearmed before recorder, actual private gate release'}
 def snapshot():
     for i in range(3):
         try:
@@ -165,6 +214,13 @@ def act(slug,action,started,preverified_node=None):
                 'nativeInputClock':'SDK focus tap clock exact; ADB text key clock unavailable'}
     if g=='picker':
         filename=action['filename'];navigation=[]
+        def picker_adb_tap(n,parent=None):
+            b=rect(n);x=(b[0]+b[2])//2;y=(b[1]+b[3])//2;t=time.monotonic()-started
+            adb('shell','input','tap',x,y)
+            event={'gesture':'tap','targetActualNode':dict(n.attrib),'boundsPx':b,'startPx':[x,y],'endPx':[x,y],
+                'hostDispatchStartSeconds':t,'hostDispatchEndSeconds':time.monotonic()-started,'nativeInputClock':'unavailable for actual ADB picker tap'}
+            if parent is not None:event['actualClickableFilenameParent']=dict(parent.attrib)
+            return event
         def exact_file(xml):
             root=ET.fromstring(xml);parents={child:parent for parent in root.iter() for child in parent}
             for node in root.iter('node'):
@@ -180,17 +236,16 @@ def act(slug,action,started,preverified_node=None):
             xml=snapshot();selection=exact_file(xml)
             if selection:
                 node,parent=selection
-                chosen=native_tap_node(node,started)
-                chosen['actualClickableFilenameParent']=dict(parent.attrib)
+                chosen=picker_adb_tap(node,parent)
                 for attempt in range(10):
                     time.sleep(.35);tree=snapshot()
                     if route_ok(tree,slug) and check(tree,[{'label':'1 attached'}]):
                         return {**chosen,'gesture':'picker','navigationReceipts':navigation}
                     for label in ('Open','OPEN','Select','SELECT','Done','DONE'):
                         found=[n for n in matching(tree,{'label':label}) if n.get('clickable')=='true' and n.get('package') in ('com.google.android.documentsui','com.android.documentsui')]
-                        if found:navigation.append(native_tap_node(found[0],started));break
+                        if found:navigation.append(picker_adb_tap(found[0]));break
                     # If the exact file row is genuinely still present after
-                    # native SDK selection, one actual ADB title tap is a
+                    # actual native selection, one actual ADB title tap is a
                     # bounded fallback, not a preview icon or guessed point.
                     if attempt==4:
                         again=exact_file(tree)
@@ -286,6 +341,7 @@ def capture(slug,plan):
         remote='/data/local/tmp/'+stem+'.mp4';local=OUT/(stem+'.mp4')
         adb('shell','rm','-f',remote)
         recording_seconds=35 if any(a['gesture']=='picker' for a in actions) else 20 if any(a['gesture']=='text' for a in actions) else 15 if len(actions)>1 else 10 if actions else 5
+        armed=prearm_tap(stem,preverified) if plan.get('prearmFirst') and preverified is not None else None
         started=time.monotonic();receipts=[];phase='record'
         args=['adb','shell','screenrecord','--verbose','--bit-rate','4500000','--time-limit',str(recording_seconds),remote]
         with (OUT/(stem+'-screenrecord.log')).open('w') as log:
@@ -294,7 +350,10 @@ def capture(slug,plan):
                 time.sleep(1.2)
                 if rec.poll() is not None:raise RuntimeError('Actual native recording exited before input')
                 for index,action in enumerate(actions):
-                    receipts.append(act(slug,action,started,preverified if index==0 else None));time.sleep(.1 if plan.get('transient') else .25)
+                    if index==0 and armed is not None:
+                        receipts.append(finish_armed(armed,started));armed=None
+                    else:receipts.append(act(slug,action,started,preverified if index==0 else None))
+                    time.sleep(.1 if plan.get('transient') else .25)
                 phase='after'
                 after_xml=wait_state(slug,plan.get('after',[]),require_route=not plan.get('overlayOpen'),require_marker=False)
                 if not plan.get('transient'):
@@ -304,9 +363,11 @@ def capture(slug,plan):
                 rec.wait(timeout=recording_seconds+18)
             finally:
                 if rec.poll() is None:rec.terminate();rec.wait(timeout=5)
+                if armed is not None and armed[0].poll() is None:armed[0].terminate();armed[0].wait(timeout=5)
         if rec.returncode:raise RuntimeError('Actual native screenrecord failed')
-        adb('pull',remote,local)
-        adb('shell','rm','-f',remote)
+        transport=pull_raw(remote,local)
+        try:adb('shell','rm','-f',remote)
+        except Exception:pass
         (OUT/(stem+'-input.json')).write_text(json.dumps(receipts,indent=2))
         if after['themePixelEvidence']['themeDecoded']!=THEME:raise RuntimeError('Actual after screenshot theme mismatch')
         phase='decode'
@@ -338,14 +399,14 @@ def capture(slug,plan):
           'widthPx':540,'heightPx':1200,'avgFrameRate':stream['avg_frame_rate'],'rFrameRate':stream['r_frame_rate'],
           'actualOsNightMode':adb('shell','cmd','uimode','night'),'nativeDisplaySize':adb('shell','wm','size'),'nativeDensity':adb('shell','wm','density'),'sdk':adb('shell','getprop','ro.build.version.sdk'),
           'nativeFrameClockStatus':clock.get('status'),'visualQualification':visual,'qualified':qualified,
-          'captureMethod':'Original actual Android native screenrecord VFR; no synthesized/held/interpolated frames or click overlays'}
+          'nativeRawTransport':transport,'captureMethod':'Original actual Android native screenrecord VFR; no synthesized/held/interpolated frames or click overlays'}
         (OUT/(stem+'.json')).write_text(json.dumps(meta,indent=2))
         print(stem,'actual state passed, decoded frames',len(pts),'qualified',qualified,flush=True)
         return meta
     except Exception as e:
         try:
             if 'remote' in locals() and 'local' in locals() and not local.exists():
-                try:adb('pull',remote,local)
+                try:pull_raw(remote,local)
                 except Exception:pass
             if 'receipts' in locals():(OUT/(stem+'-input.json')).write_text(json.dumps(receipts,indent=2))
             x=snapshot();(OUT/(stem+'-failure.xml')).write_text(x);screen(OUT/(stem+'-failure.png'))

@@ -1,0 +1,33 @@
+{
+  "control-field": {
+    "before": [
+      {
+        "label": "Two-factor authentication"
+      },
+      {
+        "class": "android.widget.CheckBox",
+        "checked": "true",
+        "sameBoundsAs": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.CheckBox",
+        "checked": "false",
+        "sameBoundsAs": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ]
+  }
+}
