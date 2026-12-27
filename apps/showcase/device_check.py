@@ -236,18 +236,37 @@ def focused_button_examples(language):
         print(language,variant,"counter 0->1")
 
 def open_catalog_component(title):
-    tap("Navigate up")
+    # A real autocomplete selection may leave the IME open or auto-dismiss it.
+    # Never send an unconditional Android BACK here. Inspect whether the host is
+    # currently at a preview, the actual Components list, or the Home tile.
+    list_ready=False
+    for _ in range(6):
+        root=dump()
+        nodes=list(root.iter("node"))
+        preview=any(n.get("resource-id")=="language-flutter" for n in nodes)
+        up=next((n for n in nodes if n.get("content-desc")=="Navigate up" and n.get("clickable")=="true"),None)
+        components=any(n.get("text")=="Components" and n.get("class")=="android.view.View" for n in nodes)
+        if components and up is not None and not preview:
+            list_ready=True;break
+        if preview and up is not None:
+            tap_node(up);continue
+        home=next((n for n in nodes if n.get("clickable")=="true" and
+            (n.get("content-desc") or "").startswith("Components, Explore all components")),None)
+        if home is not None:
+            tap_node(home);continue
+        time.sleep(.8)
+    assert list_ready,"Could not reach actual Components list"
     for direction in (False,True):
-        previous=None
-        for _ in range(24):
+        previous=None;unchanged=0
+        for _ in range(26):
             root=dump()
             signature=tuple((n.get("text"),n.get("content-desc"),n.get("bounds")) for n in root.iter("node"))
-            for node in root.iter("node"):
-                if any((node.get(key) or "").strip().lower()==title.lower() for key in ("text","content-desc")):
-                    tap_node(node)
-                    find("language-flutter",60)
-                    return
-            if signature==previous:break
+            target=next((n for n in root.iter("node") if n.get("clickable")=="true" and n.get("enabled")=="true"
+                and any(any((child.get(key) or "").strip().lower()==title.lower() for key in ("text","content-desc")) for child in n.iter("node"))),None)
+            if target is not None:
+                tap_node(target);find("language-flutter",60);return
+            unchanged=unchanged+1 if signature==previous else 0
+            if unchanged>=2:break
             previous=signature;swipe(direction)
     raise AssertionError("Unable to reach documented component "+title)
 
@@ -359,14 +378,11 @@ def expanded_examples(documentation,flutter_registered,kotlin_registered):
             find("Flutter · Live native family example",60)
             tap_native_editable("Search city");adb("shell","input","text","Bo")
             find("Boston",30);tap("Boston");find("Selected Boston",30);shot("expanded-flutter-autocomplete-after")
-            if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")):adb("shell","input","keyevent","4")
         if not supported("autocomplete","flutter"):unavailable_source("flutter")
         if actual("autocomplete","kotlin"):
             tap("language-kotlin");find("Kotlin · Live native family example",60)
             tap_native_editable("Find a place");adb("shell","input","text","Te")
             find("Texas",30);tap("Texas");find("Selected: Texas",30);shot("expanded-kotlin-autocomplete-after")
-            if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")) or re.search(r"m(InputShown|IsInputViewShown)=true",adb("shell","dumpsys","input_method").decode(errors="replace")):
-                adb("shell","input","keyevent","4")
         if not supported("autocomplete","kotlin"):unavailable_source("kotlin")
     if "motion-parallax-carousel" in documentation:
         open_catalog_component("Motion Parallax Carousel")
