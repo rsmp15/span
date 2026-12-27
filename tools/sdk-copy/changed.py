@@ -21,7 +21,8 @@ if __name__ == "__main__":
         before = json.loads(subprocess.check_output(
             ["git", "show", previous + ":" + str(SNIPPETS.relative_to(ROOT))], cwd=ROOT))
         after = json.loads(SNIPPETS.read_bytes())
-    common = {"catalog/components.json", "tools/sdk-copy/catalog.py"}
+    common = {"catalog/components.json", "tools/sdk-copy/catalog.py",
+              "tools/sdk-copy/setup.mjs", "packages/docs-web/src/example-setup.mjs"}
     for sdk, files in {
         "swift": ["swift.py", "LayoutTests.swift", "InteractionTests.swift", "test_swift.py"],
         "flutter": ["flutter.py", "consumer.dart", "consumer_test.dart",

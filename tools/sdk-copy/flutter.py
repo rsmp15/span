@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import tempfile
 
-from catalog import examples, fetch, materialize, report
+from catalog import COUNTS, examples, fetch, materialize, report
 
 
 def check_source(ex, lines):
@@ -36,8 +36,10 @@ def prepare(root, batch):
     for ex, lines in materialize(root, batch):
         check_source(ex, lines)
         name = "copy_" + ex.symbol
-        ex.save(app / "lib" / f"{name}.dart")
-        imports.append(f"import 'package:consumer/{name}.dart' as {name};")
+        directory = app / "lib" / name
+        ex.save(directory / Path(ex.setup["fileName"]).name)
+        (directory / "main.dart").write_text(ex.setup["steps"][-1]["code"])
+        imports.append(f"import 'package:consumer/{name}/span_example.dart' as {name};")
         if ex.family == "core":
             builder = name + ".example"
         elif ex.family == "motion" and ex.id not in ("motion-before-after", "motion-number"):
@@ -50,18 +52,19 @@ def prepare(root, batch):
     for platform in ("android", "ios"):
         shutil.copytree(root / "packages/flutter/example" / platform, app / platform)
     shutil.copyfile(root / "packages/flutter/example/.metadata", app / ".metadata")
-    picker = "  file_selector: 1.1.0\n" if any(ex.id == "chat-attachment" for ex in batch) else ""
+    # Use the documented dependencies, resolving the pin inside the test tree.
+    manifests = {ex.setup["steps"][1]["code"] for ex in batch}
+    dependencies = max(manifests, key=len)
+    if not all(dependencies.startswith(manifest) for manifest in manifests):
+        raise ValueError("Incompatible dependencies in a Flutter consumer batch")
+    dependencies = dependencies.replace("../span-" + batch[0].revision[:12] + "/", "../")
     (app / "pubspec.yaml").write_text(f"""name: consumer
 publish_to: none
 version: 1.0.0+1
 environment:
   sdk: ^3.13.0
-dependencies:
-  flutter:
-    sdk: flutter
-  span:
-    path: ../packages/flutter
-{picker}dev_dependencies:
+{dependencies}
+dev_dependencies:
   flutter_test:
     sdk: flutter
   integration_test:
@@ -72,7 +75,8 @@ flutter:
     main = Path(__file__).with_name("consumer.dart").read_text()
     first = batch[0]
     builder = "first.example" if first.family == "core" else "(_) => first.Example()"
-    main = main.replace("FIRST_FILE", "copy_" + first.symbol).replace("FIRST_BUILDER", builder)
+    main = main.replace("FIRST_FILE", "copy_" + first.symbol + "/span_example")
+    main = main.replace("FIRST_BUILDER", builder)
     if first.family == "glass":
         main = main.replace("// INITIALIZE", "await initializeSpanGlass();")
     (app / "lib/main.dart").write_text(main)
@@ -106,8 +110,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--device", help="Android/iOS device ID. Omit for source checks only.")
+    parser.add_argument("--families", nargs="+", choices=list(COUNTS), default=list(COUNTS))
     args = parser.parse_args()
-    groups = examples("flutter")
+    groups = {rev: batch for rev, batch in examples("flutter").items()
+              if batch[0].family in args.families}
+    if sum(map(len, groups.values())) != sum(COUNTS[f] for f in args.families):
+        raise ValueError("Incorrect Flutter batch size")
     if args.fetch:
         fetch(groups)
     failed = []

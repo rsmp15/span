@@ -38,11 +38,14 @@ def prepare(root, batch):
         entry = check_source(ex, lines)
         module = "Copy_" + ex.symbol
         directory = root / "Sources" / module
-        ex.save(directory / "Example.swift")
+        if ex.setup["entryPoint"] != entry + "()":
+            raise ValueError(f"Stale call site for {ex.id}")
+        ex.save(directory / ex.setup["fileName"])
+        (directory / "ContentView.swift").write_text(ex.setup["steps"][-1]["code"])
         # This file is separate so the clipboard text has neither injected
         # imports nor access to other snippets or the internals of SpanUI.
         (directory / "Entry.swift").write_text(
-            f"import SwiftUI\n@MainActor public func makeView() -> some View {{ {entry}() }}\n")
+            "import SwiftUI\n@MainActor public func makeView() -> some View { ContentView() }\n")
         modules.append(module)
         imports.append(f"import {module}")
         factories.append(f"    @MainActor public static func show_{ex.symbol}() -> some View "

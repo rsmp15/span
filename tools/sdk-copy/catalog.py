@@ -1,6 +1,7 @@
 """Read the same native text as the docs Copy button. No fixture copies in git."""
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -32,11 +33,30 @@ class Example:
     def digest(self):
         return sha256(self.code.encode()).hexdigest()
 
+    @property
+    def setup(self):
+        instructions = installations(self.sdk)[self.id]
+        if instructions["revision"] != self.revision:
+            raise ValueError(f"Installation pin does not match {self.id}")
+        return instructions
+
+    @property
+    def setup_digest(self):
+        raw = json.dumps(self.setup, ensure_ascii=False, separators=(",", ":"))
+        return sha256(raw.encode()).hexdigest()
+
     def save(self, path, prefix=""):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((prefix + self.code).encode())
         if path.read_bytes()[len(prefix.encode()):] != self.code.encode():
             raise ValueError(f"Copy text changed for {self.id}")
+
+
+@lru_cache(maxsize=3)
+def installations(sdk):
+    # Exercise the same launcher code, file names and dependencies as the docs.
+    return json.loads(subprocess.check_output(
+        ["node", str(Path(__file__).with_name("setup.mjs")), sdk], cwd=ROOT))
 
 
 def examples(sdk):
@@ -63,6 +83,8 @@ def examples(sdk):
         proof = row.get("copyValidation")
         if proof and (proof["sourceCommit"] != revision or proof["sourceSha256"] != ex.digest):
             raise ValueError(f"Stale SDK evidence for {name}/{sdk}")
+        if proof and proof.get("setupSha256") and proof["setupSha256"] != ex.setup_digest:
+            raise ValueError(f"Stale app setup for {name}/{sdk}")
         groups[revision].append(ex)
     if counts != COUNTS:
         raise ValueError(f"Unexpected catalog counts {counts}")
@@ -91,4 +113,4 @@ def materialize(root, batch):
 
 def report(batch, scope):
     for ex in batch:
-        print(f"SDK-PASS {ex.sdk} {ex.id} {ex.revision} {ex.digest} {scope}", flush=True)
+        print(f"SDK-PASS {ex.sdk} {ex.id} {ex.revision} {ex.digest} {scope} {ex.setup_digest}", flush=True)

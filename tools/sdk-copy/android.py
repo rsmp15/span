@@ -43,13 +43,23 @@ def prepare(root, groups):
         for ex, lines in materialize(checkout, batch):
             check_source(ex, lines)
             package = "dev.span.copies.case_" + ex.symbol
-            ex.save(app / f"src/main/kotlin/{ex.symbol}/Example.kt", f"package {package}\n\n")
+            directory = app / "src/main/kotlin" / ex.symbol
+            prefix = f"package {package}\n\n"
+            ex.save(directory / ex.setup["fileName"], prefix)
+            (directory / "MainActivity.kt").write_text(prefix + ex.setup["steps"][-1]["code"])
             cases.append(f'                        "{ex.id}" -> {package}.Example()')
             methods.append(f'    @Test fun test_{ex.symbol}() = show("{ex.id}")')
         kotlin = checkout / "packages/kotlin"
         # Keep the actual pinned plugin versions, repositories, BOM, activity
         # library and min/target SDKs. No catalog source enters the app.
         build = (kotlin / "catalog/build.gradle.kts").read_text()
+        for plugin in batch[0].setup["steps"][2]["code"].splitlines():
+            if plugin.strip().startswith('id(') and plugin not in (kotlin / "build.gradle.kts").read_text():
+                raise ValueError(f"Stale plugin setup for {revision}: {plugin}")
+        for config in batch[0].setup["steps"][3]["code"].splitlines():
+            if (config.strip().startswith(("implementation(", "id(", "compileSdk ="))
+                    and config.strip() not in build):
+                raise ValueError(f"Stale app setup for {revision}: {config}")
         base = (kotlin / "settings.gradle.kts").read_text().split('include(":span"')[0]
         if settings is None:
             settings = base

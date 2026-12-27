@@ -11,7 +11,7 @@ class CopyTests {
 
     private fun show(id: String) {
         compose.runOnIdle { compose.activity.selection = id }
-        val bounds = compose.onNodeWithTag(id).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val bounds = compose.onNodeWithTag("copy-root:$id").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         assertTrue("$id is empty", bounds.width > 0 && bounds.height > 0)
 
         if (id.startsWith("glass-") && id != "glass-view") {
@@ -39,6 +39,11 @@ class CopyTests {
             "number-stepper" -> {
                 compose.onNodeWithTag("step-increase").performClick()
                 compose.onNodeWithTag("advanced-feedback").assertTextEquals("Quantity: 3")
+            }
+            "flip-card" -> {
+                compose.onNodeWithTag("advanced-feedback").assertTextEquals("Front")
+                compose.onNodeWithTag("flip-card").performClick()
+                compose.onNodeWithTag("advanced-feedback").assertTextEquals("Back")
             }
             "toast" -> {
                 compose.onNodeWithText("Show toast").performClick()

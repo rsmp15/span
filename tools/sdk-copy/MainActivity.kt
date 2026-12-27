@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             Box(Modifier.safeDrawingPadding()) {
                 // No catalog Column or fixed dimensions to conceal a broken copy.
-                Box(Modifier.testTag(selection)) {
+                Box(Modifier.testTag("copy-root:$selection")) {
                     when (selection) {
 // CASES
                         "none" -> Unit
