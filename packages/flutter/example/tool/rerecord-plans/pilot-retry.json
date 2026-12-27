@@ -1,0 +1,49 @@
+{
+  "button": {
+    "before": [
+      {
+        "label": "Pressed: 0"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Scale"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Pressed: 1"
+      }
+    ],
+    "preScroll": true
+  },
+  "slider": {
+    "before": [
+      {
+        "label": "30, Volume",
+        "class": "android.widget.SeekBar"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "30, Volume",
+          "class": "android.widget.SeekBar"
+        },
+        "startFraction": 0.3,
+        "endFraction": 0.75,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "regex": "^(?:6[0-9]|7[0-9]|8[0-9]), Volume$",
+        "class": "android.widget.SeekBar"
+      }
+    ]
+  }
+}

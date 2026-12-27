@@ -1,0 +1,305 @@
+{
+  "glass-navigation-bar": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "More"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: More"
+      }
+    ]
+  },
+  "glass-search-bar": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Find photos",
+          "class": "android.widget.EditText"
+        },
+        "text": "Mountains"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Search: Mountains"
+      }
+    ]
+  },
+  "glass-segmented-control": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Saved"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Saved"
+      }
+    ]
+  },
+  "glass-sheet": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Open sheet"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Dark"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Dark"
+      }
+    ]
+  },
+  "glass-slider": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "35%, Volume"
+        },
+        "startFraction": 0.35,
+        "endFraction": 0.8,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "regex": "^Glass status: Volume (?:6[0-9]|7[0-9]|8[0-9]|9[0-9])%$"
+      }
+    ]
+  },
+  "glass-switch": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Enable glass setting"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: On"
+      }
+    ]
+  },
+  "glass-tab-bar": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Explore"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Explore"
+      }
+    ]
+  },
+  "glass-toolbar": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Like"
+        },
+        "allowNonClickable": true
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Liked"
+      }
+    ]
+  },
+  "glass-view": {
+    "before": [
+      {
+        "label": "Glass content"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Glass content"
+      }
+    ],
+    "presentationOnly": "Source Android gallery explicitly shows opaque theme fallback, not optical."
+  },
+  "motion-agent-activity": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Working",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-alert": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Dismiss alert"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Dismissed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-animated-badge": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Sync"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Synced",
+        "clickable": "false"
+      }
+    ]
+  }
+}

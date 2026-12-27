@@ -1,0 +1,302 @@
+{
+  "motion-message": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Receive message"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Message received",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-message-bubble": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Receive message"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Message received",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-message-scroller": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Receive message"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Received",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-morphing-modal": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Open Morphing modal"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Details"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Details view"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "motion-multi-select": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Kai"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Kai",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-mute-toggle": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Mute"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Muted",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-number": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Increase"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Value: 1",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-otp-input": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "class": "android.widget.EditText"
+        },
+        "text": "123456"
+      },
+      {
+        "gesture": "back"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Validate"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Success",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-parallax-carousel": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Next card"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Card 2",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-prompt-input": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Ask anything",
+          "class": "android.widget.EditText"
+        },
+        "text": "Hello Span"
+      },
+      {
+        "gesture": "back"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Send"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Sent",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-select": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Select option"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Kai"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Kai",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-slide-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "Slide to confirm"
+        },
+        "startFraction": 0.5,
+        "endFraction": 0.96,
+        "duration": 500
+      }
+    ],
+    "after": [
+      {
+        "label": "Confirmed",
+        "clickable": "false"
+      }
+    ]
+  }
+}

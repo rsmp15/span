@@ -1,0 +1,298 @@
+{
+  "motion-radio": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Kai",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Kai",
+        "clickable": "false"
+      },
+      {
+        "label": "Kai",
+        "checked": "true"
+      }
+    ]
+  },
+  "motion-switch": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Enable notifications",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Enabled",
+        "clickable": "false"
+      },
+      {
+        "label": "Enable notifications",
+        "checked": "true"
+      }
+    ]
+  },
+  "motion-range-slider": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "25%, Volume",
+          "class": "android.widget.SeekBar"
+        },
+        "startFraction": 0.25,
+        "endFraction": 0.75,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "regex": "^Value (?:6[05]|7[05]|8[05])$",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-tabs": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Kai",
+          "selected": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Kai",
+        "clickable": "false"
+      },
+      {
+        "label": "Kai",
+        "selected": "true"
+      }
+    ]
+  },
+  "motion-add-to-cart": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Add to cart"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Quantity: 1",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-bouncy-accordion": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Does it work in Flutter?"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Expanded",
+        "clickable": "false"
+      },
+      {
+        "label": "This native motion surface expands with a spring curve."
+      }
+    ]
+  },
+  "motion-notification-bell": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "New notification"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Unread 3",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-sortable-stack": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "hold-drag",
+        "target": {
+          "label": "Drag item Inspect data flow"
+        },
+        "startXFraction": 0.07,
+        "deltaYPx": 190,
+        "duration": 930,
+        "holdMs": 450
+      }
+    ],
+    "after": [
+      {
+        "label": "Reordered",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-card": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Project card"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Selected",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-swipe-deck": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "Maya, card 1 of 5"
+        },
+        "startFraction": 0.3,
+        "endFraction": 0.9,
+        "duration": 500
+      }
+    ],
+    "after": [
+      {
+        "label": "Liked Maya",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-swipeable-list": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "Inspect data flow"
+        },
+        "startFraction": 0.9,
+        "endFraction": 0.08,
+        "duration": 650
+      }
+    ],
+    "after": [
+      {
+        "label": "Delete Inspect data flow",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-like-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "128, Like"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Liked",
+        "clickable": "false"
+      }
+    ]
+  }
+}

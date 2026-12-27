@@ -1,0 +1,298 @@
+{
+  "alert": {
+    "before": [
+      {
+        "label": "Refresh"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Refresh"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Refreshed"
+      }
+    ],
+    "preScroll": true,
+    "preScrollToEnd": true
+  },
+  "autocomplete": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Search city",
+          "class": "android.widget.EditText"
+        },
+        "text": "Bos"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Boston"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Selected Boston",
+        "clickable": "false"
+      }
+    ]
+  },
+  "avatar": {
+    "before": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "presentationOnly": "Source gallery avatar samples are presentation-only, no callback."
+  },
+  "bottom-sheet": {
+    "before": [
+      {
+        "label": "Basic bottom sheet"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Basic bottom sheet"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Keep yourself safe"
+      },
+      {
+        "label": "Update Now"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "card": {
+    "before": [
+      {
+        "label": "Add to cart"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Add to cart"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Added to cart",
+        "clickable": "false"
+      }
+    ],
+    "transient": true
+  },
+  "chat-attachment": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Add attachment"
+        }
+      },
+      {
+        "gesture": "picker",
+        "filename": "Span-demo.txt"
+      }
+    ],
+    "after": [
+      {
+        "label": "1 attached",
+        "clickable": "false"
+      }
+    ]
+  },
+  "chip": {
+    "before": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "presentationOnly": "Source gallery displays fixed chip variants, no action callback."
+  },
+  "close-button": {
+    "before": [
+      {
+        "label": "Dismissible message"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Close message"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Restore message"
+      },
+      {
+        "label": "Dismissible message",
+        "absent": true
+      }
+    ]
+  },
+  "combo-box": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Enter or choose",
+          "class": "android.widget.EditText"
+        },
+        "text": "Work"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Use typed value"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Saved Work",
+        "clickable": "false"
+      }
+    ]
+  },
+  "control-field": {
+    "before": [
+      {
+        "label": "Two-factor authentication"
+      },
+      {
+        "class": "android.widget.CheckBox",
+        "checked": "true",
+        "sameBoundsAs": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.CheckBox",
+        "checked": "false",
+        "sameBoundsAs": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ]
+  },
+  "date-picker": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Date · Tue, Jan 12"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "regex": "^15(?:,|$)"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "OK"
+        }
+      }
+    ],
+    "after": [
+      {
+        "regex": "^Date .*Jan.*15",
+        "clickable": "false"
+      }
+    ]
+  },
+  "description": {
+    "before": [
+      {
+        "label": "We’ll never share your email."
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Email",
+          "class": "android.widget.EditText"
+        },
+        "text": "invalid"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "label": "Enter a valid email address."
+      }
+    ]
+  }
+}

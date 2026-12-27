@@ -1,0 +1,275 @@
+{
+  "motion-approval-card": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Approve"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Approved",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-avatar-group": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "+1 member"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Kai",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-before-after": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Reveal after"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Revealed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-bookmark-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Save"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Saved",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-bottom-sheet": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Open Bottom sheet"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Bottom sheet"
+      },
+      {
+        "label": "Close"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "motion-citations": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Sources · 3"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Expanded",
+        "clickable": "false"
+      },
+      {
+        "label": "Flutter documentation"
+      }
+    ]
+  },
+  "motion-code-block": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Copy code"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Copied",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-color-picker": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Next hue"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Hue changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-confetti": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start celebration"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Running",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-copy-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Copy"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Copied",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-donut": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Change values"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Values changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-draggable-card": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "Drag me"
+        },
+        "startFraction": 0.5,
+        "deltaXPx": 235,
+        "duration": 500
+      }
+    ],
+    "after": [
+      {
+        "label": "Right dock",
+        "clickable": "false"
+      }
+    ]
+  }
+}

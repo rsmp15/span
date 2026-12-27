@@ -1,0 +1,283 @@
+{
+  "sub-menu": {
+    "before": [
+      {
+        "label": "Selected: System"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Preferences"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Appearance"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Dark"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Dark",
+        "selected": "true"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "surface": {
+    "before": [
+      {
+        "label": "Surface Content"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Surface Content"
+      }
+    ],
+    "presentationOnly": "Source gallery nested surfaces are presentation-only."
+  },
+  "tag-group": {
+    "before": [
+      {
+        "label": "News",
+        "selected": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Travel",
+          "selected": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Travel",
+        "selected": "true"
+      }
+    ]
+  },
+  "text": {
+    "before": [
+      {
+        "label": "Typography"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Typography"
+      }
+    ],
+    "presentationOnly": "Source typography gallery has no control; actual rendered preview only."
+  },
+  "text-area": {
+    "before": [
+      {
+        "label": "Enter your message",
+        "class": "android.widget.EditText"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Enter your message",
+          "class": "android.widget.EditText"
+        },
+        "text": "Hello Span"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.EditText",
+        "text": "Hello Span"
+      }
+    ]
+  },
+  "text-field": {
+    "before": [
+      {
+        "label": "This promo code is invalid or has expired"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Enter promo code",
+          "class": "android.widget.EditText"
+        },
+        "text": "SAVE20"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "label": "Promo code accepted"
+      }
+    ],
+    "preScroll": true,
+    "preScrollToEnd": false
+  },
+  "theme-background": {
+    "before": [
+      {
+        "label": "Default theme: normal surface"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Default theme: normal surface"
+      }
+    ],
+    "presentationOnly": "Source theme background samples have no callback; actual dark/light rendered surfaces."
+  },
+  "timeline": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "In transit"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "In transit",
+        "clickable": "false"
+      }
+    ]
+  },
+  "toast": {
+    "before": [
+      {
+        "label": "Success toast"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Success toast"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Plan upgraded"
+      }
+    ],
+    "transient": true,
+    "overlayOpen": true
+  },
+  "glass-card": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Save collection"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Saved"
+      }
+    ]
+  },
+  "glass-menu": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Actions"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Rename"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Rename"
+      }
+    ]
+  },
+  "glass-morphing-controls": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Join glass controls"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Joined"
+      }
+    ]
+  }
+}

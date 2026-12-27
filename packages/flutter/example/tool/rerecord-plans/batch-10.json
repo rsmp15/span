@@ -1,0 +1,301 @@
+{
+  "motion-sparkline": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Change values"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Values changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-stack-carousel": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Next card"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Card 2",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-star-rating": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Rate next"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Rating 1",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-streaming-response": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Working",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-swipe-actions": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Show actions"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Archive"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Archived",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-text-animation": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Next text treatment"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Text treatment changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-toast": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Show toast"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Toast shown",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-todo-list": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Complete next"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Completed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-tool-approval": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Approve"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Approved",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-tool-result": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Working",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-upvote-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "412, Upvote"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Voted",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-voice-orb": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Listen"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Listening",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-wheel-picker": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "vertical-drag",
+        "target": {
+          "label": "Noor"
+        },
+        "startFraction": 0.5,
+        "deltaYPx": -100,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "regex": "^(Maya|Kai|Noor|Ravi|Lee)$",
+        "clickable": "false"
+      },
+      {
+        "label": "Ready",
+        "absent": true
+      }
+    ]
+  }
+}

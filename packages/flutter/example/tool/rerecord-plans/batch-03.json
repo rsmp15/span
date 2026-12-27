@@ -1,0 +1,288 @@
+{
+  "dialog": {
+    "before": [
+      {
+        "label": "Basic dialog"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Basic dialog"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Low Disk Space"
+      },
+      {
+        "label": "Confirm"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "field-error": {
+    "before": [
+      {
+        "label": "Username is already taken"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Toggle validation error"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Username is already taken",
+        "absent": true
+      }
+    ]
+  },
+  "flip-card": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Flip card to back"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Back",
+        "clickable": "false"
+      }
+    ]
+  },
+  "input": {
+    "before": [
+      {
+        "label": "Enter your email",
+        "class": "android.widget.EditText"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Enter your email",
+          "class": "android.widget.EditText"
+        },
+        "text": "demo@example.com"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.EditText",
+        "text": "demo@example.com"
+      }
+    ]
+  },
+  "input-group": {
+    "before": [
+      {
+        "label": "Show password"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Show password"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Hide password"
+      }
+    ]
+  },
+  "input-otp": {
+    "before": [
+      {
+        "label": "Verification code",
+        "class": "android.widget.EditText"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Verification code",
+          "class": "android.widget.EditText"
+        },
+        "text": "123456"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.EditText",
+        "text": "123456"
+      }
+    ]
+  },
+  "label": {
+    "before": [
+      {
+        "label": "Choose a username",
+        "class": "android.widget.EditText"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Choose a username",
+          "class": "android.widget.EditText"
+        },
+        "text": "span"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.EditText",
+        "text": "span"
+      }
+    ]
+  },
+  "link-button": {
+    "before": [
+      {
+        "label": "No link selected"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Terms"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Terms selected"
+      }
+    ]
+  },
+  "list-group": {
+    "before": [
+      {
+        "label": "Personal Info"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Personal Info"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Personal Info",
+        "clickable": "false"
+      }
+    ],
+    "transient": true
+  },
+  "menu": {
+    "before": [
+      {
+        "label": "Selected: None"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Actions"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "New file"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Selected: New file"
+      }
+    ]
+  },
+  "model-selector": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Balanced"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Deep"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Selected deep",
+        "clickable": "false"
+      }
+    ]
+  },
+  "morph-tabs": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Week"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Week",
+        "clickable": "false"
+      }
+    ]
+  }
+}

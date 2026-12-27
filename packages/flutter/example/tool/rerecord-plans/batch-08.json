@@ -1,0 +1,289 @@
+{
+  "motion-expandable-control": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Notifications"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Expanded",
+        "clickable": "false"
+      },
+      {
+        "label": "Expanded action control"
+      }
+    ]
+  },
+  "motion-file-diff": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Working",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-follow-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Follow"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Following",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-image-generation": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start generation"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Running",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-image-viewer": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "View image"
+        }
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "label": "Closed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-input": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Email",
+          "class": "android.widget.EditText"
+        },
+        "text": "demo@example.com"
+      },
+      {
+        "gesture": "back"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Validate"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Success",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-keypad": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "1"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Key 1",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-line-chart": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Change values"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Values changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-loader": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Next loader"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Loader changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-loading-states": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start thinking"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Running",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-lock-toggle": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Lock"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Locked",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-menu": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Actions"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Edit"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Edit",
+        "clickable": "false"
+      }
+    ]
+  }
+}

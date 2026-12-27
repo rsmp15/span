@@ -1,0 +1,3192 @@
+{
+  "button": {
+    "before": [
+      {
+        "label": "Pressed: 0"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Scale"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Pressed: 1"
+      }
+    ],
+    "preScroll": true
+  },
+  "checkbox": {
+    "before": [
+      {
+        "label": "Accept terms",
+        "checked": "false",
+        "clickable": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Accept terms",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Accept terms",
+        "checked": "true",
+        "clickable": "true"
+      }
+    ]
+  },
+  "accordion": {
+    "before": [
+      {
+        "label": "Your order ships within 2–3 business days."
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Returns"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Returns accepted within 30 days."
+      },
+      {
+        "label": "Your order ships within 2–3 business days.",
+        "absent": true
+      }
+    ]
+  },
+  "radio": {
+    "before": [
+      {
+        "label": "Secondary",
+        "checked": "false",
+        "clickable": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Secondary",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Secondary",
+        "checked": "true",
+        "clickable": "true"
+      }
+    ]
+  },
+  "radio-group": {
+    "before": [
+      {
+        "label": "Express shipping",
+        "checked": "false",
+        "clickable": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Express shipping",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Express shipping",
+        "checked": "true",
+        "clickable": "true"
+      }
+    ]
+  },
+  "switch": {
+    "before": [
+      {
+        "label": "Wi-Fi",
+        "checked": "false",
+        "clickable": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Wi-Fi",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Wi-Fi",
+        "checked": "true",
+        "clickable": "true"
+      }
+    ]
+  },
+  "slider": {
+    "before": [
+      {
+        "label": "30, Volume",
+        "class": "android.widget.SeekBar"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "30, Volume",
+          "class": "android.widget.SeekBar"
+        },
+        "startFraction": 0.3,
+        "endFraction": 0.75,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "regex": "^(?:6[0-9]|7[0-9]|8[0-9]), Volume$",
+        "class": "android.widget.SeekBar"
+      }
+    ]
+  },
+  "select": {
+    "before": [
+      {
+        "label": "Select a state"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Select a state"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "California"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "California"
+      }
+    ]
+  },
+  "tabs": {
+    "before": [
+      {
+        "label": "General",
+        "selected": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Notifications",
+          "selected": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Notifications",
+        "selected": "true"
+      },
+      {
+        "label": "Manage account activity and mentions."
+      }
+    ]
+  },
+  "motion-button": {
+    "before": [
+      {
+        "label": "Save changes"
+      },
+      {
+        "label": "Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Save changes"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Saved"
+      }
+    ]
+  },
+  "motion-checkbox": {
+    "before": [
+      {
+        "label": "Accept terms",
+        "checked": "false"
+      },
+      {
+        "label": "Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Accept terms",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Accepted"
+      },
+      {
+        "label": "Accept terms",
+        "checked": "true"
+      }
+    ]
+  },
+  "glass-button": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Continue"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Pressed"
+      }
+    ]
+  },
+  "alert": {
+    "before": [
+      {
+        "label": "Refresh"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Refresh"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Refreshed"
+      }
+    ],
+    "preScroll": true,
+    "preScrollToEnd": true
+  },
+  "avatar": {
+    "before": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "presentationOnly": "Source gallery avatar samples are presentation-only, no callback."
+  },
+  "chip": {
+    "before": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "presentationOnly": "Source gallery displays fixed chip variants, no action callback."
+  },
+  "close-button": {
+    "before": [
+      {
+        "label": "Dismissible message"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Close message"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Restore message"
+      },
+      {
+        "label": "Dismissible message",
+        "absent": true
+      }
+    ]
+  },
+  "link-button": {
+    "before": [
+      {
+        "label": "No link selected"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Terms"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Terms selected"
+      }
+    ]
+  },
+  "pressable-feedback": {
+    "before": [
+      {
+        "label": "Pressed: 0"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "scale"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Pressed: 1"
+      }
+    ]
+  },
+  "tag-group": {
+    "before": [
+      {
+        "label": "News",
+        "selected": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Travel",
+          "selected": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Travel",
+        "selected": "true"
+      }
+    ]
+  },
+  "text": {
+    "before": [
+      {
+        "label": "Typography"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Typography"
+      }
+    ],
+    "presentationOnly": "Source typography gallery has no control; actual rendered preview only."
+  },
+  "description": {
+    "before": [
+      {
+        "label": "We’ll never share your email."
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Email",
+          "class": "android.widget.EditText"
+        },
+        "text": "invalid"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "label": "Enter a valid email address."
+      }
+    ]
+  },
+  "input": {
+    "before": [
+      {
+        "label": "Enter your email",
+        "class": "android.widget.EditText"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Enter your email",
+          "class": "android.widget.EditText"
+        },
+        "text": "demo@example.com"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.EditText",
+        "text": "demo@example.com"
+      }
+    ]
+  },
+  "input-group": {
+    "before": [
+      {
+        "label": "Show password"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Show password"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Hide password"
+      }
+    ]
+  },
+  "input-otp": {
+    "before": [
+      {
+        "label": "Verification code",
+        "class": "android.widget.EditText"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Verification code",
+          "class": "android.widget.EditText"
+        },
+        "text": "123456"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.EditText",
+        "text": "123456"
+      }
+    ]
+  },
+  "label": {
+    "before": [
+      {
+        "label": "Choose a username",
+        "class": "android.widget.EditText"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Choose a username",
+          "class": "android.widget.EditText"
+        },
+        "text": "span"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.EditText",
+        "text": "span"
+      }
+    ]
+  },
+  "control-field": {
+    "before": [
+      {
+        "label": "Two-factor authentication"
+      },
+      {
+        "class": "android.widget.CheckBox",
+        "checked": "true",
+        "sameBoundsAs": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.CheckBox",
+        "checked": "false",
+        "sameBoundsAs": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ]
+  },
+  "field-error": {
+    "before": [
+      {
+        "label": "Username is already taken"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Toggle validation error"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Username is already taken",
+        "absent": true
+      }
+    ]
+  },
+  "search-field": {
+    "before": [
+      {
+        "label": "Search...",
+        "class": "android.widget.EditText"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Search...",
+          "class": "android.widget.EditText"
+        },
+        "text": "mountains"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.EditText",
+        "text": "mountains"
+      }
+    ]
+  },
+  "text-area": {
+    "before": [
+      {
+        "label": "Enter your message",
+        "class": "android.widget.EditText"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Enter your message",
+          "class": "android.widget.EditText"
+        },
+        "text": "Hello Span"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.EditText",
+        "text": "Hello Span"
+      }
+    ]
+  },
+  "text-field": {
+    "before": [
+      {
+        "label": "This promo code is invalid or has expired"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Enter promo code",
+          "class": "android.widget.EditText"
+        },
+        "text": "SAVE20"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "label": "Promo code accepted"
+      }
+    ],
+    "preScroll": true,
+    "preScrollToEnd": false
+  },
+  "card": {
+    "before": [
+      {
+        "label": "Add to cart"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Add to cart"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Added to cart",
+        "clickable": "false"
+      }
+    ],
+    "transient": true
+  },
+  "list-group": {
+    "before": [
+      {
+        "label": "Personal Info"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Personal Info"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Personal Info",
+        "clickable": "false"
+      }
+    ],
+    "transient": true
+  },
+  "surface": {
+    "before": [
+      {
+        "label": "Surface Content"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Surface Content"
+      }
+    ],
+    "presentationOnly": "Source gallery nested surfaces are presentation-only."
+  },
+  "separator": {
+    "before": [
+      {
+        "label": "Thin (default)"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Thin (default)"
+      }
+    ],
+    "presentationOnly": "Source separator variants are presentation-only."
+  },
+  "glass-view": {
+    "before": [
+      {
+        "label": "Glass content"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Glass content"
+      }
+    ],
+    "presentationOnly": "Source Android gallery explicitly shows opaque theme fallback, not optical."
+  },
+  "theme-background": {
+    "before": [
+      {
+        "label": "Default theme: normal surface"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Default theme: normal surface"
+      }
+    ],
+    "presentationOnly": "Source theme background samples have no callback; actual dark/light rendered surfaces."
+  },
+  "scroll-shadow": {
+    "before": [
+      {
+        "label": "Scroll item 1"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "vertical-drag",
+        "target": {
+          "label": "Scroll item 5"
+        },
+        "startFraction": 0.5,
+        "deltaYPx": -220,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "label": "Scroll item 7"
+      },
+      {
+        "label": "Scroll item 1",
+        "absent": true
+      }
+    ]
+  },
+  "skeleton": {
+    "before": [
+      {
+        "label": "Loading",
+        "checked": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Loading",
+          "checked": "true"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Loading",
+        "checked": "false"
+      },
+      {
+        "label": "Loaded Content"
+      }
+    ]
+  },
+  "skeleton-group": {
+    "before": [
+      {
+        "label": "Loading",
+        "checked": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Loading",
+          "checked": "true"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Loading",
+        "checked": "false"
+      },
+      {
+        "label": "Loaded Content"
+      }
+    ]
+  },
+  "spinner": {
+    "before": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "presentationOnly": "Actual intrinsic animated spinners; no user action callback."
+  },
+  "bottom-sheet": {
+    "before": [
+      {
+        "label": "Basic bottom sheet"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Basic bottom sheet"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Keep yourself safe"
+      },
+      {
+        "label": "Update Now"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "dialog": {
+    "before": [
+      {
+        "label": "Basic dialog"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Basic dialog"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Low Disk Space"
+      },
+      {
+        "label": "Confirm"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "menu": {
+    "before": [
+      {
+        "label": "Selected: None"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Actions"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "New file"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Selected: New file"
+      }
+    ]
+  },
+  "sub-menu": {
+    "before": [
+      {
+        "label": "Selected: System"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Preferences"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Appearance"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Dark"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Dark",
+        "selected": "true"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "popover": {
+    "before": [
+      {
+        "label": "Did you know?"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Did you know?"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Fun Fact!"
+      },
+      {
+        "label": "Tech History"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "toast": {
+    "before": [
+      {
+        "label": "Success toast"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Success toast"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Plan upgraded"
+      }
+    ],
+    "transient": true,
+    "overlayOpen": true
+  },
+  "portal": {
+    "before": [
+      {
+        "label": "Portal closed"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Open portal"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Portal content"
+      },
+      {
+        "label": "Portal opened"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "autocomplete": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Search city",
+          "class": "android.widget.EditText"
+        },
+        "text": "Bos"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Boston"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Selected Boston",
+        "clickable": "false"
+      }
+    ]
+  },
+  "combo-box": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Enter or choose",
+          "class": "android.widget.EditText"
+        },
+        "text": "Work"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Use typed value"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Saved Work",
+        "clickable": "false"
+      }
+    ]
+  },
+  "morph-tabs": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Week"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Week",
+        "clickable": "false"
+      }
+    ]
+  },
+  "number-stepper": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Increase"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Quantity 3",
+        "clickable": "false"
+      }
+    ]
+  },
+  "progress-bar": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Advance progress"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Progress 55%",
+        "clickable": "false"
+      }
+    ]
+  },
+  "progress-circle": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Advance progress"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Progress 55%",
+        "clickable": "false"
+      }
+    ]
+  },
+  "date-picker": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Date · Tue, Jan 12"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "regex": "^15(?:,|$)"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "OK"
+        }
+      }
+    ],
+    "after": [
+      {
+        "regex": "^Date .*Jan.*15",
+        "clickable": "false"
+      }
+    ]
+  },
+  "flip-card": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Flip card to back"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Back",
+        "clickable": "false"
+      }
+    ]
+  },
+  "timeline": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "In transit"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "In transit",
+        "clickable": "false"
+      }
+    ]
+  },
+  "model-selector": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Balanced"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Deep"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Selected deep",
+        "clickable": "false"
+      }
+    ]
+  },
+  "chat-attachment": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Add attachment"
+        }
+      },
+      {
+        "gesture": "picker",
+        "filename": "Span-demo.txt"
+      }
+    ],
+    "after": [
+      {
+        "label": "1 attached",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-parallax-carousel": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Next card"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Card 2",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-stack-carousel": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Next card"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Card 2",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-swipe-actions": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Show actions"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Archive"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Archived",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-draggable-card": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "Drag me"
+        },
+        "startFraction": 0.5,
+        "deltaXPx": 235,
+        "duration": 500
+      }
+    ],
+    "after": [
+      {
+        "label": "Right dock",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-add-to-cart": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Add to cart"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Quantity: 1",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-agent-activity": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Working",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-alert": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Dismiss alert"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Dismissed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-animated-badge": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Sync"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Synced",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-approval-card": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Approve"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Approved",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-avatar-group": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "+1 member"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Kai",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-before-after": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Reveal after"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Revealed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-bookmark-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Save"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Saved",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-bottom-sheet": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Open Bottom sheet"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Bottom sheet"
+      },
+      {
+        "label": "Close"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "motion-bouncy-accordion": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Does it work in Flutter?"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Expanded",
+        "clickable": "false"
+      },
+      {
+        "label": "This native motion surface expands with a spring curve."
+      }
+    ]
+  },
+  "motion-card": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Project card"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Selected",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-citations": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Sources · 3"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Expanded",
+        "clickable": "false"
+      },
+      {
+        "label": "Flutter documentation"
+      }
+    ]
+  },
+  "motion-code-block": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Copy code"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Copied",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-color-picker": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Next hue"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Hue changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-confetti": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start celebration"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Running",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-copy-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Copy"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Copied",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-donut": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Change values"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Values changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-expandable-control": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Notifications"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Expanded",
+        "clickable": "false"
+      },
+      {
+        "label": "Expanded action control"
+      }
+    ]
+  },
+  "motion-file-diff": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Working",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-follow-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Follow"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Following",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-image-generation": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start generation"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Running",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-image-viewer": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "View image"
+        }
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "label": "Closed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-input": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Email",
+          "class": "android.widget.EditText"
+        },
+        "text": "demo@example.com"
+      },
+      {
+        "gesture": "back"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Validate"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Success",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-keypad": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "1"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Key 1",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-like-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "128, Like"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Liked",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-line-chart": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Change values"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Values changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-loader": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Next loader"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Loader changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-loading-states": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start thinking"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Running",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-lock-toggle": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Lock"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Locked",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-menu": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Actions"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Edit"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Edit",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-message": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Receive message"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Message received",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-message-bubble": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Receive message"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Message received",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-message-scroller": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Receive message"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Received",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-morphing-modal": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Open Morphing modal"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Details"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Details view"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "motion-multi-select": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Kai"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Kai",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-mute-toggle": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Mute"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Muted",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-notification-bell": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "New notification"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Unread 3",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-number": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Increase"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Value: 1",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-otp-input": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "class": "android.widget.EditText"
+        },
+        "text": "123456"
+      },
+      {
+        "gesture": "back"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Validate"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Success",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-prompt-input": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Ask anything",
+          "class": "android.widget.EditText"
+        },
+        "text": "Hello Span"
+      },
+      {
+        "gesture": "back"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Send"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Sent",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-radio": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Kai",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Kai",
+        "clickable": "false"
+      },
+      {
+        "label": "Kai",
+        "checked": "true"
+      }
+    ]
+  },
+  "motion-range-slider": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "25%, Volume",
+          "class": "android.widget.SeekBar"
+        },
+        "startFraction": 0.25,
+        "endFraction": 0.75,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "regex": "^Value (?:6[05]|7[05]|8[05])$",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-select": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Select option"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Kai"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Kai",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-slide-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "Slide to confirm"
+        },
+        "startFraction": 0.5,
+        "endFraction": 0.96,
+        "duration": 500
+      }
+    ],
+    "after": [
+      {
+        "label": "Confirmed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-sortable-stack": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "hold-drag",
+        "target": {
+          "label": "Drag item Inspect data flow"
+        },
+        "startXFraction": 0.07,
+        "deltaYPx": 190,
+        "duration": 930,
+        "holdMs": 450
+      }
+    ],
+    "after": [
+      {
+        "label": "Reordered",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-sparkline": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Change values"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Values changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-star-rating": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Rate next"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Rating 1",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-streaming-response": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Working",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-swipe-deck": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "Maya, card 1 of 5"
+        },
+        "startFraction": 0.3,
+        "endFraction": 0.9,
+        "duration": 500
+      }
+    ],
+    "after": [
+      {
+        "label": "Liked Maya",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-swipeable-list": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "Inspect data flow"
+        },
+        "startFraction": 0.9,
+        "endFraction": 0.08,
+        "duration": 650
+      }
+    ],
+    "after": [
+      {
+        "label": "Delete Inspect data flow",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-switch": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Enable notifications",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Enabled",
+        "clickable": "false"
+      },
+      {
+        "label": "Enable notifications",
+        "checked": "true"
+      }
+    ]
+  },
+  "motion-tabs": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Kai",
+          "selected": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Kai",
+        "clickable": "false"
+      },
+      {
+        "label": "Kai",
+        "selected": "true"
+      }
+    ]
+  },
+  "motion-text-animation": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Next text treatment"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Text treatment changed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-toast": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Show toast"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Toast shown",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-todo-list": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Complete next"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Completed",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-tool-approval": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Approve"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Approved",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-tool-result": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Start"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Working",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-upvote-button": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "412, Upvote"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Voted",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-voice-orb": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Listen"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Listening",
+        "clickable": "false"
+      }
+    ]
+  },
+  "motion-wheel-picker": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "vertical-drag",
+        "target": {
+          "label": "Noor"
+        },
+        "startFraction": 0.5,
+        "deltaYPx": -100,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "regex": "^(Maya|Kai|Noor|Ravi|Lee)$",
+        "clickable": "false"
+      },
+      {
+        "label": "Ready",
+        "absent": true
+      }
+    ]
+  },
+  "glass-toolbar": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Like"
+        },
+        "allowNonClickable": true
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Liked"
+      }
+    ]
+  },
+  "glass-tab-bar": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Explore"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Explore"
+      }
+    ]
+  },
+  "glass-navigation-bar": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "More"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: More"
+      }
+    ]
+  },
+  "glass-morphing-controls": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Join glass controls"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Joined"
+      }
+    ]
+  },
+  "glass-sheet": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Open sheet"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Dark"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Dark"
+      }
+    ]
+  },
+  "glass-search-bar": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Find photos",
+          "class": "android.widget.EditText"
+        },
+        "text": "Mountains"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Search: Mountains"
+      }
+    ]
+  },
+  "glass-segmented-control": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Saved"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Saved"
+      }
+    ]
+  },
+  "glass-slider": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "label": "35%, Volume"
+        },
+        "startFraction": 0.35,
+        "endFraction": 0.8,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "regex": "^Glass status: Volume (?:6[0-9]|7[0-9]|8[0-9]|9[0-9])%$"
+      }
+    ]
+  },
+  "glass-switch": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Enable glass setting"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: On"
+      }
+    ]
+  },
+  "glass-menu": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Actions"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Rename"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Rename"
+      }
+    ]
+  },
+  "glass-card": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Save collection"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Saved"
+      }
+    ]
+  }
+}

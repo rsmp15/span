@@ -1,0 +1,270 @@
+{
+  "number-stepper": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Increase"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Quantity 3",
+        "clickable": "false"
+      }
+    ]
+  },
+  "popover": {
+    "before": [
+      {
+        "label": "Did you know?"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Did you know?"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Fun Fact!"
+      },
+      {
+        "label": "Tech History"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "portal": {
+    "before": [
+      {
+        "label": "Portal closed"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Open portal"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Portal content"
+      },
+      {
+        "label": "Portal opened"
+      }
+    ],
+    "overlayOpen": true
+  },
+  "pressable-feedback": {
+    "before": [
+      {
+        "label": "Pressed: 0"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "scale"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Pressed: 1"
+      }
+    ]
+  },
+  "progress-bar": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Advance progress"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Progress 55%",
+        "clickable": "false"
+      }
+    ]
+  },
+  "progress-circle": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Advance progress"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Progress 55%",
+        "clickable": "false"
+      }
+    ]
+  },
+  "scroll-shadow": {
+    "before": [
+      {
+        "label": "Scroll item 1"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "vertical-drag",
+        "target": {
+          "label": "Scroll item 5"
+        },
+        "startFraction": 0.5,
+        "deltaYPx": -220,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "label": "Scroll item 7"
+      },
+      {
+        "label": "Scroll item 1",
+        "absent": true
+      }
+    ]
+  },
+  "search-field": {
+    "before": [
+      {
+        "label": "Search...",
+        "class": "android.widget.EditText"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Search...",
+          "class": "android.widget.EditText"
+        },
+        "text": "mountains"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.EditText",
+        "text": "mountains"
+      }
+    ]
+  },
+  "separator": {
+    "before": [
+      {
+        "label": "Thin (default)"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Thin (default)"
+      }
+    ],
+    "presentationOnly": "Source separator variants are presentation-only."
+  },
+  "skeleton": {
+    "before": [
+      {
+        "label": "Loading",
+        "checked": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Loading",
+          "checked": "true"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Loading",
+        "checked": "false"
+      },
+      {
+        "label": "Loaded Content"
+      }
+    ]
+  },
+  "skeleton-group": {
+    "before": [
+      {
+        "label": "Loading",
+        "checked": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Loading",
+          "checked": "true"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Loading",
+        "checked": "false"
+      },
+      {
+        "label": "Loaded Content"
+      }
+    ]
+  },
+  "spinner": {
+    "before": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "presentationOnly": "Actual intrinsic animated spinners; no user action callback."
+  }
+}
