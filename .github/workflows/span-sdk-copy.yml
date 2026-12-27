@@ -124,6 +124,9 @@ jobs:
         if: matrix.device == 'Android'
         with:
           avd-name: flutter-extended
+          # The API 36 host emulator exited twice while drawing LiquidToggle
+          # with SwiftShader Vulkan. Keep the device/API and use its GLES path.
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -feature -Vulkan
           api-level: 36
           target: google_apis
           arch: x86_64

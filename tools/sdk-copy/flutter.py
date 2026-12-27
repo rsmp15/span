@@ -13,19 +13,31 @@ def check_source(ex, lines):
     source = "\n".join(lines)
     if "import 'package:span/span.dart';" not in ex.code:
         raise ValueError(f"Missing public Span import in {ex.id}")
-    if ex.family == "core":
-        expression = lines[0].split("=> ", 1)[1].rstrip(",")
-        if f"'{ex.id}':" not in lines[0] or f"Widget example(BuildContext context) => {expression}" not in ex.code:
-            raise ValueError(f"Missing gallery expression in {ex.id}")
-    elif ex.family == "motion":
+    if ex.family == "motion":
         widget = re.search(r"class (SpanMotion\w+) extends", source)
         if not widget or widget.group(1) + "(" not in ex.code:
             raise ValueError(f"Missing motion class in {ex.id}")
+        if ex.id not in ("motion-before-after", "motion-number") and "onChanged: onChanged" not in ex.code:
+            raise ValueError(f"Missing motion callback in {ex.id}")
     else:
-        api = re.compile(r"\bSpan[A-Z]\w+")
         name = ex.id.removeprefix("glass-") if ex.family == "glass" else ex.id
-        if f"'{name}'" not in source or not set(api.findall(source)) & set(api.findall(ex.code)):
-            raise ValueError(f"Wrong native source for {ex.id}")
+        label, arrow, expression = source.partition("=>")
+        if not arrow or f"'{name}'" not in label:
+            raise ValueError(f"Wrong Flutter source for {ex.id}")
+        expression = expression.strip().removesuffix(",")
+        if ex.id == "separator":
+            expression = expression.replace("A modern React Native component library.",
+                                            "A native Flutter component library.")
+        if ex.id in ("progress-bar", "progress-circle"):
+            # The two copies select one arm of the catalog's conditional.
+            bar, circle = expression.splitlines()[1:3]
+            selected = bar.split(") ", 1)[1] + "," if ex.id == "progress-bar" else circle.split("else ")[1]
+            expression = expression.replace(bar + "\n" + circle, "      " + selected)
+        entry = {"core": "Widget example(BuildContext context)",
+                 "glass": "Widget _control(Backdrop backdrop)",
+                 "advanced": "Widget _content()"}[ex.family]
+        if f"{entry} => {expression};" not in ex.code:
+            raise ValueError(f"Missing cited Flutter expression for {ex.id}")
     if ex.family != "core" and "class Example extends " not in ex.code:
         raise ValueError(f"Missing Flutter entry in {ex.id}")
 
@@ -89,7 +101,7 @@ flutter:
     template = template.replace("// CHECK INTERACTION", interaction)
     if family == "glass":
         template = template.replace("// INITIALIZE", "setUpAll(initializeSpanGlass);")
-    if family not in ("glass", "motion"):
+    if family == "core":
         template = template.replace("import 'package:span/span.dart';", "")
     if family == "motion":
         template = template.replace("// CALLBACK", "String? received;").replace("// RESET", "received = null;")
