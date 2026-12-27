@@ -60,6 +60,17 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
  if(geom.dim[0]>0&&geom.dim[1]>0)assert.ok(Math.abs(geom.content.w/geom.content.h-geom.dim[0]/geom.dim[1])<.015,label+" native source aspect unchanged");
  if(visual&&!process.env.SPAN_SKIP_THUMBNAILS){
   await mkdir("test-output",{recursive:true});
+  // Natural page layout was checked above against the actual containing stage.
+  // A long docs page may open before the complete rest device is in view;
+  // emulate an ordinary scroll into the stage, then compare one exact viewport.
+  // A user-selected focus is never repaired by this screenshot helper.
+  const natural=await frame.evaluate(el=>{const r=el.getBoundingClientRect(),stage=el.closest(".native-landscape-stage,.native-thumbnail-stage"),v=window.visualViewport,h=document.querySelector("#nd-subnav")?.getBoundingClientRect(),top=Math.max(v?.offsetTop??0,h?.bottom??0),bottom=(v?.offsetTop??0)+(v?.height??innerHeight);return {focus:stage.dataset.focus==="true",top:r.top,bottom:r.bottom,viewportTop:top,viewportBottom:bottom,fullyVisible:r.top>=top+4&&r.bottom<=bottom-4};});
+  if(!natural.fullyVisible&&!natural.focus){
+   console.log("Natural rest frame stage-contained; ordinary scroll for complete actual pixel viewport",label,JSON.stringify(natural));
+   await page.screenshot({path:"test-output/bezel-"+label+"-natural-scroll-position.png"});
+   await frame.evaluate(el=>el.closest(".native-landscape-stage,.native-thumbnail-stage").scrollIntoView({block:"center",behavior:"instant"}));
+  }
+  await verifyFocusedViewport(page,frame,label+" actual complete raster viewport");
   const bytes=await frame.screenshot({path:"test-output/bezel-"+label+".png"});
   // Browser-rasterize the exact independent source at the same fractional CSS geometry.
   // Two contrasting backgrounds reveal genuinely opaque source pixels independently of native content.
