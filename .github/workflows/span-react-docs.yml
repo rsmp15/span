@@ -32,7 +32,9 @@ jobs:
         working-directory: packages/docs-web
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/import-native-captures.py
+        run: |
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          python3 scripts/import-native-captures.py
       - name: Validate received real native recording manifest and MP4s
         working-directory: packages/docs-web
         run: |
