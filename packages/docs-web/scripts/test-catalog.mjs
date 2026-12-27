@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const data=JSON.parse(await readFile(new URL('../src/snippets.json',import.meta.url),'utf8'));
 const nativeManifest=JSON.parse(await readFile(new URL('../public/native-videos/manifest.json',import.meta.url),'utf8'));
+const freshVideos=nativeManifest.themeVideos??[],allMoving=[...nativeManifest.videos,...freshVideos];
+const chosen=(framework,id)=>freshVideos.find(v=>v.framework===framework&&v.componentId===id&&v.theme==='light')??freshVideos.find(v=>v.framework===framework&&v.componentId===id&&v.theme==='dark')??nativeManifest.videos.find(v=>v.framework===framework&&v.componentId===id);
 const stillManifest=JSON.parse(await readFile(new URL('../src/native-stills.json',import.meta.url),'utf8'));
 const currentBenchmarkRaw=await readFile(new URL("../public/native-videos/format-benchmark-current.json",import.meta.url)),currentBenchmarkMeta=JSON.parse(await readFile(new URL("../public/native-videos/format-benchmark-current-meta.json",import.meta.url),"utf8"));
 assert.equal(createHash("sha256").update(currentBenchmarkRaw).digest("hex"),currentBenchmarkMeta.evidenceSha256);
@@ -23,10 +25,10 @@ for(const c of catalogMetadata){const examples=data[c.id];assert.ok(examples,c.i
 for(const [id,examples] of Object.entries(data))for(const [lang,entry] of Object.entries(examples))if(entry.copyValidation){assert.equal(createHash("sha256").update(entry.code).digest("hex"),entry.copyValidation.sourceSha256,id+" "+lang+" copy proof digest");assert.ok(entry.source.includes("/blob/"+entry.copyValidation.sourceCommit+"/"));}
 const nativeCoverage=JSON.parse(await readFile(new URL("../public/native-coverage.json",import.meta.url),"utf8"));
 for(const [key,path] of [["catalogSha256","../../../catalog/components.json"],["snippetsSha256","../src/snippets.json"],["nativeVideoManifestSha256","../public/native-videos/manifest.json"],["nativeStillManifestSha256","../public/native-stills/manifest.json"]])assert.equal(nativeCoverage.provenance[key],createHash("sha256").update(await readFile(new URL(path,import.meta.url))).digest("hex"));
-for(const row of nativeCoverage.frameworks){const key=row.framework==="swiftui"?"swift":row.framework,available=Object.entries(data).filter(([,r])=>r[key]).map(([id])=>id),v=nativeManifest.videos.filter(x=>x.framework===row.framework).map(x=>x.componentId),s=stillManifest.stills.filter(x=>x.framework===row.framework).map(x=>x.componentId);assert.equal(row.sourceBacked,available.length);assert.equal(row.recordingPairs,v.length);assert.equal(row.stillOnlyPairs,s.filter(id=>!v.includes(id)).length);assert.equal(row.stillRecordingOverlaps,s.filter(id=>v.includes(id)).length);assert.equal(row.noMediaPairs,available.filter(id=>!v.includes(id)&&!s.includes(id)).length);assert.equal(row.copySdkValidatedPairs,available.filter(id=>data[id][key].copyValidation).length);}
+for(const row of nativeCoverage.frameworks){const key=row.framework==="swiftui"?"swift":row.framework,available=Object.entries(data).filter(([,r])=>r[key]).map(([id])=>id),v=[...new Set(allMoving.filter(x=>x.framework===row.framework).map(x=>x.componentId))],s=stillManifest.stills.filter(x=>x.framework===row.framework).map(x=>x.componentId);assert.equal(row.sourceBacked,available.length);assert.equal(row.recordingPairs,nativeManifest.videos.filter(x=>x.framework===row.framework).length);assert.equal(row.anyMovingPairs,v.length);assert.equal(row.stillOnlyPairs,s.filter(id=>!v.includes(id)).length);assert.equal(row.stillRecordingOverlaps,s.filter(id=>v.includes(id)).length);assert.equal(row.noMediaPairs,available.filter(id=>!v.includes(id)&&!s.includes(id)).length);assert.equal(row.copySdkValidatedPairs,available.filter(id=>data[id][key].copyValidation).length);const f=freshVideos.filter(x=>x.framework===row.framework),pairIds=[...new Set(f.map(x=>x.componentId))],both=pairIds.filter(id=>f.some(x=>x.componentId===id&&x.theme==="light")&&f.some(x=>x.componentId===id&&x.theme==="dark"));assert.equal(row.freshThemeRecordings,f.length);assert.equal(row.freshBothThemePairs,both.length);}
 const componentPins=JSON.parse(await readFile(new URL('../src/native-video-component-pins.json',import.meta.url),'utf8'));
 const finalPins={"kotlin":"e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc","flutter":"2d5d427a7bc587415ce110f95c92d09b62fc4003","swift":"a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da"};
-for(const [id,examples] of Object.entries(data)) for(const [lang,pin] of Object.entries(finalPins)){const override=componentPins[id]?.[lang==='swift'?'swiftui':lang];if(override||motionIds.includes(id)){assert.ok(examples[lang]?.source.includes('/blob/'+(override??pin)+'/'),id+' '+lang+' source must use exact verified implementation pin');if(override)assert.ok(examples[lang].verification?.run&&examples[lang].verification?.packageSource,id+' '+lang+' override requires exact native verification');}}
+for(const [id,examples] of Object.entries(data)) for(const [lang,pin] of Object.entries(finalPins)){const override=componentPins[id]?.[lang==='swift'?'swiftui':lang];if(override||motionIds.includes(id)){const example=examples[lang],exactPin=override??pin;assert.ok(example?.source.includes('/blob/'+exactPin+'/')||(example?.implementation?.includes('/blob/'+exactPin+'/')&&example?.verification?.packageSource.includes('/tree/'+exactPin+'/')&&example?.copyValidation?.sourceCommit&&example.source.includes('/blob/'+example.copyValidation.sourceCommit+'/')),id+' '+lang+' exact native implementation pin and separate copied-source proof when applicable');if(override)assert.ok(examples[lang].verification?.run&&examples[lang].verification?.packageSource,id+' '+lang+' override requires exact native verification');}}
 const bezelSha="58e2ab0318adbf6dc5bed2e234383ed2bb2fa257ce0c93cea20a86c595fb5f16";
 assert.equal(createHash("sha256").update(await readFile(new URL("../public/frames/user-iphone-bezel.png",import.meta.url))).digest("hex"),bezelSha,"Exact owner-supplied PNG must remain byte-identical");
 async function verifyProvidedBezel(page,frame,label,visual=false){
@@ -157,7 +159,7 @@ try{
  await expect(page.locator("#native-thumbnail-framework")).toHaveValue("flutter");
  const exactFrameResponse=await page.request.get("http://127.0.0.1:8766/frames/user-iphone-bezel.png");assert.equal(exactFrameResponse.status(),200);assert.equal(createHash("sha256").update(await exactFrameResponse.body()).digest("hex"),bezelSha);
  for(const [framework,runtime] of [["flutter","android"],["kotlin","android"],["swiftui","ios"]]){
-   const expected=nativeManifest.videos.find(v=>v.framework===framework&&v.componentId==="button");
+   const expected=chosen(framework,"button");
    if(!expected?.thumbnail)continue;
    if(framework!=="flutter")await page.locator("#native-thumbnail-framework").selectOption(framework);
    const card=page.locator('#nd-page a[href^="?component=button"]').first();await card.scrollIntoViewIfNeeded();
@@ -167,7 +169,7 @@ try{
    if(framework==="flutter"){await page.locator("#native-thumbnail-frame").selectOption("unframed");await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-presentation-frame","unframed");await expect(card.locator("[data-owner-supplied-bezel]")).toHaveCount(0);await page.locator("#native-thumbnail-frame").selectOption("provided");await expect(card.locator("[data-owner-supplied-bezel]")).toBeVisible();}
  }
  await page.locator("#native-thumbnail-framework").selectOption("flutter");await page.mouse.move(0,0);
- const availableThumb=nativeManifest.videos.find(v=>v.thumbnail?.animation);
+ const availableThumb=allMoving.find(v=>v.thumbnail?.animation&&chosen(v.framework,v.componentId)?.sha256===v.sha256);
  if(availableThumb){
    await page.locator('#native-thumbnail-framework').selectOption(availableThumb.framework);
    await page.locator('input[aria-label="Search components"]').fill(availableThumb.componentId.replaceAll('-',' '));
@@ -205,7 +207,7 @@ try{
  for(const [framework,key] of [['flutter','flutter'],['swiftui','swift'],['kotlin','kotlin']]){
    await page.getByRole('tab',{name:frameworkLabels[framework],exact:true}).click();
    await expect(page.locator('#native-usage-panel pre')).toHaveText(data.button[key].code);
-   const clip=nativeManifest.videos.find(item=>item.componentId==='button'&&item.framework===framework);
+   const clip=chosen(framework,'button');
    if(clip){
      const video=page.locator('#native-preview-panel video');
      await expect(video).toBeVisible();
@@ -502,7 +504,7 @@ try{
        await expect(page.getByRole('link',{name:'Verification run ↗',exact:true})).toHaveAttribute('href',snippet.verification.run);
        const md=await page.request.get('http://127.0.0.1:8766/docs/'+framework+'/'+c.id+'.md');
        assert.equal(md.status(),200);assert.match(await md.text(),/Verification scope/);
-       const still=stillManifest.stills.find(s=>s.componentId===c.id&&s.framework===framework),video=nativeManifest.videos.find(s=>s.componentId===c.id&&s.framework===framework);
+       const still=stillManifest.stills.find(s=>s.componentId===c.id&&s.framework===framework),video=chosen(framework,c.id);
        if(still&&!video){
         await expect(page.getByRole('tab',{name:'Native preview',exact:true})).toBeVisible();
         const img=page.locator('[data-native-still] [data-native-still-image]');
@@ -523,12 +525,31 @@ try{
 
  assert.deepEqual(failures,[], "One or more demo interactions failed");
  console.log('PASS: real pointer/keyboard interaction and observable state across button, controls, overlays, action menus, links, and input examples.');
+ // Fresh source theme records never reuse legacy bytes, and only actual requested theme plays.
+ if(freshVideos.length){
+   const first=freshVideos.find(v=>v.theme==="light"&&freshVideos.some(x=>x.framework===v.framework&&x.componentId===v.componentId&&x.theme==="dark"))??freshVideos[0];
+   await page.goto('http://127.0.0.1:8766/?component='+first.componentId+'&framework='+first.framework+'&theme=dark',{waitUntil:'domcontentloaded'});
+   const themeTabs=page.getByRole("tablist",{name:"Recorded environment"});
+   for(const theme of ["light","dark"]){
+     const actual=freshVideos.find(x=>x.componentId===first.componentId&&x.framework===first.framework&&x.theme===theme);
+     if(!actual)continue;
+     await themeTabs.getByRole("tab",{name:theme==="light"?"Light":"Dark",exact:true}).click();
+     const player=page.locator('#native-preview-panel video');await player.scrollIntoViewIfNeeded();
+     await expect(player).toHaveAttribute("src","./native-videos/"+(actual.webm.purpose==="smaller"||!await player.evaluate(v=>Boolean(v.canPlayType('video/mp4; codecs="avc1.42E01E"')))?actual.webm.file:actual.file));
+     await expect(page.locator("[data-recorded-theme-status]")).toContainText((theme==="light"?"Light":"Dark")+" — fresh recording");
+     assert.equal(await page.locator("html").getAttribute("data-theme"),"dark","Recorded environment is independent from website theme");
+     assert.equal(new URL(page.url()).searchParams.get("recordingTheme"),theme);
+   }
+   const missing=Object.keys(data).flatMap(id=>["flutter","kotlin","swiftui"].map(framework=>({id,framework}))).find(x=>!freshVideos.some(v=>v.componentId===x.id&&v.framework===x.framework&&v.theme==="dark")&&!nativeManifest.videos.some(v=>v.componentId===x.id&&v.framework===x.framework&&v.theme==="dark"));
+   if(missing){await page.goto('http://127.0.0.1:8766/?component='+missing.id+'&framework='+missing.framework+'&recordingTheme=dark',{waitUntil:'domcontentloaded'});await expect(page.locator('[data-native-theme-unavailable]')).toBeVisible();await expect(page.locator('#native-preview-panel video')).toHaveCount(0);}
+   await page.goto('http://127.0.0.1:8766/?components=1',{waitUntil:'domcontentloaded'});
+ }
  // Validate actual available recordings only; no synthetic video is ever added for this test.
  // Reduced-motion must not autoplay/loop; explicit play must still be possible on real supported media.
  const mediaContext=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});
  const mediaPage=await mediaContext.newPage();
- for(const clip of nativeManifest.videos){
-   await mediaPage.goto('http://127.0.0.1:8766/?component='+clip.componentId,{waitUntil:'domcontentloaded'});
+ for(const clip of allMoving){
+   await mediaPage.goto('http://127.0.0.1:8766/?component='+clip.componentId+'&recordingTheme='+(clip.themeRecapture?clip.theme:'legacy'),{waitUntil:'domcontentloaded'});
    await mediaPage.getByRole('tablist',{name:'Framework',exact:true}).getByRole('tab',{name:frameworkLabels[clip.framework],exact:true}).click();
    const player=mediaPage.locator('#native-preview-panel video');
    await expect(player).toBeVisible();
@@ -544,8 +565,9 @@ try{
    const dimensions=await player.evaluate(video=>[video.videoWidth,video.videoHeight]);
    assert.deepEqual(dimensions,[clip.width,clip.height]);
    await expect(phone).toHaveAttribute("data-source-platform",clip.device.platform);
-   await verifyProvidedBezel(mediaPage,phone,"desktop-detail-"+clip.framework+"-"+clip.componentId,["button","checkbox"].includes(clip.componentId));
+   await verifyProvidedBezel(mediaPage,phone,"desktop-detail-"+clip.framework+"-"+clip.componentId+(clip.themeRecapture?"-"+clip.theme:""),["button","checkbox"].includes(clip.componentId));
    if(clip.captureDetails?.nativeRawCompatibility){await expect(mediaPage.getByRole("link",{name:"Compatibility MP4 ↓",exact:true})).toHaveAttribute("href","./native-videos/"+clip.file);const raw=clip.captureDetails.nativeRawCompatibility;await expect(mediaPage.getByRole("link",{name:"Original native MOV ↓",exact:true})).toHaveAttribute("href","./native-videos/"+raw.sourceFile);const reply=await mediaPage.request.get("http://127.0.0.1:8766/native-videos/"+raw.sourceFile);assert.equal(reply.status(),200);assert.equal(createHash("sha256").update(await reply.body()).digest("hex"),raw.rawSha256);}
+   if(clip.captureDetails?.supplementalStateStill){const still=clip.captureDetails.supplementalStateStill;const evidence=mediaPage.locator("details").filter({has:mediaPage.getByText("Captured state and evidence",{exact:true})});await evidence.locator("summary").click();await expect(evidence).toContainText("Not recorded in the moving preview");const link=evidence.getByRole("link",{name:"Original cleared-state screenshot ↓",exact:true});await expect(link).toHaveAttribute("href","./native-videos/"+still.file);const response=await mediaPage.request.get("http://127.0.0.1:8766/native-videos/"+still.file);assert.equal(response.status(),200);assert.equal(createHash("sha256").update(await response.body()).digest("hex"),still.sha256);await evidence.locator("summary").click();}
    if(!process.env.SPAN_SKIP_THUMBNAILS&&["button","checkbox","motion-add-to-cart"].includes(clip.componentId))await stage.screenshot({path:"test-output/native-"+clip.framework+"-"+clip.componentId+".png"});
    if(clip.componentId==="checkbox"){
      const opts=mediaPage.getByRole("button",{name:"Show browser controls",exact:true});
@@ -590,7 +612,7 @@ try{
   const clip=nativeManifest.videos.find(v=>v.componentId===event.componentId&&v.framework===event.framework);
   assert.equal(clip?.sha256,event.sourceSha256,event.componentId);
   assert.ok(event.x>0&&event.x<1&&event.y>0&&event.y<1&&event.responseMs<clip.durationMs);
-  await gp.goto('http://127.0.0.1:8766/?component='+event.componentId+'&framework='+event.framework,{waitUntil:'networkidle'});
+  await gp.goto('http://127.0.0.1:8766/?component='+event.componentId+'&framework='+event.framework+'&recordingTheme=legacy',{waitUntil:'networkidle'});
   const stage=gp.locator('.native-landscape-stage'),video=gp.locator('#native-preview-panel video');
   await video.scrollIntoViewIfNeeded();await expect(stage).toHaveAttribute('data-native-presentation','true');
   await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(1);
@@ -633,6 +655,21 @@ try{
   await expect(gp.locator('.native-presentation-pointer')).toBeHidden();
   await gp.emulateMedia({reducedMotion:'no-preference'});
   console.log('PASS illustrative guided motion from verified native response:',event.framework,event.componentId);
+ }
+ for(const clip of freshVideos.filter(v=>v.themeRecapture?.actualInputAnchors?.length)){
+  await gp.goto('http://127.0.0.1:8766/?component='+clip.componentId+'&framework='+clip.framework+'&recordingTheme='+clip.theme,{waitUntil:'networkidle'});
+  const stage=gp.locator('.native-landscape-stage'),video=gp.locator('#native-preview-panel video');await video.scrollIntoViewIfNeeded();
+  await expect(stage).toHaveAttribute('data-native-presentation','true');
+  await expect(gp.getByRole("button",{name:"Pause recording",exact:true})).toBeVisible();
+  for(const anchor of clip.themeRecapture.actualInputAnchors){
+   const observed=await stage.evaluate((el,a)=>new Promise((resolve,reject)=>{
+    const media=el.querySelector("video"),pointer=el.querySelector(".native-presentation-pointer"),started=performance.now();
+    const sample=()=>{const time=media.currentTime,style=getComputedStyle(el),opacity=Number(getComputedStyle(pointer).opacity),x=parseFloat(style.getPropertyValue("--native-presentation-x"))/100,y=parseFloat(style.getPropertyValue("--native-presentation-y"))/100;
+     if(time>=a.atSeconds-.1&&time<=a.atSeconds+.22&&opacity>.1&&Math.abs(x-a.devicePointPx[0]/a.deviceSizePx[0])<.11&&Math.abs(y-a.devicePointPx[1]/a.deviceSizePx[1])<.11&&!media.paused){resolve({time,opacity,x,y});return;}
+     if(performance.now()-started>15000){reject(Error("Native clock anchor missing "+JSON.stringify({time,x,y,opacity,a})));return;}requestAnimationFrame(sample);};sample();}),anchor);
+   assert.ok(Math.abs(observed.time-anchor.atSeconds)<=.22);
+   const style=await stage.locator(".native-presentation-pointer").evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopWidth,s.boxShadow,el.childElementCount]});assert.deepEqual(style,["rgba(128, 128, 128, 0.42)","0px","none",0]);
+  }
  }
  await guided.close();
  console.log('PASS: '+nativeManifest.videos.length+' real recording playback tests; unavailable framework footage falls back honestly; native/video and source tabs stay in sync.');

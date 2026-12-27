@@ -1,0 +1,874 @@
+{
+  "flutter/checkbox/light": {
+    "key": "flutter/checkbox/light",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "778d1d1ab43482e6ce07679992df4d2f95a54a98c3ad3183af830b09554b5beb",
+    "webmSha256": "8e550a2ada180d27fd8f7477876859e14f8e1a520b4d4d822a46fab63741a299",
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "beforeSha256": "005c20bdcf042a41636638e4ae3a89d0e6c7adc834b463408f1df6e2ab9c3d13",
+    "afterSha256": "2757202fa6c1efa95b43756f5ea30934139baccab693cf053ad29b5819ec37cb",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "light",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 25 decoded video frames verified light; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "005c20bdcf042a41636638e4ae3a89d0e6c7adc834b463408f1df6e2ab9c3d13",
+      "afterSha256": "2757202fa6c1efa95b43756f5ea30934139baccab693cf053ad29b5819ec37cb",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.312428154,
+          "devicePointPx": [
+            498,
+            404
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "121654377971",
+          "nativeDownDeliveryEndElapsedNs": "121851059068",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/checkbox-light-before.png",
+    "afterEvidenceFile": "diagnostics/checkbox-light-after.png"
+  },
+  "flutter/accordion/light": {
+    "key": "flutter/accordion/light",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "9b463158fa1b7ca0916b41080f1aab319619801fffcd81055e8cb92f0947caeb",
+    "webmSha256": "4c7de45a0e9a91cc7bf7d089c9c2874d087cf7e30b54b881b2e500320f6894c6",
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "beforeSha256": "fba020330295908aac24b36eab99b1825dbf5abc0db08f3873eec2c8aa53b6c3",
+    "afterSha256": "b451952c6f1304317ff6023aac3a2e8fafd4a9c2b239d100061f740ab26a61db",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "light",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 33 decoded video frames verified light; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "fba020330295908aac24b36eab99b1825dbf5abc0db08f3873eec2c8aa53b6c3",
+      "afterSha256": "b451952c6f1304317ff6023aac3a2e8fafd4a9c2b239d100061f740ab26a61db",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/containers.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/containers_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 3.214733094,
+          "devicePointPx": [
+            270,
+            414
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "149296576731",
+          "nativeDownDeliveryEndElapsedNs": "149356587045",
+          "clockAgreementMaxNs": 6000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/accordion-light-before.png",
+    "afterEvidenceFile": "diagnostics/accordion-light-after.png"
+  },
+  "flutter/radio/light": {
+    "key": "flutter/radio/light",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "3c0a44e45a9c1b5ce47d51a2a39d183560d5dc79e4e0350b71571345654c4694",
+    "webmSha256": "27fc1e34eed806e65d090c2968002f5cfa61b0e7df842183f0f067188e3bbafe",
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "beforeSha256": "197b6119b15da18c64ec164c27e0322e1db9630af1f0f5c85c517b64f541e22e",
+    "afterSha256": "82db8f18c23ca71c442edec43d0b5b5f9f8a0c445d57141100561b2dc4852821",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "light",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 19 decoded video frames verified light; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "197b6119b15da18c64ec164c27e0322e1db9630af1f0f5c85c517b64f541e22e",
+      "afterSha256": "82db8f18c23ca71c442edec43d0b5b5f9f8a0c445d57141100561b2dc4852821",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 1.934965953,
+          "devicePointPx": [
+            498,
+            379
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "165791546892",
+          "nativeDownDeliveryEndElapsedNs": "165914891046",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/radio-light-before.png",
+    "afterEvidenceFile": "diagnostics/radio-light-after.png"
+  },
+  "flutter/radio-group/light": {
+    "key": "flutter/radio-group/light",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "3cc47f05ec8420b7757d872660eb76b511c8b43662ed856f2fb874521f988a04",
+    "webmSha256": "77d537f8f99ee6f17779e5836b82f5027d432e43c015bff13803025f97a89d03",
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "beforeSha256": "ba30649611f5f9dba359d3664b01dab171422061c77c0cb171dcd4b19c273ce6",
+    "afterSha256": "c3f678b870f15fbfbf59810fd7604057ae3466cf0f4895da501a6c2323a4d75b",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "light",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 18 decoded video frames verified light; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "ba30649611f5f9dba359d3664b01dab171422061c77c0cb171dcd4b19c273ce6",
+      "afterSha256": "c3f678b870f15fbfbf59810fd7604057ae3466cf0f4895da501a6c2323a4d75b",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.002784374,
+          "devicePointPx": [
+            270,
+            393
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "179809399152",
+          "nativeDownDeliveryEndElapsedNs": "179868366682",
+          "clockAgreementMaxNs": 6000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/radio-group-light-before.png",
+    "afterEvidenceFile": "diagnostics/radio-group-light-after.png"
+  },
+  "flutter/switch/light": {
+    "key": "flutter/switch/light",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "e295c389fa7deee40e0933b0e8c708cb2d2f36162a57309e2dcfd68b9010ba53",
+    "webmSha256": "673152bfc7aa410cf499d5a79f79feae904bffcaafafcd6c439767f1772e0a9c",
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "beforeSha256": "8adac4c13fe484efa78eba46f59868e5ac7f6e45d8616de5294ddb7a4a896f04",
+    "afterSha256": "e1036d6cad6fd0c09bca92af7117b9104145bfcf12865fd50bcd3a175e7dcbd3",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "light",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 28 decoded video frames verified light; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "8adac4c13fe484efa78eba46f59868e5ac7f6e45d8616de5294ddb7a4a896f04",
+      "afterSha256": "e1036d6cad6fd0c09bca92af7117b9104145bfcf12865fd50bcd3a175e7dcbd3",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.063577702,
+          "devicePointPx": [
+            482,
+            404
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "194419829614",
+          "nativeDownDeliveryEndElapsedNs": "194580191312",
+          "clockAgreementMaxNs": 6000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/switch-light-before.png",
+    "afterEvidenceFile": "diagnostics/switch-light-after.png"
+  },
+  "flutter/select/light": {
+    "key": "flutter/select/light",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "291bce690a6c33c85923d52221587899c7c13b23c700636939da8fd75ba5ecb7",
+    "webmSha256": "307912eb86342ea2b9e09b835a46bedb3828d8ed859c9d1f2b659b952d0116d4",
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "beforeSha256": "c63d288a35351b878596c364b3650ad47b2450b9f5fdbac16a22b09ff14f31fb",
+    "afterSha256": "bfb31108a4164c67ef9738deab5a25e487b77996a70e81563906d21d754c65ec",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "light",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 66 decoded video frames verified light; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "c63d288a35351b878596c364b3650ad47b2450b9f5fdbac16a22b09ff14f31fb",
+      "afterSha256": "bfb31108a4164c67ef9738deab5a25e487b77996a70e81563906d21d754c65ec",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.029804631,
+          "devicePointPx": [
+            270,
+            323
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "227948316496",
+          "nativeDownDeliveryEndElapsedNs": "228075244514",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        },
+        {
+          "gesture": "tap",
+          "atSeconds": 4.16274775,
+          "devicePointPx": [
+            270,
+            453
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "230081259615",
+          "nativeDownDeliveryEndElapsedNs": "230168947572",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/select-light-before.png",
+    "afterEvidenceFile": "diagnostics/select-light-after.png"
+  },
+  "flutter/tabs/light": {
+    "key": "flutter/tabs/light",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "cde0a69e794b97c922825203e6b687a7cd47a3891b69388784d3978ce2c6a7b9",
+    "webmSha256": "0a56bb367b4141943b2f7a6a4f2212a7b23c2d2ea65b826a2a134930b1260b39",
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "beforeSha256": "992c67ee7ff8b868775c65b6121d6f5b8d154ea3067c3f35257cdc7419afdabd",
+    "afterSha256": "7c822f5be0a03197ce2ed619f3e9d2d3f3c223ae5883e6dbf29dba3b22420008",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "light",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 27 decoded video frames verified light; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "992c67ee7ff8b868775c65b6121d6f5b8d154ea3067c3f35257cdc7419afdabd",
+      "afterSha256": "7c822f5be0a03197ce2ed619f3e9d2d3f3c223ae5883e6dbf29dba3b22420008",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.081162095,
+          "devicePointPx": [
+            372,
+            320
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "245907326036",
+          "nativeDownDeliveryEndElapsedNs": "246100394516",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/tabs-light-before.png",
+    "afterEvidenceFile": "diagnostics/tabs-light-after.png"
+  },
+  "flutter/motion-button/light": {
+    "key": "flutter/motion-button/light",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "33b2591893020b92b47704a592b3f05e8dca1458017e0841728255c784f53456",
+    "webmSha256": "6cf71587aeb47220806806749cbc17e1d2e4e8cf11e24bc1eb0d51c2023fa8a6",
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "beforeSha256": "e025a431a384759ddaf2e1fd5f893f3c8735d75e1b73404a3a1664584f4f1cfb",
+    "afterSha256": "8c390936b14b6eb89c7c20e0fb9c170696811987f12d51667c9d2f3b367cf144",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "light",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 44 decoded video frames verified light; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "e025a431a384759ddaf2e1fd5f893f3c8735d75e1b73404a3a1664584f4f1cfb",
+      "afterSha256": "8c390936b14b6eb89c7c20e0fb9c170696811987f12d51667c9d2f3b367cf144",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/beui_actions.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/motion.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.030841775,
+          "devicePointPx": [
+            128,
+            247
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "260069336558",
+          "nativeDownDeliveryEndElapsedNs": "260166591480",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/motion-button-light-before.png",
+    "afterEvidenceFile": "diagnostics/motion-button-light-after.png"
+  },
+  "flutter/motion-checkbox/light": {
+    "key": "flutter/motion-checkbox/light",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "2e0b3ab7800506d32802212d633de5a63202497214c7a82b56f10ef1110bc23d",
+    "webmSha256": "324e39693377f67a7b6ac16fd0a4c914ad077432653bed41a36626ea54ffb42f",
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "beforeSha256": "ffaa7fecb3ce5142a9617d6a3e6fc77f238ae991c59f5b6f94b03de200dd0365",
+    "afterSha256": "0a4d1eeb19ac547f55621cf6841d7c18569297a9002e37d6ffe808e8009b8709",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "light",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 21 decoded video frames verified light; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "ffaa7fecb3ce5142a9617d6a3e6fc77f238ae991c59f5b6f94b03de200dd0365",
+      "afterSha256": "0a4d1eeb19ac547f55621cf6841d7c18569297a9002e37d6ffe808e8009b8709",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/beui_fidelity.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/motion.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 1.992979815,
+          "devicePointPx": [
+            104,
+            229
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "274461949731",
+          "nativeDownDeliveryEndElapsedNs": "274614069184",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/motion-checkbox-light-before.png",
+    "afterEvidenceFile": "diagnostics/motion-checkbox-light-after.png"
+  },
+  "flutter/glass-button/light": {
+    "key": "flutter/glass-button/light",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "d173486c3fc9129c7f8db90f2b87f42c7fb7e2757bc00380516a18a10aca7ef9",
+    "webmSha256": "ca1be3516561b003930b12a1210017405be7feea9e85ae5c35479ec74bda911e",
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "beforeSha256": "da248e01abd84ae9225f514875003477f9a8206a52c7ed6dda2520846f82f39e",
+    "afterSha256": "347cc9a458ea680f3c165b7aff3f9069a4a128fdb509121fe2f121d4fdd20fab",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "light",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual plain fallback",
+      "actualAppearanceVerification": "Original native before/after and all 16 decoded video frames verified light; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "da248e01abd84ae9225f514875003477f9a8206a52c7ed6dda2520846f82f39e",
+      "afterSha256": "347cc9a458ea680f3c165b7aff3f9069a4a128fdb509121fe2f121d4fdd20fab",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/glass.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/glass_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 1.946957333,
+          "devicePointPx": [
+            270,
+            436
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "290448962273",
+          "nativeDownDeliveryEndElapsedNs": "290619296382",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/glass-button-light-before.png",
+    "afterEvidenceFile": "diagnostics/glass-button-light-after.png"
+  },
+  "flutter/checkbox/dark": {
+    "key": "flutter/checkbox/dark",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "3bd717ed3d90fd53c3bf798f7fd0737afb7c513c1ce3b821129548eecf0d4cb1",
+    "webmSha256": "9175e9299d922d13e6be6182e7d7fef6f191955bf1e2ee3ad3a0fb7bd752d8f8",
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "beforeSha256": "7ca445f7d75f7ffa6e5f999fe20b50eb632c27f16f696d80cfd9451a48f88126",
+    "afterSha256": "bab70905ffee199ca86422efc6872acaf6969ee7de69063d64822c36ce0739c2",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "dark",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 34 decoded video frames verified dark; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "7ca445f7d75f7ffa6e5f999fe20b50eb632c27f16f696d80cfd9451a48f88126",
+      "afterSha256": "bab70905ffee199ca86422efc6872acaf6969ee7de69063d64822c36ce0739c2",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 3.071046589,
+          "devicePointPx": [
+            498,
+            404
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "133115425401",
+          "nativeDownDeliveryEndElapsedNs": "133277924038",
+          "clockAgreementMaxNs": 6000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/checkbox-dark-before.png",
+    "afterEvidenceFile": "diagnostics/checkbox-dark-after.png"
+  },
+  "flutter/accordion/dark": {
+    "key": "flutter/accordion/dark",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "6e0812086fe41c80f0bbe05d52b6b4402b43e858c5b5514c66895c5da69b9546",
+    "webmSha256": "c089a2eceeef7012f9fdecffef74b474e1bbed416259af8d4ec3412f6a348cb0",
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "beforeSha256": "62e570d980c61ff01c6a87af4bd7db41d534281eb07b96b461417e78667a1c6b",
+    "afterSha256": "06ec847be335ca6d50c5f1b0fda09353f6d777c6879337c713adf63e0e6c490d",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "dark",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 29 decoded video frames verified dark; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "62e570d980c61ff01c6a87af4bd7db41d534281eb07b96b461417e78667a1c6b",
+      "afterSha256": "06ec847be335ca6d50c5f1b0fda09353f6d777c6879337c713adf63e0e6c490d",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/containers.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/containers_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 3.511007878,
+          "devicePointPx": [
+            270,
+            414
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "156282252501",
+          "nativeDownDeliveryEndElapsedNs": "156443089504",
+          "clockAgreementMaxNs": 5000.000000476837,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/accordion-dark-before.png",
+    "afterEvidenceFile": "diagnostics/accordion-dark-after.png"
+  },
+  "flutter/radio/dark": {
+    "key": "flutter/radio/dark",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "196e6665d65ed84a7e60776bf39969a42f59d6530e1f4e73c19d5843a30fb74d",
+    "webmSha256": "52a9a49acc5a7c6df9642944a0e748ad55460f69db2a3fc71c77bb1f01ad97fd",
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "beforeSha256": "5b6e57d523ea393e65d119ca95f0bc952db653c12a654d8fa630a4a4e2f4678f",
+    "afterSha256": "e08399199c5e7ca75a01dd655adee0803c17079c74c47c816a12dab69e2740a4",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "dark",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 18 decoded video frames verified dark; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "5b6e57d523ea393e65d119ca95f0bc952db653c12a654d8fa630a4a4e2f4678f",
+      "afterSha256": "e08399199c5e7ca75a01dd655adee0803c17079c74c47c816a12dab69e2740a4",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.752080516,
+          "devicePointPx": [
+            498,
+            379
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "176857079332",
+          "nativeDownDeliveryEndElapsedNs": "176974741536",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/radio-dark-before.png",
+    "afterEvidenceFile": "diagnostics/radio-dark-after.png"
+  },
+  "flutter/radio-group/dark": {
+    "key": "flutter/radio-group/dark",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "8aea83339702694d25d5fdd3a81c6ec31abcd8b811aef9ccfa39be5ba853070d",
+    "webmSha256": "2e062f537dcce0af063b804d2d48a0ac0eca46f474c25fb2cc2b9a20c2f00aac",
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "beforeSha256": "9cab89e7ec04f22b53814d778144321d2c333e28ae99624bce24f45fcb0ff308",
+    "afterSha256": "7eee734d0d5ec61a01cd7cd47f7eee89855954fe4d4d370ca11ee6b61e0eb48c",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "dark",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 19 decoded video frames verified dark; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "9cab89e7ec04f22b53814d778144321d2c333e28ae99624bce24f45fcb0ff308",
+      "afterSha256": "7eee734d0d5ec61a01cd7cd47f7eee89855954fe4d4d370ca11ee6b61e0eb48c",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.019589676,
+          "devicePointPx": [
+            270,
+            393
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "191077911594",
+          "nativeDownDeliveryEndElapsedNs": "191177406796",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/radio-group-dark-before.png",
+    "afterEvidenceFile": "diagnostics/radio-group-dark-after.png"
+  },
+  "flutter/switch/dark": {
+    "key": "flutter/switch/dark",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "cefc8a8d44c8045682339347d7bac71f526126b98ce140779b7921e4592124d0",
+    "webmSha256": "7fb14495384be69e61c64782fd6af530cb02666b753bb23311e5db951dc76438",
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "beforeSha256": "6e62efd17141be66fc32e9da1c5cad6381d0dbb82622279c4d0864886fcf8bed",
+    "afterSha256": "7892418fa0e2dd6775c885a6a9efb44a36bd949595b91150c145a07099d7f19c",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "dark",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 24 decoded video frames verified dark; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "6e62efd17141be66fc32e9da1c5cad6381d0dbb82622279c4d0864886fcf8bed",
+      "afterSha256": "7892418fa0e2dd6775c885a6a9efb44a36bd949595b91150c145a07099d7f19c",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.150083677,
+          "devicePointPx": [
+            482,
+            404
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "206757486546",
+          "nativeDownDeliveryEndElapsedNs": "206873869754",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/switch-dark-before.png",
+    "afterEvidenceFile": "diagnostics/switch-dark-after.png"
+  },
+  "flutter/select/dark": {
+    "key": "flutter/select/dark",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "59768898eb218b86f3c8d8148c3f56657ab16c02f5f4d43eef0e5ce52456568f",
+    "webmSha256": "3ad0186cab3d48ee842f15fae0537b75fb08fbd5360c82e5a07af74e77db3a02",
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "beforeSha256": "cdd01684cdf0c567640cc8d43fd65f62b10a7b0741cb383708a7e23da147950c",
+    "afterSha256": "419e23ee7b204b9e0daea87fa3f1ed933cac0a19c2b4c7061b54be5ed76ce0b5",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "dark",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 63 decoded video frames verified dark; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "cdd01684cdf0c567640cc8d43fd65f62b10a7b0741cb383708a7e23da147950c",
+      "afterSha256": "419e23ee7b204b9e0daea87fa3f1ed933cac0a19c2b4c7061b54be5ed76ce0b5",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.056151588,
+          "devicePointPx": [
+            270,
+            323
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "241630672270",
+          "nativeDownDeliveryEndElapsedNs": "241740132245",
+          "clockAgreementMaxNs": 6000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        },
+        {
+          "gesture": "tap",
+          "atSeconds": 4.410520498,
+          "devicePointPx": [
+            270,
+            453
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "243985041180",
+          "nativeDownDeliveryEndElapsedNs": "244033157745",
+          "clockAgreementMaxNs": 6000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/select-dark-before.png",
+    "afterEvidenceFile": "diagnostics/select-dark-after.png"
+  },
+  "flutter/tabs/dark": {
+    "key": "flutter/tabs/dark",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "d726581cc9c14a6a088a5850ec25b66430d9a728041a738b065bd85d070ffbf7",
+    "webmSha256": "73fcd598c29b6d2f7d90ddae318ff38da8e46888de2d3d96ca7e1ebe273defe1",
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "beforeSha256": "58f194df094fcca35cd81a5b988d7c6560ecfe248481dc426cf2f97798aab305",
+    "afterSha256": "634e7940cad21191ec2750253d6500304d9b96591ad8b6cad1d1fbe24e199c73",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "dark",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 26 decoded video frames verified dark; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "58f194df094fcca35cd81a5b988d7c6560ecfe248481dc426cf2f97798aab305",
+      "afterSha256": "634e7940cad21191ec2750253d6500304d9b96591ad8b6cad1d1fbe24e199c73",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/controls.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/controls_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.100892838,
+          "devicePointPx": [
+            372,
+            320
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "259510289632",
+          "nativeDownDeliveryEndElapsedNs": "259664861467",
+          "clockAgreementMaxNs": 6000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/tabs-dark-before.png",
+    "afterEvidenceFile": "diagnostics/tabs-dark-after.png"
+  },
+  "flutter/motion-button/dark": {
+    "key": "flutter/motion-button/dark",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "e17e6f2a4b109cb7f02667ca35fd3344878e1ce65e49d7011250a1c652819ba7",
+    "webmSha256": "d755719df4628574f63f8fac780f79418826bd5b2b0025abc1e448f20e905892",
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "beforeSha256": "1aacdaf6b198e3c107dcd8a56a5c0bec12adcdd1f0715b4a1ff79ec81d03a927",
+    "afterSha256": "6304e45254895a5dd8bda083f97c82b41868e7efe556fa647d32fe4ac360cdf0",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "dark",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 36 decoded video frames verified dark; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "1aacdaf6b198e3c107dcd8a56a5c0bec12adcdd1f0715b4a1ff79ec81d03a927",
+      "afterSha256": "6304e45254895a5dd8bda083f97c82b41868e7efe556fa647d32fe4ac360cdf0",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/beui_actions.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/motion.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.061437361,
+          "devicePointPx": [
+            128,
+            247
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "274136638097",
+          "nativeDownDeliveryEndElapsedNs": "274237315721",
+          "clockAgreementMaxNs": 99000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/motion-button-dark-before.png",
+    "afterEvidenceFile": "diagnostics/motion-button-dark-after.png"
+  },
+  "flutter/motion-checkbox/dark": {
+    "key": "flutter/motion-checkbox/dark",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "0d6973212b7a6b926b6df624a9c1deabe1121fbe243b08f36e6c7032b86dd5e7",
+    "webmSha256": "5d18cbeb812ea66dfe7195c98358324472d4c6453aca869d6ebc5f5c49d4fad1",
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "beforeSha256": "71679f40f718188e6d92dcaad1da57afc2d363f53e21522c2cbee8fab3a374bf",
+    "afterSha256": "a02c69745f259451743dac52078be038d73d363dee72bb434e4f896df7120ffc",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "dark",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual native Android",
+      "actualAppearanceVerification": "Original native before/after and all 20 decoded video frames verified dark; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "71679f40f718188e6d92dcaad1da57afc2d363f53e21522c2cbee8fab3a374bf",
+      "afterSha256": "a02c69745f259451743dac52078be038d73d363dee72bb434e4f896df7120ffc",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/beui_fidelity.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/motion.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.078313503,
+          "devicePointPx": [
+            104,
+            229
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "288825631430",
+          "nativeDownDeliveryEndElapsedNs": "288950704269",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/motion-checkbox-dark-before.png",
+    "afterEvidenceFile": "diagnostics/motion-checkbox-dark-after.png"
+  },
+  "flutter/glass-button/dark": {
+    "key": "flutter/glass-button/dark",
+    "sourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "implementationCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+    "sourceRun": "https://github.com/rsmp15/span/actions/runs/52050589918",
+    "sha256": "d4d8482a712f7d990602bdd434e7299936709f7a0fbd92ff0d27b32ed19dcf50",
+    "webmSha256": "1d9bc38b1dedb7b238eefbcc603bc17f01fc671359aefad44e9ba3e5f3e34a74",
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "beforeSha256": "a69dbb157212aded633eefeedae1fb7f96ea2e655ab9f2b9037e9f893b2d8c2c",
+    "afterSha256": "cbda56c066bafaf583fe1a90e774410338eb61d7efa9b85d2213948eb18a80c6",
+    "themeRecapture": {
+      "campaign": "native-dual-theme-rerecord-2026-12-27",
+      "theme": "dark",
+      "actualThemeConfiguration": "Actual Span theme and OS night mode; decoded native pixel evidence; actual plain fallback",
+      "actualAppearanceVerification": "Original native before/after and all 16 decoded video frames verified dark; actual gallery route and state endpoints passed. No color filtering.",
+      "beforeSha256": "a69dbb157212aded633eefeedae1fb7f96ea2e655ab9f2b9037e9f893b2d8c2c",
+      "afterSha256": "cbda56c066bafaf583fe1a90e774410338eb61d7efa9b85d2213948eb18a80c6",
+      "implementationSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/lib/src/glass.dart",
+      "exampleSourceUrl": "https://github.com/rsmp15/span/blob/7fd4cfc406a5d2dce5500bc254f427742c1eca71/packages/flutter/example/lib/glass_demo.dart",
+      "actualInputAnchors": [
+        {
+          "gesture": "tap",
+          "atSeconds": 2.137112812,
+          "devicePointPx": [
+            270,
+            436
+          ],
+          "deviceSizePx": [
+            540,
+            1200
+          ],
+          "nativeDownElapsedNs": "305663994710",
+          "nativeDownDeliveryEndElapsedNs": "305767648671",
+          "clockAgreementMaxNs": 5000,
+          "source": "Native Android SDK input receipt mapped by Winscope v2 recording clock; dispatch receipt is not compositor touch onset"
+        }
+      ]
+    },
+    "beforeEvidenceFile": "diagnostics/glass-button-dark-before.png",
+    "afterEvidenceFile": "diagnostics/glass-button-dark-after.png"
+  }
+}

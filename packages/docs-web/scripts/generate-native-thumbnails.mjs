@@ -12,14 +12,14 @@ const manifest=JSON.parse(await readFile(new URL("manifest.json",root),"utf8"));
 const temp=await mkdtemp(join(tmpdir(),"span-native-thumb-"));
 const ff=(args)=>execFileSync("ffmpeg",["-hide_banner","-loglevel","error","-y",...args]);
 try{
- for(const entry of manifest.videos){
+ for(const entry of [...manifest.videos,...(manifest.themeVideos??[])]){
   if(entry.thumbnail)continue;
   const input=fileURLToPath(new URL(entry.file,root));
   let output=null,posterOnly=null;
   for(const [maxW,maxH,fps,q] of [[320,560,8,68],[280,500,7,58],[240,420,6,49],[200,360,5,40]]){
     const filter="scale="+maxW+":"+maxH+":force_original_aspect_ratio=decrease:force_divisible_by=2";
     const animation=join(temp,"animation.webp"),poster=join(temp,"poster.webp"),gif=join(temp,"comparison.gif");
-    const stem=entry.framework+"/"+entry.componentId;
+    const stem=entry.file.slice(0,-4);
     const seconds=Math.min(entry.durationMs/1000,8);
     ff(["-i",input,"-vf",filter,"-frames:v","1","-c:v","libwebp","-quality","72",poster]);
     // For longer actual interactions, never present a cut-off animation as the full response. Use the actual static poster and retain full native playback in details.

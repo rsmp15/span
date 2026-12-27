@@ -1,0 +1,67 @@
+name: Span fresh native light-dark selector and original source browser review
+on:
+  push:
+    branches: ['codex/span-docs-fresh-theme-review']
+    paths: ['.github/workflows/span-docs-fresh-theme-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  theme-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install actual React and Chrome dependencies
+        working-directory: packages/docs-web
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          if ! command -v google-chrome >/dev/null; then npx playwright install chrome; fi
+      - name: Exact catalog and TypeScript
+        working-directory: packages/docs-web
+        run: |
+          node scripts/sync-native-catalog.mjs
+          npx tsc --noEmit
+      - name: Import actual approved native recordings without modifying legacy media
+        working-directory: packages/docs-web
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          python3 scripts/import-native-captures.py
+          python3 scripts/import-native-theme-captures.py
+          node scripts/verify-native-videos.mjs
+      - name: Verify source-bound derivatives, exact manifest schema and independent coverage
+        working-directory: packages/docs-web
+        run: |
+          node scripts/generate-native-thumbnails.mjs
+          node scripts/split-native-manifest.mjs
+          node scripts/generate-native-coverage.mjs
+          python3 -m venv /tmp/span-theme-schema
+          /tmp/span-theme-schema/bin/pip -q install jsonschema==4.26.0
+          /tmp/span-theme-schema/bin/python - <<'PY'
+          import json,pathlib
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path('public')
+          for stem in ('native-videos/manifest','native-coverage'):
+              schema=json.loads((root/(stem+'.schema.json')).read_text())
+              data=json.loads((root/(stem+'.json')).read_text())
+              Draft202012Validator.check_schema(schema);Draft202012Validator(schema).validate(data)
+          PY
+          npm run build
+      - name: Actual Chrome native theme controls, source links, bezel, grey receipt pointers and media
+        working-directory: packages/docs-web
+        run: |
+          node scripts/serve-static.mjs 8766 >/tmp/span-theme-review.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for _ in {1..20}; do curl -fs http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          node scripts/test-native-themes.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fresh-theme-actual-browser-proof
+          path: packages/docs-web/test-output/
+          if-no-files-found: ignore
+          retention-days: 14

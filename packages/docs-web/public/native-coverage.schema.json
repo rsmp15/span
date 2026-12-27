@@ -70,7 +70,17 @@
           "noCopySdkProofPairs",
           "stillOnlyComponents",
           "withoutMediaComponents",
-          "withoutCopySdkProofComponents"
+          "withoutCopySdkProofComponents",
+          "legacyPrimaryRecordingPairs",
+          "anyMovingPairs",
+          "freshThemeRecordings",
+          "freshLightRecordings",
+          "freshDarkRecordings",
+          "freshBothThemePairs",
+          "freshSingleThemePairs",
+          "freshPendingBothThemePairs",
+          "freshBothThemeComponents",
+          "freshSingleThemeComponents"
         ],
         "properties": {
           "framework": {
@@ -135,6 +145,54 @@
               "type": "string",
               "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
             }
+          },
+          "legacyPrimaryRecordingPairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "anyMovingPairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "freshThemeRecordings": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "freshLightRecordings": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "freshDarkRecordings": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "freshBothThemePairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "freshSingleThemePairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "freshPendingBothThemePairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "freshBothThemeComponents": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "uniqueItems": true
+          },
+          "freshSingleThemeComponents": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "uniqueItems": true
           }
         }
       }
@@ -150,7 +208,15 @@
         "actualNativeVisualPairs",
         "noMediaPairs",
         "copySdkValidatedPairs",
-        "noCopySdkProofPairs"
+        "noCopySdkProofPairs",
+        "legacyPrimaryRecordingPairs",
+        "anyMovingPairs",
+        "freshThemeRecordings",
+        "freshLightRecordings",
+        "freshDarkRecordings",
+        "freshBothThemePairs",
+        "freshSingleThemePairs",
+        "freshPendingBothThemePairs"
       ],
       "properties": {
         "sourceBacked": {
@@ -182,6 +248,38 @@
           "minimum": 0
         },
         "noCopySdkProofPairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "legacyPrimaryRecordingPairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "anyMovingPairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "freshThemeRecordings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "freshLightRecordings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "freshDarkRecordings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "freshBothThemePairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "freshSingleThemePairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "freshPendingBothThemePairs": {
           "type": "integer",
           "minimum": 0
         }

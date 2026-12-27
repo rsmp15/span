@@ -15,7 +15,7 @@ import {cn} from "../../utils/cn";
 
 import {ComponentTile} from "./component-tile";
 import {nativeStillFor,nativeStills} from "../native-still-preview";
-import {parseNativeManifest,nativeFrameworkLabels,type NativeFramework,type NativeVideoEntry} from "../../native-video-manifest";
+import {parseNativeManifest,nativeFrameworkLabels,selectNativeVideo,type NativeManifest,type NativeThemeChoice,type NativeFramework,type NativeVideoEntry} from "../../native-video-manifest";
 
 type License = "all" | "interactive" | "display";
 
@@ -33,7 +33,7 @@ function matchesLicense(category: CatalogCategory, license: License) {
   return license === "all" || (license === "interactive") === INTERACTIVE.has(category.id);
 }
 
-function CategorySection({category, isFirst, recordings, framework, framed}: {category: CatalogCategory; isFirst: boolean; recordings:Map<string,NativeVideoEntry>;framework:NativeFramework;framed:boolean}) {
+function CategorySection({category, isFirst, recordings, framework, framed, requestedTheme}: {category: CatalogCategory; isFirst: boolean; recordings:Map<string,NativeVideoEntry>;framework:NativeFramework;framed:boolean;requestedTheme:NativeThemeChoice}) {
   return (
     <section className={cn("flex flex-col gap-4", isFirst ? "pt-9" : "pt-12")}>
       <h2
@@ -44,7 +44,7 @@ function CategorySection({category, isFirst, recordings, framework, framed}: {ca
       </h2>
       <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {category.items.map((item) => (
-          <ComponentTile key={item.name} item={item} entry={recordings.get(item.name)} framework={framework} framed={framed} still={nativeStillFor(item.name,framework)} />
+          <ComponentTile key={item.name} item={item} entry={recordings.get(item.name)} framework={framework} framed={framed} requestedTheme={requestedTheme} still={nativeStillFor(item.name,framework)} />
         ))}
       </div>
     </section>
@@ -54,15 +54,17 @@ function CategorySection({category, isFirst, recordings, framework, framed}: {ca
 export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
   const [framework,setFramework]=useState<NativeFramework>("flutter");
   const [framed,setFramed]=useState(true);
-  const [nativeEntries,setNativeEntries]=useState<NativeVideoEntry[]>([]);
+  const [requestedTheme,setRequestedTheme]=useState<NativeThemeChoice>("available");
+  const [nativeManifest,setNativeManifest]=useState<NativeManifest>({schemaVersion:1,videos:[],themeVideos:[]});
   const ids=useMemo(()=>new Set(catalog.categories.flatMap(category=>category.items.map(item=>item.name))),[catalog]);
   useEffect(()=>{
     const controller=new AbortController();
-    setNativeEntries([]);
-    fetch("./native-videos/frameworks/"+framework+".json",{cache:"no-cache",signal:controller.signal}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json();}).then(value=>setNativeEntries(parseNativeManifest(value,ids).videos)).catch(()=>{});
+    setNativeManifest({schemaVersion:1,videos:[],themeVideos:[]});
+    fetch("./native-videos/frameworks/"+framework+".json",{cache:"no-cache",signal:controller.signal}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json();}).then(value=>setNativeManifest(parseNativeManifest(value,ids))).catch(()=>{});
     return ()=>controller.abort();
   },[ids,framework]);
-  const recordings=useMemo(()=>new Map(nativeEntries.filter(item=>item.framework===framework).map(item=>[item.componentId,item])),[nativeEntries,framework]);
+  const recordings=useMemo(()=>{const entries=new Map<string,NativeVideoEntry>();for(const id of ids){const v=selectNativeVideo(nativeManifest,id,framework,requestedTheme);if(v)entries.set(id,v);}return entries;},[nativeManifest,framework,requestedTheme,ids]);
+  const fresh=nativeManifest.themeVideos??[],freshBoth=[...ids].filter(id=>fresh.some(x=>x.componentId===id&&x.framework===framework&&x.theme==="light")&&fresh.some(x=>x.componentId===id&&x.framework===framework&&x.theme==="dark")).length;
   const [license, setLicense] = useState<License>("all");
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query.trim().toLowerCase());
@@ -123,9 +125,9 @@ export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
         </SearchField>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 mt-4 text-sm"><label htmlFor="native-thumbnail-framework">Native thumbnails</label><select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>{Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><label htmlFor="native-thumbnail-frame">Presentation</label><select id="native-thumbnail-frame" aria-label="Device presentation frame" className="docs-pill h-8 px-3" value={framed?"provided":"unframed"} onChange={event=>setFramed(event.target.value==="provided")}><option value="provided">Provided phone bezel</option><option value="unframed">Unframed source</option></select><span className="span-setup">Owner-supplied frame presents native captures without changing their source runtime. {[...recordings.values()].filter(entry=>entry.thumbnail).length} native video thumbnails · {nativeStills.filter(s=>s.framework===framework).length} genuine still screenshots · hover or focus to animate recordings. Unavailable thumbnails show React reference images where verified, or source availability for native-only families.</span></div>
+      <div className="flex flex-wrap items-center gap-2 mt-4 text-sm"><label htmlFor="native-thumbnail-framework">Native thumbnails</label><select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>{Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><label htmlFor="native-thumbnail-theme">Recorded theme</label><select id="native-thumbnail-theme" className="docs-pill h-8 px-3" value={requestedTheme} onChange={event=>setRequestedTheme(event.target.value as NativeThemeChoice)}><option value="available">Available</option><option value="light">Light</option><option value="dark">Dark</option><option value="legacy">Legacy source</option></select><label htmlFor="native-thumbnail-frame">Presentation</label><select id="native-thumbnail-frame" aria-label="Device presentation frame" className="docs-pill h-8 px-3" value={framed?"provided":"unframed"} onChange={event=>setFramed(event.target.value==="provided")}><option value="provided">Provided phone bezel</option><option value="unframed">Unframed source</option></select><span className="span-setup">Owner-supplied frame presents native captures without changing their source runtime. {fresh.length} fresh theme recording{fresh.length===1?"":"s"} · {freshBoth} with both fresh themes. Legacy recordings remain separately labeled. {[...recordings.values()].filter(entry=>entry.thumbnail).length} native video thumbnails · {nativeStills.filter(s=>s.framework===framework).length} genuine still screenshots · hover or focus to animate recordings. Unavailable thumbnails show React reference images where verified, or source availability for native-only families.</span></div>
       {visibleCategories.map((category, index) => (
-        <CategorySection key={category.id} category={category} isFirst={index === 0} recordings={recordings} framework={framework} framed={framed} />
+        <CategorySection key={category.id} category={category} isFirst={index === 0} recordings={recordings} framework={framework} framed={framed} requestedTheme={requestedTheme} />
       ))}
 
       {visibleCategories.length === 0 ? (

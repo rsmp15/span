@@ -6,7 +6,7 @@ import {WebDemo,getDemoSource} from "./demos";
 import {ComponentPreviewContainer} from "./components/component-preview-container";
 import {NativeVideoPreview,useNativeRecording} from "./components/native-video-preview";
 import {NativeStillPreview,nativeStillFor} from "./components/native-still-preview";
-import type {NativeFramework} from "./native-video-manifest";
+import type {NativeFramework,NativeThemeChoice} from "./native-video-manifest";
 import {catalog} from "./catalog";
 import snippets from "./snippets.json";
 import {ComponentsIndex,getComponentsIndexToc} from "./components/components-index";
@@ -59,17 +59,19 @@ function PreviewTabs({label,prefix,panel,options,value,onChange}:{label:string;p
   </div>;
 }
 function Detail({component,mode}: {component:string;mode:Mode}) {
+  const [recordTheme,setRecordTheme]=useState<NativeThemeChoice>("available");
   const [language,setLanguage]=useState<Framework>(()=>data[component].flutter?"flutter":data[component].swift?"swift":"kotlin");
-  useEffect(()=>{const selected=new URLSearchParams(location.search).get("framework");if(selected==="flutter"||selected==="kotlin"||selected==="swiftui")setLanguage(selected==="swiftui"?"swift":selected);},[]);
+  useEffect(()=>{const params=new URLSearchParams(location.search),selected=params.get("framework"),theme=params.get("recordingTheme");if(selected==="flutter"||selected==="kotlin"||selected==="swiftui")setLanguage(selected==="swiftui"?"swift":selected);if(theme==="light"||theme==="dark"||theme==="legacy")setRecordTheme(theme);},[]);
   function selectFramework(value:string){
     const next=value as Framework;
     setLanguage(next);setFeedback("");
     const url=new URL(location.href);url.searchParams.set("framework",videoFramework[next]);
     window.history.replaceState(null,"",url);
   }
+  function selectRecordedTheme(value:string){const next=value as NativeThemeChoice;setRecordTheme(next);const url=new URL(location.href);if(next==="available")url.searchParams.delete("recordingTheme");else url.searchParams.set("recordingTheme",next);window.history.replaceState(null,"",url);}
   const [feedback,setFeedback]=useState("");
   const [previewMode,setPreviewMode]=useState<"native"|"web">("native");
-  const recording=useNativeRecording(component,videoFramework[language],componentIds);
+  const recording=useNativeRecording(component,videoFramework[language],componentIds,recordTheme);
   const still=nativeStillFor(component,videoFramework[language]);
   const item=items.find(i=>i.name===component)!;
   const snippet=data[component][language];
@@ -89,15 +91,17 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
         <div className="native-preview-toolbar">
           <PreviewTabs label="Framework" prefix="native-framework-" panel="native-usage-panel" options={languages.map(lang=>({id:lang.id,label:lang.name}))} value={language} onChange={selectFramework}/>
           <PreviewTabs label="Preview type" prefix="preview-" panel="native-preview-panel" options={hasWebReference?[{id:"native",label:"Native video"},{id:"web",label:"Interactive web preview"}]:[{id:"native",label:"Native preview"}]} value={previewMode} onChange={value=>setPreviewMode(value as "native"|"web")}/>
+          {previewMode==="native"&&<PreviewTabs label="Recorded environment" prefix="recorded-theme-" panel="native-preview-panel" options={[{id:"available",label:"Available"},{id:"light",label:"Light"},{id:"dark",label:"Dark"},{id:"legacy",label:"Legacy source"}]} value={recordTheme} onChange={selectRecordedTheme}/>}
         </div>
+        {previewMode==="native"&&recording.status!=="loading"&&recording.themeStatus&&<p className="span-setup mt-2" data-recorded-theme-status>Actual recorded environments: Light — {recording.themeStatus.light==="fresh"?"fresh recording":recording.themeStatus.light==="legacy"?"legacy capture, fresh recording pending":"pending"} · Dark — {recording.themeStatus.dark==="fresh"?"fresh recording":recording.themeStatus.dark==="legacy"?"legacy capture, fresh recording pending":"pending"}. Website appearance does not transform recorded media.</p>}
         {item.nativeOnly&&<p className="span-setup mt-2">Verified source: {languages.filter(lang=>data[component][lang.id]).map(lang=>lang.name).join(" · ")}</p>}
         <div role="tabpanel" aria-labelledby={"preview-"+previewMode} id="native-preview-panel">
-          {!snippet?<div className="native-video-notice" role="status">No verified {languages.find(l=>l.id===language)!.name} source or recording is available for {item.title} yet.</div>:previewMode==="native" ? <NativeVideoPreview key={component+"/"+language} recording={recording} title={item.title} fallback={webReference} hasWebReference={hasWebReference}/> : webReference}
+          {!snippet?<div className="native-video-notice" role="status">No verified {languages.find(l=>l.id===language)!.name} source or recording is available for {item.title} yet.</div>:previewMode==="native" ? (recordTheme!=="available"&&recording.status==="unavailable"?<div className="native-video-notice" role="status" data-native-theme-unavailable>{recording.reason} Choose Available to inspect other actual source evidence.</div>:<NativeVideoPreview key={component+"/"+language+"/"+recordTheme+"/"+(recording.status==="available"?recording.entry.sha256:"pending")} recording={recording} title={item.title} fallback={webReference} hasWebReference={hasWebReference}/>) : webReference}
         </div>
         {previewMode==="native"&&recording.status==="available"&&still&&<p className="span-setup mt-3">Separate verified native still: {still.device.name} · {still.width} × {still.height}. <a className="span-source" href={"./native-stills/"+still.file} download>Original screenshot ↓</a></p>}
       </section>
       <section id="usage" className="mt-10"><h2 className="scroll-m-28 text-xl font-semibold mb-3">Usage</h2>
-      {snippet?<><div className="span-code overflow-hidden">
+      {snippet?<>{recording.status==="available"&&recording.entry.themeRecapture&&recording.entry.implementationCommit&&!snippet.verification?.packageSource.includes("/"+recording.entry.implementationCommit+"/")&&<p className="span-setup" data-source-revision-distinct>The selected fresh native recording uses a separately verified implementation revision. <a className="span-source" href={recording.entry.themeRecapture.implementationSourceUrl}>Actual recording source ↗</a> · <a className="span-source" href={recording.entry.themeRecapture.exampleSourceUrl}>Actual recording example ↗</a>. The copied Usage example below retains its own reviewed source and SDK evidence; its revision is not relabeled as the fresh capture source.</p>}<div className="span-code overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 px-3 pt-3">
             <span className="text-sm font-medium">{languages.find(lang=>lang.id===language)?.name} source example</span>
             <a href="#preview" className="span-source text-xs">Change framework</a>

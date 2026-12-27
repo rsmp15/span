@@ -538,7 +538,8 @@
                   "encodedBFrames": {
                     "enum": [
                       0,
-                      1
+                      1,
+                      2
                     ]
                   },
                   "originalPresentationFrameCount": {
@@ -833,7 +834,84 @@
                     "maximum": 3840
                   },
                   "bFrames": {
-                    "const": 1
+                    "enum": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "webmPresentationPtsMs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 60000
+                    }
+                  },
+                  "webmPresentationDurationMs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 60000
+                    }
+                  },
+                  "nativeFinalDecodeSampleDeltaTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 36000000
+                  },
+                  "nativeFinalDisplayDecodeDeltasEqual": {
+                    "type": "boolean"
+                  }
+                },
+                "dependentRequired": {
+                  "nativeFinalDecodeSampleDeltaTicks": [
+                    "nativeFinalDisplayDecodeDeltasEqual"
+                  ],
+                  "nativeFinalDisplayDecodeDeltasEqual": [
+                    "nativeFinalDecodeSampleDeltaTicks"
+                  ]
+                }
+              },
+              "nativePresentationExtent": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sourceTimeBase",
+                  "nativePtsTicks",
+                  "nativeFinalSampleDurationTicks",
+                  "nativeExtentTicks",
+                  "webmPresentationPtsMs",
+                  "webmPresentationDurationMs"
+                ],
+                "properties": {
+                  "sourceTimeBase": {
+                    "const": "1/90000"
+                  },
+                  "nativePtsTicks": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 5400000000
+                    }
+                  },
+                  "nativeFinalSampleDurationTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5400000000
+                  },
+                  "nativeExtentTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5400000000
                   },
                   "webmPresentationPtsMs": {
                     "type": "array",
@@ -856,6 +934,58 @@
                     }
                   }
                 }
+              },
+              "supplementalStateStill": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "sha256",
+                  "bytes",
+                  "width",
+                  "height",
+                  "state",
+                  "rendererProfile",
+                  "recordedInVideo"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "pattern": "^evidence/flutter/[a-z0-9]+(?:-[a-z0-9]+)*-cleared\\.png$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 25000000
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 240,
+                    "maximum": 2160
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 240,
+                    "maximum": 3840
+                  },
+                  "state": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "rendererProfile": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "recordedInVideo": {
+                    "const": false
+                  }
+                }
               }
             },
             "dependentRequired": {
@@ -874,6 +1004,12 @@
               "apkSourceRun": [
                 "apkSha256",
                 "captureHarnessCommit"
+              ],
+              "nativePresentationExtent": [
+                "supplementalStateStill"
+              ],
+              "supplementalStateStill": [
+                "nativePresentationExtent"
               ]
             },
             "allOf": [
@@ -898,7 +1034,11 @@
                       ],
                       "properties": {
                         "encodedBFrames": {
-                          "const": 1
+                          "enum": [
+                            0,
+                            1,
+                            2
+                          ]
                         },
                         "finalFrameHoldMs": {
                           "const": 0
@@ -982,6 +1122,1228 @@
         ]
       },
       "description": "One exact recording per currently source-backed component/framework pair. The runtime verifies availability, uniqueness and exact source/capture pins against the canonical catalog."
+    },
+    "themeVideos": {
+      "type": "array",
+      "maxItems": 798,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "componentId",
+          "framework",
+          "file",
+          "sourceCommit",
+          "sourceRun",
+          "device",
+          "interaction",
+          "durationMs",
+          "width",
+          "height",
+          "bytes",
+          "sha256",
+          "theme",
+          "themeRecapture",
+          "implementationCommit",
+          "captureDetails",
+          "webm"
+        ],
+        "properties": {
+          "componentId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "framework": {
+            "enum": [
+              "flutter",
+              "swiftui",
+              "kotlin"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^(flutter|swiftui|kotlin)/[a-z0-9]+(?:-[a-z0-9]+)*\\.(light|dark)\\.mp4$"
+          },
+          "sourceCommit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "sourceRun": {
+            "type": "string",
+            "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+$"
+          },
+          "device": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "platform",
+              "name",
+              "osVersion",
+              "simulator"
+            ],
+            "properties": {
+              "platform": {
+                "enum": [
+                  "android",
+                  "ios"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "osVersion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "simulator": {
+                "type": "boolean"
+              }
+            }
+          },
+          "interaction": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 400
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 500,
+            "maximum": 60000
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 240,
+            "maximum": 2160
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 240,
+            "maximum": 3840
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 25000000
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "capturedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "theme": {
+            "enum": [
+              "light",
+              "dark"
+            ]
+          },
+          "thumbnail": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "poster",
+              "sourceSha256"
+            ],
+            "properties": {
+              "poster": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "width",
+                  "height",
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "pattern": "^(flutter|swiftui|kotlin)/[a-z0-9]+(?:-[a-z0-9]+)*\\.(light|dark)\\.poster\\.webp$"
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 64,
+                    "maximum": 320
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 64,
+                    "maximum": 560
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 120000
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              },
+              "animation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "width",
+                  "height",
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "pattern": "^(flutter|swiftui|kotlin)/[a-z0-9]+(?:-[a-z0-9]+)*\\.(light|dark)\\.animated\\.webp$"
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 64,
+                    "maximum": 320
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 64,
+                    "maximum": 560
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 400000
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              },
+              "durationMs": {
+                "type": "integer",
+                "minimum": 250,
+                "maximum": 10000
+              },
+              "sourceSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "webm": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "codec",
+              "durationMs",
+              "width",
+              "height",
+              "bytes",
+              "sha256",
+              "sourceSha256",
+              "ssim",
+              "purpose",
+              "timelineVerification"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^(flutter|swiftui|kotlin)/[a-z0-9]+(?:-[a-z0-9]+)*\\.(light|dark)\\.webm$"
+              },
+              "codec": {
+                "const": "vp9"
+              },
+              "durationMs": {
+                "type": "integer",
+                "minimum": 500,
+                "maximum": 60000
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 240,
+                "maximum": 2160
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 240,
+                "maximum": 3840
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1024,
+                "maximum": 25000000
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "sourceSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "ssim": {
+                "type": "number",
+                "minimum": 0.97,
+                "maximum": 1
+              },
+              "purpose": {
+                "enum": [
+                  "smaller",
+                  "compatibility"
+                ]
+              },
+              "timelineVerification": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "frameCount",
+                  "maxTimestampDeltaUs"
+                ],
+                "properties": {
+                  "frameCount": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "maxTimestampDeltaUs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 500
+                  }
+                }
+              }
+            }
+          },
+          "implementationCommit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "captureNote": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 300
+          },
+          "captureDetails": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "assertedBefore",
+              "assertedAfter",
+              "beforeSha256",
+              "afterSha256",
+              "artifactId",
+              "artifactSha256",
+              "recording"
+            ],
+            "properties": {
+              "assertedBefore": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "assertedAfter": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "beforeSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "afterSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "artifactId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "artifactSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "artifactUrl": {
+                "type": "string",
+                "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+/artifacts/[0-9]+$"
+              },
+              "originalArtifactId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "originalArtifactSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "originalArtifactUrl": {
+                "type": "string",
+                "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+/artifacts/[0-9]+$"
+              },
+              "containerCorrectionRun": {
+                "type": "string",
+                "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+$"
+              },
+              "gestureBoundsPx": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "secondaryGestureBoundsPx": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "gestureDispatchSecondsAfterHostRecordStart": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Host-relative dispatch time; not exact decoded media PTS."
+              },
+              "sourceBuildRun": {
+                "type": "string",
+                "pattern": "^https://github\\.com/rsmp15/span/actions/runs/[0-9]+$"
+              },
+              "sourceBuildArtifact": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "sourceApkSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "captureHarnessCommit": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              },
+              "recording": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "method",
+                  "nativeSourceDurationMs",
+                  "normalizedDurationMs",
+                  "timelineScale",
+                  "finalFrameHoldMs",
+                  "distinctDecodedFrames",
+                  "encodedBFrames",
+                  "originalPresentationFrameCount",
+                  "maxOriginalPresentationPtsErrorMs"
+                ],
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "minLength": 4,
+                    "maxLength": 300
+                  },
+                  "nativeSourceDurationMs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60000
+                  },
+                  "normalizedDurationMs": {
+                    "type": "integer",
+                    "minimum": 500,
+                    "maximum": 60000
+                  },
+                  "timelineScale": {
+                    "const": 1
+                  },
+                  "finalFrameHoldMs": {
+                    "const": 0
+                  },
+                  "distinctDecodedFrames": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "sampleCount": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "sampleElapsedMs": {
+                    "type": "array",
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "distinctSourceFrames": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "captureElapsedMs": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 60000
+                  },
+                  "containerTimingCorrection": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "originalSha256",
+                      "originalDurationMs",
+                      "correctedDurationMs",
+                      "newSha256",
+                      "method",
+                      "allEncodedPacketPayloadHashesAndPtsDtsEqual",
+                      "allDecodedFramePixelHashesAndPtsEqual",
+                      "frameCount",
+                      "oldFinalDecodeSampleDeltaMs",
+                      "newFinalDecodeSampleDeltaMs",
+                      "sttsRowSplit"
+                    ],
+                    "properties": {
+                      "originalSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "originalDurationMs": {
+                        "type": "integer",
+                        "minimum": 500,
+                        "maximum": 60000
+                      },
+                      "correctedDurationMs": {
+                        "type": "integer",
+                        "minimum": 500,
+                        "maximum": 60000
+                      },
+                      "newSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "method": {
+                        "type": "string",
+                        "minLength": 4,
+                        "maxLength": 300
+                      },
+                      "allEncodedPacketPayloadHashesAndPtsDtsEqual": {
+                        "const": true
+                      },
+                      "allDecodedFramePixelHashesAndPtsEqual": {
+                        "const": true
+                      },
+                      "frameCount": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 10000
+                      },
+                      "oldFinalDecodeSampleDeltaMs": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 60000
+                      },
+                      "newFinalDecodeSampleDeltaMs": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 60000
+                      },
+                      "sttsRowSplit": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "encodedBFrames": {
+                    "enum": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "originalPresentationFrameCount": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "maxOriginalPresentationPtsErrorMs": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 0.5
+                  },
+                  "maxSampleTimestampErrorMs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 0.5
+                  }
+                }
+              },
+              "gesturePathDevicePx": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "description": "Actual host-dispatched swipe endpoints in original device pixels, not exact media PTS."
+              },
+              "gestureDeviceSizePx": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "apkSourceRun": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "apkSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "gestureSequenceBoundsPx": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 20,
+                "items": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              },
+              "nativeRawCompatibility": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sourceFile",
+                  "method",
+                  "sourceTimeBase",
+                  "originalMovieTicks",
+                  "nativeMediaTicks",
+                  "nativePtsTicks",
+                  "nativeFinalSampleDurationTicks",
+                  "containerEdits",
+                  "allEncodedPacketPayloadHashesAndPtsDtsEqual",
+                  "allDecodedFramePixelHashesAndPtsEqual",
+                  "sameSampleTableBytes",
+                  "rawSha256",
+                  "mp4Sha256",
+                  "rawBytes",
+                  "mp4Bytes",
+                  "frameCount",
+                  "width",
+                  "height",
+                  "bFrames",
+                  "webmPresentationPtsMs",
+                  "webmPresentationDurationMs"
+                ],
+                "properties": {
+                  "sourceFile": {
+                    "type": "string",
+                    "pattern": "^raw/swiftui/[a-z0-9]+(?:-[a-z0-9]+)*\\.(light|dark)\\.mov$"
+                  },
+                  "method": {
+                    "type": "string",
+                    "minLength": 4,
+                    "maxLength": 300
+                  },
+                  "sourceTimeBase": {
+                    "const": "1/600"
+                  },
+                  "originalMovieTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 36000000
+                  },
+                  "nativeMediaTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 36000000
+                  },
+                  "nativePtsTicks": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 36000000
+                    }
+                  },
+                  "nativeFinalSampleDurationTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 36000000
+                  },
+                  "containerEdits": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "from",
+                          "to",
+                          "offsets"
+                        ],
+                        "properties": {
+                          "field": {
+                            "const": "ftyp major/compatible brand"
+                          },
+                          "from": {
+                            "const": "qt  "
+                          },
+                          "to": {
+                            "const": "isom"
+                          },
+                          "offsets": {
+                            "const": [
+                              8,
+                              16
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "offset",
+                          "fromTicks",
+                          "toTicks"
+                        ],
+                        "properties": {
+                          "field": {
+                            "const": "mvhd duration"
+                          },
+                          "offset": {
+                            "type": "integer",
+                            "minimum": 20,
+                            "maximum": 25000000
+                          },
+                          "fromTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          },
+                          "toTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "offset",
+                          "fromTicks",
+                          "toTicks"
+                        ],
+                        "properties": {
+                          "field": {
+                            "const": "tkhd duration"
+                          },
+                          "offset": {
+                            "type": "integer",
+                            "minimum": 20,
+                            "maximum": 25000000
+                          },
+                          "fromTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          },
+                          "toTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "field",
+                          "offset",
+                          "fromTicks",
+                          "toTicks"
+                        ],
+                        "properties": {
+                          "field": {
+                            "const": "elst duration"
+                          },
+                          "offset": {
+                            "type": "integer",
+                            "minimum": 20,
+                            "maximum": 25000000
+                          },
+                          "fromTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          },
+                          "toTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36000000
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "allEncodedPacketPayloadHashesAndPtsDtsEqual": {
+                    "const": true
+                  },
+                  "allDecodedFramePixelHashesAndPtsEqual": {
+                    "const": true
+                  },
+                  "sameSampleTableBytes": {
+                    "const": true
+                  },
+                  "rawSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "mp4Sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "rawBytes": {
+                    "type": "integer",
+                    "minimum": 1024,
+                    "maximum": 25000000
+                  },
+                  "mp4Bytes": {
+                    "type": "integer",
+                    "minimum": 1024,
+                    "maximum": 25000000
+                  },
+                  "frameCount": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10000
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 240,
+                    "maximum": 2160
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 240,
+                    "maximum": 3840
+                  },
+                  "bFrames": {
+                    "enum": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "webmPresentationPtsMs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 60000
+                    }
+                  },
+                  "webmPresentationDurationMs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 60000
+                    }
+                  },
+                  "nativeFinalDecodeSampleDeltaTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 36000000
+                  },
+                  "nativeFinalDisplayDecodeDeltasEqual": {
+                    "type": "boolean"
+                  }
+                },
+                "dependentRequired": {
+                  "nativeFinalDecodeSampleDeltaTicks": [
+                    "nativeFinalDisplayDecodeDeltasEqual"
+                  ],
+                  "nativeFinalDisplayDecodeDeltasEqual": [
+                    "nativeFinalDecodeSampleDeltaTicks"
+                  ]
+                }
+              },
+              "nativePresentationExtent": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sourceTimeBase",
+                  "nativePtsTicks",
+                  "nativeFinalSampleDurationTicks",
+                  "nativeExtentTicks",
+                  "webmPresentationPtsMs",
+                  "webmPresentationDurationMs"
+                ],
+                "properties": {
+                  "sourceTimeBase": {
+                    "type": "string",
+                    "pattern": "^1/[1-9][0-9]*$"
+                  },
+                  "nativePtsTicks": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 5400000000
+                    }
+                  },
+                  "nativeFinalSampleDurationTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5400000000
+                  },
+                  "nativeExtentTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5400000000
+                  },
+                  "webmPresentationPtsMs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 60000
+                    }
+                  },
+                  "webmPresentationDurationMs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 60000
+                    }
+                  }
+                }
+              },
+              "supplementalStateStill": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "sha256",
+                  "bytes",
+                  "width",
+                  "height",
+                  "state",
+                  "rendererProfile",
+                  "recordedInVideo"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "pattern": "^evidence/flutter/[a-z0-9]+(?:-[a-z0-9]+)*-cleared\\.png$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 25000000
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 240,
+                    "maximum": 2160
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 240,
+                    "maximum": 3840
+                  },
+                  "state": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "rendererProfile": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "recordedInVideo": {
+                    "const": false
+                  }
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "nativeRawCompatibility"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "originalArtifactId",
+                    "originalArtifactUrl",
+                    "originalArtifactSha256"
+                  ],
+                  "properties": {
+                    "recording": {
+                      "required": [
+                        "encodedBFrames",
+                        "originalPresentationFrameCount",
+                        "maxOriginalPresentationPtsErrorMs"
+                      ],
+                      "properties": {
+                        "encodedBFrames": {
+                          "enum": [
+                            0,
+                            1,
+                            2
+                          ]
+                        },
+                        "finalFrameHoldMs": {
+                          "const": 0
+                        },
+                        "maxOriginalPresentationPtsErrorMs": {
+                          "const": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "recording": {
+                      "properties": {
+                        "encodedBFrames": {
+                          "const": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "nativeRawCompatibility"
+                ]
+              },
+              {
+                "required": [
+                  "nativePresentationExtent"
+                ]
+              }
+            ]
+          },
+          "themeRecapture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "campaign",
+              "theme",
+              "actualThemeConfiguration",
+              "actualAppearanceVerification",
+              "beforeSha256",
+              "afterSha256",
+              "implementationSourceUrl",
+              "exampleSourceUrl"
+            ],
+            "properties": {
+              "campaign": {
+                "const": "native-dual-theme-rerecord-2026-12-27"
+              },
+              "theme": {
+                "enum": [
+                  "light",
+                  "dark"
+                ]
+              },
+              "actualThemeConfiguration": {
+                "type": "string",
+                "minLength": 4,
+                "maxLength": 500
+              },
+              "actualAppearanceVerification": {
+                "type": "string",
+                "minLength": 4,
+                "maxLength": 500
+              },
+              "beforeSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "afterSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "implementationSourceUrl": {
+                "type": "string",
+                "pattern": "^https://github\\.com/rsmp15/span/(blob|tree)/[a-f0-9]{40}/"
+              },
+              "exampleSourceUrl": {
+                "type": "string",
+                "pattern": "^https://github\\.com/rsmp15/span/blob/[a-f0-9]{40}/"
+              },
+              "actualInputAnchors": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "gesture",
+                    "atSeconds",
+                    "devicePointPx",
+                    "deviceSizePx",
+                    "nativeDownElapsedNs",
+                    "nativeDownDeliveryEndElapsedNs",
+                    "clockAgreementMaxNs",
+                    "source"
+                  ],
+                  "properties": {
+                    "gesture": {
+                      "const": "tap"
+                    },
+                    "atSeconds": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "devicePointPx": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "deviceSizePx": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "nativeDownElapsedNs": {
+                      "type": "string",
+                      "pattern": "^[0-9]+$"
+                    },
+                    "nativeDownDeliveryEndElapsedNs": {
+                      "type": "string",
+                      "pattern": "^[0-9]+$"
+                    },
+                    "clockAgreementMaxNs": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 20,
+                      "maxLength": 300
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "captureDetails",
+                "webm"
+              ],
+              "properties": {
+                "framework": {
+                  "enum": [
+                    "flutter",
+                    "kotlin"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "webm": {
+                  "required": [
+                    "timelineVerification"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "captureDetails",
+                "webm"
+              ],
+              "properties": {
+                "framework": {
+                  "const": "kotlin"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "webm": {
+                  "properties": {
+                    "timelineVerification": {
+                      "properties": {
+                        "maxTimestampDeltaUs": {
+                          "const": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
     }
   }
 }

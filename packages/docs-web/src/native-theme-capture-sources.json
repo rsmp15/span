@@ -1,0 +1,36 @@
+[
+  {
+    "artifactId": 17953340786,
+    "artifactSha256": "ea64f7203863ec85cd3250c8fc275d50ce3ed44d12dfa3dd2ba8a1778a4d2752",
+    "artifactRun": "52052663429",
+    "componentThemeKeys": [
+      "flutter/checkbox/light",
+      "flutter/accordion/light",
+      "flutter/radio/light",
+      "flutter/radio-group/light",
+      "flutter/switch/light",
+      "flutter/select/light",
+      "flutter/tabs/light",
+      "flutter/motion-button/light",
+      "flutter/motion-checkbox/light",
+      "flutter/glass-button/light"
+    ]
+  },
+  {
+    "artifactId": 17953687075,
+    "artifactSha256": "e0520df82800319969379cfddb6f020f1520c9d261c1fe30ad646b3bfdd664f3",
+    "artifactRun": "52053594855",
+    "componentThemeKeys": [
+      "flutter/checkbox/dark",
+      "flutter/accordion/dark",
+      "flutter/radio/dark",
+      "flutter/radio-group/dark",
+      "flutter/switch/dark",
+      "flutter/select/dark",
+      "flutter/tabs/dark",
+      "flutter/motion-button/dark",
+      "flutter/motion-checkbox/dark",
+      "flutter/glass-button/dark"
+    ]
+  }
+]

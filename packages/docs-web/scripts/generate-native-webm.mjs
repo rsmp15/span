@@ -13,8 +13,9 @@ check();
 const manifest=JSON.parse(await readFile(new URL("manifest.json",root),"utf8"));
 const temp=await mkdtemp(join(tmpdir(),"span-native-vp9-"));
 try{
- for(const entry of manifest.videos){
+ for(const entry of [...manifest.videos,...(manifest.themeVideos??[])]){
   if(entry.webm)continue;
+  if(entry.themeRecapture)throw Error('Fresh theme recordings require independently prequalified exact source WebM and native presentation extent');
   const input=fileURLToPath(new URL(entry.file,root)),output=join(temp,"video.webm");
   let qualified=false;
   const timedVfr=["kotlin","flutter"].includes(entry.framework)&&Boolean(entry.captureDetails);
