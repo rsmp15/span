@@ -1,4 +1,4 @@
-name: SwiftUI MIT beUI native gesture refinements
+name: SwiftUI gestures source-specific native dual-theme recordings
 on:
   push:
     branches: ["codex/swiftui-beui-motion-gestures"]
@@ -7,62 +7,88 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: swift-beui-gesture-native-${{ github.ref }}
+  group: swift-source-gestures-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   native:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        theme: [light, dark]
     runs-on: macos-15
-    timeout-minutes: 65
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Package and source gesture physics tests
+        with:
+          fetch-depth: 10
+      - name: Verify source identity and capture tooling
         run: |
+          DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer
+          test -d "$DEVELOPER_DIR"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR
           xcodebuild -version
-          swift test --package-path packages/swift
-      - name: Boot actual iPhone simulator
+          xcodebuild -version | grep -x 'Xcode 16.4'
+          git diff --exit-code 6f1f612d1853060c2ca117d4939445eda725cff8 HEAD -- packages/swift/Sources/SpanUI packages/swift/Package.swift
+          python3 -m py_compile packages/swift/scripts/record_dual_source_families.py packages/swift/scripts/encode_dual_source_families.py
+      - name: Boot exact actual iPhone 16 Pro iOS 26.2 and requested appearance
         run: |
-          DEVICE="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=json.load(sys.stdin)["devices"]; rows=[d for k,v in reversed(list(ds.items())) if "iOS" in k for d in v if d.get("isAvailable") and d["name"].startswith("iPhone")]; preferred=[d for d in rows if d["name"] in ("iPhone 16 Pro","iPhone 16")]; print((preferred or rows)[0]["udid"])')"
+          RUNTIME=com.apple.CoreSimulator.SimRuntime.iOS-26-2
+          xcrun simctl list runtimes available -j | python3 -c 'import json,sys; assert any(r["identifier"]=="com.apple.CoreSimulator.SimRuntime.iOS-26-2" and r.get("isAvailable") for r in json.load(sys.stdin)["runtimes"])'
+          DEVICE="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; rows=json.load(sys.stdin)["devices"].get("com.apple.CoreSimulator.SimRuntime.iOS-26-2",[]); print(next((d["udid"] for d in rows if d.get("isAvailable") and d["name"]=="iPhone 16 Pro"),""))')"
+          if [ -z "$DEVICE" ]; then
+            DEVICE="$(xcrun simctl create "iPhone 16 Pro" com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro "$RUNTIME")"
+          fi
           echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
           xcrun simctl boot "$DEVICE" || true
           xcrun simctl bootstatus "$DEVICE" -b
-          xcrun simctl ui "$DEVICE" appearance light
+          xcrun simctl ui "$DEVICE" appearance ${{ matrix.theme }}
+          test "$(xcrun simctl ui "$DEVICE" appearance)" = "${{ matrix.theme }}"
           xcrun simctl status_bar "$DEVICE" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100 || true
-          mkdir -p "$RUNNER_TEMP/swift-beui-gesture-evidence"
-          xcrun simctl list devices booted -j > "$RUNNER_TEMP/swift-beui-gesture-evidence/device.json"
-      - name: Exercise actual card deck list and sortable native gestures
+      - name: Build the real SwiftUI gallery for native UI testing
         run: |
           set -o pipefail
-          xcodebuild test -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/swift-beui-gesture-derived" -resultBundlePath "$RUNNER_TEMP/swift-beui-gesture-evidence/beui-gesture.xcresult" -parallel-testing-enabled NO -only-testing:SpanCatalogUITests/SpanCatalogUITests/testBeUIMotionCardAndLiveReorder -only-testing:SpanCatalogUITests/SpanCatalogUITests/testBeUIRealSwipeDecisionsAndContextualActions CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/swift-beui-gesture-evidence/xcode.log"
-      - name: Export real simulator visual evidence
-        if: always()
+          mkdir -p "$RUNNER_TEMP/swift-capture-debug"
+          xcodebuild build-for-testing -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/swift-capture-derived" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/swift-capture-debug/build.log"
+      - name: Capture actual native MOV, real state and appearance proof
         run: |
-          if [ -d "$RUNNER_TEMP/swift-beui-gesture-evidence/beui-gesture.xcresult" ]; then
-            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/swift-beui-gesture-evidence/beui-gesture.xcresult" --output-path "$RUNNER_TEMP/swift-beui-gesture-evidence/screenshots" || true
-          fi
-      - name: Verify real front-card label isolation
-        run: |
-          command -v ffmpeg >/dev/null || brew install ffmpeg
-          python3 packages/swift/scripts/verify_native_deck_visuals.py "$RUNNER_TEMP/swift-beui-gesture-evidence/screenshots" --report "$RUNNER_TEMP/swift-beui-gesture-evidence/deck-visual-endpoints.json"
+          python3 packages/swift/scripts/record_dual_source_families.py --theme ${{ matrix.theme }} --device "$DEVICE" --derived "$RUNNER_TEMP/swift-capture-derived" --output "$RUNNER_TEMP/swift-native-raw" --scratch "$RUNNER_TEMP/swift-capture-debug"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: SwiftUI-beui-gesture-native-screenshots
-          path: |
-            ${{ runner.temp }}/swift-beui-gesture-evidence/screenshots/*.png
-            ${{ runner.temp }}/swift-beui-gesture-evidence/screenshots/manifest.json
-            ${{ runner.temp }}/swift-beui-gesture-evidence/device.json
-            ${{ runner.temp }}/swift-beui-gesture-evidence/xcode.log
-            ${{ runner.temp }}/swift-beui-gesture-evidence/deck-visual-endpoints.json
+          name: SwiftUI-gestures-native-raw-${{ matrix.theme }}
+          path: ${{ runner.temp }}/swift-native-raw/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()
         with:
-          name: SwiftUI-beui-gesture-native-diagnostics
-          path: ${{ runner.temp }}/swift-beui-gesture-evidence/beui-gesture.xcresult
+          name: SwiftUI-gestures-native-diagnostics-${{ matrix.theme }}
+          path: ${{ runner.temp }}/swift-capture-debug/
           if-no-files-found: ignore
-      - name: Package verified simulator build
-        run: ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/swift-beui-gesture-derived/Build/Products/Debug-iphonesimulator/SpanCatalog.app" "$RUNNER_TEMP/SpanCatalog-beui-gesture-ios-simulator.zip"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+  media:
+    if: ${{ always() && !cancelled() }}
+    needs: native
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        theme: [light, dark]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: SpanCatalog-beui-gesture-ios-simulator
-          path: ${{ runner.temp }}/SpanCatalog-beui-gesture-ios-simulator.zip
+          name: SwiftUI-gestures-native-raw-${{ matrix.theme }}
+          path: raw-native
+      - name: Verify raw native initial and terminal pixels and exact original decoded samples
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          python3 packages/swift/scripts/encode_dual_source_families.py --input raw-native --output gallery-videos --theme ${{ matrix.theme }} --max-display-ms 45000
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SwiftUI-gestures-real-native-vfr-${{ matrix.theme }}
+          path: gallery-videos/
+          if-no-files-found: ignore

@@ -262,3 +262,121 @@ final class SpanCatalogUITests: XCTestCase {
         gestureEvidence("swipe-list-full-action",app)
     }
 }
+
+/// Source-specific real native family recording; no fixture appearance override,
+/// synthetic route presentation, cadence marker, or component implementation change.
+final class SpanDualSourceUITests: XCTestCase {
+    override func setUpWithError() throws { continueAfterFailure = false }
+    private func open(_ id: String, _ app: XCUIApplication, themeToken: String) {
+        app.launchArguments=[]
+        app.launchEnvironment["SPAN_CAPTURE_THEME_TOKEN"]=themeToken
+        app.launch()
+        let search=app.textFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout:8))
+        search.tap(); search.typeText(id)
+        let row=app.buttons["catalog-"+id]
+        XCTAssertTrue(row.waitForExistence(timeout:8),id)
+        if !row.isHittable {app.swipeUp()}
+        XCTAssertTrue(row.isHittable,app.debugDescription); row.tap()
+        XCTAssertTrue(app.navigationBars[id].waitForExistence(timeout:8),app.debugDescription)
+    }
+    private func record(_ id:String, app:XCUIApplication, target:XCUIElement,
+                        themeToken:String, before:String, gestureStart:CGPoint?=nil,
+                        gestureEnd:CGPoint?=nil, perform:()->String) throws {
+        XCTAssertTrue(target.waitForExistence(timeout:8),app.debugDescription)
+        XCTAssertTrue(target.isHittable,app.debugDescription)
+        let token=UUID().uuidString
+        let directory=FileManager.default.urls(for:.documentDirectory,in:.userDomainMask)[0]
+        try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+        func rect(_ frame:CGRect)->[String:Double] {
+            ["x":Double(frame.minX),"y":Double(frame.minY),"width":Double(frame.width),"height":Double(frame.height)]
+        }
+        func point(_ p:CGPoint)->[String:Double] { ["x":Double(p.x),"y":Double(p.y)] }
+        func publish(_ name:String,_ payload:[String:Any]) throws {
+            try JSONSerialization.data(withJSONObject:payload).write(to:directory.appendingPathComponent(name),options:.atomic)
+        }
+        func wait(_ phase:String) throws {
+            let end=Date().addingTimeInterval(90)
+            while Date()<end {
+                if let data=try? Data(contentsOf:directory.appendingPathComponent("span-capture-command.json")),
+                   let value=(try? JSONSerialization.jsonObject(with:data)) as? [String:String],
+                   value["token"]==token {
+                    if value["phase"]==phase { return }
+                    if value["phase"]=="failed" { XCTFail("Native host recording failed"); throw NSError(domain:"SpanDualSource",code:1) }
+                }
+                Thread.sleep(forTimeInterval:0.08)
+            }
+            XCTFail("Missing native recording acknowledgement");throw NSError(domain:"SpanDualSource",code:2)
+        }
+        Thread.sleep(forTimeInterval:0.8)
+        let center=CGPoint(x:target.frame.midX,y:target.frame.midY)
+        try publish("span-capture-ready.json",["id":id,"token":token,"themeProbeToken":themeToken,
+            "assertionScope":"nativeStateAsserted","actualBefore":before,
+            "targetLabel":target.label,"appFrame":rect(app.frame),"targetFrame":rect(target.frame),
+            "gestureStart":point(gestureStart ?? center),"gestureEnd":point(gestureEnd ?? center)])
+        try wait("perform")
+        let invoked=Date().timeIntervalSince1970
+        let after=perform()
+        Thread.sleep(forTimeInterval:0.8)
+        try publish("span-capture-done.json",["id":id,"token":token,"actualBefore":before,
+            "actualAfter":after,"gestureInvokedEpoch":invoked,"assertionScope":"nativeStateAsserted"])
+        try wait("finished")
+        print("SPAN_CAPTURE_DONE|" + id)
+    }
+    private func coord(_ p:CGPoint, app:XCUIApplication)->XCUICoordinate {
+        app.coordinate(withNormalizedOffset:.zero).withOffset(CGVector(dx:p.x-app.frame.minX,dy:p.y-app.frame.minY))
+    }
+    func testRecordVerifiedSourceFamilies() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["SPAN_RECORDING_ENABLED"]=="1","Dedicated native recording workflow only")
+        let requested=(ProcessInfo.processInfo.environment["SPAN_RECORD_COMPONENTS"] ?? "").split(separator:",").map(String.init)
+        XCTAssertFalse(requested.isEmpty)
+        XCTAssertEqual(Set(requested).count,requested.count)
+        let app=XCUIApplication()
+        for id in requested {
+            let themeToken=UUID().uuidString
+            open(id,app,themeToken:themeToken)
+            defer {app.terminate()}
+            switch id {
+
+            case "motion-card":
+                let card=app.buttons["Review order"],state=app.staticTexts["motion-card-state"]
+                XCTAssertTrue(card.waitForExistence(timeout:5));XCTAssertFalse(card.isSelected);XCTAssertEqual(state.label,"Not selected")
+                try record(id,app:app,target:card,themeToken:themeToken,before:state.label) {
+                    card.tap();XCTAssertTrue(card.isSelected);XCTAssertEqual(state.label,"Selected");return state.label
+                }
+            case "motion-swipe-deck":
+                let card=app.descendants(matching:.any).matching(identifier:"Design").firstMatch
+                XCTAssertTrue(card.waitForExistence(timeout:5));if !card.isHittable {app.swipeUp()}
+                let state=app.staticTexts["motion-deck-decision"];XCTAssertEqual(state.label,"No decision")
+                let start=CGPoint(x:card.frame.midX,y:card.frame.midY),finish=CGPoint(x:start.x+145,y:start.y+25)
+                try record(id,app:app,target:card,themeToken:themeToken,before:state.label,gestureStart:start,gestureEnd:finish) {
+                    coord(start,app:app).press(forDuration:0.05,thenDragTo:coord(finish,app:app),withVelocity:.slow,thenHoldForDuration:0)
+                    XCTAssertEqual(state.label,"Liked Design");return state.label
+                }
+            case "motion-sortable-stack":
+                let state=app.staticTexts["motion-sort-order"]
+                XCTAssertEqual(state.label,"Order: Design, Build, Review")
+                let grip=app.descendants(matching:.any).matching(identifier:"Drag handle Design").firstMatch
+                XCTAssertTrue(grip.waitForExistence(timeout:5));if !grip.isHittable {app.swipeUp()}
+                let start=CGPoint(x:grip.frame.midX,y:grip.frame.midY),finish=CGPoint(x:start.x,y:start.y+130)
+                try record(id,app:app,target:grip,themeToken:themeToken,before:state.label,gestureStart:start,gestureEnd:finish) {
+                    coord(start,app:app).press(forDuration:0.05,thenDragTo:coord(finish,app:app),withVelocity:.slow,thenHoldForDuration:0)
+                    XCTAssertEqual(state.label,"Order: Build, Review, Design");return state.label
+                }
+            case "motion-swipeable-list":
+                let build=app.staticTexts["Build"],state=app.staticTexts["motion-list-action"],rows=app.staticTexts["motion-list-rows"]
+                XCTAssertTrue(build.waitForExistence(timeout:5));XCTAssertEqual(rows.label,"Rows: 3")
+                let start=CGPoint(x:app.frame.minX+app.frame.width*0.85,y:build.frame.midY)
+                let finish=CGPoint(x:app.frame.minX+app.frame.width*0.15,y:build.frame.midY)
+                try record(id,app:app,target:build,themeToken:themeToken,before:"Rows: 3; "+state.label,gestureStart:start,gestureEnd:finish) {
+                    coord(start,app:app).press(forDuration:0.05,thenDragTo:coord(finish,app:app),withVelocity:.slow,thenHoldForDuration:0)
+                    XCTAssertEqual(state.label,"Delete Build · Full swipe")
+                    let deadline=Date().addingTimeInterval(3)
+                    while Date()<deadline && rows.label != "Rows: 2" {Thread.sleep(forTimeInterval:0.1)}
+                    XCTAssertEqual(rows.label,"Rows: 2");return rows.label+"; "+state.label
+                }
+            default: XCTFail("Unexpected source family: "+id)
+            }
+        }
+    }
+}
