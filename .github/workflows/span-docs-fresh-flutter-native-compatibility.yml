@@ -26,7 +26,7 @@ jobs:
           gh api repos/rsmp15/span/actions/artifacts/$artifact/zip >/tmp/fresh-flutter-source.zip
           echo "$(jq -r .artifactSha256 "$config")  /tmp/fresh-flutter-source.zip" | sha256sum -c
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
-      - name: Actual native source sample and exact VP9 qualification
+      - name: Actual native samples and exact VP9 with same-transfer RGB diagnostic
         run: python3 packages/docs-web/scripts/pack-fresh-flutter-themes.py packages/docs-web/scripts/fresh-flutter-${{ matrix.theme }}.json /tmp/fresh-flutter-source.zip /tmp/flutter-fresh-canonical
       - name: Install browser verifier dependencies
         working-directory: packages/docs-web

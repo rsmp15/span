@@ -67,7 +67,14 @@ for r in raw["results"]:
  score=float(re.findall(r"All:([0-9.]+)",sr.stderr)[-1]);assert score>=.97
  for label,i in [("first",0),("last",len(frames)-1)]:
   dest=out/"evidence"/f"{stem}-decoded-{label}.png"
-  subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",str(path),"-vf",f"select=eq(n\\,{i}),scale=120:260","-frames:v","1",str(dest)],check=True)
+  subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",str(path),"-vf",f"select=eq(n\\,{i}),zscale=w=120:h=260:transfer=bt709,format=gbrp","-frames:v","1",str(dest)],check=True)
+  # Diagnostic only: reference is same source BT.709 transfer RGB. Preserve decoded PNG pixel bytes; remove ancillary color tags so the browser does not apply an extra image-only transform when comparing with decoded video canvas pixels.
+  png=dest.read_bytes();parts=[png[:8]];pos=8
+  while pos<len(png):
+   n,k=struct.unpack_from(">I4s",png,pos);end=pos+12+n
+   if 65<=k[0]<=90:parts.append(png[pos:end])
+   pos=end
+  assert pos==len(png);dest.write_bytes(b"".join(parts))
  nativeExtentProof={"sourceTimeBase":"1/90000","nativePtsTicks":nativePts,"nativeFinalSampleDurationTicks":nativeLastDuration,"nativeExtentTicks":nativeExtent,"webmPresentationPtsMs":ms[:-1],"webmPresentationDurationMs":durations}
  webmMeta={"file":f"flutter/{stem}.webm","sha256":sha(webm.read_bytes()),"bytes":webm.stat().st_size,"durationMs":ms[-1],"codec":"vp9","width":540,"height":1200,"purpose":"compatibility","timelineVerification":{"frameCount":len(frames),"maxTimestampDeltaUs":round(delta)},"ssim":score,"sourceSha256":r["sha256"]}
 
