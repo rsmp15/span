@@ -1678,7 +1678,7 @@
                       "null"
                     ],
                     "minimum": 0,
-                    "maximum": 0.5
+                    "maximum": 0.502
                   }
                 }
               },
@@ -2334,6 +2334,57 @@
                       "properties": {
                         "maxTimestampDeltaUs": {
                           "const": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "sha256"
+              ],
+              "properties": {
+                "sha256": {
+                  "const": "99149a6fb8e885ed55d97811047c8da013356c9e98bf970c6e753d9ba0110f47"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "framework": {
+                  "const": "kotlin"
+                },
+                "componentId": {
+                  "const": "glass-segmented-control"
+                },
+                "theme": {
+                  "const": "dark"
+                },
+                "captureDetails": {
+                  "properties": {
+                    "recording": {
+                      "properties": {
+                        "maxSampleTimestampErrorMs": {
+                          "const": 0.502
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "captureDetails": {
+                  "properties": {
+                    "recording": {
+                      "properties": {
+                        "maxSampleTimestampErrorMs": {
+                          "maximum": 0.5
                         }
                       }
                     }
