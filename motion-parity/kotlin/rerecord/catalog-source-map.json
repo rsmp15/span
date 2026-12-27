@@ -76,7 +76,11 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
       "caseStartLine": 97,
       "caseEndLine": 97,
-      "caseText": "\"chat-attachment\" -> AttachmentsExample()"
+      "caseText": "\"chat-attachment\" -> AttachmentsExample()",
+      "delegatedSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+        "startLine": 115
+      }
     },
     {
       "componentId": "checkbox",
@@ -179,7 +183,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 45,
       "caseEndLine": 45,
-      "caseText": "\"glass-button\"->SpanGlassButton(\"Continue\",{count++;feedback=\"Pressed $count\"})"
+      "caseText": "\"glass-button\"->SpanGlassButton(\"Continue\",{count++;feedback=\"Pressed $count\"})",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-card",
@@ -188,7 +197,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 56,
       "caseEndLine": 56,
-      "caseText": "\"glass-card\"->SpanGlassCard(\"Today\",\"Your daily overview\"){Text(\"24°\",fontSize=42.sp,fontWeight=FontWeight.Light,color=SpanTheme.colors.foreground);SpanGlassButton(\"Details\",{count++;feedback=\"Details $count\"})}"
+      "caseText": "\"glass-card\"->SpanGlassCard(\"Today\",\"Your daily overview\"){Text(\"24°\",fontSize=42.sp,fontWeight=FontWeight.Light,color=SpanTheme.colors.foreground);SpanGlassButton(\"Details\",{count++;feedback=\"Details $count\"})}",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-menu",
@@ -197,7 +211,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 55,
       "caseEndLine": 55,
-      "caseText": "\"glass-menu\"->{SpanGlassButton(\"Options\",{open=!open});AnimatedVisibility(open){SpanGlassMenu(listOf(\"Copy\",\"Share\",\"Delete\"),{feedback=it;open=false},Modifier.padding(top=10.dp))}}"
+      "caseText": "\"glass-menu\"->{SpanGlassButton(\"Options\",{open=!open});AnimatedVisibility(open){SpanGlassMenu(listOf(\"Copy\",\"Share\",\"Delete\"),{feedback=it;open=false},Modifier.padding(top=10.dp))}}",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-morphing-controls",
@@ -206,7 +225,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 49,
       "caseEndLine": 49,
-      "caseText": "\"glass-morphing-controls\"->SpanGlassMorphingControls(open,{open=it},{feedback=it;open=false})"
+      "caseText": "\"glass-morphing-controls\"->SpanGlassMorphingControls(open,{open=it},{feedback=it;open=false})",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-navigation-bar",
@@ -215,7 +239,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 48,
       "caseEndLine": 48,
-      "caseText": "\"glass-navigation-bar\"->SpanGlassNavigationBar(\"Library\",{feedback=\"Back\"},{feedback=\"Done\"})"
+      "caseText": "\"glass-navigation-bar\"->SpanGlassNavigationBar(\"Library\",{feedback=\"Back\"},{feedback=\"Done\"})",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-search-bar",
@@ -224,7 +253,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 51,
       "caseEndLine": 51,
-      "caseText": "\"glass-search-bar\"->SpanGlassSearchBar(text,{text=it;feedback=if(it.isEmpty())\"Ready\" else \"Search: $it\"})"
+      "caseText": "\"glass-search-bar\"->SpanGlassSearchBar(text,{text=it;feedback=if(it.isEmpty())\"Ready\" else \"Search: $it\"})",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-segmented-control",
@@ -233,7 +267,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 52,
       "caseEndLine": 52,
-      "caseText": "\"glass-segmented-control\"->SpanGlassSegmentedControl(listOf(\"Day\",\"Week\",\"Month\"),selection,{selection=it;feedback=listOf(\"Day\",\"Week\",\"Month\")[it]})"
+      "caseText": "\"glass-segmented-control\"->SpanGlassSegmentedControl(listOf(\"Day\",\"Week\",\"Month\"),selection,{selection=it;feedback=listOf(\"Day\",\"Week\",\"Month\")[it]})",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-sheet",
@@ -242,7 +281,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 50,
       "caseEndLine": 50,
-      "caseText": "\"glass-sheet\"->{SpanGlassButton(if(open)\"Hide panel\"else\"Open panel\",{open=!open});AnimatedVisibility(open){SpanGlassSheet(Modifier.padding(top=12.dp)){Text(\"Quick actions\",fontWeight=FontWeight.Bold,color=SpanTheme.colors.foreground);SpanGlassButton(\"Done\",{open=false;feedback=\"Done\"})}}}"
+      "caseText": "\"glass-sheet\"->{SpanGlassButton(if(open)\"Hide panel\"else\"Open panel\",{open=!open});AnimatedVisibility(open){SpanGlassSheet(Modifier.padding(top=12.dp)){Text(\"Quick actions\",fontWeight=FontWeight.Bold,color=SpanTheme.colors.foreground);SpanGlassButton(\"Done\",{open=false;feedback=\"Done\"})}}}",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-slider",
@@ -251,7 +295,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 53,
       "caseEndLine": 53,
-      "caseText": "\"glass-slider\"->{SpanGlassSlider(value,{value=it;feedback=\"Volume ${(it*100).toInt()}%\"})}"
+      "caseText": "\"glass-slider\"->{SpanGlassSlider(value,{value=it;feedback=\"Volume ${(it*100).toInt()}%\"})}",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-switch",
@@ -260,7 +309,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 54,
       "caseEndLine": 54,
-      "caseText": "\"glass-switch\"->SpanGlassSwitch(enabled,{enabled=it;feedback=if(it)\"On\"else\"Off\"})"
+      "caseText": "\"glass-switch\"->SpanGlassSwitch(enabled,{enabled=it;feedback=if(it)\"On\"else\"Off\"})",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-tab-bar",
@@ -269,7 +323,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 47,
       "caseEndLine": 47,
-      "caseText": "\"glass-tab-bar\"->SpanGlassTabBar(tabs,selection,{selection=it;feedback=tabs[it]},Modifier.fillMaxWidth())"
+      "caseText": "\"glass-tab-bar\"->SpanGlassTabBar(tabs,selection,{selection=it;feedback=tabs[it]},Modifier.fillMaxWidth())",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-toolbar",
@@ -278,7 +337,12 @@
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
       "caseStartLine": 46,
       "caseEndLine": 46,
-      "caseText": "\"glass-toolbar\"->SpanGlassToolbar(listOf(\"Copy\",\"Share\",\"Edit\"),{feedback=it})"
+      "caseText": "\"glass-toolbar\"->SpanGlassToolbar(listOf(\"Copy\",\"Share\",\"Edit\"),{feedback=it})",
+      "commonBackdropSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+        "startLine": 23,
+        "endLine": 32
+      }
     },
     {
       "componentId": "glass-view",
@@ -551,7 +615,7 @@
       "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
       "caseStartLine": 106,
-      "caseEndLine": 106,
+      "caseEndLine": 110,
       "caseText": "\"motion-draggable-card\" -> {"
     },
     {
@@ -1220,7 +1284,7 @@
       "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
       "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
       "caseStartLine": 121,
-      "caseEndLine": 121,
+      "caseEndLine": 127,
       "caseText": "\"toast\"->{"
     }
   ]

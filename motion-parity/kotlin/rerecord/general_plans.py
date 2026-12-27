@@ -54,7 +54,7 @@ S={
  'motion-button':('Primary','tap','prefix','Clicks:','Clicks: 1'),
  'motion-card':('Press to select this surface.','tap','prefix','Card:','Card: Selected'),
  'motion-checkbox':('Accept terms','tap','checked','Accept terms','Checked'),
- 'motion-citations':('Sources · 2','two-taps','presence','Compose','present','Compose'),
+ 'motion-citations':('Sources · 2','two-taps','citation-selected','Compose','selected','Compose'),
  'motion-code-block':('Wrap','tap','presence','Unwrap','present'),
  'motion-color-picker':('slider','slider','visual','','visible'),
  'motion-confetti':('Celebrate','tap','transient','','visible'),
@@ -132,6 +132,7 @@ def observed(data,cid):
             candidates=[x for x in n.nodes(data) if n.bounds(x)==b]
         checked=any(n.field(x,'checked')=='true' or n.field(x,'selected')=='true' for x in candidates)
         return ('Selected' if checked else 'Unselected') if mode=='selected' else ('Checked' if checked else 'Unchecked')
+    if mode=='citation-selected':return 'selected' if sum(v==label for v in strings(data))>=2 else 'not selected'
     if mode=='prompt-sent':
         edit=next((x for x in n.nodes(data) if n.field(x,'class').endswith('EditText')),None)
         return 'sent' if match_exact(data,label) and edit is not None and n.field(edit,'text') in ('','Ask anything…') else 'not sent'
@@ -178,6 +179,12 @@ def prepare(cid,data):
             if kind in ('three-taps','reopen'):
                 tap(second);time.sleep(.6);third=n.find(n.xml(),extra[1] if kind=='three-taps' else label)
         data=n.launch(cid);b=n.find(data,label)
+    elif mode=='transient':
+        # Source actual Confetti Canvas is 120dp high immediately below the
+        # actual Celebrate button, with 12dp gallery spacing. Measure its center ROI.
+        cy=b[3]+round(12*density);half=round(115*density);cx=n.SIZE[0]//2
+        n.TRANSIENT_ROI=[cx-half,cy,cx+half,min(n.SIZE[1],cy+round(120*density))]
+        n.GEOMETRY_BASIS='actual Celebrate button bounds + pinned source 120dp confetti canvas and 12dp gallery spacing'
     elif kind=='chart':
         # The actual footer bounds identify the immediately preceding 160dp Canvas,
         # with the exact 12dp gallery item spacing. The preview content is centered.
@@ -217,4 +224,4 @@ def prepare(cid,data):
 def kwargs(cid):
     mode=S[cid][2]
     return dict(prepare_action=prepare,reader=observed,validator=lambda a,b:a==b,
-                presentation=mode=='title',visual_only=mode=='visual',transient=mode=='transient')
+                presentation=mode=='title',visual_only=mode=='visual',transient=mode=='transient',autonomous=cid in ('motion-loader','motion-loading-states','spinner','skeleton','skeleton-group'))

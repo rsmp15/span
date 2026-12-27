@@ -16,6 +16,17 @@ def toolbar_sequence(cid,data):
         native.touch(first);time.sleep(.9);native.touch(second);time.sleep(.9);native.touch(third)
     return data,first,second,action,'Share','glass-feedback','toggle-sequence'
 
+def date_dialog_sequence(cid,data):
+    b=native.find(data,'date-trigger')
+    def action():
+        native.touch(b);time.sleep(.7)
+        # Resolve the actual live modal's Confirm target in this recording,
+        # not a preflight rectangle from a different dialog instance.
+        dialog=native.xml();target=native.find(dialog,'date-confirm')
+        native.ACTUAL_DYNAMIC_BOUNDS.append({'label':'date-confirm','boundsPx':target})
+        native.touch(target)
+    return data,b,None,action,'Date selected','advanced-feedback','two-taps'
+
 def qualify(cid,theme,output,repair=False):
     native.THEME=theme
     output=output/theme;output.mkdir(exist_ok=True);(output/'kotlin').mkdir(exist_ok=True)
@@ -25,6 +36,7 @@ def qualify(cid,theme,output,repair=False):
             native.shell('cmd','uimode','night','yes' if theme=='dark' else 'no')
             kwargs={} if cid in native.PLAY else dict(prepare_action=core.prepare,reader=core.state,validator=core.valid) if cid in core.IDS else general.kwargs(cid)
             if repair and cid=='glass-toolbar':kwargs=dict(prepare_action=toolbar_sequence)
+            if repair and cid=='date-picker':kwargs=dict(prepare_action=date_dialog_sequence)
             e=native.capture(cid,output,sampled=attempt>0 or kwargs.get('presentation',False),**kwargs)
             e['file']=theme+'/'+e['file']
             e['apkSourceRun']=os.environ.get('SPAN_APK_SOURCE_RUN',os.environ['GITHUB_RUN_ID']);e['apkSha256']=os.environ.get('SPAN_APK_SHA256')

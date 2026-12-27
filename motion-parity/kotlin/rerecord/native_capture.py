@@ -37,7 +37,7 @@ PLAY = {
     'motion-draggable-card': ('draggable-card','drag','Dropped: ','advanced-feedback',None),
 }
 PACKAGE='dev.span.catalog';SIZE=(720,1280)
-THEME='light';RECORD_START=None;INPUTS=[];INITIAL_IME_DISMISSED=False;GEOMETRY_BASIS='actual native accessibility target bounds'
+THEME='light';RECORD_START=None;INPUTS=[];INITIAL_IME_DISMISSED=False;TRANSIENT_ROI=None;ACTUAL_DYNAMIC_BOUNDS=[];GEOMETRY_BASIS='actual native accessibility target bounds'
 PRODUCT_SOURCE='ccafd40fe480fb6872881ebcc90efd44415a8a1b'
 
 def run(*args,timeout=30,binary=False):
@@ -190,6 +190,25 @@ def endpoint_pixels(before,after,last):
     ea=sum(ImageStat.Stat(ImageChops.difference(c,b),mask).mean)/3
     return {'changedPixels':count,'lastToBeforeMeanRGB':eb,'lastToAfterMeanRGB':ea,
         'status':'actual endpoint visually closer to after' if ea+2<eb else 'ambiguous or stale actual endpoint'}
+def transient_roi_proof(raw,before_png,pts,roi):
+    if not roi:raise RuntimeError('Actual transient source ROI not established')
+    x1,y1,x2,y2=(int(v)//2*2 for v in roi);roi=[x1,y1,x2,y2];w=x2-x1;h=y2-y1
+    if w<1 or h<1:raise RuntimeError('Invalid actual source ROI')
+    original=Image.open(before_png).convert('RGB').crop((x1,y1,x2,y2))
+    decoded=run('ffmpeg','-v','error','-i',str(raw),'-map','0:v:0','-vf',f'crop={w}:{h}:{x1}:{y1}','-fps_mode','passthrough','-pix_fmt','rgb24','-f','rawvideo','-',binary=True,timeout=60)
+    size=w*h*3
+    if len(decoded)!=size*len(pts):raise RuntimeError('Actual transient ROI raw decoded frame count mismatch')
+    changed=[]
+    for i in range(len(pts)):
+        frame=Image.frombytes('RGB',(w,h),decoded[i*size:(i+1)*size])
+        rgb=ImageChops.difference(frame,original).split()
+        mask=ImageChops.lighter(ImageChops.lighter(rgb[0],rgb[1]),rgb[2]).point(lambda p:255 if p>=24 else 0)
+        changed.append(mask.histogram()[255])
+    best=max(range(len(changed)),key=lambda i:changed[i])
+    result={'roiPx':roi,'maxChangedPixels':changed[best],'actualChangedFrameCount':sum(k>=20 for k in changed),
+            'maxChangedOriginalPtsSeconds':pts[best],'actualChangedPixelsPerOriginalFrame':changed}
+    if result['maxChangedPixels']<50 or result['actualChangedFrameCount']<2:raise RuntimeError('Actual transient source ROI motion not observed '+str(result))
+    return result
 def pt(b,f=.5,g=.5):return (round(b[0]+(b[2]-b[0])*f),round(b[1]+(b[3]-b[1])*g))
 def touch(b):
     x,y=pt(b);shell('input','tap',x,y)
@@ -271,9 +290,9 @@ def record_sampled(raw,tmp,action,seconds,presentation=False):
         sampleElapsedMs=[round((t-frames[0][0])*1000,3) for t,_ in frames],
         firstActualSampleHostSeconds=round(frames[0][0]-start,6),sampleOriginalFiles=[{'file':p.name,'sha256':sha(p)} for _,p in frames])
 
-def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual_feedback,validator=valid_state,presentation=False,visual_only=False,transient=False):
-    global RECORD_START,INPUTS,GEOMETRY_BASIS,INITIAL_IME_DISMISSED
-    INPUTS=[];INITIAL_IME_DISMISSED=False;GEOMETRY_BASIS='actual native accessibility target bounds'
+def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual_feedback,validator=valid_state,presentation=False,visual_only=False,transient=False,autonomous=False):
+    global RECORD_START,INPUTS,GEOMETRY_BASIS,INITIAL_IME_DISMISSED,TRANSIENT_ROI,ACTUAL_DYNAMIC_BOUNDS
+    INPUTS=[];INITIAL_IME_DISMISSED=False;TRANSIENT_ROI=None;ACTUAL_DYNAMIC_BOUNDS=[];GEOMETRY_BASIS='actual native accessibility target bounds'
     data=launch(component);data,b,second,action,expected,tag,kind=prepare_action(component,data)
     before=reader(data,tag)
     if not (presentation or visual_only or transient) and validator(before,expected):raise RuntimeError("Initial state already equals target")
@@ -305,7 +324,12 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
             finally:
                 if rec.poll() is None:rec.terminate();rec.wait(timeout=8)
             adb('pull',remote,raw);shell('rm','-f',remote)
-        post,actual=await_feedback(tag,expected,reader=reader,validator=validator)
+        try:post,actual=await_feedback(tag,expected,reader=reader,validator=validator)
+        except Exception:
+            try:
+                (evidence/(component+'-failed-after.xml')).write_text(xml());snap(evidence/(component+'-failed-after.png'))
+            except Exception:pass
+            raise
         (evidence/(component+'-after.xml')).write_text(post);snap(after_png)
         final_theme=theme_proof(after_png)
         raw_info=json.loads(run('ffprobe','-v','error','-show_streams','-show_format','-of','json',str(raw)))
@@ -340,12 +364,14 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
         assert duration+1>=round(output_pts[-1]*1000),'Container duration shorter than actual final presentation PTS'
         hashes=run('ffmpeg','-v','error','-i',str(path),'-f','framemd5','-',timeout=50)
         unique=len({line.rsplit(',',1)[-1].strip() for line in hashes.splitlines() if line and not line.startswith('#')})
-        if unique<(1 if presentation else 4 if transient else 2):raise RuntimeError("Native video lacks actual state-change frames")
+        if unique<(3 if autonomous else 1 if presentation else 4 if transient else 2):raise RuntimeError("Native video lacks actual state-change frames")
+        if component.startswith('motion-') and not presentation and not sampled and (len(raw_pts)<8 or unique<3):raise RuntimeError('Sparse original native motion capture; retry actual measured framebuffer acquisition')
         # Actual last decoded frame and pre/post screen evidence, for visual review.
         run('ffmpeg','-y','-v','error','-i',str(path),'-vf','reverse','-frames:v','1',str(evidence/(component+'-last.png')),timeout=90)
         actual_change=end_frame_similarity(before_png,after_png)
         if visual_only and (not INPUTS or actual_change<.30):raise RuntimeError(f'Actual visual state change not established: {actual_change:.3f}')
         if transient and not INPUTS:raise RuntimeError('Actual transient interaction not delivered')
+        transient_proof=transient_roi_proof(raw,before_png,raw_pts,TRANSIENT_ROI) if transient else None
         actual_endpoint=endpoint_pixels(before_png,after_png,evidence/(component+'-last.png'))
         if not (presentation or transient) and actual_endpoint['status']!='actual endpoint visually closer to after':raise RuntimeError('Actual terminal pixels did not establish observed endpoint '+str(actual_endpoint))
         end_diff=end_frame_similarity(evidence/(component+'-last.png'),after_png)
@@ -377,7 +403,7 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
                     device=dict(platform='android',name=shell('getprop','ro.product.model'),osVersion=shell('getprop','ro.build.version.release'),simulator=True),
                     interaction=f'Native {kind}; actual state {before!r} → {actual!r}',durationMs=duration,width=720,height=1280,
                     bytes=path.stat().st_size,sha256=sha(path),capturedAt=datetime.now(timezone.utc).isoformat(),theme=THEME,themeProof={'before':initial_theme,'after':final_theme,'actualThemeRoute':'span-capture-'+THEME,'actualInitialImeDismissed':INITIAL_IME_DISMISSED},
-                    presentationOnly=presentation,visualOnlyEvidence=visual_only,transientVisualEvidence=transient,actualBeforeAfterMeanRGBDifference=actual_change,actualEndpointPixelEvidence=actual_endpoint,geometryBasis=GEOMETRY_BASIS,actualNativeInputs=INPUTS,clickOverlay='none in raw or native presentation derivative',
+                    presentationOnly=presentation,autonomousMotionEvidence={'originalDistinctDecodedFrames':unique} if autonomous else None,visualOnlyEvidence=visual_only,transientVisualEvidence=transient,actualTransientRoiProof=transient_proof,actualBeforeAfterMeanRGBDifference=actual_change,actualEndpointPixelEvidence=actual_endpoint,geometryBasis=GEOMETRY_BASIS,actualNativeInputs=INPUTS,actualDynamicTargetBounds=ACTUAL_DYNAMIC_BOUNDS,clickOverlay='none in raw or native presentation derivative',
                     rawEvidence={'nativeFrameClockStatus':native_clock.get('status') if native_clock else 'SAMPLED_HOST_MONOTONIC_MIDPOINT','file':str(rawfile.relative_to(dest)),'sha256':sha(rawfile),'frameReceipt':str(raw_receipt.relative_to(dest)),'frameReceiptSha256':sha(raw_receipt),'actualFramebufferArchive':str(sampled_zip.relative_to(dest)) if sampled_zip else None,'actualFramebufferArchiveSha256':sha(sampled_zip) if sampled_zip else None},
                     gestureBoundsPx=b,secondaryGestureBoundsPx=second,gestureDispatchSecondsAfterHostRecordStart=dispatch,
                     recording=dict(primaryPresentationMode='byte-identical original raw H264',rawPresentationExtentMs=round(raw_extent*1000,6),presentationExtentMs=round(raw_extent*1000,6),rawFinalPacketDurationMs=round(last_interval,6),presentationFinalPacketDurationMs=round(last_interval,6),terminalSampleIntervalDeltaMs=0,terminalActualScreenshotMeanRGBDifference=end_diff,nativeSourceDurationMs=round(dur*1000),timelineScale=1.0,normalizedDurationMs=duration,finalFrameHoldMs=0,
