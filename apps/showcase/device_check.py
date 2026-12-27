@@ -296,15 +296,31 @@ def seeded_attachment():
     adb("shell","am","broadcast","-a","android.intent.action.MEDIA_SCANNER_SCAN_FILE","-d","file:///sdcard/Download/"+filename)
     return filename
 
-def select_embedded_attachment(language,trigger,status):
-    filename=seeded_attachment()
-    tap(trigger);time.sleep(2);shot("expanded-"+language+"-picker-open")
+def require_documentsui():
     root=dump()
     assert not any(matches(node,"Could not open file picker") for node in root.iter("node")),"Actual Flutter picker launch failed"
     active=adb("shell","dumpsys","activity","activities").decode(errors="replace")
     resumed=[line for line in active.splitlines() if "mResumedActivity" in line or "topResumedActivity" in line]
     assert any("documentsui" in line.lower() for line in resumed),"No actual DocumentsUI activity on picker launch"
     assert any("documentsui" in (node.get("package") or "").lower() for node in root.iter("node")),"No actual DocumentsUI accessibility package"
+    return root
+
+def cancel_flutter_attachment():
+    tap("Add attachment");time.sleep(2);require_documentsui();shot("expanded-flutter-picker-cancel-open")
+    adb("shell","input","keyevent","KEYCODE_BACK")
+    find("Selection cancelled",30)
+    find("Add attachment",30,lambda n:n.get("enabled")=="true" and n.get("clickable")=="true")
+    focus=adb("shell","dumpsys","activity","activities").decode(errors="replace")
+    assert any("dev.span.showcase" in line for line in focus.splitlines() if "mResumedActivity" in line or "topResumedActivity" in line),"Cancelled DocumentsUI did not return to host"
+    shot("expanded-flutter-picker-cancelled")
+    log=adb("logcat","-d","-s","SpanHost:I","*:S").decode(errors="replace")
+    assert log.count("MainActivity picker callback request=222 result=0 handled=true")==1,"Actual cancellation did not reach native engine exactly once"
+    assert log.count("Flutter activity result request=222 result=0 handled=true")==1,"Actual Flutter cancellation callback not handled exactly once"
+
+def select_embedded_attachment(language,trigger,status):
+    filename=seeded_attachment()
+    tap(trigger);time.sleep(2);shot("expanded-"+language+"-picker-open")
+    root=require_documentsui()
     selected=False
     for _ in range(10):
         root=dump()
@@ -345,8 +361,9 @@ def select_embedded_attachment(language,trigger,status):
         native_log=adb("logcat","-d","-s","SpanHost:I","*:S").decode(errors="replace")
         assert "Flutter file selector registered: true" in native_log
         assert "Flutter ActivityControlSurface attached" in native_log
-        assert "Flutter activity result request=222 result=-1 handled=true" in native_log,"Actual Flutter file_selector OS callback not forwarded/handled"
-        (out/"expanded-flutter-picker-bridge.txt").write_text("\n".join(line for line in native_log.splitlines() if "Flutter file selector registered" in line or "Flutter ActivityControlSurface attached" in line or "Flutter activity result request=" in line))
+        assert native_log.count("Flutter activity result request=222 result=-1 handled=true")==1,"Actual Flutter file_selector OS callback not forwarded/handled exactly once"
+        assert native_log.count("MainActivity picker callback request=222 result=-1 handled=true")==1,"Actual MainActivity picker result not handled exactly once"
+        (out/"expanded-flutter-picker-bridge.txt").write_text("\n".join(line for line in native_log.splitlines() if "Flutter file selector registered" in line or "Flutter ActivityControlSurface attached" in line or "Flutter activity result request=" in line or "MainActivity picker callback" in line))
     print(language,"native document picker returned seeded local filename to embedded host")
 
 def tap_native_editable(hint):
@@ -420,26 +437,26 @@ def expanded_examples(documentation,flutter_registered,kotlin_registered):
             tap("language-kotlin");find("Kotlin · Live native family example",60)
             find("Page: coast",30);tap("Next ›");find("Page: summit",40);shot("expanded-kotlin-parallax-after")
         if not supported("motion-parallax-carousel","kotlin"):unavailable_source("kotlin")
-    if "chat-attachment" in documentation:
-        open_catalog_component("Chat Attachment")
-        if actual("chat-attachment","flutter"):
-            find("Flutter · Live native family example",60)
-            find("Add attachment",60);shot("expanded-flutter-attachment-before");select_embedded_attachment("flutter","Add attachment","1 attached")
-        if not supported("chat-attachment","flutter"):unavailable_source("flutter")
-        if actual("chat-attachment","kotlin"):
-            tap("language-kotlin");find("Kotlin · Live native family example",60)
-            find("Span-sample-note.txt",30);find("1 attachment(s)",30);shot("expanded-kotlin-attachment-before")
-            tap("Remove");find("0 attachment(s)",30);shot("expanded-kotlin-attachment-after")
-            select_embedded_attachment("kotlin","+ Attach files","1 attachment(s)")
-            tap("Remove");find("0 attachment(s)",30)
-        if not supported("chat-attachment","kotlin"):unavailable_source("kotlin")
 
 adb("shell","am","force-stop","dev.span.showcase")
+adb("logcat","-c")
 adb("shell","monkey","-p","dev.span.showcase","-c","android.intent.category.LAUNCHER","1")
 find("Components",80);shot("01-home")
 tap("Components")
 find("Button",45);shot("02-component-list")
-tap("Button")
+# Highest-risk native product gate first; all previous physical checks follow.
+open_catalog_component("Chat Attachment")
+find("Flutter · Live native family example",60)
+find("Add attachment",60);shot("expanded-flutter-attachment-before")
+cancel_flutter_attachment()
+select_embedded_attachment("flutter","Add attachment","1 attached")
+tap("language-kotlin");find("Kotlin · Live native family example",60)
+find("Span-sample-note.txt",30);find("1 attachment(s)",30);shot("expanded-kotlin-attachment-before")
+tap("Remove");find("0 attachment(s)",30);shot("expanded-kotlin-attachment-after")
+select_embedded_attachment("kotlin","+ Attach files","1 attachment(s)")
+tap("Remove");find("0 attachment(s)",30)
+# Return to the exact prior original Button flow and preserve every gate.
+open_catalog_component("Button")
 find("Flutter · Live native focused example",60)
 find("Small Button",60);shot("03-flutter-live")
 tap("Small Button")

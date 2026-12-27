@@ -49,6 +49,7 @@ import io.flutter.embedding.android.FlutterView
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
 import java.io.File
+import java.lang.ref.WeakReference
 
 private val kotlinNativeIds=(componentIds+motionComponentIds+glassComponentIds+advancedComponentIds).distinct().sorted()
 class SpanPreviewPackage:ReactPackage {
@@ -77,6 +78,21 @@ class SpanNativePreviewManager:SimpleViewManager<SpanNativePreview>(){
  @ReactProp(name="bytes") fun bytes(v:SpanNativePreview,x:Int){v.bytes=x}
  override fun onAfterUpdateTransaction(view:SpanNativePreview){super.onAfterUpdateTransaction(view);view.update()}
  override fun onDropViewInstance(view:SpanNativePreview){view.dispose();super.onDropViewInstance(view)}
+}
+// Actual file_selector_android 0.5.2+13 uses request 222 with Activity.startActivityForResult.
+// The RN ThemedReactContext listener was not invoked in the proved Expo host.
+// Route precisely that request from the generated Android Activity itself.
+// Weak references and identity checks avoid leaking a destroyed Activity/preview.
+object SpanFlutterActivityResultBridge {
+ const val FILE_SELECTOR_REQUEST=222
+ private var host:WeakReference<Activity>?=null
+ private var preview:WeakReference<SpanNativePreview>?=null
+ fun attach(activity:Activity,view:SpanNativePreview){host=WeakReference(activity);preview=WeakReference(view)}
+ fun detach(view:SpanNativePreview){if(preview?.get()===view){host=null;preview=null}}
+ fun dispatch(activity:Activity,requestCode:Int,resultCode:Int,data:Intent?):Boolean {
+   if(requestCode!=FILE_SELECTOR_REQUEST || host?.get()!==activity)return false
+   return preview?.get()?.dispatchFlutterActivityResult(requestCode,resultCode,data)?:false
+ }
 }
 class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout(reactContext),LifecycleEventListener,ActivityEventListener{
  var framework="";var componentId="";var variant="";var theme="light";var file="";var sha256="";var bytes=0
@@ -112,15 +128,22 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
    val lifecycle=(host as? LifecycleOwner)?.lifecycle ?: run{android.util.Log.e("SpanHost","Flutter activity lifecycle unavailable");return}
    e.activityControlSurface.attachToActivity(object:ExclusiveAppComponent<Activity>{
      override fun getAppComponent():Activity=host
-     override fun detachFromFlutterEngine(){activityAttached=false;flutter?.detachFromFlutterEngine()}
+     override fun detachFromFlutterEngine(){SpanFlutterActivityResultBridge.detach(this@SpanNativePreview);activityAttached=false;flutter?.detachFromFlutterEngine()}
    },lifecycle)
-   activityAttached=true;android.util.Log.i("SpanHost","Flutter ActivityControlSurface attached")
+   activityAttached=true;SpanFlutterActivityResultBridge.attach(host,this);android.util.Log.i("SpanHost","Flutter ActivityControlSurface attached")
+ }
+ fun dispatchFlutterActivityResult(requestCode:Int,resultCode:Int,data:Intent?):Boolean {
+   if(!activityAttached)return false
+   val handled=engine?.activityControlSurface?.onActivityResult(requestCode,resultCode,data)?:false
+   // No URI, filename, or user data in the native diagnostic.
+   android.util.Log.i("SpanHost","Flutter activity result request="+requestCode+" result="+resultCode+" handled="+handled)
+   return handled
  }
  override fun onActivityResult(activity:Activity,requestCode:Int,resultCode:Int,data:Intent?){
-   if(activityAttached&&activity===reactContext.currentActivity){
-     val handled=engine?.activityControlSurface?.onActivityResult(requestCode,resultCode,data)?:false
-     // No URI, filename, or user data in the native diagnostic.
-     android.util.Log.i("SpanHost","Flutter activity result request="+requestCode+" result="+resultCode+" handled="+handled)
+   // The real Android MainActivity owns request 222 exactly once. React may
+   // independently forward other results for other ActivityAware plugins.
+   if(requestCode!=SpanFlutterActivityResultBridge.FILE_SELECTOR_REQUEST&&activity===reactContext.currentActivity){
+     dispatchFlutterActivityResult(requestCode,resultCode,data)
    }
  }
  override fun onNewIntent(intent:Intent){if(activityAttached)engine?.activityControlSurface?.onNewIntent(intent)}
@@ -164,7 +187,7 @@ class SpanNativePreview(private val reactContext:ThemedReactContext):FrameLayout
    }.start()
  }
  
- private fun release(){video?.stopPlayback();video=null;compose?.disposeComposition();compose=null;flutter?.detachFromFlutterEngine();flutter=null;if(activityAttached){engine?.activityControlSurface?.detachFromActivity();activityAttached=false};engine?.lifecycleChannel?.appIsDetached();engine?.destroy();engine=null;removeAllViews()}
+ private fun release(){SpanFlutterActivityResultBridge.detach(this);video?.stopPlayback();video=null;compose?.disposeComposition();compose=null;flutter?.detachFromFlutterEngine();flutter=null;if(activityAttached){engine?.activityControlSurface?.detachFromActivity();activityAttached=false};engine?.lifecycleChannel?.appIsDetached();engine?.destroy();engine=null;removeAllViews()}
  fun dispose(){release();reactContext.removeLifecycleEventListener(this);reactContext.removeActivityEventListener(this)}
  override fun onHostResume(){if(previousKey.isEmpty())update();engine?.lifecycleChannel?.appIsResumed()}
  override fun onHostPause(){engine?.lifecycleChannel?.appIsPaused();video?.pause()}

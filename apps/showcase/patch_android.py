@@ -77,6 +77,28 @@ p=names[0];text=p.read_text()
 anchor="PackageList(this).packages.apply {"
 if text.count(anchor)!=1:raise RuntimeError("Generated React package anchor changed")
 p.write_text(text.replace(anchor,anchor+"\n              add(dev.span.host.SpanPreviewPackage())",1))
+# Exact generated Activity in the prior native host had no result override.
+# RN dispatches ActivityEventListeners on its ReactApplicationContext, not
+# the ThemedReactContext's inherited listener set. Receive the real Android
+# picker result directly, once, before forwarding all requests to Expo/RN.
+activities=[f for f in main.rglob("MainActivity.kt") if "package dev.span.showcase" in f.read_text()]
+if len(activities)!=1:raise RuntimeError(f"Expected one exact generated host MainActivity.kt: {activities}")
+activity=activities[0];source=activity.read_text()
+activity_anchor="class MainActivity : ReactActivity() {"
+assert source.count(activity_anchor)==1 and "override fun onActivityResult(" not in source,"Unexpected generated MainActivity result hook"
+activity_hook="""
+  override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+    // The actual Flutter plugin uses Activity.startActivityForResult request 222.
+    // The narrow direct bridge avoids a duplicate RN listener delivery.
+    if (requestCode == dev.span.host.SpanFlutterActivityResultBridge.FILE_SELECTOR_REQUEST) {
+      val handled = dev.span.host.SpanFlutterActivityResultBridge.dispatch(this, requestCode, resultCode, data)
+      android.util.Log.i("SpanHost", "MainActivity picker callback request=" + requestCode + " result=" + resultCode + " handled=" + handled)
+    }
+    // Keep the original Expo/RN result delegate and AndroidX ActivityResultRegistry.
+    super.onActivityResult(requestCode, resultCode, data)
+  }
+"""
+activity.write_text(source.replace(activity_anchor,activity_anchor+"\n"+activity_hook,1))
 native=main/"dev/span/host";native.mkdir(parents=True,exist_ok=True)
 shutil.copy2(overlay/"SpanPreviewPackage.kt",native/"SpanPreviewPackage.kt")
 shutil.copy2(overlay/"FocusedSpanExample.kt",native/"FocusedSpanExample.kt")
