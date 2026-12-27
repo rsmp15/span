@@ -25,7 +25,7 @@ def qualify(cid,theme,output,repair=False):
         try:
             kwargs={} if cid in native.PLAY else dict(prepare_action=core.prepare,reader=core.state,validator=core.valid) if cid in core.IDS else general.kwargs(cid)
             if repair and cid=='glass-toolbar':kwargs=dict(prepare_action=toolbar_sequence)
-            e=native.capture(cid,output,sampled=attempt>0,**kwargs)
+            e=native.capture(cid,output,sampled=attempt>0 or kwargs.get('presentation',False),**kwargs)
             e['file']=theme+'/'+e['file']
             e['apkSourceRun']=os.environ.get('SPAN_APK_SOURCE_RUN',os.environ['GITHUB_RUN_ID']);e['apkSha256']=os.environ.get('SPAN_APK_SHA256')
             e['nativeTouchSettings']={'show_touches':0,'pointer_location':0}

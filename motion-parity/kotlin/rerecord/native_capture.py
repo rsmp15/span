@@ -153,7 +153,7 @@ def launch(component):
                 focused=any(field(x,'class').endswith('EditText') and field(x,'focused')=='true' for x in nodes(data))
                 if focused:
                     actual=theme_proof(io.BytesIO(adb('exec-out','screencap','-p',binary=True)))
-                    if actual['actualMarginPixelMatchFraction']<.8:
+                    if actual['actualMarginPixelMatchFraction']<.98:
                         shell('input','keyevent','4');time.sleep(.45)
                         refreshed=xml()
                         if not any(field(x,'text')==title for x in nodes(refreshed)):raise RuntimeError('Actual route changed while dismissing initial IME')
@@ -311,13 +311,21 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
         raw_info=json.loads(run('ffprobe','-v','error','-show_streams','-show_format','-of','json',str(raw)))
         dur=float(raw_info['format']['duration'])
         if dur<2.0 or dur>seconds+.4:raise RuntimeError(f'Raw duration invalid: {dur:.3f}')
-        # Keep actual hardware timestamps. Encode compatible H264 without adding or interpolating frames.
+        # Primary presentation is the byte-identical genuine raw H264. Never
+        # re-encode a final sample interval, invent a tail, or alter original PTS.
         path=dest/'kotlin'/(component+'.mp4')
-        run('ffmpeg','-y','-v','error','-i',str(raw),'-an','-vf','setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2','-fps_mode','vfr','-video_track_timescale','1000','-c:v','libx264','-bf','0','-enc_time_base','1:1000','-crf','21','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',str(path),timeout=100)
-        info=json.loads(run('ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)))
+        shutil.copyfile(raw,path)
+        info=raw_info
         stream=next(x for x in info['streams'] if x['codec_type']=='video');duration=round(float(info['format']['duration'])*1000)
         assert stream['width']==720 and stream['height']==1280 and stream['codec_name']=='h264' and stream['pix_fmt']=='yuv420p'
         assert 2000<=duration<=7500,f'Duration {duration}'
+        packets=json.loads(run('ffprobe','-v','error','-select_streams','v:0','-show_packets','-show_entries','packet=pts_time,dts_time,duration_time','-of','json',str(raw)))['packets']
+        assert packets and all(x['pts_time']==x['dts_time'] for x in packets),'Original raw B-frame/reordered DTS needs separate compatible review'
+        assert all(float(a['pts_time'])<float(b['pts_time']) for a,b in zip(packets,packets[1:])),'Original raw presentation PTS not strictly ordered'
+        raw_extent=max(float(x['pts_time'])+float(x['duration_time']) for x in packets)
+        last_interval=float(packets[-1]['duration_time'])*1000
+        assert abs(raw_extent-float(info['format']['duration']))<=.0011,'Original raw container extent differs from its actual coded sample extent'
+        assert sha(path)==sha(raw),'Byte-identical original raw presentation failed'
         def presentation_timestamps(media):
             frame_info=json.loads(run('ffprobe','-v','error','-select_streams','v:0','-show_frames','-show_entries','frame=best_effort_timestamp_time','-of','json',str(media)))
             return [float(x['best_effort_timestamp_time']) for x in frame_info['frames']]
@@ -372,6 +380,6 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
                     presentationOnly=presentation,visualOnlyEvidence=visual_only,transientVisualEvidence=transient,actualBeforeAfterMeanRGBDifference=actual_change,actualEndpointPixelEvidence=actual_endpoint,geometryBasis=GEOMETRY_BASIS,actualNativeInputs=INPUTS,clickOverlay='none in raw or native presentation derivative',
                     rawEvidence={'nativeFrameClockStatus':native_clock.get('status') if native_clock else 'SAMPLED_HOST_MONOTONIC_MIDPOINT','file':str(rawfile.relative_to(dest)),'sha256':sha(rawfile),'frameReceipt':str(raw_receipt.relative_to(dest)),'frameReceiptSha256':sha(raw_receipt),'actualFramebufferArchive':str(sampled_zip.relative_to(dest)) if sampled_zip else None,'actualFramebufferArchiveSha256':sha(sampled_zip) if sampled_zip else None},
                     gestureBoundsPx=b,secondaryGestureBoundsPx=second,gestureDispatchSecondsAfterHostRecordStart=dispatch,
-                    recording=dict(terminalActualScreenshotMeanRGBDifference=end_diff,nativeSourceDurationMs=round(dur*1000),timelineScale=1.0,normalizedDurationMs=duration,finalFrameHoldMs=0,
-                        method=('Actual Android framebuffer captures at measured real timestamps; VFR H264 encoding, no synthetic frames or tail hold' if sampled else 'Actual Android screenrecord, original VFR timestamps; H264 compatible encode only'),distinctDecodedFrames=unique,encodedBFrames=0,originalPresentationFrameCount=len(raw_pts),maxOriginalPresentationPtsErrorMs=round(max_pts_error,3),maxSampleTimestampErrorMs=round(sample_error,3) if sample_error is not None else None,**sampling),
+                    recording=dict(primaryPresentationMode='byte-identical original raw H264',rawPresentationExtentMs=round(raw_extent*1000,6),presentationExtentMs=round(raw_extent*1000,6),rawFinalPacketDurationMs=round(last_interval,6),presentationFinalPacketDurationMs=round(last_interval,6),terminalSampleIntervalDeltaMs=0,terminalActualScreenshotMeanRGBDifference=end_diff,nativeSourceDurationMs=round(dur*1000),timelineScale=1.0,normalizedDurationMs=duration,finalFrameHoldMs=0,
+                        method=('Actual Android framebuffer captures at measured real timestamps; original VFR H264 byte-identical presentation, no synthetic frames or tail hold' if sampled else 'Actual Android screenrecord original H264 byte-identical presentation, no retiming or tail hold'),distinctDecodedFrames=unique,encodedBFrames=0,originalPresentationFrameCount=len(raw_pts),maxOriginalPresentationPtsErrorMs=round(max_pts_error,3),maxSampleTimestampErrorMs=round(sample_error,3) if sample_error is not None else None,**sampling),
                     assertedBefore=before,assertedAfter=actual,beforeSha256=sha(before_png),afterSha256=sha(after_png))
