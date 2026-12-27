@@ -39,8 +39,9 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
   // Browser-rasterize the exact independent source at the same fractional CSS geometry.
   // Two contrasting backgrounds reveal genuinely opaque source pixels independently of native content.
   const afterShot=await frame.boundingBox();assert.ok(afterShot,label+" reference geometry");
+  const actualViewport=await page.screenshot();const viewportGeometry=await page.evaluate(()=>({width:innerWidth,height:innerHeight}));
   await frame.evaluate((el)=>{
-   const r=el.getBoundingClientRect(),source=el.querySelector("[data-owner-supplied-bezel]"),style=getComputedStyle(el),matrix=new DOMMatrixReadOnly(style.transform==="none"?undefined:style.transform),w=parseFloat(style.width),h=parseFloat(style.height),left=r.x+r.width/2-matrix.e-w/2,top=r.y+r.height/2-matrix.f-h/2;
+   const r=el.getBoundingClientRect(),source=el.querySelector("[data-owner-supplied-bezel]"),style=getComputedStyle(el),matrix=new DOMMatrixReadOnly(style.transform==="none"?undefined:style.transform),w=r.width/matrix.a,h=r.height/matrix.d,left=r.x+r.width/2-matrix.e-w/2,top=r.y+r.height/2-matrix.f-h/2;
    const div=document.createElement("div");div.id="span-independent-bezel-raster-reference";div.setAttribute("aria-hidden","true");
    Object.assign(div.style,{position:"fixed",left:left+"px",top:top+"px",width:w+"px",height:h+"px",transform:style.transform,transformOrigin:"center center",zIndex:"2147483647",background:"rgb(255,0,255)",margin:"0",padding:"0",border:"none",overflow:"hidden",pointerEvents:"none"});
    const im=new Image();im.src=source.getAttribute("src");Object.assign(im.style,{position:"absolute",inset:"0",width:"100%",height:"100%",objectFit:"fill",display:"block",margin:"0",padding:"0",border:"none"});div.append(im);document.body.append(div);
@@ -50,15 +51,19 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
   try{
    await expect.poll(()=>reference.locator("img").evaluate(x=>x.complete&&x.naturalWidth===1350&&x.naturalHeight===2760)).toBe(true);
    const rb=await reference.boundingBox();assert.ok(rb&&Math.abs(rb.x-afterShot.x)<.1&&Math.abs(rb.y-afterShot.y)<.1&&Math.abs(rb.width-afterShot.width)<.1&&Math.abs(rb.height-afterShot.height)<.1,label+" independent raster has identical fractional CSS geometry");
-   magenta=await reference.screenshot({path:"test-output/bezel-"+label+"-reference-opaque-mask.png"});
-   await reference.evaluate(x=>x.style.background="rgb(0,255,0)");green=await reference.screenshot();
+   await reference.screenshot({path:"test-output/bezel-"+label+"-reference-opaque-mask.png"});magenta=await page.screenshot();
+   await reference.evaluate(x=>x.style.background="rgb(0,255,0)");green=await page.screenshot();
   }finally{await reference.evaluate(x=>x.remove()).catch(()=>{});}
-  const proof=await page.evaluate(async({actualPng,magentaPng,greenPng})=>{
+  const proof=await page.evaluate(async({actualPng,magentaPng,greenPng,box,viewport})=>{
    const load=async png=>{const im=new Image();im.src="data:image/png;base64,"+png;await im.decode();return im;};
-   const [shot,refM,refG]=await Promise.all([load(actualPng),load(magentaPng),load(greenPng)]),w=shot.naturalWidth,h=shot.naturalHeight;
-   if(refM.naturalWidth!==w||refG.naturalWidth!==w||refM.naturalHeight!==h||refG.naturalHeight!==h)throw Error("Independent browser raster dimension mismatch");
-   const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{willReadFrequently:true});
-   const pix=im=>{ctx.clearRect(0,0,w,h);ctx.drawImage(im,0,0);return ctx.getImageData(0,0,w,h).data;};
+   const [shot,refM,refG]=await Promise.all([load(actualPng),load(magentaPng),load(greenPng)]),vw=shot.naturalWidth,vh=shot.naturalHeight;
+   if(refM.naturalWidth!==vw||refG.naturalWidth!==vw||refM.naturalHeight!==vh||refG.naturalHeight!==vh)throw Error("Independent same-viewport raster dimensions differ");
+   // Compare exactly one identical viewport pixel rectangle in all three real browser screenshots.
+   // No resizing/resampling and no separate locator screenshot rounding at fractional transformed edges.
+   const sx=vw/viewport.width,sy=vh/viewport.height,left=Math.floor(box.x*sx),top=Math.floor(box.y*sy),right=Math.ceil((box.x+box.width)*sx),bottom=Math.ceil((box.y+box.height)*sy),w=right-left,h=bottom-top;
+   if(left<0||top<0||right>vw||bottom>vh)throw Error("Complete actual bezel must be in visible viewport for pixel comparison");
+   const canvas=document.createElement("canvas");canvas.width=vw;canvas.height=vh;const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   const pix=im=>{ctx.clearRect(0,0,vw,vh);ctx.drawImage(im,0,0);return ctx.getImageData(left,top,w,h).data;};
    const actual=pix(shot),expected=pix(refM),opposite=pix(refG);
    const opaque=p=>Math.max(...[0,1,2].map(c=>Math.abs(expected[p+c]-opposite[p+c])))<=2;
    let total=0,count=0,close=0;const palette=new Set();
@@ -68,8 +73,8 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
     const delta=[0,1,2].map(c=>Math.abs(actual[p+c]-expected[p+c]));total+=delta[0]+delta[1]+delta[2];if(Math.max(...delta)<32)close++;
     palette.add(Math.floor(expected[p]/8)+"/"+Math.floor(expected[p+1]/8)+"/"+Math.floor(expected[p+2]/8));count++;
    }
-   return {w,h,count,palette:palette.size,mae:total/Math.max(1,count*3),close:close/Math.max(1,count),reference:"independent browser raster, two backgrounds opaque proof"};
-  },{actualPng:bytes.toString("base64"),magentaPng:magenta.toString("base64"),greenPng:green.toString("base64")});
+   return {w,h,count,palette:palette.size,mae:total/Math.max(1,count*3),close:close/Math.max(1,count),reference:"independent same-viewport browser raster, identical pixel rect, two backgrounds opaque proof"};
+  },{actualPng:actualViewport.toString("base64"),magentaPng:magenta.toString("base64"),greenPng:green.toString("base64"),box:afterShot,viewport:viewportGeometry});
   assert.ok(proof.count>Math.max(60,Math.floor(proof.w*proof.h*.0015))&&proof.palette>3&&proof.mae<18&&proof.close>.7,label+" rendered hardware pixel match: "+JSON.stringify(proof));
   console.log("PASS actual rendered owner hardware pixels",label,JSON.stringify(proof),JSON.stringify(geom));
  }
