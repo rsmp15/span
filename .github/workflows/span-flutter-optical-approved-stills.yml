@@ -23,7 +23,7 @@ jobs:
           gh api repos/rsmp15/span/actions/artifacts/17947169307/zip >/tmp/flutter-optical-original.zip
           echo "f5ad0c0d72d56e428a6bb72395e6ee39d0ffa14fe747867a335432a5df1e020b  /tmp/flutter-optical-original.zip" | sha256sum -c
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
-      - name: Verify only 13 approved actual settled snapshots and static derivatives
+      - name: Verify only 14 approved actual settled snapshots and static derivatives
         run: |
           cat >/tmp/approved-optical.json <<'JSON'
           [
@@ -143,6 +143,15 @@ jobs:
               "sha256": "ad9add19d6700aa7c5bb2fdade7cfd3d9d2ac005a8b8e49b44c7d37d22a03b9a",
               "previousStableFile": "previous-stable-display/glass-search-bar-before.png",
               "previousStableSha256": "ad9add19d6700aa7c5bb2fdade7cfd3d9d2ac005a8b8e49b44c7d37d22a03b9a"
+            },
+            {
+              "name": "glass-morphing-controls-joined-after",
+              "title": "Glass Morphing Controls",
+              "status": "Joined",
+              "file": "glass-morphing-controls-joined-after.png",
+              "sha256": "d1d93f7cb17c3283a49ff2421582f8473b347f94da581c5bac829129f806a80c",
+              "previousStableFile": "previous-stable-display/glass-morphing-controls-joined-after.png",
+              "previousStableSha256": "d1d93f7cb17c3283a49ff2421582f8473b347f94da581c5bac829129f806a80c"
             }
           ]
           JSON
@@ -152,7 +161,7 @@ jobs:
           sha=lambda b:hashlib.sha256(b).hexdigest()
           assert sha(src.read_bytes())=="f5ad0c0d72d56e428a6bb72395e6ee39d0ffa14fe747867a335432a5df1e020b"
           z=zipfile.ZipFile(src);index={r["name"]:r for r in json.loads(z.read("native-display-index.json"))}
-          approved=json.loads(P.Path("/tmp/approved-optical.json").read_text());assert len(approved)==13
+          approved=json.loads(P.Path("/tmp/approved-optical.json").read_text());assert len(approved)==14
           assert "Using the Impeller rendering backend (Metal)" in z.read("backend.log").decode()
           assert "iPhone 17 Pro" in z.read("booted-device.json").decode()
           stills=[]
@@ -161,7 +170,9 @@ jobs:
            assert r["tier"]=="Optical glass" and r["meanSampleDifference"]==0 and r["fractionSampleDifferenceOver12"]==0
            raw=z.read(q["file"]);prev=z.read(q["previousStableFile"]);assert raw==prev and sha(raw)==q["sha256"]==q["previousStableSha256"]
            assert raw[:8]==bytes.fromhex("89504e470d0a1a0a") and struct.unpack(">II",raw[16:24])==(1206,2622)
-           cid,phase=q["name"].rsplit("-",1);assert phase in ("before","after")
+           cid,phase=q["name"].rsplit("-",1)
+           if q["name"]=="glass-morphing-controls-joined-after":cid="glass-morphing-controls";phase="joined"
+           assert phase in ("before","after","joined")
            path="flutter/"+cid+"."+phase+".png";target=out/path;target.write_bytes(raw)
            thumbpath="flutter/"+cid+"."+phase+".thumb.webp";thumb=out/thumbpath;quality=None
            for ql in (85,80,75,70):
@@ -173,7 +184,7 @@ jobs:
            pr=json.loads(S.check_output(["ffprobe","-v","error","-show_streams","-of","json",str(thumb)]))["streams"][0];assert pr["width"]==220 and 64<=pr["height"]<=560
            stills.append({"componentId":cid,"framework":"flutter","phase":phase,"visibleState":q["status"],"title":q["title"],"renderer":"Optical glass — actual Flutter Impeller Metal iOS simulator","device":{"platform":"ios","name":"iPhone 17 Pro","osVersion":"26.5","simulator":True},"implementationCommit":"8921e3392aa9320b6921a963b149fd9d5c5da0d0","captureCommit":"d3f00e998707481a224251c0cf9cb95a0c4f40e4","sourceRun":"https://github.com/rsmp15/span/actions/runs/52035196371","runtimeVerificationRun":"https://github.com/rsmp15/span/actions/runs/52022660964","sourceArtifactId":17947169307,"sourceArtifactSha256":"f5ad0c0d72d56e428a6bb72395e6ee39d0ffa14fe747867a335432a5df1e020b","file":path,"bytes":len(raw),"width":1206,"height":2622,"sha256":sha(raw),"nativeOcrTier":r["tier"],"previousStableSha256":sha(prev),"meanSampleDifference":0,"thumbnail":{"file":thumbpath,"bytes":thumb.stat().st_size,"width":pr["width"],"height":pr["height"],"sha256":sha(thumb.read_bytes()),"sourceSha256":sha(raw),"ssim":ssim}})
            print(cid,phase,q["status"],len(raw),thumb.stat().st_size,ssim)
-          assert len(stills)==13 and len({r["componentId"] for r in stills})==7
+          assert len(stills)==14 and len({r["componentId"] for r in stills})==7
           (out/"manifest.json").write_text(json.dumps({"schemaVersion":1,"scope":"Supplemental approved actual optical iOS stills only; not moving previews, not primary gallery/source pairs or fresh dual-theme recordings. Capture-only overall run incomplete; only explicitly approved stable native states included.","stills":stills},indent=2)+"\n")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
