@@ -2,8 +2,9 @@
 """Record actual user-facing Kotlin glass and advanced component interactions.
 Actual native screenrecord VFR, or measured native framebuffer samples when the headless encoder omits static intervals. No synthetic motion, speed adjustment or interpolation.
 """
-import argparse, hashlib, json, os, pathlib, re, subprocess, tempfile, time, threading, xml.etree.ElementTree as ET, shutil, zipfile
+import argparse, hashlib, json, os, pathlib, re, subprocess, tempfile, time, threading, xml.etree.ElementTree as ET, shutil, zipfile, io
 from PIL import Image, ImageChops, ImageStat
+from winscope import read_winscope
 from datetime import datetime, timezone
 
 PLAY = {
@@ -36,7 +37,7 @@ PLAY = {
     'motion-draggable-card': ('draggable-card','drag','Dropped: ','advanced-feedback',None),
 }
 PACKAGE='dev.span.catalog';SIZE=(720,1280)
-THEME='light';RECORD_START=None;INPUTS=[]
+THEME='light';RECORD_START=None;INPUTS=[];INITIAL_IME_DISMISSED=False;GEOMETRY_BASIS='actual native accessibility target bounds'
 PRODUCT_SOURCE='ccafd40fe480fb6872881ebcc90efd44415a8a1b'
 
 def run(*args,timeout=30,binary=False):
@@ -46,12 +47,21 @@ def run(*args,timeout=30,binary=False):
 def adb(*args,**kwargs):return run('adb',*map(str,args),**kwargs)
 def shell(*args,**kwargs):
     mark=RECORD_START is not None and args and (args[0]=='input' or str(args[0]).startswith('input '))
+    before_uptime=None;after_uptime=None
+    if mark:
+        try:before_uptime=float(adb('shell','cat','/proc/uptime').split()[0])
+        except Exception:pass
     start=time.monotonic()
     result=adb('shell',*args,**kwargs)
+    end=time.monotonic()
     if mark:
+        try:after_uptime=float(adb('shell','cat','/proc/uptime').split()[0])
+        except Exception:pass
         INPUTS.append({'nativeCommand':[str(x) for x in args],
           'hostStartSecondsAfterRecordStart':round(start-RECORD_START,6),
-          'hostEndSecondsAfterRecordStart':round(time.monotonic()-RECORD_START,6)})
+          'hostEndSecondsAfterRecordStart':round(end-RECORD_START,6),
+          'deviceElapsedRealtimeBeforeCommandSeconds':before_uptime,'deviceElapsedRealtimeAfterCommandSeconds':after_uptime,
+          'deviceClockReceiptNote':'Actual /proc/uptime bracket, 10ms resolution; not exact delivered gesture timestamp'})
     return result
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def xml():
@@ -121,6 +131,7 @@ def awake():
     shell('svc','power','stayon','true')
     time.sleep(.4)
 def launch(component):
+    global INITIAL_IME_DISMISSED
     awake()
     shell('am','force-stop',PACKAGE)
     result=shell('am','start','-W','-n',PACKAGE+'/.MainActivity','--es','span_capture_component',component,'--es','span_capture_theme',THEME)
@@ -135,7 +146,19 @@ def launch(component):
             library=('SPAN / GLASS' if component.startswith('glass-') and component!='glass-view' else
                 'SPAN / ADVANCED' if component in ('autocomplete','combo-box','morph-tabs','number-stepper','progress-bar','progress-circle','date-picker','flip-card','timeline','model-selector','chat-attachment','motion-parallax-carousel','motion-stack-carousel','motion-swipe-actions','motion-draggable-card') else
                 'SPAN / MOTION' if component.startswith('motion-') else 'SPAN / CORE')
-            if 'Live preview' in labels and title in labels and library in labels and any(field(x,'resource-id').endswith('span-capture-'+THEME) or field(x,'content-desc')=='Span capture appearance: '+THEME.capitalize() for x in nodes(data)):return data
+            if 'Live preview' in labels and title in labels and library in labels and any(field(x,'resource-id').endswith('span-capture-'+THEME) or field(x,'content-desc')=='Span capture appearance: '+THEME.capitalize() for x in nodes(data)):
+                # Native input fields sometimes acquire focus and leave the IME
+                # visible on launch. Close only an actually focused field's visible
+                # keyboard before recording; retain the full strict theme margin gate.
+                focused=any(field(x,'class').endswith('EditText') and field(x,'focused')=='true' for x in nodes(data))
+                if focused:
+                    actual=theme_proof(io.BytesIO(adb('exec-out','screencap','-p',binary=True)))
+                    if actual['actualMarginPixelMatchFraction']<.8:
+                        shell('input','keyevent','4');time.sleep(.45)
+                        refreshed=xml()
+                        if not any(field(x,'text')==title for x in nodes(refreshed)):raise RuntimeError('Actual route changed while dismissing initial IME')
+                        data=refreshed;INITIAL_IME_DISMISSED=True
+                return data
         except Exception as exc:err=repr(exc)
         time.sleep(.5)
     labels=[(field(x,'text'),field(x,'content-desc')) for x in nodes(last) if field(x,'text') or field(x,'content-desc')] if last else []
@@ -156,6 +179,17 @@ def end_frame_similarity(path,png):
     if a.size!=b.size:return 255.
     a=a.crop((24,100,696,1180));b=b.crop((24,100,696,1180))
     return sum(ImageStat.Stat(ImageChops.difference(a,b)).mean)/3
+def endpoint_pixels(before,after,last):
+    def crop(p):return Image.open(p).convert('RGB').crop((24,100,696,1180))
+    a,b,c=crop(before),crop(after),crop(last)
+    rgb=ImageChops.difference(a,b).split()
+    mask=ImageChops.lighter(ImageChops.lighter(rgb[0],rgb[1]),rgb[2]).point(lambda p:255 if p>=24 else 0)
+    count=mask.histogram()[255]
+    if count<20:return {'changedPixels':count,'status':'insufficient changed pixels'}
+    eb=sum(ImageStat.Stat(ImageChops.difference(c,a),mask).mean)/3
+    ea=sum(ImageStat.Stat(ImageChops.difference(c,b),mask).mean)/3
+    return {'changedPixels':count,'lastToBeforeMeanRGB':eb,'lastToAfterMeanRGB':ea,
+        'status':'actual endpoint visually closer to after' if ea+2<eb else 'ambiguous or stale actual endpoint'}
 def pt(b,f=.5,g=.5):return (round(b[0]+(b[2]-b[0])*f),round(b[1]+(b[3]-b[1])*g))
 def touch(b):
     x,y=pt(b);shell('input','tap',x,y)
@@ -237,12 +271,12 @@ def record_sampled(raw,tmp,action,seconds,presentation=False):
         sampleElapsedMs=[round((t-frames[0][0])*1000,3) for t,_ in frames],
         firstActualSampleHostSeconds=round(frames[0][0]-start,6),sampleOriginalFiles=[{'file':p.name,'sha256':sha(p)} for _,p in frames])
 
-def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual_feedback,validator=valid_state,presentation=False):
-    global RECORD_START,INPUTS
-    INPUTS=[]
+def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual_feedback,validator=valid_state,presentation=False,visual_only=False,transient=False):
+    global RECORD_START,INPUTS,GEOMETRY_BASIS,INITIAL_IME_DISMISSED
+    INPUTS=[];INITIAL_IME_DISMISSED=False;GEOMETRY_BASIS='actual native accessibility target bounds'
     data=launch(component);data,b,second,action,expected,tag,kind=prepare_action(component,data)
     before=reader(data,tag)
-    if not presentation and validator(before,expected):raise RuntimeError("Initial state already equals target")
+    if not (presentation or visual_only or transient) and validator(before,expected):raise RuntimeError("Initial state already equals target")
     evidence=dest/'diagnostics';evidence.mkdir(exist_ok=True)
     before_png=evidence/(component+'-before.png');after_png=evidence/(component+'-after.png')
     (evidence/(component+'-before.xml')).write_text(data);snap(before_png)
@@ -298,27 +332,45 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
         assert duration+1>=round(output_pts[-1]*1000),'Container duration shorter than actual final presentation PTS'
         hashes=run('ffmpeg','-v','error','-i',str(path),'-f','framemd5','-',timeout=50)
         unique=len({line.rsplit(',',1)[-1].strip() for line in hashes.splitlines() if line and not line.startswith('#')})
-        if unique<(1 if presentation else 2):raise RuntimeError("Native video lacks actual state-change frames")
+        if unique<(1 if presentation else 4 if transient else 2):raise RuntimeError("Native video lacks actual state-change frames")
         # Actual last decoded frame and pre/post screen evidence, for visual review.
         run('ffmpeg','-y','-v','error','-i',str(path),'-vf','reverse','-frames:v','1',str(evidence/(component+'-last.png')),timeout=90)
+        actual_change=end_frame_similarity(before_png,after_png)
+        if visual_only and (not INPUTS or actual_change<.30):raise RuntimeError(f'Actual visual state change not established: {actual_change:.3f}')
+        if transient and not INPUTS:raise RuntimeError('Actual transient interaction not delivered')
+        actual_endpoint=endpoint_pixels(before_png,after_png,evidence/(component+'-last.png'))
+        if not (presentation or transient) and actual_endpoint['status']!='actual endpoint visually closer to after':raise RuntimeError('Actual terminal pixels did not establish observed endpoint '+str(actual_endpoint))
         end_diff=end_frame_similarity(evidence/(component+'-last.png'),after_png)
         if end_diff>10:raise RuntimeError(f'Actual recorded terminal frame differs materially from observed settled state: {end_diff:.2f}')
         original=dest/'raw';original.mkdir(exist_ok=True)
         rawfile=original/(component+'.mp4');shutil.copyfile(raw,rawfile)
         raw_hashes=run('ffmpeg','-v','error','-i',str(raw),'-map','0:v:0','-f','framemd5','-',timeout=60)
-        raw_receipt=original/(component+'-frames.json');raw_receipt.write_text(json.dumps({'originalPresentationPtsSeconds':raw_pts,'decodedFrameMd5':raw_hashes.splitlines(),'presentationPtsSeconds':output_pts,'actualInputs':INPUTS},indent=2)+'\n')
+        native_clock=None
+        if not sampled:
+            try:native_clock=read_winscope(raw)
+            except Exception as exc:native_clock={'status':'UNAVAILABLE','reason':str(exc)}
+        raw_receipt=original/(component+'-frames.json');raw_receipt.write_text(json.dumps({'originalPresentationPtsSeconds':raw_pts,'decodedFrameMd5':raw_hashes.splitlines(),'presentationPtsSeconds':output_pts,'actualInputs':INPUTS,'nativeFrameClock':native_clock},indent=2)+'\n')
         sampled_zip=None
         if sampled:
             sampled_zip=original/(component+'-framebuffer.zip')
+            # Preserve every actual capture timestamp/hash and each unique original PNG byte string.
+            # Identical framebuffer PNG bytes are stored once, with a reversible per-sample reference;
+            # no video frames are held, fabricated, omitted or retimed.
+            seen=set()
             with zipfile.ZipFile(sampled_zip,'w',compression=zipfile.ZIP_DEFLATED) as archive:
-                for item in sampling['sampleOriginalFiles']:archive.write(pathlib.Path(tmp)/item['file'],item['file'])
+                for item in sampling['sampleOriginalFiles']:
+                    item['archiveFile']=item['sha256']+'.png'
+                    if item['sha256'] not in seen:
+                        archive.write(pathlib.Path(tmp)/item['file'],item['archiveFile']);seen.add(item['sha256'])
+            sampling['sampleArchiveLosslessDeduplication']=True
+            sampling['uniqueOriginalPngCount']=len(seen)
         return dict(componentId=component,framework='kotlin',file=f'kotlin/{component}.mp4',
                     sourceCommit=PRODUCT_SOURCE,captureHarnessCommit=os.environ['GITHUB_SHA'],sourceRun=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
                     device=dict(platform='android',name=shell('getprop','ro.product.model'),osVersion=shell('getprop','ro.build.version.release'),simulator=True),
                     interaction=f'Native {kind}; actual state {before!r} → {actual!r}',durationMs=duration,width=720,height=1280,
-                    bytes=path.stat().st_size,sha256=sha(path),capturedAt=datetime.now(timezone.utc).isoformat(),theme=THEME,themeProof={'before':initial_theme,'after':final_theme,'actualThemeRoute':'span-capture-'+THEME},
-                    presentationOnly=presentation,actualNativeInputs=INPUTS,clickOverlay='none in raw or native presentation derivative',
-                    rawEvidence={'file':str(rawfile.relative_to(dest)),'sha256':sha(rawfile),'frameReceipt':str(raw_receipt.relative_to(dest)),'frameReceiptSha256':sha(raw_receipt),'actualFramebufferArchive':str(sampled_zip.relative_to(dest)) if sampled_zip else None,'actualFramebufferArchiveSha256':sha(sampled_zip) if sampled_zip else None},
+                    bytes=path.stat().st_size,sha256=sha(path),capturedAt=datetime.now(timezone.utc).isoformat(),theme=THEME,themeProof={'before':initial_theme,'after':final_theme,'actualThemeRoute':'span-capture-'+THEME,'actualInitialImeDismissed':INITIAL_IME_DISMISSED},
+                    presentationOnly=presentation,visualOnlyEvidence=visual_only,transientVisualEvidence=transient,actualBeforeAfterMeanRGBDifference=actual_change,actualEndpointPixelEvidence=actual_endpoint,geometryBasis=GEOMETRY_BASIS,actualNativeInputs=INPUTS,clickOverlay='none in raw or native presentation derivative',
+                    rawEvidence={'nativeFrameClockStatus':native_clock.get('status') if native_clock else 'SAMPLED_HOST_MONOTONIC_MIDPOINT','file':str(rawfile.relative_to(dest)),'sha256':sha(rawfile),'frameReceipt':str(raw_receipt.relative_to(dest)),'frameReceiptSha256':sha(raw_receipt),'actualFramebufferArchive':str(sampled_zip.relative_to(dest)) if sampled_zip else None,'actualFramebufferArchiveSha256':sha(sampled_zip) if sampled_zip else None},
                     gestureBoundsPx=b,secondaryGestureBoundsPx=second,gestureDispatchSecondsAfterHostRecordStart=dispatch,
                     recording=dict(terminalActualScreenshotMeanRGBDifference=end_diff,nativeSourceDurationMs=round(dur*1000),timelineScale=1.0,normalizedDurationMs=duration,finalFrameHoldMs=0,
                         method=('Actual Android framebuffer captures at measured real timestamps; VFR H264 encoding, no synthetic frames or tail hold' if sampled else 'Actual Android screenrecord, original VFR timestamps; H264 compatible encode only'),distinctDecodedFrames=unique,encodedBFrames=0,originalPresentationFrameCount=len(raw_pts),maxOriginalPresentationPtsErrorMs=round(max_pts_error,3),maxSampleTimestampErrorMs=round(sample_error,3) if sample_error is not None else None,**sampling),
