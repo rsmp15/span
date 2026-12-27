@@ -54,7 +54,7 @@ void main(){
         await pending.writeAsString(jsonEncode(request),flush:true);
         await pending.rename(file.path);
         final reply=File('$dir/span-optical-capture-ack.json');
-        final deadline=DateTime.now().add(const Duration(seconds:60));
+        final deadline=DateTime.now().add(const Duration(seconds:110));
         while(DateTime.now().isBefore(deadline)){
           if(await reply.exists()){
             final data=jsonDecode(await reply.readAsString()) as Map<String,dynamic>;

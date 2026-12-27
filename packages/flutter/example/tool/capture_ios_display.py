@@ -1,11 +1,11 @@
 """Real simctl screen PNGs, gated against measured visible text and stable actual pixels.
 No image fabrication, no Flutter screenshot callbacks, no fixed route/frame acceptance."""
-import base64, hashlib, json, os, pathlib, re, shutil, subprocess, time, traceback
+import base64, csv, hashlib, io, json, os, pathlib, re, shutil, subprocess, time, traceback
 
 out = pathlib.Path(os.environ['SPAN_IOS_GLASS_OUT'])
 udid = os.environ['SPAN_SIM_UDID']
 bundle = os.environ['SPAN_IOS_BUNDLE_ID']
-ocr = out / 'span-native-vision'
+sampler = out / 'span-native-display-samples'
 diag = out / 'rejected-display'
 diag.mkdir(exist_ok=True)
 index = []
@@ -34,15 +34,32 @@ def visible(meta, req):
     if req['name']=='glass-menu-after' and (match(lines,'Duplicate') or match(lines,'Archive')):return 'menu still open'
     return None
 def shot(path):
-    subprocess.run(['xcrun','simctl','io',udid,'screenshot','--type=png',str(path)],check=True,capture_output=True,timeout=12)
-    return json.loads(subprocess.check_output([str(ocr),str(path)],timeout=15))
+    subprocess.run(['xcrun','simctl','io',udid,'screenshot','--type=png',str(path)],check=True,capture_output=True,timeout=20)
+    meta=json.loads(subprocess.check_output([str(sampler),str(path)],timeout=10))
+    # Read the actual native PNG. Tesseract sparse text returns observed word
+    # geometry. Group same native OCR lines and normalize their pixel bounds.
+    result=subprocess.run(['tesseract',str(path),'stdout','--psm','11','tsv'],check=True,capture_output=True,text=True,timeout=25,
+        env={**os.environ,'OMP_THREAD_LIMIT':'2'})
+    groups={}
+    for row in csv.DictReader(io.StringIO(result.stdout),delimiter='\t'):
+        if row.get('level')!='5' or not row.get('text','').strip():continue
+        key=tuple(row[k] for k in ('page_num','block_num','par_num','line_num'))
+        groups.setdefault(key,[]).append(row)
+    lines=[]
+    for words in groups.values():
+        x1=min(int(w['left']) for w in words); y1=min(int(w['top']) for w in words)
+        x2=max(int(w['left'])+int(w['width']) for w in words); y2=max(int(w['top'])+int(w['height']) for w in words)
+        lines.append({'text':' '.join(w['text'] for w in words),'confidence':sum(float(w['conf']) for w in words)/len(words),
+            'bounds':[x1/meta['widthPx'],y1/meta['heightPx'],x2/meta['widthPx'],y2/meta['heightPx']]})
+    meta['lines']=lines
+    return meta
 def stable(a,b):
     x=base64.b64decode(a['samples']); y=base64.b64decode(b['samples'])
     if len(x)!=len(y):return 255,1
     diff=[abs(v-w) for i,(v,w) in enumerate(zip(x,y)) if i%4!=3]
     return sum(diff)/len(diff),sum(d>12 for d in diff)/len(diff)
 def accept(req):
-    deadline=time.monotonic()+45
+    deadline=time.monotonic()+85
     previous=None
     trials=[]
     name=req['name']
@@ -71,7 +88,7 @@ def accept(req):
                 'previousStableFile':str(prior.relative_to(out)),'previousStableSha256':hashlib.sha256(prior.read_bytes()).hexdigest(),
                 'meanSampleDifference':delta,'fractionSampleDifferenceOver12':fraction,
                 'actualCapturedUtcEpoch':time.time(),'attempts':len(trials),'trials':trials,
-                'method':'xcrun simctl io screenshot; Vision actual visible route/status; two native screens stable'}
+                'method':'xcrun simctl io screenshot; Tesseract actual visible route/status; two native screens stable'}
         previous=m
         shutil.copyfile(b,a)
         time.sleep(.5)

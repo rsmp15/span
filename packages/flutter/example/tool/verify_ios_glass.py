@@ -40,5 +40,5 @@ if not video.exists() or video.stat().st_size<10000:raise RuntimeError('Original
 (out/'manifest.json').write_text(json.dumps({'sourceCommit':os.environ['GITHUB_SHA'],'productSourceCommit':'8921e3392aa9320b6921a963b149fd9d5c5da0d0','captureHarnessCommit':os.environ['GITHUB_SHA'],'sourceRun':os.environ['GITHUB_RUN_ID'],
     'platform':'iOS simulator','tier':'liquid','backend':'Impeller enabled (actual runtime shader flag), Metal (actual FlutterViewController CAMetalLayer and MTLDevice probe)',
     'nativeRendererProbe':probe,'backendLogEvidence':backend[-5:],
-    'captureMethod':'Actual simctl display screenshots accepted by native Vision route/status OCR and two stable real frames; original native recordVideo; no interpolation',
-    'screenshots':files,'nativeDisplayIndex':'native-display-index.json','additionalJoinedEvidence':by_name['glass-morphing-controls-joined-after']['file'],'nativeVideo':video.name,'nativeVideoSha256':hashlib.sha256(video.read_bytes()).hexdigest()},indent=2))
+    'captureMethod':'Actual simctl display screenshots accepted by Tesseract route/status OCR and two stable real frames; original native recordVideo; no interpolation',
+    'screenshots':files,'ocrVersionFile':'ocr-version.txt','nativeDisplayIndex':'native-display-index.json','additionalJoinedEvidence':by_name['glass-morphing-controls-joined-after']['file'],'nativeVideo':video.name,'nativeVideoSha256':hashlib.sha256(video.read_bytes()).hexdigest()},indent=2))
