@@ -21,7 +21,7 @@ const s=createServer(async(req,res)=>{
 await new Promise(ok=>s.listen(0,'127.0.0.1',ok));
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
 const page=await browser.newPage();
-const results=[];
+const results=[];const errors=[];
 try {
  await page.goto('http://127.0.0.1:'+s.address().port);await page.locator('canvas').waitFor();
  for(const row of manifest.themeVideos){
@@ -33,11 +33,11 @@ try {
     let loaded=event('loadeddata');v.src='flutter/'+id+'.'+format;v.load();await loaded;
     const duration=v.duration;
     const compare=async(kind)=>{
-     ctx.drawImage(v,0,0,120,260);const actual=ctx.getImageData(0,0,120,260).data;
+     ctx.drawImage(v,0,0,120,260);const actualPng=can.toDataURL('image/png');const actual=ctx.getImageData(0,0,120,260).data;
      const im=new Image();im.src='evidence/'+id+'-decoded-'+kind+'.png';await im.decode();ctx.drawImage(im,0,0,120,260);
      const expected=ctx.getImageData(0,0,120,260).data;let sum=0;
      for(let i=0;i<actual.length;i++)if(i%4!==3)sum+=Math.abs(actual[i]-expected[i]);
-     return sum/(120*260*3);
+     return {mae:sum/(120*260*3),actualPng};
     };
     const initial=await compare('first');
     // The true last native sample is available before its original measured end, not a synthetic freeze.
@@ -47,13 +47,13 @@ try {
     const at=v.currentTime;
     const ended=event('ended');await v.play();await ended;
     const after=await compare('last');
-    return {durationMs:duration*1000,initialMAE:initial,terminalMAE:terminal,endedMAE:after,seekMs:at*1000,width:v.videoWidth,height:v.videoHeight,ended:v.ended,decoded:v.getVideoPlaybackQuality().totalVideoFrames};
+    return {durationMs:duration*1000,initialMAE:initial.mae,terminalMAE:terminal.mae,endedMAE:after.mae,initialPng:initial.actualPng,terminalPng:terminal.actualPng,endedPng:after.actualPng,seekMs:at*1000,width:v.videoWidth,height:v.videoHeight,ended:v.ended,decoded:v.getVideoPlaybackQuality().totalVideoFrames};
    },{id:row.componentId+"."+row.theme,format,durationMs:row.durationMs,width:row.width,height:row.height,lastPtsMs:row.captureDetails.nativePresentationExtent.nativePtsTicks.at(-1)*1000/90000});
-   assert(Math.abs(result.durationMs-row.durationMs)<=2,JSON.stringify({id:row.componentId,format,result,expected:row.durationMs}));
-   assert(result.width===row.width&&result.height===row.height&&result.ended&&result.decoded>0);
-   assert(result.initialMAE<8&&result.terminalMAE<8&&result.endedMAE<8,JSON.stringify({id:row.componentId,format,result}));
+   for(const phase of ["initial","terminal","ended"]){await writeFile(root+"/evidence/"+row.componentId+"."+row.theme+"-"+format+"-chrome-"+phase+".png",Buffer.from(result[phase+"Png"].split(",")[1],"base64"));delete result[phase+"Png"];}
+   if(!(Math.abs(result.durationMs-row.durationMs)<=2&&result.width===row.width&&result.height===row.height&&result.ended&&result.decoded>0&&result.initialMAE<8&&result.terminalMAE<8&&result.endedMAE<8))errors.push({id:row.componentId,theme:row.theme,format,result});
    results.push({componentId:row.componentId,theme:row.theme,format,...result});console.log(row.componentId,format,'PASS',result);
   }
  }
  await writeFile(root+'/chrome-playback.json',JSON.stringify({browser:await browser.version(),results},null,2)+'\n');
+ assert.deepEqual(errors,[],"Actual Chrome strict pixel/extent checks; inspect raw browser screenshots for any failure");
 }finally{await browser.close();s.close();}
