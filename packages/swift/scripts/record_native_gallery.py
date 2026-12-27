@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Record actual iOS Simulator frames while a dedicated XCUITest drives native views.
+"""Native iOS raw capture tooling for the 95 unaffected original gallery families.
 
-No screenshot interpolation, device mock, or external media. The app's only
-recording hook is direct navigation and an arm control that disappears before
-capture; gestures below are performed by XCUI on the existing component views.
+Requires the original verified 106 source (11 independently updated families excluded) and
+SpanCatalogUITests.testRecordAll. Never creates mock component
+states, cadence markers, synthetic keyframes, or route-settle animations.
+Raw simctl MOV and paired actual state evidence are retained; the settled after PNG is taken during original recording.
 """
 import argparse
 import hashlib
@@ -11,289 +12,284 @@ import json
 import os
 from pathlib import Path
 import plistlib
-import re
 import signal
-import shutil
 import subprocess
+import struct
 import time
 from datetime import datetime, timezone
 
-ROOT = Path(__file__).resolve().parents[3]
 BUNDLE = "dev.span.catalog"
-PILOT = {
-    "button": "Tapped the small native button; interaction count changed to 1.",
-    "checkbox": "Tapped Accept terms; accessibility value changed to Checked.",
-    "switch": "Tapped the native switch; value changed to On.",
-    "accordion": "Tapped What is Span?; expansion revealed the description.",
-    "select": "Opened the native menu and selected Travel; selected value changed.",
-    "motion-checkbox": "Tapped Accept terms; checkmark drew in and state became selected.",
-    "motion-bouncy-accordion": "Tapped What is motion?; row expanded and description appeared.",
-    "motion-add-to-cart": "Tapped Add to cart; button morphed into quantity stepper with count 1.",
-}
+ROOT=Path(__file__).resolve().parents[3]
+UPDATED={"accordion","checkbox","button","switch","slider","tabs","select",
+         "motion-card","motion-swipe-deck","motion-swipeable-list","motion-sortable-stack"}
+ALL=[row["id"] for row in json.loads((ROOT/"catalog/components.json").read_text())["components"] if row["id"] not in UPDATED]
+IMPLEMENTATION_SOURCE_COMMIT="8dfc33a9d607d1845bb78fe53a75229538a14327"
 
 def command(*args, **kwargs):
     return subprocess.run(args, check=True, text=True, **kwargs)
 
-def get_output(*args):
+def read_output(*args):
     return command(*args, capture_output=True).stdout.strip()
 
-def verify_device(udid):
-    devices = json.loads(get_output("xcrun","simctl","list","devices","available","-j"))["devices"]
-    for runtime, items in devices.items():
-        for row in items:
-            if row["udid"] == udid:
-                return {"platform":"ios","name":row["name"],"osVersion":runtime.split(".iOS-")[-1].replace("-","."),"simulator":True}
-    raise RuntimeError("Selected simulator not found")
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def configure_xctestrun(derived):
-    candidates = list((derived / "Build" / "Products").rglob("*.xctestrun"))
-    if len(candidates) != 1:
-        raise RuntimeError(f"Expected exactly one xctestrun: {candidates}")
-    xctestrun = candidates[0]
-    with xctestrun.open("rb") as f:
-        config = plistlib.load(f)
-    matched = 0
-    def apply(node):
-        nonlocal matched
-        if isinstance(node,dict):
-            if "TestBundlePath" in node and ("SpanCatalogUITests" in str(node.get("TestBundlePath"))):
-                node.setdefault("EnvironmentVariables",{})["SPAN_RECORDING_ENABLED"]="1"
-                matched += 1
-            for value in node.values():
-                apply(value)
-        elif isinstance(node,list):
-            for value in node:
-                apply(value)
-    apply(config)
-    if not matched:
-        raise RuntimeError("Could not locate UI test target in xctestrun")
-    with xctestrun.open("wb") as f:
-        plistlib.dump(config,f)
-    return xctestrun
-
-def write_json(path,data):
-    path.parent.mkdir(parents=True,exist_ok=True)
-    temporary=path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(data))
-    os.replace(temporary,path)
+def write_json(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(payload, indent=2) + "\n")
+    os.replace(temporary, path)
 
 def matching_marker(path, token, timeout):
-    deadline=time.monotonic()+timeout
-    while time.monotonic()<deadline:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
         try:
-            value=json.loads(path.read_text())
-            if value.get("token")==token:
+            value = json.loads(path.read_text())
+            if value.get("token") == token:
                 return value
-        except (OSError,json.JSONDecodeError):
+        except (OSError, json.JSONDecodeError):
             pass
-        time.sleep(.08)
-    raise RuntimeError(f"Missing token-specific acknowledgment: {path.name}")
+        time.sleep(0.08)
+    raise RuntimeError(f"Missing native token-specific acknowledgement: {path}")
 
-def record(udid, component, token, runner_docs, app_docs, scratch, output):
-    raw=scratch/f"{component}.mov"
-    log=scratch/f"{component}-record.log"
-    evidence=output/"evidence"
-    evidence.mkdir(parents=True,exist_ok=True)
-    runner_command=runner_docs/"span-capture-command.json"
-    app_command=app_docs/"span-capture-present.json"
-    before=evidence/f"{component}-before.png"
-    after=evidence/f"{component}-after.png"
-    # The test is already paused on the exact requested native detail. Capture
-    # its initial image before starting video; screenshot latency never eats
-    # into the actual recording window.
-    command("xcrun","simctl","io",udid,"screenshot",str(before),capture_output=True)
-    with log.open("w") as f:
-        process=subprocess.Popen(["xcrun","simctl","io",udid,"recordVideo","--codec=h264","--force",str(raw)],stdout=f,stderr=subprocess.STDOUT)
-        action_started=False
-        completed=False
+def configure_xctestrun(derived, components):
+    files = list((derived / "Build" / "Products").rglob("*.xctestrun"))
+    if len(files) != 1:
+        raise RuntimeError(f"Expected one native xctestrun, got {files}")
+    path = files[0]
+    with path.open("rb") as file:
+        data = plistlib.load(file)
+    matched = 0
+
+    def visit(node):
+        nonlocal matched
+        if isinstance(node, dict):
+            if "TestBundlePath" in node and "SpanCatalogUITests" in str(node["TestBundlePath"]):
+                env = node.setdefault("EnvironmentVariables", {})
+                env["SPAN_RECORDING_ENABLED"] = "1"
+                env["SPAN_RECORD_COMPONENTS"] = ",".join(components)
+                matched += 1
+            for child in node.values():
+                visit(child)
+        elif isinstance(node, list):
+            for child in node:
+                visit(child)
+
+    visit(data)
+    if not matched:
+        raise RuntimeError("Native UI test target absent from xctestrun")
+    with path.open("wb") as file:
+        plistlib.dump(data, file)
+    return path
+
+def native_device(udid):
+    devices = json.loads(read_output("xcrun", "simctl", "list", "devices", "available", "-j"))["devices"]
+    for runtime, rows in devices.items():
+        for row in rows:
+            if row["udid"] == udid:
+                return {"platform": "ios", "name": row["name"],
+                        "osVersion": runtime.split(".iOS-")[-1].replace("-", "."),
+                        "simulator": True}
+    raise RuntimeError("Native simulator unavailable")
+
+def convert_bounds(frame, scale):
+    if not frame:
+        return None
+    return [round(frame["x"]*scale), round(frame["y"]*scale),
+            round((frame["x"]+frame["width"])*scale), round((frame["y"]+frame["height"])*scale)]
+
+def record(udid, marker, runner_docs, scratch, output, device, sha, run_url, theme):
+    component, token = marker["id"], marker["token"]
+    scope=marker.get("assertionScope")
+    if scope not in ("nativeStateAsserted","actualGestureOnly","catalogPresentation"):
+        raise RuntimeError("Unknown native capture scope")
+    raw = output / "raw" / f"{component}.mov"
+    evidence = output / "evidence"
+    before = evidence / f"{component}-before.png"
+    after = evidence / f"{component}-after.png"
+    log_file = scratch / f"{component}-record.log"
+    command_file = runner_docs / "span-capture-command.json"
+    complete = False
+    done = None
+
+    actual_appearance = read_output("xcrun", "simctl", "ui", udid, "appearance")
+    app_docs=Path(read_output("xcrun","simctl","get_app_container",udid,BUNDLE,"data"))/"Documents"
+    proof=matching_marker(app_docs/"span-native-theme-proof.json",marker["themeProbeToken"],20)
+    if not marker["themeProbeToken"] or proof.get("theme")!=theme or actual_appearance.strip()!=theme:
+        raise RuntimeError(f"Actual native app/system theme mismatch: {theme} {proof} {actual_appearance}")
+    command("xcrun", "simctl", "io", udid, "screenshot", str(before), capture_output=True)
+    with log_file.open("w") as log:
+        recorder = subprocess.Popen(["xcrun", "simctl", "io", udid, "recordVideo",
+                                     "--codec=h264", "--force", str(raw)],
+                                    stdout=log, stderr=subprocess.STDOUT)
         try:
-            deadline=time.monotonic()+25
-            while time.monotonic()<deadline:
-                if "Recording started" in log.read_text(errors="replace"):
+            deadline = time.monotonic() + 25
+            while time.monotonic() < deadline:
+                if "Recording started" in log_file.read_text(errors="replace"):
                     break
-                if process.poll() is not None:
-                    raise RuntimeError("simctl recordVideo exited before acknowledgment")
-                time.sleep(.1)
+                if recorder.poll() is not None:
+                    raise RuntimeError("simctl exited before recording acknowledgement")
+                time.sleep(0.08)
             else:
-                raise RuntimeError("simctl did not acknowledge recording start")
-            # Force a real native presentation frame (not synthetic pixels).
-            write_json(app_command,{"id":component,"token":token})
-            matching_marker(app_docs/"span-capture-presented.json",token,20)
-            # The test is still in the initial state and the recorder is active.
-            write_json(runner_command,{"token":token,"phase":"perform"})
-            action_started=True
-            matching_marker(runner_docs/"span-capture-done.json",token,30)
-            # Test has asserted its state and still waits in the exact screen.
-            time.sleep(.6)
-            completed=True
+                raise RuntimeError("Native recording start not acknowledged")
+            recorded_at = time.time()
+            # Let real recorder sample the unchanged native initial state.
+            time.sleep(0.45)
+            # The native app remains still; only the actual XCTest gesture
+            # drives a component state. No artificial render or cadence hook.
+            write_json(command_file, {"token": token, "phase": "perform"})
+            done = matching_marker(runner_docs / "span-capture-done.json", token, 45)
+            if (done.get("id") != component or done.get("actualBefore") != marker["actualBefore"]
+                    or done.get("assertionScope") != scope or not done.get("actualAfter")):
+                raise RuntimeError(f"Actual native state mismatch: {component}")
+            # Capture the actual settled native after state WHILE the
+            # recorder still runs, then allow actual compositor refreshes.
+            # No cadence witness, route animation or frame injection.
+            time.sleep(0.5)
+            command("xcrun","simctl","io",udid,"screenshot",str(after),capture_output=True)
+            time.sleep(1.0)
+            complete = True
         finally:
-            if process.poll() is None:
-                process.send_signal(signal.SIGINT)
+            if recorder.poll() is None:
+                recorder.send_signal(signal.SIGINT)
             try:
-                process.wait(timeout=20)
+                recorder.wait(timeout=25)
             except subprocess.TimeoutExpired:
-                process.terminate()
-                process.wait(timeout=10)
-            # Do not release the XCTest runner until simctl has fully exited.
-            wrote="Wrote video to:" in log.read_text(errors="replace")
-            if completed and wrote:
-                try:
-                    # After screenshot is outside video time but the test is
-                    # still blocked, so it proves the actual final native state.
-                    command("xcrun","simctl","io",udid,"screenshot",str(after),capture_output=True)
-                except subprocess.CalledProcessError:
-                    completed=False
-            write_json(runner_command,{"token":token,"phase":"finished" if completed and wrote else "failed"})
-        if not completed or not wrote or not action_started:
-            raise RuntimeError(f"Recorder handshake incomplete: {component}")
-    if not raw.exists() or raw.stat().st_size==0:
-        raise RuntimeError(f"No simulator video {component}; {log.read_text()}")
-    raw_probe=json.loads(get_output("ffprobe","-v","error","-show_streams","-show_format","-of","json",str(raw)))
-    captured_ms=round(float(raw_probe["format"]["duration"])*1000)
-    sample_md5=get_output("ffmpeg","-hide_banner","-loglevel","error","-i",str(raw),"-vf","fps=10,scale=180:-2:flags=area,format=gray","-an","-f","framemd5","-")
-    distinct_frames=len({line.rsplit(",",1)[-1].strip() for line in sample_md5.splitlines() if line and not line.startswith("#")})
-    if captured_ms<250 or distinct_frames<2:
-        raise RuntimeError(f"Insufficient actual simulator frames: {component} {captured_ms}ms {distinct_frames} distinct")
-    mp4=output/"swiftui"/f"{component}.mp4"
-    # Native footage stays at original playback speed. A final actual frame
-    # may be held when simctl omitted the unchanged tail. If the run takes
-    # longer than the intended clip, reject rather than cut off an interaction.
-    if captured_ms>7500:
-        raise RuntimeError(f"Native action recording exceeded 7.5 seconds: {component} {captured_ms}ms")
-    display_seconds=max(5.0,captured_ms/1000)
-    command("ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(raw),"-t",str(display_seconds),"-vf","scale=720:-2:flags=lanczos,fps=30,tpad=stop_mode=clone:stop_duration=5.0","-an","-c:v","libx264","-pix_fmt","yuv420p","-crf","22","-preset","fast","-movflags","+faststart",str(mp4))
-    probe=json.loads(get_output("ffprobe","-v","error","-show_streams","-show_format","-of","json",str(mp4)))
-    streams=probe["streams"]
-    videos=[v for v in streams if v["codec_type"]=="video"]
-    if len(videos)!=1 or any(v["codec_type"]=="audio" for v in streams):
-        raise RuntimeError("Expected exactly one silent video stream")
-    v=videos[0]; duration=round(float(probe["format"]["duration"])*1000)
-    if not 2000<=duration<=7534 or v["codec_name"]!="h264" or v["pix_fmt"]!="yuv420p" or v["height"]<=v["width"]:
-        raise RuntimeError(f"Invalid video metadata {component}: {probe}")
-    contact=evidence/f"{component}-contact.jpg"
-    command("ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(mp4),"-vf","fps=1,scale=180:-2,tile=5x1","-frames:v","1",str(contact))
-    digest=hashlib.sha256(mp4.read_bytes()).hexdigest()
-    return {"componentId":component,"framework":"swiftui","file":f"swiftui/{component}.mp4",
-            "interaction":PILOT.get(component,"Native example presentation; no component gesture performed."),
-            "durationMs":duration,"width":v["width"],"height":v["height"],"bytes":mp4.stat().st_size,"sha256":digest,
-            "theme":"light","capturedAt":datetime.now(timezone.utc).isoformat(),
-            "presentation":"native capture-route settle (not component animation)",
-            "sourceDurationMs":captured_ms,"heldLastFrameMs":max(0,duration-captured_ms),"distinctSampleFrames":distinct_frames,
-            "recordingBoundary":"token-specific host/XCTest and actual native before/after screenshots",
-            "evidence":{"before":f"evidence/{component}-before.png","after":f"evidence/{component}-after.png","contact":f"evidence/{component}-contact.jpg"}}
+                recorder.terminate()
+                recorder.wait(timeout=10)
+            complete = complete and "Wrote video to:" in log_file.read_text(errors="replace")
+            complete = complete and after.is_file() and after.stat().st_size>0
+            write_json(command_file, {"token": token, "phase": "finished" if complete else "failed"})
+    if not complete or not raw.is_file() or not raw.stat().st_size or not done:
+        raise RuntimeError(f"Failed genuine recording boundary: {component}")
+
+    # Native runner captures original MOV and actual before/after evidence
+    # only. Unmodified source PTS and MP4 encode are independently assessed
+    # on the standard free Ubuntu media job after this native gate succeeds.
+    width,height=struct.unpack(">II",before.read_bytes()[16:24])
+    if struct.unpack(">II",after.read_bytes()[16:24])!=(width,height):
+        raise RuntimeError("Native before/after screenshot resolution changed")
+    scale=width/marker["appFrame"]["width"]
+    metadata={
+        "componentId":component,"framework":"swiftui","theme":theme,
+        "actualAppColorScheme":proof["theme"],"actualSimulatorAppearance":actual_appearance,
+        "themeProofToken":proof["token"],
+        "interaction":done["actualAfter"],"assertionScope":scope,"targetLabel":marker["targetLabel"],"assertedBefore":done["actualBefore"],
+        "assertedAfter":done["actualAfter"],"capturedAt":datetime.now(timezone.utc).isoformat(),
+        "sourceRenderer":"Native SwiftUI catalog","device":device,
+        "sourceCommit":sha,"captureCommit":sha,"sourceRun":run_url,
+        "implementationSourceCommit":IMPLEMENTATION_SOURCE_COMMIT,
+        "sourceScreenshotWidth":width,"sourceScreenshotHeight":height,
+        "gestureBoundsSourcePx":convert_bounds(marker.get("targetFrame"),scale),
+        "gestureDispatchSecondsAfterHostRecordStart":done["gestureInvokedEpoch"]-recorded_at,
+        "gestureDispatchNote":"Approximate XCTest invocation; actual touch onset and response must be read from native PTS.",
+        "recordingBoundary":"Actual native XCTest token-specific state, before/after screenshots and original simctl video; raw state gate before media analysis.",
+        "evidence":{"before":str(before.relative_to(output)),"after":str(after.relative_to(output)),
+                    "beforeSha256":digest(before),"afterSha256":digest(after),
+                    "raw":str(raw.relative_to(output)),"rawSha256":digest(raw)}
+    }
+    write_json(output/"raw"/f"{component}-native.json",metadata)
+    print(f"Verified actual native gallery capture {component}: {done['actualBefore']} → {done['actualAfter']}; raw media retained",flush=True)
+    return metadata
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--mode",choices=["pilot","all"],required=True)
+    parser.add_argument("--theme",choices=["light","dark"],required=True)
+    parser.add_argument("--components",help="Comma-separated exact subset for a bounded retry")
+    parser.add_argument("--batch",type=int,choices=[0,1,2])
     parser.add_argument("--device",required=True)
     parser.add_argument("--derived",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--scratch",type=Path,required=True)
     args=parser.parse_args()
-    output=args.output.resolve()
-    scratch=args.scratch.resolve()
-    derived=args.derived.resolve()
-    (output/"swiftui").mkdir(parents=True,exist_ok=True)
-    scratch.mkdir(parents=True,exist_ok=True)
-    candidates=scratch/"candidate-videos"
-    (candidates/"swiftui").mkdir(parents=True,exist_ok=True)
-    expected = list(PILOT) if args.mode=="pilot" else [x["id"] for x in json.loads((ROOT/"catalog"/"components.json").read_text())["components"]]
-    expected_set=set(expected)
-    if len(expected_set)!=len(expected) or (args.mode=="all" and len(expected)!=106):
-        raise RuntimeError("Unexpected component inventory")
-    device=verify_device(args.device)
-    sha=get_output("git","rev-parse","HEAD")
+    output,scratch,derived=args.output.resolve(),args.scratch.resolve(),args.derived.resolve()
+    for path in [output/"raw",output/"evidence",scratch]:
+        path.mkdir(parents=True,exist_ok=True)
+    components=args.components.split(",") if args.components else ALL[args.batch::3] if args.batch is not None else ALL
+    if len(ALL)!=95: raise RuntimeError("Expected 95 unchanged source routes")
+    expected=set(components)
+    if not expected or len(components)!=len(expected) or not expected.issubset(ALL):
+        raise RuntimeError("Unexpected native new-family inventory or repeated component")
+    device=native_device(args.device)
+    if device["osVersion"]!="26.2" or device["name"]!="iPhone 16 Pro":
+        raise RuntimeError("Exact native iPhone 16 Pro iOS26.2 simulator required")
+    sha=read_output("git","rev-parse","HEAD")
+    command("git","diff","--exit-code",IMPLEMENTATION_SOURCE_COMMIT,sha,"--",
+            "packages/swift/Sources/SpanUI","packages/swift/Package.swift",capture_output=True)
     run_url=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     app=derived/"Build"/"Products"/"Debug-iphonesimulator"/"SpanCatalog.app"
     command("xcrun","simctl","install",args.device,str(app))
-    app_docs=Path(get_output("xcrun","simctl","get_app_container",args.device,BUNDLE,"data"))/"Documents"
-    for name in ["span-capture-present.json","span-capture-presented.json"]:
-        (app_docs/name).unlink(missing_ok=True)
     runner_app=derived/"Build"/"Products"/"Debug-iphonesimulator"/"SpanCatalogUITests-Runner.app"
-    with (runner_app/"Info.plist").open("rb") as runner_info:
-        runner_bundle=plistlib.load(runner_info)["CFBundleIdentifier"]
+    with (runner_app/"Info.plist").open("rb") as f:
+        runner_bundle=plistlib.load(f)["CFBundleIdentifier"]
+    xctestrun=configure_xctestrun(derived,components)
     runner_docs=None
     ready=None
-    xctestrun=configure_xctestrun(derived)
-    test="testRecordPilot" if args.mode=="pilot" else "testRecordAll"
-    logfile=scratch/"xcode-recording-tests.log"
-    records=[]
-    errors={}
+    tokens,seen=set(),set()
+    videos,errors=[],{}
     code=1
-    seen=set()
-    tokens=set()
+    logfile=scratch/"xcode-native-gallery-recordings.log"
     with logfile.open("w") as log:
-        tester=subprocess.Popen(["xcodebuild","test-without-building","-xctestrun",str(xctestrun),"-destination",f"platform=iOS Simulator,id={args.device}","-parallel-testing-enabled","NO",f"-only-testing:SpanCatalogUITests/SpanCatalogUITests/{test}","-resultBundlePath",str(scratch/"recording.xcresult"),"CODE_SIGNING_ALLOWED=NO"],stdout=log,stderr=subprocess.STDOUT)
-        last_ready=time.monotonic()
+        tester=subprocess.Popen(["xcodebuild","test-without-building","-xctestrun",str(xctestrun),
+                                "-destination",f"platform=iOS Simulator,id={args.device}",
+                                "-parallel-testing-enabled","NO",
+                                "-only-testing:SpanCatalogUITests/SpanCatalogUITests/testRecordAll",
+                                "-resultBundlePath",str(scratch/"recording.xcresult"),"CODE_SIGNING_ALLOWED=NO"],
+                                stdout=log,stderr=subprocess.STDOUT)
+        deadline=time.monotonic()+600
         try:
             while tester.poll() is None:
-                if time.monotonic()-last_ready>180:
-                    raise RuntimeError("No recording arm marker received for 180 seconds")
+                if time.monotonic()>deadline:
+                    raise RuntimeError("Native test arm marker timed out")
                 if runner_docs is None or ready is None or not ready.exists():
                     try:
-                        runner_docs=Path(get_output("xcrun","simctl","get_app_container",args.device,runner_bundle,"data"))/"Documents"
+                        runner_docs=Path(read_output("xcrun","simctl","get_app_container",
+                                                    args.device,runner_bundle,"data"))/"Documents"
                         ready=runner_docs/"span-capture-ready.json"
                     except subprocess.CalledProcessError:
                         pass
-                    time.sleep(.2)
+                    time.sleep(0.2)
                     continue
                 try:
                     marker=json.loads(ready.read_text())
                 except (OSError,json.JSONDecodeError):
-                    time.sleep(.1)
+                    time.sleep(0.1)
                     continue
-                component=marker["id"]
-                token=marker["token"]
+                component,token=marker["id"],marker["token"]
                 if token in tokens:
-                    time.sleep(.1)
+                    time.sleep(0.1)
                     continue
-                if component not in expected_set or component in seen:
-                    raise RuntimeError(f"Unexpected/duplicate capture marker: {marker}")
-                tokens.add(token)
-                last_ready=time.monotonic()
-                print(f"Recording {component} on {device['name']}",flush=True)
+                if component not in expected or component in seen:
+                    raise RuntimeError(f"Unexpected/duplicate native capture marker: {component}")
+                tokens.add(token);seen.add(component)
                 try:
-                    # Both sandboxes are selected explicitly by installed bundle ID.
-                    app_docs=Path(get_output("xcrun","simctl","get_app_container",args.device,BUNDLE,"data"))/"Documents"
-                    meta=record(args.device,component,token,runner_docs,app_docs,scratch,candidates)
-                    meta.update({"device":device,"sourceCommit":sha,"sourceRun":run_url})
-                    records.append(meta)
+                    videos.append(record(args.device,marker,runner_docs,scratch,output,device,sha,run_url,args.theme))
                 except (RuntimeError,subprocess.CalledProcessError) as error:
                     errors[component]=str(error)
-                    print(f"Capture failed for {component}: {error}",flush=True)
-                seen.add(component)
-                last_ready=time.monotonic()
+                    print(f"Failed native recording for {component}: {error}",flush=True)
+                deadline=time.monotonic()+180
             code=tester.wait()
-            if code:
-                print(f"XCUITest capture failed with exit {code}; preserving completed independent captures only",flush=True)
         finally:
             if tester.poll() is None:
                 tester.terminate()
-                try: tester.wait(timeout=15)
-                except subprocess.TimeoutExpired: tester.kill();tester.wait()
-    # Optional controls are only reported if XCTest actually tapped them.
-    # Their exact state changes are not asserted like the interactive pilot.
-    test_log = logfile.read_text()
-    tapped = dict(re.findall(r"SPAN_CAPTURE_TAP\|([a-z0-9-]+)\|([^\r\n]+)", test_log))
-    completed = set(re.findall(r"SPAN_CAPTURE_DONE\|([a-z0-9-]+)",test_log))
-    if code == 0:
+                try:tester.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    tester.kill();tester.wait()
+    # Completed independently asserted rows remain diagnostic artifacts if the
+    # total gate fails; only a complete exact-source gate is called verified.
+    completed=set()
+    for line in logfile.read_text().splitlines():
+        if "SPAN_CAPTURE_DONE|" in line:
+            completed.add(line.split("SPAN_CAPTURE_DONE|",1)[1].strip())
+    if code==0:
         completed=seen
-    records = [meta for meta in records if meta["componentId"] in completed]
-    for meta in records:
-        component = meta["componentId"]
-        if component in tapped and component not in PILOT:
-            label = tapped[component].strip()
-            meta["interaction"] = f"Native example presentation plus tapped control {label}; specific resulting state was not asserted."
-        shutil.copy2(candidates / meta["file"], output / meta["file"])
-        (output/"evidence").mkdir(exist_ok=True)
-        for path in meta["evidence"].values():
-            shutil.copy2(candidates / path, output / path)
-    (output/"manifest.json").write_text(json.dumps({"schemaVersion":1,"videos":sorted(records,key=lambda x:x["componentId"])},indent=2)+"\n")
-    missing=sorted(expected_set-{meta["componentId"] for meta in records})
-    (output/"capture-report.json").write_text(json.dumps({"expected":len(expected),"verified":len(records),"missing":missing,"captureErrors":errors,"xctestExitCode":code},indent=2)+"\n")
-    print(f"Verified {len(records)} native simulator recordings",flush=True)
+    videos=[v for v in videos if v["componentId"] in completed]
+    missing=sorted(expected-{v["componentId"] for v in videos})
+    write_json(output/"native-capture-manifest.json",{"schemaVersion":1,"phase":"actual native state and raw MOV only; media verification pending","captures":sorted(videos,key=lambda row:row["componentId"])})
+    write_json(output/"capture-report.json",{"sourceCommit":sha,"captureCommit":sha,"implementationSourceCommit":IMPLEMENTATION_SOURCE_COMMIT,"expected":len(expected),"nativeStateVerified":len(videos),"theme":args.theme,"batch":args.batch,"phase":"actual native capture; MP4 verification separate",
+                                             "missing":missing,"captureErrors":errors,"xctestExitCode":code})
     if missing or code:
-        raise RuntimeError(f"Full recording gate incomplete: {len(records)}/{len(expected)}; missing {missing}; XCTest {code}")
+        raise RuntimeError(f"Incomplete exact native gallery capture: {len(videos)}/{len(expected)}, missing {missing}, XCTest {code}")
 
 if __name__=="__main__":
     main()

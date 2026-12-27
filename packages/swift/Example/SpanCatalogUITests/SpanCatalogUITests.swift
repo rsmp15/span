@@ -180,9 +180,9 @@ final class SpanCatalogUITests: XCTestCase {
         FileManager.default.urls(for:.documentDirectory,in:.userDomainMask).first!
     }
 
-    private func writeCaptureMarker(_ name: String, id: String, token: String) throws {
+    private func writeCaptureMarker(_ name: String, _ payload: [String: Any]) throws {
         try FileManager.default.createDirectory(at:recordingDirectory,withIntermediateDirectories:true)
-        let marker = try JSONSerialization.data(withJSONObject:["id":id,"token":token])
+        let marker = try JSONSerialization.data(withJSONObject:payload)
         try marker.write(to:recordingDirectory.appendingPathComponent(name),options:.atomic)
     }
 
@@ -202,76 +202,146 @@ final class SpanCatalogUITests: XCTestCase {
     }
 
     private func capture(_ id: String, _ app: XCUIApplication) throws {
-        app.terminate()
-        app.launchArguments = ["--span-capture", id]
-        app.launch()
-        XCTAssertTrue(app.navigationBars[id].waitForExistence(timeout: 8), id)
-        // These files belong to the XCTest runner's own simulator sandbox.
-        // The host only records after this test has observed the requested
-        // screen; the test waits for explicit recorder and snapshot readiness.
         let token = UUID().uuidString
-        try writeCaptureMarker("span-capture-ready.json",id:id,token:token)
-        waitCapturePhase("perform",token:token)
-        XCTAssertTrue(app.navigationBars[id].exists, "Before state is wrong screen: "+id)
-        Thread.sleep(forTimeInterval:0.3)
-        switch id {
-        case "button":
-            let button = app.buttons["sm"]
-            XCTAssertTrue(button.waitForExistence(timeout: 3))
-            button.tap()
-            let count = app.staticTexts["interaction-count"]
-            XCTAssertTrue(count.label.contains("1"))
-        case "checkbox":
-            let checkbox = app.buttons["Accept terms"]
-            XCTAssertTrue(checkbox.exists)
-            checkbox.tap()
-            XCTAssertEqual(checkbox.value as? String,"Checked")
-        case "switch":
-            let control = app.switches["Enabled"]
-            XCTAssertTrue(control.exists)
-            control.tap()
-            XCTAssertTrue(app.staticTexts["On"].waitForExistence(timeout:3))
-        case "accordion":
-            app.buttons["What is Span?"].tap()
-            XCTAssertTrue(app.staticTexts["A cross-platform component system with native implementations."].waitForExistence(timeout:3))
-        case "select":
-            let select = app.buttons.matching(NSPredicate(format:"label CONTAINS[c] %@", "News")).firstMatch
-            XCTAssertTrue(select.exists)
-            select.coordinate(withNormalizedOffset:CGVector(dx:0.15,dy:0.5)).tap()
-            let travel = app.buttons["Travel"]
-            XCTAssertTrue(travel.waitForExistence(timeout:3))
-            travel.tap()
-            XCTAssertTrue(app.staticTexts["Selected: Travel"].waitForExistence(timeout:3))
-        case "motion-checkbox":
-            let checkbox = app.buttons["Accept terms"]
-            XCTAssertTrue(checkbox.exists)
-            checkbox.tap()
-            XCTAssertTrue(checkbox.isSelected)
-        case "motion-bouncy-accordion":
-            app.buttons["What is motion?"].tap()
-            XCTAssertTrue(app.staticTexts["A spring-driven native component."].waitForExistence(timeout:3))
-        case "motion-add-to-cart":
-            app.buttons["Add to cart"].tap()
-            let qty = app.staticTexts["motion-quantity"]
-            XCTAssertTrue(qty.waitForExistence(timeout:3))
-            XCTAssertEqual(qty.label,"1")
-        default:
-            if let label = optionalRecordingActions[id] {
+        var themeToken = UUID().uuidString
+        func launch(_ direct: Bool) {
+            app.terminate()
+            app.launchArguments = direct ? ["--span-capture", id] : []
+            themeToken = UUID().uuidString
+            app.launchEnvironment["SPAN_CAPTURE_THEME_TOKEN"] = themeToken
+            app.launch()
+        }
+        func rect(_ frame: CGRect) -> [String: Double] {
+            ["x":Double(frame.minX),"y":Double(frame.minY),"width":Double(frame.width),"height":Double(frame.height)]
+        }
+        let assertedIDs = Set(["button","checkbox","switch","accordion","select","motion-checkbox","motion-bouncy-accordion","motion-add-to-cart"])
+        // Additional source-backed native state outcomes, only when the real
+        // target is accessible in the actual example (otherwise presentation).
+        let sourceAsserted = Set(["alert","card","motion-agent-activity","motion-animated-badge","motion-button",
+            "motion-bookmark-button","motion-follow-button","motion-like-button","motion-lock-toggle",
+            "motion-mute-toggle","motion-number","motion-notification-bell","motion-radio","motion-switch",
+            "motion-tabs","motion-upvote-button"])
+        let strict = assertedIDs.contains(id) || sourceAsserted.contains(id)
+        let strictLabels = ["button":"sm","checkbox":"Accept terms","switch":"Enabled","accordion":"What is Span?",
+                            "select":"News","motion-checkbox":"Accept terms","motion-bouncy-accordion":"What is motion?",
+                            "motion-add-to-cart":"Add to cart"]
+        var target: XCUIElement?
+        var scope = "catalogPresentation"
+        let label = strictLabels[id] ?? optionalRecordingActions[id]
+        if let label {
+            launch(true)
+            XCTAssertTrue(app.navigationBars[id].waitForExistence(timeout: 8), id)
+            if id == "switch" { target = app.switches[label] }
+            else {
                 let exact = app.buttons[label]
                 let fallback = app.buttons.matching(NSPredicate(format:"label BEGINSWITH[c] %@", label)).firstMatch
-                let button = exact.exists ? exact : fallback
-                if button.exists && button.isHittable {
-                    button.tap()
-                    print("SPAN_CAPTURE_TAP|\(id)|\(label)")
+                target = exact.exists ? exact : fallback
+            }
+            if let target, target.exists, target.isHittable { scope = strict ? "nativeStateAsserted" : "actualGestureOnly" }
+            else if assertedIDs.contains(id) { XCTFail("Actual strict target not hittable " + id) }
+        }
+        if scope == "catalogPresentation" {
+            // Real primary gallery route selection: no custom translation,
+            // fake pixels, render witness, or device appearance override.
+            launch(false)
+            let search = app.textFields.firstMatch
+            XCTAssertTrue(search.waitForExistence(timeout:8))
+            search.tap();search.typeText(id)
+            let row = app.buttons["catalog-" + id]
+            XCTAssertTrue(row.waitForExistence(timeout:8),id)
+            if !row.isHittable { app.swipeUp() }
+            XCTAssertTrue(row.isHittable,app.debugDescription)
+            target = row
+        }
+        guard let control=target else { XCTFail("Missing native target");return }
+        XCTAssertTrue(control.exists && control.isHittable,app.debugDescription)
+        Thread.sleep(forTimeInterval:0.6)
+        let before = scope == "catalogPresentation" ? "Catalog row visible: " + id :
+            "Native detail visible: " + id + "; control: " + control.label
+        try writeCaptureMarker("span-capture-ready.json",["id":id,"token":token,
+            "themeProbeToken":themeToken,"assertionScope":scope,
+            "actualBefore":before,"targetLabel":control.label,
+            "appFrame":rect(app.frame),"targetFrame":rect(control.frame)])
+        waitCapturePhase("perform",token:token)
+        let gestureEpoch = Date().timeIntervalSince1970
+        var after: String
+        if scope == "catalogPresentation" {
+            control.tap()
+            XCTAssertTrue(app.navigationBars[id].waitForExistence(timeout:8),app.debugDescription)
+            XCTAssertTrue(app.staticTexts[id.hasPrefix("motion-") ? "motion-interaction-count" : "interaction-count"].waitForExistence(timeout:5),id)
+            after = "Native catalog detail visible: " + id
+        } else if scope == "actualGestureOnly" {
+            control.press(forDuration:0.35)
+            after = "Actual visible native control pressed: " + (label ?? id) + "; component result not asserted"
+        } else {
+            switch id {
+            case "button":
+                control.press(forDuration:0.35)
+                XCTAssertTrue(app.staticTexts["interaction-count"].label.contains("1"))
+                after="Interaction count: 1"
+            case "checkbox":
+                control.tap(); XCTAssertEqual(control.value as? String,"Checked")
+                after="Checked"
+            case "switch":
+                control.tap(); XCTAssertTrue(app.staticTexts["On"].waitForExistence(timeout:3))
+                after="On"
+            case "accordion":
+                control.tap()
+                XCTAssertTrue(app.staticTexts["A cross-platform component system with native implementations."].waitForExistence(timeout:3))
+                after="Expanded"
+            case "select":
+                control.coordinate(withNormalizedOffset:CGVector(dx:0.15,dy:0.5)).tap()
+                let travel=app.buttons["Travel"]; XCTAssertTrue(travel.waitForExistence(timeout:3));travel.tap()
+                XCTAssertTrue(app.staticTexts["Selected: Travel"].waitForExistence(timeout:3))
+                after="Selected: Travel"
+            case "motion-checkbox":
+                control.tap(); XCTAssertTrue(control.isSelected); after="Selected"
+            case "motion-bouncy-accordion":
+                control.tap()
+                XCTAssertTrue(app.staticTexts["A spring-driven native component."].waitForExistence(timeout:3))
+                after="Expanded"
+            case "motion-add-to-cart":
+                control.tap()
+                let qty=app.staticTexts["motion-quantity"]
+                XCTAssertTrue(qty.waitForExistence(timeout:3)); XCTAssertEqual(qty.label,"1")
+                after="Quantity: 1"
+            case "alert","card":
+                control.tap()
+                let count=app.staticTexts["interaction-count"]
+                XCTAssertTrue(count.label.contains("1"));after=count.label
+            case "motion-agent-activity","motion-animated-badge","motion-number","motion-notification-bell","motion-button":
+                control.press(forDuration:0.35)
+                let count=app.staticTexts["motion-interaction-count"]
+                let deadline=Date().addingTimeInterval(4)
+                while Date()<deadline && !count.label.contains("1") { Thread.sleep(forTimeInterval:0.1) }
+                XCTAssertTrue(count.label.contains("1"));after=count.label
+                if id=="motion-notification-bell" {
+                    XCTAssertEqual(app.buttons["Notifications"].value as? String,"1 unread")
+                    after += "; 1 unread"
                 }
+            case "motion-bookmark-button","motion-lock-toggle","motion-mute-toggle","motion-upvote-button":
+                let next=["motion-bookmark-button":"Saved","motion-lock-toggle":"Locked","motion-mute-toggle":"Muted","motion-upvote-button":"413"][id]!
+                control.tap()
+                let newTarget=app.buttons[next]
+                XCTAssertTrue(newTarget.waitForExistence(timeout:4),app.debugDescription)
+                XCTAssertTrue(newTarget.isSelected);after=next
+            case "motion-follow-button","motion-like-button","motion-radio","motion-tabs":
+                control.tap()
+                let deadline=Date().addingTimeInterval(4)
+                while Date()<deadline && !control.isSelected {Thread.sleep(forTimeInterval:0.1)}
+                XCTAssertTrue(control.isSelected);after="Selected: "+control.label
+            case "motion-switch":
+                XCTAssertEqual(control.value as? String,"Off");control.tap()
+                XCTAssertEqual(control.value as? String,"On");after="On"
+            default:
+                XCTFail("Unexpected state asserted route");after="Unverified"
             }
         }
-        // Real interaction and assertions are finished. Host must capture the
-        // actual after state, stop recordVideo, and finish the file before the
-        // XCTest runner is allowed to visit the next component.
-        try writeCaptureMarker("span-capture-done.json",id:id,token:token)
+        Thread.sleep(forTimeInterval:0.7)
+        try writeCaptureMarker("span-capture-done.json",["id":id,"token":token,
+            "actualBefore":before,"actualAfter":after,"gestureInvokedEpoch":gestureEpoch,"assertionScope":scope])
         waitCapturePhase("finished",token:token,timeout:90)
-        print("SPAN_CAPTURE_DONE|\(id)")
+        print("SPAN_CAPTURE_DONE|" + id)
     }
 
     func testRecordPilot() throws {
@@ -283,6 +353,10 @@ final class SpanCatalogUITests: XCTestCase {
     func testRecordAll() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["SPAN_RECORDING_ENABLED"] == "1", "Dedicated capture workflow only")
         let app = XCUIApplication()
-        for id in ids + motionIDs { try capture(id, app) }
+        let requested = (ProcessInfo.processInfo.environment["SPAN_RECORD_COMPONENTS"] ?? "").split(separator:",").map(String.init)
+        XCTAssertFalse(requested.isEmpty)
+        XCTAssertEqual(Set(requested).count,requested.count)
+        XCTAssertTrue(Set(requested).isSubset(of:Set(ids + motionIDs)))
+        for id in requested { try capture(id, app) }
     }
 }
