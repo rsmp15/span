@@ -1,0 +1,19 @@
+{
+  "artifactId": 17952933345,
+  "artifactSha256": "29cd459ddb263f64604ef06428d7cc9530c229b94714aa242e8f6f1e94474b1e",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "e5f8d478693a5a267466e88a36acffa72b589488",
+  "sourceRun": "52050361816",
+  "ids": [
+    "glass-navigation-bar/light",
+    "glass-navigation-bar/dark",
+    "glass-segmented-control/light",
+    "glass-segmented-control/dark",
+    "glass-card/light",
+    "glass-card/dark",
+    "switch/light",
+    "switch/dark",
+    "radio-group/light",
+    "radio-group/dark"
+  ]
+}

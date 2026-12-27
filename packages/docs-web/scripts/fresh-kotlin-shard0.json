@@ -1,0 +1,19 @@
+{
+  "artifactId": 17953056129,
+  "artifactSha256": "9048a02205a7569439b1d1b3c083c502c6c87694a1f64f07d883ffc571f0ee6f",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "e5f8d478693a5a267466e88a36acffa72b589488",
+  "sourceRun": "52050361816",
+  "ids": [
+    "glass-button/light",
+    "glass-button/dark",
+    "glass-morphing-controls/light",
+    "glass-morphing-controls/dark",
+    "glass-slider/light",
+    "glass-slider/dark",
+    "accordion/light",
+    "accordion/dark",
+    "slider/light",
+    "slider/dark"
+  ]
+}

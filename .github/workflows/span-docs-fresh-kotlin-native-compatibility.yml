@@ -1,0 +1,51 @@
+name: Verify original fresh Kotlin native raw recordings and exact browser compatibility
+on:
+  push:
+    branches: ['codex/span-docs-fresh-kotlin-native-compatibility']
+    paths: ['.github/workflows/span-docs-fresh-kotlin-native-compatibility.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-vfr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Fetch independently reviewed immutable native source artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52050361816 --jq .head_sha)" = "e5f8d478693a5a267466e88a36acffa72b589488"
+          config=packages/docs-web/scripts/fresh-kotlin-shard${{ matrix.shard }}.json
+          artifact=$(jq -r .artifactId "$config")
+          gh api repos/rsmp15/span/actions/artifacts/$artifact/zip >/tmp/kotlin-fresh-source.zip
+          echo "$(jq -r .artifactSha256 "$config")  /tmp/kotlin-fresh-source.zip" | sha256sum -c
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Actual original raw H264 samples and strict VP9 compatibility qualification
+        run: python3 packages/docs-web/scripts/pack-fresh-kotlin-themes.py packages/docs-web/scripts/fresh-kotlin-shard${{ matrix.shard }}.json /tmp/kotlin-fresh-source.zip /tmp/kotlin-fresh-canonical
+      - name: Install browser verifier dependencies
+        working-directory: packages/docs-web
+        run: |
+          npm install --no-audit --no-fund
+          if ! command -v google-chrome >/dev/null; then npx playwright install chrome; fi
+      - name: Real Chrome H264 and VP9 exact original extent and visible endpoint pixels
+        working-directory: packages/docs-web
+        run: node scripts/verify-fresh-kotlin-theme-chrome.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kotlin-fresh-shard${{ matrix.shard }}-canonical
+          path: /tmp/kotlin-fresh-canonical
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: kotlin-fresh-shard${{ matrix.shard }}-diagnostic
+          path: /tmp/kotlin-fresh-canonical
+          if-no-files-found: ignore
+          retention-days: 7

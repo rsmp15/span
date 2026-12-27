@@ -1,0 +1,18 @@
+{
+  "artifactId": 17952503987,
+  "artifactSha256": "e8498f82f803d729820a4812d4356175a8422dc82f772b3f2722bc866ea76233",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "e5f8d478693a5a267466e88a36acffa72b589488",
+  "sourceRun": "52050361816",
+  "ids": [
+    "glass-toolbar/light",
+    "glass-sheet/light",
+    "glass-sheet/dark",
+    "glass-switch/light",
+    "glass-switch/dark",
+    "checkbox/light",
+    "checkbox/dark",
+    "tabs/light",
+    "tabs/dark"
+  ]
+}

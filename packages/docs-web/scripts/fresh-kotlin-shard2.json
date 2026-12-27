@@ -1,0 +1,17 @@
+{
+  "artifactId": 17952868497,
+  "artifactSha256": "238778898302a439fde34f0bfaae1a4aad8a1c3e05b13ca0d59791dc74505faf",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "e5f8d478693a5a267466e88a36acffa72b589488",
+  "sourceRun": "52050361816",
+  "ids": [
+    "glass-tab-bar/light",
+    "glass-tab-bar/dark",
+    "glass-menu/light",
+    "glass-menu/dark",
+    "button/light",
+    "button/dark",
+    "select/light",
+    "select/dark"
+  ]
+}
