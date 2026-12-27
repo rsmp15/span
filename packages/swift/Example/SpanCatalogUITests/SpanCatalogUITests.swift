@@ -414,7 +414,8 @@ final class SpanCatalogUITests: XCTestCase {
             "id": id, "token": token, "interaction": description,
             "expectedBefore": before, "expectedAfterAny": after,
             "appFrame": rect(app.frame), "targetFrame": rect(target.frame),
-            "renderer": app.staticTexts["Original native SwiftUI component"].label
+            "renderer": app.staticTexts["Original native SwiftUI component"].label,
+            "themeProbeToken": app.launchEnvironment["SPAN_CAPTURE_THEME_TOKEN"] ?? ""
         ])
         try wait("perform")
         let epoch = Date().timeIntervalSince1970
@@ -448,6 +449,7 @@ final class SpanCatalogUITests: XCTestCase {
         XCTAssertEqual(Set(ids).count, ids.count)
         let app = XCUIApplication()
         for id in ids {
+            app.launchEnvironment["SPAN_CAPTURE_THEME_TOKEN"] = UUID().uuidString
             app.launch()
             openAdvanced(id,app)
             XCTAssertEqual(app.staticTexts["Original native SwiftUI component"].label,"Original native SwiftUI component")

@@ -33,7 +33,7 @@ def visual_terminal(path,before,after,initial=False):
         if not data or len(data)%size:raise RuntimeError("Cannot decode genuine actual terminal RGB")
         return data[-size:]
     pre,post,terminal=rgb(before),rgb(after),rgb(path,not initial)
-    mask=[i for i in range(0,size,3) if max(abs(pre[i+j]-post[i+j]) for j in range(3))>28]
+    mask=[i for i in range(240*40*3,size-240*8*3,3) if max(abs(pre[i+j]-post[i+j]) for j in range(3))>28]
     if len(mask)<5:raise RuntimeError("Insufficient actual changed before/after ROI")
     after_mae=sum(abs(terminal[i+j]-post[i+j]) for i in mask for j in range(3))/(3*len(mask))
     before_mae=sum(abs(terminal[i+j]-pre[i+j]) for i in mask for j in range(3))/(3*len(mask))
@@ -42,6 +42,7 @@ def visual_terminal(path,before,after,initial=False):
             "pass":before_mae<18 and before_mae<0.4*after_mae if initial else after_mae<18 and after_mae<0.4*before_mae}
 
 def date_actual_middle(path,before,middle,pts):
+    # Exclude status bar / dynamic island and home indicator from the actual component ROI.
     # Compare the actual Jan18 PNG taken by native XCTest WHILE original
     # recorder ran against only original decoded frames, not a composition.
     size=240*522*3
@@ -56,7 +57,7 @@ def date_actual_middle(path,before,middle,pts):
     pre,mid,original=decode(before,False),decode(middle,False),decode(path,True)
     count=len(original)//size
     if count!=len(pts) or count<3:raise RuntimeError("At least three original actual native samples required")
-    mask=[i for i in range(0,size,3) if max(abs(pre[i+j]-mid[i+j]) for j in range(3))>28]
+    mask=[i for i in range(240*40*3,size-240*8*3,3) if max(abs(pre[i+j]-mid[i+j]) for j in range(3))>28]
     if len(mask)<5:raise RuntimeError("Insufficient actual Jan18 screenshot changed ROI")
     candidates=[]
     for idx in range(1,count-1):
@@ -142,6 +143,18 @@ def encode_one(row,output,max_ms):
         raise RuntimeError("Native decoded frame PTS changed during stream copy")
     visual["mp4"]=visual_terminal(mp4,before,after)
     visual["mp4Initial"]=visual_terminal(mp4,before,after,initial=True)
+    if c=="date-picker":
+        visual["mp4DateMiddle"]=date_actual_middle(mp4,before,middle,bpts)
+        if not visual["mp4DateMiddle"]["pass"]:
+            raise RuntimeError("Same native actual middle state not visible in MP4")
+    def decoded(path):
+        hashes=read_output("ffmpeg","-hide_banner","-loglevel","error","-i",str(path),
+                           "-an","-fps_mode","passthrough","-f","framemd5","-")
+        return [line.rsplit(",",1)[-1].strip() for line in hashes.splitlines() if line and not line.startswith("#")]
+    raw_hashes,mp4_hashes=decoded(raw),decoded(mp4)
+    if raw_hashes!=mp4_hashes or len(raw_hashes)!=len(apts):
+        raise RuntimeError("Lossless remux altered original decoded samples")
+    visual["decodedHashesIdentical"]=True
     write_json(visual_path,visual)
     if not visual["mp4"]["pass"] or not visual["mp4Initial"]["pass"]:
         raise RuntimeError(f"Actual MP4 terminal frame avoids native after: {c} {visual}")
@@ -166,6 +179,7 @@ def encode_one(row,output,max_ms):
 
 def main():
     p=argparse.ArgumentParser()
+    p.add_argument("--theme",choices=["light","dark"],required=True)
     p.add_argument("--input",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--components",help="Exact native subset for bounded recapture")
@@ -182,12 +196,15 @@ def main():
     run=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     rows=raw_manifest["captures"]
     if (report.get("xctestExitCode")!=0 or report.get("missing") or report.get("captureErrors")
+        or report.get("theme")!=args.theme
         or report.get("nativeStateVerified")!=len(expected) or report.get("sourceCommit")!=source
         or report.get("implementationSourceCommit")!=IMPLEMENTATION_SOURCE_COMMIT
         or len(rows)!=len(expected) or {r["componentId"] for r in rows}!=expected):
         raise RuntimeError("Incomplete or mismatched native Advanced source state capture")
     for row in rows:
-        if (row["sourceCommit"]!=source or row["captureCommit"]!=source
+        if (row.get("theme")!=args.theme or row.get("actualAppColorScheme")!=args.theme
+            or row.get("actualSimulatorAppearance")!=args.theme or not row.get("themeProofToken")
+            or row["sourceCommit"]!=source or row["captureCommit"]!=source
             or row["implementationSourceCommit"]!=IMPLEMENTATION_SOURCE_COMMIT
             or row["sourceRun"]!=run or row["sourceRenderer"]!="Original native SwiftUI component"
             or row["device"]["name"]!="iPhone 16 Pro" or row["device"]["osVersion"]!="26.2"):
@@ -208,7 +225,7 @@ def main():
     missing=sorted(expected-{v["componentId"] for v in videos})
     write_json(out/"manifest.json",{"schemaVersion":1,"videos":sorted(videos,key=lambda v:v["componentId"])})
     write_json(out/"capture-report.json",{"sourceCommit":source,"implementationSourceCommit":IMPLEMENTATION_SOURCE_COMMIT,
-                                         "sourceRun":run,"expected":len(expected),"verified":len(videos),
+                                         "sourceRun":run,"theme":args.theme,"expected":len(expected),"verified":len(videos),
                                          "xctestExitCode":report["xctestExitCode"],"missing":missing,"captureErrors":errors})
     if missing:raise RuntimeError(f"Incomplete exact Advanced native media: {len(videos)}/{len(expected)} {errors}")
 

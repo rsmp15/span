@@ -100,7 +100,7 @@ def convert_bounds(frame, scale):
     return [round(frame["x"]*scale), round(frame["y"]*scale),
             round((frame["x"]+frame["width"])*scale), round((frame["y"]+frame["height"])*scale)]
 
-def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
+def record(udid, marker, runner_docs, scratch, output, device, sha, run_url, theme):
     component, token = marker["id"], marker["token"]
     if marker.get("renderer") != "Original native SwiftUI component":
         raise RuntimeError("Actual original native SwiftUI Advanced route was not observed")
@@ -113,6 +113,11 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
     complete = False
     done = None
 
+    actual_appearance = read_output("xcrun", "simctl", "ui", udid, "appearance")
+    app_docs=Path(read_output("xcrun","simctl","get_app_container",udid,BUNDLE,"data"))/"Documents"
+    proof=matching_marker(app_docs/"span-native-theme-proof.json",marker["themeProbeToken"],20)
+    if not marker["themeProbeToken"] or proof.get("theme")!=theme or actual_appearance.strip()!=theme:
+        raise RuntimeError(f"Actual native app/system theme mismatch: {theme} {proof} {actual_appearance}")
     command("xcrun", "simctl", "io", udid, "screenshot", str(before), capture_output=True)
     with log_file.open("w") as log:
         recorder = subprocess.Popen(["xcrun", "simctl", "io", udid, "recordVideo",
@@ -170,7 +175,9 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
         raise RuntimeError("Native before/after screenshot resolution changed")
     scale=width/marker["appFrame"]["width"]
     metadata={
-        "componentId":component,"framework":"swiftui","theme":"light",
+        "componentId":component,"framework":"swiftui","theme":theme,
+        "actualAppColorScheme":proof["theme"],"actualSimulatorAppearance":actual_appearance,
+        "themeProofToken":proof["token"],
         "interaction":marker["interaction"],"assertedBefore":done["actualBefore"],
         "assertedAfter":done["actualAfter"],"capturedAt":datetime.now(timezone.utc).isoformat(),
         "sourceRenderer":marker["renderer"],"device":device,
@@ -198,6 +205,7 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
 
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument("--theme",choices=["light","dark"],required=True)
     parser.add_argument("--components",help="Comma-separated exact subset for a bounded retry")
     parser.add_argument("--device",required=True)
     parser.add_argument("--derived",type=Path,required=True)
@@ -264,7 +272,7 @@ def main():
                     raise RuntimeError(f"Unexpected/duplicate native capture marker: {component}")
                 tokens.add(token);seen.add(component)
                 try:
-                    videos.append(record(args.device,marker,runner_docs,scratch,output,device,sha,run_url))
+                    videos.append(record(args.device,marker,runner_docs,scratch,output,device,sha,run_url,args.theme))
                 except (RuntimeError,subprocess.CalledProcessError) as error:
                     errors[component]=str(error)
                     print(f"Failed native recording for {component}: {error}",flush=True)
@@ -287,7 +295,7 @@ def main():
     videos=[v for v in videos if v["componentId"] in completed]
     missing=sorted(expected-{v["componentId"] for v in videos})
     write_json(output/"native-capture-manifest.json",{"schemaVersion":1,"phase":"actual native state and raw MOV only; media verification pending","captures":sorted(videos,key=lambda row:row["componentId"])})
-    write_json(output/"capture-report.json",{"sourceCommit":sha,"captureCommit":sha,"implementationSourceCommit":IMPLEMENTATION_SOURCE_COMMIT,"expected":len(expected),"nativeStateVerified":len(videos),"phase":"actual native capture; MP4 verification separate",
+    write_json(output/"capture-report.json",{"sourceCommit":sha,"captureCommit":sha,"implementationSourceCommit":IMPLEMENTATION_SOURCE_COMMIT,"expected":len(expected),"nativeStateVerified":len(videos),"theme":args.theme,"phase":"actual native capture; MP4 verification separate",
                                              "missing":missing,"captureErrors":errors,"xctestExitCode":code})
     if missing or code:
         raise RuntimeError(f"Incomplete exact Advanced native state capture: {len(videos)}/{len(expected)}, missing {missing}, XCTest {code}")
