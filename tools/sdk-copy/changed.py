@@ -24,6 +24,8 @@ if __name__ == "__main__":
     common = {"catalog/components.json", "tools/sdk-copy/catalog.py"}
     for sdk, files in {
         "swift": ["swift.py", "LayoutTests.swift", "test_swift.py"],
+        "flutter": ["flutter.py", "consumer.dart", "consumer_test.dart",
+                    "core.dart.inc", "motion.dart.inc", "advanced.dart.inc", "glass.dart.inc"],
         "kotlin": ["android.py", "CopyTests.kt", "MainActivity.kt"],
     }.items():
         relevant = common | {"tools/sdk-copy/" + f for f in files}

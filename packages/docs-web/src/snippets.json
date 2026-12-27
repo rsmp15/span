@@ -963,17 +963,9 @@
   },
   "separator": {
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => _column([\n    SpanSurface(\n      variant: SpanSurfaceVariant.secondary,\n      child: _column([\n        const Text(\n          'Span',\n          style: TextStyle(fontWeight: FontWeight.w500),\n        ),\n        const Text('A modern React Native component library.'),\n        const SpanSeparator(),\n        const Row(\n          mainAxisAlignment: MainAxisAlignment.spaceAround,\n          children: [\n            Text('Components'),\n            SpanSeparator(orientation: Axis.vertical, length: 20),\n            Text('Themes'),\n            SpanSeparator(orientation: Axis.vertical, length: 20),\n            Text('Examples'),\n          ],\n        ),\n      ]),\n    ),\n    _caption('Thin (default)'),\n    const SpanSeparator(),\n    _caption('Thick'),\n    const SpanSeparator(thick: true),\n    _caption('Custom thickness (3)'),\n    const SpanSeparator(thickness: 3),\n  ]);\n\nWidget _column(List<Widget> children) => Column(\n  crossAxisAlignment: CrossAxisAlignment.stretch,\n  mainAxisSize: MainAxisSize.min,\n  children: [\n    for (var i = 0; i < children.length; i++) ...[\n      if (i > 0) const SizedBox(height: 16),\n      children[i],\n    ],\n  ],\n);\n\nWidget _caption(String text) => Text(\n  text,\n  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),\n);",
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => _column([\n    SpanSurface(\n      variant: SpanSurfaceVariant.secondary,\n      child: _column([\n        const Text(\n          'Span',\n          style: TextStyle(fontWeight: FontWeight.w500),\n        ),\n        const Text('A native Flutter component library.'),\n        const SpanSeparator(),\n        const Row(\n          mainAxisAlignment: MainAxisAlignment.spaceAround,\n          children: [\n            Text('Components'),\n            SpanSeparator(orientation: Axis.vertical, length: 20),\n            Text('Themes'),\n            SpanSeparator(orientation: Axis.vertical, length: 20),\n            Text('Examples'),\n          ],\n        ),\n      ]),\n    ),\n    _caption('Thin (default)'),\n    const SpanSeparator(),\n    _caption('Thick'),\n    const SpanSeparator(thick: true),\n    _caption('Custom thickness (3)'),\n    const SpanSeparator(thickness: 3),\n  ]);\n\nWidget _column(List<Widget> children) => Column(\n  crossAxisAlignment: CrossAxisAlignment.stretch,\n  mainAxisSize: MainAxisSize.min,\n  children: [\n    for (var i = 0; i < children.length; i++) ...[\n      if (i > 0) const SizedBox(height: 16),\n      children[i],\n    ],\n  ],\n);\n\nWidget _caption(String text) => Text(\n  text,\n  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),\n);",
       "source": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/containers_demo.dart#L181-L209",
-      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/containers_demo.dart#L4-L17",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "49c1c07162b5ba9a51beff1eb215a7f547bdcde4",
-        "sourceSha256": "3e9d412293d20fb038beb85a274ea8f6d29b1c695dc3355298a66fdbdb4d04f8",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/containers_demo.dart#L4-L17"
     },
     "swift": {
       "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanText(\"Above\"); SpanSeparator(); SpanText(\"Below\")\n            HStack { SpanText(\"Left\"); SpanSeparator(vertical:true); SpanText(\"Right\") }.frame(height:48)\n        }\n        .padding()\n    }\n}",
@@ -1087,17 +1079,9 @@
   },
   "skeleton": {
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _SkeletonDemo();\n\nWidget _column(List<Widget> children) => Column(\n  crossAxisAlignment: CrossAxisAlignment.stretch,\n  mainAxisSize: MainAxisSize.min,\n  children: [\n    for (var i = 0; i < children.length; i++) ...[\n      if (i > 0) const SizedBox(height: 16),\n      children[i],\n    ],\n  ],\n);\n\nclass _SkeletonDemo extends StatefulWidget {\n  const _SkeletonDemo({this.group = false});\n  final bool group;\n  @override\n  State<_SkeletonDemo> createState() => _SkeletonDemoState();\n}\n\nclass _SkeletonDemoState extends State<_SkeletonDemo> {\n  bool loading = true;\n  SpanSkeletonVariant variant = SpanSkeletonVariant.shimmer;\n  @override\n  Widget build(BuildContext context) => _column([\n    SwitchListTile(\n      title: const Text('Loading'),\n      subtitle: const Text('Toggle skeleton loading state'),\n      value: loading,\n      onChanged: (v) => setState(() => loading = v),\n    ),\n    Wrap(\n      spacing: 8,\n      children: [\n        for (final v in SpanSkeletonVariant.values)\n          ChoiceChip(\n            label: Text(v.name),\n            selected: variant == v,\n            onSelected: (_) => setState(() => variant = v),\n          ),\n      ],\n    ),\n    if (widget.group)\n      SpanSkeletonGroup(\n        isLoading: loading,\n        variant: variant,\n        isSkeletonOnly: true,\n        child: const Row(\n          children: [\n            SpanSkeleton(width: 48, height: 48),\n            SizedBox(width: 12),\n            Expanded(\n              child: Column(\n                crossAxisAlignment: CrossAxisAlignment.start,\n                children: [\n                  SpanSkeleton(height: 16),\n                  SizedBox(height: 6),\n                  SpanSkeleton(width: 160, height: 12),\n                ],\n              ),\n            ),\n          ],\n        ),\n      )\n    else\n      SpanSkeleton(\n        isLoading: loading,\n        variant: variant,\n        height: 80,\n        child: const Center(child: Text('Loaded Content')),\n      ),\n    if (widget.group && !loading) const Text('Loaded Content'),\n  ]);\n}",
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _SkeletonDemo();\n\nWidget _column(List<Widget> children) => Column(\n  crossAxisAlignment: CrossAxisAlignment.stretch,\n  mainAxisSize: MainAxisSize.min,\n  children: [\n    for (var i = 0; i < children.length; i++) ...[\n      if (i > 0) const SizedBox(height: 16),\n      children[i],\n    ],\n  ],\n);\n\nclass _SkeletonDemo extends StatefulWidget {\n  const _SkeletonDemo();\n  @override\n  State<_SkeletonDemo> createState() => _SkeletonDemoState();\n}\n\nclass _SkeletonDemoState extends State<_SkeletonDemo> {\n  bool loading = true;\n  SpanSkeletonVariant variant = SpanSkeletonVariant.shimmer;\n  @override\n  Widget build(BuildContext context) => _column([\n    SwitchListTile(\n      title: const Text('Loading'),\n      subtitle: const Text('Toggle skeleton loading state'),\n      value: loading,\n      onChanged: (v) => setState(() => loading = v),\n    ),\n    Wrap(\n      spacing: 8,\n      children: [\n        for (final v in SpanSkeletonVariant.values)\n          ChoiceChip(\n            label: Text(v.name),\n            selected: variant == v,\n            onSelected: (_) => setState(() => variant = v),\n          ),\n      ],\n    ),\n    SpanSkeleton(\n      isLoading: loading,\n      variant: variant,\n      height: 80,\n      child: const Center(child: Text('Loaded Content')),\n    ),\n  ]);\n}",
       "source": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/containers_demo.dart#L303",
-      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/containers_demo.dart#L4-L407",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "49c1c07162b5ba9a51beff1eb215a7f547bdcde4",
-        "sourceSha256": "640f9279af37d950e4d07937c0ce651b109cbaf7357d754e3fef8c9f17f2bab1",
-        "status": "Exact copied Flutter core text analyzed against its pinned native package using Flutter3.47/Dart3.13. No analyzer error; one nonblocking unused optional helper parameter warning (group)."
-      }
+      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/containers_demo.dart#L4-L407"
     },
     "swift": {
       "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanSkeleton(height:90,radius:20); SpanSkeleton(); SpanSkeleton(width:160)\n        }\n        .padding()\n    }\n}",
@@ -1180,17 +1164,9 @@
   },
   "alert": {
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _AlertDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed, {this.primary = false});\n  final String label;\n  final VoidCallback onPressed;\n  final bool primary;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: primary ? t.accent : t.defaultColor,\n          foregroundColor: primary ? t.accentForeground : t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _AlertDemo extends StatefulWidget {\n  const _AlertDemo();\n  @override\n  State<_AlertDemo> createState() => _AlertDemoState();\n}\n\nclass _AlertDemoState extends State<_AlertDemo> {\n  bool visible = true;\n  String? action;\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      const SpanAlert(\n        title: 'New features available',\n        description: 'Check out our latest updates including dark mode support and improved accessibility features.',\n      ),\n      const SpanAlert(\n        title: 'Update available',\n        description: 'A new version of the application is available. Please refresh to get the latest features and bug fixes.',\n        status: SpanStatus.accent,\n      ),\n      const SpanAlert(\n        title: 'Success',\n        description: 'Your profile information has been updated. Review the changes in your account settings.',\n        status: SpanStatus.success,\n      ),\n      const SpanAlert(\n        title: 'Scheduled maintenance',\n        description: 'Our services will be unavailable on Sunday, March 15th from 2:00 AM to 6:00 AM UTC for scheduled maintenance.',\n        status: SpanStatus.warning,\n      ),\n      const SpanAlert(\n        title: 'Unable to connect to server',\n        description: 'Unable to connect to the server. Check your internet connection and try again.',\n        status: SpanStatus.danger,\n      ),\n      SpanAlert(\n        title: 'Update available',\n        status: SpanStatus.accent,\n        trailing: TextButton(\n          onPressed: () => setState(() => action = 'Refreshed'),\n          child: const Text('Refresh'),\n        ),\n      ),\n      if (visible)\n        SpanAlert(\n          title: 'Profile updated successfully',\n          status: SpanStatus.success,\n          trailing: SpanOverlayClose(\n            onPressed: () => setState(() => visible = false),\n          ),\n        ),\n      if (!visible)\n        _Action('Reset alert', () => setState(() => visible = true)),\n      if (action != null) Text(action!),\n    ],\n  );\n}",
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _AlertDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed);\n  final String label;\n  final VoidCallback onPressed;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: t.defaultColor,\n          foregroundColor: t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _AlertDemo extends StatefulWidget {\n  const _AlertDemo();\n  @override\n  State<_AlertDemo> createState() => _AlertDemoState();\n}\n\nclass _AlertDemoState extends State<_AlertDemo> {\n  bool visible = true;\n  String? action;\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      const SpanAlert(\n        title: 'New features available',\n        description: 'Check out our latest updates including dark mode support and improved accessibility features.',\n      ),\n      const SpanAlert(\n        title: 'Update available',\n        description: 'A new version of the application is available. Please refresh to get the latest features and bug fixes.',\n        status: SpanStatus.accent,\n      ),\n      const SpanAlert(\n        title: 'Success',\n        description: 'Your profile information has been updated. Review the changes in your account settings.',\n        status: SpanStatus.success,\n      ),\n      const SpanAlert(\n        title: 'Scheduled maintenance',\n        description: 'Our services will be unavailable on Sunday, March 15th from 2:00 AM to 6:00 AM UTC for scheduled maintenance.',\n        status: SpanStatus.warning,\n      ),\n      const SpanAlert(\n        title: 'Unable to connect to server',\n        description: 'Unable to connect to the server. Check your internet connection and try again.',\n        status: SpanStatus.danger,\n      ),\n      SpanAlert(\n        title: 'Update available',\n        status: SpanStatus.accent,\n        trailing: TextButton(\n          onPressed: () => setState(() => action = 'Refreshed'),\n          child: const Text('Refresh'),\n        ),\n      ),\n      if (visible)\n        SpanAlert(\n          title: 'Profile updated successfully',\n          status: SpanStatus.success,\n          trailing: SpanOverlayClose(\n            onPressed: () => setState(() => visible = false),\n          ),\n        ),\n      if (!visible)\n        _Action('Reset alert', () => setState(() => visible = true)),\n      if (action != null) Text(action!),\n    ],\n  );\n}",
       "source": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L5",
-      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L117",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "49c1c07162b5ba9a51beff1eb215a7f547bdcde4",
-        "sourceSha256": "eba3a0858a8b72e392d27d05986fdd5589024a24a1e12628eaa53673b34f3ae3",
-        "status": "Exact copied Flutter core text analyzed against its pinned native package using Flutter3.47/Dart3.13. No analyzer error; one nonblocking unused optional helper parameter warning (primary)."
-      }
+      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L117"
     },
     "swift": {
       "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanAlert(\"Information\",detail:\"A message with context.\")\n            SpanAlert(\"Success\",detail:\"Your changes were saved.\",color:.success)\n            SpanAlert(\"Warning\",detail:\"Review before continuing.\",color:.warning)\n            SpanAlert(\"Error\",detail:\"Try again later.\",color:.danger) { SpanButton(\"Retry\",variant:.secondary) { count += 1 } }\n        }\n        .padding()\n    }\n}",
@@ -1280,17 +1256,9 @@
   },
   "menu": {
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _MenuDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed, {this.primary = false});\n  final String label;\n  final VoidCallback onPressed;\n  final bool primary;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: primary ? t.accent : t.defaultColor,\n          foregroundColor: primary ? t.accentForeground : t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _MenuDemo extends StatefulWidget {\n  const _MenuDemo();\n  @override\n  State<_MenuDemo> createState() => _MenuDemoState();\n}\n\nclass _MenuDemoState extends State<_MenuDemo> {\n  bool bottom = false;\n  String selection = 'None';\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      SwitchListTile(\n        title: const Text('BottomSheet'),\n        subtitle: const Text('Toggle bottom sheet presentation'),\n        value: bottom,\n        onChanged: (v) => setState(() => bottom = v),\n      ),\n      Builder(\n        builder: (anchor) => _Action('Actions', () async {\n          final result = await SpanMenu.show<String>(\n            anchor,\n            label: 'Actions',\n            dangerLabel: 'Danger zone',\n            presentation: bottom\n                ? SpanOverlayPresentation.bottomSheet\n                : SpanOverlayPresentation.popover,\n            items: const [\n              SpanMenuItem(\n                value: 'New file',\n                title: 'New file',\n                description: 'Create a new file',\n                icon: Icons.add_box_outlined,\n              ),\n              SpanMenuItem(\n                value: 'Copy link',\n                title: 'Copy link',\n                description: 'Copy the file link',\n                icon: Icons.copy_outlined,\n              ),\n              SpanMenuItem(\n                value: 'Edit file',\n                title: 'Edit file',\n                description: 'Make changes to the file',\n                icon: Icons.edit_outlined,\n              ),\n              SpanMenuItem(value: 'Export', title: 'Export', enabled: false),\n              SpanMenuItem(\n                value: 'Delete file',\n                title: 'Delete file',\n                description: 'Move to trash',\n                icon: Icons.delete_outline,\n                danger: true,\n              ),\n            ],\n          );\n          if (mounted && result != null) setState(() => selection = result);\n        }),\n      ),\n      Text('Selected: $selection'),\n    ],\n  );\n}",
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _MenuDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed);\n  final String label;\n  final VoidCallback onPressed;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: t.defaultColor,\n          foregroundColor: t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _MenuDemo extends StatefulWidget {\n  const _MenuDemo();\n  @override\n  State<_MenuDemo> createState() => _MenuDemoState();\n}\n\nclass _MenuDemoState extends State<_MenuDemo> {\n  bool bottom = false;\n  String selection = 'None';\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      SwitchListTile(\n        title: const Text('BottomSheet'),\n        subtitle: const Text('Toggle bottom sheet presentation'),\n        value: bottom,\n        onChanged: (v) => setState(() => bottom = v),\n      ),\n      Builder(\n        builder: (anchor) => _Action('Actions', () async {\n          final result = await SpanMenu.show<String>(\n            anchor,\n            label: 'Actions',\n            dangerLabel: 'Danger zone',\n            presentation: bottom\n                ? SpanOverlayPresentation.bottomSheet\n                : SpanOverlayPresentation.popover,\n            items: const [\n              SpanMenuItem(\n                value: 'New file',\n                title: 'New file',\n                description: 'Create a new file',\n                icon: Icons.add_box_outlined,\n              ),\n              SpanMenuItem(\n                value: 'Copy link',\n                title: 'Copy link',\n                description: 'Copy the file link',\n                icon: Icons.copy_outlined,\n              ),\n              SpanMenuItem(\n                value: 'Edit file',\n                title: 'Edit file',\n                description: 'Make changes to the file',\n                icon: Icons.edit_outlined,\n              ),\n              SpanMenuItem(value: 'Export', title: 'Export', enabled: false),\n              SpanMenuItem(\n                value: 'Delete file',\n                title: 'Delete file',\n                description: 'Move to trash',\n                icon: Icons.delete_outline,\n                danger: true,\n              ),\n            ],\n          );\n          if (mounted && result != null) setState(() => selection = result);\n        }),\n      ),\n      Text('Selected: $selection'),\n    ],\n  );\n}",
       "source": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L8",
-      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L309",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "49c1c07162b5ba9a51beff1eb215a7f547bdcde4",
-        "sourceSha256": "44b68227443e3d9357dbc4c51e7071b32c33123ee09153e49c316ae89aa8e178",
-        "status": "Exact copied Flutter core text analyzed against its pinned native package using Flutter3.47/Dart3.13. No analyzer error; one nonblocking unused optional helper parameter warning (primary)."
-      }
+      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L309"
     },
     "swift": {
       "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMenu { Button(\"Edit\") { count += 1 }; Button(\"Delete\",role:.destructive) { count += 1 } } label: { SpanText(\"Show menu\") }\n        }\n        .padding()\n    }\n}",
@@ -1318,17 +1286,9 @@
   },
   "sub-menu": {
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _SubMenuDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed, {this.primary = false});\n  final String label;\n  final VoidCallback onPressed;\n  final bool primary;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: primary ? t.accent : t.defaultColor,\n          foregroundColor: primary ? t.accentForeground : t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _SubMenuDemo extends StatefulWidget {\n  const _SubMenuDemo();\n  @override\n  State<_SubMenuDemo> createState() => _SubMenuDemoState();\n}\n\nclass _SubMenuDemoState extends State<_SubMenuDemo> {\n  String selected = 'System';\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      Builder(\n        builder: (anchor) => _Action(\n          'Preferences',\n          () => SpanPopover.show<void>(\n            anchor,\n            width: 260,\n            estimatedHeight: 360,\n            builder: (ctx) => StatefulBuilder(\n              builder: (_, setInner) => Column(\n                children: [\n                  SpanSubMenu<String>(\n                    title: 'Appearance',\n                    icon: Icons.palette_outlined,\n                    items: [\n                      for (final item in ['Light', 'Dark', 'System'])\n                        SpanMenuItem(\n                          value: item,\n                          title: item,\n                          selected: selected == item,\n                        ),\n                    ],\n                    onSelected: (v) {\n                      setState(() => selected = v);\n                      setInner(() {});\n                    },\n                  ),\n                  const SpanSubMenu<String>(\n                    title: 'Notifications',\n                    icon: Icons.notifications_none,\n                    items: [],\n                    enabled: false,\n                    onSelected: _ignore,\n                  ),\n                  const SpanOverlayClose(),\n                ],\n              ),\n            ),\n          ),\n        ),\n      ),\n      Text('Selected: $selected'),\n    ],\n  );\n}\n\nvoid _ignore(String _) {}",
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _SubMenuDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed);\n  final String label;\n  final VoidCallback onPressed;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: t.defaultColor,\n          foregroundColor: t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _SubMenuDemo extends StatefulWidget {\n  const _SubMenuDemo();\n  @override\n  State<_SubMenuDemo> createState() => _SubMenuDemoState();\n}\n\nclass _SubMenuDemoState extends State<_SubMenuDemo> {\n  String selected = 'System';\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      Builder(\n        builder: (anchor) => _Action(\n          'Preferences',\n          () => SpanPopover.show<void>(\n            anchor,\n            width: 260,\n            estimatedHeight: 360,\n            builder: (ctx) => StatefulBuilder(\n              builder: (_, setInner) => Column(\n                children: [\n                  SpanSubMenu<String>(\n                    title: 'Appearance',\n                    icon: Icons.palette_outlined,\n                    items: [\n                      for (final item in ['Light', 'Dark', 'System'])\n                        SpanMenuItem(\n                          value: item,\n                          title: item,\n                          selected: selected == item,\n                        ),\n                    ],\n                    onSelected: (v) {\n                      setState(() => selected = v);\n                      setInner(() {});\n                    },\n                  ),\n                  const SpanSubMenu<String>(\n                    title: 'Notifications',\n                    icon: Icons.notifications_none,\n                    items: [],\n                    enabled: false,\n                    onSelected: _ignore,\n                  ),\n                  const SpanOverlayClose(),\n                ],\n              ),\n            ),\n          ),\n        ),\n      ),\n      Text('Selected: $selected'),\n    ],\n  );\n}\n\nvoid _ignore(String _) {}",
       "source": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L9",
-      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L367",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "49c1c07162b5ba9a51beff1eb215a7f547bdcde4",
-        "sourceSha256": "4b48e66e2d975e305b1955ee9f4d0f4f45fe0e6e481bebecdc4b4f0fe862b544",
-        "status": "Exact copied Flutter core text analyzed against its pinned native package using Flutter3.47/Dart3.13. No analyzer error; one nonblocking unused optional helper parameter warning (primary)."
-      }
+      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L367"
     },
     "swift": {
       "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanMenu { SpanSubMenu(\"Move to\") { Button(\"Archive\") { count += 1 }; Button(\"Inbox\") { count += 1 } } } label: { SpanText(\"Options\") }\n        }\n        .padding()\n    }\n}",
@@ -1349,17 +1309,9 @@
   },
   "popover": {
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _PopoverDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed, {this.primary = false});\n  final String label;\n  final VoidCallback onPressed;\n  final bool primary;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: primary ? t.accent : t.defaultColor,\n          foregroundColor: primary ? t.accentForeground : t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _PopoverDemo extends StatelessWidget {\n  const _PopoverDemo();\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      Builder(\n        builder: (anchor) => _Action(\n          'Did you know?',\n          () => SpanPopover.show<void>(\n            anchor,\n            width: 320,\n            placement: SpanPlacement.top,\n            estimatedHeight: 250,\n            arrow: true,\n            builder: (ctx) => Column(\n              crossAxisAlignment: CrossAxisAlignment.start,\n              children: [\n                Row(\n                  children: [\n                    CircleAvatar(\n                      radius: 24,\n                      backgroundColor: SpanTokens.of(ctx).warning\n                          .withValues(alpha: .15),\n                      child: Icon(\n                        Icons.rocket_launch,\n                        color: SpanTokens.of(ctx).warning,\n                      ),\n                    ),\n                    const SizedBox(width: 12),\n                    const Expanded(child: SpanOverlayTitle('Fun Fact!')),\n                    const SpanOverlayClose(),\n                  ],\n                ),\n                const SizedBox(height: 12),\n                const Text(\n                  'The first computer bug was an actual moth found trapped in a Harvard Mark II computer in 1947. Grace Hopper taped it to the log book with the note \"First actual case of bug being found.\"',\n                ),\n                const SizedBox(height: 16),\n                Text(\n                  'Tech History',\n                  style: TextStyle(\n                    fontSize: 12,\n                    color: SpanTokens.of(ctx).muted,\n                  ),\n                ),\n              ],\n            ),\n          ),\n        ),\n      ),\n      Builder(\n        builder: (anchor) => _Action(\n          'More Options',\n          () => SpanPopover.show<void>(\n            anchor,\n            presentation: SpanOverlayPresentation.bottomSheet,\n            builder: (ctx) => Column(\n              crossAxisAlignment: CrossAxisAlignment.stretch,\n              mainAxisSize: MainAxisSize.min,\n              children: [\n                const SpanOverlayTitle('More Options'),\n                const SpanOverlayDescription('Choose an action'),\n                const SizedBox(height: 16),\n                _Action('Dismiss', () => Navigator.pop(ctx)),\n              ],\n            ),\n          ),\n        ),\n      ),\n    ],\n  );\n}",
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _PopoverDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed);\n  final String label;\n  final VoidCallback onPressed;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: t.defaultColor,\n          foregroundColor: t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _PopoverDemo extends StatelessWidget {\n  const _PopoverDemo();\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      Builder(\n        builder: (anchor) => _Action(\n          'Did you know?',\n          () => SpanPopover.show<void>(\n            anchor,\n            width: 320,\n            placement: SpanPlacement.top,\n            estimatedHeight: 250,\n            arrow: true,\n            builder: (ctx) => Column(\n              crossAxisAlignment: CrossAxisAlignment.start,\n              children: [\n                Row(\n                  children: [\n                    CircleAvatar(\n                      radius: 24,\n                      backgroundColor: SpanTokens.of(ctx).warning\n                          .withValues(alpha: .15),\n                      child: Icon(\n                        Icons.rocket_launch,\n                        color: SpanTokens.of(ctx).warning,\n                      ),\n                    ),\n                    const SizedBox(width: 12),\n                    const Expanded(child: SpanOverlayTitle('Fun Fact!')),\n                    const SpanOverlayClose(),\n                  ],\n                ),\n                const SizedBox(height: 12),\n                const Text(\n                  'The first computer bug was an actual moth found trapped in a Harvard Mark II computer in 1947. Grace Hopper taped it to the log book with the note \"First actual case of bug being found.\"',\n                ),\n                const SizedBox(height: 16),\n                Text(\n                  'Tech History',\n                  style: TextStyle(\n                    fontSize: 12,\n                    color: SpanTokens.of(ctx).muted,\n                  ),\n                ),\n              ],\n            ),\n          ),\n        ),\n      ),\n      Builder(\n        builder: (anchor) => _Action(\n          'More Options',\n          () => SpanPopover.show<void>(\n            anchor,\n            presentation: SpanOverlayPresentation.bottomSheet,\n            builder: (ctx) => Column(\n              crossAxisAlignment: CrossAxisAlignment.stretch,\n              mainAxisSize: MainAxisSize.min,\n              children: [\n                const SpanOverlayTitle('More Options'),\n                const SpanOverlayDescription('Choose an action'),\n                const SizedBox(height: 16),\n                _Action('Dismiss', () => Navigator.pop(ctx)),\n              ],\n            ),\n          ),\n        ),\n      ),\n    ],\n  );\n}",
       "source": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L10",
-      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L440",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "49c1c07162b5ba9a51beff1eb215a7f547bdcde4",
-        "sourceSha256": "47248ebd134ad3ceee5288691e2dce705db77f6d7384245b2ad68b5945a41a65",
-        "status": "Exact copied Flutter core text analyzed against its pinned native package using Flutter3.47/Dart3.13. No analyzer error; one nonblocking unused optional helper parameter warning (primary)."
-      }
+      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L440"
     },
     "swift": {
       "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var isPresented=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanPopover(presented:$isPresented) { SpanButton(\"Show popover\") { isPresented=true } } content: { SpanText(\"Popover content\"); SpanButton(\"Dismiss\") { isPresented=false;count += 1 } }\n        }\n        .padding()\n    }\n}",
@@ -1387,17 +1339,9 @@
   },
   "toast": {
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _ToastDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed, {this.primary = false});\n  final String label;\n  final VoidCallback onPressed;\n  final bool primary;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: primary ? t.accent : t.defaultColor,\n          foregroundColor: primary ? t.accentForeground : t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _ToastDemo extends StatelessWidget {\n  const _ToastDemo();\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      for (final item in [\n        (\n          SpanStatus.normal,\n          'Default toast',\n          'Join a team',\n          'Junior Garcia sent you an invitation to join Span team!',\n        ),\n        (\n          SpanStatus.accent,\n          'Accent toast',\n          'You have 2 credits left',\n          'Get a paid plan for more credits',\n        ),\n        (\n          SpanStatus.success,\n          'Success toast',\n          'Plan upgraded',\n          'You can continue using Span Chat and more',\n        ),\n        (\n          SpanStatus.warning,\n          'Warning toast',\n          'No credits left',\n          'Upgrade to a paid plan to continue using Span Chat',\n        ),\n        (\n          SpanStatus.danger,\n          'Danger toast',\n          'Storage is full',\n          'Free up space to continue',\n        ),\n      ])\n        _Action(\n          item.$2,\n          () => SpanToast.show(\n            context,\n            label: item.$3,\n            description: item.$4,\n            variant: item.$1,\n            actionLabel: 'Close',\n          ),\n        ),\n      _Action(\n        'Bottom toast',\n        () => SpanToast.show(\n          context,\n          top: false,\n          label: 'Saved',\n          description: 'Changes have been saved',\n          variant: SpanStatus.success,\n        ),\n      ),\n    ],\n  );\n}",
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _ToastDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed);\n  final String label;\n  final VoidCallback onPressed;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: t.defaultColor,\n          foregroundColor: t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _ToastDemo extends StatelessWidget {\n  const _ToastDemo();\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      for (final item in [\n        (\n          SpanStatus.normal,\n          'Default toast',\n          'Join a team',\n          'Junior Garcia sent you an invitation to join Span team!',\n        ),\n        (\n          SpanStatus.accent,\n          'Accent toast',\n          'You have 2 credits left',\n          'Get a paid plan for more credits',\n        ),\n        (\n          SpanStatus.success,\n          'Success toast',\n          'Plan upgraded',\n          'You can continue using Span Chat and more',\n        ),\n        (\n          SpanStatus.warning,\n          'Warning toast',\n          'No credits left',\n          'Upgrade to a paid plan to continue using Span Chat',\n        ),\n        (\n          SpanStatus.danger,\n          'Danger toast',\n          'Storage is full',\n          'Free up space to continue',\n        ),\n      ])\n        _Action(\n          item.$2,\n          () => SpanToast.show(\n            context,\n            label: item.$3,\n            description: item.$4,\n            variant: item.$1,\n            actionLabel: 'Close',\n          ),\n        ),\n      _Action(\n        'Bottom toast',\n        () => SpanToast.show(\n          context,\n          top: false,\n          label: 'Saved',\n          description: 'Changes have been saved',\n          variant: SpanStatus.success,\n        ),\n      ),\n    ],\n  );\n}",
       "source": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L11",
-      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L501",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "49c1c07162b5ba9a51beff1eb215a7f547bdcde4",
-        "sourceSha256": "c7a93401efc0cb342dc3afc55323586feeccad01eef3859c5af2255df67912ee",
-        "status": "Exact copied Flutter core text analyzed against its pinned native package using Flutter3.47/Dart3.13. No analyzer error; one nonblocking unused optional helper parameter warning (primary)."
-      }
+      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L501"
     },
     "swift": {
       "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var toast:String?\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanToast(message:$toast) { SpanButton(\"Show toast\") { toast=\"Changes saved\";count += 1 }.frame(height:160,alignment:.top) }\n        }\n        .padding()\n    }\n}",
@@ -1425,17 +1369,9 @@
   },
   "portal": {
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _PortalDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed, {this.primary = false});\n  final String label;\n  final VoidCallback onPressed;\n  final bool primary;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: primary ? t.accent : t.defaultColor,\n          foregroundColor: primary ? t.accentForeground : t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _PortalDemo extends StatefulWidget {\n  const _PortalDemo();\n  @override\n  State<_PortalDemo> createState() => _PortalDemoState();\n}\n\nclass _PortalDemoState extends State<_PortalDemo> {\n  OverlayEntry? entry;\n  void close() {\n    entry?.remove();\n    entry = null;\n    if (mounted) setState(() {});\n  }\n\n  @override\n  void dispose() {\n    entry?.remove();\n    super.dispose();\n  }\n\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      _Action('Open portal', () {\n        if (entry != null) return;\n        entry = SpanPortal.show(\n          context,\n          (ctx) => Positioned(\n            top: MediaQuery.paddingOf(ctx).top + 16,\n            left: 20,\n            right: 20,\n            child: Material(\n              type: MaterialType.transparency,\n              child: SpanAlert(\n                title: 'Portal content',\n                description: 'Rendered above the route',\n                trailing: SpanOverlayClose(onPressed: close),\n              ),\n            ),\n          ),\n        );\n        setState(() {});\n      }),\n      Text(entry != null ? 'Portal opened' : 'Portal closed'),\n      _Action('Close portal', close),\n    ],\n  );\n}",
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nWidget example(BuildContext context) => const _PortalDemo();\n\nclass _Demo extends StatelessWidget {\n  const _Demo({required this.children});\n  final List<Widget> children;\n  @override\n  Widget build(BuildContext context) => Padding(\n    padding: const EdgeInsets.all(20),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.stretch,\n      children: [\n        for (int i = 0; i < children.length; i++) ...[\n          if (i > 0) const SizedBox(height: 16),\n          children[i],\n        ],\n      ],\n    ),\n  );\n}\n\nclass _Action extends StatelessWidget {\n  const _Action(this.label, this.onPressed);\n  final String label;\n  final VoidCallback onPressed;\n  @override\n  Widget build(BuildContext context) {\n    final t = SpanTokens.of(context);\n    return SizedBox(\n      height: 48,\n      child: FilledButton(\n        onPressed: onPressed,\n        style: FilledButton.styleFrom(\n          backgroundColor: t.defaultColor,\n          foregroundColor: t.foreground,\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(24),\n          ),\n          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),\n        ),\n        child: Text(label),\n      ),\n    );\n  }\n}\n\nclass _PortalDemo extends StatefulWidget {\n  const _PortalDemo();\n  @override\n  State<_PortalDemo> createState() => _PortalDemoState();\n}\n\nclass _PortalDemoState extends State<_PortalDemo> {\n  OverlayEntry? entry;\n  void close() {\n    entry?.remove();\n    entry = null;\n    if (mounted) setState(() {});\n  }\n\n  @override\n  void dispose() {\n    entry?.remove();\n    super.dispose();\n  }\n\n  @override\n  Widget build(BuildContext context) => _Demo(\n    children: [\n      _Action('Open portal', () {\n        if (entry != null) return;\n        entry = SpanPortal.show(\n          context,\n          (ctx) => Positioned(\n            top: MediaQuery.paddingOf(ctx).top + 16,\n            left: 20,\n            right: 20,\n            child: Material(\n              type: MaterialType.transparency,\n              child: SpanAlert(\n                title: 'Portal content',\n                description: 'Rendered above the route',\n                trailing: SpanOverlayClose(onPressed: close),\n              ),\n            ),\n          ),\n        );\n        setState(() {});\n      }),\n      Text(entry != null ? 'Portal opened' : 'Portal closed'),\n      _Action('Close portal', close),\n    ],\n  );\n}",
       "source": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L12",
-      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L550",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "49c1c07162b5ba9a51beff1eb215a7f547bdcde4",
-        "sourceSha256": "1bf0a3fd685f518f77ecf0f7afc820c4f430f98f346b108f5c51f7848eb52108",
-        "status": "Exact copied Flutter core text analyzed against its pinned native package using Flutter3.47/Dart3.13. No analyzer error; one nonblocking unused optional helper parameter warning (primary)."
-      }
+      "implementation": "https://github.com/rsmp15/span/blob/49c1c07162b5ba9a51beff1eb215a7f547bdcde4/packages/flutter/example/lib/overlays_demo.dart#L15-L550"
     },
     "swift": {
       "code": "import SwiftUI\nimport SpanUI\n\nstruct ExampleView: View {\n    @State private var count=0\n    @State private var isPresented=false\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            SpanPortal(shown:$isPresented) { SpanButton(\"Show overlay\") { isPresented=true }.frame(height:160) } overlay: { SpanSurface { SpanText(\"Portal overlay\"); SpanButton(\"Close\") { isPresented=false;count += 1 } }.padding(12) }\n        }\n        .padding()\n    }\n}",
@@ -1479,16 +1415,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L41-L42"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionAddToCart(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L351-L353",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "8fd773fc0f42293d40b7d060c2f0256ad80f18293824dda7ff6967d4fc66e535",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionAddToCart(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L351-L353"
     }
   },
   "motion-agent-activity": {
@@ -1509,16 +1437,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L43-L45"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionAgentActivity(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L355-L357",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "ab591819ae8cd3e61bc377f25e2c646826facb67dd6a5343936e2092553d5e94",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionAgentActivity(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L355-L357"
     }
   },
   "motion-alert": {
@@ -1539,16 +1459,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L46-L48"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionAlert(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L359-L361",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "2c08843e4df9d9b3c194c4e1ffd8d6d8706dd5fbd93938cbb651ca39e82ce76a",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionAlert(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L359-L361"
     }
   },
   "motion-animated-badge": {
@@ -1569,16 +1481,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L49-L51"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionAnimatedBadge(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L363-L365",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "045bbd65e75baa4acf9dbf2017e61b9355435c5d862d117a7ce0d02bb91c26e5",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionAnimatedBadge(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L363-L365"
     }
   },
   "motion-approval-card": {
@@ -1599,16 +1503,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L52-L53"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionApprovalCard(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L367-L369",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "b452d395aecdf4153687a8bdbf3a7db0cf0fd32e691e9380a1da96cebbe11517",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionApprovalCard(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L367-L369"
     }
   },
   "motion-avatar-group": {
@@ -1629,16 +1525,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L54-L55"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionAvatarGroup(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L371-L373",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "feda1379d338c46a26e4b467ed32791221608eb87eba3e923c775ff73d255b91",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionAvatarGroup(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L371-L373"
     }
   },
   "motion-before-after": {
@@ -1696,16 +1584,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L59-L60"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionBookmarkButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L375-L377",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "f23fb0d9acbf95f49b5112a4cb1b4873249e72e93fc496e0777bb61febd5ea30",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionBookmarkButton(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L375-L377"
     }
   },
   "motion-bottom-sheet": {
@@ -1726,16 +1606,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L61-L62"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionBottomSheet(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L379-L381",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "7c46aeb0fb43649867758512d24a8f64dec276f8d6a687b8c11dc90247e2685e",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionBottomSheet(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L379-L381"
     }
   },
   "motion-bouncy-accordion": {
@@ -1763,16 +1635,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L63-L64"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionBouncyAccordion(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L383-L385",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "bac479dc34ca179b5d65052152948055cb4b0a9fe98aa62342ee73d0863ce2a8",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionBouncyAccordion(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L383-L385"
     }
   },
   "motion-button": {
@@ -1793,16 +1657,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L65-L73"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L387-L389",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "607cde6d92e96b0bc91f4e334b408e7010fa516aece72311c891f83d76db0858",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionButton(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L387-L389"
     }
   },
   "motion-card": {
@@ -1830,16 +1686,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L74-L75"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionCard(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L391-L393",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "e657f51f5bd16ff4e48bd69c82fe365c5ffcc8e3852460d0314bb31f20d87bae",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionCard(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L391-L393"
     }
   },
   "motion-checkbox": {
@@ -1867,16 +1715,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L76-L77"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionCheckbox(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L395-L397",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "54521a6b09a7c39f7fce56dc443132fd08370e8f779005d8826bd1acf9ab49d4",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionCheckbox(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L395-L397"
     }
   },
   "motion-citations": {
@@ -1897,16 +1737,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L78-L79"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionCitations(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L399-L401",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "af71af62bfc5e996dc035348743f81c26fa1b0b6d1c00d00adf6e1dbc967691a",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionCitations(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L399-L401"
     }
   },
   "motion-code-block": {
@@ -1927,16 +1759,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L80-L81"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionCodeBlock(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L403-L405",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "cec19db79fab372d0a585a0ad2aa3d283e8636efaea529057dc39df3b0b3c96a",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionCodeBlock(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L403-L405"
     }
   },
   "motion-color-picker": {
@@ -1957,16 +1781,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L82-L83"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionColorPicker(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L407-L409",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "c150c812fdc79d25dde37bb6b698462e717915de58f83be0542d76ec6989fccf",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionColorPicker(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L407-L409"
     }
   },
   "motion-confetti": {
@@ -1987,16 +1803,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L84-L85"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionConfetti(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L411-L413",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "87fe2b6ec0b4c9bf85b6bf1df576598a41e0341c76e888dc5ee327539c6b7acb",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionConfetti(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L411-L413"
     }
   },
   "motion-copy-button": {
@@ -2024,16 +1832,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L86-L87"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionCopyButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L415-L417",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "123c092ba30af6e692fe92635e6f3d27b30c59d65a3b3650bc95cd4a09fc1009",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionCopyButton(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L415-L417"
     }
   },
   "motion-donut": {
@@ -2054,16 +1854,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L88-L89"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionDonut(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L419-L421",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "813a374f8b2ac62d5bf4c6f46bee41a6f334705f1c3254fbd0c9061cf1be4dfd",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionDonut(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L419-L421"
     }
   },
   "motion-expandable-control": {
@@ -2084,16 +1876,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L90-L91"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionExpandableControl(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L423-L425",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "69df2a24e92cccd2d2f156c1246b24bcb0db3d648e2fe4b482d4323e2f96ed11",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionExpandableControl(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L423-L425"
     }
   },
   "motion-file-diff": {
@@ -2114,16 +1898,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L92-L93"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionFileDiff(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L427-L429",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "2c669d1ea14ede4410bae2c7056c3fdec51eea2da623768ef0000282d46309cf",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionFileDiff(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L427-L429"
     }
   },
   "motion-follow-button": {
@@ -2151,16 +1927,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L94-L95"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionFollowButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L431-L433",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "e75ac382e38e6524511a94de3bdfef3dca7febb81fe63459a510a1c15c254034",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionFollowButton(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L431-L433"
     }
   },
   "motion-image-generation": {
@@ -2181,16 +1949,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L96-L98"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionImageGeneration(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L435-L437",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "4f028a5f82115cef6d59ad7379df5dfe4aa9d03bd5c844846736199fca41eed1",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionImageGeneration(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L435-L437"
     }
   },
   "motion-image-viewer": {
@@ -2211,16 +1971,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L99-L100"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionImageViewer(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L439-L441",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "b7fba62fa0765ceb874a4ceb62a16c00cb7e20dcdd9ba4b975fb3348b8a5ba8b",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionImageViewer(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L439-L441"
     }
   },
   "motion-input": {
@@ -2241,16 +1993,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L101-L103"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionInput(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L443-L445",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "b2ed126f4a44a0138a1e9da3478ae7902743067af4df2f3d431d6302eca3dd64",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionInput(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L443-L445"
     }
   },
   "motion-keypad": {
@@ -2271,16 +2015,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L104-L105"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionKeypad(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L447-L449",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "561ac2b1d57046ce451893125b21a1102ed161a4579fe96bc82bf1c998ad669e",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionKeypad(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L447-L449"
     }
   },
   "motion-like-button": {
@@ -2308,16 +2044,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L106-L107"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionLikeButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L451-L453",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "a496e0e0a40eefeff08941fa1060dbea1ebbfc13ff113fa12d8833360883e0ba",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionLikeButton(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L451-L453"
     }
   },
   "motion-line-chart": {
@@ -2338,16 +2066,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L108-L109"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionLineChart(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L455-L457",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "fbfc9f1862c5ccbfd650ae10b9b49026f89998b0474a6ea3ef441e8854e7ae9a",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionLineChart(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L455-L457"
     }
   },
   "motion-loader": {
@@ -2368,16 +2088,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L110-L111"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionLoader(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L459-L461",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "d9e09b0d60f022da799953e356d72aad7c7240fd82d1a45d18bfc0f062d5e015",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionLoader(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L459-L461"
     }
   },
   "motion-loading-states": {
@@ -2398,16 +2110,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L112-L113"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionLoadingStates(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L463-L465",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "46d0f69596249ef80f43fec9eb92e7aeb12e5509fe8d86bd20b922b587c78f64",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionLoadingStates(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L463-L465"
     }
   },
   "motion-lock-toggle": {
@@ -2435,16 +2139,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L114-L115"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionLockToggle(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L467-L469",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "76d3a208f6530a34d05abf797100319a79bd2083c16c6fe4ef0f16d13387bf8b",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionLockToggle(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L467-L469"
     }
   },
   "motion-menu": {
@@ -2465,16 +2161,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L116-L118"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMenu(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L471-L473",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "8e44c58cac923046878671482206bc4e4fffe7643af01e78aa15d3cae96d68d5",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionMenu(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L471-L473"
     }
   },
   "motion-message": {
@@ -2495,16 +2183,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L119-L121"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMessage(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L475-L477",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "8b7ca50e354760a8b571f260a23cc13fa9da8893cd1530a80c91999704c5a9b7",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionMessage(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L475-L477"
     }
   },
   "motion-message-bubble": {
@@ -2525,16 +2205,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L122-L124"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMessageBubble(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L479-L481",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "a32eaf2ad52c58e81014a7cb5e738f486a8cd0a61036774edcbc1e3f3bafa8bd",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionMessageBubble(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L479-L481"
     }
   },
   "motion-message-scroller": {
@@ -2555,16 +2227,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L125-L127"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMessageScroller(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L483-L485",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "54c900ef4107f1e542a8c47e4a0a90ac807a662574b3509f60c81c0c4e7f483c",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionMessageScroller(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L483-L485"
     }
   },
   "motion-morphing-modal": {
@@ -2585,16 +2249,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L128-L129"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMorphingModal(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L487-L489",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "5a4edc6e8d0585e3bc52844e835b7f3a5bc4b0c64b8cbc7649bac8fd35a43a09",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionMorphingModal(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L487-L489"
     }
   },
   "motion-multi-select": {
@@ -2615,16 +2271,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L130-L131"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMultiSelect(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L491-L493",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "b69d96706deb1c68d297f3e3618c288f128d6933b5f0c051d655514e5e945854",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionMultiSelect(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L491-L493"
     }
   },
   "motion-mute-toggle": {
@@ -2652,16 +2300,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L132-L133"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionMuteToggle(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L495-L497",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "cfb97f5fcc1e794702dea9add665db546c65f7ce2a885ea6ffa224c23c831bf3",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionMuteToggle(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L495-L497"
     }
   },
   "motion-notification-bell": {
@@ -2689,16 +2329,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L134-L136"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionNotificationBell(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L499-L501",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "29a7d3dc0670ea6abf4becca5aa8b78be382ac6054d8bebbae39efbcf6fdfcee",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionNotificationBell(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L499-L501"
     }
   },
   "motion-number": {
@@ -2749,16 +2381,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L140-L141"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionOtpInput(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L503-L505",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "8742632b0526a3ed1f26e1dff590312b3b58ec69c8346535407733bf7c86a600",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionOtpInput(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L503-L505"
     }
   },
   "motion-prompt-input": {
@@ -2779,16 +2403,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L142-L143"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionPromptInput(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L507-L509",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "f904421c33fc8be4d473b19d891781a625ac6a3655a00197a11731c849913c16",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionPromptInput(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L507-L509"
     }
   },
   "motion-radio": {
@@ -2809,16 +2425,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L144-L145"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionRadio(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L511-L513",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "ce352c2cc84b15efc99eab668e3462f7f396ed6cc4f0d2edba0b5d7bb2759455",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionRadio(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L511-L513"
     }
   },
   "motion-range-slider": {
@@ -2839,16 +2447,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L146-L148"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionRangeSlider(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L515-L517",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "a2a1d84b35723e262a09d1f723fba6c5dcfc30f2992ac225751d2ce94d70a136",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionRangeSlider(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L515-L517"
     }
   },
   "motion-select": {
@@ -2869,16 +2469,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L149-L150"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSelect(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L519-L521",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "fd21bbe780fa04db13780672ac1c8b28cb0d68ad394e2be0b26fa51c67df4afa",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionSelect(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L519-L521"
     }
   },
   "motion-slide-button": {
@@ -2899,16 +2491,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L151-L152"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSlideButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L523-L525",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "80f7e9350926e3a208832f690632156e846d518101df779647b520193ef6e9c6",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionSlideButton(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L523-L525"
     }
   },
   "motion-sortable-stack": {
@@ -2936,16 +2520,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L153-L154"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSortableStack(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L527-L529",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "edbd8c9e55cd4e427ed87e2714707e46e4aac061a3a37c063fd5afebb5455ab3",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionSortableStack(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L527-L529"
     }
   },
   "motion-sparkline": {
@@ -2966,16 +2542,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L155-L156"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSparkline(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L531-L533",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "51090d108e505c0c23e1e5741b6575259a449a6edd4418566f042711416b51c0",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionSparkline(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L531-L533"
     }
   },
   "motion-star-rating": {
@@ -2996,16 +2564,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L157-L158"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionStarRating(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L535-L537",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "7101c23bd35efe5ab636986d6345722f66fccad685e1db4ad2e80999293b4c14",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionStarRating(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L535-L537"
     }
   },
   "motion-streaming-response": {
@@ -3026,16 +2586,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L159-L161"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionStreamingResponse(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L539-L541",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "f136c745da140b6a842523873836b928a62a32dce724dc5c8ba3684826adb8d7",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionStreamingResponse(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L539-L541"
     }
   },
   "motion-swipe-deck": {
@@ -3063,16 +2615,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L162-L163"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSwipeDeck(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L543-L545",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "60316b03c599123f33d13f3eed4d24373a1d5807db83242085d69fc5e823d9b8",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionSwipeDeck(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L543-L545"
     }
   },
   "motion-swipeable-list": {
@@ -3100,16 +2644,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L164-L165"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSwipeableList(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L547-L549",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "5885f4aa752b186dd488d2fc4806f159e8bca9cdb9d8fbf7f5cd224f677e890e",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionSwipeableList(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L547-L549"
     }
   },
   "motion-switch": {
@@ -3130,16 +2666,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L166-L167"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionSwitch(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L551-L553",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "2b246268397309e5ab9d05326adc1a796b62bdc04a7f75a58e0aa29b3898f5ea",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionSwitch(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L551-L553"
     }
   },
   "motion-tabs": {
@@ -3160,16 +2688,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L168-L170"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionTabs(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L555-L557",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "b824a0d046cfb3b9eb21b3f12301fd022a1430ba819514bfcaa2d4db6afef275",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionTabs(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L555-L557"
     }
   },
   "motion-text-animation": {
@@ -3190,16 +2710,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L171-L173"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionTextAnimation(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L559-L561",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "befb966b1f3d2c332a7a6976b4cf84874970e2d0fb52c6b1c5bdb7ef6c88e073",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionTextAnimation(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L559-L561"
     }
   },
   "motion-toast": {
@@ -3220,16 +2732,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L174-L176"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionToast(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L563-L565",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "8cd1a4ce10f10890291a1aef5456172c99599cdab6bb02f82e7159e251762cfd",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionToast(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L563-L565"
     }
   },
   "motion-todo-list": {
@@ -3250,16 +2754,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L177-L178"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionTodoList(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L567-L569",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "667ee7a959e30ed87bb097dd7f5d681205f98ece19ffa4f2ba70f5f75002f49d",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionTodoList(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L567-L569"
     }
   },
   "motion-tool-approval": {
@@ -3280,16 +2776,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L179-L180"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionToolApproval(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L571-L573",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "379c020efd9d947530d435d95ba09a06c298d1bc25a024c2dcffbb51ed66d332",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionToolApproval(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L571-L573"
     }
   },
   "motion-tool-result": {
@@ -3310,16 +2798,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L181-L182"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionToolResult(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L575-L577",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "164efb93eed65060fa7417c9886841bf87edcfca17677eabbacbc11b55ea7d8e",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionToolResult(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L575-L577"
     }
   },
   "motion-upvote-button": {
@@ -3347,16 +2827,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L183-L184"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionUpvoteButton(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L579-L581",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "2d8f600e7edd014cc9744c58752ae9e7d5ec2e09fde825488c499a685d6fbd5d",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionUpvoteButton(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L579-L581"
     }
   },
   "motion-voice-orb": {
@@ -3377,16 +2849,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L185-L188"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionVoiceOrb(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L583-L585",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "9523c13de6822577c119b8f324026b43eb68f3f83bc3e1c4264ea03a60e0e923",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionVoiceOrb(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L583-L585"
     }
   },
   "motion-wheel-picker": {
@@ -3407,16 +2871,8 @@
       "source": "https://github.com/rsmp15/span/blob/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift/Sources/SpanUI/MotionCatalog.swift#L189-L190"
     },
     "flutter": {
-      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatefulWidget {\n  const Example({super.key});\n  @override\n  State<Example> createState() => _ExampleState();\n}\n\nclass _ExampleState extends State<Example> {\n  String state = 'Ready';\n  void onChanged(String value) => setState(() => state = value);\n\n  @override\n  Widget build(BuildContext context) => Column(\n    children: [\n      SpanMotionWheelPicker(onChanged: onChanged),\n      Text(state),\n    ],\n  );\n}",
-      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L587-L589",
-      "copyValidation": {
-        "kind": "flutter-analyze",
-        "run": "https://github.com/rsmp15/span/actions/runs/52020790229",
-        "job": "https://github.com/rsmp15/span/actions/runs/52020790229/job/160844426761",
-        "sourceCommit": "2d5d427a7bc587415ce110f95c92d09b62fc4003",
-        "sourceSha256": "51c0dec4d5e1c0eaa1a5b59c88150348e85722cd2fbdbb17bf83fb1db017d466",
-        "status": "Exact copied Flutter text analyzed against its pinned package with Flutter3.47/Dart3.13; no analyzer errors or warning reported for this excerpt."
-      }
+      "code": "import 'package:flutter/material.dart';\nimport 'package:span/span.dart';\n\nclass Example extends StatelessWidget {\n  const Example({super.key, this.onChanged});\n\n  final ValueChanged<String>? onChanged;\n\n  @override\n  Widget build(BuildContext context) => SpanMotionWheelPicker(\n    onChanged: onChanged,\n  );\n}",
+      "source": "https://github.com/rsmp15/span/blob/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter/lib/src/motion.dart#L587-L589"
     }
   },
   "glass-button": {
