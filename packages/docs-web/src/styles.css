@@ -497,7 +497,7 @@ html.dark {--film-stage:#151516;--film-control:#252528;--film-line:#38383c}
 .span-nav-group summary {display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;padding:7px 9px;border-radius:8px;font-size:.875rem;line-height:1.4;font-weight:520}
 .span-nav-group summary:hover {background:var(--docs-item-hover)}
 .span-nav-group summary::-webkit-details-marker {display:none}
-.span-nav-group:not([open]) svg {transform:rotate(-90deg)}
+.span-nav-group:not([open]) .disclosure {transform:rotate(-90deg)}
 .span-nav-group a {padding-inline-start:20px}
 @container (max-width:580px){
   .compare-stage {padding:10px 4px 14px;border-radius:18px}

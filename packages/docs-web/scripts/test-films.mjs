@@ -1,12 +1,13 @@
 import {chromium,expect} from "@playwright/test";
-import {mkdir} from "node:fs/promises";
+import {mkdir,readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
+const examples=JSON.parse(await readFile("src/snippets.json","utf8"));
 const root="http://127.0.0.1:8766/";
 const path="test-output/films/";
 await mkdir(path,{recursive:true});
 const browser=await chromium.launch({channel:"chrome"});
 try {
-  for (const width of [1440,602,390,320,430]) {
+  for (const width of [1440,602,390,320,430,820,1101]) {
     const page=await browser.newPage({viewport:{width,height:width===1440?980:width===602?732:844},permissions:["clipboard-read","clipboard-write"]});
     const errors=[];
     page.on("pageerror",e=>errors.push(String(e)));
@@ -74,6 +75,54 @@ try {
       await expect(group.locator("[data-composited]")).toHaveCount(3);
       console.log("PASS grey cursor in both themes",width,darkPixel,lightPixel);
     }
+    const buttonNamed=name=>page.getByRole("button",{name,exact:true});
+    const drawer=page.locator("#nd-sidebar-mobile");
+    const mobile=width<768;
+    const nav=mobile?drawer:page.locator("#nd-sidebar");
+    if(mobile)await buttonNamed("Open menu").click();
+    await expect(nav).toBeVisible();
+    await expect(nav.locator('a[href^="?component="]')).toHaveCount(133);
+    assert(await nav.locator("nav a,nav summary").evaluateAll(rows=>rows.every(row=>
+      row.firstElementChild?.matches('svg[data-nav-icon][aria-hidden="true"]'))));
+    await nav.locator("summary").filter({hasText:/^Buttons$/}).click();
+    await expect(nav.locator('a[href="?component=close-button"]')).toBeVisible();
+    if(width===390)await page.screenshot({path:path+"drawer.png"});
+    if(mobile){
+      await page.keyboard.press("Escape");
+      await expect(drawer).not.toBeVisible();
+      await expect(buttonNamed("Open menu")).toBeFocused();
+    }else{
+      await buttonNamed("Hide sidebar").click();
+      await expect(nav).toBeHidden();
+      await buttonNamed("Show sidebar").click();
+      await expect(nav).toBeVisible();
+    }
+    if(mobile)await buttonNamed("Search catalog").click();
+    else await page.keyboard.press("Control+k");
+    const finder=page.getByRole("combobox",{name:"Search docs and components"});
+    await expect(finder).toBeFocused();
+    await finder.fill("motion switch");
+    await expect(page.locator("#span-results a")).toHaveCount(1);
+    await expect(page.locator("#span-results a")).toHaveAttribute("href","?component=motion-switch");
+    await finder.fill("switch");
+    await finder.press("ArrowDown");
+    await expect(finder).toHaveAttribute("aria-activedescendant","span-option-1");
+    if(width===1440)await page.screenshot({path:path+"search.png"});
+    await page.keyboard.press("Escape");
+    await expect(finder).toHaveCount(0);
+    await buttonNamed("View code").click();
+    const sample=page.locator("#demo-source");
+    for(const [platform,key,slug] of [["SwiftUI","swift","swiftui"],["Compose","kotlin","kotlin"],["Flutter","flutter","flutter"]]){
+      await sample.getByRole("button",{name:platform,exact:true}).click();
+      assert.equal(await sample.locator("pre code").textContent(),examples.switch[key].code);
+      await expect(sample.getByRole("link")).toHaveAttribute("href","?component=switch&framework="+slug+"#usage");
+    }
+    await sample.getByRole("button",{name:"Copy example"}).click();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),examples.switch.flutter.code);
+    await buttonNamed("Hide code").click();
+    await expect(sample).toBeHidden();
+    await expect(page.locator("#setup a")).toHaveCount(3);
+    console.log("PASS icons, keyboard navigation, SDK switching and exact copy",width);
     await expect(group.locator("video")).toHaveCount(3);
     assert(await group.locator("video").evaluateAll(nodes=>nodes.every(v=>v.paused&&v.clientWidth/v.clientHeight>.72)));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

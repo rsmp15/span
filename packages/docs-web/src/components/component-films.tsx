@@ -2,8 +2,14 @@
 
 import {useEffect, useRef, useState} from "react";
 import {FilmVideo} from "./film-video";
-import {ChevronDown, Pause, Play, RotateCcw} from "lucide-react";
+import {ArrowRight,ArrowUpRight,ChevronDown,CodeXml,LayoutGrid, Pause, Play, RotateCcw} from "lucide-react";
 import type {NativeVideoEntry, NativeFramework} from "../native-video-manifest";
+
+import {SpanPrism} from "./span-prism";
+import {PlatformMark,type Platform} from "./notebook/nav-icon";
+import {catalogCount} from "../catalog";
+import {CopyButton} from "./copy-button";
+import examples from "../snippets.json";
 
 const features = [
   ["switch", "Switch"], ["accordion", "Accordion"], ["motion-add-to-cart", "Add to cart"],
@@ -68,11 +74,14 @@ function ComparePhone({framework,label,os,id,title}:{framework:NativeFramework;l
   return <a href={"?component="+id+"&framework="+framework} aria-label={"Open "+title+" in "+label} className="compare-phone">
     {error?<img className="compare-fallback" src={"./native-videos/"+stem+".poster.webp"} alt=""/>:
     <FilmVideo preload="auto" aria-label={label+" "+title+" on "+os} file={stem+".mp4"} onError={()=>setError(true)}/>}
-    <span>{label}<small>{os}</small></span>
+    <span><PlatformMark id={framework}/><strong>{label}</strong><small>{os}</small><ArrowUpRight aria-hidden size={13}/></span>
   </a>
 }
 function Showcase({id,title,choose}:{id:string;title:string;choose:(id:string)=>void}){
   const {stage,controls}=usePlayback();
+  const [open,setOpen]=useState(false);
+  const [sdk,setSdk]=useState<Platform>("flutter");
+  const source=examples[id][sdk==="swiftui"?"swift":sdk].code;
   return <div className="compare-stage" ref={stage} role="group" aria-label="Compare native demos">
     <div className="compare-bar">
       <label className="compare-selection">
@@ -80,10 +89,22 @@ function Showcase({id,title,choose}:{id:string;title:string;choose:(id:string)=>
           {features.map(([value,label])=><option key={value} value={value}>{label}</option>)}
         </select><ChevronDown aria-hidden size={16}/>
       </label>
+      <button className="view-source" aria-expanded={open} aria-controls="demo-source" onClick={()=>setOpen(!open)}>
+        <CodeXml size={16}/>{open?"Hide code":"View code"}
+      </button>
       {controls}
     </div>
     <div className="compare-row">
       {platforms.map(([framework,label,os])=><ComparePhone key={framework} {...{framework,label,os,id,title}}/>)}
+    </div>
+    <div className="demo-source span-code" id="demo-source" hidden={!open}>
+      <div className="source-toolbar">
+        <div role="group" aria-label="Example platform">{platforms.map(([value,label])=>
+          <button key={value} type="button" aria-pressed={sdk===value} onClick={()=>setSdk(value)}>{label}</button>)}</div>
+        <CopyButton source key={sdk} label="Copy example" code={source}/>
+      </div>
+      <pre tabIndex={0}><code>{source}</code></pre>
+      <a href={"?component="+id+"&framework="+sdk+"#usage"}>Install this example <ArrowRight size={14}/></a>
     </div>
   </div>
 }
@@ -93,11 +114,19 @@ export function LandingIntro(){
   const [id,choose]=useState<string>(features[0][0]);
   const title=features.find(pair=>pair[0]===id)![1];
   return <section id="welcome" className="span-landing">
-    <h1>Native UI components for <span>Flutter, SwiftUI and Compose.</span></h1>
-    <p>Compare the same component across three SDKs. Open a demo to copy the code and run it in your app.</p>
-    <div className="span-landing-actions">
-      <a className="span-primary-link" href="./#components">Browse components</a>
-      <a className="docs-pill docs-pill-segment" href="./#setup">Get started</a>
+    <div className="span-hero">
+      <SpanPrism/>
+      <div className="hero-copy">
+        <h1>Native UI <span>components<span className="span-stop">.</span></span></h1>
+        <p>Build with {catalogCount} open-source components for Flutter, SwiftUI and Jetpack Compose.</p>
+        <div className="span-landing-actions">
+          <a className="span-primary-link" href="./#setup">Get started <ArrowRight size={17} aria-hidden/></a>
+          <a href="./#components"><LayoutGrid size={16} aria-hidden/>Browse components</a>
+        </div>
+      </div>
+    </div>
+    <div id="compare" className="compare-heading"><h2>Compare platforms</h2>
+      <a href="./#components">All components <ArrowRight size={15}/></a>
     </div>
     {ready?<Showcase key={id} {...{id,title,choose}}/>:<div className="compare-stage" aria-hidden/>}
   </section>

@@ -15,6 +15,8 @@ import {DocsPage,DocsTitle,DocsDescription,DocsBody} from "./components/notebook
 import {DocsActions} from "./components/notebook/docs-actions";
 import {exampleSetup} from "./example-setup.mjs";
 import {CopyBlock,DeveloperGuide,LandingIntro,guideIds,guideToc,type GuideId} from "./developer-guide";
+import {ArrowUpRight} from "lucide-react";
+import {PlatformMark} from "./components/notebook/nav-icon";
 import {CopyButton} from "./components/copy-button";
 import {PageActions} from "./components/page-actions";
 
@@ -33,9 +35,30 @@ const componentIds = new Set(items.map(item=>item.name));
 const videoFramework:Record<Framework,NativeFramework> = {flutter:"flutter",swift:"swiftui",kotlin:"kotlin"};
 function Brand(){return <a className="span-brand" href="./"><svg className="span-brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M4 16 14 4h14l-6 7H17l-5 6H4Z"/><path d="M28 16 18 28H4l6-7h5l5-6h8Z"/></svg><span className="span-wordmark">span<span>.</span></span></a>}
 function SidebarHeader(){return <Brand/>}
-function Setup(){return <section className="mt-12" id="setup"><h2 className="scroll-m-28 text-xl font-semibold mb-4">Quick Start</h2><p className="span-setup mb-4">For a particular component, choose its framework and open <strong>Install this example</strong> under Usage. The file, package revision and launcher go together.</p><div className="grid gap-3">{languages.map(lang=><article className="rounded-xl bg-(--docs-card) p-4" key={lang.id}><h3 className="font-semibold">{lang.name}</h3><p className="span-setup mt-2">{lang.setup}</p><a className="span-source text-sm mt-2 inline-block" href={"?guide="+videoFramework[lang.id]}>Setup guide ↗</a></article>)}</div></section>}
+function Setup(){
+  return <section id="setup" className="quick-start">
+    <h2>Quick start</h2>
+    <p>Choose an SDK to install Span and run your first component.</p>
+    <div>{languages.map(lang=>{
+      const platform=videoFramework[lang.id];
+      return <a key={lang.id} href={"?guide="+platform}>
+        <PlatformMark id={platform}/>
+        <strong>{lang.id==="kotlin"?"Kotlin Compose":lang.name}</strong>
+        <ArrowUpRight size={17} aria-hidden/>
+        <span>{lang.id==="kotlin"?"Android · Gradle":lang.id==="swift"?"iOS · Swift Package Manager":"Android & iOS · pubspec.yaml"}</span>
+      </a>;
+    })}</div>
+  </section>;
+}
 function Attribution(){return <p className="text-[13px] leading-6 text-(--docs-fg-muted) mt-10" id="attribution">Span uses open-source HeroUI Native and HeroUI docs code (Apache-2.0) and beUI Native and React examples (MIT). <a className="span-source" href="?guide=licenses">Licenses and notices</a> · <a className="span-source" href="./LICENSE">License</a>.</p>}
-function Overview(){return <><LandingIntro/><h2 id="components" className="text-3xl font-semibold tracking-tight">All components</h2><DocsBody className="mt-2"><PageActions title="All Components" framework="native" markdown="./llms-components.txt"/><ComponentsIndex/><Setup/><Attribution/></DocsBody></>}
+function Overview(){
+  return <><LandingIntro/><Setup/>
+    <div className="catalog-title" id="components">
+      <h2>All components</h2><PageActions title="All Components" framework="native" markdown="./llms-components.txt"/>
+    </div>
+    <DocsBody><ComponentsIndex/><Attribution/></DocsBody>
+  </>;
+}
 function PreviewTabs({label,prefix,panel,options,value,onChange}:{label:string;prefix:string;panel:string;options:{id:string;label:string}[];value:string;onChange:(value:string)=>void}){
   function move(event:React.KeyboardEvent<HTMLButtonElement>,index:number){
     const count=options.length;
@@ -140,11 +163,15 @@ export default function App(){
     setPreview(capture && items.some(item=>item.name===capture&&!item.nativeOnly)?capture:null);
     setMode(params.get("theme")==="light" || (!params.has("theme") && localStorage.getItem("span-mode")==="light")?"light":"dark");
     setReady(true);
+    if((requested||requestedGuide)&&location.hash){
+      const target=location.hash.slice(1);
+      requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:"start",behavior:"instant"}));
+    }
     if(params.get("search")==="1") requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('input[aria-label="Search components"]')?.focus());
   },[]);
   useEffect(()=>{document.documentElement.classList.toggle("dark",mode==="dark");document.documentElement.dataset.theme=mode;if(ready&&!preview)localStorage.setItem("span-mode",mode);},[mode,ready,preview]);
   if(ready && preview) return <div className="span-demo-capture" data-preview-ready="true"><WebDemo id={preview}/><Toast.Provider/></div>;
-  const toc=component?["Preview","Usage","Attribution"].map(title=>({title,url:"#"+title.toLowerCase(),depth:2})):guide?guideToc(guide):[{title:"Compare demos",url:"#welcome",depth:2},{title:"All Components",url:"#components",depth:2},...getComponentsIndexToc(catalog),{title:"Quick Start",url:"#setup",depth:2}];
+  const toc=component?["Preview","Usage","Attribution"].map(title=>({title,url:"#"+title.toLowerCase(),depth:2})):guide?guideToc(guide):[{title:"Compare demos",url:"#welcome",depth:2},{title:"Quick Start",url:"#setup",depth:2},{title:"All Components",url:"#components",depth:2},...getComponentsIndexToc(catalog)];
   return <><DocsLayout guide={guide} component={component} actions={<DocsActions mode={mode} setMode={setMode}/>} sidebarHeader={<SidebarHeader/>} mobileTitle={<Brand/>}>
     <DocsPage toc={toc} component={component?items.find(i=>i.name===component)?.title:undefined}>{component?<Detail component={component} mode={mode}/>:guide?<DeveloperGuide guide={guide}/>:<Overview/>}</DocsPage>
   </DocsLayout><Toast.Provider/></>;
