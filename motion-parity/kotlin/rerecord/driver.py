@@ -27,6 +27,23 @@ def date_dialog_sequence(cid,data):
         native.touch(target)
     return data,b,None,action,'Date selected','advanced-feedback','two-taps'
 
+def agent_activity_sequence(cid,data):
+    label='Finish';first=native.find(data,label)
+    def observed(xml,c):return general.observed(xml,c)
+    native.touch(first)
+    opened=native.await_feedback(cid,'present',reader=observed,validator=lambda a,b:a==b)[0]
+    second=native.find(opened,label)
+    native.touch(second)
+    working=native.await_feedback(cid,'absent',reader=observed,validator=lambda a,b:a==b)[0]
+    third=native.find(working,label)
+    native.touch(third)
+    native.await_feedback(cid,'present',reader=observed,validator=lambda a,b:a==b)
+    data=native.launch(cid);first=native.find(data,label)
+    def action():
+        native.ACTUAL_DYNAMIC_BOUNDS.extend([{'label':'Finish after complete','boundsPx':second},{'label':'Finish after working','boundsPx':third}])
+        native.touch(first);time.sleep(.9);native.touch(second);time.sleep(.9);native.touch(third)
+    return data,first,second,action,'present',cid,'toggle-sequence'
+
 def qualify(cid,theme,output,repair=False):
     native.THEME=theme
     output=output/theme;output.mkdir(exist_ok=True);(output/'kotlin').mkdir(exist_ok=True)
@@ -37,6 +54,7 @@ def qualify(cid,theme,output,repair=False):
             kwargs={} if cid in native.PLAY else dict(prepare_action=core.prepare,reader=core.state,validator=core.valid) if cid in core.IDS else general.kwargs(cid)
             if repair and cid=='glass-toolbar':kwargs=dict(prepare_action=toolbar_sequence)
             if repair and cid=='date-picker':kwargs=dict(prepare_action=date_dialog_sequence)
+            if repair and cid=='motion-agent-activity':kwargs=dict(prepare_action=agent_activity_sequence,reader=general.observed,validator=lambda a,b:a==b)
             e=native.capture(cid,output,sampled=attempt>0 or kwargs.get('presentation',False),**kwargs)
             e['file']=theme+'/'+e['file']
             e['apkSourceRun']=os.environ.get('SPAN_APK_SOURCE_RUN',os.environ['GITHUB_RUN_ID']);e['apkSha256']=os.environ.get('SPAN_APK_SHA256')
