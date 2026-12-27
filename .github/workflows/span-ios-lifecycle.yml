@@ -1,0 +1,33 @@
+name: Span iOS Core lifecycle check
+on:
+  push:
+    branches: ['codex/span-sdk-copy-399']
+    paths:
+      - '.github/workflows/span-ios-lifecycle.yml'
+      - 'tools/sdk-copy/check_ios_lifecycle.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace:
+    name: Flutter · iOS spinner to sub-menu lifecycle only
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Trace four adjacent original copies including mount and disposal
+        run: |
+          xcodebuild -version
+          device="$(xcrun simctl create 'Span iOS lifecycle' com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-2)"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          python3 tools/sdk-copy/check_ios_lifecycle.py "$device"
