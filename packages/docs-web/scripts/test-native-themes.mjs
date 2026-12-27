@@ -56,7 +56,8 @@ try{
   await expect(p.locator('[data-fresh-theme-evidence]')).toBeVisible();
   await expect(p.getByRole('link',{name:'Actual capture implementation ↗'})).toHaveAttribute('href',v.themeRecapture.implementationSourceUrl);
   await expect(p.getByRole('link',{name:'Actual capture example source ↗'})).toHaveAttribute('href',v.themeRecapture.exampleSourceUrl);
-  await expect(p.getByRole('link',{name:'Original MP4 ↓'})).toHaveAttribute('href','./native-videos/'+v.file);
+  await expect(p.getByRole('link',{name:v.captureDetails?.nativeRawCompatibility?'Compatibility MP4 ↓':'Original MP4 ↓',exact:true})).toHaveAttribute('href','./native-videos/'+v.file);
+  if(v.captureDetails?.nativeRawCompatibility){const raw=v.captureDetails.nativeRawCompatibility;await expect(p.getByRole('link',{name:'Original native MOV ↓',exact:true})).toHaveAttribute('href','./native-videos/'+raw.sourceFile);const original=await p.request.get(root+'/native-videos/'+raw.sourceFile);assert.equal(sha(await original.body()),raw.rawSha256);}
   const response=await p.request.get(root+'/native-videos/'+v.file);assert.equal(sha(await response.body()),v.sha256);
   const webm=await p.request.get(root+'/native-videos/'+v.webm.file);assert.equal(sha(await webm.body()),v.webm.sha256);
   const dimensions=await player.evaluate(async v=>{if(v.readyState<2)await new Promise((ok,no)=>{const timer=setTimeout(()=>no(Error('video metadata timeout')),10000);v.addEventListener('loadeddata',()=>{clearTimeout(timer);ok()},{once:true})});return [v.videoWidth,v.videoHeight,v.duration,getComputedStyle(v).filter]});
@@ -73,7 +74,7 @@ try{
        if(t>=a.atSeconds-.1&&t<=a.atSeconds+.22&&opacity>.1&&Math.abs(x-a.devicePointPx[0]/a.deviceSizePx[0])<.11&&Math.abs(y-a.devicePointPx[1]/a.deviceSizePx[1])<.11&&!video.paused){if(a.pauseAfter)video.pause();resolve(obs);return;}
        if(performance.now()-start>18000){reject(Error('Native clock pointer missing '+JSON.stringify({a,obs})));return;}requestAnimationFrame(sample);};sample();
     }),{...a,pauseAfter:a===receipts.at(-1)});
-    const style=await stage.locator('.native-presentation-pointer').evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopWidth,s.boxShadow,el.childElementCount]});assert.deepEqual(style,['rgba(128, 128, 128, 0.42)','0px','none',0]);
+    const style=await stage.locator('.native-presentation-pointer').evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopWidth,s.boxShadow,el.childElementCount]});assert.deepEqual(style,['rgba(128, 128, 128, 0.42)','0px','none',0]);const marker=await stage.locator('.native-presentation-pointer').boundingBox();assert(marker&&marker.width>=13.5&&marker.width<=18.7,'Actual grey marker remains subtle after zoom');o.markerWidthPx=marker.width;
     observed.push(o);
    }
    if(["checkbox","select","glass-button"].includes(v.componentId))await stage.screenshot({path:'test-output/fresh-grey-'+v.framework+'-'+v.componentId+'-'+v.theme+'.png'});

@@ -32,5 +32,84 @@
       "flutter/motion-checkbox/dark",
       "flutter/glass-button/dark"
     ]
+  },
+  {
+    "artifactId": 17953287629,
+    "artifactSha256": "bbd8e7814020b5f9f3b2761c136afc0d4ba45070c74f4b422a420c7c187d226c",
+    "artifactRun": "52054062443",
+    "componentThemeKeys": [
+      "kotlin/glass-toolbar/light",
+      "kotlin/glass-sheet/light",
+      "kotlin/glass-sheet/dark",
+      "kotlin/glass-switch/light",
+      "kotlin/glass-switch/dark",
+      "kotlin/checkbox/light",
+      "kotlin/checkbox/dark",
+      "kotlin/tabs/light",
+      "kotlin/tabs/dark"
+    ]
+  },
+  {
+    "artifactId": 17953970888,
+    "artifactSha256": "7d43e9852d163a5729976b2badfe066ee509c4a28f52395813c0a2370f23f9b4",
+    "artifactRun": "52054062443",
+    "componentThemeKeys": [
+      "kotlin/glass-tab-bar/light",
+      "kotlin/glass-tab-bar/dark",
+      "kotlin/glass-menu/light",
+      "kotlin/glass-menu/dark",
+      "kotlin/button/light",
+      "kotlin/button/dark",
+      "kotlin/select/light",
+      "kotlin/select/dark"
+    ]
+  },
+  {
+    "artifactId": 17953464051,
+    "artifactSha256": "ad8a7992c2a52f646868d2e38b5fbbb862c59a055dab7845a0fa0692c760318a",
+    "artifactRun": "52054705050",
+    "componentThemeKeys": [
+      "kotlin/glass-button/light",
+      "kotlin/glass-button/dark",
+      "kotlin/glass-morphing-controls/light",
+      "kotlin/glass-morphing-controls/dark",
+      "kotlin/glass-slider/light",
+      "kotlin/glass-slider/dark",
+      "kotlin/accordion/light",
+      "kotlin/accordion/dark",
+      "kotlin/slider/light",
+      "kotlin/slider/dark"
+    ]
+  },
+  {
+    "artifactId": 17953951729,
+    "artifactSha256": "15063165c605390328580c80640a2d2e3af897de648f08b830d0f101c0a93ffb",
+    "artifactRun": "52054705050",
+    "componentThemeKeys": [
+      "kotlin/glass-navigation-bar/light",
+      "kotlin/glass-navigation-bar/dark",
+      "kotlin/glass-segmented-control/light",
+      "kotlin/glass-segmented-control/dark",
+      "kotlin/glass-card/light",
+      "kotlin/glass-card/dark",
+      "kotlin/switch/light",
+      "kotlin/switch/dark",
+      "kotlin/radio-group/light",
+      "kotlin/radio-group/dark"
+    ]
+  },
+  {
+    "artifactId": 17954345537,
+    "artifactSha256": "a884690e4da23e41aa0c99e79ac27eecce6cce2bb36bf6b4c92b6b73429d45cf",
+    "artifactRun": "52055036562",
+    "componentThemeKeys": [
+      "swiftui/glass-button/light",
+      "swiftui/glass-morphing-controls/light",
+      "swiftui/glass-navigation-bar/light",
+      "swiftui/glass-tab-bar/light",
+      "swiftui/glass-toolbar/light"
+    ],
+    "sourceFormat": "swift-browser-qualified",
+    "sourceManifestSha256": "156b0b636f1330cc6e81f92c77f3ae0ef9fa740ef39ec3afb4fd5a76e747711c"
   }
 ]

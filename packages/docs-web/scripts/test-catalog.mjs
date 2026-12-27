@@ -31,6 +31,12 @@ const finalPins={"kotlin":"e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc","flutter":"
 for(const [id,examples] of Object.entries(data)) for(const [lang,pin] of Object.entries(finalPins)){const override=componentPins[id]?.[lang==='swift'?'swiftui':lang];if(override||motionIds.includes(id)){const example=examples[lang],exactPin=override??pin;assert.ok(example?.source.includes('/blob/'+exactPin+'/')||(example?.implementation?.includes('/blob/'+exactPin+'/')&&example?.verification?.packageSource.includes('/tree/'+exactPin+'/')&&example?.copyValidation?.sourceCommit&&example.source.includes('/blob/'+example.copyValidation.sourceCommit+'/')),id+' '+lang+' exact native implementation pin and separate copied-source proof when applicable');if(override)assert.ok(examples[lang].verification?.run&&examples[lang].verification?.packageSource,id+' '+lang+' override requires exact native verification');}}
 const bezelSha="58e2ab0318adbf6dc5bed2e234383ed2bb2fa257ce0c93cea20a86c595fb5f16";
 assert.equal(createHash("sha256").update(await readFile(new URL("../public/frames/user-iphone-bezel.png",import.meta.url))).digest("hex"),bezelSha,"Exact owner-supplied PNG must remain byte-identical");
+async function verifyFocusedViewport(page,frame,label){
+ await expect.poll(async()=>frame.evaluate(el=>{const v=window.visualViewport,r=el.getBoundingClientRect(),top=v?.offsetTop??0,bottom=top+(v?.height??innerHeight),h=document.querySelector("#nd-subnav")?.getBoundingClientRect();return r.top>=Math.max(top,h?.bottom??top)+4&&r.bottom<=bottom-4;}),{timeout:5000,message:label+" actual focus keeps complete hardware in unobstructed visual viewport"}).toBe(true);
+ const box=await frame.evaluate(el=>{const r=el.getBoundingClientRect(),h=document.querySelector("#nd-subnav")?.getBoundingClientRect(),v=window.visualViewport;return {phoneTop:r.top,phoneBottom:r.bottom,headerBottom:h?.bottom??0,viewportTop:v?.offsetTop??0,viewportHeight:v?.height??innerHeight};});
+ console.log("PASS actual unobstructed focus viewport",label,JSON.stringify(box));
+ return box;
+}
 async function verifyProvidedBezel(page,frame,label,visual=false){
  await expect(frame).toHaveAttribute("data-presentation-frame","provided");
  const bezel=frame.locator("[data-owner-supplied-bezel]");
@@ -644,7 +650,7 @@ try{
   assert.ok(observed.scale>1.3&&(event.nativeMarker?!observed.hasPointer:observed.opacity>.1)&&Math.abs(observed.time-event.responseMs)<=220);
   await expect(stage).toHaveAttribute("data-native-presentation","true");
   if(event.nativeMarker)await expect(gp.locator('.native-presentation-pointer')).toHaveCount(0);
-  else {const pointer=gp.locator(".native-presentation-pointer");await expect(pointer).toBeVisible();const css=await pointer.evaluate(el=>{const c=getComputedStyle(el);return {background:c.backgroundColor,border:c.borderTopWidth,shadow:c.boxShadow,radius:c.borderRadius,children:el.children.length};});assert.deepEqual(css,{background:"rgba(128, 128, 128, 0.42)",border:"0px",shadow:"none",radius:"50%",children:0},"Single plain translucent neutral-grey illustrative circle");}
+  else {const pointer=gp.locator(".native-presentation-pointer");await expect(pointer).toBeVisible();const css=await pointer.evaluate(el=>{const c=getComputedStyle(el);return {background:c.backgroundColor,border:c.borderTopWidth,shadow:c.boxShadow,radius:c.borderRadius,children:el.children.length};});assert.deepEqual(css,{background:"rgba(128, 128, 128, 0.42)",border:"0px",shadow:"none",radius:"50%",children:0},"Single plain translucent neutral-grey illustrative circle");const marker=await pointer.boundingBox();assert.ok(marker&&marker.width>=13.5&&marker.width<=18.7,"Plain pointer remains subtle, not enlarged by native content zoom");}
   await verifyProvidedBezel(gp,stage.locator(".native-phone-frame"),"desktop-guided-"+event.framework+"-"+event.componentId,["button","checkbox"].includes(event.componentId));
   console.log("Actual guided response frame",event.framework,event.componentId,observed.time,observed.scale,observed.x,observed.y,event.nativeMarker?"native marker preserved":"illustrative pointer");
   if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:'test-output/guided-'+event.framework+'-'+event.componentId+'.png'});
@@ -668,7 +674,7 @@ try{
      if(time>=a.atSeconds-.1&&time<=a.atSeconds+.22&&opacity>.1&&Math.abs(x-a.devicePointPx[0]/a.deviceSizePx[0])<.11&&Math.abs(y-a.devicePointPx[1]/a.deviceSizePx[1])<.11&&!media.paused){resolve({time,opacity,x,y});return;}
      if(performance.now()-started>15000){reject(Error("Native clock anchor missing "+JSON.stringify({time,x,y,opacity,a})));return;}requestAnimationFrame(sample);};sample();}),anchor);
    assert.ok(Math.abs(observed.time-anchor.atSeconds)<=.22);
-   const style=await stage.locator(".native-presentation-pointer").evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopWidth,s.boxShadow,el.childElementCount]});assert.deepEqual(style,["rgba(128, 128, 128, 0.42)","0px","none",0]);
+   const style=await stage.locator(".native-presentation-pointer").evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopWidth,s.boxShadow,el.childElementCount]});assert.deepEqual(style,["rgba(128, 128, 128, 0.42)","0px","none",0]);const marker=await stage.locator(".native-presentation-pointer").boundingBox();assert.ok(marker&&marker.width>=13.5&&marker.width<=18.7);
   }
  }
  await guided.close();
@@ -706,6 +712,7 @@ try{
   await expect.poll(()=>p.evaluate(()=>navigator.clipboard.readText())).toContain('Span');
   const downloaded=p.waitForEvent('download');await p.getByRole('link',{name:'Download MD',exact:true}).click();assert.match((await downloaded).suggestedFilename(),/checkbox\.md$/);
   await p.getByRole('button',{name:'Focus component',exact:true}).click();await expect(p.locator('.native-landscape-stage')).toHaveAttribute('data-focus','true');await noOverflow();
+  await verifyFocusedViewport(p,p.locator('.native-phone-frame'),'mobile-'+width+'-swiftui-focused');
   await verifyProvidedBezel(p,p.locator('.native-phone-frame'),'mobile-'+width+'-swiftui-focused',true);
   if(!process.env.SPAN_SKIP_THUMBNAILS)await p.screenshot({path:'test-output/mobile-'+width+'-native-focus.png'});
   await p.getByRole('button',{name:'Focus component',exact:true}).click();

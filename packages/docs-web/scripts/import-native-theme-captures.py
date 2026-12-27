@@ -51,8 +51,29 @@ for source in sources:
         with archive.open("wb") as out:subprocess.run(["gh","api",f"repos/rsmp15/span/actions/artifacts/{int(source['artifactId'])}/zip"],stdout=out,check=True)
         assert sha(archive.read_bytes())==source["artifactSha256"]
         with zipfile.ZipFile(archive) as z:
-            captured=json.loads(z.read("manifest.json"))
-            actual=[v for v in captured["themeVideos"] if key(v) in selected]
+            if source.get("sourceFormat")=="swift-browser-qualified":
+                rendered=z.read("browser-qualified-manifest.json");assert sha(rendered)==source["sourceManifestSha256"]
+                captured=json.loads(rendered);assert not captured["mediaErrors"] and not captured["browserErrors"] and captured["schemaVersion"]==1
+                actual=[]
+                for original in captured["videos"]:
+                    k=key(original)
+                    if k not in selected:continue
+                    pin=pins[k];row=json.loads(json.dumps(pin["normalizedRow"]));d=row["captureDetails"];proof=d["nativeRawCompatibility"];w=row["webm"]
+                    assert all(row[x]==original[x] for x in ("componentId","framework","theme","file","sha256","bytes","durationMs","width","height","device","sourceRun","interaction"))
+                    assert row["sourceCommit"]==original["captureCommit"] and row["implementationCommit"]==original["implementationSourceCommit"]
+                    assert original["actualAppColorScheme"]==original["actualSimulatorAppearance"]==row["theme"]
+                    assert original["evidence"]["before"]==pin["beforeEvidenceFile"] and original["evidence"]["after"]==pin["afterEvidenceFile"] and original["evidence"]["raw"]==pin["rawEvidenceFile"]
+                    assert original["evidence"]["beforeSha256"]==d["beforeSha256"] and original["evidence"]["afterSha256"]==d["afterSha256"]
+                    assert d["assertedBefore"]==original["assertedBefore"] and d["assertedAfter"]==original["assertedAfter"]
+                    assert d["originalArtifactId"]==captured["sourceArtifactId"] and d["originalArtifactSha256"]==captured["sourceArchiveSha256"]
+                    assert {k:v for k,v in proof.items() if k not in ("sourceFile","webmPresentationPtsMs","webmPresentationDurationMs")}==original["rawCompatibility"]
+                    assert proof["webmPresentationPtsMs"]==original["webm"]["presentationPtsMs"] and proof["webmPresentationDurationMs"]==original["webm"]["presentationDurationMs"]
+                    assert all(w[x]==original["webm"][x] for x in ("file","sha256","bytes","durationMs","codec","ssim","sourceSha256"))
+                    assert w["timelineVerification"]=={"frameCount":original["webm"]["frameCount"],"maxTimestampDeltaUs":original["webm"]["maxPtsDeltaUs"]}
+                    actual.append(row)
+            else:
+                captured=json.loads(z.read("manifest.json"))
+                actual=[v for v in captured["themeVideos"] if key(v) in selected]
             assert sorted(key(v) for v in actual)==sorted(selected)
             checked=[]
             for row in actual:
@@ -63,7 +84,7 @@ for source in sources:
                 checked.append((row,file_bytes(z,row["file"],row["sha256"],row["bytes"]),file_bytes(z,row["webm"]["file"],row["webm"]["sha256"],row["webm"]["bytes"])))
                 if raw:=row["captureDetails"].get("nativeRawCompatibility"):
                     assert raw["sourceFile"]=="raw/"+stem(row)+".mov"
-                    file_bytes(z,raw["sourceFile"],raw["rawSha256"],raw["rawBytes"])
+                    file_bytes(z,pin.get("rawEvidenceFile",raw["sourceFile"]),raw["rawSha256"],raw["rawBytes"])
             for prior in persisted:
                 assert source.get("replaceExisting",False)
                 for item in [prior,prior["webm"],prior.get("thumbnail",{}).get("poster"),prior.get("thumbnail",{}).get("animation")]:

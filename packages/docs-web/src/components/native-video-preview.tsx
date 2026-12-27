@@ -51,6 +51,28 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   const [reduced,setReduced]=useState(true);
   const [manualPaused,setManualPaused]=useState(false);
   const [focused,setFocused]=useState(false);
+  // The focus control sits below the preview. On narrow screens the browser may
+  // scroll the focused button into view, leaving the top of the phone behind the
+  // sticky page header. Recenter the actual stage only when the complete hardware
+  // frame would otherwise be obstructed. Native pixels and bezel geometry stay fixed.
+  useEffect(()=>{
+    if(!focused||!stage.current)return;
+    const el=stage.current;
+    const frame=el.querySelector(".native-phone-frame");
+    if(!frame)return;
+    const viewport=window.visualViewport;
+    const top=viewport?.offsetTop??0,bottom=top+(viewport?.height??window.innerHeight);
+    const header=document.querySelector("#nd-subnav")?.getBoundingClientRect();
+    const clearTop=Math.max(top,header?.bottom??top)+12;
+    const rect=frame.getBoundingClientRect();
+    if(rect.top<clearTop||rect.bottom>bottom-12){
+      const raf=requestAnimationFrame(()=>el.scrollIntoView({block:"center",inline:"nearest",behavior:reduced?"instant":"smooth"}));
+      return ()=>cancelAnimationFrame(raf);
+    }
+  },[focused,reduced]);
+
+  const [framed,setFramed]=useState(true);
+
   const [framed,setFramed]=useState(true);
   const [playing,setPlaying]=useState(false);
   const [playDenied,setPlayDenied]=useState(false);
@@ -139,6 +161,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
       node.style.setProperty("--native-presentation-x",x*100+"%");node.style.setProperty("--native-presentation-y",y*100+"%");
       node.style.setProperty("--native-presentation-opacity",String(t<start?0:arrival*fade));
       node.style.setProperty("--native-presentation-scale",String(scale));
+      node.style.setProperty("--native-presentation-pointer-inverse-scale",String(1/scale));
       node.style.setProperty("--native-presentation-origin-x",String(active.x*100)+"%");
       node.style.setProperty("--native-presentation-origin-y",String(active.y*100)+"%");
       if(!media.paused)frame=requestAnimationFrame(paint);
@@ -148,7 +171,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     const mediaEvents=["play","pause","seeking","seeked","timeupdate","loadedmetadata"] as const;
     for(const event of mediaEvents)media.addEventListener(event,refresh);
     paint();
-    return ()=>{cancelAnimationFrame(frame);for(const event of mediaEvents)media.removeEventListener(event,refresh);for(const name of ["x","y","opacity","scale","origin-x","origin-y"])node.style.removeProperty("--native-presentation-"+name);};
+    return ()=>{cancelAnimationFrame(frame);for(const event of mediaEvents)media.removeEventListener(event,refresh);for(const name of ["x","y","opacity","scale","pointer-inverse-scale","origin-x","origin-y"])node.style.removeProperty("--native-presentation-"+name);};
   },[annotation,effectActive,nativeAnnotations]);
   const playerLabel=nativeFrameworkLabels[entry.framework]+" native recording of "+title;
   function toggle(){
