@@ -21,13 +21,14 @@ if __name__ == "__main__":
         before = json.loads(subprocess.check_output(
             ["git", "show", previous + ":" + str(SNIPPETS.relative_to(ROOT))], cwd=ROOT))
         after = json.loads(SNIPPETS.read_bytes())
-    common = {"catalog/components.json", "tools/sdk-copy/catalog.py",
+    common = {".github/workflows/span-sdk-copy.yml", "catalog/components.json",
+              "tools/sdk-copy/catalog.py", "tools/sdk-copy/test_setup.py",
               "tools/sdk-copy/setup.mjs", "packages/docs-web/src/example-setup.mjs"}
     for sdk, files in {
         "swift": ["swift.py", "LayoutTests.swift", "InteractionTests.swift", "test_swift.py"],
-        "flutter": ["flutter.py", "consumer.dart", "consumer_test.dart",
+        "flutter": ["flutter.py", "test_flutter.py", "consumer.dart", "consumer_test.dart",
                     "core.dart.inc", "motion.dart.inc", "advanced.dart.inc", "glass.dart.inc"],
-        "kotlin": ["android.py", "CopyTests.kt", "MainActivity.kt"],
+        "kotlin": ["android.py", "test_android.py", "CopyTests.kt", "MainActivity.kt"],
     }.items():
         relevant = common | {"tools/sdk-copy/" + f for f in files}
         run = force or bool(relevant & changed) or copies(before, sdk) != copies(after, sdk)
