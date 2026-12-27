@@ -58,6 +58,7 @@ jobs:
             adb shell wm size 540x1200
             adb shell wm density 210
             adb install -r packages/flutter/example/build/app/outputs/flutter-apk/app-debug.apk
+            python3 packages/flutter/example/tool/patch_android_capture_hint.py reference-helper/motion-parity/reference/android-helper/CaptureInstrumentation.java
             (cd reference-helper && bash motion-parity/reference/android-helper/install.sh)
             SPAN_AGGREGATE_SOURCE_SHA=7a218fef79a66efa54112615dc34ba00e5d3d98e SPAN_AGGREGATE_SOURCE_RUN="$GITHUB_RUN_ID" SPAN_AGGREGATE_OUT="${{ runner.temp }}/span-bell-gallery" python3 -u packages/flutter/example/tool/capture_bell_gallery.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
