@@ -209,7 +209,8 @@ final class SpanGlassCatalogUITests: XCTestCase {
             "id": id, "token": token, "interaction": description,
             "expectedBefore": before, "expectedAfterAny": after,
             "appFrame": rect(app.frame), "targetFrame": rect(target.frame),
-            "renderer": app.staticTexts["glass-renderer"].label
+            "renderer": app.staticTexts["glass-renderer"].label,
+            "themeProbeToken": app.launchEnvironment["SPAN_CAPTURE_THEME_TOKEN"] ?? ""
         ])
         try wait("perform")
         let epoch = Date().timeIntervalSince1970
@@ -242,6 +243,7 @@ final class SpanGlassCatalogUITests: XCTestCase {
         XCTAssertTrue(Set(requested).isSubset(of:Set(ids)))
         let app = XCUIApplication()
         for id in requested {
+            app.launchEnvironment["SPAN_CAPTURE_THEME_TOKEN"] = UUID().uuidString
             app.launch()
             open(id, app)
             XCTAssertEqual(app.staticTexts["glass-renderer"].label,"Native system Liquid Glass")

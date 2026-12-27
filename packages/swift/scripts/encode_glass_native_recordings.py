@@ -20,7 +20,7 @@ def read_output(*args):return command(*args,capture_output=True).stdout.strip()
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def write_json(path,value):path.write_text(json.dumps(value,indent=2)+"\n")
 
-def visual_terminal(path,before,after):
+def visual_terminal(path,before,after,first=False):
     # Analysis only: compare source actual after-state pixels to the last
     # originally decoded frame. Do not alter canonical raw/preview pixels.
     size=240*522*3
@@ -32,8 +32,8 @@ def visual_terminal(path,before,after):
         data=subprocess.check_output(args)
         if not data or len(data)%size:raise RuntimeError("Cannot decode genuine actual terminal RGB")
         return data[-size:]
-    pre,post,terminal=rgb(before),rgb(after),rgb(path,True)
-    mask=[i for i in range(0,size,3) if max(abs(pre[i+j]-post[i+j]) for j in range(3))>28]
+    pre,post,terminal=rgb(before),rgb(after),rgb(path,not first)
+    mask=[i for i in range(240*40*3,size-240*8*3,3) if max(abs(pre[i+j]-post[i+j]) for j in range(3))>28]
     if len(mask)<5:raise RuntimeError("Insufficient actual changed before/after ROI")
     after_mae=sum(abs(terminal[i+j]-post[i+j]) for i in mask for j in range(3))/(3*len(mask))
     before_mae=sum(abs(terminal[i+j]-pre[i+j]) for i in mask for j in range(3))/(3*len(mask))
@@ -56,7 +56,7 @@ def encode_one(row,output,max_ms):
     frame_meta=output/"raw"/f"{c}-ffprobe.json"
     write_json(frame_meta,probe)
     pts=[float(f["best_effort_timestamp_time"]) for f in probe["frames"] if "best_effort_timestamp_time" in f]
-    if len(pts)<2 or pts[-1]<=pts[0]:raise RuntimeError(f"Insufficient original native timestamps: {c}")
+    if len(pts)<2 or any(b<=a for a,b in zip(pts,pts[1:])):raise RuntimeError(f"Insufficient original native timestamps: {c}")
     raw_stream=probe["streams"][0]
     width,height=raw_stream["width"],raw_stream["height"]
     if (width,height)!=(row["sourceScreenshotWidth"],row["sourceScreenshotHeight"]):
@@ -71,10 +71,10 @@ def encode_one(row,output,max_ms):
                        "-fps_mode","passthrough","-f","framemd5","-")
     distinct=len({line.rsplit(",",1)[-1].strip() for line in hashes.splitlines() if line and not line.startswith("#")})
     if distinct<2:raise RuntimeError(f"No genuine native changing frames: {c}")
-    visual={"raw":visual_terminal(raw,before,after)}
+    visual={"raw":visual_terminal(raw,before,after), "rawInitial":visual_terminal(raw,after,before,first=True)}
     visual_path=output/"raw"/f"{c}-terminal-visual.json"
     write_json(visual_path,visual)
-    if not visual["raw"]["pass"]:
+    if not visual["raw"]["pass"] or not visual["rawInitial"]["pass"]:
         raise RuntimeError(f"Actual raw terminal frame does not match actual native after: {c} {visual}")
     mp4=output/"swiftui"/f"{c}.mp4"
     # Native H264 stream-copy remux. Preserve every original decoded frame
@@ -101,8 +101,17 @@ def encode_one(row,output,max_ms):
     if apts!=bpts or len(apts)!=len(pts):
         raise RuntimeError("Native decoded frame PTS changed during stream copy")
     visual["mp4"]=visual_terminal(mp4,before,after)
+    visual["mp4Initial"]=visual_terminal(mp4,after,before,first=True)
+    def decoded(path):
+        hashes=read_output("ffmpeg","-hide_banner","-loglevel","error","-i",str(path),
+                           "-an","-fps_mode","passthrough","-f","framemd5","-")
+        return [line.rsplit(",",1)[-1].strip() for line in hashes.splitlines() if line and not line.startswith("#")]
+    raw_hashes,mp4_hashes=decoded(raw),decoded(mp4)
+    if raw_hashes!=mp4_hashes or len(raw_hashes)!=len(apts):
+        raise RuntimeError("Lossless remux altered original decoded samples")
+    visual["decodedHashesIdentical"]=True
     write_json(visual_path,visual)
-    if not visual["mp4"]["pass"]:
+    if not visual["mp4"]["pass"] or not visual["mp4Initial"]["pass"]:
         raise RuntimeError(f"Actual MP4 terminal frame avoids native after: {c} {visual}")
     contact=output/"evidence"/f"{c}-contact.jpg"
     command("ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(mp4),
@@ -125,6 +134,7 @@ def encode_one(row,output,max_ms):
 
 def main():
     p=argparse.ArgumentParser()
+    p.add_argument("--theme",choices=["light","dark"],required=True)
     p.add_argument("--input",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--components",help="Exact native subset for bounded recapture")
@@ -141,12 +151,15 @@ def main():
     run=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     rows=raw_manifest["captures"]
     if (report.get("xctestExitCode")!=0 or report.get("missing") or report.get("captureErrors")
+        or report.get("theme")!=args.theme
         or report.get("nativeStateVerified")!=len(expected) or report.get("sourceCommit")!=source
         or report.get("implementationSourceCommit")!=IMPLEMENTATION_SOURCE_COMMIT
         or len(rows)!=len(expected) or {r["componentId"] for r in rows}!=expected):
         raise RuntimeError("Incomplete or mismatched native Glass source state capture")
     for row in rows:
-        if (row["sourceCommit"]!=source or row["captureCommit"]!=source
+        if (row.get("theme")!=args.theme or row.get("actualAppColorScheme")!=args.theme
+            or row.get("actualSimulatorAppearance")!=args.theme or not row.get("themeProofToken")
+            or row["sourceCommit"]!=source or row["captureCommit"]!=source
             or row["implementationSourceCommit"]!=IMPLEMENTATION_SOURCE_COMMIT
             or row["sourceRun"]!=run or row["sourceRenderer"]!="Native system Liquid Glass"
             or row["device"]["name"]!="iPhone 16 Pro" or row["device"]["osVersion"]!="26.2"):
@@ -167,7 +180,7 @@ def main():
     missing=sorted(expected-{v["componentId"] for v in videos})
     write_json(out/"manifest.json",{"schemaVersion":1,"videos":sorted(videos,key=lambda v:v["componentId"])})
     write_json(out/"capture-report.json",{"sourceCommit":source,"implementationSourceCommit":IMPLEMENTATION_SOURCE_COMMIT,
-                                         "sourceRun":run,"expected":len(expected),"verified":len(videos),
+                                         "sourceRun":run,"theme":args.theme,"expected":len(expected),"verified":len(videos),
                                          "xctestExitCode":report["xctestExitCode"],"missing":missing,"captureErrors":errors})
     if missing:raise RuntimeError(f"Incomplete exact Glass native media: {len(videos)}/{len(expected)} {errors}")
 
