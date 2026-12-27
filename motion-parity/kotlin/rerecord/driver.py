@@ -18,11 +18,11 @@ def toolbar_sequence(cid,data):
 
 def qualify(cid,theme,output,repair=False):
     native.THEME=theme
-    native.shell('cmd','uimode','night','yes' if theme=='dark' else 'no')
     output=output/theme;output.mkdir(exist_ok=True);(output/'kotlin').mkdir(exist_ok=True)
     last=None
     for attempt in range(2):
         try:
+            native.shell('cmd','uimode','night','yes' if theme=='dark' else 'no')
             kwargs={} if cid in native.PLAY else dict(prepare_action=core.prepare,reader=core.state,validator=core.valid) if cid in core.IDS else general.kwargs(cid)
             if repair and cid=='glass-toolbar':kwargs=dict(prepare_action=toolbar_sequence)
             e=native.capture(cid,output,sampled=attempt>0 or kwargs.get('presentation',False),**kwargs)
@@ -37,25 +37,36 @@ def qualify(cid,theme,output,repair=False):
         except Exception as exc:
             (output/'kotlin'/(cid+'.mp4')).unlink(missing_ok=True)
             last=repr(exc);print(theme,cid,'attempt',attempt+1,'REJECTED',last,flush=True)
+            if 'device offline' in last or 'no devices/emulators' in last:
+                try:native.adb('wait-for-device',timeout=12)
+                except Exception:break
     return None,last
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True)
     p.add_argument('--batch',type=int,choices=tuple(BATCHES),default=2);p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=4)
-    p.add_argument('--ids',nargs='+');p.add_argument('--repair',action='store_true');p.add_argument('--themes',nargs='+',choices=['light','dark'],default=['light','dark'])
+    p.add_argument('--ids',nargs='+');p.add_argument('--pairs',nargs='+');p.add_argument('--repair',action='store_true');p.add_argument('--themes',nargs='+',choices=['light','dark'],default=['light','dark'])
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     native.shell('wm','size','720x1280');native.shell('wm','density','200');native.awake()
     for key in ('window_animation_scale','transition_animation_scale','animator_duration_scale'):native.shell('settings','put','global',key,'1')
     native.shell('settings','put','system','show_touches','0');native.shell('settings','put','system','pointer_location','0')
     assert native.shell('settings','get','system','show_touches')=='0' and native.shell('settings','get','system','pointer_location')=='0'
     ids=a.ids or [cid for i,cid in enumerate(BATCHES[a.batch]) if i%a.shards==a.shard]
+    pairs=[(s.split('/',1)[1],s.split('/',1)[0]) for s in a.pairs] if a.pairs else [(cid,theme) for cid in ids for theme in a.themes]
+    assert len(pairs)==len(set(pairs)) and all(t in ('light','dark') and c in set(k for b in BATCHES.values() for k in b) for c,t in pairs)
     entries=[];errors={}
-    for cid in ids:
-        for theme in a.themes:
-            e,err=qualify(cid,theme,a.output,a.repair)
-            if e:entries.append(e);print('ACCEPTED',theme,cid,e['durationMs'],e['recording']['originalPresentationFrameCount'],flush=True)
-            else:errors[theme+'/'+cid]=err
-            (a.output/'manifest.json').write_text(json.dumps({'schemaVersion':2,'productSourceCommit':native.PRODUCT_SOURCE,
-                'captureHarnessCommit':os.environ['GITHUB_SHA'],'batch':a.batch,'themes':a.themes,'videos':entries,'errors':errors,'planned':[t+'/'+c for c in ids for t in a.themes]},indent=2)+'\n')
-    assert len(entries)==len(ids)*len(a.themes),errors
+    def save():
+        (a.output/'manifest.json').write_text(json.dumps({'schemaVersion':2,'productSourceCommit':native.PRODUCT_SOURCE,
+            'captureHarnessCommit':os.environ['GITHUB_SHA'],'batch':a.batch,'themes':sorted(set(t for _,t in pairs)),'videos':entries,'errors':errors,'planned':[t+'/'+c for c,t in pairs]},indent=2)+'\n')
+    for index,(cid,theme) in enumerate(pairs):
+        e,err=qualify(cid,theme,a.output,a.repair)
+        if e:entries.append(e);print('ACCEPTED',theme,cid,e['durationMs'],e['recording']['originalPresentationFrameCount'],flush=True)
+        else:
+            errors[theme+'/'+cid]=err
+            if err and ('device offline' in err or 'no devices/emulators' in err):
+                for remaining,appearance in pairs[index+1:]:errors[appearance+'/'+remaining]='Not attempted: actual emulator disconnected; requires fresh immutable APK runner'
+                save();break
+        save()
+    assert len(entries)==len(pairs),errors
+
 if __name__=='__main__':main()

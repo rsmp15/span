@@ -1,0 +1,1227 @@
+{
+  "schemaVersion": 1,
+  "productSourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "entries": [
+    {
+      "componentId": "accordion",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 55,
+      "caseEndLine": 55,
+      "caseText": "\"accordion\"->HeroAccordionVariants()",
+      "delegatedSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/HeroCoreVariants.kt",
+        "startLine": 81
+      }
+    },
+    {
+      "componentId": "alert",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 56,
+      "caseEndLine": 61,
+      "caseText": "\"alert\"->{"
+    },
+    {
+      "componentId": "autocomplete",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 44,
+      "caseEndLine": 49,
+      "caseText": "\"autocomplete\", \"combo-box\" -> {"
+    },
+    {
+      "componentId": "avatar",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 62,
+      "caseEndLine": 62,
+      "caseText": "\"avatar\"->Row(horizontalArrangement=Arrangement.spacedBy(12.dp)){SpanAvatar(\"SP\",size=SpanSize.Small);SpanAvatar(\"SP\");SpanAvatar(\"SP\",size=SpanSize.Large)}"
+    },
+    {
+      "componentId": "bottom-sheet",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 63,
+      "caseEndLine": 63,
+      "caseText": "\"bottom-sheet\"->{SpanButton({open=true}){Text(\"Open bottom sheet\")};SpanBottomSheet(open,{open=false}){SpanText(\"Choose action\");SpanButton({open=false}){Text(\"Done\")}}}"
+    },
+    {
+      "componentId": "button",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 64,
+      "caseEndLine": 71,
+      "caseText": "\"button\"->{"
+    },
+    {
+      "componentId": "card",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 72,
+      "caseEndLine": 72,
+      "caseText": "\"card\"->SpanCard(title=\"Design system\",description=\"A card body and footer\"){SpanText(\"Reusable content\");SpanButton({count++}){Text(\"Action \"+count)}}"
+    },
+    {
+      "componentId": "chat-attachment",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 97,
+      "caseEndLine": 97,
+      "caseText": "\"chat-attachment\" -> AttachmentsExample()"
+    },
+    {
+      "componentId": "checkbox",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 73,
+      "caseEndLine": 73,
+      "caseText": "\"checkbox\"->HeroCheckboxVariants()",
+      "delegatedSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/HeroCoreVariants.kt",
+        "startLine": 138
+      }
+    },
+    {
+      "componentId": "chip",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 74,
+      "caseEndLine": 74,
+      "caseText": "\"chip\"->{SpanStatus.entries.forEach{s->SpanChip(s.name,status=s)};if(!checked)SpanChip(\"Dismissible\",onRemove={checked=true})}"
+    },
+    {
+      "componentId": "close-button",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 75,
+      "caseEndLine": 75,
+      "caseText": "\"close-button\"->{if(!checked)SpanCloseButton({checked=true});SpanButton({checked=false}){Text(\"Reset\")}}"
+    },
+    {
+      "componentId": "combo-box",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 44,
+      "caseEndLine": 49,
+      "caseText": "\"autocomplete\", \"combo-box\" -> {"
+    },
+    {
+      "componentId": "control-field",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 76,
+      "caseEndLine": 76,
+      "caseText": "\"control-field\"->SpanControlField(\"Notifications\",\"Manage notifications\"){SpanSwitch(checked,{checked=it})}"
+    },
+    {
+      "componentId": "date-picker",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 67,
+      "caseEndLine": 70,
+      "caseText": "\"date-picker\" -> {"
+    },
+    {
+      "componentId": "description",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 77,
+      "caseEndLine": 77,
+      "caseText": "\"description\"->{SpanLabel(\"Email address\");SpanDescription(\"We will never share your email.\")}"
+    },
+    {
+      "componentId": "dialog",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 78,
+      "caseEndLine": 80,
+      "caseText": "\"dialog\"->{SpanButton({open=true;detail=\"Open\"}){Text(\"Open dialog\")}"
+    },
+    {
+      "componentId": "field-error",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 81,
+      "caseEndLine": 81,
+      "caseText": "\"field-error\"->{SpanInput(text,{text=it},placeholder=\"Required\",invalid=text.isBlank());if(text.isBlank())SpanFieldError(\"Please enter a value\")}"
+    },
+    {
+      "componentId": "flip-card",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 71,
+      "caseEndLine": 80,
+      "caseText": "\"flip-card\" -> {"
+    },
+    {
+      "componentId": "glass-button",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 45,
+      "caseEndLine": 45,
+      "caseText": "\"glass-button\"->SpanGlassButton(\"Continue\",{count++;feedback=\"Pressed $count\"})"
+    },
+    {
+      "componentId": "glass-card",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 56,
+      "caseEndLine": 56,
+      "caseText": "\"glass-card\"->SpanGlassCard(\"Today\",\"Your daily overview\"){Text(\"24°\",fontSize=42.sp,fontWeight=FontWeight.Light,color=SpanTheme.colors.foreground);SpanGlassButton(\"Details\",{count++;feedback=\"Details $count\"})}"
+    },
+    {
+      "componentId": "glass-menu",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 55,
+      "caseEndLine": 55,
+      "caseText": "\"glass-menu\"->{SpanGlassButton(\"Options\",{open=!open});AnimatedVisibility(open){SpanGlassMenu(listOf(\"Copy\",\"Share\",\"Delete\"),{feedback=it;open=false},Modifier.padding(top=10.dp))}}"
+    },
+    {
+      "componentId": "glass-morphing-controls",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 49,
+      "caseEndLine": 49,
+      "caseText": "\"glass-morphing-controls\"->SpanGlassMorphingControls(open,{open=it},{feedback=it;open=false})"
+    },
+    {
+      "componentId": "glass-navigation-bar",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 48,
+      "caseEndLine": 48,
+      "caseText": "\"glass-navigation-bar\"->SpanGlassNavigationBar(\"Library\",{feedback=\"Back\"},{feedback=\"Done\"})"
+    },
+    {
+      "componentId": "glass-search-bar",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 51,
+      "caseEndLine": 51,
+      "caseText": "\"glass-search-bar\"->SpanGlassSearchBar(text,{text=it;feedback=if(it.isEmpty())\"Ready\" else \"Search: $it\"})"
+    },
+    {
+      "componentId": "glass-segmented-control",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 52,
+      "caseEndLine": 52,
+      "caseText": "\"glass-segmented-control\"->SpanGlassSegmentedControl(listOf(\"Day\",\"Week\",\"Month\"),selection,{selection=it;feedback=listOf(\"Day\",\"Week\",\"Month\")[it]})"
+    },
+    {
+      "componentId": "glass-sheet",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 50,
+      "caseEndLine": 50,
+      "caseText": "\"glass-sheet\"->{SpanGlassButton(if(open)\"Hide panel\"else\"Open panel\",{open=!open});AnimatedVisibility(open){SpanGlassSheet(Modifier.padding(top=12.dp)){Text(\"Quick actions\",fontWeight=FontWeight.Bold,color=SpanTheme.colors.foreground);SpanGlassButton(\"Done\",{open=false;feedback=\"Done\"})}}}"
+    },
+    {
+      "componentId": "glass-slider",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 53,
+      "caseEndLine": 53,
+      "caseText": "\"glass-slider\"->{SpanGlassSlider(value,{value=it;feedback=\"Volume ${(it*100).toInt()}%\"})}"
+    },
+    {
+      "componentId": "glass-switch",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 54,
+      "caseEndLine": 54,
+      "caseText": "\"glass-switch\"->SpanGlassSwitch(enabled,{enabled=it;feedback=if(it)\"On\"else\"Off\"})"
+    },
+    {
+      "componentId": "glass-tab-bar",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 47,
+      "caseEndLine": 47,
+      "caseText": "\"glass-tab-bar\"->SpanGlassTabBar(tabs,selection,{selection=it;feedback=tabs[it]},Modifier.fillMaxWidth())"
+    },
+    {
+      "componentId": "glass-toolbar",
+      "group": "glass",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt",
+      "caseStartLine": 46,
+      "caseEndLine": 46,
+      "caseText": "\"glass-toolbar\"->SpanGlassToolbar(listOf(\"Copy\",\"Share\",\"Edit\"),{feedback=it})"
+    },
+    {
+      "componentId": "glass-view",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 82,
+      "caseEndLine": 82,
+      "caseText": "\"glass-view\"->Box(Modifier.fillMaxWidth().background(SpanTheme.colors.accent).padding(16.dp)){SpanGlassView{SpanText(\"Translucent surface\")}}"
+    },
+    {
+      "componentId": "input",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 83,
+      "caseEndLine": 83,
+      "caseText": "\"input\"->SpanInput(text,{text=it},placeholder=\"Enter text\")"
+    },
+    {
+      "componentId": "input-group",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 84,
+      "caseEndLine": 84,
+      "caseText": "\"input-group\"->SpanInputGroup(text,{text=it},placeholder=\"Your username\",prefix={SpanText(\"@\")},suffix={SpanText(\".com\")})"
+    },
+    {
+      "componentId": "input-otp",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 85,
+      "caseEndLine": 85,
+      "caseText": "\"input-otp\"->SpanInputOtp(text,{text=it})"
+    },
+    {
+      "componentId": "label",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 86,
+      "caseEndLine": 86,
+      "caseText": "\"label\"->{SpanLabel(\"Name\",required=true);SpanInput(text,{text=it},placeholder=\"Full name\")}"
+    },
+    {
+      "componentId": "link-button",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 87,
+      "caseEndLine": 87,
+      "caseText": "\"link-button\"->{SpanLinkButton(\"Open resource\",{count++});SpanText(\"Clicks: \"+count)}"
+    },
+    {
+      "componentId": "list-group",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 88,
+      "caseEndLine": 88,
+      "caseText": "\"list-group\"->{SpanListGroup(options,onItemClick={selection=it});SpanText(\"Selected: \"+selection)}"
+    },
+    {
+      "componentId": "menu",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 89,
+      "caseEndLine": 89,
+      "caseText": "\"menu\"->{Box{SpanButton({open=true}){Text(\"Open menu\")};SpanMenu(open,{open=false},options,{selection=it})};SpanText(\"Selected: \"+selection)}"
+    },
+    {
+      "componentId": "model-selector",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 90,
+      "caseEndLine": 96,
+      "caseText": "\"model-selector\" -> {"
+    },
+    {
+      "componentId": "morph-tabs",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 50,
+      "caseEndLine": 54,
+      "caseText": "\"morph-tabs\" -> {"
+    },
+    {
+      "componentId": "motion-add-to-cart",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 94,
+      "caseEndLine": 94,
+      "caseText": "\"add-to-cart\"->MotionAddToCart(number,{number=it})"
+    },
+    {
+      "componentId": "motion-agent-activity",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 95,
+      "caseEndLine": 95,
+      "caseText": "\"agent-activity\"->{MotionAgentActivity(listOf(MotionActivityItem(\"1\",\"step\",\"Reading brief\",\"complete\"),MotionActivityItem(\"2\",\"search\",\"Searching sources\",if(checked)\"complete\"else\"active\",\"3 results\"),MotionActivityItem(\"3\",\"tool\",\"Editing draft\",\"pending\")),if(checked)\"complete\"else\"working\");MotionButton(\"Finish\",{checked=!checked})}"
+    },
+    {
+      "componentId": "motion-alert",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 96,
+      "caseEndLine": 96,
+      "caseText": "\"alert\"->{MotionAlert(!checked,{checked=!it},\"Changes saved\",\"Your changes are now available.\",status=\"success\");MotionButton(\"Show alert\",{checked=false})}"
+    },
+    {
+      "componentId": "motion-animated-badge",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 97,
+      "caseEndLine": 97,
+      "caseText": "\"animated-badge\"->{MotionAnimatedBadge(if(checked)\"Synced\"else\"Syncing\",if(checked)\"success\"else\"loading\");MotionButton(\"Change status\",{checked=!checked})}"
+    },
+    {
+      "componentId": "motion-approval-card",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 98,
+      "caseEndLine": 98,
+      "caseText": "\"approval-card\"->{MotionApprovalCard(\"Publish update?\",\"Review your changes before continuing.\",onApprove={status=\"approved\"},onReject={status=\"rejected\"},status=if(status==\"approval\")\"pending\"else status);MotionApprovalQuestions(listOf(MotionQuestion(\"a\",\"Select scope\",listOf(\"Full\",\"Limited\")),MotionQuestion(\"b\",\"Checks\",listOf(\"Compile\",\"Device\"),true)),{text=it.toString()});Text(text)}"
+    },
+    {
+      "componentId": "motion-avatar-group",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 99,
+      "caseEndLine": 99,
+      "caseText": "\"avatar-group\"->MotionAvatarGroup(listOf(\"Maya Chen\",\"Kai Moreno\",\"Saurabh\",\"Ritesh\",\"Alex\",\"Sam\"))"
+    },
+    {
+      "componentId": "motion-before-after",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 100,
+      "caseEndLine": 100,
+      "caseText": "\"before-after\"->MotionBeforeAfter(amount,{amount=it},before={drawRect(Color(0xFF7783AC));drawCircle(Color(0xFFFADFA9),size.minDimension*.26f)},after={drawRect(Color(0xFF435F52));drawCircle(Color(0xFFFFC36C),size.minDimension*.26f)})"
+    },
+    {
+      "componentId": "motion-bookmark-button",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 101,
+      "caseEndLine": 101,
+      "caseText": "\"bookmark-button\"->{MotionBookmarkButton(checked,{checked=it});Text(if(checked)\"Saved: Yes\"else\"Saved: No\")}"
+    },
+    {
+      "componentId": "motion-bottom-sheet",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 102,
+      "caseEndLine": 102,
+      "caseText": "\"bottom-sheet\"->{MotionButton(\"Open sheet\",{open=true});MotionBottomSheet(open,{open=false},\"Nearby places\"){Text(\"Choose a destination\");MotionButton(\"Done\",{open=false})}}"
+    },
+    {
+      "componentId": "motion-bouncy-accordion",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 103,
+      "caseEndLine": 108,
+      "caseText": "\"bouncy-accordion\"->{"
+    },
+    {
+      "componentId": "motion-button",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 109,
+      "caseEndLine": 109,
+      "caseText": "\"button\"->{MotionVariant.entries.forEach{v->MotionButton(v.name,{number++},variant=v)};MotionStatefulButton(if(checked)MotionState.Success else MotionState.Idle,{checked=!checked});Text(\"Clicks: $number\")}"
+    },
+    {
+      "componentId": "motion-card",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 110,
+      "caseEndLine": 110,
+      "caseText": "\"card\"->MotionGestureShowcase(\"card\")",
+      "delegatedSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GestureShowcase.kt",
+        "startLine": 65
+      }
+    },
+    {
+      "componentId": "motion-checkbox",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 111,
+      "caseEndLine": 111,
+      "caseText": "\"checkbox\"->MotionCheckbox(checked,{checked=it},\"Accept terms\",description=\"One touch target\")"
+    },
+    {
+      "componentId": "motion-citations",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 112,
+      "caseEndLine": 112,
+      "caseText": "\"citations\"->{MotionCitations(listOf(MotionCitation(\"Compose\",\"developer.android.com\"),MotionCitation(\"beUI Native\",\"github.com\")),onOpen={text=it.title});Text(text)}"
+    },
+    {
+      "componentId": "motion-code-block",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 113,
+      "caseEndLine": 113,
+      "caseText": "\"code-block\"->MotionCodeBlock(\"fun main() {\\n  println(\\\"Hello\\\")\\n}\",\"Main.kt\",onCopy={clipboard.setText(AnnotatedString(\"fun main() {}\"))})"
+    },
+    {
+      "componentId": "motion-color-picker",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 114,
+      "caseEndLine": 114,
+      "caseText": "\"color-picker\"->MotionColorPicker(color,{color=it})"
+    },
+    {
+      "componentId": "motion-confetti",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 115,
+      "caseEndLine": 115,
+      "caseText": "\"confetti\"->{MotionButton(\"Celebrate\",{number++});MotionConfetti(number)}"
+    },
+    {
+      "componentId": "motion-copy-button",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 116,
+      "caseEndLine": 116,
+      "caseText": "\"copy-button\"->{MotionCopyButton({clipboard.setText(AnnotatedString(\"Span motion\"));number++});Text(\"Copies: $number\")}"
+    },
+    {
+      "componentId": "motion-donut",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 117,
+      "caseEndLine": 117,
+      "caseText": "\"donut\"->{MotionDonut(amount/100);MotionRangeSlider(amount,{amount=it})}"
+    },
+    {
+      "componentId": "motion-draggable-card",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 106,
+      "caseEndLine": 106,
+      "caseText": "\"motion-draggable-card\" -> {"
+    },
+    {
+      "componentId": "motion-expandable-control",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 118,
+      "caseEndLine": 118,
+      "caseText": "\"expandable-control\"->MotionExpandableControl(\"Share\",open,{open=it}){MotionButton(\"Copy\",{clipboard.setText(AnnotatedString(\"Span\"))},variant=MotionVariant.Ghost);MotionButton(\"Done\",{open=false},variant=MotionVariant.Ghost)}"
+    },
+    {
+      "componentId": "motion-file-diff",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 119,
+      "caseEndLine": 119,
+      "caseText": "\"file-diff\"->MotionFileDiff(\"Main.kt\",listOf(MotionDiffLine(\"fun main() {\"),MotionDiffLine(\"  old()\",\"removed\"),MotionDiffLine(\"  new()\",\"added\"),MotionDiffLine(\"}\")),false)"
+    },
+    {
+      "componentId": "motion-follow-button",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 120,
+      "caseEndLine": 120,
+      "caseText": "\"follow-button\"->{MotionFollowButton(checked,{checked=it});Text(if(checked)\"Subscription: Following\"else\"Subscription: Not following\")}"
+    },
+    {
+      "componentId": "motion-image-generation",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 121,
+      "caseEndLine": 121,
+      "caseText": "\"image-generation\"->{MotionImageGeneration(if(checked)\"complete\"else\"generating\",\"A quiet mountain landscape\"){Box(Modifier.fillMaxSize().background(Color(0xFF50878E)))};MotionButton(\"Toggle result\",{checked=!checked})}"
+    },
+    {
+      "componentId": "motion-image-viewer",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 122,
+      "caseEndLine": 122,
+      "caseText": "\"image-viewer\"->{MotionButton(\"View images\",{open=true});MotionImageViewer(open,{open=false},listOf({Box(Modifier.fillMaxSize().background(Color(0xFFD99D60)))},{Box(Modifier.fillMaxSize().background(Color(0xFF50878E)))}))}"
+    },
+    {
+      "componentId": "motion-input",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 123,
+      "caseEndLine": 123,
+      "caseText": "\"input\"->MotionInput(text,{text=it},placeholder=\"Email\")"
+    },
+    {
+      "componentId": "motion-keypad",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 124,
+      "caseEndLine": 124,
+      "caseText": "\"keypad\"->{Text(text.ifBlank{\"Enter PIN\"});MotionKeypad({text+=it},{text=text.dropLast(1)})}"
+    },
+    {
+      "componentId": "motion-like-button",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 125,
+      "caseEndLine": 125,
+      "caseText": "\"like-button\"->{MotionLikeButton(checked,{checked=it},128);Text(\"Likes: \"+(128+if(checked)1 else 0))}"
+    },
+    {
+      "componentId": "motion-line-chart",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 126,
+      "caseEndLine": 126,
+      "caseText": "\"line-chart\"->{MotionLineChart(listOf(3f,7f,4f,8f,6f,10f),onPoint={number=it});Text(\"Point: $number\")}"
+    },
+    {
+      "componentId": "motion-loader",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 127,
+      "caseEndLine": 127,
+      "caseText": "\"loader\"->{MotionLoader();MotionLoader(\"ring\")}"
+    },
+    {
+      "componentId": "motion-loading-states",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 128,
+      "caseEndLine": 128,
+      "caseText": "\"loading-states\"->{MotionThinkingShimmer();MotionReasoningText(listOf(\"Thinking\",\"Planning\",\"Working\"));MotionAgentProgress(\"Processing\",!checked);MotionButton(\"Pause\",{checked=!checked})}"
+    },
+    {
+      "componentId": "motion-lock-toggle",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 129,
+      "caseEndLine": 129,
+      "caseText": "\"lock-toggle\"->{MotionLockToggle(!checked,{checked=!it});Text(if(!checked)\"Lock: Locked\"else\"Lock: Unlocked\")}"
+    },
+    {
+      "componentId": "motion-menu",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 130,
+      "caseEndLine": 130,
+      "caseText": "\"menu\"->{MotionMenu(demoOptions,{selected=it});Text(selected)}"
+    },
+    {
+      "componentId": "motion-message",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 131,
+      "caseEndLine": 131,
+      "caseText": "\"message\"->{MotionMessage(\"You\",\"Can you summarize?\", \"9:41\",user=true);MotionMessage(\"Assistant\",\"Of course.\", \"9:42\")}"
+    },
+    {
+      "componentId": "motion-message-bubble",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 132,
+      "caseEndLine": 132,
+      "caseText": "\"message-bubble\"->{listOf(\"soft\",\"solid\",\"tint\",\"outline\",\"ghost\",\"danger\").forEachIndexed{i,v->MotionMessageBubble(\"Surface: $v\",variant=v,end=i%2==0)}}"
+    },
+    {
+      "componentId": "motion-message-scroller",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 133,
+      "caseEndLine": 133,
+      "caseText": "\"message-scroller\"->{MotionMessageScroller(items);MotionButton(\"Add message\",{items=items+(\"Message \"+items.size)})}"
+    },
+    {
+      "componentId": "motion-morphing-modal",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 134,
+      "caseEndLine": 134,
+      "caseText": "\"morphing-modal\"->MotionMorphingModal(open,{open=it},\"Open details\"){Text(\"Modal content\")}"
+    },
+    {
+      "componentId": "motion-multi-select",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 135,
+      "caseEndLine": 135,
+      "caseText": "\"multi-select\"->MotionMultiSelect(demoOptions,choices,{choices=it})"
+    },
+    {
+      "componentId": "motion-mute-toggle",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 136,
+      "caseEndLine": 136,
+      "caseText": "\"mute-toggle\"->{MotionMuteToggle(checked,{checked=it});Text(if(checked)\"Audio: Muted\"else\"Audio: Unmuted\")}"
+    },
+    {
+      "componentId": "motion-notification-bell",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 137,
+      "caseEndLine": 137,
+      "caseText": "\"notification-bell\"->{MotionNotificationBell(number,{number=it});MotionButton(\"New notification\",{number++});Text(\"Unread: $number\")}"
+    },
+    {
+      "componentId": "motion-number",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 138,
+      "caseEndLine": 138,
+      "caseText": "\"number\"->{MotionNumber(number.toDouble());MotionButton(\"Increase\",{number+=127})}"
+    },
+    {
+      "componentId": "motion-otp-input",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 139,
+      "caseEndLine": 139,
+      "caseText": "\"otp-input\"->MotionOtpInput(text,{text=it})"
+    },
+    {
+      "componentId": "motion-parallax-carousel",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 98,
+      "caseEndLine": 101,
+      "caseText": "\"motion-parallax-carousel\", \"motion-stack-carousel\" -> {"
+    },
+    {
+      "componentId": "motion-prompt-input",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 140,
+      "caseEndLine": 140,
+      "caseText": "\"prompt-input\"->{MotionPromptInput(text,{text=it},{items=items+it;text=\"\"});Text(items.lastOrNull().orEmpty())}"
+    },
+    {
+      "componentId": "motion-radio",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 141,
+      "caseEndLine": 141,
+      "caseText": "\"radio\"->MotionRadio(listOf(\"expo\",\"flutter\",\"compose\"),selected,{selected=it})"
+    },
+    {
+      "componentId": "motion-range-slider",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 142,
+      "caseEndLine": 142,
+      "caseText": "\"range-slider\"->{MotionRangeSlider(amount,{amount=it},step=5f);Text(\"${amount.toInt()}\")}"
+    },
+    {
+      "componentId": "motion-select",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 143,
+      "caseEndLine": 143,
+      "caseText": "\"select\"->MotionSelect(demoOptions,selected,{selected=it})"
+    },
+    {
+      "componentId": "motion-slide-button",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 144,
+      "caseEndLine": 144,
+      "caseText": "\"slide-button\"->{MotionSlideButton(if(checked)MotionState.Success else MotionState.Idle,{checked=true});MotionButton(\"Reset\",{checked=false})}"
+    },
+    {
+      "componentId": "motion-sortable-stack",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 145,
+      "caseEndLine": 145,
+      "caseText": "\"sortable-stack\"->MotionGestureShowcase(\"sortable-stack\")",
+      "delegatedSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GestureShowcase.kt",
+        "startLine": 60
+      }
+    },
+    {
+      "componentId": "motion-sparkline",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 146,
+      "caseEndLine": 146,
+      "caseText": "\"sparkline\"->MotionSparkline(listOf(1f,4f,3f,7f,6f,9f))"
+    },
+    {
+      "componentId": "motion-stack-carousel",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 98,
+      "caseEndLine": 101,
+      "caseText": "\"motion-parallax-carousel\", \"motion-stack-carousel\" -> {"
+    },
+    {
+      "componentId": "motion-star-rating",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 147,
+      "caseEndLine": 147,
+      "caseText": "\"star-rating\"->MotionStarRating(number,{number=it})"
+    },
+    {
+      "componentId": "motion-streaming-response",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 148,
+      "caseEndLine": 148,
+      "caseText": "\"streaming-response\"->{MotionStreamingResponse(\"A native Compose response with feedback.\",!checked,onCopy={clipboard.setText(AnnotatedString(\"A native Compose response\"))},onFeedback={text=it.orEmpty()});MotionButton(\"Finish\",{checked=true});Text(text)}"
+    },
+    {
+      "componentId": "motion-swipe-actions",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 102,
+      "caseEndLine": 105,
+      "caseText": "\"motion-swipe-actions\" -> {"
+    },
+    {
+      "componentId": "motion-swipe-deck",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 149,
+      "caseEndLine": 149,
+      "caseText": "\"swipe-deck\"->MotionGestureShowcase(\"swipe-deck\")",
+      "delegatedSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GestureShowcase.kt",
+        "startLine": 29
+      }
+    },
+    {
+      "componentId": "motion-swipeable-list",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 150,
+      "caseEndLine": 150,
+      "caseText": "\"swipeable-list\"->MotionGestureShowcase(\"swipeable-list\")",
+      "delegatedSource": {
+        "path": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GestureShowcase.kt",
+        "startLine": 49
+      }
+    },
+    {
+      "componentId": "motion-switch",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 151,
+      "caseEndLine": 151,
+      "caseText": "\"switch\"->MotionSwitch(checked,{checked=it},\"Notifications\")"
+    },
+    {
+      "componentId": "motion-tabs",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 152,
+      "caseEndLine": 152,
+      "caseText": "\"tabs\"->MotionTabs(listOf(\"expo\",\"flutter\",\"compose\"),selected,{selected=it}){Text(\"Panel: $it\")}"
+    },
+    {
+      "componentId": "motion-text-animation",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 153,
+      "caseEndLine": 153,
+      "caseText": "\"text-animation\"->{MotionTextReveal(\"Motion that feels alive\");MotionChromaticTextReveal(\"Motion is\",listOf(\"natural\",\"alive\"));MotionTextShimmer(\"Thinking\");MotionTextCascade(if(checked)\"Ready\"else\"Working\");MotionTextScramble(if(checked)\"SPAN\"else\"CODE\");MotionButton(\"Change text\",{checked=!checked})}"
+    },
+    {
+      "componentId": "motion-toast",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 154,
+      "caseEndLine": 154,
+      "caseText": "\"toast\"->{MotionButton(\"Show toast\",{items=items+(\"Saved \"+items.size)});MotionToast(items.map{MotionToastItem(it,it,status=\"success\")},{items=items-it})}"
+    },
+    {
+      "componentId": "motion-todo-list",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 155,
+      "caseEndLine": 155,
+      "caseText": "\"todo-list\"->{MotionTodoList(listOf(MotionTodo(\"Read\",\"completed\"),MotionTodo(\"Build\",if(checked)\"completed\"else\"in-progress\",70),MotionTodo(\"Verify\",\"pending\")));MotionButton(\"Complete build\",{checked=true})}"
+    },
+    {
+      "componentId": "motion-tool-approval",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 156,
+      "caseEndLine": 156,
+      "caseText": "\"tool-approval\"->MotionToolApproval(\"terminal.run\",\"Run tests?\",mapOf(\"Command\" to \"gradle test\"),status,{status=\"running\"},{status=\"denied\"},risk=\"normal\")"
+    },
+    {
+      "componentId": "motion-tool-result",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 157,
+      "caseEndLine": 157,
+      "caseText": "\"tool-result\"->{MotionToolResult(\"terminal.run\",\"Test result\",\"3 passed\\nNo errors\",if(checked)\"complete\"else\"running\",onRetry={checked=false});MotionButton(\"Complete\",{checked=true})}"
+    },
+    {
+      "componentId": "motion-upvote-button",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 158,
+      "caseEndLine": 158,
+      "caseText": "\"upvote-button\"->{MotionUpvoteButton(checked,{checked=it},412);Text(\"Votes: \"+(412+if(checked)1 else 0))}"
+    },
+    {
+      "componentId": "motion-voice-orb",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 159,
+      "caseEndLine": 159,
+      "caseText": "\"voice-orb\"->{MotionVoiceOrb(amount/100,active=!checked,onClick={checked=!checked});MotionRangeSlider(amount,{amount=it})}"
+    },
+    {
+      "componentId": "motion-wheel-picker",
+      "group": "motion",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt",
+      "caseStartLine": 160,
+      "caseEndLine": 160,
+      "caseText": "\"wheel-picker\"->{MotionWheelPicker(listOf(\"expo\",\"flutter\",\"compose\",\"swift\"),selected,{selected=it});MotionDateWheelPicker(2026,12,26,{y,m,d->text=\"$y-$m-$d\"});Text(text)}"
+    },
+    {
+      "componentId": "number-stepper",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 55,
+      "caseEndLine": 58,
+      "caseText": "\"number-stepper\" -> {"
+    },
+    {
+      "componentId": "popover",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 90,
+      "caseEndLine": 90,
+      "caseText": "\"popover\"->{Box{SpanButton({open=true}){Text(\"Show details\")};SpanPopover(open,{open=false},width=240.dp){SpanDescription(\"Anchored details\");SpanButton({open=false},variant=SpanVariant.Ghost){Text(\"Close\")}}};SpanText(if(open)\"Popover: Open\"else\"Popover: Closed\")}"
+    },
+    {
+      "componentId": "portal",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 91,
+      "caseEndLine": 91,
+      "caseText": "\"portal\"->{SpanButton({open=true}){Text(\"Open portal\")};SpanPortal(open,{open=false}){SpanCard(title=\"Portal content\"){SpanButton({open=false}){Text(\"Close\")}}}}"
+    },
+    {
+      "componentId": "pressable-feedback",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 92,
+      "caseEndLine": 92,
+      "caseText": "\"pressable-feedback\"->{SpanPressableFeedback({count++}){SpanCard(title=\"Press me\")};SpanText(\"Clicks: \"+count)}"
+    },
+    {
+      "componentId": "progress-bar",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 59,
+      "caseEndLine": 66,
+      "caseText": "\"progress-bar\", \"progress-circle\" -> {"
+    },
+    {
+      "componentId": "progress-circle",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 59,
+      "caseEndLine": 66,
+      "caseText": "\"progress-bar\", \"progress-circle\" -> {"
+    },
+    {
+      "componentId": "radio",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 93,
+      "caseEndLine": 98,
+      "caseText": "\"radio\"->{"
+    },
+    {
+      "componentId": "radio-group",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 99,
+      "caseEndLine": 99,
+      "caseText": "\"radio-group\"->{SpanRadioGroup(options,selection,{selection=it});SpanText(\"Radio group: \"+selection)}"
+    },
+    {
+      "componentId": "scroll-shadow",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 100,
+      "caseEndLine": 100,
+      "caseText": "\"scroll-shadow\"->SpanScrollShadow{repeat(15){SpanText(\"Row \"+it,Modifier.padding(12.dp));SpanSeparator()}}"
+    },
+    {
+      "componentId": "search-field",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 101,
+      "caseEndLine": 101,
+      "caseText": "\"search-field\"->{SpanSearchField(text,{text=it});options.filter{it.label.contains(text,ignoreCase=true)}.forEach{SpanText(it.label)}}"
+    },
+    {
+      "componentId": "select",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 102,
+      "caseEndLine": 102,
+      "caseText": "\"select\"->{SpanSelect(options,selectedItems,{selectedItems=it},multiple=true);SpanSelect(options,setOf(selection),{selection=it.firstOrNull().orEmpty()},presentation=SpanSelectPresentation.Dialog);SpanSelect(options,setOf(selection),{selection=it.firstOrNull().orEmpty()},presentation=SpanSelectPresentation.BottomSheet)}"
+    },
+    {
+      "componentId": "separator",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 103,
+      "caseEndLine": 103,
+      "caseText": "\"separator\"->{SpanText(\"Section A\");SpanSeparator();SpanText(\"Section B\");Row(horizontalArrangement=Arrangement.spacedBy(12.dp)){SpanText(\"One\");SpanSeparator(vertical=true);SpanText(\"Two\")}}"
+    },
+    {
+      "componentId": "skeleton",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 104,
+      "caseEndLine": 104,
+      "caseText": "\"skeleton\"->{SpanSkeleton(Modifier.fillMaxWidth(),height=40.dp,animated=!checked);SpanButton({checked=!checked}){Text(\"Toggle animation\")}}"
+    },
+    {
+      "componentId": "skeleton-group",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 105,
+      "caseEndLine": 105,
+      "caseText": "\"skeleton-group\"->SpanSkeletonGroup()"
+    },
+    {
+      "componentId": "slider",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 106,
+      "caseEndLine": 106,
+      "caseText": "\"slider\"->{SpanText(\"Volume \"+amount.toInt());SpanSlider(amount,{amount=it});SpanRangeSlider(range,{range=it})}"
+    },
+    {
+      "componentId": "spinner",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 107,
+      "caseEndLine": 107,
+      "caseText": "\"spinner\"->Row(horizontalArrangement=Arrangement.spacedBy(12.dp)){SpanSpinner(size=16.dp);SpanSpinner();SpanSpinner(size=40.dp)}"
+    },
+    {
+      "componentId": "sub-menu",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 108,
+      "caseEndLine": 108,
+      "caseText": "\"sub-menu\"->{SpanSubMenu(\"Share\",open,{open=it},options,{selection=it});SpanText(selection)}"
+    },
+    {
+      "componentId": "surface",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 109,
+      "caseEndLine": 109,
+      "caseText": "\"surface\"->SpanSurfaceVariant.entries.forEach{v->SpanSurface(Modifier.fillMaxWidth(),variant=v){SpanText(v.name,Modifier.padding(16.dp))}}"
+    },
+    {
+      "componentId": "switch",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 110,
+      "caseEndLine": 110,
+      "caseText": "\"switch\"->{SpanControlField(\"Airplane mode\"){SpanSwitch(checked,{checked=it})};SpanSwitch(true,{},enabled=false)}"
+    },
+    {
+      "componentId": "tabs",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 111,
+      "caseEndLine": 115,
+      "caseText": "\"tabs\"->{"
+    },
+    {
+      "componentId": "tag-group",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 116,
+      "caseEndLine": 116,
+      "caseText": "\"tag-group\"->{SpanTagGroup(tags,onRemove={tags=tags-it});SpanButton({tags=tags+(\"Tag \"+tags.size)}){Text(\"Add tag\")}}"
+    },
+    {
+      "componentId": "text",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 117,
+      "caseEndLine": 117,
+      "caseText": "\"text\"->{SpanText(\"Heading\",size=24);SpanText(\"Body\");SpanDescription(\"Muted supporting text\")}"
+    },
+    {
+      "componentId": "text-area",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 118,
+      "caseEndLine": 118,
+      "caseText": "\"text-area\"->SpanTextArea(text,{text=it},placeholder=\"Write a message\")"
+    },
+    {
+      "componentId": "text-field",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 119,
+      "caseEndLine": 119,
+      "caseText": "\"text-field\"->SpanTextField(\"Email\",text,{text=it},placeholder=\"name@example.com\",required=true,error=if(text.isNotEmpty()&&!text.contains('@'))\"Enter a valid email\" else null)"
+    },
+    {
+      "componentId": "theme-background",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 120,
+      "caseEndLine": 120,
+      "caseText": "\"theme-background\"->SpanThemeBackground(Modifier.fillMaxWidth().height(100.dp)){SpanText(\"The current theme background\",Modifier.padding(16.dp))}"
+    },
+    {
+      "componentId": "timeline",
+      "group": "advanced",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/AdvancedExample.kt",
+      "caseStartLine": 81,
+      "caseEndLine": 89,
+      "caseText": "\"timeline\" -> {"
+    },
+    {
+      "componentId": "toast",
+      "group": "core",
+      "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+      "catalogPath": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt",
+      "caseStartLine": 121,
+      "caseEndLine": 121,
+      "caseText": "\"toast\"->{"
+    }
+  ]
+}

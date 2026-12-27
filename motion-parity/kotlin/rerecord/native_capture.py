@@ -317,7 +317,7 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
         shutil.copyfile(raw,path)
         info=raw_info
         stream=next(x for x in info['streams'] if x['codec_type']=='video');duration=round(float(info['format']['duration'])*1000)
-        assert stream['width']==720 and stream['height']==1280 and stream['codec_name']=='h264' and stream['pix_fmt']=='yuv420p'
+        assert stream['width']==720 and stream['height']==1280 and stream['codec_name']=='h264' and stream['pix_fmt']=='yuv420p' and stream.get('has_b_frames',0)==0
         assert 2000<=duration<=7500,f'Duration {duration}'
         packets=json.loads(run('ffprobe','-v','error','-select_streams','v:0','-show_packets','-show_entries','packet=pts_time,dts_time,duration_time','-of','json',str(raw)))['packets']
         assert packets and all(x['pts_time']==x['dts_time'] for x in packets),'Original raw B-frame/reordered DTS needs separate compatible review'
