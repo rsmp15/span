@@ -19,6 +19,13 @@ try {
     await page.getByRole("button",{name:"Pause demo"}).click();
     await page.evaluate(()=>document.fonts.ready);
     if(width!==390)await expect(group.locator("[data-composited]")).toHaveCount(3);
+    const hero=await page.locator(".span-hero").evaluate(node=>{
+      const box=selector=>node.querySelector(selector).getBoundingClientRect();
+      const prism=box(".span-prism"),copy=box("p");
+      // Allow for the transparent margin of the SVG on its left edge.
+      return {horizontal:prism.left+prism.width*.25-copy.right,vertical:copy.top-prism.bottom};
+    });
+    assert(Math.max(hero.horizontal,hero.vertical)>=2,"Span mark overlaps hero copy at "+width+"px "+JSON.stringify(hero));
     await page.screenshot({path:path+"home-"+width+".png"});
     if(width===602||width===1440){
       const bg=()=>page.locator(".compare-stage").evaluate(el=>getComputedStyle(el).backgroundColor);
