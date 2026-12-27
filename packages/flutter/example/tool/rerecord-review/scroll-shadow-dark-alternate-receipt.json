@@ -1,0 +1,231 @@
+{
+  "qualifiedIndependentReviewCandidate": true,
+  "originalManifestQualified": false,
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "sourceApkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "artifactId": 17953649649,
+  "artifactZipSha256": "1e433d55cb06732792415e72cbe669cfabe3f8d6054d4f31c45f4af7b388a8f5",
+  "componentId": "scroll-shadow",
+  "theme": "dark",
+  "rawVideo": "scroll-shadow-dark.mp4",
+  "rawVideoSha256": "1cd59e6f37c2dc93bbe58144db72e4f63bb7eefd1137301bdac5d0ec71d766bc",
+  "beforePng": "scroll-shadow-dark-before.png",
+  "beforePngSha256": "24b085a9c362c53dc1567999526fc6989002e0d3c3922f9ac69da07a9a569fd8",
+  "afterPng": "scroll-shadow-dark-failure.png",
+  "afterPngSha256": "b766225b8c0b221cbedc22b63cd6464f8988630a8c0ca58e98b2d49ea1d50e82",
+  "beforeXmlSha256": "acbd021be4db6edd75448f40641793e76b90a2dabe76f6eda71e2a347a9debf3",
+  "afterXmlSha256": "9987483d0b348fc92f507af4700fc8c5526a2d3ab1d3f5bc94134173ca793f67",
+  "originalExpectedAfter": "Scroll item 7 visible; Scroll item 1 absent",
+  "actualObservedInitialItems": [
+    {
+      "number": 1,
+      "bounds": "[26,264][514,321]"
+    },
+    {
+      "number": 2,
+      "bounds": "[26,321][514,379]"
+    },
+    {
+      "number": 3,
+      "bounds": "[26,379][514,437]"
+    },
+    {
+      "number": 4,
+      "bounds": "[26,437][514,495]"
+    },
+    {
+      "number": 5,
+      "bounds": "[26,495][514,552]"
+    },
+    {
+      "number": 6,
+      "bounds": "[26,552][514,592]"
+    }
+  ],
+  "actualObservedDestinationItems": [
+    {
+      "number": 15,
+      "bounds": "[26,264][514,303]"
+    },
+    {
+      "number": 16,
+      "bounds": "[26,303][514,361]"
+    },
+    {
+      "number": 17,
+      "bounds": "[26,361][514,418]"
+    },
+    {
+      "number": 18,
+      "bounds": "[26,418][514,476]"
+    },
+    {
+      "number": 19,
+      "bounds": "[26,476][514,534]"
+    },
+    {
+      "number": 20,
+      "bounds": "[26,534][514,592]"
+    }
+  ],
+  "actualObservedTransition": "Actual upward swipe scrolls farther to items 15–20; no claim item7 was final state",
+  "unchangedContentRoiPx": [
+    0,
+    100,
+    540,
+    1100
+  ],
+  "unchangedChangedChannelThreshold": 12,
+  "unchangedDistanceMarginThreshold": 2,
+  "actualChangedEndpointChannels": 7407,
+  "rawFrames": 59,
+  "firstPts": 0,
+  "lastPts": 6.898656,
+  "actualBeforeFrame": {
+    "rawDecodedFrameIndex": 7,
+    "rawPtsSeconds": 1.655733,
+    "fullDecodedRgbSha256": "4d4095d97fdf4ccad8ed9e37b132ddfd1eb21165ad7b7618f094cf1730502892",
+    "beforeDistance": 2.937896584312137,
+    "afterDistance": 109.34615903874713,
+    "actualThemeMarginMedian": 4
+  },
+  "actualAfterFrame": {
+    "rawDecodedFrameIndex": 23,
+    "rawPtsSeconds": 3.1434,
+    "fullDecodedRgbSha256": "9d380bb24c4c8ddcd8d90c22e6e3c61427e5286f43e5fd0ada86869cd8b377bc",
+    "beforeDistance": 108.99216956932631,
+    "afterDistance": 2.922235722964763,
+    "actualThemeMarginMedian": 4
+  },
+  "actualDecodedThemeEveryFrame": true,
+  "inputEvents": [
+    {
+      "gesture": "vertical-drag",
+      "targetActualNode": {
+        "text": "",
+        "content-desc": "Scroll item 5",
+        "hint-text": "",
+        "focused": "false",
+        "selection-start": "-1",
+        "selection-end": "-1",
+        "class": "android.view.View",
+        "package": "com.example.span_example",
+        "resource-id": "",
+        "bounds": "[26,495][514,552]",
+        "visible-to-user": "true",
+        "clickable": "false",
+        "checkable": "false",
+        "checked": "false",
+        "selected": "false",
+        "enabled": "true",
+        "focusable": "true"
+      },
+      "boundsPx": [
+        26,
+        495,
+        514,
+        552
+      ],
+      "startPx": [
+        270,
+        524
+      ],
+      "endPx": [
+        270,
+        304
+      ],
+      "nominalDurationMs": 400,
+      "hostDispatchStartSeconds": 1.8156215979998933,
+      "hostDispatchEndSeconds": 2.76601165999989,
+      "nativeSdkReceipt": {
+        "span_touch_down_delivery_end_elapsed_ns": "200691605934",
+        "span_touch_down_elapsed_ns": "200557359823",
+        "span_touch_down_ms": "200556",
+        "span_touch_elapsed_ms": "458",
+        "span_touch_move_count": "25",
+        "span_touch_up_delivery_end_elapsed_ns": "201082209126",
+        "span_touch_up_elapsed_ns": "201014157149",
+        "span_touch_up_ms": "201014"
+      },
+      "actualOverlayAnchorPtsSeconds": 1.960624984,
+      "actualInputClockBrackets": true
+    }
+  ],
+  "nativeClockParserCommit": "f71df19af8ead1915cc4847e670b5df7f9714a6d",
+  "nativeClock": {
+    "status": "VERIFIED_NATIVE_ABSOLUTE_FRAME_CLOCK",
+    "version": 2,
+    "metadataTrackIndex": 2,
+    "metadataPacketFileOffset": 90444,
+    "nativeFrameCount": 59,
+    "nativeFrameElapsedNs": [
+      198596734839,
+      199935619839,
+      199975953839,
+      200032555839,
+      200069432839,
+      200120537839,
+      200239697839,
+      200252468839,
+      200598475839,
+      200626763839,
+      200670441839,
+      200826359839,
+      200893808839,
+      200955366839,
+      201127195839,
+      201161399839,
+      201227507839,
+      201286798839,
+      201359538839,
+      201412578839,
+      201627431839,
+      201643472839,
+      201689414839,
+      201740137839,
+      202001426839,
+      202031758839,
+      202064425839,
+      202118715839,
+      202183455839,
+      202260699839,
+      202301197839,
+      202377589839,
+      202408183839,
+      202913435839,
+      202937863839,
+      202973428839,
+      203054515839,
+      203079459839,
+      203169425839,
+      203208918839,
+      203577396839,
+      203614398839,
+      203643528839,
+      203725753839,
+      203771133839,
+      203796435839,
+      203847397839,
+      203889433839,
+      204444759839,
+      204500950839,
+      204569429839,
+      204665521839,
+      204686527839,
+      205246543839,
+      205272500839,
+      205320492839,
+      205343432839,
+      205418525839,
+      205495394839
+    ],
+    "relativePtsAgreementMaxNs": 5000,
+    "relativePtsAgreementLimitNs": 100000,
+    "nativeDuplicateClockCount": 0,
+    "realtimeToElapsedOffsetNs": 1798344769314715600,
+    "source": "AOSP original MP4 Winscope v2 native elapsed-realtime presentation timestamps"
+  },
+  "basis": "Original native actual raw capture and actual failure destination screenshot/XML verified; genuine farther scroll instead of the planned exact item7 endpoint. Original manifest remains false."
+}
