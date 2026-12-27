@@ -908,3 +908,23 @@ visual pair validity**: separate root visual inspection found black
 button-before, duplicate toolbar-after/tab-before, card-before still Menu,
 and menu-after unsettled. Runtime/backend verified only; visual capture
 correction pending and not counted in source comparison coverage.
+
+Final revised actual Flutter Sort/Card comparison exact
+`11bb68227707e82ea4ad841d714ed6eacc50e4a9` run52028353772 GREEN,
+artifact17943044279 SHA `aa06c206a50f0f3a4a795ea66e416e38f782120317bf3aa09fbcb85ab5f1caa5`.
+Both measured partial, 13/2 unique genuine frame pairs. Actual Sort travel
+144.762dp exact, row height difference −0.381dp, tracked final label centerY
+301.143 source vs300.190 candidate (−0.953dp, improved from−6.286dp).
+Card actual raw outline width373.333dp exact both, height102.880 vs105.123;
+independent static PNG extent103.238 vs105.143dp as above, base actual
+semantic root height+1.524dp accounts for most difference. Actual broad
+raw marker mass and center not exact, sparse final frames and differing
+visual state/antialiasing; use static endpoint separately. Two actual
+hash-verified static endpoint and four genuine paired-frame sheets. No
+native timing claim or sparse retune.
+
+Cumulative **125 state-green matched native case attempts** (109 measured
+partial,16 no reliable sustained response),10 incompatible input profiles,
+28 failed-run diagnostic pairs (13 measured partial,15 no reliable response).
+Repeated revisions and variants, not unique families. **Zero certified
+frame parity.**
