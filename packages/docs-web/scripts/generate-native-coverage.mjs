@@ -1,6 +1,7 @@
 // Generate only from the final verified source, recording and actual still manifests.
 import {readFile,writeFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
+import {exampleSetup} from "../src/example-setup.mjs";
 import assert from "node:assert/strict";
 const root=new URL("../",import.meta.url),publicRoot=new URL("public/",root);
 const read=async path=>readFile(new URL(path,root));
@@ -21,7 +22,13 @@ for(const [framework,key] of Object.entries(keys)){
   const pair=keyOf(framework,id);sourcePairs.add(pair);const hasVideo=videoPairs.has(pair),hasStill=stillPairs.has(pair),src=snippets[id][key];
   if(hasVideo){recording.push(id);if(hasStill)withBoth.push(id)}
   else if(hasStill)stillOnly.push(id);else withoutMedia.push(id);
-  if(src.copyValidation){assert.equal(src.copyValidation.sourceSha256,hash(src.code));assert.ok(src.source.includes("/blob/"+src.copyValidation.sourceCommit+"/"));copyValidated.push(id)}
+  if(src.copyValidation){
+    assert.equal(src.copyValidation.sourceSha256,hash(src.code));
+    assert.ok(src.source.includes("/blob/"+src.copyValidation.sourceCommit+"/"));
+    const setup=exampleSetup(framework,id,src);
+    assert.equal(src.copyValidation.setupSha256,hash(JSON.stringify(setup)),pair+" installation digest");
+    copyValidated.push(id);
+  }
   else withoutCopySdkProof.push(id);
  }
  assert.equal(available.length,recording.length+stillOnly.length+withoutMedia.length);
@@ -32,5 +39,5 @@ for(const id of [...videoPairs,...stillPairs])assert.ok(sourcePairs.has(id),"Nat
 const sum=k=>frameworks.reduce((n,v)=>n+v[k],0);
 const totals=Object.fromEntries(["sourceBacked","recordingPairs","stillOnlyPairs","stillRecordingOverlaps","actualNativeVisualPairs","noMediaPairs","copySdkValidatedPairs","noCopySdkProofPairs"].map(k=>[k,sum(k)]));
 assert.equal(totals.recordingPairs,videos.length);assert.equal(totals.stillOnlyPairs+totals.stillRecordingOverlaps,stills.length);assert.equal(totals.sourceBacked,sourcePairs.size);
-const result={schemaVersion:1,scope:"Count each source pair once. Recordings and still-only evidence are distinct; still-recording overlaps are shown separately. Source-copy SDK analysis/compilation is independent from native execution and does not establish every state, frame or platform parity.",catalogFamilies:ids.size,provenance:{catalogSha256:hash(catalogRaw),snippetsSha256:hash(snippetsRaw),nativeVideoManifestSha256:hash(videosRaw),nativeStillManifestSha256:hash(stillsRaw)},frameworks,totals};
+const result={schemaVersion:1,scope:"Count each source pair once. Recording overlaps with stills are shown separately. Copy checks cover the exact file, its launcher and a native layout measurement. They do not establish every state, frame or platform.",catalogFamilies:ids.size,provenance:{catalogSha256:hash(catalogRaw),snippetsSha256:hash(snippetsRaw),nativeVideoManifestSha256:hash(videosRaw),nativeStillManifestSha256:hash(stillsRaw)},frameworks,totals};
 await writeFile(new URL("native-coverage.json",publicRoot),JSON.stringify(result,null,2)+"\n");console.log("Source/native evidence coverage",JSON.stringify(totals));

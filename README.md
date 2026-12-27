@@ -1,26 +1,38 @@
 # Span
 
-One developer platform. Native UI code for Flutter, SwiftUI and Kotlin Compose.
+Span provides native UI examples for Flutter, SwiftUI and Kotlin Compose. Its [public documentation](https://span-ui-gallery.ritesh-shash-9553.chatgpt.site) uses the licensed HeroUI React and Next.js documentation code. The interactive web previews run React.
 
-[Open the public documentation and component catalog](https://span-ui-gallery.ritesh-shash-9553.chatgpt.site). The website uses the open-source HeroUI React/Next.js documentation source with Span branding. Its React preview is a web reference, not native rendering.
+This [catalog](catalog/components.json) contains **133 component families** and **399 source examples** across 44 core, 62 motion, 12 Glass and 15 Advanced families. Changes on this branch reach the website through a separate release.
 
-| Implementation | Source | Verified scope |
+## Use an example
+
+1. Open a component and select Flutter, SwiftUI or Kotlin. Under **Usage**, expand **Install this example**. The same steps are in the Markdown document and the `span_get_component` MCP result.
+2. Check out the exact package revision shown there. The SDK folders in the docs checkout represent an earlier catalog. The examples use [19 pinned package revisions](tools/sdk-copy/README.md). Keep a sibling checkout per revision.
+3. Copy the complete source block to the named file and use its launcher in an existing app. Examples share entry-point names. To combine them, rename each declaration and its call sites.
+
+| SDK | Dependencies | Files and entry points |
 | --- | --- | --- |
-| Flutter | [packages/flutter](packages/flutter) | 106 catalog entries + 62 motion activations each on Android and iOS; 105 widget tests and analysis |
-| SwiftUI | [packages/swift](packages/swift) | 106 native iPhone simulator screens and screenshots; 5 package tests, 4 UI tests |
-| Kotlin / Jetpack Compose | [packages/kotlin](packages/kotlin) | Android 15 emulator, 106-page catalog navigation, 5 library and 3 catalog tests |
-| Documentation website | [packages/docs-web](packages/docs-web) | Next.js static build, 318 source-backed native examples, 212 actual web preview images and browser interactions |
+| Flutter | Add `span` as a path dependency to `packages/flutter`. Import `package:span/span.dart`. | `lib/span_example.dart` provides `example(context)` or `Example()`. Use the accompanying `lib/main.dart`. |
+| SwiftUI | Add `packages/swift` as a local Swift package in Xcode. Link and import `SpanUI`. | Add `SpanExample.swift` and `ContentView.swift` to the same app target. Use `ExampleView()` or `Example()`. |
+| Kotlin Compose | Include `packages/kotlin/span` as `:span` and merge the documented Compose and Activity dependencies. | Paste `SpanExample.kt` and `MainActivity.kt` below matching package declarations. Call `Example()` in `setContent`. |
 
-## Use in a real app
+The Flutter attachment example needs `file_selector`. The Glass examples initialize FluidGlass before Flutter’s `runApp`. To reproduce the Android Glass emulator checks, use `flutter run --no-enable-impeller` after saving both Dart files. Flutter 3.47.0 reports this [debug opt-out](https://docs.flutter.dev/perf/impeller#android) as deprecated. Keep production manifests unchanged.
 
-The libraries currently ship as source packages in this repository. Registry publication and a component installer CLI are not yet released.
+## Standalone SDK checks
 
-- **Flutter**: add the `packages/flutter` path dependency (or a Git dependency using this repository and that subdirectory) and import `package:span/span.dart`. 
-- **SwiftUI**: add the local `packages/swift` Swift Package to the Xcode project, then import `SpanUI`.
-- **Kotlin**: include the local `packages/kotlin/span` Gradle library module; import `dev.span.ui.*`.
+The [test harness](tools/sdk-copy/README.md) reads the [exact clipboard text](packages/docs-web/src/snippets.json). It checks the pinned source, compiles or analyzes each copy with its launcher and measures the rendered content on a simulator or emulator.
 
-The [component catalog](catalog/components.json) records exact CI revisions and test scope. Verified rendering, navigation and targeted interaction do not establish pixel-perfect motion parity. 
-The catalog contains 44 core families based on HeroUI Native and 62 distinct public beUI Native motion families. All three native platforms implement the 106-family catalog. Individual API variants, native motion fidelity and standalone snippet integration are not yet exhaustively verified.
+| Platform | Evidence | Scope |
+| --- | --- | --- |
+| Flutter | [Android API 35/36](https://github.com/rsmp15/span/actions/runs/52076846033/job/161108628539) and [iOS 26.2](https://github.com/rsmp15/span/actions/runs/52076846033/job/161146117298) | 133 files per platform, strict analysis, layouts and 91 targeted interaction cases |
+| SwiftUI | [iOS 26.2](https://github.com/rsmp15/span/actions/runs/52106775040/job/161120322496) | 133 separate modules and layouts, four UI interactions |
+| Kotlin Compose | [Android API 35](https://github.com/rsmp15/span/actions/runs/52076846033/job/161108629771) | 133 layouts in 11 consumer apps, 30 interaction cases |
+
+The [additional API 36 check](https://github.com/rsmp15/span/actions/runs/52076846033/job/161024193570) runs all 12 Flutter Glass controls with the same debug opt-out. In the [default-renderer Switch diagnostic](https://github.com/rsmp15/span/actions/runs/52114951438/job/161146291870), Android exposed a Vulkan device, Flutter selected OpenGLES and the emulator exited before the test finished. The default path remains unverified.
+
+The [Next.js checks](.github/workflows/span-copy-docs.yml) compare each of the 399 browser clipboard results to the SDK input. They also exercise installation steps, Markdown files, offline MCP and the existing typography and phone frame behavior.
+
+These checks cover the named configurations. Physical devices, production builds, visual parity and other interactions need separate validation. Native recordings retain their original provenance.
 
 ## License and provenance
 

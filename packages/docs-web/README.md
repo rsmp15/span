@@ -1,12 +1,20 @@
 # Span documentation (Next.js / React)
 
-The static site adapts actual Apache-2.0 HeroUI v3 documentation code from ce26c59bbf674e0c54ae48342c4068bc4c158d49. It contains 44 original core families, plus all 62 MIT public beUI Native motion families (2398ef944a08417486b57e2882cb7d887a8b1c3e), for the baseline 106 families. Each baseline family offers genuine source-backed Flutter, SwiftUI and Kotlin snippets. Additional original Glass and Advanced native families are exposed only on frameworks with verified source and exact setup/run provenance. Unavailable examples are clearly marked rather than fabricated.
+The static site adapts actual Apache-2.0 HeroUI v3 documentation code from ce26c59bbf674e0c54ae48342c4068bc4c158d49. Its 133 families include 44 core, 62 MIT public beUI Native motion families (2398ef944a08417486b57e2882cb7d887a8b1c3e), 12 Glass and 15 Advanced. Each has Flutter, SwiftUI and Kotlin Compose code.
 
 Motion previews are React-only web references, with eight directly adapted MIT web counterparts from starc007/ui-components at 0820a358bf817735809e2574f9477344df14665a, and independent functional React examples for other motion families. No Flutter web, iframes, native UI runtime, private/pro material or upstream video/audio assets are included. Span uses its own brand and an explicitly user-supplied bezel for iOS capture presentation. Upstream copyright and MIT notices are retained.
 
 GitHub Actions builds the static export, tests the actual browser interactions for each motion family and core controls, captures 212 light/dark thumbnails, verifies navigation, search, code switching and copying, and publishes downloadable build artifacts. No PC builds are needed.
 
-## Verified native package revisions
+## Copy a component
+
+Use the framework tab, expand **Install this example** and follow the checkout, dependency and launcher steps. **Copy code** copies the complete native file. When the browser blocks clipboard writes, the control selects the displayed text for manual copying. Markdown and MCP use the [same setup](src/example-setup.mjs).
+
+Run the [source and setup checks](../../tools/sdk-copy/README.md) with the pinned packages. The [browser workflow](../../.github/workflows/span-copy-docs.yml) builds the static site and tests the actual clipboard for all 399 examples. It preserves existing media.
+
+## Historical catalog and media checks
+
+These revisions document earlier catalog runs. Use the package shown in each standalone example.
 
 | Framework | Exact source revision | Simulator/CI scope |
 | --- | --- | --- |

@@ -39,7 +39,7 @@ export const baselineFamilies=Object.freeze({core:44,motion:62});
 export const optionalFamilies=Object.freeze(["glass","advanced"]);
 export const familyNames=Object.freeze([...Object.keys(baselineFamilies),...optionalFamilies]);
 const own=(object,key)=>Object.hasOwn(object,key);
-export const scope = 'Source-backed examples from the Span catalog; independent native adaptations. Source distribution only: not published to pub.dev, Swift package registry, Maven Central or npm. Catalog rendering and representative interactions do not establish exhaustive API, variant, pixel, frame, accessibility, or production parity. Copied-text SDK validation, when present, is distinct from native execution and recording evidence.';
+export const scope = 'Source-backed examples from the Span catalog; independent native adaptations. Source distribution only: not published to pub.dev, Swift package registry, Maven Central or npm. Catalog rendering and representative interactions do not establish exhaustive API, variant, pixel, frame, accessibility, or production parity. Copy checks use the exact file and launcher and measure a native layout. Recording evidence is tracked separately.';
 export const hash = value => createHash('sha256').update(value).digest('hex');
 export const readJson = async file => JSON.parse(await readFile(file, 'utf8'));
 const sourceUrl = /^https:\/\/github\.com\/rsmp15\/span\/blob\/[a-f0-9]{40}\/packages\/(flutter|swift|kotlin)\/.+(?:#L\d+(?:-L\d+)?)?$/;
@@ -73,8 +73,8 @@ export async function buildSnapshot(root = repoRoot) {
       const copy=item.copyValidation;const kind={flutter:"flutter-analyze",swiftui:"ios-sdk-compile",kotlin:"android-compose-compile"}[f];
       if(copy&&(copy.kind!==kind||copy.sourceCommit!==item.source.split("/blob/")[1].split("/")[0]||copy.sourceSha256!==hash(item.code)||!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/.test(copy.run)||!(typeof copy.status==="string"&&copy.status.length>4)||(copy.job&&(!copy.job.match(/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/job\/\d+$/)||!copy.job.startsWith(copy.run+"/job/")))))throw Error("Copied-text SDK validation metadata mismatch: "+c.id+" "+f);
       const installation=exampleSetup(f,c.id,item);
-      if(copy?.setupSha256 && copy.setupSha256!==hash(JSON.stringify(installation)))throw Error("Stale installation evidence for "+c.id+" "+f);
-      if(copy?.iosJob && (f!=="flutter"||!copy.iosJob.startsWith(copy.run+"/job/")||!/^\d+$/.test(copy.iosJob.split("/job/")[1])))throw Error("Bad iOS consumer link for "+c.id+" "+f);
+      if(copy && (!copy.job || (f==="flutter" && !copy.iosJob) || !/^[0-9a-f]{40}$/.test(copy.consumerCommit) || copy.setupSha256!==hash(JSON.stringify(installation))))throw Error("Stale installation evidence for "+c.id+" "+f);
+      if(copy?.iosJob && (f!=="flutter"||!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/job\/\d+$/.test(copy.iosJob)))throw Error("Bad iOS consumer link for "+c.id+" "+f);
       examples[f] = { code:item.code, source:item.source, ...(item.implementation?{implementation:item.implementation}:{}), language:meta.language,
         verification:c[meta.catalogKey]??'not recorded', ...(copy?{copyValidation:copy}:{}),
         installation, packageSource:installation.packageSource, setup:installation.instruction,

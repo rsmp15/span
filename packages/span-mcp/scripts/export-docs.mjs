@@ -91,13 +91,14 @@ for(const [f,meta] of Object.entries(snapshot.frameworks)){
     const install=ex.installation;
     const md=[
       '# '+c.title+' — '+meta.title,
-      'Component ID: `'+c.id+'` · Family: '+c.family+' · Verification: `'+ex.verification+'`',
+      'Component ID: `'+c.id+'` · Family: '+c.family+' · Historical catalog verification: `'+ex.verification+'`',
       '[Getting started](getting-started.md) · [Implementation](implementation.md)',
       '## Install this example',
       install.requirements,
       'Use [this package revision]('+install.packageSource+') for the example below. The general framework guide may use a different revision.',
       install.instruction,
       ...(install.note?[install.note]:[]),
+      ...(f==='flutter' && c.family==='glass'?['Flutter 3.47.0 reports this opt-out as deprecated. Use it only for the emulator debug session. Keep production manifests unchanged.']:[]),
       ...install.steps.flatMap(step=>['### '+step.label,fence(step.code,step.language)]),
       '## '+install.fileName,
       'The launcher above calls `'+install.entryPoint+'`. Copy this entire source file.',
@@ -106,9 +107,9 @@ for(const [f,meta] of Object.entries(snapshot.frameworks)){
       '- Example source: '+ex.source,
       ...(ex.implementation?['- Implementation source: '+ex.implementation]:[]),
       '- Example SHA-256: `'+ex.sha256+'`',
-      ...(ex.copyValidation?['- Exact copied source SDK validation: '+ex.copyValidation.status,'- Copied text SHA-256: `'+ex.copyValidation.sourceSha256+'`','- Actual SDK validation evidence: '+(ex.copyValidation.job??ex.copyValidation.run),...(ex.copyValidation.iosJob?['- iOS consumer evidence: '+ex.copyValidation.iosJob]:[]),...(ex.copyValidation.setupSha256?['- Installation SHA-256: `'+ex.copyValidation.setupSha256+'`']:[]),'Native recording evidence is tracked separately.']:[]),
+      ...(ex.copyValidation?['- Exact copied source SDK validation: '+ex.copyValidation.status,'- Copied text SHA-256: `'+ex.copyValidation.sourceSha256+'`','- [Tested consumer source](https://github.com/rsmp15/span/tree/'+ex.copyValidation.consumerCommit+')','- Actual SDK validation evidence: '+(ex.copyValidation.job??ex.copyValidation.run),...(ex.copyValidation.iosJob?['- iOS consumer evidence: '+ex.copyValidation.iosJob]:[]),...(ex.copyValidation.setupSha256?['- Installation SHA-256: `'+ex.copyValidation.setupSha256+'`']:[]),'Native recording evidence is tracked separately.']:[]),
       '- Reference: '+c.upstream.repository+(c.upstream.commit?'/tree/'+c.upstream.commit:'')+' ('+c.upstream.license+')',
-      ...(ex.verifiedRun?['- Exact verification run: '+ex.verifiedRun,'- Verification scope: '+ex.verifiedStatus,'- Pinned package source: '+ex.packageSource]:[]),
+      ...(ex.verifiedRun?['- Exact verification run: '+ex.verifiedRun,'- Catalog verification scope: '+ex.verifiedStatus,'- Pinned package source: '+ex.packageSource]:[]),
       snapshot.scope,licenseNote
     ].join('\n\n');
     docs('docs/'+f+'/'+c.id+'.md',md);

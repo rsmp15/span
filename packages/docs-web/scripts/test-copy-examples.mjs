@@ -50,6 +50,12 @@ async function verify(id, framework, first, download) {
   await expect(summary).toContainText(setup.fileName);
   await summary.click();
   await expect(installation).toContainText(setup.instruction);
+  const deprecated=installation.getByText("Flutter 3.47.0 reports this opt-out as deprecated.",{exact:false});
+  if (framework==="flutter" && id.startsWith("glass-") && id!=="glass-view") {
+    await expect(deprecated).toBeVisible();
+  } else {
+    await expect(deprecated).toHaveCount(0);
+  }
   await expect(installation.locator("a")).toHaveAttribute("href",setup.packageSource);
   assert.deepEqual(await installation.locator("pre code").allTextContents(),setup.steps.map(s=>s.code),tag+" launchers");
   const dimensions = await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
@@ -60,16 +66,25 @@ async function verify(id, framework, first, download) {
     }
   }
   const validation = page.locator("[data-source-copy-validation]");
+  assert(item.copyValidation,tag+" needs native evidence");
   if (item.copyValidation) {
     const proof = item.copyValidation;
     assert.equal(proof.sourceSha256,digest(item.code));
     assert.equal(proof.sourceCommit,setup.revision);
+    await expect(validation).toContainText(proof.status);
+    if (download) {
+      if (!await validation.evaluate(el=>el.open)) await validation.locator("summary").click();
+      await expect(validation.locator(".native-video-checksum").first()).toBeVisible();
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await validation.locator("summary").click();
+    }
     await expect(validation).toContainText(proof.sourceSha256);
     await expect(validation.locator("a").first()).toHaveAttribute("href",proof.job??proof.run);
     if (proof.setupSha256) {
       assert.equal(proof.setupSha256,digest(JSON.stringify(setup)));
       await expect(validation).toContainText(proof.setupSha256);
     }
+    await expect(validation.locator("a").last()).toHaveAttribute("href","https://github.com/rsmp15/span/tree/"+proof.consumerCommit);
     if (proof.iosJob) await expect(validation.locator("a").nth(1)).toHaveAttribute("href",proof.iosJob);
   } else {
     await expect(validation).toHaveCount(0);
@@ -139,6 +154,8 @@ try {
   assert.equal(response.status(),200);
   const coverage = await response.json();
   assert.equal(coverage.totals.sourceBacked,399);
+  assert.equal(coverage.totals.copySdkValidatedPairs,399);
+  assert.equal(coverage.totals.noCopySdkProofPairs,0);
   for (const row of coverage.frameworks) {
     assert.equal(row.copySdkValidatedPairs,Object.values(snippets).filter(group=>group[keys[row.framework]].copyValidation).length);
   }

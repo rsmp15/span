@@ -23,7 +23,10 @@ test('all available Markdown examples preserve exact snippets, source URLs and n
       for(const value of [setup.fileName,setup.entryPoint,setup.instruction,setup.packageSource,setup.requirements,...setup.steps.map(s=>s.code)]){
         assert(md.includes(value),c.id+' '+f+' missing setup '+value);
       }
-      if(ex.copyValidation?.setupSha256)assert.equal(hash(JSON.stringify(setup)),ex.copyValidation.setupSha256);
+      assert.equal(hash(JSON.stringify(setup)),ex.copyValidation.setupSha256);
+      assert(md.includes(ex.copyValidation.setupSha256));
+      assert(md.includes("https://github.com/rsmp15/span/tree/"+ex.copyValidation.consumerCommit));
+      if(f==='flutter' && c.family==='glass')assert(md.includes('opt-out as deprecated'));
       if(ex.copyValidation?.iosJob)assert(md.includes(ex.copyValidation.iosJob));
       if(ex.implementation)assert(md.includes(ex.implementation));
       if(ex.copyValidation){assert.equal(ex.copyValidation.sourceSha256,hash(ex.code));assert(md.includes(ex.copyValidation.sourceSha256));assert(md.includes(ex.copyValidation.status));assert(md.includes(ex.copyValidation.job??ex.copyValidation.run));}
@@ -37,6 +40,7 @@ test('all available Markdown examples preserve exact snippets, source URLs and n
     for(const p of ['llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','docs/performance.md','docs/native-format-benchmark.json','docs/native-format-benchmark-revised.json'])assert((await get(p)).length>100);
     const m=JSON.parse(await get('docs/manifest.json'));
     assert.deepEqual(m.counts,snapshot.counts);
+    assert.equal(m.counts.copyValidatedExamples,399);
     assert.equal(m.counts.copyValidatedExamples,snapshot.components.reduce((n,c)=>n+Object.values(c.examples).filter(e=>e.copyValidation).length,0));
     assert.equal(hash(await readFile(path.join(temp,'docs/native-format-benchmark-revised.json'))),'1215fd6a08d5b096592b390ade3c7a3ecfd177b1bd53f49b88c7c829c3dba448');
     assert.equal(m.counts.core,44);

@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   check:
     name: Native source, setup, Markdown and MCP
@@ -23,7 +24,20 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          fetch-depth: 2
           persist-credentials: false
+      - name: Check source, setup and all 399 native results
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/sdk-copy/evidence.py
+          if ! git diff --quiet HEAD^ HEAD -- packages/docs-web/src/snippets.json; then
+            python3 tools/sdk-copy/evidence.py --check-jobs
+            unset GH_TOKEN
+            python3 tools/sdk-copy/check_install.py
+          fi
+          python3 tools/sdk-copy/export.py "$RUNNER_TEMP/Span-native-examples.zip"
       - name: Test read-only MCP in the checkout and the offline bundle
         working-directory: packages/span-mcp
         run: |
