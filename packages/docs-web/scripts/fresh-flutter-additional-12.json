@@ -1,0 +1,71 @@
+{
+  "artifactId": 17953424779,
+  "artifactSha256": "60196ba434eb61270b833717aa869966b16e7c3f2a976a9589f6fe366603b668",
+  "theme": "light",
+  "ids": [
+    "glass-navigation-bar",
+    "glass-search-bar",
+    "glass-segmented-control",
+    "glass-slider",
+    "glass-switch",
+    "glass-tab-bar",
+    "glass-toolbar",
+    "glass-view",
+    "motion-agent-activity",
+    "motion-alert",
+    "motion-animated-badge"
+  ],
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "sourcePaths": {
+    "glass-navigation-bar": {
+      "impl": "lib/src/glass.dart",
+      "example": "example/lib/glass_demo.dart"
+    },
+    "glass-search-bar": {
+      "impl": "lib/src/glass.dart",
+      "example": "example/lib/glass_demo.dart"
+    },
+    "glass-segmented-control": {
+      "impl": "lib/src/glass.dart",
+      "example": "example/lib/glass_demo.dart"
+    },
+    "glass-slider": {
+      "impl": "lib/src/glass.dart",
+      "example": "example/lib/glass_demo.dart"
+    },
+    "glass-switch": {
+      "impl": "lib/src/glass.dart",
+      "example": "example/lib/glass_demo.dart"
+    },
+    "glass-tab-bar": {
+      "impl": "lib/src/glass.dart",
+      "example": "example/lib/glass_demo.dart"
+    },
+    "glass-toolbar": {
+      "impl": "lib/src/glass.dart",
+      "example": "example/lib/glass_demo.dart"
+    },
+    "glass-view": {
+      "impl": "lib/src/containers.dart",
+      "example": "example/lib/containers_demo.dart"
+    },
+    "motion-agent-activity": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-alert": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-animated-badge": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    }
+  },
+  "roiReceipts": {}
+}

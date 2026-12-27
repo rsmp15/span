@@ -1,0 +1,71 @@
+{
+  "artifactId": 17954258845,
+  "artifactSha256": "23e90d16cad90beae9d240cff9a065766262443741197b16988c1edacf077d2f",
+  "theme": "light",
+  "ids": [
+    "motion-expandable-control",
+    "motion-file-diff",
+    "motion-follow-button",
+    "motion-image-generation",
+    "motion-input",
+    "motion-keypad",
+    "motion-line-chart",
+    "motion-loader",
+    "motion-loading-states",
+    "motion-lock-toggle",
+    "motion-menu"
+  ],
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "sourcePaths": {
+    "motion-expandable-control": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-file-diff": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-follow-button": {
+      "impl": "lib/src/beui_actions.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-image-generation": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-input": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-keypad": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-line-chart": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-loader": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-loading-states": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-lock-toggle": {
+      "impl": "lib/src/beui_actions.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-menu": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    }
+  },
+  "roiReceipts": {}
+}

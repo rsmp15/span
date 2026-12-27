@@ -1,0 +1,76 @@
+{
+  "artifactId": 17954688948,
+  "artifactSha256": "8d4657e6b96075cabe081fd057e5bf54bd539ae8186280bcdadf5b01cc664c2e",
+  "theme": "dark",
+  "ids": [
+    "motion-approval-card",
+    "motion-avatar-group",
+    "motion-before-after",
+    "motion-bookmark-button",
+    "motion-bottom-sheet",
+    "motion-citations",
+    "motion-code-block",
+    "motion-color-picker",
+    "motion-confetti",
+    "motion-copy-button",
+    "motion-donut",
+    "motion-draggable-card"
+  ],
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "sourcePaths": {
+    "motion-approval-card": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-avatar-group": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-before-after": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-bookmark-button": {
+      "impl": "lib/src/beui_actions.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-bottom-sheet": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-citations": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-code-block": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-color-picker": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-confetti": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-copy-button": {
+      "impl": "lib/src/beui_actions.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-donut": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-draggable-card": {
+      "impl": "lib/src/advanced_motion.dart",
+      "example": "example/lib/advanced_demo.dart"
+    }
+  },
+  "roiReceipts": {}
+}

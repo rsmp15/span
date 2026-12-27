@@ -1,0 +1,76 @@
+{
+  "artifactId": 17954276713,
+  "artifactSha256": "71a1233a31815fb25daabdfc0559aa3f93bd968a2cf9e69c7ece07dc003a5974",
+  "theme": "light",
+  "ids": [
+    "sub-menu",
+    "surface",
+    "tag-group",
+    "text",
+    "text-area",
+    "text-field",
+    "theme-background",
+    "timeline",
+    "toast",
+    "glass-card",
+    "glass-menu",
+    "glass-morphing-controls"
+  ],
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "sourcePaths": {
+    "sub-menu": {
+      "impl": "lib/src/overlays.dart",
+      "example": "example/lib/overlays_demo.dart"
+    },
+    "surface": {
+      "impl": "lib/src/containers.dart",
+      "example": "example/lib/containers_demo.dart"
+    },
+    "tag-group": {
+      "impl": "lib/src/actions.dart",
+      "example": "example/lib/actions_demo.dart"
+    },
+    "text": {
+      "impl": "lib/src/actions.dart",
+      "example": "example/lib/actions_demo.dart"
+    },
+    "text-area": {
+      "impl": "lib/src/fields.dart",
+      "example": "example/lib/fields_demo.dart"
+    },
+    "text-field": {
+      "impl": "lib/src/fields.dart",
+      "example": "example/lib/fields_demo.dart"
+    },
+    "theme-background": {
+      "impl": "lib/src/containers.dart",
+      "example": "example/lib/containers_demo.dart"
+    },
+    "timeline": {
+      "impl": "lib/src/advanced.dart",
+      "example": "example/lib/advanced_demo.dart"
+    },
+    "toast": {
+      "impl": "lib/src/overlays.dart",
+      "example": "example/lib/overlays_demo.dart"
+    },
+    "glass-card": {
+      "impl": "lib/src/glass.dart",
+      "example": "example/lib/glass_demo.dart"
+    },
+    "glass-menu": {
+      "impl": "lib/src/glass.dart",
+      "example": "example/lib/glass_demo.dart"
+    },
+    "glass-morphing-controls": {
+      "impl": "lib/src/glass.dart",
+      "example": "example/lib/glass_demo.dart"
+    }
+  },
+  "roiReceipts": {}
+}

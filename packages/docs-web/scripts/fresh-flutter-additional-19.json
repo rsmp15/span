@@ -1,0 +1,76 @@
+{
+  "artifactId": 17955790820,
+  "artifactSha256": "8e1be01e44b7356d102b41a1c275de672ec6875b70fb3985d4100dfb96a349b4",
+  "theme": "dark",
+  "ids": [
+    "motion-message",
+    "motion-message-bubble",
+    "motion-message-scroller",
+    "motion-morphing-modal",
+    "motion-multi-select",
+    "motion-mute-toggle",
+    "motion-number",
+    "motion-otp-input",
+    "motion-parallax-carousel",
+    "motion-prompt-input",
+    "motion-select",
+    "motion-slide-button"
+  ],
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "sourcePaths": {
+    "motion-message": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-message-bubble": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-message-scroller": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-morphing-modal": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-multi-select": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-mute-toggle": {
+      "impl": "lib/src/beui_actions.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-number": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-otp-input": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-parallax-carousel": {
+      "impl": "lib/src/advanced_motion.dart",
+      "example": "example/lib/advanced_demo.dart"
+    },
+    "motion-prompt-input": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-select": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-slide-button": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    }
+  },
+  "roiReceipts": {}
+}

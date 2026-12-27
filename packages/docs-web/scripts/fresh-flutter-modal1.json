@@ -1,0 +1,18 @@
+{
+  "receiptName": "motion-bottom-sheet-light-open-modal-receipt.json",
+  "receiptBlob": "0908a7c52dd1f5b68a452259b3bd85bf4c59f092",
+  "receiptRef": "b090f6d12c5589454f6fc735a612cc0f54fc8e9a",
+  "receiptPath": "packages/flutter/example/tool/rerecord-review/motion-bottom-sheet-light-open-modal-receipt.json",
+  "artifactId": 17954538699,
+  "artifactSha256": "0665182e4e74fe40d48fc358da0caeaf3a7303cfe60a9f67464d2be168670ea3",
+  "componentId": "motion-bottom-sheet",
+  "theme": "light",
+  "before": "Ready; Open Bottom sheet",
+  "after": "Native light Bottom sheet open; Close visible",
+  "observed": "Actual light Bottom sheet open",
+  "sourcePaths": {
+    "impl": "lib/src/motion.dart",
+    "example": "lib/src/motion.dart"
+  },
+  "rendererTier": "native Android"
+}

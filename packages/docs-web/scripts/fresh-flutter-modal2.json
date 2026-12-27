@@ -1,0 +1,18 @@
+{
+  "receiptName": "motion-image-viewer-light-modal-receipt.json",
+  "receiptBlob": "77019be073245ecb92d3685a5b4c64d06f411f44",
+  "receiptRef": "3fb262c69628e47d9bc24877bcc794739d4eb71f",
+  "receiptPath": "packages/flutter/example/tool/rerecord-review/motion-image-viewer-light-modal-receipt.json",
+  "artifactId": 17954258845,
+  "artifactSha256": "23e90d16cad90beae9d240cff9a065766262443741197b16988c1edacf077d2f",
+  "componentId": "motion-image-viewer",
+  "theme": "light",
+  "before": "Ready",
+  "after": "Closed, same actual light route restored",
+  "observed": "Actual native image viewer open; source blue panel",
+  "sourcePaths": {
+    "impl": "lib/src/motion.dart",
+    "example": "lib/src/motion.dart"
+  },
+  "rendererTier": "native Android"
+}

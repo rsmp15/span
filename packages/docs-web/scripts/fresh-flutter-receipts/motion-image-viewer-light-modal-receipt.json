@@ -1,0 +1,162 @@
+{
+  "qualifiedIndependentReviewCandidate": true,
+  "originalManifestQualified": false,
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "sourceApkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "artifactId": 17954258845,
+  "artifactZipSha256": "23e90d16cad90beae9d240cff9a065766262443741197b16988c1edacf077d2f",
+  "componentId": "motion-image-viewer",
+  "theme": "light",
+  "rawVideo": "motion-image-viewer-light.mp4",
+  "rawVideoSha256": "652a1934073bd2f0000105e039d86815bfbd98e367cb38efff2a30026c1a76e4",
+  "beforePngSha256": "f220d32d718dd89b177d5034ca450234d9aa4dd602b50ca01a9d51e381f47b75",
+  "afterPngSha256": "956cd21422c89b529fc64201cf1292c12f1d44b36e3e7a793cf2f64409825440",
+  "beforeXmlSha256": "c0e7a341e55d1c967609cb27bd1c82968ae3094300ce7b7ffe28eb26b0faac12",
+  "afterXmlSha256": "0d79bbbb2334590609d9cf3abb8647f80d77c6bd6ec5b21c5bc2a7bd483dab7f",
+  "actualBeforeStatus": "Ready",
+  "actualAfterStatus": "Closed",
+  "themeSourceProof": {
+    "productSourcePath": "packages/flutter/lib/src/motion.dart",
+    "productSourceBlob": "9b1a15b784f31555f3c14e4f1f2c87377600e2ae",
+    "sourceBehavior": "showDialog with InteractiveViewer and source accent-colored image surface",
+    "sdkRevision": "4cf2416426",
+    "sdkPath": "packages/flutter/lib/src/material/dialog.dart",
+    "sdkBlob": "49519f221507e54a94b0dd181327989d42562ac1",
+    "sdkDefaultBarrier": "Colors.black54",
+    "exactActualBeforeAfterScaffoldRgb": [
+      245,
+      245,
+      245
+    ],
+    "expectedSourceDimMarginApprox": 112.69999999999999,
+    "actualDimFrames": [
+      {
+        "index": 16,
+        "pts": 2.438633,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 17,
+        "pts": 2.558556,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 18,
+        "pts": 2.570478,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 19,
+        "pts": 2.613267,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 20,
+        "pts": 2.646356,
+        "actualMarginMedian": 110
+      },
+      {
+        "index": 21,
+        "pts": 2.7691,
+        "actualMarginMedian": 113
+      }
+    ],
+    "actualModalAccentSampleCoordinate": [
+      100,
+      550
+    ],
+    "actualModalAccentRgb": [
+      2,
+      130,
+      242
+    ],
+    "sourceAccentRgb": [
+      4,
+      133,
+      247
+    ]
+  },
+  "actualBeforeFrame": {
+    "rawDecodedFrameIndex": 0,
+    "rawPtsSeconds": 0,
+    "fullDecodedRgbSha256": "1bba71cd65621ace944fbdb47707d22cc2bc3bb71f1b7aabf0df4419a9dadb89",
+    "actualMarginMedian": 243
+  },
+  "actualModalFrame": {
+    "rawDecodedFrameIndex": 18,
+    "rawPtsSeconds": 2.570478,
+    "fullDecodedRgbSha256": "385aa92f4ee660b24094dc220819a764295f35ae70dee28fd86c427e688f9aad",
+    "actualMarginMedian": 110
+  },
+  "actualAfterFrame": {
+    "rawDecodedFrameIndex": 46,
+    "rawPtsSeconds": 10.595,
+    "fullDecodedRgbSha256": "0e5cdd3ba466974297edf9ada891c2443ddd7425eae52fe301c833427c855b2f",
+    "actualMarginMedian": 243
+  },
+  "rawFrames": 47,
+  "firstPts": 0,
+  "lastPts": 10.595,
+  "inputEvents": [
+    {
+      "gesture": "tap",
+      "targetActualNode": {
+        "text": "",
+        "content-desc": "View image",
+        "hint-text": "",
+        "focused": "false",
+        "selection-start": "-1",
+        "selection-end": "-1",
+        "class": "android.widget.Button",
+        "package": "com.example.span_example",
+        "resource-id": "",
+        "bounds": "[26,216][514,279]",
+        "visible-to-user": "true",
+        "clickable": "true",
+        "checkable": "false",
+        "checked": "false",
+        "selected": "false",
+        "enabled": "true",
+        "focusable": "true"
+      },
+      "boundsPx": [
+        26,
+        216,
+        514,
+        279
+      ],
+      "startPx": [
+        270,
+        247
+      ],
+      "endPx": [
+        270,
+        247
+      ],
+      "nominalDurationMs": 0,
+      "hostDispatchStartSeconds": 1.775437667999995,
+      "hostDispatchEndSeconds": 2.3952886309998576,
+      "nativeSdkReceipt": {
+        "span_touch_down_delivery_end_elapsed_ns": "141188910561",
+        "span_touch_down_elapsed_ns": "141113087669",
+        "span_touch_down_ms": "141112",
+        "span_touch_elapsed_ms": "76",
+        "span_touch_move_count": "0",
+        "span_touch_up_delivery_end_elapsed_ns": "141261033275",
+        "span_touch_up_elapsed_ns": "141188997896",
+        "span_touch_up_ms": "141188"
+      },
+      "actualOverlayAnchorPtsSeconds": 1.898522756,
+      "actualInputClockBrackets": true
+    },
+    {
+      "gesture": "back",
+      "hostDispatchStartSeconds": 2.6453419659999327,
+      "hostDispatchEndSeconds": 2.686018605000072,
+      "nativeInputClock": "unavailable for ADB keyevent"
+    }
+  ],
+  "basis": "Actual light source before/after and genuine native image dialog under SDK black54 dim backdrop, actual image panel uses source accent. Original false manifest remains unchanged. Back is actual ADB input with no verified native clock, no inferred anchor."
+}

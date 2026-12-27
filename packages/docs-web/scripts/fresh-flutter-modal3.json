@@ -1,0 +1,18 @@
+{
+  "receiptName": "motion-morphing-modal-light-open-modal-receipt.json",
+  "receiptBlob": "523be3923944f6e132e2bfe84249a11da7c80ebb",
+  "receiptRef": "1e986a9fa410cd9fc3cd6eb64ee91fdad1f91d05",
+  "receiptPath": "packages/flutter/example/tool/rerecord-review/motion-morphing-modal-light-open-modal-receipt.json",
+  "artifactId": 17954384008,
+  "artifactSha256": "acb6df803ef0d4d4e244738fc9c2d4772d98a56165652acc52359d4cf4deff57",
+  "componentId": "motion-morphing-modal",
+  "theme": "light",
+  "before": "Ready; Open Morphing modal",
+  "after": "Native light Morphing modal Details view; Back visible",
+  "observed": "Actual native light Details view visible",
+  "sourcePaths": {
+    "impl": "lib/src/motion.dart",
+    "example": "lib/src/motion.dart"
+  },
+  "rendererTier": "native Android"
+}

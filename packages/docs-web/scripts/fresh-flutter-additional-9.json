@@ -1,0 +1,71 @@
+{
+  "artifactId": 17953649649,
+  "artifactSha256": "1e433d55cb06732792415e72cbe669cfabe3f8d6054d4f31c45f4af7b388a8f5",
+  "theme": "dark",
+  "ids": [
+    "number-stepper",
+    "popover",
+    "portal",
+    "pressable-feedback",
+    "progress-bar",
+    "progress-circle",
+    "search-field",
+    "separator",
+    "skeleton",
+    "skeleton-group",
+    "spinner"
+  ],
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "sourcePaths": {
+    "number-stepper": {
+      "impl": "lib/src/advanced.dart",
+      "example": "example/lib/advanced_demo.dart"
+    },
+    "popover": {
+      "impl": "lib/src/overlays.dart",
+      "example": "example/lib/overlays_demo.dart"
+    },
+    "portal": {
+      "impl": "lib/src/overlays.dart",
+      "example": "example/lib/overlays_demo.dart"
+    },
+    "pressable-feedback": {
+      "impl": "lib/src/actions.dart",
+      "example": "example/lib/actions_demo.dart"
+    },
+    "progress-bar": {
+      "impl": "lib/src/advanced.dart",
+      "example": "example/lib/advanced_demo.dart"
+    },
+    "progress-circle": {
+      "impl": "lib/src/advanced.dart",
+      "example": "example/lib/advanced_demo.dart"
+    },
+    "search-field": {
+      "impl": "lib/src/fields.dart",
+      "example": "example/lib/fields_demo.dart"
+    },
+    "separator": {
+      "impl": "lib/src/containers.dart",
+      "example": "example/lib/containers_demo.dart"
+    },
+    "skeleton": {
+      "impl": "lib/src/containers.dart",
+      "example": "example/lib/containers_demo.dart"
+    },
+    "skeleton-group": {
+      "impl": "lib/src/containers.dart",
+      "example": "example/lib/containers_demo.dart"
+    },
+    "spinner": {
+      "impl": "lib/src/containers.dart",
+      "example": "example/lib/containers_demo.dart"
+    }
+  },
+  "roiReceipts": {}
+}

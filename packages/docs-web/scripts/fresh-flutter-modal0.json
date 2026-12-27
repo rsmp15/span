@@ -1,0 +1,18 @@
+{
+  "receiptName": "glass-sheet-light-modal-theme-receipt.json",
+  "receiptBlob": "6f96400cb3b342a87d174c96e3ae856cdf153808",
+  "receiptRef": "537f1c09e1876dd4beb85ee7639f0961caeb9b39",
+  "receiptPath": "packages/flutter/example/tool/rerecord-review/glass-sheet-light-modal-theme-receipt.json",
+  "artifactId": 17953424779,
+  "artifactSha256": "60196ba434eb61270b833717aa869966b16e7c3f2a976a9589f6fe366603b668",
+  "componentId": "glass-sheet",
+  "theme": "light",
+  "before": "Glass status: Ready",
+  "after": "Glass status: Dark (selection label only; app stays light)",
+  "observed": "Actual native light appearance chooser visible; three options Light, Dark, System",
+  "sourcePaths": {
+    "impl": "lib/src/glass.dart",
+    "example": "example/lib/glass_demo.dart"
+  },
+  "rendererTier": "plain fallback"
+}

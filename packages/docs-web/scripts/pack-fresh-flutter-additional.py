@@ -85,9 +85,9 @@ for r in raw["results"]:
  anchors=[]
  for e in r["inputEvents"]:
   if not e.get("nativeSdkReceipt") or not e.get("actualInputClockBrackets") or e.get("actualOverlayAnchorPtsSeconds") is None:continue
-  assert e["gesture"] in ("tap","text","drag","hold-drag")
+  assert e["gesture"] in ("tap","text","drag","hold-drag","vertical-drag")
   receipt=e["nativeSdkReceipt"];down=int(receipt["span_touch_down_elapsed_ns"]);delivery=int(receipt["span_touch_down_delivery_end_elapsed_ns"]);anchor=e["actualOverlayAnchorPtsSeconds"];assert abs(anchor-(r["firstPts"]+(down-clock["nativeFrameElapsedNs"][0])/1e9))<.00000001 and 0<=anchor<=r["lastPts"] and delivery>=down
-  anchorKind={"tap":"tap","text":"focus-tap","drag":"drag-start","hold-drag":"hold-drag-start"}[e["gesture"]]
+  anchorKind={"tap":"tap","text":"focus-tap","drag":"drag-start","hold-drag":"hold-drag-start","vertical-drag":"drag-start"}[e["gesture"]]
   anchors.append({"gesture":anchorKind,"atSeconds":anchor,"devicePointPx":e["startPx"],"deviceSizePx":[540,1200],"nativeDownElapsedNs":str(down),"nativeDownDeliveryEndElapsedNs":str(delivery),"clockAgreementMaxNs":clock["relativePtsAgreementMaxNs"],"source":"Native Android SDK DOWN receipt mapped by Winscope v2 recording clock; only actual focus/start location, no compositor onset, native drag trajectory or ADB key timing inferred."})
  for name in [clockfile,f"{cid}-{theme}-input.json",f"{cid}-{theme}-ffprobe.json"]:(out/"diagnostics"/name).write_bytes(z.read(name))
  report=json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_streams","-show_format","-show_frames","-show_packets","-of","json",str(path)]))
