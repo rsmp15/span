@@ -215,7 +215,7 @@ final class SpanGlassCatalogUITests: XCTestCase {
         let epoch = Date().timeIntervalSince1970
         gesture()
         // Genuine native animation settling; no intermediate values fabricated.
-        Thread.sleep(forTimeInterval: 0.65)
+        Thread.sleep(forTimeInterval: id == "glass-morphing-controls" ? 2.5 : 0.65)
         let actualAfter = state()
         XCTAssertTrue(after.contains(actualAfter), id + ": " + actualAfter)
         try publish("span-glass-capture-done.json", [

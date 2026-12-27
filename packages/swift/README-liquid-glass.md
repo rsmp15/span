@@ -60,3 +60,22 @@ repeat/drop original frames and a final actual frame hold is labeled only
 when needed. Each public video row retains both verified implementation
 and actual capture commit/run, original raw hashes and renderer identity.
 This is a separate Glass-only capture, not an aggregate release.
+
+### Bounded morph-only actual terminal capture correction
+
+The completed native + Ubuntu source-specific run 52024403814 retained 12
+genuine native state assertions and original raw videos, but independent
+actual frame review found only 11 usable end-to-end recordings. The morphing
+controls' real after screenshot visibly showed Expanded, while the original
+raw and presentation video still ended Collapsed. Those original raw files
+remain immutable diagnostic evidence; no replacement frame is inserted.
+This bounded morph-only recapture retains the exact unchanged native source
+and source test gate, allows actual native animation settling, and takes the
+actual after screenshot while the original recorder is still active. Its
+media job verifies the last real raw and last MP4 decoded frame against the
+actual before/after changed ROI (previous failed morph rejects this gate).
+The MP4 is a native H264 stream-copy VFR remux with the same actual decoded
+frame count and exact original PTS, no re-encode, CFR, interpolation or
+inserted/held frames. Any native MOV versus MP4 container tail padding
+duration difference is recorded separately. The other 11 genuine capture
+rows retain their original source-specific capture identity.

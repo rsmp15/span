@@ -4,7 +4,7 @@
 Requires the independently verified Glass source and
 SpanGlassCatalogUITests.testRecordGlassNativeFamilies. Never creates mock component
 states, cadence markers, synthetic keyframes, or route-settle animations.
-Raw simctl MOV and paired actual state evidence are retained; media analysis is separate.
+Raw simctl MOV and paired actual state evidence are retained; the settled after PNG is taken during original recording.
 """
 import argparse
 import hashlib
@@ -134,7 +134,12 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
             if (done.get("id") != component or done.get("actualBefore") != marker["expectedBefore"]
                     or done.get("actualAfter") not in marker["expectedAfterAny"]):
                 raise RuntimeError(f"Actual native state mismatch: {component}")
-            time.sleep(0.25)
+            # Capture the actual settled native after state WHILE the
+            # recorder still runs, then allow actual compositor refreshes.
+            # No cadence witness, route animation or frame injection.
+            time.sleep(0.5)
+            command("xcrun","simctl","io",udid,"screenshot",str(after),capture_output=True)
+            time.sleep(1.0)
             complete = True
         finally:
             if recorder.poll() is None:
@@ -145,11 +150,7 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
                 recorder.terminate()
                 recorder.wait(timeout=10)
             complete = complete and "Wrote video to:" in log_file.read_text(errors="replace")
-            if complete:
-                try:
-                    command("xcrun", "simctl", "io", udid, "screenshot", str(after), capture_output=True)
-                except subprocess.CalledProcessError:
-                    complete = False
+            complete = complete and after.is_file() and after.stat().st_size>0
             write_json(command_file, {"token": token, "phase": "finished" if complete else "failed"})
     if not complete or not raw.is_file() or not raw.stat().st_size or not done:
         raise RuntimeError(f"Failed genuine recording boundary: {component}")
