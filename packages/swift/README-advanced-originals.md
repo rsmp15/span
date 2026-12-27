@@ -104,3 +104,16 @@ FFmpeg. A separate standard Ubuntu job verifies original PTS and original
 decoded changing frames, does original-speed H264 presentation encode, and
 emits the final exact source-specific 15-family manifest only after native
 capture success. No aggregate release or visual timing parity is claimed.
+
+The later Intel actual source recheck 52025835883 passed 9 unit tests and
+three native test classes (all inputs, actual gestures, progress/calendar/flip).
+The separate timeline/model/attachment class actually reached attachment but
+the system Files remote presentation did not expose its native Cancel action
+within the first 10 seconds; no recording was started. The original green
+runner log 52009628101 explicitly records Xcode 16.4 build 16F6, arm64 native
+iPhone 16 Pro simulator runtime iOS26.2, and actual Files open/cancel/local
+attachment success. The bounded retry returns to that exact original free
+standard ARM toolchain and preserves the same actual system picker outcome,
+with a longer 30s native Cancel wait (not skipped or simulated). The raw
+capture-to-Ubuntu media workflow remains; a complex genuine Files clip
+may be up to 45s before media gate rejection, never retimed.

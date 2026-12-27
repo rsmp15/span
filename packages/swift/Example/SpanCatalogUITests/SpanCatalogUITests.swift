@@ -306,7 +306,7 @@ final class SpanCatalogUITests: XCTestCase {
         openAdvanced("chat-attachment",app)
         advancedButton("Add attachment",app).tap()
         let cancel=app.buttons["Cancel"]
-        XCTAssertTrue(cancel.waitForExistence(timeout:10),app.debugDescription)
+        XCTAssertTrue(cancel.waitForExistence(timeout:30),app.debugDescription)
         advancedCapture("native-file-importer",app)
         cancel.tap()
         advancedState("Attachments: 0",app)
@@ -533,7 +533,7 @@ final class SpanCatalogUITests: XCTestCase {
                     }) {
                     picker.tap()
                     let cancel=app.buttons["Cancel"]
-                    XCTAssertTrue(cancel.waitForExistence(timeout:10),app.debugDescription)
+                    XCTAssertTrue(cancel.waitForExistence(timeout:30),app.debugDescription)
                     cancel.tap()
                     advancedState("Attachments: 0",app)
                     advancedButton("Attach generated sample",app).tap()

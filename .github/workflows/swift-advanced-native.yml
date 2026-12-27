@@ -11,19 +11,19 @@ concurrency:
   cancel-in-progress: true
 jobs:
   native:
-    runs-on: macos-26-intel
+    runs-on: macos-15
     timeout-minutes: 110
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 4
-      - name: Select exact installed native iOS 26.2 toolchain
+          fetch-depth: 0
+      - name: Select exact original verified Xcode 16.4 toolchain
         run: |
-          DEVELOPER_DIR=/Applications/Xcode_26.2.app/Contents/Developer
+          DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer
           test -d "$DEVELOPER_DIR"
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           export DEVELOPER_DIR
-          xcodebuild -version | grep -x 'Xcode 26.2'
+          xcodebuild -version | grep -x 'Xcode 16.4'
           xcodebuild -showsdks
       - name: Package and original inventory tests
         run: |
@@ -112,7 +112,7 @@ jobs:
       - name: Decode actual original native PTS and verify exact state evidence
         run: |
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
-          python3 packages/swift/scripts/encode_advanced_native_recordings.py --input raw-native --output advanced-videos --max-display-ms 25000
+          python3 packages/swift/scripts/encode_advanced_native_recordings.py --input raw-native --output advanced-videos --max-display-ms 45000
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

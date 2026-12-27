@@ -131,7 +131,7 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
             # The native app remains still; only the actual XCTest gesture
             # drives a component state. No artificial render or cadence hook.
             write_json(command_file, {"token": token, "phase": "perform"})
-            done = matching_marker(runner_docs / "span-advanced-capture-done.json", token, 45)
+            done = matching_marker(runner_docs / "span-advanced-capture-done.json", token, 60 if component=="chat-attachment" else 45)
             if (done.get("id") != component or done.get("actualBefore") != marker["expectedBefore"]
                     or done.get("actualAfter") not in marker["expectedAfterAny"]):
                 raise RuntimeError(f"Actual native state mismatch: {component}")
