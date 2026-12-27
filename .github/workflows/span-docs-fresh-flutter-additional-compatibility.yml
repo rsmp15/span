@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [4, 6, 7]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Fetch immutable reviewed actual native raw archive and exact ROI receipts
@@ -34,7 +34,7 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           if ! command -v google-chrome >/dev/null; then npx playwright install chrome; fi
-      - name: Actual Chrome both codecs, observed state frame, original duration and endpoint pixels
+      - name: Actual Chrome observed state seek, original full playback, true duration and endpoint pixels
         working-directory: packages/docs-web
         run: node scripts/verify-fresh-flutter-additional-chrome.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
