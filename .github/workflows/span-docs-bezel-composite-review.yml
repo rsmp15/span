@@ -70,3 +70,5 @@ jobs:
           path: packages/docs-web/test-output/
           if-no-files-found: ignore
           retention-days: 14
+
+# Independent source raster compares identical base geometry, composite transform and integer viewport ROI.
