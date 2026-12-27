@@ -1,11 +1,11 @@
 """Real simctl screen PNGs, gated against measured visible text and stable actual pixels.
 No image fabrication, no Flutter screenshot callbacks, no fixed route/frame acceptance."""
-import base64, csv, hashlib, io, json, os, pathlib, re, shutil, subprocess, time, traceback
+import base64, hashlib, json, os, pathlib, queue, re, shutil, subprocess, threading, time, traceback
 
 out = pathlib.Path(os.environ['SPAN_IOS_GLASS_OUT'])
 udid = os.environ['SPAN_SIM_UDID']
 bundle = os.environ['SPAN_IOS_BUNDLE_ID']
-sampler = out / 'span-native-display-samples'
+ocr = out / 'span-native-vision-persistent'
 diag = out / 'rejected-display'
 diag.mkdir(exist_ok=True)
 index = []
@@ -49,26 +49,23 @@ def visible(meta, req):
     if req['name']=='glass-sheet-after' and match(lines,'Choose appearance'):return 'sheet still open'
     if req['name']=='glass-menu-after' and (match(lines,'Duplicate') or match(lines,'Archive')):return 'menu still open'
     return None
-def shot(path):
+process=subprocess.Popen([str(ocr)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1)
+responses=queue.Queue()
+def reader():
+    for line in process.stdout:responses.put(line)
+threading.Thread(target=reader,daemon=True).start()
+def shot(path,timeout=35):
     subprocess.run(['xcrun','simctl','io',udid,'screenshot','--type=png',str(path)],check=True,capture_output=True,timeout=20)
-    meta=json.loads(subprocess.check_output([str(sampler),str(path)],timeout=10))
-    # Read the actual native PNG. Tesseract sparse text returns observed word
-    # geometry. Group same native OCR lines and normalize their pixel bounds.
-    result=subprocess.run(['tesseract',str(path),'stdout','--psm','11','tsv'],check=True,capture_output=True,text=True,timeout=25,
-        env={**os.environ,'OMP_THREAD_LIMIT':'2'})
-    groups={}
-    for row in csv.DictReader(io.StringIO(result.stdout),delimiter='\t'):
-        if row.get('level')!='5' or not row.get('text','').strip():continue
-        key=tuple(row[k] for k in ('page_num','block_num','par_num','line_num'))
-        groups.setdefault(key,[]).append(row)
-    lines=[]
-    for words in groups.values():
-        x1=min(int(w['left']) for w in words); y1=min(int(w['top']) for w in words)
-        x2=max(int(w['left'])+int(w['width']) for w in words); y2=max(int(w['top'])+int(w['height']) for w in words)
-        lines.append({'text':' '.join(w['text'] for w in words),'confidence':sum(float(w['conf']) for w in words)/len(words),
-            'bounds':[x1/meta['widthPx'],y1/meta['heightPx'],x2/meta['widthPx'],y2/meta['heightPx']]})
-    meta['lines']=lines
+    process.stdin.write(str(path)+'\n');process.stdin.flush()
+    try:meta=json.loads(responses.get(timeout=timeout))
+    except queue.Empty:raise RuntimeError('Persistent native Vision OCR timed out')
+    if 'error' in meta:raise RuntimeError('Actual native Vision OCR error: '+str(meta['error']))
     return meta
+# The real simulator home screenshot warms the local CPU OCR model *before*
+# the app starts, so the app's first capture never waits for cold model load.
+warm=shot(out/'vision-warmup-native.png',timeout=150)
+write_json(out/'vision-runtime.json',{k:v for k,v in warm.items() if k not in ('samples','lines')})
+(out/'native-ocr-ready').write_text('Actual simulator screenshot and local Vision CPU OCR initialized')
 def stable(a,b):
     x=base64.b64decode(a['samples']); y=base64.b64decode(b['samples'])
     if len(x)!=len(y):return 255,1
@@ -104,7 +101,7 @@ def accept(req):
                 'previousStableFile':str(prior.relative_to(out)),'previousStableSha256':hashlib.sha256(prior.read_bytes()).hexdigest(),
                 'meanSampleDifference':delta,'fractionSampleDifferenceOver12':fraction,
                 'actualCapturedUtcEpoch':time.time(),'attempts':len(trials),'trials':trials,
-                'method':'xcrun simctl io screenshot; Tesseract actual visible route/status; two native screens stable'}
+                'method':'xcrun simctl io screenshot; persistent native Vision CPU actual visible route/status; two native screens stable'}
         previous=m
         shutil.copyfile(b,a)
         time.sleep(.5)
