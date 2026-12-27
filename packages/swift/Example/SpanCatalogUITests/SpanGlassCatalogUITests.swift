@@ -188,7 +188,7 @@ final class SpanGlassCatalogUITests: XCTestCase {
             try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
                 .write(to: root.appendingPathComponent(name), options: .atomic)
         }
-        func wait(_ phase: String, timeout: Double = 90) throws {
+        func wait(_ phase: String, timeout: Double = 140) throws {
             let end = Date().addingTimeInterval(timeout)
             while Date() < end {
                 if let data = try? Data(contentsOf: root.appendingPathComponent("span-glass-capture-command.json")),

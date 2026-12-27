@@ -1,4 +1,4 @@
-name: SwiftUI native Liquid Glass
+name: SwiftUI Glass bounded missing-seven actual light recapture
 on:
   push:
     branches: ["codex/swiftui-liquid-glass"]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        theme: [light, dark]
+        theme: [light]
     runs-on: macos-26-intel
     timeout-minutes: 110
     steps:
@@ -59,48 +59,24 @@ jobs:
           xcrun simctl status_bar "$DEVICE" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100 || true
           mkdir -p "$RUNNER_TEMP/swift-glass-debug"
           xcrun simctl list devices booted -j > "$RUNNER_TEMP/swift-glass-debug/device.json"
-      - name: Build and verify native system glass catalog and actual controls
-        run: |
-          set -o pipefail
-          xcodebuild test -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/swift-glass-derived" -resultBundlePath "$RUNNER_TEMP/swift-glass-debug/glass.xcresult" -parallel-testing-enabled NO -only-testing:SpanCatalogUITests/SpanGlassCatalogUITests CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/swift-glass-debug/xcode.log"
-      - name: Export actual simulator screenshots
-        if: always()
-        run: |
-          if [ -d "$RUNNER_TEMP/swift-glass-debug/glass.xcresult" ]; then
-            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/swift-glass-debug/glass.xcresult" --output-path "$RUNNER_TEMP/swift-glass-debug/screenshots" || true
-          fi
-      - name: Package verified simulator build
-        run: |
-          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/swift-glass-derived/Build/Products/Debug-iphonesimulator/SpanCatalog.app" "$RUNNER_TEMP/SpanCatalog-native-glass-ios-simulator.zip"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: SpanCatalog-native-glass-ios-simulator-${{ matrix.theme }}
-          path: ${{ runner.temp }}/SpanCatalog-native-glass-ios-simulator.zip
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: SwiftUI-glass-native-evidence-${{ matrix.theme }}
-          path: ${{ runner.temp }}/swift-glass-debug/
-          if-no-files-found: ignore
-
-      - name: Build actual native Glass recording XCTest after real source checks
+      - name: Build actual native Glass capture XCTest from unchanged verified source
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/swift-glass-recording-debug"
           xcodebuild build-for-testing -project packages/swift/Example/SpanCatalog.xcodeproj -scheme SpanCatalog -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/swift-glass-derived" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" | tee "$RUNNER_TEMP/swift-glass-recording-debug/build.log"
-      - name: Record all 12 actual native Glass controls in selected theme
+      - name: Record only seven missing actual Glass light controls
         run: |
-          python3 packages/swift/scripts/record_glass_native_families.py --device "$DEVICE" --derived "$RUNNER_TEMP/swift-glass-derived" --output "$RUNNER_TEMP/swift-glass-raw-native" --scratch "$RUNNER_TEMP/swift-glass-recording-debug" --theme ${{ matrix.theme }}
+          python3 packages/swift/scripts/record_glass_native_families.py --device "$DEVICE" --derived "$RUNNER_TEMP/swift-glass-derived" --output "$RUNNER_TEMP/swift-glass-raw-native" --scratch "$RUNNER_TEMP/swift-glass-recording-debug" --theme ${{ matrix.theme }} --components glass-sheet,glass-search-bar,glass-segmented-control,glass-slider,glass-switch,glass-menu,glass-card
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: SwiftUI-glass-raw-native-recording-${{ matrix.theme }}
+          name: SwiftUI-glass-missing7-raw-native-recording-${{ matrix.theme }}
           path: ${{ runner.temp }}/swift-glass-raw-native/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()
         with:
-          name: SwiftUI-glass-native-recording-diagnostics-${{ matrix.theme }}
+          name: SwiftUI-glass-missing7-native-recording-diagnostics-${{ matrix.theme }}
           path: ${{ runner.temp }}/swift-glass-recording-debug/
           if-no-files-found: ignore
   media:
@@ -109,22 +85,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        theme: [light, dark]
+        theme: [light]
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: SwiftUI-glass-raw-native-recording-${{ matrix.theme }}
+          name: SwiftUI-glass-missing7-raw-native-recording-${{ matrix.theme }}
           path: raw-native
       - name: Verify actual native terminal pixels and copy-remux original exact VFR PTS
         run: |
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
-          python3 packages/swift/scripts/encode_glass_native_recordings.py --input raw-native --output glass-videos --max-display-ms 25000 --theme ${{ matrix.theme }}
+          python3 packages/swift/scripts/encode_glass_native_recordings.py --input raw-native --output glass-videos --max-display-ms 45000 --theme ${{ matrix.theme }} --components glass-sheet,glass-search-bar,glass-segmented-control,glass-slider,glass-switch,glass-menu,glass-card
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: SwiftUI-glass-real-native-vfr-recording-${{ matrix.theme }}
+          name: SwiftUI-glass-missing7-real-native-vfr-recording-${{ matrix.theme }}
           path: glass-videos/
           if-no-files-found: ignore

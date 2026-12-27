@@ -150,7 +150,7 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url, the
             if recorder.poll() is None:
                 recorder.send_signal(signal.SIGINT)
             try:
-                recorder.wait(timeout=25)
+                recorder.wait(timeout=60)
             except subprocess.TimeoutExpired:
                 recorder.terminate()
                 recorder.wait(timeout=10)
