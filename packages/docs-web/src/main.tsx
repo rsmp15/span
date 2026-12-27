@@ -15,6 +15,7 @@ import {DocsPage,DocsTitle,DocsDescription,DocsBody} from "./components/notebook
 import {DocsActions} from "./components/notebook/docs-actions";
 import {exampleSetup} from "./example-setup.mjs";
 import {CopyBlock,DeveloperGuide,LandingIntro,guideIds,guideToc,type GuideId} from "./developer-guide";
+import {CopyButton} from "./components/copy-button";
 import {PageActions} from "./components/page-actions";
 
 
@@ -75,11 +76,10 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
   });
   function selectFramework(value:string){
     const next=value as Framework;
-    setLanguage(next);setFeedback("");
+    setLanguage(next);
     const url=new URL(location.href);url.searchParams.set("framework",videoFramework[next]);
     window.history.replaceState(null,"",url);
   }
-  const [feedback,setFeedback]=useState("");
   const [previewMode,setPreviewMode]=useState<"native"|"web">("native");
   const recording=useNativeRecording(component,videoFramework[language],componentIds);
   const still=nativeStillFor(component,videoFramework[language]);
@@ -90,7 +90,6 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
   const meta=snippet?.verification??languages.find(l=>l.id===language)!;
   const setup=snippet&&exampleSetup(videoFramework[language],component,snippet);
   const demoSource=hasWebReference?getDemoSource(component):null;
-  async function copy(){if(!snippet)return;try{await navigator.clipboard.writeText(snippet.code);setFeedback("Copied");}catch{setFeedback("Select code to copy");}}
   const webReference=hasWebReference ? <>
     <ComponentPreviewContainer name={component}><WebDemo id={component}/></ComponentPreviewContainer>
     <p className="span-setup mt-3">{isMotion ? (demoSource?"Actual MIT beUI React web source adapted for Span.":"Independent React web visual reference based on public beUI Native behavior (MIT).") : (demoSource?"Actual open-source HeroUI React demo adapted for Span.":"Independent React web visual reference for this native-only component.")} This interactive web example is not native device footage. {demoSource?<a href={demoSource} className="span-source">Web demo source ↗</a>:null}</p>
@@ -115,12 +114,12 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
           <div className="flex flex-wrap items-center gap-2 px-3 pt-3">
             <span className="text-sm font-medium">{languages.find(lang=>lang.id===language)?.name} source example</span>
             <a href="#preview" className="span-source text-xs">Change framework</a>
-            <button className="docs-pill docs-pill-segment h-7 px-3 text-xs ms-auto" aria-label="Copy code" onClick={copy}>{feedback||"Copy code"}</button>
+            <CopyButton key={language} source label="Copy code" code={snippet.code}/>
           </div>
           <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><pre><code>{snippet.code}</code></pre></div>
         </div>
         <p className="span-setup mt-4">{meta.status} Simulator evidence does not establish every variant, physical-device behavior, pixel-perfect fidelity, or exact upstream motion parity.</p>
-        <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={setup.packageSource}>Package setup ↗</a><a className="span-source" href={meta.run}>Verification run ↗</a></div>{snippet.copyValidation&&<details className="span-setup mt-3" data-source-copy-validation><summary>Copied source SDK validation</summary><p>{snippet.copyValidation.status}</p><p>Exact copied text SHA‑256: <code className="native-video-checksum">{snippet.copyValidation.sourceSha256}</code></p><p><a className="span-source" href={snippet.copyValidation.job||snippet.copyValidation.run}>Actual SDK validation evidence ↗</a>{snippet.copyValidation.iosJob&&<> · <a className="span-source" href={snippet.copyValidation.iosJob}>iOS consumer tests ↗</a></>} · source revision <code>{snippet.copyValidation.sourceCommit.slice(0,8)}</code>. Native recording evidence is tracked separately.</p></details>}</>: <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><p className="span-setup">No verified source-backed example for this framework. Choose {languages.filter(lang=>data[component][lang.id]).map(lang=>lang.name).join(" or ")}.</p></div>}
+        <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={setup.packageSource}>Package setup ↗</a><a className="span-source" href={meta.run}>Verification run ↗</a></div>{snippet.copyValidation&&<details className="span-setup mt-3" data-source-copy-validation><summary>Copied source SDK validation</summary><p>{snippet.copyValidation.status}</p><p>Exact copied text SHA‑256: <code className="native-video-checksum">{snippet.copyValidation.sourceSha256}</code></p>{snippet.copyValidation.setupSha256&&<p>Installation SHA‑256 <code className="native-video-checksum">{snippet.copyValidation.setupSha256}</code></p>}<p><a className="span-source" href={snippet.copyValidation.job||snippet.copyValidation.run}>Actual SDK validation evidence ↗</a>{snippet.copyValidation.iosJob&&<> · <a className="span-source" href={snippet.copyValidation.iosJob}>iOS consumer tests ↗</a></>} · source revision <code>{snippet.copyValidation.sourceCommit.slice(0,8)}</code>. Native recording evidence is tracked separately.</p></details>}</>: <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><p className="span-setup">No verified source-backed example for this framework. Choose {languages.filter(lang=>data[component][lang.id]).map(lang=>lang.name).join(" or ")}.</p></div>}
       </section>
       <Attribution/>
     </DocsBody></>

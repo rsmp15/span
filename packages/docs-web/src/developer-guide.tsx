@@ -1,6 +1,7 @@
 "use client";
 // Span developer pages. Installation commands pin the verified source revisions, not published registries.
 import {useEffect,useState} from "react";
+import {CopyButton} from "./components/copy-button";
 import {PageActions} from "./components/page-actions";
 import {catalogCount} from "./catalog";
 import {DocsTitle,DocsDescription,DocsBody} from "./components/notebook/page";
@@ -65,8 +66,12 @@ setContent {
 }`}
 } as const;
 export function CopyBlock({code,label,copyLabel}:{code:string;label:string;copyLabel?:string}){
-const [status,setStatus]=useState("");
-return <div className="span-code guide-code"><div className="guide-code-header"><span>{label}</span><button type="button" aria-label={copyLabel} className="docs-pill docs-pill-segment h-7 px-3 text-xs" onClick={async()=>{try{await navigator.clipboard.writeText(code);setStatus("Copied");}catch{setStatus("Select text to copy");}}}>{status||"Copy"}</button></div><pre><code>{code}</code></pre></div>;
+  return <div className="span-code guide-code">
+    <div className="guide-code-header">
+      <span>{label}</span><CopyButton code={code} label={copyLabel}/>
+    </div>
+    <pre><code>{code}</code></pre>
+  </div>;
 }
 export function LandingIntro(){return <section id="welcome" className="span-landing"><span className="span-eyebrow">OPEN SOURCE · NATIVE UI</span><h2>Build once in spirit. Native by design.</h2><p>{catalogCount} component families. Three native libraries. Explore real device recordings, use source-backed examples and keep control of your code.</p><div className="span-landing-actions"><a className="span-primary-link" href="#components">Browse components</a><a className="docs-pill docs-pill-segment px-4 h-9" href="?guide=flutter">Get started</a></div><div className="span-framework-links">{Object.entries(frameworkGuides).map(([id,g])=><a key={id} href={"?guide="+id}><strong>{g.title}</strong><span>Installation & usage →</span></a>)}</div></section>;}
 type PartitionStats={canonicalBytes:number;maxComponentManifestBytes:number;maxFrameworkManifestBytes:number;recordings:number};

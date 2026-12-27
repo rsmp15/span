@@ -45,6 +45,10 @@ test('official SDK client performs MCP stdio handshake, lists and invokes read-o
         assert.equal(got.setup.recommendedPackageSource,expected.installation.packageSource);
         assert.equal(got.setup.recommendedCheckout,expected.installation.steps[0].code);
         assert.deepEqual(got.setup.steps,expected.installation.steps);
+        assert(got.setup.setupCode.includes(expected.installation.steps[1].code));
+        if(framework==="kotlin")assert(got.setup.setupCode.includes('implementation(project(":span"))'));
+        assert.equal(got.setup.config,snapshot.frameworks[framework].config);
+        assert.equal(got.setup.implementation,snapshot.frameworks[framework].implementation);
       }
       else {const err=await client.callTool({name:'span_get_component',arguments:{id:c.id,framework}});assert.equal(err.isError,true);assert.match(err.content[0].text,/no verified/);}
     }}

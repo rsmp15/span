@@ -1,7 +1,7 @@
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
-import { loadSnapshot, summary, search, familyNames } from './data.mjs';
+import { loadSnapshot, summary, search, familyNames, frameworks } from './data.mjs';
 
 const snapshot=await loadSnapshot();
 const framework={type:'string',enum:['flutter','swiftui','kotlin']};
@@ -44,10 +44,13 @@ server.setRequestHandler(CallToolRequestSchema,async ({params})=>{
         if(!c.examples[a.framework])throw Error(c.id+' has no verified '+a.framework+' source yet. Available frameworks: '+Object.keys(c.examples).join(', '));
         const example=c.examples[a.framework];
         const {installation}=example;
-        const {title,language,sourceDir,package:pkg,theme}=snapshot.frameworks[a.framework];
+        const framework=frameworks[a.framework];
         // span_get_setup still documents general framework use. A specific
         // example must point to its own package and matching launcher.
-        const setup={title,language,sourceDir,package:pkg,theme,...installation,
+        const setup={...framework,...installation,
+          setupCode:a.framework==="kotlin"
+            ?installation.steps.slice(1,-1).map(step=>"// "+step.label+"\n"+step.code).join("\n\n")
+            :installation.steps[1].code,
           install:installation.instruction, recommendedRevision:installation.revision,
           recommendedCheckout:installation.steps[0].code, recommendedPackageSource:installation.packageSource};
         result={id:c.id,title:c.title,family:c.family,framework:a.framework,example,setup,

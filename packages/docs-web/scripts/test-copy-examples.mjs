@@ -66,7 +66,10 @@ async function verify(id, framework, first, download) {
     assert.equal(proof.sourceCommit,setup.revision);
     await expect(validation).toContainText(proof.sourceSha256);
     await expect(validation.locator("a").first()).toHaveAttribute("href",proof.job??proof.run);
-    if (proof.setupSha256) assert.equal(proof.setupSha256,digest(JSON.stringify(setup)));
+    if (proof.setupSha256) {
+      assert.equal(proof.setupSha256,digest(JSON.stringify(setup)));
+      await expect(validation).toContainText(proof.setupSha256);
+    }
     if (proof.iosJob) await expect(validation.locator("a").nth(1)).toHaveAttribute("href",proof.iosJob);
   } else {
     await expect(validation).toHaveCount(0);
@@ -109,6 +112,27 @@ try {
     }
     if ((n+1)%10===0) console.log("Clipboard checks completed",counts);
   }
+  // A browser without Clipboard API access must select exactly the right
+  // source, including whitespace. No mocked success or substitute clipboard.
+  await page.addInitScript(()=>Object.defineProperty(navigator,"clipboard",{value:undefined}));
+  await page.setViewportSize({width:320,height:850});
+  await page.goto(base+"/?component=chat-attachment&framework=flutter",{waitUntil:"domcontentloaded"});
+  for (const framework of names) {
+    const key=keys[framework];
+    const entry=snippets["chat-attachment"][key];
+    const setup=exampleSetup(framework,"chat-attachment",entry);
+    await page.locator("#native-framework-"+key).click();
+    const installation=page.locator("[data-example-setup]");
+    await installation.locator("summary").click();
+    for (const [label,code] of [["Copy code",entry.code],["Copy "+setup.steps[0].label,setup.steps[0].code]]) {
+      const button=page.getByRole("button",{name:label,exact:true});
+      await button.click();
+      await expect(button).toHaveText("Selected · copy manually");
+      assert.equal(await page.evaluate(()=>getSelection().getRangeAt(0).toString()),code);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+  }
+  console.log("PASS exact manual copy selection with no clipboard API");
   assert.deepEqual(errors,[]);
   assert.deepEqual(counts,{flutter:133,swiftui:133,kotlin:133});
   const response = await context.request.get(base+"/native-coverage.json");
