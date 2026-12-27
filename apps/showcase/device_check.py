@@ -307,6 +307,19 @@ def select_embedded_attachment(language,trigger,status):
     shot("expanded-"+language+"-attachment-picked")
     print(language,"native document picker returned seeded local filename to embedded host")
 
+def tap_native_editable(hint):
+    # Actual Flutter Android baseline evidence exposes a single clickable
+    # android.widget.EditText with the hint omitted from text/content-desc.
+    # Resolve that native field, never tap guessed coordinates or a label only.
+    def lookup(root):
+        fields=[n for n in root.iter("node") if n.get("class")=="android.widget.EditText"
+            and n.get("enabled")=="true" and n.get("clickable")=="true"]
+        named=[n for n in fields if matches(n,hint)]
+        if len(named)==1:return named[0]
+        return fields[0] if len(fields)==1 else None
+    n=await_control(lookup,"unique actual Android editable field for "+hint,45)
+    print("Native editable target",hint,control_bounds(n));tap_node(n)
+
 def unavailable_source(language):
     tap("language-"+language);tap("source-mode")
     title={"flutter":"Flutter","kotlin":"Kotlin","swift":"Swift"}[language]
@@ -344,13 +357,13 @@ def expanded_examples(documentation,flutter_registered,kotlin_registered):
         open_catalog_component("Autocomplete")
         if actual("autocomplete","flutter"):
             find("Flutter · Live native family example",60)
-            tap("Search city");adb("shell","input","text","Bo")
+            tap_native_editable("Search city");adb("shell","input","text","Bo")
             find("Boston",30);tap("Boston");find("Selected Boston",30);shot("expanded-flutter-autocomplete-after")
             if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")):adb("shell","input","keyevent","4")
         if not supported("autocomplete","flutter"):unavailable_source("flutter")
         if actual("autocomplete","kotlin"):
             tap("language-kotlin");find("Kotlin · Live native family example",60)
-            tap("Find a place");adb("shell","input","text","Te")
+            tap_native_editable("Find a place");adb("shell","input","text","Te")
             find("Texas",30);tap("Texas");find("Selected: Texas",30);shot("expanded-kotlin-autocomplete-after")
             if any("inputmethod" in n.get("package","").lower() for n in dump().iter("node")) or re.search(r"m(InputShown|IsInputViewShown)=true",adb("shell","dumpsys","input_method").decode(errors="replace")):
                 adb("shell","input","keyevent","4")
