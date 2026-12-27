@@ -249,6 +249,13 @@ for r in manifest["videos"]:
   for k in ["sampleCount","distinctSourceFrames","captureElapsedMs","sampleElapsedMs"]:recording[k]=original_recording[k]
  impl=cfg["sourceCommit"];base=f"https://github.com/rsmp15/span/blob/{impl}";pathmap=cfg["sourcePaths"][cid]
  command_windows=[];clock=receipt.get("nativeFrameClock")
+ clockUnavailable=None
+ if clock is not None and clock.get("status")!="VERIFIED_NATIVE_ABSOLUTE_FRAME_CLOCK":
+  # Exact independently source-reviewed native clock unavailable; retain
+  # original evidence and actual raw playback, never create guessed markers.
+  assert key=="motion-multi-select/dark" and raw["sha256"]=="5830bff82b4e1095a88a4719247081e8ff55823b454254fe5906c1f736aa8838"
+  assert clock=={"status":"UNAVAILABLE","reason":"Winscope clock differs from coded PTS by >100 microseconds"}
+  clockUnavailable=clock;clock=None
  if clock is not None:
   assert clock["status"]=="VERIFIED_NATIVE_ABSOLUTE_FRAME_CLOCK" and clock["version"]==2 and clock["nativeFrameCount"]==len(frames) and clock["nativeDuplicateClockCount"]==0 and clock["relativePtsAgreementMaxNs"]<=100000
   native_clock=clock["nativeFrameElapsedNs"];assert len(native_clock)==len(nativePts) and all(a<b for a,b in zip(native_clock,native_clock[1:]))
@@ -266,6 +273,7 @@ for r in manifest["videos"]:
  proof={"campaign":"native-dual-theme-rerecord-2026-12-27","theme":theme,"actualThemeConfiguration":f"Actual native Compose {theme} app gallery route and Android system theme","actualAppearanceVerification":f"Verified actual native source initial theme margin fraction {r['themeProof']['before']['actualMarginPixelMatchFraction']:.3f}; actual native state before/after visual review. Original {len(frames)} decoded samples; actual modal/IME may dim or cover the margin, never recolored. "+("Measured actual framebuffer samples, not continuous timing proof." if sampled else "Actual native screenrecord."),"beforeSha256":r["beforeSha256"],"afterSha256":r["afterSha256"],"implementationSourceUrl":f"{base}/{pathmap['api']}","exampleSourceUrl":f"{base}/{pathmap['example']}"}
  if r["presentationOnly"]:proof["presentationOnly"]=True;assert not command_windows;proof["actualAppearanceVerification"]=f"Actual native {theme} source layout presentation and original {len(frames)} native samples verified; no gesture or changed state asserted."
  if command_windows:proof["actualCommandWindows"]=command_windows
+ if clockUnavailable:proof["actualClockUnavailable"]={**clockUnavailable,"scope":"Actual original raw source playback; no native clock mapped, no guide marker or inferred command window."}
  if transientEvidence:proof["actualTransientEvidence"]=transientEvidence
  details={"assertedBefore":r["assertedBefore"] or "(empty field)","assertedAfter":r["assertedAfter"] or "(empty field)","beforeSha256":r["beforeSha256"],"afterSha256":r["afterSha256"],"artifactId":cfg["artifactId"],"artifactSha256":cfg["artifactSha256"],"artifactUrl":f"{run}/artifacts/{cfg['artifactId']}","originalArtifactId":cfg["artifactId"],"originalArtifactSha256":cfg["artifactSha256"],"originalArtifactUrl":f"{run}/artifacts/{cfg['artifactId']}","captureHarnessCommit":r["captureHarnessCommit"],"apkSourceRun":r["apkSourceRun"],"apkSha256":r["apkSha256"],"nativePresentationExtent":nativeExtentProof,"recording":recording}
  videos.append({"componentId":cid,"framework":"kotlin","file":rel,"sourceCommit":r["captureHarnessCommit"],"implementationCommit":impl,"sourceRun":run,"device":r["device"],"interaction":("Native example presentation; no gesture or changed state asserted. " if r["presentationOnly"] else r["interaction"]+" · ")+("actual measured native framebuffer sequence" if sampled else "original native screenrecord"),"durationMs":duration,"width":r["width"],"height":r["height"],"bytes":len(data),"sha256":raw["sha256"],"theme":theme,"themeRecapture":proof,"captureDetails":details,"webm":webmMeta})
