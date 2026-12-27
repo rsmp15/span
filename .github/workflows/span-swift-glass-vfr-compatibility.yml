@@ -101,17 +101,23 @@ jobs:
             return f'if(lt(N\\,{mid})\\,{duration_expr(lo,mid)}\\,{duration_expr(mid,hi)})'
            expr=duration_expr(0,len(durations))
            webm=out/'swiftui'/f'{id}.webm'
-           S.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(mp4),'-map','0:v:0','-an','-c:v','libvpx-vp9','-crf','24','-b:v','0','-deadline','realtime','-cpu-used','5','-row-mt','1','-threads','4','-fps_mode','passthrough','-enc_time_base','1:1000','-bsf:v','setts=duration='+expr,str(webm)],check=True)
+           ivf=P.Path('/tmp')/f'span-swift-native-{id}.ivf'
+           S.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(mp4),'-map','0:v:0','-an','-c:v','libvpx-vp9','-crf','24','-b:v','0','-deadline','realtime','-cpu-used','5','-row-mt','1','-threads','4','-fps_mode','passthrough','-enc_time_base','1:1000','-f','ivf',str(ivf)],check=True)
+           # IVF carries the actual VP9 samples at a 1ms time base. A separate packet-copy mux preserves
+           # bytes/PTS and avoids inheriting the raw AVC container's misleading nominal DefaultDuration.
+           header=ivf.read_bytes()[:32]
+           assert struct.unpack_from('<II',header,16)==(1000,1)
+           S.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(ivf),'-map','0:v:0','-c:v','copy','-bsf:v','setts=duration='+expr,str(webm)],check=True)
+           vp9=probe(ivf)
+           assert [int(v['pts']) for v in vp9['packets']]==ms[:-1]
+           ivf.unlink()
            w=probe(webm)
            # Require exact packet-level presentation starts and durations at the 1ms time base.
            assert w['streams'][0]['time_base']=='1/1000'
            actualPts=[int(v['pts']) for v in w['packets']];actualDurations=[int(v['duration']) for v in w['packets']]
-           assert actualPts==ms[:-1] and len(actualDurations)==len(durations)
+           assert actualPts==ms[:-1] and actualDurations==durations,(id,'exact VP9 sample intervals')
+           assert [v['data_hash'] for v in vp9['packets']]==[v['data_hash'] for v in w['packets']]
            nativeIntervals=[b-a for a,b in zip(pts,pts[1:])]+[extent-pts[-1]]
-           # Matroska can use its declared DefaultDuration when a block duration equals that rounded source interval.
-           # Verify each sample interval against measured native interval, with only sub-millisecond container rounding.
-           assert all(abs(v*600-t*1000)<=600 for v,t in zip(actualDurations,nativeIntervals)),(id,'vp9 sample duration quantization')
-           assert actualDurations[-1]==durations[-1] and actualPts[-1]+actualDurations[-1]==ms[-1]
            assert abs(float(w['format']['duration'])*1000-ms[-1])<.001
            assert len(decoded(webm))==len(st)
            wf=json.loads(S.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_frames','-show_entries','frame=best_effort_timestamp','-of','json',str(webm)]))
