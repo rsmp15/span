@@ -333,7 +333,7 @@ def expanded_examples(documentation,flutter_registered,kotlin_registered):
             tiers=[name for name in ("Optical glass","Translucent fallback") if any(matches(node,name) for node in tier_root.iter("node"))]
             assert len(tiers)==1,tiers
             print("Embedded Flutter actual glass tier:",tiers[0]);shot("expanded-flutter-glass-before")
-            tap("Glass action");find("Glass status: Pressed",30);shot("expanded-flutter-glass-after")
+            tap_node(find("Continue",30,lambda n:n.get("clickable")=="true" and n.get("enabled")=="true"));find("Glass status: Pressed",30);shot("expanded-flutter-glass-after")
         if not supported("glass-button","flutter"):unavailable_source("flutter")
         if actual("glass-button","kotlin"):
             tap("language-kotlin");find("Kotlin · Live native family example",60);find("Ready",30)
