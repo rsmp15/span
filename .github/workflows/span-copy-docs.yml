@@ -7,6 +7,9 @@ on:
       - 'packages/docs-web/**'
       - 'packages/span-mcp/**'
       - 'catalog/components.json'
+      - 'tools/sdk-copy/evidence.py'
+      - 'tools/sdk-copy/check_install.py'
+      - 'tools/sdk-copy/export.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,7 +35,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 tools/sdk-copy/evidence.py
-          if ! git diff --quiet HEAD^ HEAD -- packages/docs-web/src/snippets.json; then
+          if ! git diff --quiet HEAD^ HEAD -- packages/docs-web/src/snippets.json \
+              tools/sdk-copy/{evidence.py,check_install.py} .github/workflows/span-copy-docs.yml; then
             python3 tools/sdk-copy/evidence.py --check-jobs
             unset GH_TOKEN
             python3 tools/sdk-copy/check_install.py

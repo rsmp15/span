@@ -1,8 +1,10 @@
 import json
+import subprocess
 import unittest
+from unittest.mock import patch
 
 from catalog import SNIPPETS
-from evidence import JOBS, checkout_revision, copies, verify, verify_job
+from evidence import JOBS, checkout_revision, copies, job_files, verify, verify_job
 
 
 class EvidenceTests(unittest.TestCase):
@@ -55,3 +57,18 @@ class EvidenceTests(unittest.TestCase):
         for bad in ("", head, pair * 2, pair.replace(head, "partial")):
             with self.subTest(log=bad), self.assertRaises(ValueError):
                 checkout_revision(bad)
+
+    @patch("evidence.subprocess.check_output", return_value=b'{"id":42}')
+    def test_cli_log_styling_is_captured_and_not_printed(self, _):
+        refusal = subprocess.CompletedProcess([], 1, b"", b"pass --allow-escape-sequences")
+        success = subprocess.CompletedProcess([], 0, b"\xef\xbb\xbf\x1b[36mstep\x1b[0m\n")
+        with patch("evidence.subprocess.run", side_effect=[refusal, success]) as fetch:
+            with patch("builtins.print") as output:
+                self.assertEqual(job_files(42, None), ({"id": 42}, "\x1b[36mstep\x1b[0m\n"))
+                output.assert_not_called()
+            self.assertEqual(fetch.call_args.args[0][-1], "--allow-escape-sequences")
+            self.assertTrue(all(call.kwargs["capture_output"] for call in fetch.call_args_list))
+        with patch("evidence.subprocess.run", return_value=subprocess.CompletedProcess([], 1, b"", b"HTTP 403")) as fetch:
+            with self.assertRaises(subprocess.CalledProcessError):
+                job_files(42, None)
+            self.assertEqual(fetch.call_count, 1)

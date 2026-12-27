@@ -29,8 +29,14 @@ def job_files(job_id, directory):
                 (directory / f"{job_id}.log").read_text())
     endpoint = f"repos/rsmp15/span/actions/jobs/{job_id}"
     job = json.loads(subprocess.check_output(["gh", "api", endpoint]))
-    log = subprocess.check_output(["gh", "api", endpoint + "/logs"], text=True)
-    return job, log
+    # Actions runner logs contain ANSI styling. Keep raw output in a pipe
+    # exclusively for the parser. Never forward terminal escapes to the console.
+    cmd = ["gh", "api", endpoint + "/logs"]
+    result = subprocess.run(cmd, capture_output=True)
+    if result.returncode and b"--allow-escape-sequences" in result.stderr:
+        result = subprocess.run([*cmd, "--allow-escape-sequences"], capture_output=True)
+    result.check_returncode()
+    return job, result.stdout.decode("utf-8-sig", errors="replace")
 
 
 def verify_job(key, job_id, metadata, raw_log, entries):
@@ -52,7 +58,7 @@ def verify_job(key, job_id, metadata, raw_log, entries):
         missing = Counter(expected) - Counter(actual)
         extra = Counter(actual) - Counter(expected)
         raise ValueError(f"{name} has missing, extra or stale results: "
-                         f"{list(missing)[:2]} / {list(extra)[:2]}")
+                         f"{list(missing)[:2]!a} / {list(extra)[:2]!a}")
     link = f"{ACTIONS}{metadata['run_id']}/job/{job_id}"
     print(f"Verified {len(entries)} exact {key} copies from {link}")
     return link
