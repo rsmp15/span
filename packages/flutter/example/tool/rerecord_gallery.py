@@ -95,7 +95,7 @@ def launch(slug):
     except Exception:pass
     adb('shell','am','force-stop','com.example.span_example')
     adb('logcat','-c')
-    adb('shell','am','start','-W','--activity-clear-task','--activity-new-task','--ez','enable-impeller','false','--es','span_capture_component',slug,
+    adb('shell','am','start','-W','--ez','enable-impeller','false','--es','span_capture_component',slug,
         '--es','span_capture_theme',THEME,'-n','com.example.span_example/.MainActivity',timeout=35)
     xml=wait_state(slug,[],20)
     logs=adb('logcat','-d','-s','flutter:I')
