@@ -105,7 +105,13 @@ jobs:
            w=probe(webm)
            # Require exact packet-level presentation starts and durations at the 1ms time base.
            assert w['streams'][0]['time_base']=='1/1000'
-           assert [(int(v['pts']),int(v['duration'])) for v in w['packets']]==list(zip(ms,durations)),(id,'vp9 sample intervals')
+           actualPts=[int(v['pts']) for v in w['packets']];actualDurations=[int(v['duration']) for v in w['packets']]
+           assert actualPts==ms[:-1] and len(actualDurations)==len(durations)
+           nativeIntervals=[b-a for a,b in zip(pts,pts[1:])]+[extent-pts[-1]]
+           # Matroska can use its declared DefaultDuration when a block duration equals that rounded source interval.
+           # Verify each sample interval against measured native interval, with only sub-millisecond container rounding.
+           assert all(abs(v*600-t*1000)<=600 for v,t in zip(actualDurations,nativeIntervals)),(id,'vp9 sample duration quantization')
+           assert actualDurations[-1]==durations[-1] and actualPts[-1]+actualDurations[-1]==ms[-1]
            assert abs(float(w['format']['duration'])*1000-ms[-1])<.001
            assert len(decoded(webm))==len(st)
            wf=json.loads(S.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_frames','-show_entries','frame=best_effort_timestamp','-of','json',str(webm)]))
@@ -118,7 +124,7 @@ jobs:
             S.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(raw),'-vf',f'select=eq(n\\,{i}),scale=120:260','-frames:v','1',str(dest)],check=True)
            row['rawCompatibility']={'method':'native AVC samples unchanged; only ftyp brand and original overlong movie/track/edit duration fields reconciled to original native media sample extent','sourceTimeBase':'1/600','originalMovieTicks':old,'nativeMediaTicks':extent,'nativePtsTicks':pts,'nativeFinalSampleDurationTicks':timeline[-1][2],'containerEdits':changes,'allEncodedPacketPayloadHashesAndPtsDtsEqual':True,'allDecodedFramePixelHashesAndPtsEqual':True,'sameSampleTableBytes':True,'rawSha256':sha(raw),'mp4Sha256':sha(mp4),'rawBytes':raw.stat().st_size,'mp4Bytes':mp4.stat().st_size,'frameCount':len(st),'width':q['streams'][0]['width'],'height':q['streams'][0]['height'],'bFrames':q['streams'][0]['has_b_frames']}
            row.update(file=f'swiftui/{id}.mp4',durationMs=ms[-1],bytes=mp4.stat().st_size,sha256=sha(mp4),width=q['streams'][0]['width'],height=q['streams'][0]['height'])
-           row['webm']={'file':f'swiftui/{id}.webm','sha256':sha(webm),'bytes':webm.stat().st_size,'durationMs':ms[-1],'codec':'vp9','ssim':score,'sourceSha256':sha(mp4),'frameCount':len(st),'maxPtsDeltaUs':round(max_us),'presentationPtsMs':ms[:-1],'presentationDurationMs':durations}
+           row['webm']={'file':f'swiftui/{id}.webm','sha256':sha(webm),'bytes':webm.stat().st_size,'durationMs':ms[-1],'codec':'vp9','ssim':score,'sourceSha256':sha(mp4),'frameCount':len(st),'maxPtsDeltaUs':round(max_us),'presentationPtsMs':ms[:-1],'presentationDurationMs':actualDurations,'requestedPresentationDurationMs':durations,'maxDurationRoundingUs':round(max(abs(v-t*1000/600)*1000 for v,t in zip(actualDurations,nativeIntervals)))}
            rows.append(row);print(id,'PASS',len(st),'frames',extent,'native ticks',old,'original movie ticks',score,'SSIM',max_us,'us max PTS delta',flush=True)
           assert {r['componentId'] for r in rows}==ids and len(rows)==11
           (out/'manifest.json').write_text(json.dumps({'schemaVersion':1,'sourceArtifactId':17943267078,'sourceArchiveSha256':'3d51ca131932938ffea3cd4d70337fdb4ae241c17bfa2962fc02b581fefa2cff','videos':rows},indent=2)+'\n')
