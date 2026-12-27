@@ -367,6 +367,11 @@ final class SpanCatalogUITests: XCTestCase {
         advancedButton("Reset position",app).tap();advancedState("Offset: 0, 0",app)
     }
 
+    private var advancedDateIntermediateURL: URL {
+        FileManager.default.urls(for:.documentDirectory,in:.userDomainMask)[0]
+            .appendingPathComponent("span-advanced-date-intermediate.png")
+    }
+
     private func recordAdvancedInteraction(_ id: String, app: XCUIApplication,
                                       target: XCUIElement, description: String,
                                       before: String, after: [String],
@@ -380,6 +385,7 @@ final class SpanCatalogUITests: XCTestCase {
         let token = UUID().uuidString
         let root = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        if id=="date-picker" { try? FileManager.default.removeItem(at:advancedDateIntermediateURL) }
         func rect(_ value: CGRect) -> [String: Double] {
             ["x": Double(value.minX), "y": Double(value.minY), "width": Double(value.width), "height": Double(value.height)]
         }
@@ -417,10 +423,17 @@ final class SpanCatalogUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 0.65)
         let actualAfter = state()
         XCTAssertTrue(after.contains(actualAfter), id + ": " + actualAfter)
-        try publish("span-advanced-capture-done.json", [
-            "id": id, "token": token, "actualBefore": actualBefore,
-            "actualAfter": actualAfter, "gestureInvokedEpoch": epoch
-        ])
+        var done:[String:Any] = [
+            "id":id,"token":token,"actualBefore":actualBefore,
+            "actualAfter":actualAfter,"gestureInvokedEpoch":epoch
+        ]
+        if id=="date-picker" {
+            XCTAssertTrue(FileManager.default.fileExists(atPath:advancedDateIntermediateURL.path),
+                          "Actual January 18 intermediate screenshot absent")
+            done["intermediateFile"]="span-advanced-date-intermediate.png"
+            done["actualIntermediate"]="Date: 2027-01-18"
+        }
+        try publish("span-advanced-capture-done.json",done)
         try wait("finished")
         print("SPAN_ADVANCED_CAPTURE_DONE|" + id)
     }
@@ -483,16 +496,28 @@ final class SpanCatalogUITests: XCTestCase {
                     description: "Real bound progress advances from 35 to 50 percent",
                     before: "Progress: 35%", after: ["Progress: 50%"], state: advanced) { button.tap() }
             case "date-picker":
-                let query = NSPredicate(format: "(label CONTAINS[c] %@ AND label CONTAINS[c] %@) OR label == %@",
-                                        "January", "20", "20")
-                var day = app.buttons.matching(query).firstMatch
-                if !day.exists { day = app.cells.matching(query).firstMatch }
-                if !day.exists { day = app.staticTexts.matching(query).firstMatch }
-                XCTAssertTrue(day.waitForExistence(timeout: 8), app.debugDescription)
-                if !day.isHittable { app.swipeUp() }
-                try recordAdvancedInteraction(id, app: app, target: day,
-                    description: "System graphical date picker selects January 20",
-                    before: "Date: 2027-01-15", after: ["Date: 2027-01-20"], state: advanced) { day.tap() }
+                func nativeDay(_ number:String)->XCUIElement {
+                    let query=NSPredicate(format:"(label CONTAINS[c] %@ AND label CONTAINS[c] %@) OR label == %@",
+                                          "January",number,number)
+                    var day=app.buttons.matching(query).firstMatch
+                    if !day.exists {day=app.cells.matching(query).firstMatch}
+                    if !day.exists {day=app.staticTexts.matching(query).firstMatch}
+                    XCTAssertTrue(day.waitForExistence(timeout:8),app.debugDescription)
+                    if !day.isHittable {app.swipeUp()}
+                    return day
+                }
+                let first=nativeDay("18")
+                try recordAdvancedInteraction(id,app:app,target:first,
+                    description:"Actual system calendar selects January 18 then January 20; genuine 15→18→20 user action phases",
+                    before:"Date: 2027-01-15",after:["Date: 2027-01-20"],state:advanced) {
+                    first.tap()
+                    advancedState("Date: 2027-01-18",app)
+                    Thread.sleep(forTimeInterval:0.7)
+                    do {
+                        try app.screenshot().pngRepresentation.write(to:advancedDateIntermediateURL,options:.atomic)
+                    } catch { XCTFail("Actual intermediate native PNG failed: "+String(describing:error)) }
+                    nativeDay("20").tap()
+                }
             case "flip-card":
                 let flip = advancedButton("span-flip-card", app)
                 XCTAssertEqual(flip.label,"Flip card")

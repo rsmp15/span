@@ -15,6 +15,7 @@ import plistlib
 import signal
 import subprocess
 import struct
+import shutil
 import time
 from datetime import datetime, timezone
 
@@ -135,7 +136,17 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
             if (done.get("id") != component or done.get("actualBefore") != marker["expectedBefore"]
                     or done.get("actualAfter") not in marker["expectedAfterAny"]):
                 raise RuntimeError(f"Actual native state mismatch: {component}")
-            time.sleep(0.25)
+            # Actual after PNG during the recorder's original timeline,
+            # with natural native display settling, no injected frames.
+            time.sleep(0.5)
+            command("xcrun","simctl","io",udid,"screenshot",str(after),capture_output=True)
+            if component=="date-picker":
+                if done.get("actualIntermediate")!="Date: 2027-01-18" or done.get("intermediateFile")!="span-advanced-date-intermediate.png":
+                    raise RuntimeError("Actual native Jan18 state screenshot not acknowledged")
+                middle=runner_docs/"span-advanced-date-intermediate.png"
+                if not middle.is_file():raise RuntimeError("Actual native intermediate PNG missing")
+                shutil.copyfile(middle,evidence/"date-picker-intermediate.png")
+            time.sleep(0.8)
             complete = True
         finally:
             if recorder.poll() is None:
@@ -146,11 +157,7 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
                 recorder.terminate()
                 recorder.wait(timeout=10)
             complete = complete and "Wrote video to:" in log_file.read_text(errors="replace")
-            if complete:
-                try:
-                    command("xcrun", "simctl", "io", udid, "screenshot", str(after), capture_output=True)
-                except subprocess.CalledProcessError:
-                    complete = False
+            complete = complete and after.is_file() and after.stat().st_size>0
             write_json(command_file, {"token": token, "phase": "finished" if complete else "failed"})
     if not complete or not raw.is_file() or not raw.stat().st_size or not done:
         raise RuntimeError(f"Failed genuine recording boundary: {component}")
@@ -178,6 +185,13 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url):
                     "beforeSha256":digest(before),"afterSha256":digest(after),
                     "raw":str(raw.relative_to(output)),"rawSha256":digest(raw)}
     }
+    if component=="date-picker":
+        middle=evidence/"date-picker-intermediate.png"
+        if struct.unpack(">II",middle.read_bytes()[16:24])!=(width,height):
+            raise RuntimeError("Actual middle screenshot dimensions changed")
+        metadata["assertedIntermediate"]=done["actualIntermediate"]
+        metadata["evidence"]["intermediate"]=str(middle.relative_to(output))
+        metadata["evidence"]["intermediateSha256"]=digest(middle)
     write_json(output/"raw"/f"{component}-native.json",metadata)
     print(f"Verified actual native Advanced state {component}: {done['actualBefore']} → {done['actualAfter']}; raw media retained",flush=True)
     return metadata

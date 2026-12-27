@@ -117,3 +117,25 @@ standard ARM toolchain and preserves the same actual system picker outcome,
 with a longer 30s native Cancel wait (not skipped or simulated). The raw
 capture-to-Ubuntu media workflow remains; a complex genuine Files clip
 may be up to 45s before media gate rejection, never retimed.
+
+### Bounded actual date/model raw recapture
+
+The exact native + Ubuntu source-specific run 52029523073 captured all
+15 actual native interactions and genuine visual endpoints. Independent
+review found 13 source recordings eligible for strict original-sample
+playback. Date picker had only two actual native samples despite valid
+Jan15→Jan20 endpoints; model selector's true original MOV had 124
+decoded frames but only 123 distinct actual PTS. Neither is normalized,
+fabricated or claimed as smooth motion. Their original actual raw files
+remain diagnostic source evidence. This bounded targeted capture changes
+no implementation: actual native calendar selects Jan18 then Jan20
+(three genuine state phases), captures its real intermediate Jan18 PNG
+while the recorder is active, and checks the actual raw includes that
+native intermediate visual and final actual Jan20. The model selection
+remains a real native menu interaction. Both require at least three
+distinct native decoded frames and strictly unique increasing original
+PTS plus actual before/after pixels. The MP4 is native H264 lossless VFR
+stream copy with exact original decoded PTS and frame count, no frame
+insertion or holds; source/container duration difference recorded.
+If the actual media gate fails, the original still/native diagnostic
+evidence remains valid, not a strict site motion recording.
