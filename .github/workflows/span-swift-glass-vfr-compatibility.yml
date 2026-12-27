@@ -95,7 +95,11 @@ jobs:
            # The only timing quantization is the WebM millisecond time base. No repeated frames or artificial tail.
            ms=[(t*1000+300)//600 for t in pts]+[(extent*1000+300)//600]
            durations=[b-a for a,b in zip(ms,ms[1:])];assert min(durations)>0
-           expr='+'.join(f'eq(N\\,{i})*{v}' for i,v in enumerate(durations))
+           def duration_expr(lo,hi):
+            if hi-lo==1:return str(durations[lo])
+            mid=(lo+hi)//2
+            return f'if(lt(N\\,{mid})\\,{duration_expr(lo,mid)}\\,{duration_expr(mid,hi)})'
+           expr=duration_expr(0,len(durations))
            webm=out/'swiftui'/f'{id}.webm'
            S.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(mp4),'-map','0:v:0','-an','-c:v','libvpx-vp9','-crf','24','-b:v','0','-deadline','realtime','-cpu-used','5','-row-mt','1','-threads','4','-fps_mode','passthrough','-enc_time_base','1:1000','-bsf:v','setts=duration='+expr,str(webm)],check=True)
            w=probe(webm)
