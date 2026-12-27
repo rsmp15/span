@@ -29,6 +29,12 @@ const finalPins={"kotlin":"e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc","flutter":"
 for(const [id,examples] of Object.entries(data)) for(const [lang,pin] of Object.entries(finalPins)){const override=componentPins[id]?.[lang==='swift'?'swiftui':lang];if(override||motionIds.includes(id)){assert.ok(examples[lang]?.source.includes('/blob/'+(override??pin)+'/'),id+' '+lang+' source must use exact verified implementation pin');if(override)assert.ok(examples[lang].verification?.run&&examples[lang].verification?.packageSource,id+' '+lang+' override requires exact native verification');}}
 const bezelSha="58e2ab0318adbf6dc5bed2e234383ed2bb2fa257ce0c93cea20a86c595fb5f16";
 assert.equal(createHash("sha256").update(await readFile(new URL("../public/frames/user-iphone-bezel.png",import.meta.url))).digest("hex"),bezelSha,"Exact owner-supplied PNG must remain byte-identical");
+async function verifyFocusedViewport(page,frame,label){
+ await expect.poll(async()=>frame.evaluate(el=>{const v=window.visualViewport,r=el.getBoundingClientRect(),top=v?.offsetTop??0,bottom=top+(v?.height??innerHeight),h=document.querySelector("#nd-subnav")?.getBoundingClientRect();return r.top>=Math.max(top,h?.bottom??top)+4&&r.bottom<=bottom-4;}),{timeout:5000,message:label+" actual focus keeps complete hardware in unobstructed visual viewport"}).toBe(true);
+ const box=await frame.evaluate(el=>{const r=el.getBoundingClientRect(),h=document.querySelector("#nd-subnav")?.getBoundingClientRect(),v=window.visualViewport;return {phoneTop:r.top,phoneBottom:r.bottom,headerBottom:h?.bottom??0,viewportTop:v?.offsetTop??0,viewportHeight:v?.height??innerHeight};});
+ console.log("PASS actual unobstructed focus viewport",label,JSON.stringify(box));
+ return box;
+}
 async function verifyProvidedBezel(page,frame,label,visual=false){
  await expect(frame).toHaveAttribute("data-presentation-frame","provided");
  const bezel=frame.locator("[data-owner-supplied-bezel]");
@@ -669,6 +675,7 @@ try{
   await expect.poll(()=>p.evaluate(()=>navigator.clipboard.readText())).toContain('Span');
   const downloaded=p.waitForEvent('download');await p.getByRole('link',{name:'Download MD',exact:true}).click();assert.match((await downloaded).suggestedFilename(),/checkbox\.md$/);
   await p.getByRole('button',{name:'Focus component',exact:true}).click();await expect(p.locator('.native-landscape-stage')).toHaveAttribute('data-focus','true');await noOverflow();
+  await verifyFocusedViewport(p,p.locator('.native-phone-frame'),'mobile-'+width+'-swiftui-focused');
   await verifyProvidedBezel(p,p.locator('.native-phone-frame'),'mobile-'+width+'-swiftui-focused',true);
   if(!process.env.SPAN_SKIP_THUMBNAILS)await p.screenshot({path:'test-output/mobile-'+width+'-native-focus.png'});
   await p.getByRole('button',{name:'Focus component',exact:true}).click();

@@ -136,6 +136,7 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           for _ in {1..20}; do curl -fs http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          node scripts/test-mobile-focus.mjs
           SPAN_SKIP_THUMBNAILS=1 npm test
       - name: Capture 212 actual React component web previews
         working-directory: packages/docs-web

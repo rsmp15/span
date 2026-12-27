@@ -45,6 +45,26 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   const [reduced,setReduced]=useState(true);
   const [manualPaused,setManualPaused]=useState(false);
   const [focused,setFocused]=useState(false);
+  // The focus control sits below the preview. On narrow screens the browser may
+  // scroll the focused button into view, leaving the top of the phone behind the
+  // sticky page header. Recenter the actual stage only when the complete hardware
+  // frame would otherwise be obstructed. Native pixels and bezel geometry stay fixed.
+  useEffect(()=>{
+    if(!focused||!stage.current)return;
+    const el=stage.current;
+    const frame=el.querySelector(".native-phone-frame");
+    if(!frame)return;
+    const viewport=window.visualViewport;
+    const top=viewport?.offsetTop??0,bottom=top+(viewport?.height??window.innerHeight);
+    const header=document.querySelector("#nd-subnav")?.getBoundingClientRect();
+    const clearTop=Math.max(top,header?.bottom??top)+12;
+    const rect=frame.getBoundingClientRect();
+    if(rect.top<clearTop||rect.bottom>bottom-12){
+      const raf=requestAnimationFrame(()=>el.scrollIntoView({block:"center",inline:"nearest",behavior:reduced?"instant":"smooth"}));
+      return ()=>cancelAnimationFrame(raf);
+    }
+  },[focused,reduced]);
+
   const [framed,setFramed]=useState(true);
   const [playing,setPlaying]=useState(false);
   const [playDenied,setPlayDenied]=useState(false);
