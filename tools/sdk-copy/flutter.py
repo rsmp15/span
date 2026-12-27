@@ -113,13 +113,22 @@ flutter:
 def run(app, batch, device):
     subprocess.run(["flutter", "pub", "get"], check=True, cwd=app)
     subprocess.run(["flutter", "analyze", "lib", "integration_test"], check=True, cwd=app)
+    android = device.startswith("emulator-")
+    # Use the exact documented Android debug renderer for the Glass batch.
+    args = []
+    if android and batch[0].family == "glass":
+        for ex in batch:
+            if ex.setup["steps"][-2]["code"] != "flutter run --no-enable-impeller":
+                raise ValueError(f"Missing Android Glass renderer instructions in {ex.id}")
+        args.append("--no-enable-impeller")
+        print("Flutter Glass on Android with --no-enable-impeller", flush=True)
     with tempfile.TemporaryFile() as log:
         tools = ["adb", "-s", device]
         logcat = subprocess.Popen([*tools, "logcat", "-T", "1", "-v", "brief", "-s",
                                    "flutter:I", "AndroidRuntime:E", "libc:F", "DEBUG:E", "lmkd:I"],
-                                  stdout=log, stderr=subprocess.STDOUT) if device.startswith("emulator-") else None
+                                  stdout=log, stderr=subprocess.STDOUT) if android else None
         try:
-            subprocess.run(["flutter", "test", "integration_test/copied_test.dart",
+            subprocess.run(["flutter", "test", *args, "integration_test/copied_test.dart",
                             "-d", device, "--reporter", "expanded"], check=True, cwd=app)
         except subprocess.CalledProcessError:
             if logcat:
@@ -135,6 +144,14 @@ def run(app, batch, device):
             if logcat:
                 logcat.terminate()
                 logcat.wait(timeout=20)
+        if args:
+            log.seek(0)
+            messages = log.read().decode(errors="replace").splitlines()
+            for line in messages:
+                if "rendering backend" in line or "Impeller opt-out" in line:
+                    print(line)
+            if any("Using the Impeller rendering backend" in line for line in messages):
+                raise ValueError("The Glass test did not apply the documented debug renderer")
     report(batch, "flutter-analyze-device")
 
 

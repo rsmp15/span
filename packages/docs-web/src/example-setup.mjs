@@ -39,6 +39,10 @@ export function exampleSetup(framework, id, {source, code}) {
     ];
     steps.push(step("Merge into pubspec.yaml", "yaml", dependency.join("\n")));
     steps.push(step("Resolve the app dependencies", "bash", "flutter pub get"));
+    if (glass) {
+      steps.push(step("Android emulator only, after saving both Dart files", "bash",
+        "flutter run --no-enable-impeller"));
+    }
     steps.push(step("lib/main.dart", "dart", [
       "import 'package:flutter/material.dart';",
       "import 'package:span/span.dart';",
@@ -66,7 +70,7 @@ export function exampleSetup(framework, id, {source, code}) {
       requirements: "Flutter 3.47.0 and Dart 3.13. Keep uses-material-design enabled in your Flutter app.",
       instruction: "Paste one complete example into lib/span_example.dart. Its imports are included. The app below places the example inside a MaterialApp and Scaffold.",
       note: picker ? "The app needs file_selector 1.1.0 for the system picker. The app owns the file handles."
-        : glass ? "The pinned Span package includes FluidGlass 0.6.1. Initialize it before runApp. This example starts with the translucent fallback."
+        : glass ? "Initialize FluidGlass 0.6.1 before runApp as shown. This example starts with the translucent fallback. Use the Skia debug command on Android emulators because the Glass switch could disconnect an emulator with Impeller OpenGLES. On iOS use the normal launch command."
         : code.includes("ValueChanged<String>? onChanged") ? "To read changes in your app, pass an onChanged callback to Example. The widget already displays its status."
         : ""};
   }

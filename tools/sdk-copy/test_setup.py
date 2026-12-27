@@ -27,6 +27,8 @@ class InstallationTests(unittest.TestCase):
                             self.assertIn(f"path: {folder}/packages/flutter", deps)
                             self.assertEqual("file_selector:" in deps, ex.id == "chat-attachment")
                             self.assertEqual("initializeSpanGlass()" in launch, ex.family == "glass")
+                            switches = [step["code"] for step in setup["steps"] if "--no-enable-impeller" in step["code"]]
+                            self.assertEqual(switches, ["flutter run --no-enable-impeller"] if ex.family == "glass" else [])
                             self.assertIn("Builder(builder: example)" if ex.family == "core"
                                           else "Example()", launch)
                         else:
