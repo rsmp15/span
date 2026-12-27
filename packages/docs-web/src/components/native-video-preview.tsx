@@ -72,8 +72,6 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   },[focused,reduced]);
 
   const [framed,setFramed]=useState(true);
-
-  const [framed,setFramed]=useState(true);
   const [playing,setPlaying]=useState(false);
   const [playDenied,setPlayDenied]=useState(false);
   const [preferWebM,setPreferWebM]=useState(false);
