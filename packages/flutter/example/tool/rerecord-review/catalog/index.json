@@ -1,0 +1,133 @@
+{
+  "title": "Span Flutter fresh actual native light/dark raw recording catalog",
+  "nativeRawQualification": "266 actual raw candidates: ordinary exact native capture passes or separate original-source-bound actual review receipts. Independent root/browser publication qualifications remain separate.",
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "sourcePackageTree": "bdf50051a25f2ea1fa7fa959c6aabb345eeaf093",
+  "sourceApkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "sourceDependencyLockSha256": "4f08c60af0493167cab29f084c6f5a0258d3cf64beb542fb90a1084215087634",
+  "sourceRunIds": [
+    "52050589918",
+    "52052077025",
+    "52060360817",
+    "52061628681"
+  ],
+  "captureHarnessCommits": [
+    "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+    "08599d2478be21476626c9b1ae2a5caab7dbd022",
+    "25c2b6c21088eab8e87812bda6e68c566332ccd8",
+    "97c55e55f87994ab303a69bcfd5dda061f82c69e"
+  ],
+  "registryComponentCount": 133,
+  "distinctRawNativeRecordings": 266,
+  "completeLightDarkPairs": 133,
+  "missing": [],
+  "originalUnmodifiedRawShaCount": 266,
+  "presentationOnlyRecordings": 16,
+  "ordinaryNativeCapturePasses": 255,
+  "independentOriginalRawReviewReceipts": 11,
+  "verifiedActualInputAnchors": 286,
+  "actualNativeProfile": "Android API35 source gallery, 540x1200 native override at 210dpi, real app theme and OS night mode; Glass native Android plain/opaque fallback explicitly indicated, no optical claim.",
+  "rawMediaRule": "Original native VFR raw files only; no generated/reused/retimed/held/interpolated media or click overlays. Native event overlay eligibility only from actual verified native clock anchors. Source extent uses actual last packet duration, not guessed nominal frame rate.",
+  "shards": [
+    {
+      "theme": "light",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/light-01.json",
+      "count": 20,
+      "firstComponentId": "accordion",
+      "lastComponentId": "glass-card"
+    },
+    {
+      "theme": "light",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/light-02.json",
+      "count": 20,
+      "firstComponentId": "glass-menu",
+      "lastComponentId": "morph-tabs"
+    },
+    {
+      "theme": "light",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/light-03.json",
+      "count": 20,
+      "firstComponentId": "motion-add-to-cart",
+      "lastComponentId": "motion-draggable-card"
+    },
+    {
+      "theme": "light",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/light-04.json",
+      "count": 20,
+      "firstComponentId": "motion-expandable-control",
+      "lastComponentId": "motion-notification-bell"
+    },
+    {
+      "theme": "light",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/light-05.json",
+      "count": 20,
+      "firstComponentId": "motion-number",
+      "lastComponentId": "motion-toast"
+    },
+    {
+      "theme": "light",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/light-06.json",
+      "count": 20,
+      "firstComponentId": "motion-todo-list",
+      "lastComponentId": "skeleton-group"
+    },
+    {
+      "theme": "light",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/light-07.json",
+      "count": 13,
+      "firstComponentId": "slider",
+      "lastComponentId": "toast"
+    },
+    {
+      "theme": "dark",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/dark-01.json",
+      "count": 20,
+      "firstComponentId": "accordion",
+      "lastComponentId": "glass-card"
+    },
+    {
+      "theme": "dark",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/dark-02.json",
+      "count": 20,
+      "firstComponentId": "glass-menu",
+      "lastComponentId": "morph-tabs"
+    },
+    {
+      "theme": "dark",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/dark-03.json",
+      "count": 20,
+      "firstComponentId": "motion-add-to-cart",
+      "lastComponentId": "motion-draggable-card"
+    },
+    {
+      "theme": "dark",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/dark-04.json",
+      "count": 20,
+      "firstComponentId": "motion-expandable-control",
+      "lastComponentId": "motion-notification-bell"
+    },
+    {
+      "theme": "dark",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/dark-05.json",
+      "count": 20,
+      "firstComponentId": "motion-number",
+      "lastComponentId": "motion-toast"
+    },
+    {
+      "theme": "dark",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/dark-06.json",
+      "count": 20,
+      "firstComponentId": "motion-todo-list",
+      "lastComponentId": "skeleton-group"
+    },
+    {
+      "theme": "dark",
+      "path": "packages/flutter/example/tool/rerecord-review/catalog/dark-07.json",
+      "count": 13,
+      "firstComponentId": "slider",
+      "lastComponentId": "toast"
+    }
+  ]
+}
