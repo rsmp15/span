@@ -50,7 +50,7 @@ jobs:
           npx tsc --noEmit
           node scripts/split-native-manifest.mjs
           npm run build
-      # Compare the same viewport pixel rectangle under identical actual composite transforms.
+      # Verify the same viewport pixels and actual native source-to-matte edge during composite scaling.
       - name: Real gallery, phone fitting, composite zoom and mobile viewport
         working-directory: packages/docs-web
         run: |

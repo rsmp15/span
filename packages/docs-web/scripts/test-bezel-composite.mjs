@@ -61,7 +61,7 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
    // Compare exactly one identical viewport pixel rectangle in all three real browser screenshots.
    // No resizing/resampling and no separate locator screenshot rounding at fractional transformed edges.
    const sx=vw/viewport.width,sy=vh/viewport.height,left=Math.floor(box.x*sx),top=Math.floor(box.y*sy),right=Math.ceil((box.x+box.width)*sx),bottom=Math.ceil((box.y+box.height)*sy),w=right-left,h=bottom-top;
-   if(left<0||top<0||right>vw||bottom>vh)throw Error("Complete actual bezel must be in visible viewport for pixel comparison");
+   if(left<0||top<0||right>vw||bottom>vh)throw Error("Complete actual bezel must be in visible viewport for pixel comparison "+JSON.stringify({left,top,right,bottom,vw,vh,box,viewport}));
    const canvas=document.createElement("canvas");canvas.width=vw;canvas.height=vh;const ctx=canvas.getContext("2d",{willReadFrequently:true});
    const pix=im=>{ctx.clearRect(0,0,vw,vh);ctx.drawImage(im,0,0);return ctx.getImageData(left,top,w,h).data;};
    const actual=pix(shot),expected=pix(refM),opposite=pix(refG);
@@ -116,6 +116,31 @@ async function seekActual(video,ms){
  await video.evaluate(async(v,t)=>{v.pause();if(Math.abs(v.currentTime-t/1000)>.002){await new Promise((ok,rej)=>{const timer=setTimeout(()=>rej(Error("Real video seek timeout")),10000);v.addEventListener("seeked",()=>{clearTimeout(timer);ok();},{once:true});v.currentTime=t/1000;});}if(v.readyState<2)await new Promise(ok=>v.addEventListener("loadeddata",ok,{once:true}));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},ms);
  return await video.evaluate(v=>v.currentTime*1000);
 }
+async function verifyPhysicalSourceEdge(page,phone,label){
+ const geometry=await phone.evaluate(el=>{
+  const c=el.querySelector(".native-device-content"),v=c.querySelector("video"),r=c.getBoundingClientRect();
+  const canvas=document.createElement("canvas");canvas.width=v.videoWidth;canvas.height=v.videoHeight;const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(v,0,0);const levels=[];
+  for(let y=v.videoHeight-8;y<v.videoHeight;y++)for(let x=Math.floor(v.videoWidth*.2);x<v.videoWidth*.8;x+=4){const p=ctx.getImageData(x,y,1,1).data;levels.push(Math.round((p[0]+p[1]+p[2])/3));}levels.sort((a,b)=>a-b);
+  return {rect:{x:r.x,y:r.y,w:r.width,h:r.height},sourceBottomMedian:levels[Math.floor(levels.length/2)],viewport:{width:innerWidth,height:innerHeight},matte:getComputedStyle(el.querySelector(".native-device-screen")).backgroundColor,mediaBackdrop:getComputedStyle(v).backgroundColor};
+ });
+ const shot=await page.screenshot({path:"test-output/physical-edge-"+label+".png"});
+ const rows=await page.evaluate(async({png,geometry})=>{
+  const im=new Image();im.src="data:image/png;base64,"+png;await im.decode();const canvas=document.createElement("canvas");canvas.width=im.naturalWidth;canvas.height=im.naturalHeight;const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(im,0,0);
+  const sx=canvas.width/geometry.viewport.width,sy=canvas.height/geometry.viewport.height,r=geometry.rect,values=[];
+  const bottom=r.y+r.h;
+  // Sample the actual physical raster on both sides of the source-to-matte edge,
+  // including the fractional line that previously became black on composite scaling.
+  for(let dy=-2;dy<=2;dy++){const y=Math.floor(bottom*sy)+dy;const luminance=[];
+   for(let x=Math.floor((r.x+r.w*.2)*sx);x<Math.floor((r.x+r.w*.8)*sx);x++){const p=ctx.getImageData(x,y,1,1).data;luminance.push(Math.round((p[0]+p[1]+p[2])/3));}
+   luminance.sort((a,b)=>a-b);values.push({dy,median:luminance[Math.floor(luminance.length/2)],darkFraction:luminance.filter(x=>x<80).length/luminance.length});}
+  return values;
+ },{png:shot.toString("base64"),geometry});
+ // The exact native Button source has a light bottom edge (direct raw and browser decoded pixels), not a legitimate black border.
+ assert(geometry.sourceBottomMedian>=220&&geometry.matte===geometry.mediaBackdrop,label+" neutral source-edge backdrop "+JSON.stringify(geometry));
+ assert(rows.every(x=>x.median>=geometry.sourceBottomMedian-32&&x.darkFraction<.05),label+" no artificial black seam at actual zoomed source edge "+JSON.stringify({rows,geometry}));
+ return {geometry,rows};
+}
+
 const browser=await chromium.launch({headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});const rows=[];
 try{
  for(const width of [320,390,430,1440])for(const theme of ["dark","light"]){
@@ -135,7 +160,7 @@ try{
   const iosRest=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-ios-rest",true);
   assert.equal(await phone.getAttribute("data-native-fit"),"matching-aperture");
   await focus.click();await expect(stage).toHaveAttribute("data-focus","true");await expect.poll(()=>phone.evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(1.42,2);
-  const iosZoom=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-ios-focus",true);const iosViewport=await verifyFocusedViewport(p,phone,"composite-"+width+"-"+theme+"-ios-focus");
+  const iosViewport=await verifyFocusedViewport(p,phone,"composite-"+width+"-"+theme+"-ios-focus");const iosZoom=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-ios-focus",true);
   assert(iosZoom.r.w/iosRest.r.w>1.4&&Math.abs(iosZoom.r.w/iosRest.r.w-iosZoom.content.w/iosRest.content.w)<.025);
   const aperture=await actualMaskSentinel(p,phone,width+"-"+theme+"-ios-focus");
   await p.screenshot({path:"test-output/composite-"+width+"-"+theme+"-ios-focus-viewport.png"});
@@ -159,24 +184,28 @@ try{
    const g=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-android-"+label,label==="peak");
    assert(g.scale>=min-.01&&g.scale<=max+.01,label+" actual composite zoom "+g.scale+" at "+actual);
    assert(Math.abs(g.r.w/androidRest.r.w-g.content.w/androidRest.content.w)<.025,"actual hardware/source scale agrees");
+   let physicalEdge=null;
    if(label==="peak"){
+    physicalEdge=await verifyPhysicalSourceEdge(p,phone,width+"-"+theme+"-android-peak");
     const marker=stage.locator(".native-presentation-pointer");await expect(marker).toBeVisible();
     const m=await marker.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {w:r.width,color:s.backgroundColor,border:s.borderTopWidth,shadow:s.boxShadow,children:el.children.length}});assert(m.w>=13.5&&m.w<=18.7&&m.color==="rgba(128, 128, 128, 0.42)"&&m.border==="0px"&&m.shadow==="none"&&m.children===0);
     await p.screenshot({path:"test-output/composite-"+width+"-"+theme+"-android-peak-viewport.png"});
    }
    await stage.screenshot({path:"test-output/composite-"+width+"-"+theme+"-android-"+label+"-stage.png"});
-   samples.push({label,requestedMs:t,actualMediaMs:actual,scale:g.scale,frameBounds:g.r,screenBounds:g.screen,sourceBounds:g.content});
+   samples.push({label,requestedMs:t,actualMediaMs:actual,scale:g.scale,frameBounds:g.r,screenBounds:g.screen,sourceBounds:g.content,physicalEdge});
   }
   // A true native still also uses the same exact fitted aperture and can zoom as one composite.
   await p.goto(root+"/?component=date-picker&framework=swiftui&theme="+theme,{waitUntil:"domcontentloaded"});await p.emulateMedia({reducedMotion:"reduce"});
   phone=p.locator(".native-phone-frame");stage=p.locator(".native-landscape-stage");await stage.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
   const still=p.locator("[data-native-still-image]");await expect(still).toBeVisible();await expect.poll(()=>still.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
+  // The actual source image has now settled. Center the real stage as the user scrolls to it, independently verify the complete rest viewport before any screenshot helper.
+  await stage.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));const stillRestViewport=await verifyFocusedViewport(p,phone,"composite-"+width+"-"+theme+"-still-rest");
   const stillRest=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-still-rest",true);
   await p.getByRole("button",{name:"Focus screenshot",exact:true}).click();await expect.poll(()=>phone.evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(1.42,2);
-  const stillZoom=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-still-focus",true);await verifyFocusedViewport(p,phone,"composite-"+width+"-"+theme+"-still-focus");
+  const stillFocusViewport=await verifyFocusedViewport(p,phone,"composite-"+width+"-"+theme+"-still-focus");const stillZoom=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-still-focus",true);
   assert(stillZoom.r.w/stillRest.r.w>1.4&&Math.abs(stillZoom.r.w/stillRest.r.w-stillZoom.content.w/stillRest.content.w)<.025);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-  rows.push({width,theme,gallery:galleryBase,iosRest,iosZoom,iosViewport,aperture,unframed,androidRest,matte,samples,stillRest,stillZoom});await ctx.close();
+  rows.push({width,theme,gallery:galleryBase,iosRest,iosZoom,iosViewport,aperture,unframed,androidRest,matte,samples,stillRest,stillZoom,stillRestViewport,stillFocusViewport});await ctx.close();
  }
  await writeFile("test-output/bezel-composite-proof.json",JSON.stringify({bezelSha256:bezelSha,screenMaskSha256:maskSha,sourceGuideSha256:event.sourceSha256,sourceGuideResponseMs:event.responseMs,rows},null,2)+"\n");
  console.log("PASS real complete source+hardware zoom, exact alpha aperture, actual source-edge matte and responsive galleries/detail at 320/390/430/1440 dark+light");
