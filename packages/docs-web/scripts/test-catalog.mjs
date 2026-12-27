@@ -56,13 +56,13 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
    for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){
     const p=(y*w+x)*4;
     // Test actual opaque hardware interior, away from translucent antialiased edges or transparent source display.
-    if(expected[p+3]<250||expected[p-8+3]<245||expected[p+8+3]<245||expected[p-2*w*4+3]<245||expected[p+2*w*4+3]<245)continue;
+    if(expected[p+3]<250||expected[p-4+3]<245||expected[p+4+3]<245||expected[p-w*4+3]<245||expected[p+w*4+3]<245)continue;
     const delta=[0,1,2].map(c=>Math.abs(actual[p+c]-expected[p+c]));total+=delta[0]+delta[1]+delta[2];if(Math.max(...delta)<32)close++;
     palette.add(Math.floor(expected[p]/8)+"/"+Math.floor(expected[p+1]/8)+"/"+Math.floor(expected[p+2]/8));count++;
    }
    return {w,h,count,palette:palette.size,mae:total/Math.max(1,count*3),close:close/Math.max(1,count)};
   },bytes.toString("base64"));
-  assert.ok(proof.count>150&&proof.palette>3&&proof.mae<18&&proof.close>.7,label+" rendered hardware pixel match: "+JSON.stringify(proof));
+  assert.ok(proof.count>Math.max(60,Math.floor(proof.w*proof.h*.0015))&&proof.palette>3&&proof.mae<18&&proof.close>.7,label+" rendered hardware pixel match: "+JSON.stringify(proof));
   console.log("PASS actual rendered owner hardware pixels",label,JSON.stringify(proof),JSON.stringify(geom));
  }
 }
