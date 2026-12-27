@@ -1,0 +1,2893 @@
+{
+  "schemaVersion": 1,
+  "sourceAssetSha256": "58e2ab0318adbf6dc5bed2e234383ed2bb2fa257ce0c93cea20a86c595fb5f16",
+  "sourceHardwareIslandBoundingBoxPx": [
+    533,
+    111,
+    817,
+    221
+  ],
+  "sourceApertureBoundingBoxPx": [
+    72,
+    69,
+    1278,
+    2691
+  ],
+  "sourceWebArtifactId": 17956246250,
+  "sourceWebArtifactSha256": "67d446eea2b5234c3dcb39b4a1bb02b157b9e0054da45992a13cd5aa307d732c",
+  "sourceWebCommit": "9f2666da2c3413f175bff0a03717aa54dd9d248b",
+  "basis": "Actual original native source SHA and first decoded source frame; centered native black island visibly wider than supplied disconnected hardware island. Only verified full native iOS recording identities suppress duplicate supplied island display; source pixels and owner hardware file unchanged. Native stills without visible wide island keep supplied hardware island.",
+  "entries": [
+    {
+      "componentId": "accordion",
+      "sourceKind": "recording",
+      "sourceSha256": "189fb5beacf8d91b5ce269572ec3b8b22d29dd81ed02e412b6d3b0cf03e21ae0",
+      "sourceFile": "native-videos/swiftui/accordion.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13784,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "2d33c6485d549ae80882bdc6cce43af2a346707b14074f35c8e5f3fc4c400737"
+      }
+    },
+    {
+      "componentId": "button",
+      "sourceKind": "recording",
+      "sourceSha256": "dcb588994b9bd52b7fe328e4a0b8d6bea84bccf7a98688ad6b8ae5f083463230",
+      "sourceFile": "native-videos/swiftui/button.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13784,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "0289c42c8953d2e2b1420352358618dd3033ec1b8935e08069b555b4ec3ab4f4"
+      }
+    },
+    {
+      "componentId": "checkbox",
+      "sourceKind": "recording",
+      "sourceSha256": "25bffbf8c509c1b46d524e0c1773e437170895461fbe772bbebe6cd035be21f2",
+      "sourceFile": "native-videos/swiftui/checkbox.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13786,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "eb1514cbbc0bb1a2e1450fd088b2bd0eb2af4f487b9faccbb7122542d4009ac4"
+      }
+    },
+    {
+      "componentId": "motion-add-to-cart",
+      "sourceKind": "recording",
+      "sourceSha256": "227a32e7bf096bff5848a97d9fa04f9bdc394d94e90e41054508648ef82dc97b",
+      "sourceFile": "native-videos/swiftui/motion-add-to-cart.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "d5e8815da7521fdee8187be8f1204ec60a9812b128a5825381efee552e234dd8"
+      }
+    },
+    {
+      "componentId": "motion-bouncy-accordion",
+      "sourceKind": "recording",
+      "sourceSha256": "d748a2f10fdd999e64c5f7978233fcba8ac2a69ad0326b0d712bd990357e2c1b",
+      "sourceFile": "native-videos/swiftui/motion-bouncy-accordion.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13778,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "e028e07e41f9634d89d6dd062acb8ea2f669fa56d8faddcb8bed58147f7008e9"
+      }
+    },
+    {
+      "componentId": "motion-checkbox",
+      "sourceKind": "recording",
+      "sourceSha256": "de28586f4c863a8ccc4438b17a1d90b23e3f06adca95a00c8dce7ec777f1ca95",
+      "sourceFile": "native-videos/swiftui/motion-checkbox.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "22308ebf2ad75bd8296d264af287e0dd968906eced9cffb739b220c6310453bd"
+      }
+    },
+    {
+      "componentId": "select",
+      "sourceKind": "recording",
+      "sourceSha256": "d7a513b9050768df35196e5533fb1ef50d099e8f88cf29aaeea5636aeec20383",
+      "sourceFile": "native-videos/swiftui/select.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "a3aa6905bd64f8d2fb6140887574b2e9b29c1e8d0dc4a47bbcc06dddc0409548"
+      }
+    },
+    {
+      "componentId": "switch",
+      "sourceKind": "recording",
+      "sourceSha256": "cb96e145833e3d391e9057585cf9079bba4b5bd303472fcd0a035e86c7fd12eb",
+      "sourceFile": "native-videos/swiftui/switch.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13784,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "957d68d0c31301082116cbc36e7ee5cb37b4f305adc34e748600457114bd4930"
+      }
+    },
+    {
+      "componentId": "alert",
+      "sourceKind": "recording",
+      "sourceSha256": "7eb1bace09fdced9aa66053c681863c9b0ea676bf4c97dd1aac6fa284166b727",
+      "sourceFile": "native-videos/swiftui/alert.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "4160be94324b99c7bff9625a1368be90fe48622645315765e5dd2d40cf38c08b"
+      }
+    },
+    {
+      "componentId": "avatar",
+      "sourceKind": "recording",
+      "sourceSha256": "c553f6c23c8d33c1892acff35e44c9447f7b6593e5c7bd5279266380676656fe",
+      "sourceFile": "native-videos/swiftui/avatar.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "8631c035940506c87377f6b1e62a9c0442c2bca4eb41bcec815fe70462cf221c"
+      }
+    },
+    {
+      "componentId": "bottom-sheet",
+      "sourceKind": "recording",
+      "sourceSha256": "a88edbc77550d588bf388c5e9cb316ae190c546e3c9fa4711408b2c5aec9963e",
+      "sourceFile": "native-videos/swiftui/bottom-sheet.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "b7d21c007aa7342a87edb471276935d11b878f5ad2b8b814a8eeb2f1f96d94f0"
+      }
+    },
+    {
+      "componentId": "card",
+      "sourceKind": "recording",
+      "sourceSha256": "d7df244da3d40af4dd34242b2f17d82a7ec557db0aea83e099ab81b243e15a51",
+      "sourceFile": "native-videos/swiftui/card.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "49a86efc9f7d709b62e6784752ee744157e4b6ec46251c6df92cb1c632bac076"
+      }
+    },
+    {
+      "componentId": "chip",
+      "sourceKind": "recording",
+      "sourceSha256": "ab9249129eaac544cf5cc295a7074554e546b9de287ca820f3517322301e8624",
+      "sourceFile": "native-videos/swiftui/chip.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "c808fdb8a2813367e65e5c000ae43d82221b97d3b5a161a408e1a9a10ca47964"
+      }
+    },
+    {
+      "componentId": "close-button",
+      "sourceKind": "recording",
+      "sourceSha256": "366ed2087b26685628427ade19bb8d8b798610ec6e7d2809fa6fd3cfcf570059",
+      "sourceFile": "native-videos/swiftui/close-button.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "7b211e7993fb70e8d8419d04140fc5da26e289a88b392ace4fce2a5590f0125b"
+      }
+    },
+    {
+      "componentId": "control-field",
+      "sourceKind": "recording",
+      "sourceSha256": "e78cab4ff573c0de4e46ef4d33bb4172346c6f344655d305a33c8b6d16674a91",
+      "sourceFile": "native-videos/swiftui/control-field.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13783,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "2b9760cecedf1734efb93828e94df47906c4a8c4fefdc447eb0f973fea0c9fcb"
+      }
+    },
+    {
+      "componentId": "description",
+      "sourceKind": "recording",
+      "sourceSha256": "9addfe08ed7ed360555c3b8ead7a7aa2e1bb51542e50340a32291db664ccb19d",
+      "sourceFile": "native-videos/swiftui/description.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "3f6e35ed82675e878ad3ddf356b9e78403565f27f743ae4f4ccd7891d434c3f7"
+      }
+    },
+    {
+      "componentId": "dialog",
+      "sourceKind": "recording",
+      "sourceSha256": "61ecc9f591496c71afc3faa9a38292d5425090e72ec4f518d88de95d814c43da",
+      "sourceFile": "native-videos/swiftui/dialog.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "89220340af2a22d4ea7e850a29094e4af953f8037d368995b68567368cb6aa6e"
+      }
+    },
+    {
+      "componentId": "field-error",
+      "sourceKind": "recording",
+      "sourceSha256": "85b23a2eed3ef318b053e7e4989ea9f2e917a549b789b401981af00b3ada54d0",
+      "sourceFile": "native-videos/swiftui/field-error.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13784,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "51245b1972131facf91bcc84b6ff83f170e25f2469c7e8a6a1414d1e7ef1189f"
+      }
+    },
+    {
+      "componentId": "glass-view",
+      "sourceKind": "recording",
+      "sourceSha256": "a46c9e46b28b1624b2a54e599a29a8148ca2c5424756af88d6d0b1c5992b4921",
+      "sourceFile": "native-videos/swiftui/glass-view.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13783,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "e63ed8fb1518056fef76e0852943c6d5663484b165ed76a7218a30826f742bb8"
+      }
+    },
+    {
+      "componentId": "input",
+      "sourceKind": "recording",
+      "sourceSha256": "6f1dfd417e358a1c3a320f52e02ffd38108f6246ec1a27e9df2bd77d1ca07821",
+      "sourceFile": "native-videos/swiftui/input.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "5356c7be55e48cd6ba6e33073fb901ffc1aa96aaeac1e0a6106aee41b7d88679"
+      }
+    },
+    {
+      "componentId": "input-group",
+      "sourceKind": "recording",
+      "sourceSha256": "bba41ad94e53c16447e36bbe26c0eaa76e47c54e6fcec0cff54c660868be16ac",
+      "sourceFile": "native-videos/swiftui/input-group.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "414f286bee5221f5cfd631f529f01df1d0129f7a02abab131c6b90e9b6074ad2"
+      }
+    },
+    {
+      "componentId": "input-otp",
+      "sourceKind": "recording",
+      "sourceSha256": "911b2d62c39add8bb1e35c5a377f158a8f216cdc650fcca481e046a964141b85",
+      "sourceFile": "native-videos/swiftui/input-otp.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "3367f01c8ae59c72828642c0fc63fe0f8bae372021ff40e2d124bb2637c49632"
+      }
+    },
+    {
+      "componentId": "label",
+      "sourceKind": "recording",
+      "sourceSha256": "70a26d1330e070031ea9290ec89131a634c4d97aa3c809eccea9b24e0185e7f4",
+      "sourceFile": "native-videos/swiftui/label.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "678b2991287c43dcf7b5643274ee90d05d79691d432c408ed77f0ff978da8395"
+      }
+    },
+    {
+      "componentId": "link-button",
+      "sourceKind": "recording",
+      "sourceSha256": "e83b90f4adb869d4e0d50ccc297b182dd7624d9b30838d572dba0d5d8743f67b",
+      "sourceFile": "native-videos/swiftui/link-button.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13784,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "172b6b8f9f9ca0ba2251a618c677228b613caaa75a08c9cd872148a6ee615c59"
+      }
+    },
+    {
+      "componentId": "list-group",
+      "sourceKind": "recording",
+      "sourceSha256": "4536c03d801cf0b456b46e2a585203b691cc4075f4139d64fe8ce90f1535851a",
+      "sourceFile": "native-videos/swiftui/list-group.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "686f3093e93c9a1ace6b1264d285e2e580bc735f94f66b8abc17f5289a9c856c"
+      }
+    },
+    {
+      "componentId": "menu",
+      "sourceKind": "recording",
+      "sourceSha256": "20d0d104f8e831fe2c86cc9209b50f868ce35179a7eddf19957fb7fb1700ba42",
+      "sourceFile": "native-videos/swiftui/menu.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "2db6f8169b4860e776d8874fe0385c8603b4592a5fc625f84636d435a9748c29"
+      }
+    },
+    {
+      "componentId": "motion-agent-activity",
+      "sourceKind": "recording",
+      "sourceSha256": "8e67eebe3bcf3068764242204858c3be85d589a337b2eaa01604e42d534b0fcf",
+      "sourceFile": "native-videos/swiftui/motion-agent-activity.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "632e53f85f890ee7a023bd3c0ac309cbcf4b2023a8364198846d441a135e895d"
+      }
+    },
+    {
+      "componentId": "motion-alert",
+      "sourceKind": "recording",
+      "sourceSha256": "d0419a3f980a75edf940e7beb663c91e52684addc2976bf1ce6b726222c9942c",
+      "sourceFile": "native-videos/swiftui/motion-alert.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "e068b7df3f0f86d3943b647c456fea6f7fec8e34bb012e4475ca8674383ad065"
+      }
+    },
+    {
+      "componentId": "motion-animated-badge",
+      "sourceKind": "recording",
+      "sourceSha256": "bc5cdcdd7292379af9dfa6e06e73fe86a52f9d73862c3b9912401f6821c1adef",
+      "sourceFile": "native-videos/swiftui/motion-animated-badge.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "f9b41f2b10dab4fd84c401021e4215a90259bbd942114fbe6d8e5111631f41ea"
+      }
+    },
+    {
+      "componentId": "motion-approval-card",
+      "sourceKind": "recording",
+      "sourceSha256": "e3558a47bb2e371a98cf82821b48b9647592db5fae897d17ec2142845a94f459",
+      "sourceFile": "native-videos/swiftui/motion-approval-card.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "bf0014b2562bc74105f71d40d32c1f77396b1a9a5bb0c91c47edd2e79920ee30"
+      }
+    },
+    {
+      "componentId": "motion-avatar-group",
+      "sourceKind": "recording",
+      "sourceSha256": "98849282a6492249593b34490b3f0fd014280071f09e0a5fb2aef939f97957e1",
+      "sourceFile": "native-videos/swiftui/motion-avatar-group.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "f73617c7920e71f9753eb0ab4f2295e0f592de61f71dac770c0d26623a38f557"
+      }
+    },
+    {
+      "componentId": "motion-before-after",
+      "sourceKind": "recording",
+      "sourceSha256": "d10a31172753d0dca3d0b22373f3bb88a7a8bb574b449d207e0933d484d6a217",
+      "sourceFile": "native-videos/swiftui/motion-before-after.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "e958cd964359ac00129db2659f5f8e1c8260c5de8489fd367f569f01e3541034"
+      }
+    },
+    {
+      "componentId": "motion-bookmark-button",
+      "sourceKind": "recording",
+      "sourceSha256": "346d468102e4944aa1378c6e93ef63b86489b66bce11c14a0acaabddb2f0c3ef",
+      "sourceFile": "native-videos/swiftui/motion-bookmark-button.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "a75ea522dbb7b54f590ded564544bfb60dffd26e4ae597e395563bca8fcade79"
+      }
+    },
+    {
+      "componentId": "motion-bottom-sheet",
+      "sourceKind": "recording",
+      "sourceSha256": "1f0e1d9caa1f3123cb851cbd4c363d831dea2126d387ecd62ec58f61b26ca2a9",
+      "sourceFile": "native-videos/swiftui/motion-bottom-sheet.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "4da0b30adcea1cc6856a9f99ba282b2b6513d9c1c0f634edad76aceeacc1ef27"
+      }
+    },
+    {
+      "componentId": "motion-button",
+      "sourceKind": "recording",
+      "sourceSha256": "681ccf16952aa0f7d7b33566589963c32b1cef0b7796c53a38bb34f24e5241be",
+      "sourceFile": "native-videos/swiftui/motion-button.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "5bcdc931f2f815b96441c31bef81d733f20cec20a6700b82220a019f965ded75"
+      }
+    },
+    {
+      "componentId": "motion-card",
+      "sourceKind": "recording",
+      "sourceSha256": "42e2d458cf98a4d42de73fd202253741f8a44ddffed85fdf35251f2d749dc298",
+      "sourceFile": "native-videos/swiftui/motion-card.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "a3687e1966e4e9c54250d28aac3a652daddd6c01e65114b118dbbde17ddd5302"
+      }
+    },
+    {
+      "componentId": "motion-citations",
+      "sourceKind": "recording",
+      "sourceSha256": "1f80ae063e47098b57ca0a7da525a6c9d0f92428c48f039f86170fbd610d2472",
+      "sourceFile": "native-videos/swiftui/motion-citations.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "54d19e3841aa9eee6dac6829b8c61898ab1d81f98ea0998bb022de7111c575a6"
+      }
+    },
+    {
+      "componentId": "motion-code-block",
+      "sourceKind": "recording",
+      "sourceSha256": "3191ea369934986c18bddfb37317fc7b554f729f3072ab311fb4a1b7629eca2b",
+      "sourceFile": "native-videos/swiftui/motion-code-block.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "ea70aebed352b4683ad9885ef82f2a688ee9c986b2eecef5d555c1094de89462"
+      }
+    },
+    {
+      "componentId": "motion-color-picker",
+      "sourceKind": "recording",
+      "sourceSha256": "ce775f86af941764c57a468911f140824dd3680718dac2d406688ad3c2c14e42",
+      "sourceFile": "native-videos/swiftui/motion-color-picker.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "031fd26c2f678b127b11329ed6a0ad7e3a3c6d3d0d5d17c4982f69c2e36010b1"
+      }
+    },
+    {
+      "componentId": "motion-confetti",
+      "sourceKind": "recording",
+      "sourceSha256": "fd81d87a16434443bc926acb1a4a074e45f64826f922f4d2be1f656e57a25abe",
+      "sourceFile": "native-videos/swiftui/motion-confetti.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "70397b420d30e96555a9d12687c47e465b84780b292f395ea840b90456a454f0"
+      }
+    },
+    {
+      "componentId": "motion-copy-button",
+      "sourceKind": "recording",
+      "sourceSha256": "341f748455f5c379e6f678918d5a5d5faca95c983784b4cf81906df71784b6f7",
+      "sourceFile": "native-videos/swiftui/motion-copy-button.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "e62c771a68b13270a76b95f51b15f6f2aba2e032ec9d44aac3c928f2240e7852"
+      }
+    },
+    {
+      "componentId": "motion-donut",
+      "sourceKind": "recording",
+      "sourceSha256": "99eada65f5915411cb4561631dd7b495b578b48536d92d40409577efd65cae7b",
+      "sourceFile": "native-videos/swiftui/motion-donut.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "f7340b7f82daa928b61f2db2ba21d6845fa979daf0decce6eb58abeedf3b57bd"
+      }
+    },
+    {
+      "componentId": "motion-expandable-control",
+      "sourceKind": "recording",
+      "sourceSha256": "fe5a25af2a8874a178528a9ca34947d5ffcadc4a9a54c47cc06dabef5c3a4cc9",
+      "sourceFile": "native-videos/swiftui/motion-expandable-control.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "a4c7cd409c211721a30b2d6ffa5e8b66eac1fbad4ce76c3ad34a4b503e32a889"
+      }
+    },
+    {
+      "componentId": "motion-file-diff",
+      "sourceKind": "recording",
+      "sourceSha256": "fcc80c8db492492c7b97ad632e77e14fcb6d5c0a1cdf24e98eb149cc52fce963",
+      "sourceFile": "native-videos/swiftui/motion-file-diff.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "69aa7e7673608be5770aec5702a8b76bdcf3dec4404d2dea9f80e51c0d29411a"
+      }
+    },
+    {
+      "componentId": "motion-follow-button",
+      "sourceKind": "recording",
+      "sourceSha256": "9f357777ed1b488339adf0ab260bc396f3b2ce8f8a59eacbe8f67f88521bca0a",
+      "sourceFile": "native-videos/swiftui/motion-follow-button.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "e7ed4448eb03a217c74d9d8488daf85897258eca60daeb1a53e6df19d7215ab0"
+      }
+    },
+    {
+      "componentId": "motion-image-generation",
+      "sourceKind": "recording",
+      "sourceSha256": "a0828625526a58b7a361cd43ea2ddca79fe80de7a770ace888abb345ece1eb0f",
+      "sourceFile": "native-videos/swiftui/motion-image-generation.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "b7cbe6521663ba6491060618848181b3ed768667e3f0b06bc1f720f28beb0a7b"
+      }
+    },
+    {
+      "componentId": "motion-image-viewer",
+      "sourceKind": "recording",
+      "sourceSha256": "ae77305bc88480820558321cfedfe0bfe80dd5c9f5e50ca6ef689b89a9b142e4",
+      "sourceFile": "native-videos/swiftui/motion-image-viewer.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "e6164cbeb2e9207e8c6264bbeb56b0c4818106b4bca4f06d9d58b8736a25513a"
+      }
+    },
+    {
+      "componentId": "motion-input",
+      "sourceKind": "recording",
+      "sourceSha256": "d0047cdd8c8be2542de6148bb6c68a36e7a913064ccdc7a3e09ee69593e5c5f9",
+      "sourceFile": "native-videos/swiftui/motion-input.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "6c11497ec681a8f60857a5cbfbc27c17e90245c4c0041797248ef16db6f97e0f"
+      }
+    },
+    {
+      "componentId": "motion-keypad",
+      "sourceKind": "recording",
+      "sourceSha256": "ca542b52c4d395cd490ff66213e21dbebaf8f44d3e08805c80e335251f5e7eed",
+      "sourceFile": "native-videos/swiftui/motion-keypad.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "bfabeac8b392a27f61cc21bd6cd06246a1bdaba95ee34f0e6e9cd7b45b3e4629"
+      }
+    },
+    {
+      "componentId": "motion-like-button",
+      "sourceKind": "recording",
+      "sourceSha256": "8bf4ceff318ebc893fe3b3f2b1bced01e8a40d050958e81918ae1f30627ef75e",
+      "sourceFile": "native-videos/swiftui/motion-like-button.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13778,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "2ee2ec677042d421f60b3f0f10167258644ef5a9609d4c693b760e02a28f79ba"
+      }
+    },
+    {
+      "componentId": "motion-line-chart",
+      "sourceKind": "recording",
+      "sourceSha256": "f2b00fb87502c5ca785cada001b05b3d69355c4f6b7683430063e375140f086e",
+      "sourceFile": "native-videos/swiftui/motion-line-chart.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "2850227868e420a309f084d693455b72690232ab40a33e1057f2a67e8430f6f7"
+      }
+    },
+    {
+      "componentId": "motion-loader",
+      "sourceKind": "recording",
+      "sourceSha256": "8d1ff29b53638a08acbe103551b60bae2e4f8c83175ca02c5f1baf54c94f9a72",
+      "sourceFile": "native-videos/swiftui/motion-loader.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "1fe40dbcc0b66c54948255c0ee45bdc6b4d83572224fca0471a245808f4d7efe"
+      }
+    },
+    {
+      "componentId": "motion-loading-states",
+      "sourceKind": "recording",
+      "sourceSha256": "d1365d62be7a10e8361455a6f0787a9dd0819e90258ce22ae4f93082a6e5f4b4",
+      "sourceFile": "native-videos/swiftui/motion-loading-states.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "13ec8eb26906315eff8f5604eab3205aeeb51b92fbf3060e4470d2d19f3776f6"
+      }
+    },
+    {
+      "componentId": "motion-lock-toggle",
+      "sourceKind": "recording",
+      "sourceSha256": "fe6352668dfbbb060d2c5da468d9fd440c1c10b6c01f5616ef5eacadf01ba7ed",
+      "sourceFile": "native-videos/swiftui/motion-lock-toggle.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "7e577bf79091acc44264dfb9f663b26c393eaae85b128744c371efe64635c738"
+      }
+    },
+    {
+      "componentId": "motion-menu",
+      "sourceKind": "recording",
+      "sourceSha256": "f6fe375697da7c6b19832355476086b822d60e4a1d25adf334dc5b6b1a0fd15e",
+      "sourceFile": "native-videos/swiftui/motion-menu.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13777,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "4be8cc10a10d2dbab30289b2f3109e8637202f8bbe9378f1ee98d1bc86f0bb8d"
+      }
+    },
+    {
+      "componentId": "motion-message",
+      "sourceKind": "recording",
+      "sourceSha256": "1fa12dae468d8cb65ff1e8116b68ee90553decc7886e0e0048d4d7e2c35df542",
+      "sourceFile": "native-videos/swiftui/motion-message.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "4808e78975c04d82ad8e01d78b59a82ebeb9f1c538723458499c6b432ae96a8d"
+      }
+    },
+    {
+      "componentId": "motion-message-bubble",
+      "sourceKind": "recording",
+      "sourceSha256": "521d994c09bbce96b702818855f0869cbf06573760b4dde701f87a7a269f4e4f",
+      "sourceFile": "native-videos/swiftui/motion-message-bubble.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "352105ee48c0bc204967f57adf12a777936a0ff0401844579875010f2fdcbac4"
+      }
+    },
+    {
+      "componentId": "motion-message-scroller",
+      "sourceKind": "recording",
+      "sourceSha256": "feacf3a21871d4547aea60a802830e9f29f0d4b6f660d0ce66f6ade1f796196f",
+      "sourceFile": "native-videos/swiftui/motion-message-scroller.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "0f38409c153e28965f6ff52031ef65f5f0e93d581311d4add786e973adfade86"
+      }
+    },
+    {
+      "componentId": "motion-morphing-modal",
+      "sourceKind": "recording",
+      "sourceSha256": "656d676ebef04541df55a2c2696f1adf8002e996b07de48045f5046c5fc24eda",
+      "sourceFile": "native-videos/swiftui/motion-morphing-modal.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "558ebab1006b6b41e116adb0e7419bd8b72271074574f3075c11c84afebad31e"
+      }
+    },
+    {
+      "componentId": "motion-multi-select",
+      "sourceKind": "recording",
+      "sourceSha256": "3094ddd2a92d404ef523b14f342d17c7b84b966d265f232b09d9630474264a80",
+      "sourceFile": "native-videos/swiftui/motion-multi-select.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "c08729b8ad77390218973f809227fc2832f10941687bdab66b56ca1909c63daa"
+      }
+    },
+    {
+      "componentId": "motion-mute-toggle",
+      "sourceKind": "recording",
+      "sourceSha256": "27dcb4d8a576dc857df9db2ec383f7f287bfec6dce18ee9df1f9cead76072276",
+      "sourceFile": "native-videos/swiftui/motion-mute-toggle.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "24cb9c17c1c97bf16216b53cbd155092767b9e9d671073d3b59da32b284cc240"
+      }
+    },
+    {
+      "componentId": "motion-notification-bell",
+      "sourceKind": "recording",
+      "sourceSha256": "65d0d7b2f7e2b76eccd7da1f0facd4969f16abd521cbd26173c1a94ca2f6c07e",
+      "sourceFile": "native-videos/swiftui/motion-notification-bell.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "b4b8e0bfa5971ca10fcb0409a72d9b0852998cca399f99c9e6abf3a466ce6c85"
+      }
+    },
+    {
+      "componentId": "motion-number",
+      "sourceKind": "recording",
+      "sourceSha256": "f0f50ef420bf44c336ae1426bfe4ae182322ee9a4dc9c1513ebe36d6a84b7f74",
+      "sourceFile": "native-videos/swiftui/motion-number.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "7bd2ca183f25660c2e4ea9060c94b8cbc168e8b12f47ec58a40217f314cc0001"
+      }
+    },
+    {
+      "componentId": "motion-otp-input",
+      "sourceKind": "recording",
+      "sourceSha256": "9ed1d77fa31c3a39651fe9d7237a8a843185b013a17a85a8c6edcfd6cfedca37",
+      "sourceFile": "native-videos/swiftui/motion-otp-input.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "e57ed5f0ee957d43593ebdbbce44f4aabd40a3a38712feabafcd6b51497c66f9"
+      }
+    },
+    {
+      "componentId": "motion-prompt-input",
+      "sourceKind": "recording",
+      "sourceSha256": "bd473ea8652f029bd779f083870e9cb9834fc65a76e24f7a3b6c78362e3c4fce",
+      "sourceFile": "native-videos/swiftui/motion-prompt-input.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "4a2697e51aba6931a2dbfda60900c4281ab1ce069a9286dffecc07d8104ce04f"
+      }
+    },
+    {
+      "componentId": "motion-radio",
+      "sourceKind": "recording",
+      "sourceSha256": "3e09e667b04cd5e55dee84bcf9de25fd21025b54c54c032aa07e2c2e165e2ce7",
+      "sourceFile": "native-videos/swiftui/motion-radio.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "dded7512b7fe2cc843c67e61564e65e535cafb58da44d49d19cb130eb17538d3"
+      }
+    },
+    {
+      "componentId": "motion-range-slider",
+      "sourceKind": "recording",
+      "sourceSha256": "58a99d424608d2ed31cf92601eb0820e4d68f4844250606b3087db8d624bb85b",
+      "sourceFile": "native-videos/swiftui/motion-range-slider.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "1727e4a89c1c8b42508d10501554ffc824c38a1524b70af2ebae6807465f6e9a"
+      }
+    },
+    {
+      "componentId": "motion-select",
+      "sourceKind": "recording",
+      "sourceSha256": "de0a135abdf3514d061ac812b4b600acd23ddd3b6aa79dade9b1bb2722409814",
+      "sourceFile": "native-videos/swiftui/motion-select.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "708d05eb44a0f60d62ff79a9afd092cbc2b384be823e7bc5d3c2be49a3334aa0"
+      }
+    },
+    {
+      "componentId": "motion-slide-button",
+      "sourceKind": "recording",
+      "sourceSha256": "ef820c4104725d40433eb69d65403d951e51b90de521f3e855066a002e8fafd6",
+      "sourceFile": "native-videos/swiftui/motion-slide-button.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "6e1cfadb74b562c5fa3814cc694f5d6feb33632228b7c0b1bdc9e9c2c1ff45ed"
+      }
+    },
+    {
+      "componentId": "motion-sortable-stack",
+      "sourceKind": "recording",
+      "sourceSha256": "63b999dea325b2b745180ab8b05c007c45b6038ff6bae9e684e4e738246c9947",
+      "sourceFile": "native-videos/swiftui/motion-sortable-stack.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "e537b61ba85719f92ac3724e4aa3708b9f8574b0512759dcecb0dc2460c4ff4c"
+      }
+    },
+    {
+      "componentId": "motion-sparkline",
+      "sourceKind": "recording",
+      "sourceSha256": "21b0b44d98f10fe30d1b5db5fddd9f51ce6a3023b017b2fee83782bcc1cf8b82",
+      "sourceFile": "native-videos/swiftui/motion-sparkline.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "5459e9bacb6ebe8ed910bacd76553c284a148e2398babdd6bfeac286313f4690"
+      }
+    },
+    {
+      "componentId": "motion-star-rating",
+      "sourceKind": "recording",
+      "sourceSha256": "afacd58dfa062d30a1fd39d1511a7401c1a38f6ee3da8be58405f1100c7cc96c",
+      "sourceFile": "native-videos/swiftui/motion-star-rating.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "9c722f593d3ed9f6cac095ee0950b0a83054c28ca7d30a4f8dedced11b547e4e"
+      }
+    },
+    {
+      "componentId": "motion-streaming-response",
+      "sourceKind": "recording",
+      "sourceSha256": "09e239241cb15aeb8d513cbf381e6b375b1dfe82f90705a5dd17457f27da9e70",
+      "sourceFile": "native-videos/swiftui/motion-streaming-response.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "6c0b76f4b8a1b2eae3b3eceaf0509edf0b47a52b506c2e310fd21d7e51cb85e0"
+      }
+    },
+    {
+      "componentId": "motion-swipe-deck",
+      "sourceKind": "recording",
+      "sourceSha256": "c925e46e27ea6956b7ddfd6e55e1e073d44a3b20f7bd13f15cd9b659beceb5ee",
+      "sourceFile": "native-videos/swiftui/motion-swipe-deck.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "81fa0d4213297bc9674cc0d80ef9ff06ba55030912e3216de02004c5a257ab7d"
+      }
+    },
+    {
+      "componentId": "motion-swipeable-list",
+      "sourceKind": "recording",
+      "sourceSha256": "f70d008fe99940032ffd8a293917cdb507a766947c618f7da0c5d67e0d361635",
+      "sourceFile": "native-videos/swiftui/motion-swipeable-list.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "159a542e34e675bada88db97650fd74026678d9351ab77b858f1173696281981"
+      }
+    },
+    {
+      "componentId": "motion-switch",
+      "sourceKind": "recording",
+      "sourceSha256": "e84d67e9948b63b838ad15e0ca85b2c3bc3b41075454d7e0236c1c5900283696",
+      "sourceFile": "native-videos/swiftui/motion-switch.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "73015a71212756b0d8b1aac67d45fda9a8b6b3b4432dd74aba954a75ac733948"
+      }
+    },
+    {
+      "componentId": "motion-tabs",
+      "sourceKind": "recording",
+      "sourceSha256": "79613ee8447f026a28f079ee1f8fe10b29d26fbde016a6abfcf0bea7691f459d",
+      "sourceFile": "native-videos/swiftui/motion-tabs.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "f2f6d712ad8f0bcaf8052a141d5d30dd67d6b8075e76887e3f8f3907e14763f6"
+      }
+    },
+    {
+      "componentId": "motion-text-animation",
+      "sourceKind": "recording",
+      "sourceSha256": "90c8aad9e3ae725b344992f4918c043f162ee0fc29499631304faeae214dde55",
+      "sourceFile": "native-videos/swiftui/motion-text-animation.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "447fa46853c0861de164632120b38cb7327f64908e6716e2d32899c22d94c96b"
+      }
+    },
+    {
+      "componentId": "motion-toast",
+      "sourceKind": "recording",
+      "sourceSha256": "ed806a67897e3f95caa4da2a13914ee645d55174ff0a2c6497fc9e66175aaf7c",
+      "sourceFile": "native-videos/swiftui/motion-toast.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "360bf704721ee5a0f788ca1942cbe55715ec60eb0af478460981a1d52ddb87ed"
+      }
+    },
+    {
+      "componentId": "motion-todo-list",
+      "sourceKind": "recording",
+      "sourceSha256": "8d4280ec0cfd2e59b228437ac9626e53595848c3fee10c89de787a06983f8d28",
+      "sourceFile": "native-videos/swiftui/motion-todo-list.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "9f3b190a4dee23d027d26351a14256e72dbf114a9ea7a10ca85dd5dc5bf3d235"
+      }
+    },
+    {
+      "componentId": "motion-tool-approval",
+      "sourceKind": "recording",
+      "sourceSha256": "a55826c14a2307c57eb441cd34c2e29a5cf6c4520dcd9e625b2eedb6326e2f7b",
+      "sourceFile": "native-videos/swiftui/motion-tool-approval.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13778,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "269d5e19a35dc69eb4a35b794673aa1f7217992577a9eee65d33d6b9591db061"
+      }
+    },
+    {
+      "componentId": "motion-tool-result",
+      "sourceKind": "recording",
+      "sourceSha256": "45d3c7025d8ade2bb3cab8fb353dd4485c494050c38318db3a090f00d180be6b",
+      "sourceFile": "native-videos/swiftui/motion-tool-result.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "fd137089d88adcb7cf9faf2537c986775c9122b6dcf53371ce361d3947398533"
+      }
+    },
+    {
+      "componentId": "motion-upvote-button",
+      "sourceKind": "recording",
+      "sourceSha256": "0e732c1e41092d6aac85b37dca9ef1f3928cf853303683473e35ea503ede4037",
+      "sourceFile": "native-videos/swiftui/motion-upvote-button.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "0fe7dce354b2eb907ccf95a177c8f383b2b0040e3391cee7d55a0dd180411dfc"
+      }
+    },
+    {
+      "componentId": "motion-voice-orb",
+      "sourceKind": "recording",
+      "sourceSha256": "a2c7cc903e1640f47118352e5b3289a8aff5de49216cc6260abbf15b6bb19e12",
+      "sourceFile": "native-videos/swiftui/motion-voice-orb.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13779,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "a96e9b5cca4541c91753309c98f5291fdc873fb3ee7e0cbda0ce90eb6534dfa9"
+      }
+    },
+    {
+      "componentId": "motion-wheel-picker",
+      "sourceKind": "recording",
+      "sourceSha256": "ab582f770d03c7aae6df0f05b68736ffc4e8dbb60f39b19bfb46a35a69fcdf67",
+      "sourceFile": "native-videos/swiftui/motion-wheel-picker.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "549fc16371242cc1b18eb99eeac7e26710684513f5bcfe78be618f06954ea304"
+      }
+    },
+    {
+      "componentId": "popover",
+      "sourceKind": "recording",
+      "sourceSha256": "7ca208643b847530bd4b3a1e16c8070660295fe520513949969b998f4dcd0694",
+      "sourceFile": "native-videos/swiftui/popover.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "b219b79de71c401058023e949f00e391ab4a431019d1937f196bd221d9d754a1"
+      }
+    },
+    {
+      "componentId": "portal",
+      "sourceKind": "recording",
+      "sourceSha256": "134a232196ba1f30769b8101fbcc0e4e1f02bf489ee153a9272a34516922b34e",
+      "sourceFile": "native-videos/swiftui/portal.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "0e7ee238d8fb2a2f5a3d3ba86243f1739dc8944d5efe030e664740bbcd3fa7d3"
+      }
+    },
+    {
+      "componentId": "pressable-feedback",
+      "sourceKind": "recording",
+      "sourceSha256": "4cc84d67e90cf4609d01726635c96ea69f40c83315a9ad4558a95f1ded6887b3",
+      "sourceFile": "native-videos/swiftui/pressable-feedback.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "f7ba6894c64e844f73e9b886ec8d2d3719a10f9999679af7d71f911462ae2bdd"
+      }
+    },
+    {
+      "componentId": "radio",
+      "sourceKind": "recording",
+      "sourceSha256": "c7555d91b2d203e8b2654b00954c643a603f77ba33f37ec5d0c045e0c4e92ea0",
+      "sourceFile": "native-videos/swiftui/radio.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13784,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "df7030214a0590b4d56456487ff4c24c76253004c7e3a24d414954773129eb9c"
+      }
+    },
+    {
+      "componentId": "radio-group",
+      "sourceKind": "recording",
+      "sourceSha256": "724b9160f534f41dad7c6aa6cd13a6d4bbdea82f87b965780776ec69c3c487cf",
+      "sourceFile": "native-videos/swiftui/radio-group.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "1403086d8a226d18eb87fd96d0d58da85b951dd45489a4496bcd880bf1d58989"
+      }
+    },
+    {
+      "componentId": "scroll-shadow",
+      "sourceKind": "recording",
+      "sourceSha256": "449781325b7b4e812128cab6b844055e26853f1791ae5d2535e7ab7e08fb8eda",
+      "sourceFile": "native-videos/swiftui/scroll-shadow.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "f35c439f6deaf7cbeb42bddb6427372b7becdc14216b42fdd955b2edaa1e8314"
+      }
+    },
+    {
+      "componentId": "search-field",
+      "sourceKind": "recording",
+      "sourceSha256": "115fe558a22078330af8ad8d78f6e9184d7b9562bb783ea93f5caae1f0f89498",
+      "sourceFile": "native-videos/swiftui/search-field.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13783,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "95c9a9934245e850c0ad3e16435ac58d60c4b782bf8cc39a0496de8a356a4d5e"
+      }
+    },
+    {
+      "componentId": "separator",
+      "sourceKind": "recording",
+      "sourceSha256": "67fbf48981a5028804cb0eead82cf20fbef91984e558241e6b5993c22d883021",
+      "sourceFile": "native-videos/swiftui/separator.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "2de684794cf4df6db072ac5aebbf7abf3e5db4d7c7bc0c9ed15a2ddf4f202b2a"
+      }
+    },
+    {
+      "componentId": "skeleton",
+      "sourceKind": "recording",
+      "sourceSha256": "a6071f3d0ca4f82573feb6f2a8ab0a813d2d26423b17f060edd500e36bc62ea8",
+      "sourceFile": "native-videos/swiftui/skeleton.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13785,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "77be29bd6097c79d64e9ab002f0fd33c4fbd7e5c259075f0643fd937f9bfd37f"
+      }
+    },
+    {
+      "componentId": "skeleton-group",
+      "sourceKind": "recording",
+      "sourceSha256": "0753a89f04ee4658d88dfc5f6e1e9da4c28462d03edf62b8fb0341117f8e32ea",
+      "sourceFile": "native-videos/swiftui/skeleton-group.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "d4172df3488640dbe8b20cf21fb10da4b4c4f70a534667893d2d4eb272a52b51"
+      }
+    },
+    {
+      "componentId": "slider",
+      "sourceKind": "recording",
+      "sourceSha256": "5ad1ae6ee18776703eb9906e6bd269fbbc0d897df7eddf31d5d7c379a26c5abc",
+      "sourceFile": "native-videos/swiftui/slider.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          90
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13635,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "b3276f28748fdd6cd56ebdac2e7c900a5eef94c4c8c92fc17cdbe02c51ee13cd"
+      }
+    },
+    {
+      "componentId": "spinner",
+      "sourceKind": "recording",
+      "sourceSha256": "4bfe0a3cc509aadac26ba006699c6c326fc2b6fdbadc5dd1530466dde0e8e955",
+      "sourceFile": "native-videos/swiftui/spinner.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13783,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "30425f221bc1d5f76e450ebe93d438d9e94cf4f8b9dd1259c596ff5c1640823a"
+      }
+    },
+    {
+      "componentId": "sub-menu",
+      "sourceKind": "recording",
+      "sourceSha256": "efb2b0fecf0ceb474580de428103571fe8a290930eb59bf4f7ac4d705c1adb34",
+      "sourceFile": "native-videos/swiftui/sub-menu.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "b8000c401bb305ca75d34eaca5427a68bc4e1a12e1d2f54cd18f5cbfbdd3957a"
+      }
+    },
+    {
+      "componentId": "surface",
+      "sourceKind": "recording",
+      "sourceSha256": "3dda6aa2cfcd34ca755b53052f7b43d13f010fd349ade8aa15aeaabf4577c4cb",
+      "sourceFile": "native-videos/swiftui/surface.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13784,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "87d49c386b40a1a9d85768eb0e5d409d2fbf7365ba63eb97c4a555417f8e0a91"
+      }
+    },
+    {
+      "componentId": "tabs",
+      "sourceKind": "recording",
+      "sourceSha256": "937ffa93a4e6bfc203b3d8d48faa828a924a2282af6b1150d28a00d86d67c13b",
+      "sourceFile": "native-videos/swiftui/tabs.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13780,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "3e5fa3a0649ab570aed6c9dc9b86dc8733475d48adfe07fac21c978456f9712e"
+      }
+    },
+    {
+      "componentId": "tag-group",
+      "sourceKind": "recording",
+      "sourceSha256": "72dce3812fcecb6085880a926fe672f88df0ec210cd73dc644c84a9935b08212",
+      "sourceFile": "native-videos/swiftui/tag-group.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "88526200b65e7a0f6fe2ed3218a549de52fe6d16d033d56ea986dcdd1aecb60c"
+      }
+    },
+    {
+      "componentId": "text",
+      "sourceKind": "recording",
+      "sourceSha256": "80dd035482cbcefe24a184136c2f9a78f1f208d638c54ca83d8090a1b4bc2730",
+      "sourceFile": "native-videos/swiftui/text.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "4c7027ea0b163ab7d22672ee9e0de8d735582ca155967abfd7a0ba43bdf2b65b"
+      }
+    },
+    {
+      "componentId": "text-area",
+      "sourceKind": "recording",
+      "sourceSha256": "89bb3e590fbd447acb095483d37b5276f108f2433096399a30eb544feef79334",
+      "sourceFile": "native-videos/swiftui/text-area.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13782,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "99a9e423a4fae8376f7393e8f08d12b5b6c526712921063005f6003e622cb375"
+      }
+    },
+    {
+      "componentId": "text-field",
+      "sourceKind": "recording",
+      "sourceSha256": "05691474b3a1a1708a14cbd41f695678d1906acb84d9d838cb6aa7c974c122c5",
+      "sourceFile": "native-videos/swiftui/text-field.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "6176d8f496d19e9535b6aedd0c9b29ef453d2b4a9460fe2051c0da2271054094"
+      }
+    },
+    {
+      "componentId": "theme-background",
+      "sourceKind": "recording",
+      "sourceSha256": "43dd631a0678233f442056b55767c9a4c59e6f0d26104275a4c5e9fe5b9b286b",
+      "sourceFile": "native-videos/swiftui/theme-background.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "c2f62bc090e86c1f64d990758e1c846a6d0771cab54d0ffc2e6ad7acb74348c7"
+      }
+    },
+    {
+      "componentId": "toast",
+      "sourceKind": "recording",
+      "sourceSha256": "ad68e784ce7c744eed0458649e6522d587f838f919387bc3f96ced498facef7a",
+      "sourceFile": "native-videos/swiftui/toast.mp4",
+      "sourceWidth": 720,
+      "sourceHeight": 1566,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          248,
+          25,
+          472,
+          91
+        ],
+        "projectedApertureWidthPx": 375.2,
+        "sourceIslandAreaPx": 13781,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "0792191dffbd60ce4b2a4e739a231f046850fd1dcb78dced03ef90002594f8b8"
+      }
+    },
+    {
+      "componentId": "glass-button",
+      "sourceKind": "recording",
+      "sourceSha256": "b95a30fe3fb094184b74b77f478fd4884dce83e2c614fc422ed7ba10280f9fe8",
+      "sourceFile": "native-videos/swiftui/glass-button.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38600,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "61c1703524d6422e60743fc9b1fb26a7e6b675578a5306c4434839c308a432b9"
+      }
+    },
+    {
+      "componentId": "glass-card",
+      "sourceKind": "recording",
+      "sourceSha256": "a456ccce91cc83b2cc324e5ad12d0f03e28280440bee9750d5e5034433656e58",
+      "sourceFile": "native-videos/swiftui/glass-card.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38600,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "5b991bc192e85d46eaf203a31b638db5b1a42ad04efe73bc1020236c5ed2661a"
+      }
+    },
+    {
+      "componentId": "glass-menu",
+      "sourceKind": "recording",
+      "sourceSha256": "83fc4d5ee65cc2224ac1048b1c6da371e845959994b51b82340aa4ba6ebc3d15",
+      "sourceFile": "native-videos/swiftui/glass-menu.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38600,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "55add0bcf62e50665fa0647f9ce61fdbcdaa3d20c8004f9d07e6da9086716206"
+      }
+    },
+    {
+      "componentId": "glass-navigation-bar",
+      "sourceKind": "recording",
+      "sourceSha256": "3c820c988f99e0c2ac4dabb300d838c79f772f75677ccadf1d67cb5f6fd00975",
+      "sourceFile": "native-videos/swiftui/glass-navigation-bar.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38593,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "9fc54a861e14d880dab1dbf1b845e9f359c4d0d3e0037f3a257cd97ef822dc68"
+      }
+    },
+    {
+      "componentId": "glass-search-bar",
+      "sourceKind": "recording",
+      "sourceSha256": "e3d5cf3015791940419389e089b82f72b3e359160c8faadefadd83e549c6e10a",
+      "sourceFile": "native-videos/swiftui/glass-search-bar.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38600,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "082683090df4a194d63bc37b15a49de465eeb3cf816ba2f3bdac7ac5fc109f60"
+      }
+    },
+    {
+      "componentId": "glass-segmented-control",
+      "sourceKind": "recording",
+      "sourceSha256": "43dc614be529ced444fa6a6c8deaadbf9b20f89e02c486ae2141ae52ddf20ed5",
+      "sourceFile": "native-videos/swiftui/glass-segmented-control.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38600,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "f0d40af7beeb79e5929a0aaba3305d6d5249094cc690328a2bc7b56ddadeb7c0"
+      }
+    },
+    {
+      "componentId": "glass-sheet",
+      "sourceKind": "recording",
+      "sourceSha256": "79c8094a0ea59d0c5f120d8ac0bec57f2420699e100861adfa1f2a819a48361b",
+      "sourceFile": "native-videos/swiftui/glass-sheet.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38600,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "6cd4a61ff848d020d6fb1cd36cc6482fe4ce7f1000f0ec7e9a0b33b0f2d2f2e9"
+      }
+    },
+    {
+      "componentId": "glass-slider",
+      "sourceKind": "recording",
+      "sourceSha256": "8d08829366ca2be3b9f46bf35af9ef1c5ade2b61e37712951c9264513de68781",
+      "sourceFile": "native-videos/swiftui/glass-slider.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38600,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "b706393baf1c9962b09b446bfbab5828e595ff6f411b28a62b5c8dbb45a84ce1"
+      }
+    },
+    {
+      "componentId": "glass-switch",
+      "sourceKind": "recording",
+      "sourceSha256": "0b9d9be52dd7c3102baf45e5b829b51ada27d8f7af160cdb9ff5e3c38c1938cf",
+      "sourceFile": "native-videos/swiftui/glass-switch.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38600,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "2b64c6881d67a7c486a9b625ce903a2ec4923b23a89194f4108087ecb2fc4702"
+      }
+    },
+    {
+      "componentId": "glass-tab-bar",
+      "sourceKind": "recording",
+      "sourceSha256": "42dd80cb57fedf0258046b190af14f6dc16c994b28808bac21b4820681c924da",
+      "sourceFile": "native-videos/swiftui/glass-tab-bar.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38600,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "baf66e75148b6f8f0e727ec941ec0c6d8f1aa395e24af394bab8971c1784a3b5"
+      }
+    },
+    {
+      "componentId": "glass-toolbar",
+      "sourceKind": "recording",
+      "sourceSha256": "d51018071dbd245930e7af013c397dd45633789b28dd5f1a5b623e4bcce3229b",
+      "sourceFile": "native-videos/swiftui/glass-toolbar.mp4",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": true,
+      "proof": {
+        "sourceBoundingBoxPx": [
+          415,
+          42,
+          791,
+          152
+        ],
+        "projectedApertureWidthPx": 376,
+        "sourceIslandAreaPx": 38600,
+        "rawDecodedFrameIndex": 0,
+        "decodedRgbSha256": "6c500ce2af381632a14f5e11ec6cfad22818d60620d2a9f5131d0f78049ac740"
+      }
+    },
+    {
+      "componentId": "autocomplete",
+      "sourceKind": "still",
+      "sourceSha256": "d4905fea001137832441eed638236d5e6fe99f1c12f813c28fb79e5600414026",
+      "sourceFile": "native-stills/swiftui/autocomplete.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "combo-box",
+      "sourceKind": "still",
+      "sourceSha256": "d06738c3231de737c4123ace18f049387ad97bf4cb1437919634f9a5d8d01235",
+      "sourceFile": "native-stills/swiftui/combo-box.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "morph-tabs",
+      "sourceKind": "still",
+      "sourceSha256": "6e95a4abece37461fec6137d062f3340416238fa48049cb1a8b9a8648adb2e0b",
+      "sourceFile": "native-stills/swiftui/morph-tabs.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "number-stepper",
+      "sourceKind": "still",
+      "sourceSha256": "bdb0e9061446cc5051ceffa4fbfa62301a4fb9de2208c03210f1152bb9045ed1",
+      "sourceFile": "native-stills/swiftui/number-stepper.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "progress-bar",
+      "sourceKind": "still",
+      "sourceSha256": "e88a14083e0b1ba85e5bb0d6217cef2563c700f650ab179bad7c795614ff4dbd",
+      "sourceFile": "native-stills/swiftui/progress-bar.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "progress-circle",
+      "sourceKind": "still",
+      "sourceSha256": "c2b2e6976a9f0ec45dfb375a4521dc67bee8268acdd3f03b30dbf08b1ac7c8be",
+      "sourceFile": "native-stills/swiftui/progress-circle.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "date-picker",
+      "sourceKind": "still",
+      "sourceSha256": "59d62b11c9c5899ecfb73645fbd06628850c716ab43722ec6ffd2a8525859f39",
+      "sourceFile": "native-stills/swiftui/date-picker.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "flip-card",
+      "sourceKind": "still",
+      "sourceSha256": "f6ac243d30cf9c879dca4e36ee1724fd596f65a7964f899ecf523a906706153e",
+      "sourceFile": "native-stills/swiftui/flip-card.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "timeline",
+      "sourceKind": "still",
+      "sourceSha256": "baa3446d0b1d545f27def2aa2ffcbac873cdc096e5e31a74310ca667465744b6",
+      "sourceFile": "native-stills/swiftui/timeline.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "model-selector",
+      "sourceKind": "still",
+      "sourceSha256": "3b658a96458cdc346bb356b434c11de5bae03190de25ab579c743b7875219ec0",
+      "sourceFile": "native-stills/swiftui/model-selector.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "chat-attachment",
+      "sourceKind": "still",
+      "sourceSha256": "3db7370330fea0150a2cd428767cee2f2c8adf47a15388f793e899223944094f",
+      "sourceFile": "native-stills/swiftui/chat-attachment.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "motion-parallax-carousel",
+      "sourceKind": "still",
+      "sourceSha256": "733212209961eeeb264f313f5e519346563100522465315530abd43c04ceef8f",
+      "sourceFile": "native-stills/swiftui/motion-parallax-carousel.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "motion-stack-carousel",
+      "sourceKind": "still",
+      "sourceSha256": "60f0ace64618e8293dcd70112393c91332a9635d3e97d084e4425a15b337980b",
+      "sourceFile": "native-stills/swiftui/motion-stack-carousel.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "motion-swipe-actions",
+      "sourceKind": "still",
+      "sourceSha256": "51faf6f41c7d23a7f6808db4b89a14128939804932e7d818def999939126d534",
+      "sourceFile": "native-stills/swiftui/motion-swipe-actions.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "motion-draggable-card",
+      "sourceKind": "still",
+      "sourceSha256": "b89647e24bb2e427309bb192999affb05a1b353a8ccfc9fefea0c09d10784394",
+      "sourceFile": "native-stills/swiftui/motion-draggable-card.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-card",
+      "sourceKind": "still",
+      "sourceSha256": "82ddc1b2117e8a4e5bb81525ebd13305a8231e5f735e916ce93668abbdc48788",
+      "sourceFile": "native-stills/swiftui/glass-card.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-menu",
+      "sourceKind": "still",
+      "sourceSha256": "ed058b29e718f33bec9131b8eafd4906dc89320b25a423835915911c81d254f1",
+      "sourceFile": "native-stills/swiftui/glass-menu.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-switch",
+      "sourceKind": "still",
+      "sourceSha256": "70f2304e31844afa5bf34ee52e03a3ab198c1c0df299e74466724d9edde15386",
+      "sourceFile": "native-stills/swiftui/glass-switch.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-slider",
+      "sourceKind": "still",
+      "sourceSha256": "0974c36ce010fe2448ebd227b928b6247ee51e6d95df9fa12914a1867801ffbe",
+      "sourceFile": "native-stills/swiftui/glass-slider.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-segmented-control",
+      "sourceKind": "still",
+      "sourceSha256": "9910a0b84189019367d497774d609b92b8467e77379fdf1e96caacd97ce4b2b8",
+      "sourceFile": "native-stills/swiftui/glass-segmented-control.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-search-bar",
+      "sourceKind": "still",
+      "sourceSha256": "d168d29789a983668f8ee112ceb871404f89e12ad66b9be6e53526d31833ebd4",
+      "sourceFile": "native-stills/swiftui/glass-search-bar.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-sheet",
+      "sourceKind": "still",
+      "sourceSha256": "6e6074987bcfc436afd2608b45e136e325632e585b6085443324cb49e42e1c1e",
+      "sourceFile": "native-stills/swiftui/glass-sheet.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-morphing-controls",
+      "sourceKind": "still",
+      "sourceSha256": "fd516c0d3d7bbcbefd3654affd5e797bcd4baadb6a34c6eea0646d698a810d6a",
+      "sourceFile": "native-stills/swiftui/glass-morphing-controls.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-navigation-bar",
+      "sourceKind": "still",
+      "sourceSha256": "1928689385cc9f1e25d7a13e8042458c41479ec638b4333e1cc7c4b406039cf8",
+      "sourceFile": "native-stills/swiftui/glass-navigation-bar.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-tab-bar",
+      "sourceKind": "still",
+      "sourceSha256": "69be71491cc44f929f6bf04180102b29b418304f6ba90a3aae68ddad6ef604b5",
+      "sourceFile": "native-stills/swiftui/glass-tab-bar.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-toolbar",
+      "sourceKind": "still",
+      "sourceSha256": "67ce90acc8701532680eb519a4632271b0a0a90cae9298549858f6006c502694",
+      "sourceFile": "native-stills/swiftui/glass-toolbar.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    },
+    {
+      "componentId": "glass-button",
+      "sourceKind": "still",
+      "sourceSha256": "6c0c4a30c75404318f26b20859ec37089d8ce71bd442f5d16e5fd6ebac1e5acc",
+      "sourceFile": "native-stills/swiftui/glass-button.png",
+      "sourceWidth": 1206,
+      "sourceHeight": 2622,
+      "sourceDevice": "iPhone 16 Pro (iOS 26.2 simulator)",
+      "actualWiderNativeIslandVerified": false,
+      "proof": null
+    }
+  ]
+}

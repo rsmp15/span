@@ -19,3 +19,30 @@ expected=dilated.crop((72,69,1278,2691));actual=Image.open(mask)
 assert actual.size==(1206,2622) and actual.mode=="RGBA" and ImageChops.difference(actual.getchannel("A"),expected).getbbox() is None
 assert expected.histogram()[255]==3105144
 print("PASS exact owner connected aperture geometry 72,69,1206,2622; original PNG unchanged, mask excludes exterior and original hardware island")
+
+# The hardware island is a disconnected non-transparent source component wholly inside the exact aperture.
+positive=owner.getchannel("A").point([255 if n>0 else 0 for n in range(256)])
+ImageDraw.floodfill(positive,(675,180),128)
+island=positive.point([255 if n==128 else 0 for n in range(256)])
+assert island.getbbox()==(533,111,817,221) and island.histogram()[255]==28403
+filled=ImageChops.lighter(interior,island)
+assert filled.getbbox()==interior.getbbox() and filled.histogram()[255]-interior.histogram()[255]==27674
+def underdraw(image):
+    out=image.copy()
+    for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]:
+        out=ImageChops.lighter(out,ImageChops.offset(image,dx,dy))
+    return out
+native_screen=root/"user-iphone-native-island-screen-mask.png"
+rim=root/"user-iphone-hardware-rim-mask.png"
+assert sha(native_screen)=="8b26cf00bb17bc44b55b72195942ce500d7a2489c0ada2873daa0254dcc22303"
+assert sha(rim)=="8e3ada20715a3880b5b2235a06a259e11c782e7d740797c92291458d12b69a14"
+native_expected=underdraw(filled).crop((72,69,1278,2691))
+assert ImageChops.difference(Image.open(native_screen).getchannel("A"),native_expected).getbbox() is None
+removed=underdraw(island)
+# Every original nontransparent pixel outside precisely the disconnected island stays available.
+original_nontransparent=owner.getchannel("A").point([255 if n>0 else 0 for n in range(256)])
+other_hardware=ImageChops.subtract(original_nontransparent,island)
+assert ImageChops.multiply(removed,other_hardware).getbbox() is None
+rim_expected=ImageChops.invert(removed)
+assert ImageChops.difference(Image.open(rim).getchannel("A"),rim_expected).getbbox() is None
+print("PASS native-island reveal fills only original disconnected hardware island hole; rim mask never suppresses any other original nontransparent hardware pixel")

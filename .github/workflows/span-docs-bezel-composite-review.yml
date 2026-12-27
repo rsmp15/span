@@ -32,12 +32,13 @@ jobs:
               assert (public/"native-videos/manifest.json").is_file() and (public/"native-stills/manifest.json").is_file()
               Path("packages/docs-web/src/native-stills.json").write_bytes((public/"native-stills/manifest.json").read_bytes())
           PY
-      - name: Verify the exact supplied PNG and connected alpha aperture mask
+      - name: Verify exact supplied PNG, source-derived masks and all real native iOS island identities
         working-directory: packages/docs-web
         run: |
           python3 -m venv /tmp/span-aperture
           /tmp/span-aperture/bin/pip -q install --disable-pip-version-check Pillow==12.0.0
           /tmp/span-aperture/bin/python scripts/verify-bezel-aperture.py
+          /tmp/span-aperture/bin/python scripts/verify-native-island-evidence.py
       - name: Install exact React docs dependencies
         working-directory: packages/docs-web
         run: |

@@ -22,12 +22,14 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
   const r=el.getBoundingClientRect(),b=el.querySelector("[data-owner-supplied-bezel]").getBoundingClientRect(),st=el.closest(".native-landscape-stage,.native-thumbnail-stage").getBoundingClientRect(),content=el.querySelector(".native-device-content"),source=content.querySelector("video,img[data-native-thumbnail],img[data-native-still-thumbnail],img[data-native-still-image]"),c=content.getBoundingClientRect();
   const dim=source?(source.tagName==="VIDEO"?[source.videoWidth,source.videoHeight]:[source.naturalWidth,source.naturalHeight]):[0,0];
   const screen=el.querySelector(".native-device-screen"),sr=screen.getBoundingClientRect(),cs=getComputedStyle(el),sc=getComputedStyle(content),matrix=new DOMMatrixReadOnly(cs.transform==="none"?undefined:cs.transform),cw=parseFloat(sc.width),ch=parseFloat(sc.height);
-  return {r:{x:r.x,y:r.y,w:r.width,h:r.height},b:{x:b.x,y:b.y,w:b.width,h:b.height},stage:{x:st.x,y:st.y,w:st.width,h:st.height},screen:{x:sr.x,y:sr.y,w:sr.width,h:sr.height,mask:getComputedStyle(screen).maskImage},content:{x:c.x,y:c.y,w:c.width,h:c.height,baseW:cw,baseH:ch,transform:sc.transform},dim,sourcePlatform:el.dataset.sourcePlatform,clip:getComputedStyle(screen).overflow,outerTransform:cs.transform,scale:matrix.a,scaleY:matrix.d,skewX:matrix.c,skewY:matrix.b};
+  return {r:{x:r.x,y:r.y,w:r.width,h:r.height},b:{x:b.x,y:b.y,w:b.width,h:b.height},stage:{x:st.x,y:st.y,w:st.width,h:st.height},screen:{x:sr.x,y:sr.y,w:sr.width,h:sr.height,mask:getComputedStyle(screen).maskImage},content:{x:c.x,y:c.y,w:c.width,h:c.height,baseW:cw,baseH:ch,transform:sc.transform},dim,sourcePlatform:el.dataset.sourcePlatform,islandPresentation:el.dataset.islandPresentation,sourceIdentity:el.dataset.nativeSourceIdentity,hardwareMask:getComputedStyle(el.querySelector("[data-owner-supplied-bezel]")).maskImage,clip:getComputedStyle(screen).overflow,outerTransform:cs.transform,scale:matrix.a,scaleY:matrix.d,skewX:matrix.c,skewY:matrix.b};
  });
  assert.ok(geom.r.w>50&&geom.r.h>100&&Math.abs(geom.r.w/geom.r.h-1350/2760)<.012,label+" exact frame aspect");
  assert.ok(Math.abs(geom.r.x-geom.b.x)<1.1&&Math.abs(geom.r.y-geom.b.y)<1.1&&Math.abs(geom.r.w-geom.b.w)<1.1&&Math.abs(geom.r.h-geom.b.h)<1.1,label+" hardware covers complete outer frame");
  assert.ok(geom.r.x>=geom.stage.x-1&&geom.r.y>=geom.stage.y-1&&geom.r.x+geom.r.w<=geom.stage.x+geom.stage.w+1&&geom.r.y+geom.r.h<=geom.stage.y+geom.stage.h+1,label+" frame is not clipped by stage");
- assert.ok(geom.clip==="hidden"&&geom.screen.mask.includes("user-iphone-screen-mask.png")&&geom.content.transform==="none",label+" exact connected source aperture mask and no screen-only transform");
+ assert.ok(geom.clip==="hidden"&&geom.content.transform==="none",label+" exact aperture clipping and no screen-only transform");
+ if(geom.islandPresentation==="recorded-native")assert(geom.sourcePlatform==="ios"&&geom.screen.mask.includes("user-iphone-native-island-screen-mask.png")&&geom.hardwareMask.includes("user-iphone-hardware-rim-mask.png"),label+" genuine native island shown; only duplicate owner island overlay suppressed");
+ else assert(geom.screen.mask.includes("user-iphone-screen-mask.png")&&geom.hardwareMask==="none",label+" unchanged provided hardware island");
  assert.ok(Math.abs(geom.scale-geom.scaleY)<.0001&&Math.abs(geom.skewX)<.0001&&Math.abs(geom.skewY)<.0001&&geom.scale>=.999&&geom.scale<=1.421,label+" single uniform composite matrix");
  assert.ok(Math.abs(geom.content.w/geom.content.baseW-geom.scale)<.025&&Math.abs(geom.content.h/geom.content.baseH-geom.scale)<.025,label+" hardware and actual source share identical scale");
  assert.ok(Math.abs((geom.screen.x-geom.r.x)/geom.r.w-72/1350)<.006&&Math.abs((geom.screen.y-geom.r.y)/geom.r.h-69/2760)<.006&&Math.abs(geom.screen.w/geom.r.w-1206/1350)<.006&&Math.abs(geom.screen.h/geom.r.h-2622/2760)<.006,label+" exact transparent aperture geometry");
@@ -44,7 +46,7 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
    const r=el.getBoundingClientRect(),source=el.querySelector("[data-owner-supplied-bezel]"),style=getComputedStyle(el),matrix=new DOMMatrixReadOnly(style.transform==="none"?undefined:style.transform),w=r.width/matrix.a,h=r.height/matrix.d,left=r.x+r.width/2-matrix.e-w/2,top=r.y+r.height/2-matrix.f-h/2;
    const div=document.createElement("div");div.id="span-independent-bezel-raster-reference";div.setAttribute("aria-hidden","true");
    Object.assign(div.style,{position:"fixed",left:left+"px",top:top+"px",width:w+"px",height:h+"px",transform:style.transform,transformOrigin:"center center",zIndex:"2147483647",background:"rgb(255,0,255)",margin:"0",padding:"0",border:"none",overflow:"hidden",pointerEvents:"none"});
-   const im=new Image();im.src=source.getAttribute("src");Object.assign(im.style,{position:"absolute",inset:"0",width:"100%",height:"100%",objectFit:"fill",display:"block",margin:"0",padding:"0",border:"none"});div.append(im);document.body.append(div);
+   const im=new Image();im.src=source.getAttribute("src");const ownerStyle=getComputedStyle(source);Object.assign(im.style,{position:"absolute",inset:"0",width:"100%",height:"100%",objectFit:"fill",display:"block",margin:"0",padding:"0",border:"none",maskImage:ownerStyle.maskImage,maskMode:"alpha",maskSize:"100% 100%",maskRepeat:"no-repeat"});div.append(im);document.body.append(div);
   });
   const reference=page.locator("#span-independent-bezel-raster-reference");
   let magenta,green;
@@ -84,20 +86,22 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
 
 const manifest=JSON.parse(await readFile(new URL("../public/native-videos/manifest.json",import.meta.url),"utf8"));
 const events=JSON.parse(await readFile(new URL("../src/native-presentation-events.json",import.meta.url),"utf8"));
+const islandEvidence=JSON.parse(await readFile(new URL("../public/frames/native-island-source-evidence.json",import.meta.url),"utf8"));assert(islandEvidence.entries.filter(x=>x.actualWiderNativeIslandVerified&&x.sourceKind==="recording").length===117&&islandEvidence.entries.filter(x=>!x.actualWiderNativeIslandVerified&&x.sourceKind==="still").length===27);
 const event=events.find(x=>x.componentId==="button"&&x.framework==="kotlin"&&!x.nativeMarker);
 const clip=manifest.videos.find(x=>x.componentId==="button"&&x.framework==="kotlin");
 assert(event&&clip&&event.sourceSha256===clip.sha256&&event.responseMs+1300<clip.durationMs,"Exact native guide identity");
 async function actualMaskSentinel(page,phone,label){
  // Test-only sentinel under the exact connected mask: no change to captured media or visual presentation evidence.
+ const nativeIsland=await phone.getAttribute("data-island-presentation")==="recorded-native";
  const backup=await phone.evaluate(el=>{const screen=el.querySelector(".native-device-screen"),content=el.querySelector(".native-device-content");const old=[screen.style.background,content.style.visibility];screen.style.background="rgb(255, 0, 255)";content.style.visibility="hidden";return old;});
  let png;
  try{png=await phone.screenshot({path:"test-output/aperture-sentinel-"+label+".png"});}
  finally{await phone.evaluate((el,old)=>{el.querySelector(".native-device-screen").style.background=old[0];el.querySelector(".native-device-content").style.visibility=old[1];},backup);}
- const proof=await page.evaluate(async base64=>{
+ const proof=await page.evaluate(async({base64,nativeIsland})=>{
   const image=new Image();image.src="data:image/png;base64,"+base64;await image.decode();const c=document.createElement("canvas");c.width=image.naturalWidth;c.height=image.naturalHeight;const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(image,0,0);
   const sample=(x,y)=>{const px=Math.round(x/1350*c.width),py=Math.round(y/2760*c.height);const vals=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const p=ctx.getImageData(px+dx,py+dy,1,1).data;vals.push(p[0]>230&&p[1]<25&&p[2]>230?1:0);}return vals.reduce((a,b)=>a+b,0);};
-  return {width:c.width,height:c.height,inside:[sample(675,500),sample(200,300),sample(300,100),sample(675,2650)],outside:[sample(80,100),sample(20,20),sample(100,100),sample(675,180)]};
- },png.toString("base64"));
+  return {width:c.width,height:c.height,inside:[sample(675,500),sample(200,300),sample(300,100),sample(675,2650),...(nativeIsland?[sample(675,180)]:[])],outside:[sample(80,100),sample(20,20),sample(100,100),...(nativeIsland?[]:[sample(675,180)])],nativeIsland};
+ },{base64:png.toString("base64"),nativeIsland});
  assert.ok(proof.inside.every(n=>n>=7)&&proof.outside.every(n=>n===0),label+" actual mask interior/exterior/Dynamic Island pixels "+JSON.stringify(proof));
  return proof;
 }
@@ -116,6 +120,27 @@ async function seekActual(video,ms){
  await video.evaluate(async(v,t)=>{v.pause();if(Math.abs(v.currentTime-t/1000)>.002){await new Promise((ok,rej)=>{const timer=setTimeout(()=>rej(Error("Real video seek timeout")),10000);v.addEventListener("seeked",()=>{clearTimeout(timer);ok();},{once:true});v.currentTime=t/1000;});}if(v.readyState<2)await new Promise(ok=>v.addEventListener("loadeddata",ok,{once:true}));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},ms);
  return await video.evaluate(v=>v.currentTime*1000);
 }
+async function verifyRecordedIsland(page,phone,label){
+ const identity=await phone.getAttribute("data-native-source-identity"),source=islandEvidence.entries.find(x=>x.sourceSha256===identity&&x.actualWiderNativeIslandVerified);
+ assert(source&&source.sourceKind==="recording",label+" exact checksum-bound wider native island evidence");
+ await expect(phone).toHaveAttribute("data-island-presentation","recorded-native");
+ const screenshot=await page.screenshot({path:"test-output/native-island-"+label+".png"});
+ const proof=await phone.evaluate(async(el,{png,bbox})=>{
+  const content=el.querySelector(".native-device-content"),video=content.querySelector("video"),rect=content.getBoundingClientRect(),im=new Image();im.src="data:image/png;base64,"+png;await im.decode();
+  const w=im.naturalWidth,h=im.naturalHeight,sx=w/innerWidth,sy=h/innerHeight;
+  const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  const x=Math.floor((rect.x+(bbox[0]-20)*rect.width/video.videoWidth)*sx),y=Math.floor((rect.y+(bbox[1]-10)*rect.height/video.videoHeight)*sy),right=Math.ceil((rect.x+(bbox[2]+20)*rect.width/video.videoWidth)*sx),bottom=Math.ceil((rect.y+(bbox[3]+10)*rect.height/video.videoHeight)*sy),rw=right-x,rh=bottom-y;
+  ctx.drawImage(im,0,0);const actual=ctx.getImageData(x,y,rw,rh).data;ctx.clearRect(0,0,w,h);
+  ctx.drawImage(video,rect.x*sx,rect.y*sy,rect.width*sx,rect.height*sy);const expected=ctx.getImageData(x,y,rw,rh).data;
+  let total=0,agreement=0,dark=0;for(let i=0;i<actual.length;i+=4){
+   for(let c=0;c<3;c++)total+=Math.abs(actual[i+c]-expected[i+c]);
+   const a=Math.max(actual[i],actual[i+1],actual[i+2])<55,b=Math.max(expected[i],expected[i+1],expected[i+2])<55;if(a===b)agreement++;if(b)dark++;
+  }
+  return {width:rw,height:rh,mae:total/(rw*rh*3),shapeAgreement:agreement/(rw*rh),actualNativeDarkPixels:dark,sourceWidth:video.videoWidth,sourceHeight:video.videoHeight};
+ },{png:screenshot.toString("base64"),bbox:source.proof.sourceBoundingBoxPx});
+ assert(proof.actualNativeDarkPixels>40&&proof.mae<12&&proof.shapeAgreement>.94,label+" original native island pixel silhouette, no duplicate overlay "+JSON.stringify(proof));return proof;
+}
+
 async function verifyPhysicalSourceEdge(page,phone,label){
  const geometry=await phone.evaluate(el=>{
   const c=el.querySelector(".native-device-content"),v=c.querySelector("video"),r=c.getBoundingClientRect();
@@ -151,6 +176,7 @@ try{
   const galleryBase=await verifyProvidedBezel(p,gallery,"composite-"+width+"-"+theme+"-gallery-rest",true);
   if(desktop){await card.hover();await expect(gallery).toHaveAttribute("data-guided-thumb","true");await expect.poll(()=>gallery.evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(1.22,2);const g=await verifyProvidedBezel(p,gallery,"composite-"+width+"-"+theme+"-gallery-zoom",true);assert(g.scale>1.2&&Math.abs(g.r.w/galleryBase.r.w-g.content.w/galleryBase.content.w)<.025);}
   await p.screenshot({path:"test-output/composite-"+width+"-"+theme+"-gallery-viewport.png"});
+  await p.locator("#native-thumbnail-framework").selectOption("swiftui");await expect(gallery).toHaveAttribute("data-source-platform","ios");await expect(gallery).toHaveAttribute("data-island-presentation","recorded-native");await card.scrollIntoViewIfNeeded();const iosGallery=await verifyProvidedBezel(p,gallery,"composite-"+width+"-"+theme+"-ios-gallery",true);
   // Actual iOS source matching the supplied transparent aperture, including real status bar.
   await p.goto(root+"/?component=checkbox&framework=swiftui&theme="+theme,{waitUntil:"domcontentloaded"});
   let phone=p.locator(".native-phone-frame"),stage=p.locator(".native-landscape-stage"),video=p.locator("#native-preview-panel video"),focus=p.getByRole("button",{name:"Focus component",exact:true});
@@ -158,11 +184,11 @@ try{
   // Reduced motion disables auto-guide only, manual focus is still available without animation.
   await p.emulateMedia({reducedMotion:"reduce"});
   const iosRest=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-ios-rest",true);
-  assert.equal(await phone.getAttribute("data-native-fit"),"matching-aperture");
+  assert.equal(await phone.getAttribute("data-native-fit"),"matching-aperture");const islandRest=await verifyRecordedIsland(p,phone,width+"-"+theme+"-ios-rest");
   await focus.click();await expect(stage).toHaveAttribute("data-focus","true");await expect.poll(()=>phone.evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(1.42,2);
   const iosViewport=await verifyFocusedViewport(p,phone,"composite-"+width+"-"+theme+"-ios-focus");const iosZoom=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-ios-focus",true);
   assert(iosZoom.r.w/iosRest.r.w>1.4&&Math.abs(iosZoom.r.w/iosRest.r.w-iosZoom.content.w/iosRest.content.w)<.025);
-  const aperture=await actualMaskSentinel(p,phone,width+"-"+theme+"-ios-focus");
+  const islandZoom=await verifyRecordedIsland(p,phone,width+"-"+theme+"-ios-focus");const aperture=await actualMaskSentinel(p,phone,width+"-"+theme+"-ios-focus");
   await p.screenshot({path:"test-output/composite-"+width+"-"+theme+"-ios-focus-viewport.png"});
   // Actual unframed source, not a second phone mockup.
   await focus.click();await p.getByRole("button",{name:"Provided phone bezel"}).click();await expect(phone).toHaveAttribute("data-presentation-frame","unframed");await expect(phone.locator("[data-owner-supplied-bezel]")).toHaveCount(0);
@@ -174,7 +200,7 @@ try{
   phone=p.locator(".native-phone-frame");stage=p.locator(".native-landscape-stage");video=p.locator("#native-preview-panel video");
   await stage.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));await expect(stage).toHaveAttribute("data-device-platform","android");
   await expect.poll(()=>video.evaluate(v=>v.readyState),{timeout:15000}).toBeGreaterThanOrEqual(2);await seekActual(video,0);await expect(stage).toHaveAttribute("data-native-presentation","true");
-  const androidRest=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-android-rest",true);
+  await expect(phone).toHaveAttribute("data-island-presentation","provided-hardware");const androidRest=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-android-rest",true);
   const matte=await verifyMatte(p,phone,video,"actual Android "+width+" "+theme);
   // Use actual media PTS seeks, not an invented animation timeline or synthetic source frame.
   const samples=[];
@@ -200,12 +226,12 @@ try{
   const still=p.locator("[data-native-still-image]");await expect(still).toBeVisible();await expect.poll(()=>still.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
   // The actual source image has now settled. Center the real stage as the user scrolls to it, independently verify the complete rest viewport before any screenshot helper.
   await stage.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));const stillRestViewport=await verifyFocusedViewport(p,phone,"composite-"+width+"-"+theme+"-still-rest");
-  const stillRest=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-still-rest",true);
+  await expect(phone).toHaveAttribute("data-island-presentation","provided-hardware");const stillRest=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-still-rest",true);
   await p.getByRole("button",{name:"Focus screenshot",exact:true}).click();await expect.poll(()=>phone.evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(1.42,2);
   const stillFocusViewport=await verifyFocusedViewport(p,phone,"composite-"+width+"-"+theme+"-still-focus");const stillZoom=await verifyProvidedBezel(p,phone,"composite-"+width+"-"+theme+"-still-focus",true);
   assert(stillZoom.r.w/stillRest.r.w>1.4&&Math.abs(stillZoom.r.w/stillRest.r.w-stillZoom.content.w/stillRest.content.w)<.025);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-  rows.push({width,theme,gallery:galleryBase,iosRest,iosZoom,iosViewport,aperture,unframed,androidRest,matte,samples,stillRest,stillZoom,stillRestViewport,stillFocusViewport});await ctx.close();
+  rows.push({width,theme,gallery:galleryBase,iosGallery,iosRest,iosZoom,iosViewport,islandRest,islandZoom,aperture,unframed,androidRest,matte,samples,stillRest,stillZoom,stillRestViewport,stillFocusViewport});await ctx.close();
  }
  await writeFile("test-output/bezel-composite-proof.json",JSON.stringify({bezelSha256:bezelSha,screenMaskSha256:maskSha,sourceGuideSha256:event.sourceSha256,sourceGuideResponseMs:event.responseMs,rows},null,2)+"\n");
  console.log("PASS real complete source+hardware zoom, exact alpha aperture, actual source-edge matte and responsive galleries/detail at 320/390/430/1440 dark+light");

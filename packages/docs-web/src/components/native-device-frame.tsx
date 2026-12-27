@@ -1,12 +1,14 @@
 "use client";
 
 import {useEffect,useRef,useState,type CSSProperties,type ReactNode} from "react";
+import nativeIslandVerifiedShas from "../native-island-verified-shas.json";
 
 /** The owner-supplied hardware is unchanged; the mask is derived from its connected transparent screen only. */
 export const suppliedDeviceBezel="./frames/user-iphone-bezel.png";
 export const suppliedScreenMask="./frames/user-iphone-screen-mask.png";
 const frameAspect="1350/2760";
 const apertureRatio=1206/2622;
+const nativeIslandHashes=new Set(nativeIslandVerifiedShas);
 type Props={kind:"gallery"|"detail";sourceWidth:number;sourceHeight:number;sourcePlatform:"ios"|"android";sourceTheme?:string;sourceIdentity?:string;framed?:boolean;guided?:boolean;style?:CSSProperties;children:ReactNode};
 
 /** Use actual native image or decoded video edge samples for a neutral letterbox matte, never invented phone UI. */
@@ -31,6 +33,8 @@ export function NativeDeviceFrame({kind,sourceWidth,sourceHeight,sourcePlatform,
  // Fit unchanged native source inside the actual 1206×2622 transparent screen. Never stretch or crop the recording.
  const fit:CSSProperties=!framed?{width:"100%",height:"100%"}:ratio<=apertureRatio?{width:(ratio/apertureRatio*100)+"%",height:"100%"}:{width:"100%",height:(apertureRatio/ratio*100)+"%"};
  const mismatch=framed&&Math.abs(ratio/apertureRatio-1)>.005;
+ // Only exact native recording digests with measured genuine wider iOS islands use the source island.
+ const nativeIsland=Boolean(framed&&sourcePlatform==="ios"&&sourceIdentity&&nativeIslandHashes.has(sourceIdentity));
  const actualMatte=matte?.identity===sourceIdentity?matte?.color:null;
  useEffect(()=>{
   const el=content.current;if(!el||!mismatch)return;
@@ -46,7 +50,7 @@ export function NativeDeviceFrame({kind,sourceWidth,sourceHeight,sourcePlatform,
   inspect();return ()=>{stopped=true;observer.disconnect();el.removeEventListener("load",inspect,true);el.removeEventListener("loadeddata",inspect,true);};
  },[mismatch,sourceIdentity]);
  const frameStyle={aspectRatio:framed?frameAspect:sourceWidth+"/"+sourceHeight,"--native-letterbox-matte":actualMatte??(sourceTheme==="light"?"rgb(245, 245, 245)":"rgb(10, 10, 10)"),...style} as CSSProperties;
- return <div className={kind==="gallery"?"native-thumbnail-phone":"native-phone-frame"} data-supplied-bezel={framed?"true":"false"} data-presentation-frame={framed?"provided":"unframed"} data-source-platform={sourcePlatform} data-native-fit={mismatch?"source-aspect":"matching-aperture"} data-native-matte-source={actualMatte?"actual-edge":sourceTheme?"recorded-theme":"neutral"} data-guided-thumb={kind==="gallery"?(guided?"true":"false"):undefined} style={frameStyle}>
+ return <div className={kind==="gallery"?"native-thumbnail-phone":"native-phone-frame"} data-supplied-bezel={framed?"true":"false"} data-presentation-frame={framed?"provided":"unframed"} data-source-platform={sourcePlatform} data-island-presentation={nativeIsland?"recorded-native":"provided-hardware"} data-native-source-identity={sourceIdentity} data-native-fit={mismatch?"source-aspect":"matching-aperture"} data-native-matte-source={actualMatte?"actual-edge":sourceTheme?"recorded-theme":"neutral"} data-guided-thumb={kind==="gallery"?(guided?"true":"false"):undefined} style={frameStyle}>
   <div className="native-device-screen"><div ref={content} className="native-device-content" style={fit}>{children}</div></div>
   {framed&&<img className="native-device-bezel" src={suppliedDeviceBezel} alt="" aria-hidden="true" width={1350} height={2760} loading={kind==="gallery"?"lazy":"eager"} decoding="async" data-owner-supplied-bezel/>}
  </div>;
