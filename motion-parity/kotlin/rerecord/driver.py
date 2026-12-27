@@ -44,18 +44,18 @@ def agent_activity_sequence(cid,data):
         native.touch(first);time.sleep(.9);native.touch(second);time.sleep(.9);native.touch(third)
     return data,first,second,action,'present',cid,'toggle-sequence'
 
-def qualify(cid,theme,output,repair=False):
+def qualify(cid,theme,output,repair=False,sampled_only=False,attempts=2):
     native.THEME=theme
     output=output/theme;output.mkdir(exist_ok=True);(output/'kotlin').mkdir(exist_ok=True)
     last=None
-    for attempt in range(2):
+    for attempt in range(attempts):
         try:
             native.shell('cmd','uimode','night','yes' if theme=='dark' else 'no')
             kwargs={} if cid in native.PLAY else dict(prepare_action=core.prepare,reader=core.state,validator=core.valid) if cid in core.IDS else general.kwargs(cid)
             if repair and cid=='glass-toolbar':kwargs=dict(prepare_action=toolbar_sequence)
             if repair and cid=='date-picker':kwargs=dict(prepare_action=date_dialog_sequence)
             if repair and cid=='motion-agent-activity':kwargs=dict(prepare_action=agent_activity_sequence,reader=general.observed,validator=lambda a,b:a==b)
-            e=native.capture(cid,output,sampled=attempt>0 or kwargs.get('presentation',False),**kwargs)
+            e=native.capture(cid,output,sampled=sampled_only or attempt>0 or kwargs.get('presentation',False),**kwargs)
             e['file']=theme+'/'+e['file']
             e['apkSourceRun']=os.environ.get('SPAN_APK_SOURCE_RUN',os.environ['GITHUB_RUN_ID']);e['apkSha256']=os.environ.get('SPAN_APK_SHA256')
             e['nativeTouchSettings']={'show_touches':0,'pointer_location':0}
@@ -75,7 +75,7 @@ def qualify(cid,theme,output,repair=False):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True)
     p.add_argument('--batch',type=int,choices=tuple(BATCHES),default=2);p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=4)
-    p.add_argument('--ids',nargs='+');p.add_argument('--pairs',nargs='+');p.add_argument('--repair',action='store_true');p.add_argument('--themes',nargs='+',choices=['light','dark'],default=['light','dark'])
+    p.add_argument('--ids',nargs='+');p.add_argument('--pairs',nargs='+');p.add_argument('--repair',action='store_true');p.add_argument('--sampled-only',action='store_true');p.add_argument('--attempts',type=int,choices=[1,2],default=2);p.add_argument('--themes',nargs='+',choices=['light','dark'],default=['light','dark'])
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     native.shell('wm','size','720x1280');native.shell('wm','density','200');native.awake()
     for key in ('window_animation_scale','transition_animation_scale','animator_duration_scale'):native.shell('settings','put','global',key,'1')
@@ -89,7 +89,7 @@ def main():
         (a.output/'manifest.json').write_text(json.dumps({'schemaVersion':2,'productSourceCommit':native.PRODUCT_SOURCE,
             'captureHarnessCommit':os.environ['GITHUB_SHA'],'batch':a.batch,'themes':sorted(set(t for _,t in pairs)),'videos':entries,'errors':errors,'planned':[t+'/'+c for c,t in pairs]},indent=2)+'\n')
     for index,(cid,theme) in enumerate(pairs):
-        e,err=qualify(cid,theme,a.output,a.repair)
+        e,err=qualify(cid,theme,a.output,a.repair,a.sampled_only,a.attempts)
         if e:entries.append(e);print('ACCEPTED',theme,cid,e['durationMs'],e['recording']['originalPresentationFrameCount'],flush=True)
         else:
             errors[theme+'/'+cid]=err

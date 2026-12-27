@@ -1,0 +1,50 @@
+name: Kotlin actual dual-theme re-record batch 7
+on:
+  push:
+    branches: ['feat/kotlin-rerecord-batch7']
+    paths: ['motion-parity/kotlin/rerecord/**', '.github/workflows/kotlin-rerecord-batch7.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: span-compose-debug-apk
+          path: capture-apk
+          repository: rsmp15/span
+          github-token: ${{ github.token }}
+          run-id: '52050361816'
+      - name: Exact immutable native APK and actual capture tools
+        run: |
+          echo 'f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e  capture-apk/catalog-debug.apk' | sha256sum -c -
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python3 -c "import PIL" || python3 -m pip install --user Pillow
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: false
+          script: |
+            adb install -r capture-apk/catalog-debug.apk
+            if [ "${{ matrix.shard }}" = "4" ]; then bash motion-parity/reference/android-helper/install.sh && SPAN_NATIVE_SDK_DUMP=1 SPAN_APK_SOURCE_RUN=52050361816 SPAN_APK_SHA256=f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e python3 motion-parity/kotlin/rerecord/driver.py --batch 7 --pairs dark/date-picker --repair --sampled-only --attempts 1 --output rerecord; elif [ "${{ matrix.shard }}" = "5" ]; then SPAN_RECOVER_LAUNCHER_ANR=1 SPAN_APK_SOURCE_RUN=52050361816 SPAN_APK_SHA256=f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e python3 motion-parity/kotlin/rerecord/driver.py --batch 7 --pairs light/motion-donut dark/motion-donut light/motion-image-generation dark/motion-image-generation light/motion-like-button dark/motion-like-button light/motion-lock-toggle dark/motion-lock-toggle --repair --sampled-only --attempts 1 --output rerecord; else SPAN_APK_SOURCE_RUN=52050361816 SPAN_APK_SHA256=f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e python3 motion-parity/kotlin/rerecord/driver.py --batch 7 --shard ${{ matrix.shard }} --shards 4 --output rerecord; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: kotlin-dual-theme-batch7-shard-${{ matrix.shard }}
+          path: rerecord/
+          if-no-files-found: warn

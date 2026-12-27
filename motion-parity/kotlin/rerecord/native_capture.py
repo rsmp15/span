@@ -2,7 +2,7 @@
 """Record actual user-facing Kotlin glass and advanced component interactions.
 Actual native screenrecord VFR, or measured native framebuffer samples when the headless encoder omits static intervals. No synthetic motion, speed adjustment or interpolation.
 """
-import argparse, hashlib, json, os, pathlib, re, subprocess, tempfile, time, threading, xml.etree.ElementTree as ET, shutil, zipfile, io
+import argparse, hashlib, json, os, pathlib, re, subprocess, tempfile, time, threading, xml.etree.ElementTree as ET, shutil, zipfile, io, base64
 from PIL import Image, ImageChops, ImageStat
 from winscope import read_winscope
 from datetime import datetime, timezone
@@ -65,12 +65,18 @@ def shell(*args,**kwargs):
     return result
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def xml():
+    if os.environ.get('SPAN_NATIVE_SDK_DUMP')=='1':
+        result=adb('shell','am','instrument','-w','-r','-e','action','dump','dev.span.nativecapture/.CaptureInstrumentation',timeout=25)
+        prefix='INSTRUMENTATION_RESULT: span_xml_base64='
+        encoded=next((line[len(prefix):].strip() for line in result.splitlines() if line.startswith(prefix)),None)
+        if not encoded or 'INSTRUMENTATION_CODE: -1' not in result:raise RuntimeError('Actual SDK active-root hierarchy failed '+result[-900:])
+        return base64.b64decode(encoded).decode('utf-8')
     path='/sdcard/span-expanded.xml'
     shell('rm','-f',path)
     result=shell('uiautomator','dump','--compressed',path,timeout=15)
     if 'ERROR' in result:raise RuntimeError('Actual hierarchy dump failed: '+result)
     return shell('cat',path)
-def nodes(data):return list(ET.fromstring(data).iter('node'))
+def nodes(data):return [x for x in ET.fromstring(data).iter('node') if x.get('visible-to-user','true')!='false']
 def bounds(node):
     b=[int(x) for x in re.findall(r'\d+',node.get('bounds',''))]
     return b if len(b)==4 and b[2]>b[0] and b[3]>b[1] else None
@@ -80,7 +86,7 @@ def find(data,label,actionable=True):
     found=[]
     for n in root.iter('node'):
         b=bounds(n)
-        if not b or field(n,'enabled')=='false':continue
+        if not b or field(n,'enabled')=='false' or field(n,'visible-to-user')=='false':continue
         t=field(n,'text'); d=field(n,'content-desc');rid=field(n,'resource-id');cls=field(n,'class')
         if label==rid or rid.endswith('/'+label):rank=0
         elif label in (t,d):rank=1
@@ -143,6 +149,14 @@ def launch(component):
             data=xml();last=data
             title=' '.join(w.capitalize() if w!='otp' else 'OTP' for w in component.removeprefix('motion-').split('-'))
             labels=[field(x,'text') for x in nodes(data)]
+            # A real observed OS dialog may block the resumed gallery on an
+            # unhealthy runner. Only in the approved missing-only repair, close
+            # the positively identified Pixel Launcher ANR at its live bounds.
+            if os.environ.get('SPAN_RECOVER_LAUNCHER_ANR')=='1' and "Pixel Launcher isn't responding" in labels:
+                target=find(data,'Close app')
+                print('Observed Pixel Launcher ANR before native recording; closing actual dialog at',target,flush=True)
+                touch(target);time.sleep(.8)
+                continue
             library=('SPAN / GLASS' if component.startswith('glass-') and component!='glass-view' else
                 'SPAN / ADVANCED' if component in ('autocomplete','combo-box','morph-tabs','number-stepper','progress-bar','progress-circle','date-picker','flip-card','timeline','model-selector','chat-attachment','motion-parallax-carousel','motion-stack-carousel','motion-swipe-actions','motion-draggable-card') else
                 'SPAN / MOTION' if component.startswith('motion-') else 'SPAN / CORE')
@@ -403,7 +417,7 @@ def capture(component,dest,sampled=False,prepare_action=action_for,reader=actual
                     device=dict(platform='android',name=shell('getprop','ro.product.model'),osVersion=shell('getprop','ro.build.version.release'),simulator=True),
                     interaction=f'Native {kind}; actual state {before!r} → {actual!r}',durationMs=duration,width=720,height=1280,
                     bytes=path.stat().st_size,sha256=sha(path),capturedAt=datetime.now(timezone.utc).isoformat(),theme=THEME,themeProof={'before':initial_theme,'after':final_theme,'actualThemeRoute':'span-capture-'+THEME,'actualInitialImeDismissed':INITIAL_IME_DISMISSED},
-                    presentationOnly=presentation,autonomousMotionEvidence={'originalDistinctDecodedFrames':unique} if autonomous else None,visualOnlyEvidence=visual_only,transientVisualEvidence=transient,actualTransientRoiProof=transient_proof,actualBeforeAfterMeanRGBDifference=actual_change,actualEndpointPixelEvidence=actual_endpoint,geometryBasis=GEOMETRY_BASIS,actualNativeInputs=INPUTS,actualDynamicTargetBounds=ACTUAL_DYNAMIC_BOUNDS,clickOverlay='none in raw or native presentation derivative',
+                    presentationOnly=presentation,autonomousMotionEvidence={'originalDistinctDecodedFrames':unique} if autonomous else None,visualOnlyEvidence=visual_only,transientVisualEvidence=transient,actualTransientRoiProof=transient_proof,actualBeforeAfterMeanRGBDifference=actual_change,actualEndpointPixelEvidence=actual_endpoint,geometryBasis=GEOMETRY_BASIS,actualHierarchyMethod=('Android SDK UiAutomation active root, verified instrumentation' if os.environ.get('SPAN_NATIVE_SDK_DUMP')=='1' else 'Android UIAutomator actual native hierarchy'),actualNativeInputs=INPUTS,actualDynamicTargetBounds=ACTUAL_DYNAMIC_BOUNDS,clickOverlay='none in raw or native presentation derivative',
                     rawEvidence={'nativeFrameClockStatus':native_clock.get('status') if native_clock else 'SAMPLED_HOST_MONOTONIC_MIDPOINT','file':str(rawfile.relative_to(dest)),'sha256':sha(rawfile),'frameReceipt':str(raw_receipt.relative_to(dest)),'frameReceiptSha256':sha(raw_receipt),'actualFramebufferArchive':str(sampled_zip.relative_to(dest)) if sampled_zip else None,'actualFramebufferArchiveSha256':sha(sampled_zip) if sampled_zip else None},
                     gestureBoundsPx=b,secondaryGestureBoundsPx=second,gestureDispatchSecondsAfterHostRecordStart=dispatch,
                     recording=dict(primaryPresentationMode='byte-identical original raw H264',rawPresentationExtentMs=round(raw_extent*1000,6),presentationExtentMs=round(raw_extent*1000,6),rawFinalPacketDurationMs=round(last_interval,6),presentationFinalPacketDurationMs=round(last_interval,6),terminalSampleIntervalDeltaMs=0,terminalActualScreenshotMeanRGBDifference=end_diff,nativeSourceDurationMs=round(dur*1000),timelineScale=1.0,normalizedDurationMs=duration,finalFrameHoldMs=0,
