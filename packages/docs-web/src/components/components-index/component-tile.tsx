@@ -55,7 +55,7 @@ export function ComponentTile({item,entry,framework,still,framed=true}: {item: C
   const link=item.href+(framework!=="flutter"||item.nativeOnly?"&framework="+framework:"");
   const title = (
     <span className="order-1 flex h-5 min-w-0 items-center gap-2 text-sm font-medium text-(--docs-fg) sm:order-2">
-      <span className="truncate">{item.title}</span>
+      <span className="truncate">{item.title.replace(/^Motion /,"")}</span>
     </span>
   );
 
@@ -74,7 +74,7 @@ export function ComponentTile({item,entry,framework,still,framed=true}: {item: C
               {visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}
             </NativeDeviceFrame>
           </div>
-          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} · {entry.device.platform==="ios"?"iOS":"Android"} {entry.interaction.startsWith("Native example presentation")?"native presentation":"native recording"}{entry.theme?" · "+(entry.theme==="dark"?"Dark":"Light")+" capture":""}{guided?" · guided focus":animate?" · animated thumbnail":""}</span>
+          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} · {entry.device.platform==="ios"?"iOS":"Android"} </span>
         </> : still ? <div className="native-thumbnail-stage" data-device-platform={still.device.platform}>
           <NativeDeviceFrame kind="gallery" framed={framed} sourceWidth={stillMedia?.width??still.width} sourceHeight={stillMedia?.height??still.height} sourcePlatform={still.device.platform} sourceIdentity={still.sha256}>
             {visible&&stillMedia&&!stillOriginalFailed&&<img alt="" data-native-still-thumbnail={optimizedStill?"optimized":"original"} className="block size-full object-contain" width={stillMedia.width} height={stillMedia.height} loading="lazy" decoding="async" src={"./native-stills/"+stillMedia.file} onError={()=>optimizedStill?setStillThumbFailed(true):setStillOriginalFailed(true)}/>} {visible&&stillOriginalFailed&&<span className="flex size-full items-center justify-center px-2 text-center text-xs text-(--docs-fg-muted)">Native still unavailable</span>}
@@ -96,7 +96,7 @@ export function ComponentTile({item,entry,framework,still,framed=true}: {item: C
           src={item.media.dark}
           width={874}
         />
-        </> : <div className="flex flex-col items-center justify-center size-full px-4 text-center gap-2 text-(--docs-fg-muted)" data-native-only-tile><strong>{nativeFrameworkLabels[framework]}</strong><span>{item.availableFrameworks?.includes(framework)?"Source available · native recording pending":"Native source not available for this framework"}</span>{!item.availableFrameworks?.includes(framework)&&<small>Available: {item.availableFrameworks?.map(f=>nativeFrameworkLabels[f]).join(", ")}</small>}</div>}
+        </> : <div className="flex flex-col items-center justify-center size-full px-4 text-center gap-2 text-(--docs-fg-muted)" data-native-only-tile><strong>{nativeFrameworkLabels[framework]}</strong><span>{item.availableFrameworks?.includes(framework)?"View code":"View other platforms"}</span>{!item.availableFrameworks?.includes(framework)&&<small>Available: {item.availableFrameworks?.map(f=>nativeFrameworkLabels[f]).join(", ")}</small>}</div>}
       </DemoFrame>
     </TileLink>
     </div>

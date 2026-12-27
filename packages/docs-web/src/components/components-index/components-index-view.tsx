@@ -14,7 +14,7 @@ import {SearchField, Tabs} from "@heroui/react";
 import {cn} from "../../utils/cn";
 
 import {ComponentTile} from "./component-tile";
-import {nativeStillFor,nativeStills} from "../native-still-preview";
+import {nativeStillFor} from "../native-still-preview";
 import {parseNativeManifest,nativeFrameworkLabels,type NativeFramework,type NativeVideoEntry} from "../../native-video-manifest";
 
 type License = "all" | "interactive" | "display";
@@ -123,7 +123,7 @@ export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
         </SearchField>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 mt-4 text-sm"><label htmlFor="native-thumbnail-framework">Native thumbnails</label><select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>{Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><label htmlFor="native-thumbnail-frame">Presentation</label><select id="native-thumbnail-frame" aria-label="Device presentation frame" className="docs-pill h-8 px-3" value={framed?"provided":"unframed"} onChange={event=>setFramed(event.target.value==="provided")}><option value="provided">Provided phone bezel</option><option value="unframed">Unframed source</option></select><span className="span-setup">Owner-supplied frame presents native captures without changing their source runtime. {[...recordings.values()].filter(entry=>entry.thumbnail).length} native video thumbnails · {nativeStills.filter(s=>s.framework===framework).length} genuine still screenshots · hover or focus to animate recordings. Unavailable thumbnails show React reference images where verified, or source availability for native-only families.</span></div>
+      <div className="flex flex-wrap items-center gap-2 mt-4 text-sm"><label htmlFor="native-thumbnail-framework">Preview platform</label><select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>{Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><label htmlFor="native-thumbnail-frame">Presentation</label><select id="native-thumbnail-frame" aria-label="Device presentation frame" className="docs-pill h-8 px-3" value={framed?"provided":"unframed"} onChange={event=>setFramed(event.target.value==="provided")}><option value="provided">Phone frame</option><option value="unframed">Screen only</option></select></div>
       {visibleCategories.map((category, index) => (
         <CategorySection key={category.id} category={category} isFirst={index === 0} recordings={recordings} framework={framework} framed={framed} />
       ))}

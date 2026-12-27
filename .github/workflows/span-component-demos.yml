@@ -1,0 +1,79 @@
+name: Span component demos
+on:
+  push:
+    branches: ['codex/span-recording-demos']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    defaults:
+      run:
+        working-directory: packages/docs-web
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify all source recordings, cue identities and v20 content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --retry 3 -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/rsmp15/span/actions/artifacts/17979974171/zip -o "$RUNNER_TEMP/v20.zip"
+          echo "a8da98c60f2a1617214cd7072a56bc0bdfe931eba1dba3c6c2ec544c92cfcf7b  $RUNNER_TEMP/v20.zip" | sha256sum -c
+          unzip -qo "$RUNNER_TEMP/v20.zip" -d "$RUNNER_TEMP/v20"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os
+          v=json.load(open('public/native-videos/manifest.json'))['videos']
+          cues=json.load(open('../../tools/demos/cues.json'))
+          assert len(v)==len(cues)==367
+          for c in v:
+              r=cues[c['file']]
+              assert r['source']==c['sha256']==hashlib.sha256((Path('public/native-videos')/c['file']).read_bytes()).hexdigest()
+              assert not (r['marker'] and r['events'])
+              assert all(0<t<c['durationMs'] and 0<x<180 and 0<y<180*c['height']/c['width'] for t,x,y,*_ in r['events']),c['file']
+          print('PASS 367 original recording and cursor plans')
+          PY
+      - name: Build original Next.js shell and keep v20 assets
+        run: |
+          npm install --no-audit --no-fund
+          node scripts/sync-native-catalog.mjs
+          npx tsc --noEmit
+          npm run build
+          mkdir "$RUNNER_TEMP/shell"
+          cp -r out/{_next,404,_not-found,404.html,index.html,index.txt,__next*.txt} "$RUNNER_TEMP/shell/"
+          cp -r "$RUNNER_TEMP/v20/." out/
+          cp -r "$RUNNER_TEMP/shell/." out/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: span-next-shell
+          path: ${{ runner.temp }}/shell/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Render the comparison clips from native MP4s
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libyuv0 python3-pil python3-numpy
+          R="$RUNNER_TEMP/render"
+          /usr/bin/python3 ../../tools/demos/inspect.py "$R/analysis" switch accordion checkbox tabs motion-add-to-cart select
+          /usr/bin/python3 ../../tools/demos/render.py "$R" setup
+          JOBS=2 /usr/bin/python3 ../../tools/demos/render.py "$R" swiftui kotlin flutter
+          cp -r "$R/output" out/demos
+          test "$(find out/demos -name '*.mp4' | wc -l)" -eq 18
+      - name: Exercise the real comparison and detail routes
+        run: |
+          node scripts/serve-static.mjs 8766 >"$RUNNER_TEMP/serve.log" 2>&1 &
+          trap 'kill "$!"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8766/ >/dev/null
+          node scripts/test-films.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-desktop-phone
+          path: packages/docs-web/test-output/films/
+          retention-days: 14

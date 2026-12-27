@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect,useRef,useState,type ReactNode} from "react";
+import {ComponentFilm} from "./component-films";
 import {DemoFrame} from "./demo-frame";
 import {NativeDeviceFrame} from "./native-device-frame";
 import presentationEvents from "../native-presentation-events.json";
@@ -67,7 +68,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   const [playDenied,setPlayDenied]=useState(false);
   const [preferWebM,setPreferWebM]=useState(false);
   const [formatKnown,setFormatKnown]=useState(false);
-  const [presentation,setPresentation]=useState(true);
+  const [presentation,setPresentation]=useState(false);
   const [browserControls,setBrowserControls]=useState(false);
   const [mediaReady,setMediaReady]=useState(false);
   const [position,setPosition]=useState(0);
@@ -224,7 +225,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     </DemoFrame>
     <div className="native-video-control-row">
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" onClick={toggle} disabled={!hasEntered}>{playing?"Pause recording":"Play recording"}</button>
-      <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={framed} aria-label="Provided phone bezel" onClick={()=>{setFramed(x=>!x);setFocused(false);}}>{framed?"Provided bezel on":"Show provided bezel"}</button>
+      <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={framed} aria-label="Provided phone bezel" onClick={()=>{setFramed(x=>!x);setFocused(false);}}>{framed?"Hide frame":"Show frame"}</button>
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={focused} aria-label="Focus component" onClick={()=>setFocused(v=>!v)}>{focused?"Show full source":"Focus component"}</button>
       {annotation&&<button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" disabled={reduced} aria-pressed={presentation&&!reduced} onClick={()=>setPresentation(v=>!v)}>{presentation&&!reduced?"Hide guided motion":"Show guided motion"}</button>}
       <button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={browserControls} onClick={()=>setBrowserControls(v=>!v)}>{browserControls?"Hide browser controls":"Show browser controls"}</button>
@@ -241,8 +242,8 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     {focused&&<p className="span-setup text-center">Complete presentation phone zoomed together; original native pixels and fitted source aspect remain unchanged.</p>}
     {playDenied&&<p className="span-setup text-center" role="status">Autoplay is unavailable. Press Play recording.</p>}
     <div className="native-video-evidence">
-      <b>{nativeFrameworkLabels[entry.framework]} · Native screen recording</b><p className="span-setup">{framed?"Exact owner-supplied hardware rim and fitted native source move together. Different source aspect ratios use a neutral source-edge matte; no stretch or crop of the original media. When a full iOS recording already includes its wider genuine native Dynamic Island, only the duplicate supplied island overlay is suppressed; the actual native island and status UI remain unchanged.":"Unframed native source presentation."} The verified runtime device is shown below. {framed&&entry.device.platform==="ios"&&<a href="./frames/native-island-source-evidence.json" target="_blank" rel="noreferrer">Actual source-island verification ↗</a>}</p>
-      <p className="span-setup">{entry.device.name} · {entry.device.platform==="ios"?"iOS":"Android"} {entry.device.osVersion} · {entry.device.simulator?(entry.device.platform==="android"?"Emulator":"Simulator"):"Physical device"}</p><p className="span-setup">Recorded environment: {entry.theme?(entry.theme==="dark"?"Dark":"Light"):"not separately documented"}. The website appearance does not recolor this actual native recording.</p>
+      <b>{nativeFrameworkLabels[entry.framework]} · Native screen recording</b>
+      <p className="span-setup">{entry.device.name} · {entry.device.platform==="ios"?"iOS":"Android"} {entry.device.osVersion} · {entry.device.simulator?(entry.device.platform==="android"?"Emulator":"Simulator"):"Physical device"}</p>
       <p id="native-recording-interaction" className="span-setup"><b>Captured behavior:</b> {entry.interaction}</p>
       <div className="flex flex-wrap gap-3 text-sm">
         <a className="span-source" href={"https://github.com/rsmp15/span/commit/"+entry.sourceCommit}>Recording revision {entry.sourceCommit.slice(0,8)} ↗</a>
@@ -258,9 +259,10 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
 
 export function NativeVideoPreview({recording,title,fallback,hasWebReference=true}:{recording:RecordingState;title:string;fallback:ReactNode;hasWebReference?:boolean}){
   const [failed,setFailed]=useState(false);
-  if(recording.status!=="available"||failed){
-    const reason=(failed?"This native recording could not be played.":recording.status==="unavailable"?recording.reason:"Checking for a verified native recording.")+(hasWebReference?" The interactive React reference is shown below, not native footage.":"");
-    return <><div className="native-video-notice" role="status" data-native-video-unavailable={recording.status==="unavailable"||failed?"true":undefined}>{reason}</div>{fallback}</>;
-  }
-  return <NativeRecording entry={recording.entry} title={title} onFailure={()=>setFailed(true)}/>;
+  const [original,setOriginal]=useState(false);
+  const [filmError,setFilmError]=useState(false);
+  if(recording.status==="loading")return <div className="film-loading" aria-label="Loading preview" role="status"/>;
+  if(recording.status!=="available"||failed)return <>{fallback}</>;
+  if(!original&&!filmError)return <ComponentFilm entry={recording.entry} title={title} onOriginal={()=>setOriginal(true)} onFailure={()=>setFilmError(true)}/>;
+  return <>{!filmError&&<button className="film-back" type="button" onClick={()=>setOriginal(false)}>Show demo</button>}<NativeRecording entry={recording.entry} title={title} onFailure={()=>setFailed(true)}/></>;
 }

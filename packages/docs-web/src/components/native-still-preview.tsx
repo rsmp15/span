@@ -18,10 +18,10 @@ export function NativeStillPreview({still}:{still:NativeStillEntry}){
       </NativeDeviceFrame>
     </div>
   </DemoFrame>
-  <div className="native-video-control-row"><button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={framed} aria-label="Provided phone bezel" onClick={()=>{setFramed(x=>!x);setFocused(false)}}>{framed?"Provided bezel on":"Show provided bezel"}</button><button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={focused} aria-label="Focus screenshot" onClick={()=>setFocused(v=>!v)}>{focused?"Show full screenshot":"Focus screenshot"}</button></div>
+  <div className="native-video-control-row"><button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={framed} aria-label="Provided phone bezel" onClick={()=>{setFramed(x=>!x);setFocused(false)}}>{framed?"Hide frame":"Show frame"}</button><button type="button" className="docs-pill docs-pill-segment h-8 px-4 text-sm" aria-pressed={focused} aria-label="Focus screenshot" onClick={()=>setFocused(v=>!v)}>{focused?"Show full screenshot":"Focus screenshot"}</button></div>
   <div className="native-video-evidence">
    <b>{nativeFrameworkLabels[still.framework]} · Native screenshot (still image)</b>
-   <p className="span-setup">{still.device.name} · {still.device.platform==="ios"?"iOS":"Android"} · {still.width} × {still.height}. This is a verified native still, not moving footage. {framed?"Exact owner-supplied bezel and fitted native screenshot zoom together; neutral source-edge matte only where aspect ratios differ, original screenshot pixels and aspect unchanged.":"Unframed source screenshot."}</p>
+   <p className="span-setup">{still.device.name} · {still.device.platform==="ios"?"iOS":"Android"} · {still.width} × {still.height}. </p>
    <p className="span-setup">{still.caption}</p>
    {still.assertedBefore&&still.assertedAfter&&<p className="span-setup">Native asserted state: {still.assertedBefore} → {still.assertedAfter}</p>}
    <div className="flex flex-wrap gap-3 text-sm"><a className="span-source" href={"https://github.com/rsmp15/span/commit/"+still.sourceCommit}>Source revision {still.sourceCommit.slice(0,8)} ↗</a><a className="span-source" href={still.sourceRun}>Native verification run ↗</a>{still.artifactUrl&&<a className="span-source" href={still.artifactUrl}>Exact source evidence archive ↗</a>}<a className="span-source" href={"./native-stills/"+still.file} download>Original screenshot ↓</a></div>
