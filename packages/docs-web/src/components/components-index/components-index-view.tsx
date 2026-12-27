@@ -33,7 +33,7 @@ function matchesLicense(category: CatalogCategory, license: License) {
   return license === "all" || (license === "interactive") === INTERACTIVE.has(category.id);
 }
 
-function CategorySection({category, isFirst, recordings, framework}: {category: CatalogCategory; isFirst: boolean; recordings:Map<string,NativeVideoEntry>;framework:NativeFramework}) {
+function CategorySection({category, isFirst, recordings, framework, framed}: {category: CatalogCategory; isFirst: boolean; recordings:Map<string,NativeVideoEntry>;framework:NativeFramework;framed:boolean}) {
   return (
     <section className={cn("flex flex-col gap-4", isFirst ? "pt-9" : "pt-12")}>
       <h2
@@ -44,7 +44,7 @@ function CategorySection({category, isFirst, recordings, framework}: {category: 
       </h2>
       <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {category.items.map((item) => (
-          <ComponentTile key={item.name} item={item} entry={recordings.get(item.name)} framework={framework} still={nativeStillFor(item.name,framework)} />
+          <ComponentTile key={item.name} item={item} entry={recordings.get(item.name)} framework={framework} framed={framed} still={nativeStillFor(item.name,framework)} />
         ))}
       </div>
     </section>
@@ -53,6 +53,7 @@ function CategorySection({category, isFirst, recordings, framework}: {category: 
 
 export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
   const [framework,setFramework]=useState<NativeFramework>("flutter");
+  const [framed,setFramed]=useState(true);
   const [nativeEntries,setNativeEntries]=useState<NativeVideoEntry[]>([]);
   const ids=useMemo(()=>new Set(catalog.categories.flatMap(category=>category.items.map(item=>item.name))),[catalog]);
   useEffect(()=>{
@@ -122,9 +123,9 @@ export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
         </SearchField>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 mt-4 text-sm"><label htmlFor="native-thumbnail-framework">Native thumbnails</label><select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>{Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><span className="span-setup">{[...recordings.values()].filter(entry=>entry.thumbnail).length} native video thumbnails · {nativeStills.filter(s=>s.framework===framework).length} genuine still screenshots · hover or focus to animate recordings. Unavailable thumbnails show React reference images where verified, or source availability for native-only families.</span></div>
+      <div className="flex flex-wrap items-center gap-2 mt-4 text-sm"><label htmlFor="native-thumbnail-framework">Native thumbnails</label><select id="native-thumbnail-framework" className="docs-pill h-8 px-3" value={framework} onChange={event=>setFramework(event.target.value as NativeFramework)}>{Object.entries(nativeFrameworkLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><label htmlFor="native-thumbnail-frame">Presentation</label><select id="native-thumbnail-frame" aria-label="Device presentation frame" className="docs-pill h-8 px-3" value={framed?"provided":"unframed"} onChange={event=>setFramed(event.target.value==="provided")}><option value="provided">Provided phone bezel</option><option value="unframed">Unframed source</option></select><span className="span-setup">Owner-supplied frame presents native captures without changing their source runtime. {[...recordings.values()].filter(entry=>entry.thumbnail).length} native video thumbnails · {nativeStills.filter(s=>s.framework===framework).length} genuine still screenshots · hover or focus to animate recordings. Unavailable thumbnails show React reference images where verified, or source availability for native-only families.</span></div>
       {visibleCategories.map((category, index) => (
-        <CategorySection key={category.id} category={category} isFirst={index === 0} recordings={recordings} framework={framework} />
+        <CategorySection key={category.id} category={category} isFirst={index === 0} recordings={recordings} framework={framework} framed={framed} />
       ))}
 
       {visibleCategories.length === 0 ? (

@@ -27,6 +27,45 @@ for(const row of nativeCoverage.frameworks){const key=row.framework==="swiftui"?
 const componentPins=JSON.parse(await readFile(new URL('../src/native-video-component-pins.json',import.meta.url),'utf8'));
 const finalPins={"kotlin":"e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc","flutter":"2d5d427a7bc587415ce110f95c92d09b62fc4003","swift":"a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da"};
 for(const [id,examples] of Object.entries(data)) for(const [lang,pin] of Object.entries(finalPins)){const override=componentPins[id]?.[lang==='swift'?'swiftui':lang];if(override||motionIds.includes(id)){assert.ok(examples[lang]?.source.includes('/blob/'+(override??pin)+'/'),id+' '+lang+' source must use exact verified implementation pin');if(override)assert.ok(examples[lang].verification?.run&&examples[lang].verification?.packageSource,id+' '+lang+' override requires exact native verification');}}
+const bezelSha="58e2ab0318adbf6dc5bed2e234383ed2bb2fa257ce0c93cea20a86c595fb5f16";
+assert.equal(createHash("sha256").update(await readFile(new URL("../public/frames/user-iphone-bezel.png",import.meta.url))).digest("hex"),bezelSha,"Exact owner-supplied PNG must remain byte-identical");
+async function verifyProvidedBezel(page,frame,label,visual=false){
+ await expect(frame).toHaveAttribute("data-presentation-frame","provided");
+ const bezel=frame.locator("[data-owner-supplied-bezel]");
+ await expect(bezel).toBeVisible();
+ await expect(bezel).toHaveAttribute("src","./frames/user-iphone-bezel.png");
+ await expect.poll(()=>bezel.evaluate(i=>i.complete&&i.naturalWidth===1350&&i.naturalHeight===2760)).toBe(true);
+ const geom=await frame.evaluate(el=>{
+  const r=el.getBoundingClientRect(),b=el.querySelector("[data-owner-supplied-bezel]").getBoundingClientRect(),st=el.closest(".native-landscape-stage,.native-thumbnail-stage").getBoundingClientRect(),content=el.querySelector(".native-device-content"),source=content.querySelector("video,img[data-native-thumbnail],img[data-native-still-thumbnail],img[data-native-still-image]"),c=content.getBoundingClientRect();
+  const dim=source?(source.tagName==="VIDEO"?[source.videoWidth,source.videoHeight]:[source.naturalWidth,source.naturalHeight]):[0,0];
+  return {r:{x:r.x,y:r.y,w:r.width,h:r.height},b:{x:b.x,y:b.y,w:b.width,h:b.height},stage:{x:st.x,y:st.y,w:st.width,h:st.height},content:{w:c.width,h:c.height},dim,sourcePlatform:el.dataset.sourcePlatform,clip:getComputedStyle(el.querySelector(".native-device-screen")).overflow,outerTransform:getComputedStyle(el).transform};
+ });
+ assert.ok(geom.r.w>50&&geom.r.h>100&&Math.abs(geom.r.w/geom.r.h-1350/2760)<.012,label+" exact frame aspect");
+ assert.ok(Math.abs(geom.r.x-geom.b.x)<1.1&&Math.abs(geom.r.y-geom.b.y)<1.1&&Math.abs(geom.r.w-geom.b.w)<1.1&&Math.abs(geom.r.h-geom.b.h)<1.1,label+" hardware covers complete outer frame");
+ assert.ok(geom.r.x>=geom.stage.x-1&&geom.r.y>=geom.stage.y-1&&geom.r.x+geom.r.w<=geom.stage.x+geom.stage.w+1&&geom.r.y+geom.r.h<=geom.stage.y+geom.stage.h+1,label+" frame is not clipped by stage");
+ assert.ok(geom.clip==="hidden"&&geom.outerTransform==="none",label+" fixed outer hardware and inner source clipping");
+ if(geom.dim[0]>0&&geom.dim[1]>0)assert.ok(Math.abs(geom.content.w/geom.content.h-geom.dim[0]/geom.dim[1])<.015,label+" native source aspect unchanged");
+ if(visual&&!process.env.SPAN_SKIP_THUMBNAILS){
+  await mkdir("test-output",{recursive:true});
+  const bytes=await frame.screenshot({path:"test-output/bezel-"+label+".png"});
+  const proof=await page.evaluate(async png=>{
+   const shot=new Image(),original=new Image();shot.src="data:image/png;base64,"+png;original.src="./frames/user-iphone-bezel.png";await Promise.all([shot.decode(),original.decode()]);
+   const w=shot.naturalWidth,h=shot.naturalHeight,canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   ctx.drawImage(shot,0,0,w,h);const actual=ctx.getImageData(0,0,w,h).data;ctx.clearRect(0,0,w,h);ctx.drawImage(original,0,0,w,h);const expected=ctx.getImageData(0,0,w,h).data;
+   let total=0,count=0,close=0;const palette=new Set();
+   for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){
+    const p=(y*w+x)*4;
+    // Test actual opaque hardware interior, away from translucent antialiased edges or transparent source display.
+    if(expected[p+3]<250||expected[p-8+3]<245||expected[p+8+3]<245||expected[p-2*w*4+3]<245||expected[p+2*w*4+3]<245)continue;
+    const delta=[0,1,2].map(c=>Math.abs(actual[p+c]-expected[p+c]));total+=delta[0]+delta[1]+delta[2];if(Math.max(...delta)<32)close++;
+    palette.add(Math.floor(expected[p]/8)+"/"+Math.floor(expected[p+1]/8)+"/"+Math.floor(expected[p+2]/8));count++;
+   }
+   return {w,h,count,palette:palette.size,mae:total/Math.max(1,count*3),close:close/Math.max(1,count)};
+  },bytes.toString("base64"));
+  assert.ok(proof.count>150&&proof.palette>3&&proof.mae<18&&proof.close>.7,label+" rendered hardware pixel match: "+JSON.stringify(proof));
+  console.log("PASS actual rendered owner hardware pixels",label,JSON.stringify(proof),JSON.stringify(geom));
+ }
+}
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  // Actual static still gallery derivative, original fallback, and unchanged detail source.
@@ -55,6 +94,7 @@ try{
      const selected=failPreview?stillSample:stillSample.thumbnail;
      await expect(image).toHaveAttribute("src","./native-stills/"+selected.file);
      await expect.poll(()=>image.evaluate(i=>i.naturalWidth)).toBe(selected.width);
+     await verifyProvidedBezel(p,card.locator('.native-thumbnail-phone'),String(width)+'-still-gallery-'+(failPreview?'fallback':'webp'),true);
      const request=await p.request.get("http://127.0.0.1:8766/native-stills/"+selected.file);
      assert.equal(request.status(),200);
      const bytes=await request.body();
@@ -68,6 +108,7 @@ try{
      await expect(full).toBeVisible();
      await expect(full).toHaveAttribute("src","./native-stills/"+stillSample.file);
      await expect.poll(()=>full.evaluate(i=>i.naturalWidth)).toBe(stillSample.width);
+     await verifyProvidedBezel(p,p.locator(".native-phone-frame"),String(width)+"-still-detail-"+(failPreview?"fallback":"webp"),true);
      await expect(p.getByRole("link",{name:"Original screenshot ↓",exact:true})).toHaveAttribute("href","./native-stills/"+stillSample.file);
      console.log("PASS actual static gallery still "+width+"px "+(failPreview?"original fallback":"source-bound optimized WebP")+", exact original detail/download");
    }finally{await ctx.close();}
@@ -93,6 +134,19 @@ try{
  // No overview MP4 requests and no initial animated media. Test actual assets only.
  await expect(page.locator('video')).toHaveCount(0);
  await expect(page.locator('[data-native-thumbnail="animated"]')).toHaveCount(0);
+ await expect(page.locator("#native-thumbnail-framework")).toHaveValue("flutter");
+ const exactFrameResponse=await page.request.get("http://127.0.0.1:8766/frames/user-iphone-bezel.png");assert.equal(exactFrameResponse.status(),200);assert.equal(createHash("sha256").update(await exactFrameResponse.body()).digest("hex"),bezelSha);
+ for(const [framework,runtime] of [["flutter","android"],["kotlin","android"],["swiftui","ios"]]){
+   const expected=nativeManifest.videos.find(v=>v.framework===framework&&v.componentId==="button");
+   if(!expected?.thumbnail)continue;
+   if(framework!=="flutter")await page.locator("#native-thumbnail-framework").selectOption(framework);
+   const card=page.locator('#nd-page a[href^="?component=button"]').first();await card.scrollIntoViewIfNeeded();
+   await expect(card.locator("[data-native-thumbnail=poster]")).toHaveAttribute("src","./native-videos/"+expected.thumbnail.poster.file);
+   await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-source-platform",runtime);
+   await verifyProvidedBezel(page,card.locator(".native-thumbnail-phone"),"desktop-gallery-"+framework,true);
+   if(framework==="flutter"){await page.locator("#native-thumbnail-frame").selectOption("unframed");await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-presentation-frame","unframed");await expect(card.locator("[data-owner-supplied-bezel]")).toHaveCount(0);await page.locator("#native-thumbnail-frame").selectOption("provided");await expect(card.locator("[data-owner-supplied-bezel]")).toBeVisible();}
+ }
+ await page.locator("#native-thumbnail-framework").selectOption("flutter");await page.mouse.move(0,0);
  const availableThumb=nativeManifest.videos.find(v=>v.thumbnail?.animation);
  if(availableThumb){
    await page.locator('#native-thumbnail-framework').selectOption(availableThumb.framework);
@@ -100,12 +154,12 @@ try{
    const card=page.locator('#nd-page a[href^="?component='+availableThumb.componentId+'"]').first();
    await card.scrollIntoViewIfNeeded();
    await expect(card.locator('[data-native-thumbnail="poster"]')).toHaveAttribute('src','./native-videos/'+availableThumb.thumbnail.poster.file);
-   const originalPhone=await card.locator(".native-thumbnail-phone").boundingBox();
+   const originalPhone=await card.locator(".native-thumbnail-phone").boundingBox(),originalContent=await card.locator(".native-device-content").boundingBox();
    const guidedThumbnail=presentationEvents.some(e=>e.componentId===availableThumb.componentId&&e.framework===availableThumb.framework&&e.sourceSha256===availableThumb.sha256);
    await card.hover();
    await expect(card.locator('[data-native-thumbnail="animated"]')).toHaveAttribute('src','./native-videos/'+availableThumb.thumbnail.animation.file);
    await expect(card.locator('[data-native-thumbnail="animated"]')).toHaveJSProperty('complete',true);
-   if(guidedThumbnail){assert.ok(originalPhone);await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-guided-thumb","true");await expect.poll(async()=> (await card.locator(".native-thumbnail-phone").boundingBox())?.width??0).toBeGreaterThan(originalPhone.width*1.25);}
+   if(guidedThumbnail){assert.ok(originalPhone&&originalContent);await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-guided-thumb","true");await expect.poll(async()=> (await card.locator(".native-device-content").boundingBox())?.width??0).toBeGreaterThan(originalContent.width*1.25);const frameNow=await card.locator(".native-thumbnail-phone").boundingBox();assert.ok(Math.abs(frameNow.width-originalPhone.width)<1.1);await verifyProvidedBezel(page,card.locator(".native-thumbnail-phone"),"desktop-guided-gallery-"+availableThumb.framework,true);}
    await page.emulateMedia({reducedMotion:'reduce'});
    await expect(card.locator('[data-native-thumbnail="poster"]')).toBeVisible();
    if(guidedThumbnail)await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-guided-thumb","false");
@@ -463,12 +517,14 @@ try{
    await expect.poll(()=>player.evaluate(video=>video.readyState),{timeout:15000}).toBeGreaterThanOrEqual(1);
    assert.equal(await player.evaluate(video=>video.muted&&video.paused&&!video.loop&&!video.controls),true);
    await expect(mediaPage.getByRole("slider",{name:"Seek recording",exact:true})).toBeVisible();
-   const stage=mediaPage.locator(".native-landscape-stage"),phone=mediaPage.locator(".native-phone-frame");
+   const stage=mediaPage.locator(".native-landscape-stage"),phone=mediaPage.locator(".native-phone-frame"),content=phone.locator(".native-device-content");
    await expect(stage).toHaveAttribute("data-device-platform",clip.device.platform);
    const stageBox=await stage.boundingBox(),phoneBox=await phone.boundingBox();
    assert.ok(stageBox&&phoneBox&&phoneBox.width<stageBox.width&&phoneBox.height<=stageBox.height,"native portrait is contained by neutral landscape stage");
    const dimensions=await player.evaluate(video=>[video.videoWidth,video.videoHeight]);
    assert.deepEqual(dimensions,[clip.width,clip.height]);
+   await expect(phone).toHaveAttribute("data-source-platform",clip.device.platform);
+   await verifyProvidedBezel(mediaPage,phone,"desktop-detail-"+clip.framework+"-"+clip.componentId,["button","checkbox"].includes(clip.componentId));
    if(clip.captureDetails?.nativeRawCompatibility){await expect(mediaPage.getByRole("link",{name:"Compatibility MP4 ↓",exact:true})).toHaveAttribute("href","./native-videos/"+clip.file);const raw=clip.captureDetails.nativeRawCompatibility;await expect(mediaPage.getByRole("link",{name:"Original native MOV ↓",exact:true})).toHaveAttribute("href","./native-videos/"+raw.sourceFile);const reply=await mediaPage.request.get("http://127.0.0.1:8766/native-videos/"+raw.sourceFile);assert.equal(reply.status(),200);assert.equal(createHash("sha256").update(await reply.body()).digest("hex"),raw.rawSha256);}
    if(!process.env.SPAN_SKIP_THUMBNAILS&&["button","checkbox","motion-add-to-cart"].includes(clip.componentId))await stage.screenshot({path:"test-output/native-"+clip.framework+"-"+clip.componentId+".png"});
    if(clip.componentId==="checkbox"){
@@ -478,12 +534,13 @@ try{
      const original=mediaPage.getByRole("link",{name:clip.captureDetails?.nativeRawCompatibility?"Compatibility MP4 ↓":"Original MP4 ↓",exact:true});await expect(original).toHaveAttribute("href","./native-videos/"+clip.file);
      const rangeResponse=await mediaPage.request.get("http://127.0.0.1:8766/native-videos/"+clip.file,{headers:{Range:"bytes=0-31"}});
      assert.equal(rangeResponse.status(),206);assert.equal((await rangeResponse.body()).length,32);
+     const baseContent=await content.boundingBox();
      const focus=mediaPage.getByRole("button",{name:"Focus component",exact:true});
      await focus.click();await expect(focus).toHaveAttribute("aria-pressed","true");
      await expect(stage).toHaveAttribute("data-focus","true");
-     const zoomed=await phone.boundingBox();assert.ok(zoomed&&zoomed.width>phoneBox.width*1.4,"Actual native pixels magnified");
+     const zoomed=await content.boundingBox(),fixedFrame=await phone.boundingBox();assert.ok(zoomed&&baseContent&&zoomed.width>baseContent.width*1.4,"Actual native pixels magnified within presentation aperture");assert.ok(fixedFrame&&Math.abs(fixedFrame.width-phoneBox.width)<1.1,"Provided hardware remains fully visible when focused");
      assert.equal(await stage.evaluate(el=>getComputedStyle(el).overflow),"hidden");
-     assert.equal(await phone.evaluate(el=>getComputedStyle(el).transitionDuration),"0s");
+     assert.equal(await content.evaluate(el=>getComputedStyle(el).transitionDuration),"0s");
      if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:"test-output/native-"+clip.framework+"-checkbox-focus.png"});
      await focus.click();await expect(focus).toHaveAttribute("aria-pressed","false");
    }
@@ -545,7 +602,8 @@ try{
   assert.ok(observed.scale>1.3&&(event.nativeMarker?!observed.hasPointer:observed.opacity>.1)&&Math.abs(observed.time-event.responseMs)<=220);
   await expect(stage).toHaveAttribute("data-native-presentation","true");
   if(event.nativeMarker)await expect(gp.locator('.native-presentation-pointer')).toHaveCount(0);
-  else await expect(gp.locator('.native-presentation-pointer')).toBeVisible();
+  else {const pointer=gp.locator(".native-presentation-pointer");await expect(pointer).toBeVisible();const css=await pointer.evaluate(el=>{const c=getComputedStyle(el);return {background:c.backgroundColor,border:c.borderTopWidth,shadow:c.boxShadow,radius:c.borderRadius,children:el.children.length};});assert.deepEqual(css,{background:"rgba(128, 128, 128, 0.42)",border:"0px",shadow:"none",radius:"50%",children:0},"Single plain translucent neutral-grey illustrative circle");}
+  await verifyProvidedBezel(gp,stage.locator(".native-phone-frame"),"desktop-guided-"+event.framework+"-"+event.componentId,["button","checkbox"].includes(event.componentId));
   console.log("Actual guided response frame",event.framework,event.componentId,observed.time,observed.scale,observed.x,observed.y,event.nativeMarker?"native marker preserved":"illustrative pointer");
   if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:'test-output/guided-'+event.framework+'-'+event.componentId+'.png'});
   await gp.getByRole('button',{name:'Hide guided motion'}).click();await expect(stage).toHaveAttribute('data-native-presentation','false');
@@ -572,6 +630,7 @@ try{
   const noOverflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal viewport overflow at "+width);
   await p.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
   await expect(p.getByText('Build once in spirit. Native by design.')).toBeVisible();await noOverflow();
+  const card=p.locator('#nd-page a[href^="?component=button"]').first();await card.scrollIntoViewIfNeeded();await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-source-platform","android");await verifyProvidedBezel(p,card.locator(".native-thumbnail-phone"),"mobile-"+width+"-default-flutter-gallery",true);
   await p.getByRole('button',{name:'Open menu'}).click();await expect(p.getByRole('button',{name:'Close menu'})).toBeVisible();
   await p.locator('aside').getByRole('link',{name:'Flutter',exact:true}).click();await expect(p.getByRole('heading',{name:'Getting started with Flutter'})).toBeVisible();await noOverflow();
   await p.goto('http://127.0.0.1:8766/?component=checkbox&framework=swiftui',{waitUntil:'networkidle'});
@@ -580,6 +639,7 @@ try{
   await expect(video).toBeVisible();await expect(p.locator('.native-device-bezel')).toBeVisible();
   await expect.poll(()=>video.evaluate(v=>!v.controls)).toBe(true);await expect(p.getByRole('slider',{name:'Seek recording'})).toBeVisible();
   await expect.poll(()=>p.locator('.native-device-bezel').evaluate(img=>img.complete&&img.naturalWidth===1350)).toBe(true);
+  await verifyProvidedBezel(p,p.locator('.native-phone-frame'),'mobile-'+width+'-swiftui-detail',true);
   await noOverflow();
   await p.getByRole('button',{name:'Copy code',exact:true}).click();
   await expect.poll(()=>p.evaluate(()=>navigator.clipboard.readText())).toBe(data.checkbox.swift.code);
@@ -589,10 +649,12 @@ try{
   await expect.poll(()=>p.evaluate(()=>navigator.clipboard.readText())).toContain('Span');
   const downloaded=p.waitForEvent('download');await p.getByRole('link',{name:'Download MD',exact:true}).click();assert.match((await downloaded).suggestedFilename(),/checkbox\.md$/);
   await p.getByRole('button',{name:'Focus component',exact:true}).click();await expect(p.locator('.native-landscape-stage')).toHaveAttribute('data-focus','true');await noOverflow();
+  await verifyProvidedBezel(p,p.locator('.native-phone-frame'),'mobile-'+width+'-swiftui-focused',true);
   if(!process.env.SPAN_SKIP_THUMBNAILS)await p.screenshot({path:'test-output/mobile-'+width+'-native-focus.png'});
   await p.getByRole('button',{name:'Focus component',exact:true}).click();
   await p.getByRole('tab',{name:'Kotlin',exact:true}).click();await expect(p.locator('#native-usage-panel pre')).toHaveText(data.checkbox.kotlin.code);
-  await expect(p.locator('.native-device-bezel')).toHaveCount(0);
+  await expect(p.locator(".native-phone-frame")).toHaveAttribute("data-source-platform","android");await verifyProvidedBezel(p,p.locator(".native-phone-frame"),"mobile-"+width+"-kotlin-detail",true);
+  if(width===390){const toggle=p.getByRole("button",{name:"Provided phone bezel",exact:true});await toggle.click();await expect(p.locator(".native-phone-frame")).toHaveAttribute("data-presentation-frame","unframed");await expect(p.locator(".native-device-bezel")).toHaveCount(0);await toggle.click();await verifyProvidedBezel(p,p.locator(".native-phone-frame"),"mobile-"+width+"-kotlin-frame-restored",true);}
   await p.getByRole('button',{name:'Search catalog'}).click();await expect(p.locator('input[aria-label="Search components"]')).toBeFocused();await p.locator('input[aria-label="Search components"]').fill('button');await expect(p.locator('#nd-page a[href="?component=button"]')).toBeVisible();
   for(const guide of ['flutter','swiftui','kotlin','implementation','performance','mcp','licenses']){await p.goto('http://127.0.0.1:8766/?guide='+guide,{waitUntil:'domcontentloaded'});await expect(p.locator('#nd-page h1')).toBeVisible();if(guide==="implementation"){await expect(p.locator("[data-native-coverage]")).toBeVisible();await expect(p.locator("[data-native-coverage]")).toContainText(nativeCoverage.totals.sourceBacked+" distinct framework/source pairs");}if(guide==="performance"){await expect(p.locator("[data-media-manifest-stats]")).toBeVisible();await expect(p.locator("[data-native-still-delivery]")).toBeVisible();await expect(p.locator("[data-current-native-benchmark]")).toBeVisible();await expect(p.locator("[data-current-native-benchmark]")).toContainText(currentBenchmarkMeta.evidenceSha256);}if(guide==="flutter"){await expect(p.getByRole("heading",{name:"Flutter Glass: renderer-specific setup"})).toBeVisible();await expect(p.getByRole("heading",{name:"Separate newer combined package"})).toBeVisible();}if(guide==="swiftui"){await expect(p.getByRole("heading",{name:"SwiftUI: native system Liquid Glass"})).toBeVisible();}if(guide==="kotlin"){await expect(p.getByRole("heading",{name:"Separate latest combined Kotlin source"})).toBeVisible();}await noOverflow();}
   for(const file of ['native-coverage.json','native-coverage.schema.json','native-videos/format-benchmark-current-meta.json','native-videos/format-benchmark-current-meta.schema.json','docs/licenses/fluid-glass-APACHE.txt','docs/licenses/fluid-glass-NOTICE.txt','docs/licenses/fluid-glass-third-party.md','docs/licenses/flutter-ui-BSD.txt','docs/flutter/glass-button.md','docs/flutter/glass-search-bar.md','docs/swiftui/glass-button.md','docs/swiftui/glass-search-bar.md','LICENSE','NOTICE','THIRD_PARTY_NOTICES.txt','MOTION-LICENSE','llms.txt','llms-full.txt','llms-components.txt','llms-patterns.txt','DESIGN.md','mcp/span-mcp.zip','docs/flutter/checkbox.md','docs/swiftui/checkbox.md','docs/kotlin/checkbox.md','docs/performance.md','native-videos/format-benchmark-reviewed.json','native-videos/format-benchmark-reviewed-revised.json','native-videos/format-benchmark-reviewed-kotlin8.json','native-videos/format-benchmark-reviewed-kotlin8-meta.json','native-videos/partition-stats.json','native-stills/manifest.json','native-stills/manifest.schema.json','native-stills/thumbnail-stats.json']){const response=await p.request.get('http://127.0.0.1:8766/'+file);assert.equal(response.status(),200,file);assert.ok((await response.body()).length>100,file);}
