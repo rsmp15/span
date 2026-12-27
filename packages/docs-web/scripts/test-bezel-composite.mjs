@@ -125,19 +125,32 @@ async function verifyRecordedIsland(page,phone,label){
  assert(source&&source.sourceKind==="recording",label+" exact checksum-bound wider native island evidence");
  await expect(phone).toHaveAttribute("data-island-presentation","recorded-native");
  const screenshot=await page.screenshot({path:"test-output/native-island-"+label+".png"});
- const proof=await phone.evaluate(async(el,{png,bbox})=>{
-  const content=el.querySelector(".native-device-content"),video=content.querySelector("video"),rect=content.getBoundingClientRect(),im=new Image();im.src="data:image/png;base64,"+png;await im.decode();
-  const w=im.naturalWidth,h=im.naturalHeight,sx=w/innerWidth,sy=h/innerHeight;
+ // Independent raw decode: preserve the original base CSS raster and apply precisely
+ // the same composite matrix; drawing at a larger target canvas skips browser scaling.
+ const geometry=await phone.evaluate((el,bbox)=>{
+  const content=el.querySelector(".native-device-content"),video=content.querySelector("video"),rect=video.getBoundingClientRect(),r=el.getBoundingClientRect(),style=getComputedStyle(el),matrix=new DOMMatrixReadOnly(style.transform==="none"?undefined:style.transform),w=r.width/matrix.a,h=r.height/matrix.d,left=r.x+r.width/2-matrix.e-w/2,top=r.y+r.height/2-matrix.f-h/2;
+  const ref=document.createElement("div");ref.id="span-independent-native-source-raster";ref.setAttribute("aria-hidden","true");Object.assign(ref.style,{position:"fixed",left:left+"px",top:top+"px",width:w+"px",height:h+"px",transform:style.transform,transformOrigin:"center center",zIndex:"2147483647",pointerEvents:"none",overflow:"visible",margin:"0",padding:"0",border:"none"});
+  const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+  canvas.getContext("2d",{willReadFrequently:true}).drawImage(video,0,0);
+  Object.assign(canvas.style,{position:"absolute",left:(rect.x-r.x)/matrix.a+"px",top:(rect.y-r.y)/matrix.d+"px",width:rect.width/matrix.a+"px",height:rect.height/matrix.d+"px",display:"block",margin:"0",padding:"0",border:"none"});
+  ref.append(canvas);document.body.append(ref);return {rect:{x:rect.x,y:rect.y,w:rect.width,h:rect.height},viewport:{w:innerWidth,h:innerHeight},sourceWidth:video.videoWidth,sourceHeight:video.videoHeight,bbox};
+ },source.proof.sourceBoundingBoxPx);
+ const reference=await page.screenshot({path:"test-output/native-island-reference-"+label+".png"});
+ await page.locator("#span-independent-native-source-raster").evaluate(el=>el.remove());
+ const proof=await page.evaluate(async({actualPng,sourcePng,g})=>{
+  const a=new Image(),b=new Image();a.src="data:image/png;base64,"+actualPng;b.src="data:image/png;base64,"+sourcePng;await Promise.all([a.decode(),b.decode()]);
+  const w=a.naturalWidth,h=a.naturalHeight,sx=w/g.viewport.w,sy=h/g.viewport.h,rect=g.rect,bbox=g.bbox;
+  if(b.naturalWidth!==w||b.naturalHeight!==h)throw Error("independent source viewport changed");
   const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{willReadFrequently:true});
-  const x=Math.floor((rect.x+(bbox[0]-20)*rect.width/video.videoWidth)*sx),y=Math.floor((rect.y+(bbox[1]-10)*rect.height/video.videoHeight)*sy),right=Math.ceil((rect.x+(bbox[2]+20)*rect.width/video.videoWidth)*sx),bottom=Math.ceil((rect.y+(bbox[3]+10)*rect.height/video.videoHeight)*sy),rw=right-x,rh=bottom-y;
-  ctx.drawImage(im,0,0);const actual=ctx.getImageData(x,y,rw,rh).data;ctx.clearRect(0,0,w,h);
-  ctx.drawImage(video,rect.x*sx,rect.y*sy,rect.width*sx,rect.height*sy);const expected=ctx.getImageData(x,y,rw,rh).data;
-  let total=0,agreement=0,dark=0;for(let i=0;i<actual.length;i+=4){
+  const x=Math.floor((rect.x+(bbox[0]-20)*rect.w/g.sourceWidth)*sx),y=Math.floor((rect.y+(bbox[1]-10)*rect.h/g.sourceHeight)*sy),right=Math.ceil((rect.x+(bbox[2]+20)*rect.w/g.sourceWidth)*sx),bottom=Math.ceil((rect.y+(bbox[3]+10)*rect.h/g.sourceHeight)*sy),rw=right-x,rh=bottom-y;
+  ctx.drawImage(a,0,0);const actual=ctx.getImageData(x,y,rw,rh).data;ctx.clearRect(0,0,w,h);ctx.drawImage(b,0,0);const expected=ctx.getImageData(x,y,rw,rh).data;
+  let total=0,agreement=0,dark=0;const bounds=[[w,h,0,0],[w,h,0,0]];for(let i=0;i<actual.length;i+=4){
    for(let c=0;c<3;c++)total+=Math.abs(actual[i+c]-expected[i+c]);
-   const a=Math.max(actual[i],actual[i+1],actual[i+2])<55,b=Math.max(expected[i],expected[i+1],expected[i+2])<55;if(a===b)agreement++;if(b)dark++;
+   const aa=Math.max(actual[i],actual[i+1],actual[i+2])<55,bb=Math.max(expected[i],expected[i+1],expected[i+2])<55;if(aa===bb)agreement++;if(bb)dark++;
+   for(const [j,hit] of [[0,aa],[1,bb]])if(hit){const px=x+(i/4)%rw,py=y+Math.floor(i/4/rw);bounds[j][0]=Math.min(bounds[j][0],px);bounds[j][1]=Math.min(bounds[j][1],py);bounds[j][2]=Math.max(bounds[j][2],px);bounds[j][3]=Math.max(bounds[j][3],py);}
   }
-  return {width:rw,height:rh,mae:total/(rw*rh*3),shapeAgreement:agreement/(rw*rh),actualNativeDarkPixels:dark,sourceWidth:video.videoWidth,sourceHeight:video.videoHeight};
- },{png:screenshot.toString("base64"),bbox:source.proof.sourceBoundingBoxPx});
+  return {width:rw,height:rh,mae:total/(rw*rh*3),shapeAgreement:agreement/(rw*rh),actualNativeDarkPixels:dark,actualDarkBounds:bounds[0],independentSourceDarkBounds:bounds[1],sourceWidth:g.sourceWidth,sourceHeight:g.sourceHeight};
+ },{actualPng:screenshot.toString("base64"),sourcePng:reference.toString("base64"),g:geometry});
  assert(proof.actualNativeDarkPixels>40&&proof.mae<12&&proof.shapeAgreement>.94,label+" original native island pixel silhouette, no duplicate overlay "+JSON.stringify(proof));return proof;
 }
 
