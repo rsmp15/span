@@ -1,0 +1,68 @@
+{
+  "artifactId": 17956551639,
+  "artifactSha256": "84f6816f51a8649df5b0040d6482e3a491c1a04f4f19a5b66b5ddaba2d3bde58",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "f05474c5b75c20711418b90e220e287bba0872a3",
+  "sourceRun": "52059429364",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "ids": [
+    "motion-agent-activity/dark"
+  ],
+  "sourcePaths": {
+    "motion-agent-activity": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionAgents.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L95-L95"
+    }
+  },
+  "approvedAfterMarginExceptions": {},
+  "approvedDecimalMetadataDiagnostics": {},
+  "sourceCatalogCommit": "24216681922fb0851fb6912be6d019de2a2c8c78",
+  "sourceCatalogFile": "motion-parity/kotlin/rerecord/final-catalog/batch-6.json",
+  "sourceIndexRows": {
+    "motion-agent-activity/dark": {
+      "rawSha256": "a165270f67990eff28dbbb9aec0d6196f260cbb4301bd78d7de51a5393dadb23",
+      "rawFile": "dark/raw/motion-agent-activity.mp4",
+      "rawPacketCount": 76,
+      "rawTimeBase": "1/90000",
+      "rawFirstPTS": 0,
+      "rawLastPTS": 359465,
+      "rawFinalPacketDurationTicks": 3123,
+      "rawExtentMs": 4028.755556,
+      "receiptFile": "dark/raw/motion-agent-activity-frames.json",
+      "receiptSha256": "c67639340e43bba0dce8555369bffea8e616c44ed837d4a5af82cb11356d64e8",
+      "decodedMd5Count": 51,
+      "decodedMd5Mode": "legacy default ffmpeg VFR; may omit dense decoded frame checksums; original packet bytes and all PTS retained",
+      "actualTransient": false,
+      "autonomous": false,
+      "presentationOnly": false,
+      "beforeSha256": "983be53496eb569c04a4b870df97d3c57907cad5d98f35e3f946befd64c33f0d",
+      "afterSha256": "24ad4dafb1c0e9ab13cdff5261412afe6575d6d120905947c6f7ccaa085f7c90"
+    }
+  },
+  "originalAtomDiagnostics": {
+    "motion-agent-activity/dark": {
+      "key": "motion-agent-activity/dark",
+      "id": 17956551639,
+      "sha256": "a165270f67990eff28dbbb9aec0d6196f260cbb4301bd78d7de51a5393dadb23",
+      "sourceTimeBase": "1/90000",
+      "sourceReportedExtentMs": 4028.756,
+      "sourceReportedFinalPacketDurationMs": 34.7,
+      "actualNativeExtentTicks": 362588,
+      "actualNativeFinalPacketDurationTicks": 3123,
+      "atom": {
+        "movieTimeScale": 10000,
+        "movieDurationTicks": 40288,
+        "mediaTimeScale": 90000,
+        "mediaDurationTicks": 362589,
+        "codedDecodeExtentTicks": 362588,
+        "codedFrameCount": 76,
+        "codedFinalDecodeSampleTicks": 3123
+      },
+      "deltaMs": [
+        0.00044444444438340724,
+        0
+      ]
+    }
+  }
+}

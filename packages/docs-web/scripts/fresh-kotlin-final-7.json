@@ -1,0 +1,234 @@
+{
+  "artifactId": 17957161388,
+  "artifactSha256": "81dfc9cd056e305fab2d17a6c455e6a6c7aa9d53e431fe6086f194c72eea5539",
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "548c82890bb884de7274a5ad1ee30558506b806b",
+  "sourceRun": "52060929304",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "ids": [
+    "motion-morphing-modal/light",
+    "motion-morphing-modal/dark",
+    "motion-number/light",
+    "motion-number/dark",
+    "motion-range-slider/light",
+    "motion-range-slider/dark"
+  ],
+  "sourcePaths": {
+    "motion-morphing-modal": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionSurfaces.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L134-L134"
+    },
+    "motion-number": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionVisuals.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L138-L138"
+    },
+    "motion-range-slider": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/motion/MotionInputs.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MotionExample.kt#L142-L142"
+    }
+  },
+  "approvedAfterMarginExceptions": {
+    "motion-morphing-modal/light": {
+      "sha256": "c4b18e8cd77dd0fe5fcad624a90a10c318d1085a9bd3babaa03efeccb63bffee",
+      "afterSha256": "0c87e1851a955f8eff2db81ba80267830e8aa45321813f4f86cd94d38ca7b4c2",
+      "fraction": 0
+    },
+    "motion-morphing-modal/dark": {
+      "sha256": "738127032068b9667fe773d055bfa80c1c2c4a9094dda326bbd0bbfafc4ac546",
+      "afterSha256": "031e9f4cab6c82ed1e697140bde2fa24f4779b662a23ec2627c7dfc8f7c58302",
+      "fraction": 0
+    }
+  },
+  "approvedDecimalMetadataDiagnostics": {
+    "motion-number/light": {
+      "key": "motion-number/light",
+      "id": 17957161388,
+      "sha256": "7dc021e719d994dd77106f9e5a164459f1d5d7943950fdcc6c980b9c9a20028e",
+      "sourceTimeBase": "1/90000",
+      "sourceReportedExtentMs": 5060.123,
+      "sourceReportedFinalPacketDurationMs": 66.956,
+      "actualNativeExtentTicks": 455410,
+      "actualNativeFinalPacketDurationTicks": 6025,
+      "atom": {
+        "movieTimeScale": 10000,
+        "movieDurationTicks": 50601,
+        "mediaTimeScale": 90000,
+        "mediaDurationTicks": 455410,
+        "codedDecodeExtentTicks": 455411,
+        "codedFrameCount": 26,
+        "codedFinalDecodeSampleTicks": 6026
+      },
+      "deltaMs": [
+        0.011888888888279325,
+        0.011555555555560204
+      ]
+    }
+  },
+  "sourceCatalogCommit": "24216681922fb0851fb6912be6d019de2a2c8c78",
+  "sourceCatalogFile": "motion-parity/kotlin/rerecord/final-catalog/batch-7.json",
+  "sourceIndexRows": {
+    "motion-morphing-modal/light": {
+      "rawSha256": "c4b18e8cd77dd0fe5fcad624a90a10c318d1085a9bd3babaa03efeccb63bffee",
+      "rawFile": "light/raw/motion-morphing-modal.mp4",
+      "rawPacketCount": 28,
+      "rawTimeBase": "1/90000",
+      "rawFirstPTS": 0,
+      "rawLastPTS": 484049,
+      "rawFinalPacketDurationTicks": 1452,
+      "rawExtentMs": 5394.455556,
+      "receiptFile": "light/raw/motion-morphing-modal-frames.json",
+      "receiptSha256": "9cd466ef426278c2b654b99b5f967859e02eaa44b42a19a9c1123cf9953743cd",
+      "decodedMd5Count": 9,
+      "decodedMd5Mode": "legacy default ffmpeg VFR; may omit dense decoded frame checksums; original packet bytes and all PTS retained",
+      "actualTransient": false,
+      "autonomous": false,
+      "presentationOnly": false,
+      "beforeSha256": "cda8d5bce254184a02b9a730371d1652cb1bd789ed33975f893238b0e225536f",
+      "afterSha256": "0c87e1851a955f8eff2db81ba80267830e8aa45321813f4f86cd94d38ca7b4c2"
+    },
+    "motion-morphing-modal/dark": {
+      "rawSha256": "738127032068b9667fe773d055bfa80c1c2c4a9094dda326bbd0bbfafc4ac546",
+      "rawFile": "dark/raw/motion-morphing-modal.mp4",
+      "rawPacketCount": 22,
+      "rawTimeBase": "1/90000",
+      "rawFirstPTS": 0,
+      "rawLastPTS": 221905,
+      "rawFinalPacketDurationTicks": 115366,
+      "rawExtentMs": 3747.455556,
+      "receiptFile": "dark/raw/motion-morphing-modal-frames.json",
+      "receiptSha256": "0ce2e5d1b127d00b8886375175585f571a60e7e6a1667d8e7caee3aa165aceda",
+      "decodedMd5Count": 6,
+      "decodedMd5Mode": "legacy default ffmpeg VFR; may omit dense decoded frame checksums; original packet bytes and all PTS retained",
+      "actualTransient": false,
+      "autonomous": false,
+      "presentationOnly": false,
+      "beforeSha256": "7fb3bc7dc04336ba935c7fff03bb429290aa51fda8519d0a07fef286b273074c",
+      "afterSha256": "031e9f4cab6c82ed1e697140bde2fa24f4779b662a23ec2627c7dfc8f7c58302"
+    },
+    "motion-number/light": {
+      "rawSha256": "7dc021e719d994dd77106f9e5a164459f1d5d7943950fdcc6c980b9c9a20028e",
+      "rawFile": "light/raw/motion-number.mp4",
+      "rawPacketCount": 26,
+      "rawTimeBase": "1/90000",
+      "rawFirstPTS": 0,
+      "rawLastPTS": 449385,
+      "rawFinalPacketDurationTicks": 6025,
+      "rawExtentMs": 5060.111111,
+      "receiptFile": "light/raw/motion-number-frames.json",
+      "receiptSha256": "eba3162fc8cb8ea9252e2af47566959510afc3737af7e6607faf0d46d17cc6fb",
+      "decodedMd5Count": 11,
+      "decodedMd5Mode": "legacy default ffmpeg VFR; may omit dense decoded frame checksums; original packet bytes and all PTS retained",
+      "actualTransient": false,
+      "autonomous": false,
+      "presentationOnly": false,
+      "beforeSha256": "ffa17801ce2601f604d7b33fd957971d1c238ab93d0db5241fac408829068c43",
+      "afterSha256": "849afb235dc70205f8607218d7d1e4375642fea614803c320685beda23351dc1"
+    },
+    "motion-number/dark": {
+      "rawSha256": "56b120a6500a49528a018de09cccbc59a4abca7d7f678f8a193c13e44168c1da",
+      "rawFile": "dark/raw/motion-number.mp4",
+      "rawPacketCount": 50,
+      "rawTimeBase": "1/1000",
+      "rawFirstPTS": 0,
+      "rawLastPTS": 6773,
+      "rawFinalPacketDurationTicks": 1,
+      "rawExtentMs": 6774,
+      "receiptFile": "dark/raw/motion-number-frames.json",
+      "receiptSha256": "f4a5472a7048da23233df275011928e8ae09b04448f32e44d568855975ca19a7",
+      "decodedMd5Count": 50,
+      "decodedMd5Mode": "legacy default ffmpeg VFR; may omit dense decoded frame checksums; original packet bytes and all PTS retained",
+      "actualTransient": false,
+      "autonomous": false,
+      "presentationOnly": false,
+      "beforeSha256": "4a7c0bec4419cd5beb93c82a237a0ffad21385788c4bcfe0366db70a147ffbe4",
+      "afterSha256": "957d4c2e6accb7bfbae81ddbf1db0cb5c7a5c8b3bbdb8e962124132e09e614bc"
+    },
+    "motion-range-slider/light": {
+      "rawSha256": "4437ef609f39349488c6c9d6ad3e65d023018e99bb4d98b4739529771cfba54e",
+      "rawFile": "light/raw/motion-range-slider.mp4",
+      "rawPacketCount": 50,
+      "rawTimeBase": "1/1000",
+      "rawFirstPTS": 0,
+      "rawLastPTS": 6714,
+      "rawFinalPacketDurationTicks": 1,
+      "rawExtentMs": 6715,
+      "receiptFile": "light/raw/motion-range-slider-frames.json",
+      "receiptSha256": "01814b53ae93db82c4e9d801f59b5ce0ced783a85256b68d6be69b43a264bb64",
+      "decodedMd5Count": 50,
+      "decodedMd5Mode": "legacy default ffmpeg VFR; may omit dense decoded frame checksums; original packet bytes and all PTS retained",
+      "actualTransient": false,
+      "autonomous": false,
+      "presentationOnly": false,
+      "beforeSha256": "c457363ec8d68493cc5a7e8ddaa2d5041ba0b16b180b2a942f9d30771d4fc48c",
+      "afterSha256": "232e7c025412929c1328f8cc5c47e9747e6908fddb3f07a0facc4121a81d2e84"
+    },
+    "motion-range-slider/dark": {
+      "rawSha256": "1d64e81b5b6ab328ebaa7832554aa8b8ab9934d1d766df1b2aaee6e236e142f6",
+      "rawFile": "dark/raw/motion-range-slider.mp4",
+      "rawPacketCount": 51,
+      "rawTimeBase": "1/1000",
+      "rawFirstPTS": 0,
+      "rawLastPTS": 6766,
+      "rawFinalPacketDurationTicks": 1,
+      "rawExtentMs": 6767,
+      "receiptFile": "dark/raw/motion-range-slider-frames.json",
+      "receiptSha256": "5aec62769dd8152831222709bed6bc193ba75f58a59abd024157ee724a417516",
+      "decodedMd5Count": 51,
+      "decodedMd5Mode": "legacy default ffmpeg VFR; may omit dense decoded frame checksums; original packet bytes and all PTS retained",
+      "actualTransient": false,
+      "autonomous": false,
+      "presentationOnly": false,
+      "beforeSha256": "e3dd228cd8c19d58d1151ad0961df78a487a9e362acf5ad62e04ba33eeea76f2",
+      "afterSha256": "38d6faff67b58ae23c54797e98af44a3009e1e328cfccd8fb85481ed1539f0c4"
+    }
+  },
+  "originalAtomDiagnostics": {
+    "motion-morphing-modal/light": {
+      "key": "motion-morphing-modal/light",
+      "id": 17957161388,
+      "sha256": "c4b18e8cd77dd0fe5fcad624a90a10c318d1085a9bd3babaa03efeccb63bffee",
+      "sourceTimeBase": "1/90000",
+      "sourceReportedExtentMs": 5394.455,
+      "sourceReportedFinalPacketDurationMs": 16.133,
+      "actualNativeExtentTicks": 485501,
+      "actualNativeFinalPacketDurationTicks": 1452,
+      "atom": {
+        "movieTimeScale": 10000,
+        "movieDurationTicks": 53945,
+        "mediaTimeScale": 90000,
+        "mediaDurationTicks": 485502,
+        "codedDecodeExtentTicks": 485501,
+        "codedFrameCount": 28,
+        "codedFinalDecodeSampleTicks": 1452
+      },
+      "deltaMs": [
+        -0.0005555555553655722,
+        -0.0003333333333337407
+      ]
+    },
+    "motion-number/light": {
+      "key": "motion-number/light",
+      "id": 17957161388,
+      "sha256": "7dc021e719d994dd77106f9e5a164459f1d5d7943950fdcc6c980b9c9a20028e",
+      "sourceTimeBase": "1/90000",
+      "sourceReportedExtentMs": 5060.123,
+      "sourceReportedFinalPacketDurationMs": 66.956,
+      "actualNativeExtentTicks": 455410,
+      "actualNativeFinalPacketDurationTicks": 6025,
+      "atom": {
+        "movieTimeScale": 10000,
+        "movieDurationTicks": 50601,
+        "mediaTimeScale": 90000,
+        "mediaDurationTicks": 455410,
+        "codedDecodeExtentTicks": 455411,
+        "codedFrameCount": 26,
+        "codedFinalDecodeSampleTicks": 6026
+      },
+      "deltaMs": [
+        0.011888888888279325,
+        0.011555555555560204
+      ]
+    }
+  }
+}

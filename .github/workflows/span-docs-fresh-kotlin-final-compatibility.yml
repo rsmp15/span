@@ -1,0 +1,53 @@
+name: Qualify additional independently approved Kotlin native theme recordings (final immutable 92)
+on:
+  push:
+    branches: ['codex/span-docs-fresh-kotlin-final-compatibility']
+    paths: ['.github/workflows/span-docs-fresh-kotlin-final-compatibility.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-vfr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Exact independently reviewed immutable source native raw artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          config=packages/docs-web/scripts/fresh-kotlin-final-${{ matrix.shard }}.json
+          sourceRun=$(jq -r .sourceRun "$config")
+          test "$(gh api repos/rsmp15/span/actions/runs/$sourceRun --jq .head_sha)" = "$(jq -r .captureHarnessCommit "$config")"
+          artifact=$(jq -r .artifactId "$config")
+          gh api repos/rsmp15/span/actions/artifacts/$artifact/zip >/tmp/kotlin-fresh-additional-source.zip
+          echo "$(jq -r .artifactSha256 "$config")  /tmp/kotlin-fresh-additional-source.zip" | sha256sum -c
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Actual raw source sample hashes, command window provenance and exact VP9 sample mux
+        run: python3 packages/docs-web/scripts/pack-fresh-kotlin-final.py packages/docs-web/scripts/fresh-kotlin-final-${{ matrix.shard }}.json /tmp/kotlin-fresh-additional-source.zip /tmp/kotlin-fresh-additional-canonical
+      - name: Install browser verifier
+        working-directory: packages/docs-web
+        run: |
+          npm install --no-audit --no-fund
+          if ! command -v google-chrome >/dev/null; then npx playwright install chrome; fi
+      - name: Actual Chrome two-codec full original playback, duration and endpoint pixels
+        working-directory: packages/docs-web
+        run: node scripts/verify-fresh-kotlin-final-chrome.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kotlin-fresh-additional-${{ matrix.shard }}-canonical
+          path: /tmp/kotlin-fresh-additional-canonical
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: kotlin-fresh-additional-${{ matrix.shard }}-diagnostic
+          path: /tmp/kotlin-fresh-additional-canonical
+          if-no-files-found: ignore
+          retention-days: 7
