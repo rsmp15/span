@@ -1,0 +1,101 @@
+name: Span verified SDK-copy site artifact
+on:
+  push:
+    branches: ['codex/span-sdk-copy-399']
+    paths:
+      - '.github/workflows/span-copy-artifact.yml'
+      - 'tools/sdk-copy/static_candidate.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    name: Build and verify the static candidate without deployment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      SOURCE: 39a9ab307a0d1995abfeeb9c56df4996decb1c82
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - name: Pin the accepted checkout and recover the original v19 previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git cat-file -e "$SOURCE^{commit}" || git fetch --no-tags --depth=1 https://github.com/rsmp15/span.git "$SOURCE"
+          git worktree add --detach candidate "$SOURCE"
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/rsmp15/span/actions/artifacts/17958813295/zip \
+            -o "$RUNNER_TEMP/v19.zip"
+          python3 tools/sdk-copy/static_candidate.py prepare
+          cd candidate
+          python3 tools/sdk-copy/evidence.py --check-jobs
+      - name: Build Markdown, read-only MCP and the original Next.js shell
+        working-directory: candidate/packages/docs-web
+        run: |
+          set -euo pipefail
+          npm --prefix ../span-mcp install --ignore-scripts --no-audit --no-fund
+          npm --prefix ../span-mcp test
+          node ../span-mcp/scripts/export-docs.mjs
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node scripts/sync-native-catalog.mjs
+          npx tsc --noEmit
+          node scripts/split-native-manifest.mjs
+          node scripts/generate-native-coverage.mjs
+          GITHUB_SHA="$SOURCE" node scripts/use-reviewed-native-benchmark.mjs
+          cp ../../LICENSE public/LICENSE
+          cp ../../NOTICE public/NOTICE
+          cp MOTION-LICENSE public/MOTION-LICENSE
+          node scripts/collect-license-notices.mjs
+          npm run build
+          test -s out/index.html
+          test -z "$(find out -name flutter_bootstrap.js -o -name main.dart.js)"
+      - name: Compare the complete v19 media and frame inventory
+        run: python3 tools/sdk-copy/static_candidate.py verify
+      - name: Test all source copies, native playback, navigation and original bezel
+        working-directory: candidate/packages/docs-web
+        run: |
+          set -euo pipefail
+          node scripts/serve-static.mjs 8766 >"$RUNNER_TEMP/serve.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8766/ >/dev/null
+          node scripts/test-copy-examples.mjs
+          node scripts/test-typography.mjs
+          node scripts/test-mobile-focus.mjs
+          node scripts/test-bezel-composite.mjs
+          # Use the controller's updated Markdown assertion only after building.
+          cp "$GITHUB_WORKSPACE/packages/docs-web/scripts/test-catalog.mjs" scripts/test-catalog-candidate.mjs
+          node scripts/test-catalog-candidate.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: site
+        with:
+          name: span-sdk-copy-site-39a9ab30
+          path: candidate/packages/docs-web/out/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Re-download the CI artifact and verify its ZIP digest and every entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.site.outputs.artifact-id }}
+          DIGEST: ${{ steps.site.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 6 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/rsmp15/span/actions/artifacts/$ARTIFACT_ID/zip" \
+            -o "$RUNNER_TEMP/candidate.zip"
+          python3 tools/sdk-copy/static_candidate.py receipt
+          cat "$RUNNER_TEMP/evidence/provenance.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: span-sdk-copy-provenance-39a9ab30
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 14

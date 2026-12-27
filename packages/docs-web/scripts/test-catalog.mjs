@@ -530,7 +530,7 @@ try{
        await expect(page.locator('#native-usage-panel pre')).toHaveText(snippet.code);
        await expect(page.getByRole('link',{name:'Verification run ↗',exact:true})).toHaveAttribute('href',snippet.verification.run);
        const md=await page.request.get('http://127.0.0.1:8766/docs/'+framework+'/'+c.id+'.md');
-       assert.equal(md.status(),200);assert.match(await md.text(),/Verification scope/);
+       assert.equal(md.status(),200);assert.ok((await md.text()).includes('- Catalog verification scope: '+snippet.verification.status));
        const still=stillManifest.stills.find(s=>s.componentId===c.id&&s.framework===framework),video=nativeManifest.videos.find(s=>s.componentId===c.id&&s.framework===framework);
        if(still&&!video){
         await expect(page.getByRole('tab',{name:'Native preview',exact:true})).toBeVisible();
