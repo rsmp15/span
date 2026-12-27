@@ -23,7 +23,7 @@ jobs:
         run: |
           node scripts/sync-native-catalog.mjs
           npx tsc --noEmit
-      - name: Import 62 independently approved actual fresh native raw and native MOV recordings
+      - name: Import 62 approved raw and original MOV recordings using exact archive path to canonical theme path
         working-directory: packages/docs-web
         env:
           GH_TOKEN: ${{ github.token }}

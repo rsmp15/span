@@ -98,7 +98,7 @@ for source in sources:
                 row["captureDetails"]["artifactSha256"]=source["artifactSha256"]
                 row["captureDetails"]["artifactUrl"]=f"https://github.com/rsmp15/span/actions/runs/{source['artifactRun']}/artifacts/{source['artifactId']}"
                 put(row["file"],mp4);put(row["webm"]["file"],webm)
-                if raw:=row["captureDetails"].get("nativeRawCompatibility"):put(raw["sourceFile"],file_bytes(z,raw["sourceFile"],raw["rawSha256"],raw["rawBytes"]))
+                if raw:=row["captureDetails"].get("nativeRawCompatibility"):put(raw["sourceFile"],file_bytes(z,pin.get("rawEvidenceFile",raw["sourceFile"]),raw["rawSha256"],raw["rawBytes"]))
                 # Static/animated thumbnails derive from each exact source clip by the existing qualified generator.
                 row.pop("thumbnail",None)
                 fresh.append(row)
