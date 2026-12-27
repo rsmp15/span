@@ -34,7 +34,8 @@ class MainActivity : ComponentActivity(){
         val captureId=if((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE)!=0)
             intent.getStringExtra("span_capture_component")?.takeIf{it in componentIds+motionComponentIds+glassComponentIds+advancedComponentIds}
         else null
-        setContent{if(captureId!=null)CaptureCatalog(captureId)else Catalog()}
+        val captureDark=intent.getStringExtra("span_capture_theme")=="dark"
+        setContent{if(captureId!=null)CaptureCatalog(captureId,captureDark)else Catalog()}
     }
 }
 private val options=listOf(SpanOption("standard","Standard","5–7 business days"),SpanOption("express","Express","2–3 business days"),SpanOption("next","Next-day",enabled=false))
