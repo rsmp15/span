@@ -1,0 +1,641 @@
+{
+  "qualifiedIndependentReviewCandidate": true,
+  "originalManifestQualified": false,
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "sourceApkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "artifactId": 17954384008,
+  "artifactZipSha256": "acb6df803ef0d4d4e244738fc9c2d4772d98a56165652acc52359d4cf4deff57",
+  "componentId": "motion-morphing-modal",
+  "theme": "light",
+  "rawVideo": "motion-morphing-modal-light.mp4",
+  "rawVideoSha256": "b4b0f40dc0c8be56ba7c7ce1a2ff916a887279156667f10fb55e84570f7a6cab",
+  "beforePng": "motion-morphing-modal-light-before.png",
+  "beforePngSha256": "b25c321767710d3c8556c18a474c102e03a0880fe021d04bd234285cef07a65a",
+  "afterPng": "motion-morphing-modal-light-after.png",
+  "afterPngSha256": "a80dad05ce8b9cb6d95a35ce81af3ebaf855c8022fb0ff778ef0d090a0790cb8",
+  "beforeXmlSha256": "d08e86d7fc810d6983c89979f3a88a1ff7e9ead31321f39a700d7a9fd9f141aa",
+  "afterXmlSha256": "29366f73799318c53b0dda4f55d62f78ec4ccb8c7534d6cb3a79facccd7ba876",
+  "actualBeforeNodes": [
+    {
+      "text": "",
+      "content-desc": "Motion Morphing Modal",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.view.View",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[21,55][332,92]",
+      "visible-to-user": "true",
+      "clickable": "false",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    },
+    {
+      "text": "",
+      "content-desc": "Span · Flutter",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.view.View",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[26,137][514,159]",
+      "visible-to-user": "true",
+      "clickable": "false",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    },
+    {
+      "text": "",
+      "content-desc": "Open Morphing modal",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.widget.Button",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[26,185][514,248]",
+      "visible-to-user": "true",
+      "clickable": "true",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    },
+    {
+      "text": "",
+      "content-desc": "Ready",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.view.View",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[26,261][514,288]",
+      "visible-to-user": "true",
+      "clickable": "false",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    }
+  ],
+  "actualAfterNodes": [
+    {
+      "text": "",
+      "content-desc": "Dismiss",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.widget.Button",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[238,731][302,794]",
+      "visible-to-user": "true",
+      "clickable": "true",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    },
+    {
+      "text": "",
+      "content-desc": "Morphing modal",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.view.View",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[172,820][368,858]",
+      "visible-to-user": "true",
+      "clickable": "false",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    },
+    {
+      "text": "",
+      "content-desc": "Details view",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.view.View",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[219,924][321,950]",
+      "visible-to-user": "true",
+      "clickable": "false",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    },
+    {
+      "text": "",
+      "content-desc": "Back",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.widget.Button",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[228,1016][312,1079]",
+      "visible-to-user": "true",
+      "clickable": "true",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    },
+    {
+      "text": "",
+      "content-desc": "Close",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.widget.Button",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[228,1079][312,1142]",
+      "visible-to-user": "true",
+      "clickable": "true",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    },
+    {
+      "text": "",
+      "content-desc": "Scrim",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.view.View",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[0,0][540,731]",
+      "visible-to-user": "true",
+      "clickable": "true",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    }
+  ],
+  "actualExpectedModalLabels": [
+    "Morphing modal",
+    "Details view",
+    "Back"
+  ],
+  "themeSourceProof": {
+    "sourcePath": "packages/flutter/lib/src/motion.dart",
+    "sourceBlob": "9b1a15b784f31555f3c14e4f1f2c87377600e2ae",
+    "sourceBehavior": "SpanMotionFamily.sheet calls actual Flutter showModalBottomSheet with native builder",
+    "sdkRevision": "4cf2416426",
+    "sdkPath": "packages/flutter/lib/src/material/bottom_sheet.dart",
+    "sdkBlob": "0fba5686f288c3c5801eab1519481130ccd6231b",
+    "sdkDefaultBarrier": "Colors.black54",
+    "actualBeforeScaffoldRgbExactFraction": 1,
+    "expectedDimApprox": 112.69999999999999,
+    "actualDimMarginMinMax": [
+      110,
+      111
+    ],
+    "actualDimFrames": [
+      {
+        "index": 16,
+        "pts": 2.862933,
+        "marginMedian": 111
+      },
+      {
+        "index": 17,
+        "pts": 2.899989,
+        "marginMedian": 110
+      },
+      {
+        "index": 18,
+        "pts": 2.9391,
+        "marginMedian": 110
+      },
+      {
+        "index": 19,
+        "pts": 3.317044,
+        "marginMedian": 110
+      },
+      {
+        "index": 20,
+        "pts": 3.3325,
+        "marginMedian": 110
+      },
+      {
+        "index": 21,
+        "pts": 3.387167,
+        "marginMedian": 110
+      },
+      {
+        "index": 22,
+        "pts": 3.423033,
+        "marginMedian": 110
+      },
+      {
+        "index": 23,
+        "pts": 3.480122,
+        "marginMedian": 110
+      },
+      {
+        "index": 24,
+        "pts": 3.5201,
+        "marginMedian": 110
+      },
+      {
+        "index": 25,
+        "pts": 3.577044,
+        "marginMedian": 110
+      },
+      {
+        "index": 26,
+        "pts": 4.066067,
+        "marginMedian": 110
+      },
+      {
+        "index": 27,
+        "pts": 4.090033,
+        "marginMedian": 110
+      },
+      {
+        "index": 28,
+        "pts": 4.148056,
+        "marginMedian": 110
+      },
+      {
+        "index": 29,
+        "pts": 4.179956,
+        "marginMedian": 110
+      },
+      {
+        "index": 30,
+        "pts": 4.294578,
+        "marginMedian": 110
+      },
+      {
+        "index": 31,
+        "pts": 4.330167,
+        "marginMedian": 110
+      },
+      {
+        "index": 32,
+        "pts": 4.3822,
+        "marginMedian": 110
+      },
+      {
+        "index": 33,
+        "pts": 4.451433,
+        "marginMedian": 110
+      },
+      {
+        "index": 34,
+        "pts": 4.492667,
+        "marginMedian": 110
+      },
+      {
+        "index": 35,
+        "pts": 4.526089,
+        "marginMedian": 110
+      },
+      {
+        "index": 36,
+        "pts": 4.593289,
+        "marginMedian": 110
+      },
+      {
+        "index": 37,
+        "pts": 4.638122,
+        "marginMedian": 110
+      },
+      {
+        "index": 38,
+        "pts": 4.692,
+        "marginMedian": 110
+      },
+      {
+        "index": 39,
+        "pts": 5.077556,
+        "marginMedian": 110
+      },
+      {
+        "index": 40,
+        "pts": 5.0942,
+        "marginMedian": 110
+      },
+      {
+        "index": 41,
+        "pts": 5.129111,
+        "marginMedian": 110
+      },
+      {
+        "index": 42,
+        "pts": 5.177011,
+        "marginMedian": 110
+      },
+      {
+        "index": 43,
+        "pts": 5.245156,
+        "marginMedian": 110
+      },
+      {
+        "index": 44,
+        "pts": 5.305133,
+        "marginMedian": 110
+      },
+      {
+        "index": 45,
+        "pts": 5.359167,
+        "marginMedian": 110
+      },
+      {
+        "index": 46,
+        "pts": 5.416544,
+        "marginMedian": 110
+      },
+      {
+        "index": 47,
+        "pts": 6.132222,
+        "marginMedian": 110
+      },
+      {
+        "index": 48,
+        "pts": 6.149411,
+        "marginMedian": 110
+      },
+      {
+        "index": 49,
+        "pts": 6.196422,
+        "marginMedian": 110
+      },
+      {
+        "index": 50,
+        "pts": 6.215956,
+        "marginMedian": 110
+      },
+      {
+        "index": 51,
+        "pts": 6.303133,
+        "marginMedian": 110
+      },
+      {
+        "index": 52,
+        "pts": 6.334544,
+        "marginMedian": 110
+      },
+      {
+        "index": 53,
+        "pts": 6.364278,
+        "marginMedian": 110
+      },
+      {
+        "index": 54,
+        "pts": 6.413522,
+        "marginMedian": 110
+      }
+    ],
+    "actualLightModalPanelSampleCoordinate": [
+      162,
+      810
+    ],
+    "actualLightModalPanelRgb": [
+      241,
+      242,
+      249
+    ]
+  },
+  "actualChangedEndpointChannels": 258794,
+  "unchangedContentRoiPx": [
+    0,
+    100,
+    540,
+    1100
+  ],
+  "rawFrames": 55,
+  "firstPts": 0,
+  "lastPts": 6.413522,
+  "actualBeforeFrame": {
+    "rawDecodedFrameIndex": 7,
+    "rawPtsSeconds": 2.0234,
+    "fullDecodedRgbSha256": "39ae19e649fd59e72e78f7bd0c788e5266a66b19ffc2f92be3b77af46c2bab07",
+    "beforeDistance": 2.0448078394398634,
+    "afterDistance": 129.30643291575538,
+    "actualMarginMedian": 243
+  },
+  "actualAfterFrame": {
+    "rawDecodedFrameIndex": 38,
+    "rawPtsSeconds": 4.692,
+    "fullDecodedRgbSha256": "e79ec18f314b4954d33dbbf1f19762bcf7081fa47f8c15d452e1c7706917b14a",
+    "beforeDistance": 133.39523327434176,
+    "afterDistance": 2.0608089832067202,
+    "actualMarginMedian": 110
+  },
+  "nativeClockParserCommit": "f71df19af8ead1915cc4847e670b5df7f9714a6d",
+  "nativeClock": {
+    "status": "VERIFIED_NATIVE_ABSOLUTE_FRAME_CLOCK",
+    "version": 2,
+    "metadataTrackIndex": 2,
+    "metadataPacketFileOffset": 88188,
+    "nativeFrameCount": 55,
+    "nativeFrameElapsedNs": [
+      119444154876,
+      120935108876,
+      121000388876,
+      121043109876,
+      121063872876,
+      121188632876,
+      121198447876,
+      121467552876,
+      121660362876,
+      121676043876,
+      121717130876,
+      121818130876,
+      121888944876,
+      121905918876,
+      122028207876,
+      122131093876,
+      122307082876,
+      122344146876,
+      122383254876,
+      122761194876,
+      122776658876,
+      122831316876,
+      122867189876,
+      122924278876,
+      122964255876,
+      123021196876,
+      123510224876,
+      123534182876,
+      123592209876,
+      123624115876,
+      123738733876,
+      123774316876,
+      123826353876,
+      123895582876,
+      123936820876,
+      123970242876,
+      124037446876,
+      124082280876,
+      124136150876,
+      124521710876,
+      124538359876,
+      124573268876,
+      124621165876,
+      124689311876,
+      124749292876,
+      124803320876,
+      124860697876,
+      125576371876,
+      125593563876,
+      125640572876,
+      125660108876,
+      125747285876,
+      125778703876,
+      125808436876,
+      125857676876
+    ],
+    "relativePtsAgreementMaxNs": 5000,
+    "relativePtsAgreementLimitNs": 100000,
+    "nativeDuplicateClockCount": 0,
+    "realtimeToElapsedOffsetNs": 1798346175514207200,
+    "source": "AOSP original MP4 Winscope v2 native elapsed-realtime presentation timestamps"
+  },
+  "inputEvents": [
+    {
+      "gesture": "tap",
+      "targetActualNode": {
+        "text": "",
+        "content-desc": "Open Morphing modal",
+        "hint-text": "",
+        "focused": "false",
+        "selection-start": "-1",
+        "selection-end": "-1",
+        "class": "android.widget.Button",
+        "package": "com.example.span_example",
+        "resource-id": "",
+        "bounds": "[26,185][514,248]",
+        "visible-to-user": "true",
+        "clickable": "true",
+        "checkable": "false",
+        "checked": "false",
+        "selected": "false",
+        "enabled": "true",
+        "focusable": "true"
+      },
+      "boundsPx": [
+        26,
+        185,
+        514,
+        248
+      ],
+      "startPx": [
+        270,
+        216
+      ],
+      "endPx": [
+        270,
+        216
+      ],
+      "nominalDurationMs": 0,
+      "hostDispatchStartSeconds": 1.9901541239999858,
+      "hostDispatchEndSeconds": 2.7523806749999835,
+      "nativeSdkReceipt": {
+        "span_touch_down_delivery_end_elapsed_ns": "121736201672",
+        "span_touch_down_elapsed_ns": "121628717868",
+        "span_touch_down_ms": "121628",
+        "span_touch_elapsed_ms": "108",
+        "span_touch_move_count": "0",
+        "span_touch_up_delivery_end_elapsed_ns": "121820150339",
+        "span_touch_up_elapsed_ns": "121736282854",
+        "span_touch_up_ms": "121736"
+      },
+      "actualOverlayAnchorPtsSeconds": 2.184562992,
+      "actualInputClockBrackets": true
+    },
+    {
+      "gesture": "tap",
+      "targetActualNode": {
+        "text": "",
+        "content-desc": "Details",
+        "hint-text": "",
+        "focused": "false",
+        "selection-start": "-1",
+        "selection-end": "-1",
+        "class": "android.widget.Button",
+        "package": "com.example.span_example",
+        "resource-id": "",
+        "bounds": "[225,1016][315,1079]",
+        "visible-to-user": "true",
+        "clickable": "true",
+        "checkable": "false",
+        "checked": "false",
+        "selected": "false",
+        "enabled": "true",
+        "focusable": "true"
+      },
+      "boundsPx": [
+        225,
+        1016,
+        315,
+        1079
+      ],
+      "startPx": [
+        270,
+        1047
+      ],
+      "endPx": [
+        270,
+        1047
+      ],
+      "nominalDurationMs": 0,
+      "hostDispatchStartSeconds": 3.806618162999996,
+      "hostDispatchEndSeconds": 4.673204314000003,
+      "nativeSdkReceipt": {
+        "span_touch_down_delivery_end_elapsed_ns": "123581912932",
+        "span_touch_down_elapsed_ns": "123494188609",
+        "span_touch_down_ms": "123493",
+        "span_touch_elapsed_ms": "88",
+        "span_touch_move_count": "0",
+        "span_touch_up_delivery_end_elapsed_ns": "123681494159",
+        "span_touch_up_elapsed_ns": "123581978823",
+        "span_touch_up_ms": "123581"
+      },
+      "actualOverlayAnchorPtsSeconds": 4.050033733,
+      "actualInputClockBrackets": true
+    }
+  ],
+  "basis": "Native light source opens actual light modal over SDK default black54 dim backdrop; actual raw state and exact native XML are verified. Original manifest remains false; no transformed media or general threshold relaxation."
+}
