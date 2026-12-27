@@ -124,15 +124,13 @@ jobs:
         if: matrix.device == 'Android'
         with:
           avd-name: flutter-extended
-          # The API 36 host emulator exited twice while drawing LiquidToggle
-          # with SwiftShader Vulkan. Keep the device/API and use its GLES path.
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -feature -Vulkan
-          api-level: 36
+          # Match the Android version used by the pinned FluidGlass samples.
+          api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_7
           disable-animations: true
-          script: python3 tools/sdk-copy/flutter.py --fetch --families glass advanced --device emulator-5554
+          script: python3 tools/sdk-copy/flutter.py --fetch --families advanced glass --device emulator-5554
       - name: Analyze and exercise copies on the iOS simulator
         if: matrix.device == 'iOS'
         env:
@@ -142,3 +140,32 @@ jobs:
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device" -b
           python3 tools/sdk-copy/flutter.py --fetch --device "$device"
+  glass-android-36:
+    name: Flutter · Android API 36 Glass compatibility
+    needs: changes
+    if: needs.changes.outputs.flutter == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Enable Android emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Exercise all twelve standalone controls with the switch first
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: python3 tools/sdk-copy/flutter.py --fetch --families glass --device emulator-5554

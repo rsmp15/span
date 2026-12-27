@@ -37,10 +37,12 @@
           await tester.enterText(find.byType(EditableText).first, 'Mountains');
           await tester.pump(const Duration(milliseconds: 400));
           readStatus('Search: Mountains');
-          tester.testTextInput.hide();
+          FocusManager.instance.primaryFocus?.unfocus();
           await tester.pump();
         case 'glass-segmented-control':
-          await tap(find.text('Saved').first);
+          // The segmented control handles hits above its painted label.
+          await tester.tapAt(tester.getCenter(find.text('Saved').first));
+          await tester.pump(const Duration(milliseconds: 700));
           readStatus('Saved');
         case 'glass-slider':
           final slider = find.byType(SpanGlassSlider);

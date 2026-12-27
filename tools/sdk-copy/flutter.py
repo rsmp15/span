@@ -113,8 +113,28 @@ flutter:
 def run(app, batch, device):
     subprocess.run(["flutter", "pub", "get"], check=True, cwd=app)
     subprocess.run(["flutter", "analyze", "lib", "integration_test"], check=True, cwd=app)
-    subprocess.run(["flutter", "test", "integration_test/copied_test.dart",
-                    "-d", device, "--reporter", "expanded"], check=True, cwd=app)
+    with tempfile.TemporaryFile() as log:
+        tools = ["adb", "-s", device]
+        logcat = subprocess.Popen([*tools, "logcat", "-T", "1", "-v", "brief", "-s",
+                                   "flutter:I", "AndroidRuntime:E", "libc:F", "DEBUG:E", "lmkd:I"],
+                                  stdout=log, stderr=subprocess.STDOUT) if device.startswith("emulator-") else None
+        try:
+            subprocess.run(["flutter", "test", "integration_test/copied_test.dart",
+                            "-d", device, "--reporter", "expanded"], check=True, cwd=app)
+        except subprocess.CalledProcessError:
+            if logcat:
+                log.seek(0)
+                print(log.read().decode(errors="replace")[-5000:], flush=True)
+                for counter in ("memory.events", "memory.current", "memory.max"):
+                    file = Path("/sys/fs/cgroup") / counter
+                    if file.exists():
+                        print(counter, file.read_text(), flush=True)
+                subprocess.run(["adb", "devices"], timeout=20)
+            raise
+        finally:
+            if logcat:
+                logcat.terminate()
+                logcat.wait(timeout=20)
     report(batch, "flutter-analyze-device")
 
 
@@ -131,7 +151,9 @@ if __name__ == "__main__":
     if args.fetch:
         fetch(groups)
     failed = []
-    for revision, batch in groups.items():
+    for revision, batch in sorted(groups.items(), key=lambda item: args.families.index(item[1][0].family)):
+        # Check the toggle first to distinguish a cold mount from accumulated device state.
+        batch = sorted(batch, key=lambda entry: entry.id != "glass-switch")
         with tempfile.TemporaryDirectory(prefix="span-flutter-") as tmp:
             app = prepare(Path(tmp) / "Copy", batch)
             print(f"{len(batch)} standalone Dart libraries at {revision}", flush=True)
