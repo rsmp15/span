@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "scope": "Controlled nine-clip lab comparison; not production network performance",
+  "measurement": {
+    "kind": "measured-this-build",
+    "run": "52028393129",
+    "measuredDate": "2026-12-27T00:06:40.561Z",
+    "setupSha256": "59777d26f4655ef752873dfdcca33ddaad22739853ddb9cf7d72db33cc130931"
+  },
+  "buildRun": "52028393129",
+  "buildSourceCommit": "5a925ec56ea6399c0cfff90da07f606b4cbf4b55",
+  "evidenceSha256": "7a0670309ac986aa725e3bafde194b03a846989969d41c1e6ff9d5225217d2fd",
+  "sourceSamples": [
+    {
+      "framework": "flutter",
+      "componentId": "button",
+      "sourceSha256": "34aeeb07aa7e9d9a69fa400fd4c0eb6f714664c39d74cc42fc48b4da657d02d1"
+    },
+    {
+      "framework": "flutter",
+      "componentId": "checkbox",
+      "sourceSha256": "a9ee2abf1b99791b0569d3c8479a996580e6a4110216d84b27ecf5fabc8f7803"
+    },
+    {
+      "framework": "flutter",
+      "componentId": "motion-add-to-cart",
+      "sourceSha256": "783c5d29913dcc17ea8006337eac797b244c7a4f659a4bf4f6e60aa283ec26a3"
+    },
+    {
+      "framework": "swiftui",
+      "componentId": "button",
+      "sourceSha256": "dcb588994b9bd52b7fe328e4a0b8d6bea84bccf7a98688ad6b8ae5f083463230"
+    },
+    {
+      "framework": "swiftui",
+      "componentId": "checkbox",
+      "sourceSha256": "25bffbf8c509c1b46d524e0c1773e437170895461fbe772bbebe6cd035be21f2"
+    },
+    {
+      "framework": "swiftui",
+      "componentId": "motion-add-to-cart",
+      "sourceSha256": "227a32e7bf096bff5848a97d9fa04f9bdc394d94e90e41054508648ef82dc97b"
+    },
+    {
+      "framework": "kotlin",
+      "componentId": "checkbox",
+      "sourceSha256": "7725aa54986fc2ffc180c5c61e690f6230ca81afd8ec3f4cdd2f3c2f494b9653"
+    },
+    {
+      "framework": "kotlin",
+      "componentId": "motion-add-to-cart",
+      "sourceSha256": "b20bc202b55e975729211b04bbf5ec5337a07bc243a2495f73053330a0ad3117"
+    },
+    {
+      "framework": "kotlin",
+      "componentId": "button",
+      "sourceSha256": "fa7dda4e5a11b3d3bd0ada6ff2f916f3dcf9e301f8fa1166e3bfa004b84103d7"
+    }
+  ],
+  "fps": 8,
+  "network": {
+    "rttMs": 80,
+    "downKbps": 1500,
+    "upKbps": 750,
+    "coldCache": true
+  },
+  "medians": [
+    {
+      "format": "H.264 MP4",
+      "bytes": 11496,
+      "firstFrameMs": 151
+    },
+    {
+      "format": "WebM VP9",
+      "bytes": 8634,
+      "firstFrameMs": 134
+    },
+    {
+      "format": "Animated WebP",
+      "bytes": 10186,
+      "firstFrameMs": 136
+    },
+    {
+      "format": "GIF",
+      "bytes": 39743,
+      "firstFrameMs": 296
+    }
+  ]
+}
