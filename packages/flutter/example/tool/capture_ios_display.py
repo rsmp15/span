@@ -16,13 +16,29 @@ def write_json(path, obj):
     pending.replace(path)
 def norm(s): return re.sub(r'[^a-z0-9%]+','',s.lower())
 def match(lines, text, bounds=None):
+    candidates=[]
     for line in lines:
-        if norm(line['text']) != norm(text): continue
-        if bounds is None:return True
         x1,y1,x2,y2=line['bounds']
         cx,cy=(x1+x2)/2,(y1+y2)/2
-        a,b,c,d=bounds
-        if a-.025 <= cx <= c+.025 and b-.018 <= cy <= d+.018:return True
+        if bounds is not None:
+            a,b,c,d=bounds
+            if not (a-.025<=cx<=c+.025 and b-.018<=cy<=d+.018):continue
+        if norm(line['text'])==norm(text):return True
+        candidates.append(line)
+    # Sparse OCR may split one *visible* line into two same-baseline regions
+    # (observed native Search: Mountains). Join only actual adjacent regions
+    # within the same expected widget rectangle, preserving exact full text.
+    if bounds is not None:
+        for anchor in candidates:
+            ay=(anchor['bounds'][1]+anchor['bounds'][3])/2
+            same=sorted((l for l in candidates if abs((l['bounds'][1]+l['bounds'][3])/2-ay)<=.008),
+                        key=lambda l:l['bounds'][0])
+            for i in range(len(same)):
+                combined=[]
+                for j in range(i,len(same)):
+                    if j>i and same[j]['bounds'][0]-same[j-1]['bounds'][2]>.055:break
+                    combined.append(same[j]['text'])
+                    if norm(' '.join(combined))==norm(text):return True
     return False
 def visible(meta, req):
     lines=meta['lines']
