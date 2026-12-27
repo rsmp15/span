@@ -60,7 +60,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libyuv0 python3-pil python3-numpy
           R="$RUNNER_TEMP/render"
-          /usr/bin/python3 ../../tools/demos/inspect.py "$R/analysis" switch accordion checkbox tabs motion-add-to-cart select
+          /usr/bin/python3 ../../tools/demos/decode.py "$R/analysis" switch accordion checkbox tabs motion-add-to-cart select
           /usr/bin/python3 ../../tools/demos/render.py "$R" setup
           JOBS=2 /usr/bin/python3 ../../tools/demos/render.py "$R" swiftui kotlin flutter
           cp -r "$R/output" out/demos

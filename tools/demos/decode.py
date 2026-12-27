@@ -16,7 +16,7 @@ def analyse(c):
     h=round(w*c['height']/c['width'])
     cmd=['ffprobe','-loglevel','error','-select_streams','v:0','-show_entries','frame=best_effort_timestamp_time','-of','json',str(path)]
     t=[round(float(r['best_effort_timestamp_time'])*1000) for r in json.loads(sp.check_output(cmd))['frames']]
-    cmd=['ffmpeg','-loglevel','error','-threads','1','-i',str(path),'-filter_threads','1','-vf',f'scale={w}:{h}:flags=area','-vsync','0','-pix_fmt','rgb24','-f','rawvideo','-']
+    cmd=['ffmpeg','-loglevel','error','-threads','1','-i',str(path),'-filter_threads','1','-vf',f'scale={w}:{h}:flags=area,settb=1/60,setpts=N','-vsync','0','-pix_fmt','rgb24','-f','rawvideo','-']
     a=np.frombuffer(sp.check_output(cmd),np.uint8).reshape(-1,h,w,3)
     assert len(t)==len(a)
     delta=np.abs(np.diff(a.astype('int16'),axis=0)).max(axis=3)
