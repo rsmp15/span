@@ -9,21 +9,56 @@ import xml.etree.ElementTree as XML
 from catalog import examples, fetch, materialize, report
 
 
+def cited_body(ex, lines):
+    if ex.id in ("accordion", "checkbox"):
+        return "\n".join(lines).strip()
+    label = ex.id.removeprefix("motion-") if ex.family == "motion" else ex.id
+    # Match a particular switch arm even for catalog URLs citing the whole file.
+    case = next((i for i, line in enumerate(lines)
+                 if line.strip().startswith('"') and "->" in line
+                 and f'"{label}"' in line.split("->", 1)[0]), None)
+    if case is None:
+        raise ValueError(f"Wrong Compose case for {ex.id}")
+    body = lines[case].split("->", 1)[1].strip()
+    if not body.startswith("{"):
+        return body
+    if not body.endswith("}"):
+        indent = len(lines[case]) - len(lines[case].lstrip())
+        end = next((i for i in range(case + 1, len(lines))
+                    if lines[i].rstrip() == " " * indent + "}"), None)
+        if end is None:
+            raise ValueError(f"Unclosed Compose case for {ex.id}")
+        body = "\n".join([body] + lines[case + 1:end + 1])
+    return body[1:-1].strip()
+
+
+def compact(code):
+    # A few copies use line breaks instead of ';' between Kotlin statements.
+    # Keep literal text intact, including spaces in user-visible labels.
+    return "".join(re.findall(r'"(?:\\.|[^"\\])*"|[^\s;]', code))
+
+
 def check_source(ex, lines):
     segment = "\n".join(lines)
     if not re.search(r"@Composable\s+fun Example\(\)", ex.code):
         raise ValueError(f"Missing composable entry point for {ex.id}")
     if not re.search(r"^import dev\.span\.ui\.", ex.code, flags=re.MULTILINE):
         raise ValueError(f"Missing Span import for {ex.id}")
-    label = ex.id.removeprefix("motion-") if ex.family == "motion" else ex.id
-    if f'"{label}"' not in segment and ex.id not in ("accordion", "checkbox"):
-        raise ValueError(f"Wrong Compose case for {ex.id}")
-    symbols = re.compile(r"\b(?:Span|Motion|Hero)[A-Z]\w+")
-    shared = set(symbols.findall(segment)) & set(symbols.findall(ex.code))
-    if not shared - {"SpanTheme", "MotionTheme"}:
-        raise ValueError(f"Missing cited native API for {ex.id}")
-    if ex.family == "glass" and f'GlassExample("{ex.id}")' not in ex.code:
-        raise ValueError(f"Wrong Glass entry point for {ex.id}")
+    body = cited_body(ex, lines)
+    if not body or compact(body) not in compact(ex.code):
+        raise ValueError(f"Changed native expression for {ex.id}")
+    if ex.id in ("accordion", "checkbox"):
+        if f"Hero{ex.id.title()}Variants()" not in ex.code.split("fun Example()")[-1]:
+            raise ValueError(f"Missing native entry point for {ex.id}")
+    if ex.family in ("advanced", "glass"):
+        call = "AdvancedExample" if ex.family == "advanced" else "GlassExample"
+        argument = f'"{ex.id}"' if re.search(r"\bid\b", body) else ""
+        if f"{call}({argument})" not in ex.code.split("fun Example()")[-1]:
+            raise ValueError(f"Wrong native entry point for {ex.id}")
+    if ex.id == "chat-attachment":
+        picker = "@Composable private fun AttachmentsExample()"
+        if picker not in segment or segment[segment.index(picker):].strip() not in ex.code:
+            raise ValueError("Chat attachment must include the real Android document picker")
 
 
 def app_name(revision):
@@ -48,7 +83,7 @@ def prepare(root, groups):
             ex.save(directory / ex.setup["fileName"], prefix)
             (directory / "MainActivity.kt").write_text(prefix + ex.setup["steps"][-1]["code"])
             cases.append(f'                        "{ex.id}" -> {package}.Example()')
-            methods.append(f'    @Test fun test_{ex.symbol}() = show("{ex.id}")')
+            methods.append(f'    @Test fun test_{ex.symbol}() = show("{ex.id}", "{ex.family}")')
         kotlin = checkout / "packages/kotlin"
         # Keep the actual pinned plugin versions, repositories, BOM, activity
         # library and min/target SDKs. No catalog source enters the app.
