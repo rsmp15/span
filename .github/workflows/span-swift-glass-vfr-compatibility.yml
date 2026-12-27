@@ -22,7 +22,8 @@ jobs:
           echo "3d51ca131932938ffea3cd4d70337fdb4ae241c17bfa2962fc02b581fefa2cff  /tmp/swift-glass-source.zip" | sha256sum -c
           mkdir /tmp/swift-glass-source
           unzip -q /tmp/swift-glass-source.zip -d /tmp/swift-glass-source
-          command -v ffmpeg
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -version | head -1
       - name: Preserve actual native samples and qualify exact presentation timestamps
         run: |
           python3 - <<'PY'
