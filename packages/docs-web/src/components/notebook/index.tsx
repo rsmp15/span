@@ -12,6 +12,7 @@ export function DocsLayout({actions,children,sidebarHeader,mobileTitle,component
   component:string|null;guide?:string|null;
 }){
   const [collapsed,setCollapsed]=useState(false);
+  const [mounted,setMounted]=useState(false);
   const [search,setSearch]=useState(false);
   const drawer=useRef<HTMLDialogElement>(null);
   const home=!component&&!guide;
@@ -46,14 +47,14 @@ export function DocsLayout({actions,children,sidebarHeader,mobileTitle,component
         <div data-sidebar-header="">{sidebarHeader}
           <button type="button" aria-label="Close menu" onClick={()=>drawer.current?.close()}><X size={18}/></button>
         </div>
-        {navigation}
+        {mounted&&navigation}
       </div>
     </dialog>
     <header id="nd-subnav" className="sticky top-0 z-30 flex h-14 items-center px-4 [grid-area:header] md:hidden">
       <div className="flex flex-1">{mobileTitle}</div>
       {actions}
       <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="nd-sidebar-mobile"
-        onClick={()=>drawer.current?.showModal()}><Menu size={19}/></button>
+        onClick={()=>{setMounted(true);drawer.current?.showModal()}}><Menu size={19}/></button>
     </header>
     <header id="nd-nav-actions" className="sticky top-0 z-30 col-[2/-1] row-[3] flex h-[64px] items-center justify-between self-start max-xl:row-[2] max-md:hidden">
       <div className="span-tabs">

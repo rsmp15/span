@@ -78,7 +78,7 @@ function PreviewTabs({label,prefix,panel,options,value,onChange}:{label:string;p
   </div>;
 }
 function InstallExample({setup}:{setup:ReturnType<typeof exampleSetup>}) {
-  return <details className="span-setup span-example-setup mb-4" data-example-setup={setup.revision}>
+  return <details id="install-example" className="span-setup span-example-setup mb-4" data-example-setup={setup.revision}>
     <summary>
       <strong>Install this example</strong>
       <span><code>{setup.fileName}</code> · <code>{setup.entryPoint}</code></span>
@@ -163,12 +163,15 @@ export default function App(){
     setPreview(capture && items.some(item=>item.name===capture&&!item.nativeOnly)?capture:null);
     setMode(params.get("theme")==="light" || (!params.has("theme") && localStorage.getItem("span-mode")==="light")?"light":"dark");
     setReady(true);
-    if((requested||requestedGuide)&&location.hash){
-      const target=location.hash.slice(1);
-      requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:"start",behavior:"instant"}));
-    }
     if(params.get("search")==="1") requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('input[aria-label="Search components"]')?.focus());
   },[]);
+  useEffect(()=>{
+    if(!ready||(!component&&!guide)||!location.hash)return;
+    const target=location.hash.slice(1);
+    const anchor=document.getElementById(target);
+    if(anchor instanceof HTMLDetailsElement&&target==="install-example")anchor.open=true;
+    anchor?.scrollIntoView({block:"start",behavior:"instant"});
+  },[ready,component,guide]);
   useEffect(()=>{document.documentElement.classList.toggle("dark",mode==="dark");document.documentElement.dataset.theme=mode;if(ready&&!preview)localStorage.setItem("span-mode",mode);},[mode,ready,preview]);
   if(ready && preview) return <div className="span-demo-capture" data-preview-ready="true"><WebDemo id={preview}/><Toast.Provider/></div>;
   const toc=component?["Preview","Usage","Attribution"].map(title=>({title,url:"#"+title.toLowerCase(),depth:2})):guide?guideToc(guide):[{title:"Compare demos",url:"#welcome",depth:2},{title:"Quick Start",url:"#setup",depth:2},{title:"All Components",url:"#components",depth:2},...getComponentsIndexToc(catalog)];

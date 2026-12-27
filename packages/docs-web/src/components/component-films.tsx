@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from "react";
 import {FilmVideo} from "./film-video";
-import {ArrowRight,ArrowUpRight,ChevronDown,CodeXml,LayoutGrid, Pause, Play, RotateCcw} from "lucide-react";
+import {ArrowRight,ArrowUpRight,ChevronDown,CodeXml,LayoutGrid, Pause, Play, RotateCcw,X} from "lucide-react";
 import type {NativeVideoEntry, NativeFramework} from "../native-video-manifest";
 
 import {SpanPrism} from "./span-prism";
@@ -81,6 +81,11 @@ function Showcase({id,title,choose}:{id:string;title:string;choose:(id:string)=>
   const {stage,controls}=usePlayback();
   const [open,setOpen]=useState(false);
   const [sdk,setSdk]=useState<Platform>("flutter");
+  const sourcePanel=useRef<HTMLDivElement>(null);
+  const trigger=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{
+    if(open)sourcePanel.current?.scrollIntoView({block:"nearest",behavior:"instant"});
+  },[open]);
   const source=examples[id][sdk==="swiftui"?"swift":sdk].code;
   return <div className="compare-stage" ref={stage} role="group" aria-label="Compare native demos">
     <div className="compare-bar">
@@ -89,7 +94,7 @@ function Showcase({id,title,choose}:{id:string;title:string;choose:(id:string)=>
           {features.map(([value,label])=><option key={value} value={value}>{label}</option>)}
         </select><ChevronDown aria-hidden size={16}/>
       </label>
-      <button className="view-source" aria-expanded={open} aria-controls="demo-source" onClick={()=>setOpen(!open)}>
+      <button type="button" ref={trigger} className="view-source" aria-expanded={open} aria-controls="demo-source" onClick={()=>setOpen(!open)}>
         <CodeXml size={16}/>{open?"Hide code":"View code"}
       </button>
       {controls}
@@ -97,14 +102,19 @@ function Showcase({id,title,choose}:{id:string;title:string;choose:(id:string)=>
     <div className="compare-row">
       {platforms.map(([framework,label,os])=><ComparePhone key={framework} {...{framework,label,os,id,title}}/>)}
     </div>
-    <div className="demo-source span-code" id="demo-source" hidden={!open}>
+    <div ref={sourcePanel} className="demo-source span-code" id="demo-source" hidden={!open}>
       <div className="source-toolbar">
         <div role="group" aria-label="Example platform">{platforms.map(([value,label])=>
           <button key={value} type="button" aria-pressed={sdk===value} onClick={()=>setSdk(value)}>{label}</button>)}</div>
         <CopyButton source key={sdk} label="Copy example" code={source}/>
+        <button className="close-source" type="button" aria-label="Close example" onClick={()=>{
+          setOpen(false);
+          trigger.current?.focus({preventScroll:true});
+          requestAnimationFrame(()=>stage.current?.scrollIntoView({block:"nearest",behavior:"instant"}));
+        }}><X size={15}/></button>
       </div>
       <pre tabIndex={0}><code>{source}</code></pre>
-      <a href={"?component="+id+"&framework="+sdk+"#usage"}>Install this example <ArrowRight size={14}/></a>
+      <a href={"?component="+id+"&framework="+sdk+"#install-example"}>Install this example <ArrowRight size={14}/></a>
     </div>
   </div>
 }

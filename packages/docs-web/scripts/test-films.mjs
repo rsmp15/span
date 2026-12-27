@@ -112,14 +112,16 @@ try {
     await expect(finder).toHaveCount(0);
     await buttonNamed("View code").click();
     const sample=page.locator("#demo-source");
+    await expect(sample.locator(".source-toolbar")).toBeInViewport();
     for(const [platform,key,slug] of [["SwiftUI","swift","swiftui"],["Compose","kotlin","kotlin"],["Flutter","flutter","flutter"]]){
       await sample.getByRole("button",{name:platform,exact:true}).click();
       assert.equal(await sample.locator("pre code").textContent(),examples.switch[key].code);
-      await expect(sample.getByRole("link")).toHaveAttribute("href","?component=switch&framework="+slug+"#usage");
+      await expect(sample.getByRole("link")).toHaveAttribute("href","?component=switch&framework="+slug+"#install-example");
     }
     await sample.getByRole("button",{name:"Copy example"}).click();
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),examples.switch.flutter.code);
-    await buttonNamed("Hide code").click();
+    if(width===1440||width===390)await buttonNamed("Close example").click();
+    else await buttonNamed("Hide code").click();
     await expect(sample).toBeHidden();
     await expect(page.locator("#setup a")).toHaveCount(3);
     console.log("PASS icons, keyboard navigation, SDK switching and exact copy",width);
@@ -192,6 +194,21 @@ try {
     await page.close();
     console.log("PASS home, comparison, playback, platform, source, original",width);
   }
+  const journey=await browser.newPage({viewport:{width:390,height:750}});
+  await journey.goto(root);
+  await journey.getByRole("button",{name:"View code"}).click();
+  await journey.getByRole("group",{name:"Example platform"}).getByRole("button",{name:"SwiftUI"}).click();
+  await journey.getByRole("link",{name:"Install this example"}).click();
+  await expect(journey.locator("#install-example")).toHaveJSProperty("open",true);
+  await expect(journey.locator("#install-example summary")).toBeInViewport();
+  await expect(journey.locator("#native-usage-panel code")).toHaveText(examples.switch.swift.code);
+  await journey.keyboard.press("Control+k");
+  const jump=journey.getByRole("combobox",{name:"Search docs and components"});
+  await jump.fill("motion switch");
+  await jump.press("Enter");
+  await expect(journey.getByRole("heading",{name:"Motion Switch",exact:true})).toBeVisible();
+  await journey.close();
+  console.log("PASS preview to SwiftUI setup and Motion Switch search navigation");
   const page=await browser.newPage({reducedMotion:"reduce"});
   await page.goto(root);
   await expect(page.locator(".compare-phone video")).toHaveCount(3);
