@@ -306,3 +306,107 @@ final class SpanCatalogUITests: XCTestCase {
         keepNativeVariantScreenshot("checkbox-custom-checked", app: app)
     }
 }
+
+/// Source-specific real native family recording; no fixture appearance override,
+/// synthetic route presentation, cadence marker, or component implementation change.
+final class SpanDualSourceUITests: XCTestCase {
+    override func setUpWithError() throws { continueAfterFailure = false }
+    private func open(_ id: String, _ app: XCUIApplication, themeToken: String) {
+        app.launchArguments=[]
+        app.launchEnvironment["SPAN_CAPTURE_THEME_TOKEN"]=themeToken
+        app.launch()
+        let search=app.textFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout:8))
+        search.tap(); search.typeText(id)
+        let row=app.buttons["catalog-"+id]
+        XCTAssertTrue(row.waitForExistence(timeout:8),id)
+        if !row.isHittable {app.swipeUp()}
+        XCTAssertTrue(row.isHittable,app.debugDescription); row.tap()
+        XCTAssertTrue(app.navigationBars[id].waitForExistence(timeout:8),app.debugDescription)
+    }
+    private func record(_ id:String, app:XCUIApplication, target:XCUIElement,
+                        themeToken:String, before:String, gestureStart:CGPoint?=nil,
+                        gestureEnd:CGPoint?=nil, perform:()->String) throws {
+        XCTAssertTrue(target.waitForExistence(timeout:8),app.debugDescription)
+        XCTAssertTrue(target.isHittable,app.debugDescription)
+        let token=UUID().uuidString
+        let directory=FileManager.default.urls(for:.documentDirectory,in:.userDomainMask)[0]
+        try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+        func rect(_ frame:CGRect)->[String:Double] {
+            ["x":Double(frame.minX),"y":Double(frame.minY),"width":Double(frame.width),"height":Double(frame.height)]
+        }
+        func point(_ p:CGPoint)->[String:Double] { ["x":Double(p.x),"y":Double(p.y)] }
+        func publish(_ name:String,_ payload:[String:Any]) throws {
+            try JSONSerialization.data(withJSONObject:payload).write(to:directory.appendingPathComponent(name),options:.atomic)
+        }
+        func wait(_ phase:String) throws {
+            let end=Date().addingTimeInterval(90)
+            while Date()<end {
+                if let data=try? Data(contentsOf:directory.appendingPathComponent("span-capture-command.json")),
+                   let value=(try? JSONSerialization.jsonObject(with:data)) as? [String:String],
+                   value["token"]==token {
+                    if value["phase"]==phase { return }
+                    if value["phase"]=="failed" { XCTFail("Native host recording failed"); throw NSError(domain:"SpanDualSource",code:1) }
+                }
+                Thread.sleep(forTimeInterval:0.08)
+            }
+            XCTFail("Missing native recording acknowledgement");throw NSError(domain:"SpanDualSource",code:2)
+        }
+        Thread.sleep(forTimeInterval:0.8)
+        let center=CGPoint(x:target.frame.midX,y:target.frame.midY)
+        try publish("span-capture-ready.json",["id":id,"token":token,"themeProbeToken":themeToken,
+            "assertionScope":"nativeStateAsserted","actualBefore":before,
+            "targetLabel":target.label,"appFrame":rect(app.frame),"targetFrame":rect(target.frame),
+            "gestureStart":point(gestureStart ?? center),"gestureEnd":point(gestureEnd ?? center)])
+        try wait("perform")
+        let invoked=Date().timeIntervalSince1970
+        let after=perform()
+        Thread.sleep(forTimeInterval:0.8)
+        try publish("span-capture-done.json",["id":id,"token":token,"actualBefore":before,
+            "actualAfter":after,"gestureInvokedEpoch":invoked,"assertionScope":"nativeStateAsserted"])
+        try wait("finished")
+        print("SPAN_CAPTURE_DONE|" + id)
+    }
+    private func coord(_ p:CGPoint, app:XCUIApplication)->XCUICoordinate {
+        app.coordinate(withNormalizedOffset:.zero).withOffset(CGVector(dx:p.x-app.frame.minX,dy:p.y-app.frame.minY))
+    }
+    func testRecordVerifiedSourceFamilies() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["SPAN_RECORDING_ENABLED"]=="1","Dedicated native recording workflow only")
+        let requested=(ProcessInfo.processInfo.environment["SPAN_RECORD_COMPONENTS"] ?? "").split(separator:",").map(String.init)
+        XCTAssertFalse(requested.isEmpty)
+        XCTAssertEqual(Set(requested).count,requested.count)
+        let app=XCUIApplication()
+        for id in requested {
+            let themeToken=UUID().uuidString
+            open(id,app,themeToken:themeToken)
+            defer {app.terminate()}
+            switch id {
+
+            case "accordion":
+                let variants=app.buttons["accordion-all-variants"]
+                XCTAssertTrue(variants.waitForExistence(timeout:5));variants.tap()
+                let first=app.buttons["How do I place an order?"]
+                let second=app.buttons["Can I modify or cancel my order?"]
+                XCTAssertTrue(first.waitForExistence(timeout:8));XCTAssertEqual(second.value as? String,"Expanded")
+                XCTAssertEqual(first.value as? String,"Collapsed")
+                try record(id,app:app,target:first,themeToken:themeToken,before:"Default variant: first collapsed, second expanded") {
+                    first.tap();XCTAssertEqual(first.value as? String,"Expanded");XCTAssertEqual(second.value as? String,"Collapsed")
+                    let answer=app.staticTexts["Add items to your cart, then open checkout to pay by card or wallet. We'll email your confirmation within a few minutes."]
+                    XCTAssertTrue(answer.waitForExistence(timeout:5));XCTAssertTrue(answer.isHittable)
+                    return "First expanded, second collapsed; actual FAQ content visible"
+                }
+            case "checkbox":
+                let variants=app.buttons["checkbox-all-variants"]
+                XCTAssertTrue(variants.waitForExistence(timeout:5));variants.tap()
+                let newsletter=app.buttons["Subscribe to newsletter"],marketing=app.buttons["Marketing communications"]
+                XCTAssertTrue(newsletter.waitForExistence(timeout:8));XCTAssertEqual(newsletter.value as? String,"Checked")
+                XCTAssertEqual(marketing.value as? String,"Unchecked")
+                try record(id,app:app,target:marketing,themeToken:themeToken,before:"Newsletter checked; marketing unchecked") {
+                    marketing.tap();XCTAssertEqual(marketing.value as? String,"Checked");XCTAssertEqual(newsletter.value as? String,"Checked")
+                    return "Newsletter and marketing checked"
+                }
+            default: XCTFail("Unexpected source family: "+id)
+            }
+        }
+    }
+}
