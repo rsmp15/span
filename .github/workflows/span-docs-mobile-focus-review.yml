@@ -1,0 +1,40 @@
+name: Actual mobile focus viewport and supplied bezel regression review
+on:
+  push:
+    branches: ['codex/span-docs-mobile-focus-review']
+    paths: ['.github/workflows/span-docs-mobile-focus-review.yml']
+permissions:
+  contents: read
+jobs:
+  focus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install exact React docs dependencies
+        working-directory: packages/docs-web
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Actual Next production build
+        working-directory: packages/docs-web
+        run: |
+          node scripts/sync-native-catalog.mjs
+          npx tsc --noEmit
+          node scripts/split-native-manifest.mjs
+          npm run build
+      - name: Real mobile 320 390 430 focus flow and opaque hardware
+        working-directory: packages/docs-web
+        run: |
+          node scripts/serve-static.mjs 8766 >/tmp/span-focus-review.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for _ in {1..20}; do curl -fs http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          node scripts/test-mobile-focus.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-mobile-focus-actual-browser-evidence
+          path: packages/docs-web/test-output/
+          if-no-files-found: ignore
+          retention-days: 14
