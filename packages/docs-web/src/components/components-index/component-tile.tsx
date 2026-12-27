@@ -70,13 +70,13 @@ export function ComponentTile({item,entry,framework,still,framed=true}: {item: C
       >
         {useNative&&entry&&media ? <>
           <div className="native-thumbnail-stage" data-device-platform={entry.device.platform}>
-            <NativeDeviceFrame kind="gallery" framed={framed} guided={guided} sourceWidth={media.width} sourceHeight={media.height} sourcePlatform={entry.device.platform} style={guidedOrigin as CSSProperties}>
+            <NativeDeviceFrame kind="gallery" framed={framed} guided={guided} sourceWidth={media.width} sourceHeight={media.height} sourcePlatform={entry.device.platform} sourceTheme={entry.theme} sourceIdentity={entry.sha256} style={guidedOrigin as CSSProperties}>
               {visible&&<img alt="" data-native-thumbnail={animate?"animated":"poster"} className="block size-full object-contain" height={media.height} width={media.width} loading="lazy" decoding="async" src={"./native-videos/"+media.file} onError={()=>animate?setAnimationFailed(true):setFailed(true)}/>}
             </NativeDeviceFrame>
           </div>
           <span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[entry.framework]} · {entry.device.platform==="ios"?"iOS":"Android"} {entry.interaction.startsWith("Native example presentation")?"native presentation":"native recording"}{entry.theme?" · "+(entry.theme==="dark"?"Dark":"Light")+" capture":""}{guided?" · guided focus":animate?" · animated thumbnail":""}</span>
         </> : still ? <div className="native-thumbnail-stage" data-device-platform={still.device.platform}>
-          <NativeDeviceFrame kind="gallery" framed={framed} sourceWidth={stillMedia?.width??still.width} sourceHeight={stillMedia?.height??still.height} sourcePlatform={still.device.platform}>
+          <NativeDeviceFrame kind="gallery" framed={framed} sourceWidth={stillMedia?.width??still.width} sourceHeight={stillMedia?.height??still.height} sourcePlatform={still.device.platform} sourceIdentity={still.sha256}>
             {visible&&stillMedia&&!stillOriginalFailed&&<img alt="" data-native-still-thumbnail={optimizedStill?"optimized":"original"} className="block size-full object-contain" width={stillMedia.width} height={stillMedia.height} loading="lazy" decoding="async" src={"./native-stills/"+stillMedia.file} onError={()=>optimizedStill?setStillThumbFailed(true):setStillOriginalFailed(true)}/>} {visible&&stillOriginalFailed&&<span className="flex size-full items-center justify-center px-2 text-center text-xs text-(--docs-fg-muted)">Native still unavailable</span>}
           </NativeDeviceFrame><span aria-hidden="true" className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-xs text-white">{nativeFrameworkLabels[framework]} · {still.device.platform==="ios"?"iOS":"Android"} native screenshot</span>
         </div> : item.media ? <>

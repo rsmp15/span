@@ -44,12 +44,19 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
  const geom=await frame.evaluate(el=>{
   const r=el.getBoundingClientRect(),b=el.querySelector("[data-owner-supplied-bezel]").getBoundingClientRect(),st=el.closest(".native-landscape-stage,.native-thumbnail-stage").getBoundingClientRect(),content=el.querySelector(".native-device-content"),source=content.querySelector("video,img[data-native-thumbnail],img[data-native-still-thumbnail],img[data-native-still-image]"),c=content.getBoundingClientRect();
   const dim=source?(source.tagName==="VIDEO"?[source.videoWidth,source.videoHeight]:[source.naturalWidth,source.naturalHeight]):[0,0];
-  return {r:{x:r.x,y:r.y,w:r.width,h:r.height},b:{x:b.x,y:b.y,w:b.width,h:b.height},stage:{x:st.x,y:st.y,w:st.width,h:st.height},content:{w:c.width,h:c.height},dim,sourcePlatform:el.dataset.sourcePlatform,clip:getComputedStyle(el.querySelector(".native-device-screen")).overflow,outerTransform:getComputedStyle(el).transform};
+  const screen=el.querySelector(".native-device-screen"),sr=screen.getBoundingClientRect(),cs=getComputedStyle(el),sc=getComputedStyle(content),matrix=new DOMMatrixReadOnly(cs.transform==="none"?undefined:cs.transform),cw=parseFloat(sc.width),ch=parseFloat(sc.height);
+  return {r:{x:r.x,y:r.y,w:r.width,h:r.height},b:{x:b.x,y:b.y,w:b.width,h:b.height},stage:{x:st.x,y:st.y,w:st.width,h:st.height},screen:{x:sr.x,y:sr.y,w:sr.width,h:sr.height,mask:getComputedStyle(screen).maskImage},content:{x:c.x,y:c.y,w:c.width,h:c.height,baseW:cw,baseH:ch,transform:sc.transform},dim,sourcePlatform:el.dataset.sourcePlatform,islandPresentation:el.dataset.islandPresentation,sourceIdentity:el.dataset.nativeSourceIdentity,hardwareMask:getComputedStyle(el.querySelector("[data-owner-supplied-bezel]")).maskImage,clip:getComputedStyle(screen).overflow,outerTransform:cs.transform,scale:matrix.a,scaleY:matrix.d,skewX:matrix.c,skewY:matrix.b};
  });
  assert.ok(geom.r.w>50&&geom.r.h>100&&Math.abs(geom.r.w/geom.r.h-1350/2760)<.012,label+" exact frame aspect");
  assert.ok(Math.abs(geom.r.x-geom.b.x)<1.1&&Math.abs(geom.r.y-geom.b.y)<1.1&&Math.abs(geom.r.w-geom.b.w)<1.1&&Math.abs(geom.r.h-geom.b.h)<1.1,label+" hardware covers complete outer frame");
  assert.ok(geom.r.x>=geom.stage.x-1&&geom.r.y>=geom.stage.y-1&&geom.r.x+geom.r.w<=geom.stage.x+geom.stage.w+1&&geom.r.y+geom.r.h<=geom.stage.y+geom.stage.h+1,label+" frame is not clipped by stage");
- assert.ok(geom.clip==="hidden"&&geom.outerTransform==="none",label+" fixed outer hardware and inner source clipping");
+ assert.ok(geom.clip==="hidden"&&geom.content.transform==="none",label+" exact aperture clipping and no screen-only transform");
+ if(geom.islandPresentation==="recorded-native")assert(geom.sourcePlatform==="ios"&&geom.screen.mask.includes("user-iphone-native-island-screen-mask.png")&&geom.hardwareMask.includes("user-iphone-hardware-rim-mask.png"),label+" genuine native island shown; only duplicate owner island overlay suppressed");
+ else assert(geom.screen.mask.includes("user-iphone-screen-mask.png")&&geom.hardwareMask==="none",label+" unchanged provided hardware island");
+ assert.ok(Math.abs(geom.scale-geom.scaleY)<.0001&&Math.abs(geom.skewX)<.0001&&Math.abs(geom.skewY)<.0001&&geom.scale>=.999&&geom.scale<=1.421,label+" single uniform composite matrix");
+ assert.ok(Math.abs(geom.content.w/geom.content.baseW-geom.scale)<.025&&Math.abs(geom.content.h/geom.content.baseH-geom.scale)<.025,label+" hardware and actual source share identical scale");
+ assert.ok(Math.abs((geom.screen.x-geom.r.x)/geom.r.w-72/1350)<.006&&Math.abs((geom.screen.y-geom.r.y)/geom.r.h-69/2760)<.006&&Math.abs(geom.screen.w/geom.r.w-1206/1350)<.006&&Math.abs(geom.screen.h/geom.r.h-2622/2760)<.006,label+" exact transparent aperture geometry");
+ assert.ok(geom.content.x>=geom.screen.x-1&&geom.content.y>=geom.screen.y-1&&geom.content.x+geom.content.w<=geom.screen.x+geom.screen.w+1&&geom.content.y+geom.content.h<=geom.screen.y+geom.screen.h+1,label+" contained actual native pixels without aspect crop");
  if(geom.dim[0]>0&&geom.dim[1]>0)assert.ok(Math.abs(geom.content.w/geom.content.h-geom.dim[0]/geom.dim[1])<.015,label+" native source aspect unchanged");
  if(visual&&!process.env.SPAN_SKIP_THUMBNAILS){
   await mkdir("test-output",{recursive:true});
@@ -57,26 +64,31 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
   // Browser-rasterize the exact independent source at the same fractional CSS geometry.
   // Two contrasting backgrounds reveal genuinely opaque source pixels independently of native content.
   const afterShot=await frame.boundingBox();assert.ok(afterShot,label+" reference geometry");
+  const actualViewport=await page.screenshot();const viewportGeometry=await page.evaluate(()=>({width:innerWidth,height:innerHeight}));
   await frame.evaluate((el)=>{
-   const r=el.getBoundingClientRect(),source=el.querySelector("[data-owner-supplied-bezel]");
+   const r=el.getBoundingClientRect(),source=el.querySelector("[data-owner-supplied-bezel]"),style=getComputedStyle(el),matrix=new DOMMatrixReadOnly(style.transform==="none"?undefined:style.transform),w=r.width/matrix.a,h=r.height/matrix.d,left=r.x+r.width/2-matrix.e-w/2,top=r.y+r.height/2-matrix.f-h/2;
    const div=document.createElement("div");div.id="span-independent-bezel-raster-reference";div.setAttribute("aria-hidden","true");
-   Object.assign(div.style,{position:"fixed",left:r.x+"px",top:r.y+"px",width:r.width+"px",height:r.height+"px",zIndex:"2147483647",background:"rgb(255,0,255)",margin:"0",padding:"0",border:"none",overflow:"hidden",pointerEvents:"none"});
-   const im=new Image();im.src=source.getAttribute("src");Object.assign(im.style,{position:"absolute",inset:"0",width:"100%",height:"100%",objectFit:"fill",display:"block",margin:"0",padding:"0",border:"none"});div.append(im);document.body.append(div);
+   Object.assign(div.style,{position:"fixed",left:left+"px",top:top+"px",width:w+"px",height:h+"px",transform:style.transform,transformOrigin:"center center",zIndex:"2147483647",background:"rgb(255,0,255)",margin:"0",padding:"0",border:"none",overflow:"hidden",pointerEvents:"none"});
+   const im=new Image();im.src=source.getAttribute("src");const ownerStyle=getComputedStyle(source);Object.assign(im.style,{position:"absolute",inset:"0",width:"100%",height:"100%",objectFit:"fill",display:"block",margin:"0",padding:"0",border:"none",maskImage:ownerStyle.maskImage,maskMode:"alpha",maskSize:"100% 100%",maskRepeat:"no-repeat"});div.append(im);document.body.append(div);
   });
   const reference=page.locator("#span-independent-bezel-raster-reference");
   let magenta,green;
   try{
    await expect.poll(()=>reference.locator("img").evaluate(x=>x.complete&&x.naturalWidth===1350&&x.naturalHeight===2760)).toBe(true);
    const rb=await reference.boundingBox();assert.ok(rb&&Math.abs(rb.x-afterShot.x)<.1&&Math.abs(rb.y-afterShot.y)<.1&&Math.abs(rb.width-afterShot.width)<.1&&Math.abs(rb.height-afterShot.height)<.1,label+" independent raster has identical fractional CSS geometry");
-   magenta=await reference.screenshot({path:"test-output/bezel-"+label+"-reference-opaque-mask.png"});
-   await reference.evaluate(x=>x.style.background="rgb(0,255,0)");green=await reference.screenshot();
+   await reference.screenshot({path:"test-output/bezel-"+label+"-reference-opaque-mask.png"});magenta=await page.screenshot();
+   await reference.evaluate(x=>x.style.background="rgb(0,255,0)");green=await page.screenshot();
   }finally{await reference.evaluate(x=>x.remove()).catch(()=>{});}
-  const proof=await page.evaluate(async({actualPng,magentaPng,greenPng})=>{
+  const proof=await page.evaluate(async({actualPng,magentaPng,greenPng,box,viewport})=>{
    const load=async png=>{const im=new Image();im.src="data:image/png;base64,"+png;await im.decode();return im;};
-   const [shot,refM,refG]=await Promise.all([load(actualPng),load(magentaPng),load(greenPng)]),w=shot.naturalWidth,h=shot.naturalHeight;
-   if(refM.naturalWidth!==w||refG.naturalWidth!==w||refM.naturalHeight!==h||refG.naturalHeight!==h)throw Error("Independent browser raster dimension mismatch");
-   const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{willReadFrequently:true});
-   const pix=im=>{ctx.clearRect(0,0,w,h);ctx.drawImage(im,0,0);return ctx.getImageData(0,0,w,h).data;};
+   const [shot,refM,refG]=await Promise.all([load(actualPng),load(magentaPng),load(greenPng)]),vw=shot.naturalWidth,vh=shot.naturalHeight;
+   if(refM.naturalWidth!==vw||refG.naturalWidth!==vw||refM.naturalHeight!==vh||refG.naturalHeight!==vh)throw Error("Independent same-viewport raster dimensions differ");
+   // Compare exactly one identical viewport pixel rectangle in all three real browser screenshots.
+   // No resizing/resampling and no separate locator screenshot rounding at fractional transformed edges.
+   const sx=vw/viewport.width,sy=vh/viewport.height,left=Math.floor(box.x*sx),top=Math.floor(box.y*sy),right=Math.ceil((box.x+box.width)*sx),bottom=Math.ceil((box.y+box.height)*sy),w=right-left,h=bottom-top;
+   if(left<0||top<0||right>vw||bottom>vh)throw Error("Complete actual bezel must be in visible viewport for pixel comparison");
+   const canvas=document.createElement("canvas");canvas.width=vw;canvas.height=vh;const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   const pix=im=>{ctx.clearRect(0,0,vw,vh);ctx.drawImage(im,0,0);return ctx.getImageData(left,top,w,h).data;};
    const actual=pix(shot),expected=pix(refM),opposite=pix(refG);
    const opaque=p=>Math.max(...[0,1,2].map(c=>Math.abs(expected[p+c]-opposite[p+c])))<=2;
    let total=0,count=0,close=0;const palette=new Set();
@@ -86,8 +98,8 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
     const delta=[0,1,2].map(c=>Math.abs(actual[p+c]-expected[p+c]));total+=delta[0]+delta[1]+delta[2];if(Math.max(...delta)<32)close++;
     palette.add(Math.floor(expected[p]/8)+"/"+Math.floor(expected[p+1]/8)+"/"+Math.floor(expected[p+2]/8));count++;
    }
-   return {w,h,count,palette:palette.size,mae:total/Math.max(1,count*3),close:close/Math.max(1,count),reference:"independent browser raster, two backgrounds opaque proof"};
-  },{actualPng:bytes.toString("base64"),magentaPng:magenta.toString("base64"),greenPng:green.toString("base64")});
+   return {w,h,count,palette:palette.size,mae:total/Math.max(1,count*3),close:close/Math.max(1,count),reference:"independent same-viewport browser raster, identical pixel rect, two backgrounds opaque proof"};
+  },{actualPng:actualViewport.toString("base64"),magentaPng:magenta.toString("base64"),greenPng:green.toString("base64"),box:afterShot,viewport:viewportGeometry});
   assert.ok(proof.count>Math.max(60,Math.floor(proof.w*proof.h*.0015))&&proof.palette>3&&proof.mae<18&&proof.close>.7,label+" rendered hardware pixel match: "+JSON.stringify(proof));
   console.log("PASS actual rendered owner hardware pixels",label,JSON.stringify(proof),JSON.stringify(geom));
  }
@@ -185,7 +197,7 @@ try{
    await card.hover();
    await expect(card.locator('[data-native-thumbnail="animated"]')).toHaveAttribute('src','./native-videos/'+availableThumb.thumbnail.animation.file);
    await expect(card.locator('[data-native-thumbnail="animated"]')).toHaveJSProperty('complete',true);
-   if(guidedThumbnail){assert.ok(originalPhone&&originalContent);await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-guided-thumb","true");await expect.poll(async()=> (await card.locator(".native-device-content").boundingBox())?.width??0).toBeGreaterThan(originalContent.width*1.25);const frameNow=await card.locator(".native-thumbnail-phone").boundingBox();assert.ok(Math.abs(frameNow.width-originalPhone.width)<1.1);await verifyProvidedBezel(page,card.locator(".native-thumbnail-phone"),"desktop-guided-gallery-"+availableThumb.framework,true);}
+   if(guidedThumbnail){assert.ok(originalPhone&&originalContent);await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-guided-thumb","true");await expect.poll(async()=> (await card.locator(".native-device-content").boundingBox())?.width??0).toBeGreaterThan(originalContent.width*1.18);const frameNow=await card.locator(".native-thumbnail-phone").boundingBox(),contentNow=await card.locator(".native-device-content").boundingBox();assert.ok(frameNow&&contentNow&&frameNow.width>originalPhone.width*1.18&&Math.abs(frameNow.width/originalPhone.width-contentNow.width/originalContent.width)<.025,"Gallery native screen and provided bezel zoom together");await verifyProvidedBezel(page,card.locator(".native-thumbnail-phone"),"desktop-guided-gallery-"+availableThumb.framework,true);}
    await page.emulateMedia({reducedMotion:'reduce'});
    await expect(card.locator('[data-native-thumbnail="poster"]')).toBeVisible();
    if(guidedThumbnail)await expect(card.locator(".native-thumbnail-phone")).toHaveAttribute("data-guided-thumb","false");
@@ -564,9 +576,9 @@ try{
      const focus=mediaPage.getByRole("button",{name:"Focus component",exact:true});
      await focus.click();await expect(focus).toHaveAttribute("aria-pressed","true");
      await expect(stage).toHaveAttribute("data-focus","true");
-     const zoomed=await content.boundingBox(),fixedFrame=await phone.boundingBox();assert.ok(zoomed&&baseContent&&zoomed.width>baseContent.width*1.4,"Actual native pixels magnified within presentation aperture");assert.ok(fixedFrame&&Math.abs(fixedFrame.width-phoneBox.width)<1.1,"Provided hardware remains fully visible when focused");
+     await expect.poll(()=>phone.evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(1.42,2);const zoomed=await content.boundingBox(),zoomedFrame=await phone.boundingBox();assert.ok(zoomed&&baseContent&&zoomedFrame&&zoomed.width>baseContent.width*1.4&&zoomedFrame.width>phoneBox.width*1.4&&Math.abs(zoomed.width/baseContent.width-zoomedFrame.width/phoneBox.width)<.025,"Actual native screen and physical bezel magnified by one matrix");
      assert.equal(await stage.evaluate(el=>getComputedStyle(el).overflow),"hidden");
-     assert.equal(await content.evaluate(el=>getComputedStyle(el).transitionDuration),"0s");
+     assert.equal(await phone.evaluate(el=>getComputedStyle(el).transitionDuration),"0s");
      if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:"test-output/native-"+clip.framework+"-checkbox-focus.png"});
      await focus.click();await expect(focus).toHaveAttribute("aria-pressed","false");
    }
@@ -628,7 +640,7 @@ try{
   assert.ok(observed.scale>1.3&&(event.nativeMarker?!observed.hasPointer:observed.opacity>.1)&&Math.abs(observed.time-event.responseMs)<=220);
   await expect(stage).toHaveAttribute("data-native-presentation","true");
   if(event.nativeMarker)await expect(gp.locator('.native-presentation-pointer')).toHaveCount(0);
-  else {const pointer=gp.locator(".native-presentation-pointer");await expect(pointer).toBeVisible();const css=await pointer.evaluate(el=>{const c=getComputedStyle(el);return {background:c.backgroundColor,border:c.borderTopWidth,shadow:c.boxShadow,radius:c.borderRadius,children:el.children.length};});assert.deepEqual(css,{background:"rgba(128, 128, 128, 0.42)",border:"0px",shadow:"none",radius:"50%",children:0},"Single plain translucent neutral-grey illustrative circle");}
+  else {const pointer=gp.locator(".native-presentation-pointer");await expect(pointer).toBeVisible();const css=await pointer.evaluate(el=>{const c=getComputedStyle(el);return {background:c.backgroundColor,border:c.borderTopWidth,shadow:c.boxShadow,radius:c.borderRadius,children:el.children.length};});assert.deepEqual(css,{background:"rgba(128, 128, 128, 0.42)",border:"0px",shadow:"none",radius:"50%",children:0},"Single plain translucent neutral-grey illustrative circle");const marker=await pointer.boundingBox();assert.ok(marker&&marker.width>=13.5&&marker.width<=18.7,"Plain marker remains subtle during whole-phone zoom");}
   await verifyProvidedBezel(gp,stage.locator(".native-phone-frame"),"desktop-guided-"+event.framework+"-"+event.componentId,["button","checkbox"].includes(event.componentId));
   console.log("Actual guided response frame",event.framework,event.componentId,observed.time,observed.scale,observed.x,observed.y,event.nativeMarker?"native marker preserved":"illustrative pointer");
   if(!process.env.SPAN_SKIP_THUMBNAILS)await stage.screenshot({path:'test-output/guided-'+event.framework+'-'+event.componentId+'.png'});
@@ -674,7 +686,7 @@ try{
   await p.getByRole('button',{name:'More document actions'}).click();await p.getByRole('button',{name:'Copy Markdown',exact:true}).click();
   await expect.poll(()=>p.evaluate(()=>navigator.clipboard.readText())).toContain('Span');
   const downloaded=p.waitForEvent('download');await p.getByRole('link',{name:'Download MD',exact:true}).click();assert.match((await downloaded).suggestedFilename(),/checkbox\.md$/);
-  await p.getByRole('button',{name:'Focus component',exact:true}).click();await expect(p.locator('.native-landscape-stage')).toHaveAttribute('data-focus','true');await noOverflow();
+  await p.getByRole('button',{name:'Focus component',exact:true}).click();await expect(p.locator('.native-landscape-stage')).toHaveAttribute('data-focus','true');await expect.poll(()=>p.locator('.native-phone-frame').evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(1.42,2);await noOverflow();
   await verifyFocusedViewport(p,p.locator('.native-phone-frame'),'mobile-'+width+'-swiftui-focused');
   await verifyProvidedBezel(p,p.locator('.native-phone-frame'),'mobile-'+width+'-swiftui-focused',true);
   if(!process.env.SPAN_SKIP_THUMBNAILS)await p.screenshot({path:'test-output/mobile-'+width+'-native-focus.png'});

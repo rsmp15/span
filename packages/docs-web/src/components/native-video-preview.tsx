@@ -45,24 +45,21 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
   const [reduced,setReduced]=useState(true);
   const [manualPaused,setManualPaused]=useState(false);
   const [focused,setFocused]=useState(false);
-  // The focus control sits below the preview. On narrow screens the browser may
-  // scroll the focused button into view, leaving the top of the phone behind the
-  // sticky page header. Recenter the actual stage only when the complete hardware
-  // frame would otherwise be obstructed. Native pixels and bezel geometry stay fixed.
+  // Recenter before the enlarged complete phone can be obscured by the sticky header.
+  // The screen and owner hardware share the same composite scale.
   useEffect(()=>{
     if(!focused||!stage.current)return;
-    const el=stage.current;
-    const frame=el.querySelector(".native-phone-frame");
+    const el=stage.current,frame=el.querySelector<HTMLDivElement>(".native-phone-frame");
     if(!frame)return;
-    const viewport=window.visualViewport;
-    const top=viewport?.offsetTop??0,bottom=top+(viewport?.height??window.innerHeight);
-    const header=document.querySelector("#nd-subnav")?.getBoundingClientRect();
-    const clearTop=Math.max(top,header?.bottom??top)+12;
-    const rect=frame.getBoundingClientRect();
-    if(rect.top<clearTop||rect.bottom>bottom-12){
-      const raf=requestAnimationFrame(()=>el.scrollIntoView({block:"center",inline:"nearest",behavior:reduced?"instant":"smooth"}));
-      return ()=>cancelAnimationFrame(raf);
-    }
+    const raf=requestAnimationFrame(()=>{
+      const viewport=window.visualViewport,top=viewport?.offsetTop??0,bottom=top+(viewport?.height??window.innerHeight);
+      const header=document.querySelector("#nd-subnav")?.getBoundingClientRect(),clearTop=Math.max(top,header?.bottom??top)+12;
+      const rect=frame.getBoundingClientRect(),center=(rect.top+rect.bottom)/2,predictedHeight=frame.offsetHeight*1.42;
+      if(center-predictedHeight/2<clearTop||center+predictedHeight/2>bottom-12){
+        el.scrollIntoView({block:"center",inline:"nearest",behavior:reduced?"instant":"smooth"});
+      }
+    });
+    return ()=>cancelAnimationFrame(raf);
   },[focused,reduced]);
 
   const [framed,setFramed]=useState(true);
@@ -146,12 +143,26 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
       const progress=ease((t-start)/Math.max(1,event-start));
       const arrival=ease((t-start)/220), fade=1-ease((t-event-160)/300);
       const x=.5+(annotation.x-.5)*progress,y=.96+(annotation.y-.96)*progress;
-      const scale=1+0.58*ease((t-start)/440)*(1-ease((t-event-700)/600));
+      const scale=1+0.42*ease((t-start)/440)*(1-ease((t-event-700)/600));
+      // Move the whole supplied hardware + actual native source by one matrix.
+      // The original point lives in fitted source coordinates; map it to the outer composite.
+      // Clamp camera translation to the existing preview bounds so the bezel stays complete.
+      const phone=node.querySelector<HTMLDivElement>(".native-phone-frame"),screen=phone?.querySelector<HTMLDivElement>(".native-device-screen"),content=screen?.querySelector<HTMLDivElement>(".native-device-content");
+      let dx=0,dy=0;
+      if(phone&&screen&&content){
+        const fw=phone.offsetWidth,fh=phone.offsetHeight;
+        const targetX=screen.offsetLeft+content.offsetLeft+annotation.x*content.offsetWidth,targetY=screen.offsetTop+content.offsetTop+annotation.y*content.offsetHeight;
+        const roomX=Math.max(0,(node.clientWidth-fw*scale)/2-8),roomY=Math.max(0,(node.clientHeight-fh*scale)/2-8);
+        const bounded=(v:number,room:number)=>Math.max(-room,Math.min(room,v));
+        dx=bounded(-(scale-1)*(targetX-fw/2),roomX);dy=bounded(-(scale-1)*(targetY-fh/2),roomY);
+      }
+      node.style.setProperty("--native-presentation-translate-x",dx+"px");
+      node.style.setProperty("--native-presentation-translate-y",dy+"px");
+      node.style.setProperty("--native-presentation-pointer-inverse-scale",String(1/scale));
       node.style.setProperty("--native-presentation-x",x*100+"%");node.style.setProperty("--native-presentation-y",y*100+"%");
       node.style.setProperty("--native-presentation-opacity",String(t<start?0:arrival*fade));
       node.style.setProperty("--native-presentation-scale",String(scale));
-      node.style.setProperty("--native-presentation-origin-x",String(annotation.x*100)+"%");
-      node.style.setProperty("--native-presentation-origin-y",String(annotation.y*100)+"%");
+
       if(!media.paused)frame=requestAnimationFrame(paint);
     };
     const refresh=()=>{cancelAnimationFrame(frame);paint();};
@@ -159,8 +170,8 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     const mediaEvents=["play","pause","seeking","seeked","timeupdate","loadedmetadata"] as const;
     for(const event of mediaEvents)media.addEventListener(event,refresh);
     paint();
-    return ()=>{cancelAnimationFrame(frame);for(const event of mediaEvents)media.removeEventListener(event,refresh);for(const name of ["x","y","opacity","scale","origin-x","origin-y"])node.style.removeProperty("--native-presentation-"+name);};
-  },[annotation,effectActive]);
+    return ()=>{cancelAnimationFrame(frame);for(const event of mediaEvents)media.removeEventListener(event,refresh);for(const name of ["x","y","opacity","scale","translate-x","translate-y","pointer-inverse-scale"])node.style.removeProperty("--native-presentation-"+name);};
+  },[annotation,effectActive,framed]);
   const playerLabel=nativeFrameworkLabels[entry.framework]+" native recording of "+title;
   function toggle(){
     const media=video.current;
@@ -178,7 +189,7 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     {/* Exact owner-supplied presentation hardware is separate from the unchanged native capture and its actual runtime. */}
     <DemoFrame className="w-full" size="md" stageClassName="native-landscape-shell">
     <div ref={stage} className="native-landscape-stage" data-device-platform={entry.device.platform} data-focus={focused?"true":"false"} data-native-presentation={effectActive?"true":"false"}>
-      <NativeDeviceFrame kind="detail" framed={framed} sourceWidth={entry.width} sourceHeight={entry.height} sourcePlatform={entry.device.platform}>
+      <NativeDeviceFrame kind="detail" framed={framed} sourceWidth={entry.width} sourceHeight={entry.height} sourcePlatform={entry.device.platform} sourceTheme={entry.theme} sourceIdentity={entry.sha256}>
       {hasEntered&&entry.thumbnail&&!mediaReady&&!browserControls&&<img className="native-video-rest-poster" data-native-rest-poster src={"./native-videos/"+entry.thumbnail.poster.file} alt="" aria-hidden="true" decoding="async"/>}
       <video
         ref={video}
@@ -226,11 +237,11 @@ function NativeRecording({entry,title,onFailure}:{entry:NativeVideoEntry;title:s
     </div>
     {seekEnd<.1&&<p id="native-seek-status" className="span-setup text-center">Seeking becomes available if the browser exposes a seekable range. Play/Pause and source downloads remain available.</p>}
     {hasEntered&&!mediaReady&&<p className="span-setup text-center" role="status">{playing?"Loading the native frame…":"Verified poster shown until playback."}</p>}
-    {annotation&&<><p className="span-setup text-center">{reduced?"Guided motion disabled by reduced-motion preference.":annotation.nativeMarker?"Guided focus · original captured marker preserved":"Illustrative pointer and guided focus"} · observed response {Math.round(annotation.responseMs)/1000}s.</p><details className="span-setup text-center"><summary>Guided presentation details</summary><p>Content zoom{annotation.nativeMarker?" (no duplicate cursor)":" and plain translucent grey pointer"} follow the observed native response inside the fixed frame. These are website presentation, not measured physical touch dispatch timestamps. Native recording bytes remain unchanged.</p></details></>}
-    {focused&&<p className="span-setup text-center">Zoomed center of actual source content inside the presentation frame; original source media remains unchanged.</p>}
+    {annotation&&<><p className="span-setup text-center">{reduced?"Guided motion disabled by reduced-motion preference.":annotation.nativeMarker?"Guided focus · original captured marker preserved":"Illustrative pointer and guided focus"} · observed response {Math.round(annotation.responseMs)/1000}s.</p><details className="span-setup text-center"><summary>Guided presentation details</summary><p>Complete phone zoom{annotation.nativeMarker?" (no duplicate cursor)":" and plain translucent grey pointer"} follow the observed native response, with the supplied bezel and fitted native screen moving together. These are website presentation, not measured physical touch dispatch timestamps. Native recording bytes remain unchanged.</p></details></>}
+    {focused&&<p className="span-setup text-center">Complete presentation phone zoomed together; original native pixels and fitted source aspect remain unchanged.</p>}
     {playDenied&&<p className="span-setup text-center" role="status">Autoplay is unavailable. Press Play recording.</p>}
     <div className="native-video-evidence">
-      <b>{nativeFrameworkLabels[entry.framework]} · Native screen recording</b><p className="span-setup">{framed?"Exact owner-supplied phone bezel is presentation only; source pixels and aspect ratio remain unchanged.":"Unframed native source presentation."} The verified runtime device is shown below.</p>
+      <b>{nativeFrameworkLabels[entry.framework]} · Native screen recording</b><p className="span-setup">{framed?"Exact owner-supplied hardware rim and fitted native source move together. Different source aspect ratios use a neutral source-edge matte; no stretch or crop of the original media. When a full iOS recording already includes its wider genuine native Dynamic Island, only the duplicate supplied island overlay is suppressed; the actual native island and status UI remain unchanged.":"Unframed native source presentation."} The verified runtime device is shown below. {framed&&entry.device.platform==="ios"&&<a href="./frames/native-island-source-evidence.json" target="_blank" rel="noreferrer">Actual source-island verification ↗</a>}</p>
       <p className="span-setup">{entry.device.name} · {entry.device.platform==="ios"?"iOS":"Android"} {entry.device.osVersion} · {entry.device.simulator?(entry.device.platform==="android"?"Emulator":"Simulator"):"Physical device"}</p><p className="span-setup">Recorded environment: {entry.theme?(entry.theme==="dark"?"Dark":"Light"):"not separately documented"}. The website appearance does not recolor this actual native recording.</p>
       <p id="native-recording-interaction" className="span-setup"><b>Captured behavior:</b> {entry.interaction}</p>
       <div className="flex flex-wrap gap-3 text-sm">
