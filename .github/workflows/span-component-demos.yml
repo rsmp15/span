@@ -33,6 +33,15 @@ jobs:
           cues=json.load(open('../../tools/demos/cues.json'))
           tracks=json.load(open("src/film-geometry.json"))
           assert len(v)==len(cues)==367 and tracks.keys()==cues.keys()
+          embedded=json.load(open('../../tools/demos/crosshairs.json'))
+          assert len(embedded)==92 and sum(map(len,embedded.values()))==299
+          assert {k for k,p in cues.items() if p["marker"]}==set(embedded)|{"flutter/motion-swipeable-list.mp4"}
+          assert sum(bool(p["events"]) for p in cues.values())==210
+          for file,markers in embedded.items():
+              assert file.startswith("flutter/") and cues[file]["marker"] and not cues[file]["events"]
+              for index,(x,y,u,w) in markers.items():
+                  assert 0<int(index)<tracks[file][0] and 0<=x<160 and 0<=y<320 and .98<u*u+w*w<1.02
+          print("PASS separate grey cursor tracks and embedded strokes")
           for c in v:
               r=cues[c['file']]
               assert r['source']==c['sha256']==hashlib.sha256((Path('public/native-videos')/c['file']).read_bytes()).hexdigest()

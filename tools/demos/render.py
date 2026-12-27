@@ -114,13 +114,31 @@ def encode(c):
     steps,stats=recipe(c,p)
     control=work/'recipes'/Path(c['file']).with_suffix('.txt')
     control.parent.mkdir(parents=True,exist_ok=True)
-    if dst.is_file() and control.exists() and control.read_text()==steps and dst.with_suffix('.json').exists():return
+    # Cursor styling is independent of the position track. Include it in the cache key.
+    sidecar=dst.with_suffix('.json')
+    track=crosshairs.get(c['file'])
+    assert not track or (p['marker'] and not p['events'] and (c['width'],c['height'])==(320,640))
+    track_hash=hashlib.sha256(json.dumps(track,sort_keys=True).encode()).hexdigest() if track else None
+    cursor_style='gray-808080-v1' if p['events'] else 'embedded-gray-v2' if track else None
+    if dst.is_file() and control.exists() and control.read_text()==steps and sidecar.exists():
+        cached=json.loads(sidecar.read_text())
+        if cached.get('markerTrack')==track_hash and cached.get('cursorStyle')==cursor_style and cached.get('source')==p['source'] and cached.get('sha256')==digest(dst):
+            if cached.get('marker')!=p['marker']:
+                sidecar.write_text(json.dumps({**cached,'marker':p['marker']}))
+            return
+    if cursor_style:stats['cursorStyle']=cursor_style
     control.write_text(steps)
     name='native' if p['source'] in islands else 'normal'
     temp=dst.with_suffix('.tmp.mp4')
     dst.with_suffix('.json').unlink(missing_ok=True)
     decode=['ffmpeg','-loglevel','error','-threads','1','-i',str(inp),'-an','-vsync','0','-vf','settb=1/60,setpts=N','-pix_fmt','yuv420p','-f','rawvideo','-']
     compose=[str(work/'compose'),str(control),str(work/(name+'.rim')),str(work/(name+'.alpha'))]
+    if track:
+        stats.update(markerFrames=len(track),markerTrack=track_hash)
+        marks=work/'marker-tracks'/Path(c['file']).with_suffix('.txt')
+        marks.parent.mkdir(parents=True,exist_ok=True)
+        marks.write_text(''.join(' '.join(map(str,[index,*row]))+'\n' for index,row in track.items()))
+        compose.append(str(marks))
     encode=['ffmpeg','-y','-loglevel','error','-f','rawvideo','-s','960x1080','-pix_fmt','yuv420p','-r','60','-i','-','-filter_threads','1','-vf','pad=1920:1080:480:0:color=0xf4f4f4','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-g','480','-movflags','+faststart',str(temp)]
     src=sp.Popen(decode,stdout=sp.PIPE)
     comp=sp.Popen(compose,stdin=src.stdout,stdout=sp.PIPE)
@@ -139,6 +157,7 @@ def encode(c):
 
 if __name__=='__main__':
     if sys.argv[2]=='setup':setup();sys.exit()
+    crosshairs=json.loads((tool/'crosshairs.json').read_text())
     plans=json.loads((tool/'cues.json').read_text())
     with ThreadPoolExecutor(int(os.getenv('JOBS','4'))) as pool:
         list(pool.map(encode,[c for c in videos if c['file'] in plans and (work/'analysis'/Path(c['file']).with_suffix('.json')).exists() and any(c['file'].startswith(k) for k in sys.argv[2:])]))

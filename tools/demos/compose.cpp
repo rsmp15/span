@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <vector>
+#include <map>
 using namespace std;
 using byte_t = unsigned char;
 extern "C" void ScalePlane(const byte_t*,int,int,int,byte_t*,int,int,int,int);
@@ -26,24 +27,69 @@ static void ring(Picture& pic,double cx,double cy,double r,double opacity){
    for(int x=max(0,int((cx-r-7)/k));x<min(sw,int((cx+r+8)/k));x++){
     double d=hypot((x+.5)*k-cx,(y+.5)*k-cy)-r;
     double fill=clamp(.5-d/k,0.,1.), edge=clamp(.5-(d-1.65)/k,0.,1.);
-    double a=opacity*(.58*fill+.42*(edge-fill)+.10*(1-edge)*exp(-max(0.,d-1.65)*.55));
+    double a=opacity*(.5*fill+.38*(edge-fill)+.08*(1-edge)*exp(-max(0.,d-1.65)*.55));
     auto& v=p[y*sw+x];
-    v=round(v*(1-a)+grey(c,fill*255+(1-fill)*97)*a);
+    v=round(v*(1-a)+grey(c,fill*128+(1-fill)*84)*a);
    }
  }
 }
+// Only neutralise chroma at reviewed Flutter pointer strokes. The original
+// brightness, antialiasing, shape, timing and all luma detail stay intact.
+// Coordinates below are in the 160x320 chroma planes of 320x640 captures.
+struct Crosshair{int x,y;double u,v;};
+static void neutralise(Picture& pic,Picture& clean,const Crosshair& m){
+ if(pic.w!=320||pic.h!=640)exit(6);
+ auto u=pic.plane(1),v=pic.plane(2);
+ for(int y=max(0,m.y-17);y<=min(319,m.y+17);++y){
+  for(int x=max(0,m.x-17);x<=min(159,m.x+17);++x){
+   int dx=abs(x-m.x),dy=abs(y-m.y);
+   double distance=min(double(min(dx,dy)),abs(hypot(dx,dy)-8.));
+   if(distance>1.65)continue;
+   int i=y*160+x;
+   double du=u[i]-128,dv=v[i]-128,length=hypot(du,dv);
+   // Reference the last frame before this pointer appeared. On a saturated
+   // background, a translucent marker can shift the hue without changing
+   // the dominant colour. Preserve the control's contribution to the mix.
+   double bu=clean.plane(1)[i]-128,bv=clean.plane(2)[i]-128;
+   double change=hypot(du-bu,dv-bv),base=hypot(bu,bv);
+   if(base>=20){
+    if(change<10||(du-bu)*m.u+(dv-bv)*m.v<.48*change)continue;
+    if(du*bu+dv*bv>.98*base*length&&change<30)continue;
+    double retained=min({1.,length/base,max(0.,1.-change/135.)});
+    if(du*bu+dv*bv<0)retained=0;
+    u[i]=round(128+bu*retained);
+    v[i]=round(128+bv*retained);
+   }else if(du*m.u+dv*m.v>length*(length<18?.12:.45))
+     u[i]=v[i]=128;
+  }
+ }
+}
 int main(int argc,char**argv){
- if(argc!=4)return 1;
+ if(argc!=4&&argc!=5)return 1;
+ map<int,Crosshair> markers;
+ if(argc==5){
+   FILE* track=fopen(argv[4],"r");
+   if(!track)return 1;
+   int index;Crosshair p;
+   while(fscanf(track,"%d%d%d%lf%lf",&index,&p.x,&p.y,&p.u,&p.v)==5)markers.emplace(index,p);
+   if(!feof(track)||markers.empty())return 1;
+   fclose(track);
+ }
  FILE* recipe=fopen(argv[1],"r"),*overlay=fopen(argv[2],"rb"),*mask=fopen(argv[3],"rb");
  int iw,ih,matte;
  if(!recipe||!overlay||!mask||fscanf(recipe,"%d%d%d",&iw,&ih,&matte)!=3)return 1;
- Picture bezel(1350,2760),alpha(1350,2760),source(iw,ih),base(W,H),out(W,H),layer(856,1760),coverage(856,1760),video(808,1664);
+ Picture bezel(1350,2760),alpha(1350,2760),source(iw,ih),clean(iw,ih),base(W,H),out(W,H),layer(856,1760),coverage(856,1760),video(808,1664);
  bezel.read(overlay);alpha.read(mask);
  int previous=-1,frame,oldh=0,oldy=0,oldw=0;
  double z,shift,u,v,r,opacity;
  while(fscanf(recipe,"%d%lf%lf%lf%lf%lf%lf",&frame,&z,&shift,&u,&v,&r,&opacity)==7){
   bool refresh=(frame!=previous);
   while(previous<frame){source.read(stdin);++previous;}
+  if(refresh&&!markers.empty()){
+   if(markers.count(frame))neutralise(source,clean,markers.at(frame));
+   else clean.data=source.data;
+  }
+  if(!markers.empty()&&opacity>0)return 7;
   int h=even(996*z),w=even(1350.*h/2760), top=even((H-h)/2.+shift);
   int ax=even(w*1206./1350), ay=even(h*2622./2760);
   int vw=min(ax,even(double(ay)*iw/ih)), vh=min(ay,even(double(ax)*ih/iw));

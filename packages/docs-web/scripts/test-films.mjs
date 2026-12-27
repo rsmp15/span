@@ -36,6 +36,43 @@ try {
         const pixel=(x,y)=>ctx.getImageData(x,y,1,1).data;
         return pixel(0,540)[3]===0&&pixel(480,540)[3]===255;
       })));
+      // The first real Compose Switch press lands on its white thumb.
+      // Half-opacity #808080 over white decodes to ~192 in every channel.
+      // Compare that same frame in the dark compositor and in light mode.
+      const compose=group.locator('video[src$="kotlin/switch.mp4"]');
+      await compose.evaluate(v=>new Promise((resolve,reject)=>{
+        v.addEventListener("seeked",()=>resolve(true),{once:true});
+        v.addEventListener("error",()=>reject(new Error("seek failed")),{once:true});
+        v.currentTime=113.2/60;
+      }));
+      const probe=()=>compose.evaluate(v=>{
+        const stage=v.parentElement;
+        let c=stage.querySelector("canvas");
+        const dark=stage.hasAttribute("data-composited");
+        if(!dark){
+          c=document.createElement("canvas");
+          c.width=960;c.height=1080;
+          c.getContext("2d").drawImage(v,480,0,960,1080,0,0,960,1080);
+        }
+        const rgba=c.getContext("2d").getImageData(740,586,1,1).data;
+        return [...rgba].slice(0,3);
+      });
+      const grey=rgb=>rgb.every(n=>n>=179&&n<=206)&&Math.max(...rgb)-Math.min(...rgb)<10;
+      await expect.poll(async()=>grey(await probe())).toBe(true);
+      const darkPixel=await probe(),position=await compose.evaluate(v=>v.currentTime);
+      await group.locator("video").evaluateAll(videos=>Promise.all(videos.slice(0,2).map((v,i)=>new Promise(resolve=>{
+        v.addEventListener("seeked",resolve,{once:true});v.currentTime=(i?192.2:114.2)/60;
+      }))));
+      await page.locator(".compare-stage").screenshot({path:path+"cursor-dark-"+width+".png"});
+      await page.getByRole("button",{name:"Dark mode. Switch to light"}).click();
+      await expect(group.locator("[data-composited]")).toHaveCount(0);
+      const lightPixel=await probe();
+      assert(grey(lightPixel)&&lightPixel.every((n,i)=>Math.abs(n-darkPixel[i])<=4));
+      assert.equal(await compose.evaluate(v=>v.currentTime),position);
+      await page.locator(".compare-stage").screenshot({path:path+"cursor-light-"+width+".png"});
+      await page.getByRole("button",{name:"Light mode. Switch to dark"}).click();
+      await expect(group.locator("[data-composited]")).toHaveCount(3);
+      console.log("PASS grey cursor in both themes",width,darkPixel,lightPixel);
     }
     await expect(group.locator("video")).toHaveCount(3);
     assert(await group.locator("video").evaluateAll(nodes=>nodes.every(v=>v.paused&&v.clientWidth/v.clientHeight>.72)));
