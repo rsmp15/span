@@ -18,7 +18,7 @@ jobs:
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
           if ! command -v google-chrome >/dev/null; then npx playwright install chrome; fi
-      - name: Exact catalog and TypeScript
+      - name: Exact catalog and TypeScript including native duration boundary conventions
         working-directory: packages/docs-web
         run: |
           node scripts/sync-native-catalog.mjs

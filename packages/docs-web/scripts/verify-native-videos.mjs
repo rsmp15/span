@@ -73,12 +73,14 @@ async function verifyNativePresentationExtent(entry,proof,still){
  const nativePts=probe.packets.map(p=>Number(p.pts)),nativeExtent=Math.max(...probe.packets.map(p=>Number(p.pts)+Number(p.duration)));
  assert.deepEqual(nativePts,proof.nativePtsTicks);assert.ok(nativePts.length===recording.originalPresentationFrameCount&&nativePts.every((v,i)=>i===0?v===0:v>nativePts[i-1]));
  assert.equal(proof.nativeExtentTicks,nativeExtent);assert.equal(proof.nativeFinalSampleDurationTicks,Number(probe.packets.at(-1).duration));assert.equal(proof.nativeFinalSampleDurationTicks+nativePts.at(-1),nativeExtent);
- assert.equal(Math.round(nativeExtent*1000/rate),entry.durationMs);
+ const exactNumerator=nativeExtent*1000,roundedExtent=Math.floor((exactNumerator+Math.floor(rate/2))/rate),lower=Math.floor(exactNumerator/rate);
+  // Canonical Python reports nearest millisecond with half-even tie; WebM quantizes exact sample endpoints half-up. Both differ only at an exact rational half-millisecond tie.
+  assert.ok(entry.durationMs===roundedExtent||(2*(exactNumerator%rate)===rate&&lower%2===0&&entry.durationMs===lower),"Exact native extent integer reporting");
  assert.ok(Math.abs(Number(probe.format.duration)*1000-entry.durationMs)<=1);
  const nativeDecode=decodedPresentationTimestamps(path);assert.equal(nativeDecode.length,nativePts.length);assert.ok(nativeDecode.every((t,i)=>Math.abs(t-Math.round(nativePts[i]*1000000/rate))<=1));
- const ms=[...nativePts.map(t=>Math.round(t*1000/rate)),entry.durationMs];
+ const ms=[...nativePts.map(t=>Math.round(t*1000/rate)),roundedExtent];
  assert.deepEqual(proof.webmPresentationPtsMs,ms.slice(0,-1));assert.deepEqual(proof.webmPresentationDurationMs,ms.slice(1).map((v,i)=>v-ms[i]));
- const w=entry.webm;assert.ok(w?.timelineVerification);const wp=fileURLToPath(new URL(w.file,root));
+ const w=entry.webm;assert.ok(w?.timelineVerification&&w.durationMs===roundedExtent);const wp=fileURLToPath(new URL(w.file,root));
  const packets=JSON.parse(execFileSync("ffprobe",["-v","error","-select_streams","v:0","-show_packets","-show_entries","packet=pts,duration","-of","json",wp],{encoding:"utf8"})).packets;
  assert.deepEqual(packets.map(x=>Number(x.pts)),proof.webmPresentationPtsMs);assert.deepEqual(packets.map(x=>Number(x.duration)),proof.webmPresentationDurationMs);
  if(!still){assert.ok(entry.themeRecapture,"Legacy exact extent required its separate native state still");return;}
