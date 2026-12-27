@@ -153,7 +153,7 @@ jobs:
           const manifest=JSON.parse(await readFile(root+'/manifest.json','utf8'));
           const s=createServer(async(req,res)=>{
            try {
-            if(req.url==='/'){res.end('<video muted preload="auto"></video><canvas></canvas>');return;}
+            if(req.url==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<video muted preload="auto"></video><canvas></canvas>');return;}
             const f=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
             assert(f.startsWith(root+'/'));
             const b=await readFile(f);let ct=f.endsWith('.mp4')?'video/mp4':f.endsWith('.webm')?'video/webm':'image/png';
@@ -169,7 +169,7 @@ jobs:
           const page=await browser.newPage();
           const results=[];
           try {
-           await page.goto('http://127.0.0.1:'+s.address().port);
+           await page.goto('http://127.0.0.1:'+s.address().port);await page.locator('canvas').waitFor();
            for(const row of manifest.videos){
             for(const format of ['mp4','webm']){
              const result=await page.evaluate(async({id,format,durationMs,width,height,lastPtsMs})=>{
