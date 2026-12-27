@@ -1,0 +1,68 @@
+name: Actual supplied phone composite zoom and transparent aperture review
+on:
+  push:
+    branches: ['codex/span-docs-bezel-composite-review']
+    paths: ['.github/workflows/span-docs-bezel-composite-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  composite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Load exact already-public v18 reviewed native assets only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52058461118 --jq .head_sha)" = "9f2666da2c3413f175bff0a03717aa54dd9d248b"
+          gh api repos/rsmp15/span/actions/artifacts/17956246250/zip >/tmp/span-v18-web.zip
+          echo "67d446eea2b5234c3dcb39b4a1bb02b157b9e0054da45992a13cd5aa307d732c  /tmp/span-v18-web.zip" | sha256sum -c
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          public=Path("packages/docs-web/public")
+          with ZipFile("/tmp/span-v18-web.zip") as z:
+              for name in z.namelist():
+                  if name.startswith(("native-videos/","native-stills/","previews/","docs/","mcp/")) or name in ["native-coverage.json","native-coverage.schema.json"]:
+                      if name.endswith("/"): continue
+                      p=public/name;assert ".." not in p.parts
+                      p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(name))
+              assert (public/"native-videos/manifest.json").is_file() and (public/"native-stills/manifest.json").is_file()
+              Path("packages/docs-web/src/native-stills.json").write_bytes((public/"native-stills/manifest.json").read_bytes())
+          PY
+      - name: Verify the exact supplied PNG and connected alpha aperture mask
+        working-directory: packages/docs-web
+        run: |
+          python3 -m venv /tmp/span-aperture
+          /tmp/span-aperture/bin/pip -q install --disable-pip-version-check Pillow==12.0.0
+          /tmp/span-aperture/bin/python scripts/verify-bezel-aperture.py
+      - name: Install exact React docs dependencies
+        working-directory: packages/docs-web
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Actual Next production build with existing native assets
+        working-directory: packages/docs-web
+        run: |
+          node scripts/sync-native-catalog.mjs
+          npx tsc --noEmit
+          node scripts/split-native-manifest.mjs
+          npm run build
+      - name: Real gallery, phone fitting, composite zoom and mobile viewport
+        working-directory: packages/docs-web
+        run: |
+          node scripts/serve-static.mjs 8766 >/tmp/span-composite-review.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for _ in {1..20}; do curl -fs http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          node scripts/test-bezel-composite.mjs
+          node scripts/test-mobile-focus.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-bezel-composite-actual-browser-evidence
+          path: packages/docs-web/test-output/
+          if-no-files-found: ignore
+          retention-days: 14

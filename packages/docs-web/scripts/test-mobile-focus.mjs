@@ -20,12 +20,17 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
  const geom=await frame.evaluate(el=>{
   const r=el.getBoundingClientRect(),b=el.querySelector("[data-owner-supplied-bezel]").getBoundingClientRect(),st=el.closest(".native-landscape-stage,.native-thumbnail-stage").getBoundingClientRect(),content=el.querySelector(".native-device-content"),source=content.querySelector("video,img[data-native-thumbnail],img[data-native-still-thumbnail],img[data-native-still-image]"),c=content.getBoundingClientRect();
   const dim=source?(source.tagName==="VIDEO"?[source.videoWidth,source.videoHeight]:[source.naturalWidth,source.naturalHeight]):[0,0];
-  return {r:{x:r.x,y:r.y,w:r.width,h:r.height},b:{x:b.x,y:b.y,w:b.width,h:b.height},stage:{x:st.x,y:st.y,w:st.width,h:st.height},content:{w:c.width,h:c.height},dim,sourcePlatform:el.dataset.sourcePlatform,clip:getComputedStyle(el.querySelector(".native-device-screen")).overflow,outerTransform:getComputedStyle(el).transform};
+  const screen=el.querySelector(".native-device-screen"),sr=screen.getBoundingClientRect(),cs=getComputedStyle(el),sc=getComputedStyle(content),matrix=new DOMMatrixReadOnly(cs.transform==="none"?undefined:cs.transform),cw=parseFloat(sc.width),ch=parseFloat(sc.height);
+  return {r:{x:r.x,y:r.y,w:r.width,h:r.height},b:{x:b.x,y:b.y,w:b.width,h:b.height},stage:{x:st.x,y:st.y,w:st.width,h:st.height},screen:{x:sr.x,y:sr.y,w:sr.width,h:sr.height,mask:getComputedStyle(screen).maskImage},content:{x:c.x,y:c.y,w:c.width,h:c.height,baseW:cw,baseH:ch,transform:sc.transform},dim,sourcePlatform:el.dataset.sourcePlatform,clip:getComputedStyle(screen).overflow,outerTransform:cs.transform,scale:matrix.a,scaleY:matrix.d,skewX:matrix.c,skewY:matrix.b};
  });
  assert.ok(geom.r.w>50&&geom.r.h>100&&Math.abs(geom.r.w/geom.r.h-1350/2760)<.012,label+" exact frame aspect");
  assert.ok(Math.abs(geom.r.x-geom.b.x)<1.1&&Math.abs(geom.r.y-geom.b.y)<1.1&&Math.abs(geom.r.w-geom.b.w)<1.1&&Math.abs(geom.r.h-geom.b.h)<1.1,label+" hardware covers complete outer frame");
  assert.ok(geom.r.x>=geom.stage.x-1&&geom.r.y>=geom.stage.y-1&&geom.r.x+geom.r.w<=geom.stage.x+geom.stage.w+1&&geom.r.y+geom.r.h<=geom.stage.y+geom.stage.h+1,label+" frame is not clipped by stage");
- assert.ok(geom.clip==="hidden"&&geom.outerTransform==="none",label+" fixed outer hardware and inner source clipping");
+ assert.ok(geom.clip==="hidden"&&geom.screen.mask.includes("user-iphone-screen-mask.png")&&geom.content.transform==="none",label+" exact connected source aperture mask and no screen-only transform");
+ assert.ok(Math.abs(geom.scale-geom.scaleY)<.0001&&Math.abs(geom.skewX)<.0001&&Math.abs(geom.skewY)<.0001&&geom.scale>=.999&&geom.scale<=1.421,label+" single uniform composite matrix");
+ assert.ok(Math.abs(geom.content.w/geom.content.baseW-geom.scale)<.025&&Math.abs(geom.content.h/geom.content.baseH-geom.scale)<.025,label+" hardware and actual source share identical scale");
+ assert.ok(Math.abs((geom.screen.x-geom.r.x)/geom.r.w-72/1350)<.006&&Math.abs((geom.screen.y-geom.r.y)/geom.r.h-69/2760)<.006&&Math.abs(geom.screen.w/geom.r.w-1206/1350)<.006&&Math.abs(geom.screen.h/geom.r.h-2622/2760)<.006,label+" exact transparent aperture geometry");
+ assert.ok(geom.content.x>=geom.screen.x-1&&geom.content.y>=geom.screen.y-1&&geom.content.x+geom.content.w<=geom.screen.x+geom.screen.w+1&&geom.content.y+geom.content.h<=geom.screen.y+geom.screen.h+1,label+" contained actual native pixels without aspect crop");
  if(geom.dim[0]>0&&geom.dim[1]>0)assert.ok(Math.abs(geom.content.w/geom.content.h-geom.dim[0]/geom.dim[1])<.015,label+" native source aspect unchanged");
  if(visual&&!process.env.SPAN_SKIP_THUMBNAILS){
   await mkdir("test-output",{recursive:true});
@@ -34,9 +39,9 @@ async function verifyProvidedBezel(page,frame,label,visual=false){
   // Two contrasting backgrounds reveal genuinely opaque source pixels independently of native content.
   const afterShot=await frame.boundingBox();assert.ok(afterShot,label+" reference geometry");
   await frame.evaluate((el)=>{
-   const r=el.getBoundingClientRect(),source=el.querySelector("[data-owner-supplied-bezel]");
+   const r=el.getBoundingClientRect(),source=el.querySelector("[data-owner-supplied-bezel]"),style=getComputedStyle(el),matrix=new DOMMatrixReadOnly(style.transform==="none"?undefined:style.transform),w=parseFloat(style.width),h=parseFloat(style.height),left=r.x+r.width/2-matrix.e-w/2,top=r.y+r.height/2-matrix.f-h/2;
    const div=document.createElement("div");div.id="span-independent-bezel-raster-reference";div.setAttribute("aria-hidden","true");
-   Object.assign(div.style,{position:"fixed",left:r.x+"px",top:r.y+"px",width:r.width+"px",height:r.height+"px",zIndex:"2147483647",background:"rgb(255,0,255)",margin:"0",padding:"0",border:"none",overflow:"hidden",pointerEvents:"none"});
+   Object.assign(div.style,{position:"fixed",left:left+"px",top:top+"px",width:w+"px",height:h+"px",transform:style.transform,transformOrigin:"center center",zIndex:"2147483647",background:"rgb(255,0,255)",margin:"0",padding:"0",border:"none",overflow:"hidden",pointerEvents:"none"});
    const im=new Image();im.src=source.getAttribute("src");Object.assign(im.style,{position:"absolute",inset:"0",width:"100%",height:"100%",objectFit:"fill",display:"block",margin:"0",padding:"0",border:"none"});div.append(im);document.body.append(div);
   });
   const reference=page.locator("#span-independent-bezel-raster-reference");
@@ -82,7 +87,7 @@ try{
   await focus.evaluate(el=>{el.scrollIntoView({block:'center',behavior:'instant'});window.scrollBy({top:Math.min(180,innerHeight*.2),behavior:'instant'});});
   const preClick=await phone.evaluate(el=>{const r=el.getBoundingClientRect(),h=document.querySelector('#nd-subnav')?.getBoundingClientRect();return {phoneTop:r.top,phoneBottom:r.bottom,headerBottom:h?.bottom??0};});
   if(width===320)assert(preClick.phoneTop<preClick.headerBottom,'Reproduce user-scrolled control with phone top obscured before focus');
-  await focus.click();await expect(stage).toHaveAttribute('data-focus','true');
+  await focus.click();await expect(stage).toHaveAttribute('data-focus','true');await expect.poll(()=>phone.evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(1.42,2);
   const postFocus=await verifyFocusedViewport(p,phone,'focus-review-'+width+'-'+reducedMotion);
   await verifyProvidedBezel(p,phone,'focus-review-'+width+'-'+reducedMotion+'-focused',true);
   await p.screenshot({path:'test-output/mobile-focus-'+width+'-'+reducedMotion+'-actual-viewport.png'});
