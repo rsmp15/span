@@ -25,7 +25,7 @@ export const frameworks = Object.freeze({
     package:'dev.span.ui', install:'Include the local packages/kotlin/span Gradle Android library module into your settings and depend on project(":span"). Import dev.span.ui.*.',
     requirements:'JDK 17, Android minSdk 24, compileSdk 35, Gradle 8.9, AGP 8.7.3, Kotlin 2.0.21, Compose BOM 2024.12.01 (source build configuration).',
     sourceDir:'packages/kotlin/span', config:'packages/kotlin/span/build.gradle.kts',
-    setupCode:'// settings.gradle.kts\ninclude(":span")\nproject(":span").projectDir = file("/absolute/path/to/span/packages/kotlin/span")\n\n// app/build.gradle.kts\ndependencies { implementation(project(":span")) }',
+    setupCode:'// settings.gradle.kts\ninclude(":span")\nproject(":span").projectDir = file("/absolute/path/to/span/packages/kotlin/span")\n\n// app/build.gradle.kts\ndependencies {\n    implementation(project(":span"))\n    implementation("androidx.activity:activity-compose:1.10.0")\n}',
     implementation:'packages/kotlin/span/src/main/kotlin/dev/span/ui',
     theme:'SpanTheme { /* component content */ }' },
 });
@@ -46,6 +46,8 @@ const sourceUrl = /^https:\/\/github\.com\/rsmp15\/span\/blob\/[a-f0-9]{40}\/pac
 export const title = id => id.split('-').map(x => x === 'otp' ? 'OTP' : x[0].toUpperCase()+x.slice(1)).join(' ');
 
 export async function buildSnapshot(root = repoRoot) {
+  // The offline bundle loads its snapshot directly, without the docs checkout.
+  const {exampleSetup} = await import('../../docs-web/src/example-setup.mjs');
   const raw = await readJson(path.join(root,'catalog/components.json'));
   const snippets = await readJson(path.join(root,'packages/docs-web/src/snippets.json'));
   const seen = new Set();
@@ -70,8 +72,13 @@ export async function buildSnapshot(root = repoRoot) {
       if (item.implementation && !sourceUrl.test(item.implementation)) throw Error('Invalid implementation source: '+c.id);
       const copy=item.copyValidation;const kind={flutter:"flutter-analyze",swiftui:"ios-sdk-compile",kotlin:"android-compose-compile"}[f];
       if(copy&&(copy.kind!==kind||copy.sourceCommit!==item.source.split("/blob/")[1].split("/")[0]||copy.sourceSha256!==hash(item.code)||!/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+$/.test(copy.run)||!(typeof copy.status==="string"&&copy.status.length>4)||(copy.job&&(!copy.job.match(/^https:\/\/github\.com\/rsmp15\/span\/actions\/runs\/\d+\/job\/\d+$/)||!copy.job.startsWith(copy.run+"/job/")))))throw Error("Copied-text SDK validation metadata mismatch: "+c.id+" "+f);
+      const installation=exampleSetup(f,c.id,item);
+      if(copy?.setupSha256 && copy.setupSha256!==hash(JSON.stringify(installation)))throw Error("Stale installation evidence for "+c.id+" "+f);
+      if(copy?.iosJob && (f!=="flutter"||!copy.iosJob.startsWith(copy.run+"/job/")||!/^\d+$/.test(copy.iosJob.split("/job/")[1])))throw Error("Bad iOS consumer link for "+c.id+" "+f);
       examples[f] = { code:item.code, source:item.source, ...(item.implementation?{implementation:item.implementation}:{}), language:meta.language,
-        verification:c[meta.catalogKey]??'not recorded', ...(copy?{copyValidation:copy}:{}), ...(item.verification?{verifiedRun:item.verification.run,verifiedStatus:item.verification.status,packageSource:item.verification.packageSource,setup:item.verification.setup}:{}), sha256:hash(item.code) };
+        verification:c[meta.catalogKey]??'not recorded', ...(copy?{copyValidation:copy}:{}),
+        installation, packageSource:installation.packageSource, setup:installation.instruction,
+        ...(item.verification?{verifiedRun:item.verification.run,verifiedStatus:item.verification.status}:{}), sha256:hash(item.code) };
     }
     if(Object.keys(examples).length===0)throw Error('No verified source available for '+c.id);
     const provenance=c.family==='motion'?upstream.beui:c.family==='core'?upstream.hero:{repository:'https://github.com/rsmp15/span',version:'Original Span native implementation',license:'Apache-2.0'};
@@ -95,8 +102,7 @@ export async function buildSnapshot(root = repoRoot) {
     scope,upstream,frameworks:recommendedFrameworks,components,counts:{families:components.length,examples:components.reduce((n,c)=>n+Object.keys(c.examples).length,0),copyValidatedExamples:components.reduce((n,c)=>n+Object.values(c.examples).filter(e=>e.copyValidation).length,0),...Object.fromEntries(familyNames.map(f=>[f,components.filter(c=>c.family===f).length]))} };
 }
 export async function loadSnapshot() {
-  // Bundled offline snapshot wins; in an actual repository read only the two
-  // fixed generated source-data paths. No user-supplied file or URL access.
+  // Prefer the packaged snapshot. Repository mode reads fixed project paths only.
   try { return await readJson(path.join(packageRoot,'snapshot.json')); }
   catch (e) { if (e.code!=='ENOENT') throw e; return buildSnapshot(); }
 }

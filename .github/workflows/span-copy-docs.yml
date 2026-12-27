@@ -1,0 +1,64 @@
+name: Span copy and installation paths
+on:
+  push:
+    branches: ['codex/span-sdk-copy-399']
+    paths:
+      - '.github/workflows/span-copy-docs.yml'
+      - 'packages/docs-web/**'
+      - 'packages/span-mcp/**'
+      - 'catalog/components.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Native source, setup, Markdown and MCP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: packages/docs-web
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test read-only MCP in the checkout and the offline bundle
+        working-directory: packages/span-mcp
+        run: |
+          node --version
+          npm install --ignore-scripts --no-audit --no-fund
+          npm test
+          node scripts/export-docs.mjs
+          unzip -tq ../docs-web/public/mcp/span-mcp.zip
+          unzip -q ../docs-web/public/mcp/span-mcp.zip -d "$RUNNER_TEMP/bundle"
+          bundle="$RUNNER_TEMP/bundle/span-mcp"
+          npm --prefix "$bundle" install --ignore-scripts --no-audit --no-fund
+          SPAN_MCP_ENTRY="$bundle/src/server.mjs" node --test test/mcp.test.mjs
+      - name: Build the licensed Next.js shell with the existing media
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node scripts/sync-native-catalog.mjs
+          npx tsc --noEmit
+          node scripts/split-native-manifest.mjs
+          node scripts/generate-native-coverage.mjs
+          node scripts/use-reviewed-native-benchmark.mjs
+          cp ../../LICENSE public/LICENSE
+          cp ../../NOTICE public/NOTICE
+          cp MOTION-LICENSE public/MOTION-LICENSE
+          node scripts/collect-license-notices.mjs
+          npm run build
+          test -s out/index.html
+          test -z "$(find out -name flutter_bootstrap.js -o -name main.dart.js)"
+      - name: Exercise the real Copy buttons, framework tabs, Markdown and v19 visual checks
+        run: |
+          node scripts/serve-static.mjs 8766 >"$RUNNER_TEMP/serve.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8766/ >/dev/null
+          node scripts/test-copy-examples.mjs
+          node scripts/test-typography.mjs
+          node scripts/test-mobile-focus.mjs
+          node scripts/test-bezel-composite.mjs

@@ -17,6 +17,14 @@ test('all available Markdown examples preserve exact snippets, source URLs and n
       assert(md.includes(ex.code),c.id+' '+f+' code differs');
       assert(md.includes(ex.source),c.id+' '+f+' provenance missing');
       assert(md.includes(ex.sha256),c.id+' '+f+' code hash missing');
+      const setup=ex.installation;
+      assert.equal(setup.revision,ex.source.split('/blob/')[1].slice(0,40));
+      assert.equal(ex.packageSource,setup.packageSource);
+      for(const value of [setup.fileName,setup.entryPoint,setup.instruction,setup.packageSource,setup.requirements,...setup.steps.map(s=>s.code)]){
+        assert(md.includes(value),c.id+' '+f+' missing setup '+value);
+      }
+      if(ex.copyValidation?.setupSha256)assert.equal(hash(JSON.stringify(setup)),ex.copyValidation.setupSha256);
+      if(ex.copyValidation?.iosJob)assert(md.includes(ex.copyValidation.iosJob));
       if(ex.implementation)assert(md.includes(ex.implementation));
       if(ex.copyValidation){assert.equal(ex.copyValidation.sourceSha256,hash(ex.code));assert(md.includes(ex.copyValidation.sourceSha256));assert(md.includes(ex.copyValidation.status));assert(md.includes(ex.copyValidation.job??ex.copyValidation.run));}
     }

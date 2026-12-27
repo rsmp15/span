@@ -42,7 +42,16 @@ server.setRequestHandler(CallToolRequestSchema,async ({params})=>{
         const c=snapshot.components.find(c=>c.id===a.id);
         if(!c) throw Error('Unknown component ID: '+a.id+'; use span_search_components.');
         if(!c.examples[a.framework])throw Error(c.id+' has no verified '+a.framework+' source yet. Available frameworks: '+Object.keys(c.examples).join(', '));
-        result={id:c.id,title:c.title,family:c.family,framework:a.framework,example:c.examples[a.framework],setup:snapshot.frameworks[a.framework],upstream:c.upstream,docsRevision:snapshot.docsRevision,scope:snapshot.scope};
+        const example=c.examples[a.framework];
+        const {installation}=example;
+        const {title,language,sourceDir,package:pkg,theme}=snapshot.frameworks[a.framework];
+        // span_get_setup still documents general framework use. A specific
+        // example must point to its own package and matching launcher.
+        const setup={title,language,sourceDir,package:pkg,theme,...installation,
+          install:installation.instruction, recommendedRevision:installation.revision,
+          recommendedCheckout:installation.steps[0].code, recommendedPackageSource:installation.packageSource};
+        result={id:c.id,title:c.title,family:c.family,framework:a.framework,example,setup,
+          upstream:c.upstream,docsRevision:snapshot.docsRevision,scope:snapshot.scope};
         break;
       }
       case 'span_get_setup': result={framework:a.framework,...snapshot.frameworks[a.framework],scope:snapshot.scope};break;

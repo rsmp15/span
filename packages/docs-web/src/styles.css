@@ -426,3 +426,13 @@ button {cursor:pointer;}
 #nd-page .span-setup{line-height:1.55;}
 .span-code pre,.span-code code,.native-video-checksum{font-family:var(--font-mono);font-variant-ligatures:none;}
 #nd-subnav button,#nd-subnav select,.native-preview-tab{font-family:var(--font-sans);font-weight:500;}
+
+/* A self-contained setup for each native source file. */
+.span-example-setup { min-width: 0; overflow-wrap: anywhere; }
+.span-example-setup > summary { cursor: pointer; }
+.span-example-setup > summary strong { color: var(--docs-fg); font-weight: 600; }
+.span-example-setup > summary span { display: inline-block; margin-inline-start: 8px; font-size: 12px; }
+.span-example-setup > p { margin-block: 8px; }
+.span-example-setup .guide-code-header { gap: 12px; }
+.span-example-setup button { flex-shrink: 0; }
+.span-example-setup pre { color: var(--docs-fg); overflow-wrap: normal; }

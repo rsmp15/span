@@ -36,8 +36,16 @@ test('official SDK client performs MCP stdio handshake, lists and invokes read-o
       if(snapshot.frameworks[framework].recommendedRevision)assert.equal(setup.recommendedRevision,snapshot.frameworks[framework].recommendedRevision);
       if(snapshot.frameworks[framework].separateCombinedPackage)assert.deepEqual(setup.separateCombinedPackage,snapshot.frameworks[framework].separateCombinedPackage);
     }
-    for(const c of snapshot.components.filter(c=>!['core','motion'].includes(c.family))){for(const framework of ['flutter','swiftui','kotlin']){
-      if(c.examples[framework]){const got=await call('span_get_component',{id:c.id,framework});assert.equal(got.example.source,c.examples[framework].source);assert.equal(got.example.verifiedRun,c.examples[framework].verifiedRun);}
+    for(const c of snapshot.components){for(const framework of ['flutter','swiftui','kotlin']){
+      if(c.examples[framework]){
+        const got=await call('span_get_component',{id:c.id,framework});
+        const expected=c.examples[framework];
+        assert.deepEqual(got.example,expected);
+        assert.equal(got.setup.recommendedRevision,expected.installation.revision);
+        assert.equal(got.setup.recommendedPackageSource,expected.installation.packageSource);
+        assert.equal(got.setup.recommendedCheckout,expected.installation.steps[0].code);
+        assert.deepEqual(got.setup.steps,expected.installation.steps);
+      }
       else {const err=await client.callTool({name:'span_get_component',arguments:{id:c.id,framework}});assert.equal(err.isError,true);assert.match(err.content[0].text,/no verified/);}
     }}
     const repaired=await call('span_get_component',{id:'motion-wheel-picker',framework:'kotlin'});assert.ok(!repaired.example.code.includes('Unknown motion family'));assert.equal(repaired.example.copyValidation.sourceSha256,repaired.example.sha256);assert.equal((await call('span_get_design')).upstream.beui.license,'MIT');

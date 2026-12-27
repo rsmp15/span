@@ -88,20 +88,27 @@ for(const [f,meta] of Object.entries(snapshot.frameworks)){
   for(const c of snapshot.components){
     const ex=c.examples[f];
     if(!ex)continue;
+    const install=ex.installation;
     const md=[
       '# '+c.title+' — '+meta.title,
       'Component ID: `'+c.id+'` · Family: '+c.family+' · Verification: `'+ex.verification+'`',
       '[Getting started](getting-started.md) · [Implementation](implementation.md)',
-      'The following is the exact example from the generated Span catalog, not an invented API or an assertion that every upstream variant is supported.',
+      '## Install this example',
+      install.requirements,
+      'Use [this package revision]('+install.packageSource+') for the example below. The general framework guide may use a different revision.',
+      install.instruction,
+      ...(install.note?[install.note]:[]),
+      ...install.steps.flatMap(step=>['### '+step.label,fence(step.code,step.language)]),
+      '## '+install.fileName,
+      'The launcher above calls `'+install.entryPoint+'`. Copy this entire source file.',
       fence(ex.code,ex.language),
       '## Source / provenance',
       '- Example source: '+ex.source,
       ...(ex.implementation?['- Implementation source: '+ex.implementation]:[]),
       '- Example SHA-256: `'+ex.sha256+'`',
-      ...(ex.copyValidation?['- Exact copied source SDK validation: '+ex.copyValidation.status,'- Copied text SHA-256: `'+ex.copyValidation.sourceSha256+'`','- Actual SDK validation evidence: '+(ex.copyValidation.job??ex.copyValidation.run),'Copy validation checks this exact text against its native SDK/package; native execution and recording verification remain separate.']:[]),
+      ...(ex.copyValidation?['- Exact copied source SDK validation: '+ex.copyValidation.status,'- Copied text SHA-256: `'+ex.copyValidation.sourceSha256+'`','- Actual SDK validation evidence: '+(ex.copyValidation.job??ex.copyValidation.run),...(ex.copyValidation.iosJob?['- iOS consumer evidence: '+ex.copyValidation.iosJob]:[]),...(ex.copyValidation.setupSha256?['- Installation SHA-256: `'+ex.copyValidation.setupSha256+'`']:[]),'Native recording evidence is tracked separately.']:[]),
       '- Reference: '+c.upstream.repository+(c.upstream.commit?'/tree/'+c.upstream.commit:'')+' ('+c.upstream.license+')',
       ...(ex.verifiedRun?['- Exact verification run: '+ex.verifiedRun,'- Verification scope: '+ex.verifiedStatus,'- Pinned package source: '+ex.packageSource]:[]),
-      '- Setup: '+(ex.setup??meta.install),
       snapshot.scope,licenseNote
     ].join('\n\n');
     docs('docs/'+f+'/'+c.id+'.md',md);

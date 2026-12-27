@@ -13,28 +13,23 @@ import {ComponentsIndex,getComponentsIndexToc} from "./components/components-ind
 import {DocsLayout} from "./components/notebook";
 import {DocsPage,DocsTitle,DocsDescription,DocsBody} from "./components/notebook/page";
 import {DocsActions} from "./components/notebook/docs-actions";
-import {DeveloperGuide,LandingIntro,guideIds,guideToc,type GuideId} from "./developer-guide";
+import {exampleSetup} from "./example-setup.mjs";
+import {CopyBlock,DeveloperGuide,LandingIntro,guideIds,guideToc,type GuideId} from "./developer-guide";
 import {PageActions} from "./components/page-actions";
 
 
 type Framework = "flutter" | "swift" | "kotlin";
 type Mode = "dark" | "light";
-const languages: {id:Framework;name:string;setup:string;status:string;url:string;run:string}[] = [
-  {id:"flutter",name:"Flutter",setup:"Add the packages/flutter directory as a Dart path dependency named span. Use spanTheme() in MaterialApp; mount example(context) in a Scaffold.",status:"Verified at 2d5d427a: 106 catalog render/scroll cases and 62 motion interaction cases passed on both Android and iOS (168 tests each); analysis and 105 widget checks passed. The web preview is React, not Flutter.",url:"https://github.com/rsmp15/span/tree/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter",run:"https://github.com/rsmp15/span/actions/runs/51953692902"},
-  {id:"swift",name:"SwiftUI",setup:"For iOS 16+, add the local packages/swift package to your Xcode project, link SpanUI and display ExampleView().",status:"Verified at a0aa81b4: all 106 catalog entries traversed, 4 iOS simulator UI tests and 5 Swift package unit tests passed; 62 motion screenshot attachments exported. The web preview is React, not SwiftUI.",url:"https://github.com/rsmp15/span/tree/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift",run:"https://github.com/rsmp15/span/actions/runs/51960355599"},
-  {id:"kotlin",name:"Kotlin",setup:"Use JDK 17, Android SDK 35 and Gradle 8.9. Include packages/kotlin :span as an implementation dependency. Call Example() from setContent.",status:"Verified at e4fbf9b5: all 106 catalog navigations and 8 Android API 35 emulator tests passed, with build and unit checks. The web preview is React, not Kotlin.",url:"https://github.com/rsmp15/span/tree/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin",run:"https://github.com/rsmp15/span/actions/runs/51959705693"},
+const languages: {id:Framework;name:string;setup:string;status:string;run:string}[] = [
+  {id:"flutter",name:"Flutter",setup:"Add the packages/flutter directory as a Dart path dependency named span. Use spanTheme() in MaterialApp. The Usage section shows the entry point and dependencies for each example.",status:"Verified at 2d5d427a: 106 catalog render/scroll cases and 62 motion interaction cases passed on both Android and iOS (168 tests each); analysis and 105 widget checks passed. The web preview is React, not Flutter.",run:"https://github.com/rsmp15/span/actions/runs/51953692902"},
+  {id:"swift",name:"SwiftUI",setup:"For iOS 16+, add the local packages/swift package to your Xcode project, link SpanUI and use the view shown in the example’s Usage section.",status:"Verified at a0aa81b4: all 106 catalog entries traversed, 4 iOS simulator UI tests and 5 Swift package unit tests passed; 62 motion screenshot attachments exported. The web preview is React, not SwiftUI.",run:"https://github.com/rsmp15/span/actions/runs/51960355599"},
+  {id:"kotlin",name:"Kotlin",setup:"Use JDK 17, Android SDK 35 and Gradle 8.9. Include packages/kotlin :span as an implementation dependency. Call Example() from setContent.",status:"Verified at e4fbf9b5: all 106 catalog navigations and 8 Android API 35 emulator tests passed, with build and unit checks. The web preview is React, not Kotlin.",run:"https://github.com/rsmp15/span/actions/runs/51959705693"},
 ];
-type ExampleSnippet={code:string;source:string;implementation?:string;copyValidation?:{kind:"flutter-analyze"|"android-compose-compile"|"ios-sdk-compile";run:string;job?:string;sourceCommit:string;sourceSha256:string;status:string};verification?:{status:string;setup:string;packageSource:string;run:string}};
+type ExampleSnippet={code:string;source:string;implementation?:string;copyValidation?:{kind:"flutter-analyze"|"android-compose-compile"|"ios-sdk-compile";run:string;job?:string;sourceCommit:string;sourceSha256:string;setupSha256?:string;iosJob?:string;status:string};verification?:{status:string;setup:string;packageSource:string;run:string}};
 const data = snippets as Record<string,Partial<Record<Framework,ExampleSnippet>>>;
-const docsRoot="https://github.com/rsmp15/span";
 const items = catalog.categories.flatMap(category=>category.items);
 const componentIds = new Set(items.map(item=>item.name));
 const videoFramework:Record<Framework,NativeFramework> = {flutter:"flutter",swift:"swiftui",kotlin:"kotlin"};
-const motionLanguages:Record<Framework,{setup:string;status:string;url:string;run:string}> = {
- flutter:{setup:"Add the pinned Span Flutter package as a Dart path dependency. Import span.dart and mount Example() inside a MaterialApp using spanTheme().",status:"Verified at 2d5d427a: 106 catalog render/scroll cases and 62 motion interaction cases passed on both Android and iOS (168 tests each); analysis and 105 widget checks passed. The web preview is React, not Flutter.",url:"https://github.com/rsmp15/span/tree/2d5d427a7bc587415ce110f95c92d09b62fc4003/packages/flutter",run:"https://github.com/rsmp15/span/actions/runs/51953692902"},
- swift:{setup:"Link the pinned packages/swift SpanUI product in Xcode for iOS 16+. Import SpanUI and display ExampleView().",status:"Verified at a0aa81b4: all 106 catalog entries traversed, 4 iOS simulator UI tests and 5 Swift package unit tests passed; 62 motion screenshot attachments exported. The web preview is React, not SwiftUI.",url:"https://github.com/rsmp15/span/tree/a0aa81b4d8b3e008c70498cf7f5d14c4d9e2b8da/packages/swift",run:"https://github.com/rsmp15/span/actions/runs/51960355599"},
- kotlin:{setup:"Use the pinned packages/kotlin :span module with JDK 17, Android SDK 35 and Gradle 8.9. Call Example() from setContent.",status:"Verified at e4fbf9b5: all 106 catalog navigations and 8 Android API 35 emulator tests passed, with build and unit checks. The web preview is React, not Kotlin.",url:"https://github.com/rsmp15/span/tree/e4fbf9b5b5f663fd1abe0bc610c6abfa59d60bdc/packages/kotlin",run:"https://github.com/rsmp15/span/actions/runs/51959705693"},
-};
 function Brand(){return <a className="span-brand" href="./"><svg className="span-brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M4 16 14 4h14l-6 7H17l-5 6H4Z"/><path d="M28 16 18 28H4l6-7h5l5-6h8Z"/></svg><span className="span-wordmark">span<span>.</span></span></a>}
 function SidebarHeader(){return <><Brand/><div className="docs-pill flex items-center gap-2 h-9 px-3 text-[13px]"><span>Native components</span><span className="ms-auto text-xs">{items.length}</span></div><div className="flex items-center flex-wrap gap-1 text-xs text-(--docs-fg-muted)"><span>Flutter</span><span>·</span><span>SwiftUI</span><span>·</span><span>Kotlin</span></div></>}
 function Setup(){return <section className="mt-12" id="setup"><h2 className="scroll-m-28 text-xl font-semibold mb-4">Quick Start</h2><div className="grid gap-3">{languages.map(lang=><article className="rounded-xl bg-(--docs-card) p-4" key={lang.id}><h3 className="font-semibold">{lang.name}</h3><p className="span-setup mt-2">{lang.setup}</p><a className="span-source text-sm mt-2 inline-block" href={"?guide="+videoFramework[lang.id]}>Setup guide ↗</a></article>)}</div></section>}
@@ -58,9 +53,26 @@ function PreviewTabs({label,prefix,panel,options,value,onChange}:{label:string;p
     {options.map((option,index)=><button key={option.id} id={prefix+option.id} type="button" role="tab" aria-controls={panel} aria-selected={value===option.id} tabIndex={value===option.id?0:-1} className="native-preview-tab" onClick={()=>onChange(option.id)} onKeyDown={event=>move(event,index)}>{option.label}</button>)}
   </div>;
 }
+function InstallExample({setup}:{setup:ReturnType<typeof exampleSetup>}) {
+  return <details className="span-setup span-example-setup mb-4" data-example-setup={setup.revision}>
+    <summary>
+      <strong>Install this example</strong>
+      <span><code>{setup.fileName}</code> · <code>{setup.entryPoint}</code></span>
+    </summary>
+    <p>{setup.requirements}</p>
+    <p>{setup.instruction}</p>
+    {setup.note&&<p>{setup.note}</p>}
+    <p><a className="span-source" href={setup.packageSource}>View package at <code>{setup.revision.slice(0,12)}</code> ↗</a></p>
+    {setup.steps.map(step=><CopyBlock key={step.label} code={step.code} label={step.label} copyLabel={"Copy "+step.label}/>)}
+  </details>
+}
 function Detail({component,mode}: {component:string;mode:Mode}) {
-  const [language,setLanguage]=useState<Framework>(()=>data[component].flutter?"flutter":data[component].swift?"swift":"kotlin");
-  useEffect(()=>{const selected=new URLSearchParams(location.search).get("framework");if(selected==="flutter"||selected==="kotlin"||selected==="swiftui")setLanguage(selected==="swiftui"?"swift":selected);},[]);
+  const [language,setLanguage]=useState<Framework>(()=>{
+    const selected=new URLSearchParams(location.search).get("framework");
+    if(selected==="swiftui")return "swift";
+    if(selected==="kotlin"||selected==="flutter")return selected;
+    return data[component].flutter?"flutter":data[component].swift?"swift":"kotlin";
+  });
   function selectFramework(value:string){
     const next=value as Framework;
     setLanguage(next);setFeedback("");
@@ -75,7 +87,8 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
   const snippet=data[component][language];
   const hasWebReference=!item.nativeOnly;
   const isMotion=hasWebReference&&component.startsWith("motion-");
-  const meta=snippet?.verification ? {setup:snippet.verification.setup,status:snippet.verification.status,url:snippet.verification.packageSource,run:snippet.verification.run} : isMotion ? motionLanguages[language] : languages.find(l=>l.id===language)!;
+  const meta=snippet?.verification??languages.find(l=>l.id===language)!;
+  const setup=snippet&&exampleSetup(videoFramework[language],component,snippet);
   const demoSource=hasWebReference?getDemoSource(component):null;
   async function copy(){if(!snippet)return;try{await navigator.clipboard.writeText(snippet.code);setFeedback("Copied");}catch{setFeedback("Select code to copy");}}
   const webReference=hasWebReference ? <>
@@ -97,7 +110,8 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
         {previewMode==="native"&&recording.status==="available"&&still&&<p className="span-setup mt-3">Separate verified native still: {still.device.name} · {still.width} × {still.height}. <a className="span-source" href={"./native-stills/"+still.file} download>Original screenshot ↓</a></p>}
       </section>
       <section id="usage" className="mt-10"><h2 className="scroll-m-28 text-xl font-semibold mb-3">Usage</h2>
-      {snippet?<><div className="span-code overflow-hidden">
+      {snippet&&setup?<><InstallExample setup={setup} key={language}/>
+        <div className="span-code overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 px-3 pt-3">
             <span className="text-sm font-medium">{languages.find(lang=>lang.id===language)?.name} source example</span>
             <a href="#preview" className="span-source text-xs">Change framework</a>
@@ -105,8 +119,8 @@ function Detail({component,mode}: {component:string;mode:Mode}) {
           </div>
           <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><pre><code>{snippet.code}</code></pre></div>
         </div>
-        <p className="span-setup mt-4">{meta.setup}</p><p className="span-setup mt-2">{meta.status} Simulator evidence does not establish every variant, physical-device behavior, pixel-perfect fidelity, or exact upstream motion parity.</p>
-        <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={meta.url}>Package setup ↗</a><a className="span-source" href={meta.run}>Verification run ↗</a></div>{snippet.copyValidation&&<details className="span-setup mt-3" data-source-copy-validation><summary>Copied source SDK validation</summary><p>{snippet.copyValidation.status}</p><p>Exact copied text SHA‑256: <code className="native-video-checksum">{snippet.copyValidation.sourceSha256}</code></p><p><a className="span-source" href={snippet.copyValidation.job||snippet.copyValidation.run}>Actual SDK validation evidence ↗</a> · source revision <code>{snippet.copyValidation.sourceCommit.slice(0,8)}</code>. This checks copied source only; native execution and recording evidence remain separate.</p></details>}</>: <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><p className="span-setup">No verified source-backed example for this framework. Choose {languages.filter(lang=>data[component][lang.id]).map(lang=>lang.name).join(" or ")}.</p></div>}
+        <p className="span-setup mt-4">{meta.status} Simulator evidence does not establish every variant, physical-device behavior, pixel-perfect fidelity, or exact upstream motion parity.</p>
+        <div className="flex flex-wrap gap-4 mt-3 text-sm"><a className="span-source" href={snippet.implementation||snippet.source}>View source ↗</a><a className="span-source" href={setup.packageSource}>Package setup ↗</a><a className="span-source" href={meta.run}>Verification run ↗</a></div>{snippet.copyValidation&&<details className="span-setup mt-3" data-source-copy-validation><summary>Copied source SDK validation</summary><p>{snippet.copyValidation.status}</p><p>Exact copied text SHA‑256: <code className="native-video-checksum">{snippet.copyValidation.sourceSha256}</code></p><p><a className="span-source" href={snippet.copyValidation.job||snippet.copyValidation.run}>Actual SDK validation evidence ↗</a>{snippet.copyValidation.iosJob&&<> · <a className="span-source" href={snippet.copyValidation.iosJob}>iOS consumer tests ↗</a></>} · source revision <code>{snippet.copyValidation.sourceCommit.slice(0,8)}</code>. Native recording evidence is tracked separately.</p></details>}</>: <div role="tabpanel" id="native-usage-panel" aria-labelledby={"native-framework-"+language}><p className="span-setup">No verified source-backed example for this framework. Choose {languages.filter(lang=>data[component][lang.id]).map(lang=>lang.name).join(" or ")}.</p></div>}
       </section>
       <Attribution/>
     </DocsBody></>

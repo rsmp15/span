@@ -265,9 +265,9 @@ try{
  await expect(page.locator('.span-web-demo').getByRole('status')).toHaveText('Pressed 2 times');
  assert.equal(await page.locator('iframe').count(),0);
  await page.getByRole('tab',{name:'SwiftUI'}).click();
- assert.match(await page.locator('pre').innerText(),/import SpanUI/);
+ assert.match(await page.locator('#native-usage-panel pre').innerText(),/import SpanUI/);
  await page.getByRole('tab',{name:'Kotlin'}).click();
- assert.match(await page.locator('pre').innerText(),/import dev.span.ui/);
+ assert.match(await page.locator('#native-usage-panel pre').innerText(),/import dev.span.ui/);
  await page.getByRole('button',{name:'Copy code'}).click();
  await page.waitForFunction(()=>document.querySelector('[aria-label="Copy code"]')?.textContent==='Copied');
  assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/SpanButton/);
