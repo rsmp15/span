@@ -1,0 +1,19 @@
+{
+  "artifactId": 17953018693,
+  "artifactSha256": "14acda23aab7f013f610ed7f4b413ede63702e0b26edd7b9bff1527edd745fdb",
+  "ids": [
+    "glass-search-bar/light",
+    "glass-search-bar/dark"
+  ],
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "469bf59b69fce2d1379abffc937ca394f0f18c35",
+  "sourceRun": "52052843611",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "glass-search-bar": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/LiquidGlass.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/GlassExample.kt#L51"
+    }
+  }
+}

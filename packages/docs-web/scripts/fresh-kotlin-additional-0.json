@@ -1,0 +1,43 @@
+{
+  "artifactId": 17953975316,
+  "artifactSha256": "a2c7aba33e81436148062d30fa49e2c6dd3ff26a57db6633093bc9d2596a95e6",
+  "ids": [
+    "alert/light",
+    "alert/dark",
+    "chip/light",
+    "chip/dark",
+    "dialog/light",
+    "dialog/dark",
+    "input-group/light",
+    "input-group/dark",
+    "list-group/light",
+    "list-group/dark"
+  ],
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "469bf59b69fce2d1379abffc937ca394f0f18c35",
+  "sourceRun": "52052843611",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "alert": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Overlays.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L56-L61"
+    },
+    "chip": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Actions.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L74"
+    },
+    "dialog": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Overlays.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L78-L80"
+    },
+    "input-group": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Fields.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L84"
+    },
+    "list-group": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Containers.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L88"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "artifactId": 17953631579,
+  "artifactSha256": "fa80ea45c7fb98aca63b7466460fe1518f0c04dc916c7080977cf0eb00f89cac",
+  "ids": [
+    "card/light",
+    "card/dark",
+    "description/light",
+    "description/dark",
+    "input/light",
+    "input/dark",
+    "link-button/light",
+    "link-button/dark"
+  ],
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "469bf59b69fce2d1379abffc937ca394f0f18c35",
+  "sourceRun": "52052843611",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "card": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Containers.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L72"
+    },
+    "description": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Actions.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L77"
+    },
+    "input": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Fields.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L83"
+    },
+    "link-button": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Actions.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L87"
+    }
+  }
+}

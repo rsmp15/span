@@ -1,0 +1,43 @@
+{
+  "artifactId": 17953032579,
+  "artifactSha256": "e0787721c4fd41518bb0cbfa69bab8a50f89c6b44ba9b982c6d2613e12c29759",
+  "ids": [
+    "avatar/light",
+    "avatar/dark",
+    "close-button/light",
+    "close-button/dark",
+    "field-error/light",
+    "field-error/dark",
+    "input-otp/light",
+    "input-otp/dark",
+    "menu/light",
+    "menu/dark"
+  ],
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "469bf59b69fce2d1379abffc937ca394f0f18c35",
+  "sourceRun": "52052843611",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "avatar": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Actions.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L62"
+    },
+    "close-button": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Actions.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L75"
+    },
+    "field-error": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Actions.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L81"
+    },
+    "input-otp": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Fields.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L85"
+    },
+    "menu": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Overlays.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L89"
+    }
+  }
+}

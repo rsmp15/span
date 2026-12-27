@@ -1,0 +1,37 @@
+{
+  "artifactId": 17953592197,
+  "artifactSha256": "977ddba5b72d56dcbe377efcda06e39cd2283b54c9e66bffda6776b4243367c0",
+  "ids": [
+    "bottom-sheet/light",
+    "bottom-sheet/dark",
+    "control-field/light",
+    "control-field/dark",
+    "glass-view/light",
+    "glass-view/dark",
+    "label/light",
+    "label/dark"
+  ],
+  "sourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "captureHarnessCommit": "469bf59b69fce2d1379abffc937ca394f0f18c35",
+  "sourceRun": "52052843611",
+  "apkSourceRun": "52050361816",
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourcePaths": {
+    "bottom-sheet": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Overlays.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L63"
+    },
+    "control-field": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Controls.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L76"
+    },
+    "glass-view": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Containers.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L82"
+    },
+    "label": {
+      "api": "packages/kotlin/span/src/main/kotlin/dev/span/ui/Actions.kt",
+      "example": "packages/kotlin/catalog/src/main/kotlin/dev/span/catalog/MainActivity.kt#L86"
+    }
+  }
+}
