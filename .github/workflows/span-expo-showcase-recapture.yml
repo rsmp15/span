@@ -31,12 +31,14 @@ jobs:
           run-id: ${{ steps.input.outputs.run_id }}
           github-token: ${{ github.token }}
           path: showcase-output
+          merge-multiple: true
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.input.outputs.evidence_artifact }}
           run-id: ${{ steps.input.outputs.run_id }}
           github-token: ${{ github.token }}
           path: original-evidence
+          merge-multiple: true
       - name: Verify exact APK bytes and original source and dependency evidence
         run: |
           mkdir -p showcase-output/provenance
