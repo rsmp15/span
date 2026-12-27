@@ -1,0 +1,27 @@
+name: Span standalone native examples
+on:
+  push:
+    branches: ['codex/span-sdk-copy-399']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  swift:
+    name: SwiftUI · isolated iOS consumers
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile and lay out 133 unchanged copies against four pinned SpanUI packages
+        run: |
+          python3 -m unittest discover -s tools/sdk-copy
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          device="$(xcrun simctl create 'Span Copy' com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-2)"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          python3 tools/sdk-copy/swift.py --fetch --device "$device"
