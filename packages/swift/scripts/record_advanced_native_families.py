@@ -134,6 +134,8 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url, the
             else:
                 raise RuntimeError("Native recording start not acknowledged")
             recorded_at = time.time()
+            # Let the original native recorder observe the actual initial view before the gesture.
+            time.sleep(0.45)
             # The native app remains still; only the actual XCTest gesture
             # drives a component state. No artificial render or cadence hook.
             write_json(command_file, {"token": token, "phase": "perform"})
@@ -157,7 +159,7 @@ def record(udid, marker, runner_docs, scratch, output, device, sha, run_url, the
             if recorder.poll() is None:
                 recorder.send_signal(signal.SIGINT)
             try:
-                recorder.wait(timeout=25)
+                recorder.wait(timeout=60)
             except subprocess.TimeoutExpired:
                 recorder.terminate()
                 recorder.wait(timeout=10)
