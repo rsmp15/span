@@ -20,7 +20,7 @@ def review(archive,artifact_id,component,theme,expected):
         assert digest(z.read(k))==h
     before_xml=z.read(x['before']['xml']);after_xml=z.read(x['after']['xml'])
     def states(raw):
-        return [dict(n.attrib) for n in ET.fromstring(raw).iter('node') if expected in ((n.get('text') or '').splitlines()+(n.get('content-desc') or '').splitlines())]
+        return [dict(n.attrib) for n in ET.fromstring(raw).iter('node') if n.get('clickable')!='true' and expected in ((n.get('text') or '').splitlines()+(n.get('content-desc') or '').splitlines())]
     assert not states(before_xml) and states(after_xml),'Actual native state is absent before and present after'
     observed=states(after_xml)
     assert any(int(n['bounds'].split('][')[0].split(',')[1])>=1100 for n in observed),'Actual status lies outside original crop'
