@@ -1,0 +1,129 @@
+{
+  "qualifiedIndependentReviewCandidate": true,
+  "originalManifestQualified": false,
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "sourceApkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "artifactId": 17953346647,
+  "artifactZipSha256": "157c09b162e4bb27f038eedaeca898c6e767bc6496dc3c515fb46313e0c01009",
+  "componentId": "alert",
+  "theme": "light",
+  "rawVideo": "alert-light.mp4",
+  "rawVideoSha256": "3afab26e5b45cb507f66877ef65b56a4f573517dc5bb158b9a3d551b7a09a215",
+  "beforePngSha256": "5072f076453fc078c9185d844b5d8ba3061c2846c22bf177b8b7fb092c191734",
+  "afterPngSha256": "7c048603833baa890c1ff783804d3e7d9f6b7b41d63a58a7c7b851d78ba8814f",
+  "beforeXmlSha256": "8a19e59e4c90d6a4c08ab89f170857c3b8965d4ccaeaeceb32db2814a7f0a15d",
+  "afterXmlSha256": "b92763e44d5bee256579322ef0cf29ad430894e7f2c12e6f43e595e2321030fe",
+  "actualExpectedStatus": "Refreshed",
+  "actualStatusNativeNodes": [
+    {
+      "text": "",
+      "content-desc": "Refreshed",
+      "hint-text": "",
+      "focused": "false",
+      "selection-start": "-1",
+      "selection-end": "-1",
+      "class": "android.view.View",
+      "package": "com.example.span_example",
+      "resource-id": "",
+      "bounds": "[53,1105][487,1131]",
+      "visible-to-user": "true",
+      "clickable": "false",
+      "checkable": "false",
+      "checked": "false",
+      "selected": "false",
+      "enabled": "true",
+      "focusable": "true"
+    }
+  ],
+  "originalExcludedRoiPx": [
+    0,
+    100,
+    540,
+    1100
+  ],
+  "correctedSafeContentRoiPx": [
+    0,
+    100,
+    540,
+    1164
+  ],
+  "unchangedChangedChannelThreshold": 12,
+  "unchangedDistanceMarginThreshold": 2,
+  "actualChangedEndpointChannels": 597,
+  "rawFrames": 31,
+  "firstPts": 0,
+  "lastPts": 5.698078,
+  "actualBeforeFrame": {
+    "rawDecodedFrameIndex": 0,
+    "rawPtsSeconds": 0,
+    "fullDecodedRgbSha256": "9fecb4be6000075c579cac17884e93f387d3fed70968bfe10f9bd1cc9c66daf7",
+    "beforeDistance": 2,
+    "afterDistance": 87.90452261306532,
+    "actualThemeMarginMedian": 242
+  },
+  "actualAfterFrame": {
+    "rawDecodedFrameIndex": 13,
+    "rawPtsSeconds": 2.618878,
+    "fullDecodedRgbSha256": "c78a7d9e4e8688a5ecfc37bd2a4a197ce3d36abc48cc46691b58fc128d0d5964",
+    "beforeDistance": 92.25125628140704,
+    "afterDistance": 2.3467336683417086,
+    "actualThemeMarginMedian": 243
+  },
+  "actualDecodedThemeEveryFrame": true,
+  "inputEvents": [
+    {
+      "gesture": "tap",
+      "targetActualNode": {
+        "text": "",
+        "content-desc": "Refresh",
+        "hint-text": "",
+        "focused": "false",
+        "selection-start": "-1",
+        "selection-end": "-1",
+        "class": "android.widget.Button",
+        "package": "com.example.span_example",
+        "resource-id": "",
+        "bounds": "[376,890][472,953]",
+        "visible-to-user": "true",
+        "clickable": "true",
+        "checkable": "false",
+        "checked": "false",
+        "selected": "false",
+        "enabled": "true",
+        "focusable": "true"
+      },
+      "boundsPx": [
+        376,
+        890,
+        472,
+        953
+      ],
+      "startPx": [
+        424,
+        921
+      ],
+      "endPx": [
+        424,
+        921
+      ],
+      "nominalDurationMs": 0,
+      "hostDispatchStartSeconds": 2.0373417569999788,
+      "hostDispatchEndSeconds": 2.769498999999996,
+      "nativeSdkReceipt": {
+        "span_touch_down_delivery_end_elapsed_ns": "75061230444",
+        "span_touch_down_elapsed_ns": "74972161177",
+        "span_touch_down_ms": "74972",
+        "span_touch_elapsed_ms": "89",
+        "span_touch_move_count": "0",
+        "span_touch_up_delivery_end_elapsed_ns": "75119150076",
+        "span_touch_up_elapsed_ns": "75061302853",
+        "span_touch_up_ms": "75061"
+      },
+      "actualOverlayAnchorPtsSeconds": 2.321445417,
+      "actualInputClockBrackets": true
+    }
+  ],
+  "basis": "Original native MP4 decoded passthrough; actual native status XML lies below former visual crop. Same endpoint distance thresholds applied to corrected safe content ROI. Original manifest/source media unchanged."
+}
