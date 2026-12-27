@@ -1,0 +1,69 @@
+name: Span Flutter Bell Actual Gallery Preview
+on:
+  push:
+    branches: [codex/span-flutter-beui-bell-gallery]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: span-flutter-beui-bell-gallery-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gallery:
+    name: Verify copied public SDK example and actual product gallery
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: rsmp15/span
+          ref: f71df19af8ead1915cc4847e670b5df7f9714a6d
+          path: reference-helper
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+          cache: false
+      - name: Enable KVM and install FFmpeg
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          mkdir -p "${{ runner.temp }}/span-bell-gallery"
+      - name: Analyze copied SDK snippet and build original gallery
+        working-directory: packages/flutter/example
+        run: |
+          flutter pub get
+          flutter analyze lib/notification_bell_example.dart --no-fatal-infos | tee "${{ runner.temp }}/span-bell-gallery/snippet-analyze.log"
+          flutter build apk --no-pub --debug --target-platform android-x64 --target lib/main.dart
+          cp pubspec.lock lib/notification_bell_example.dart "${{ runner.temp }}/span-bell-gallery/"
+          flutter --version > "${{ runner.temp }}/span-bell-gallery/flutter-version.txt"
+          APK=build/app/outputs/flutter-apk/app-debug.apk
+          SHA=$(sha256sum "$APK" | cut -d' ' -f1)
+          echo "SPAN_AGGREGATE_APK_SHA=$SHA" >> "$GITHUB_ENV"
+          sha256sum "$APK" pubspec.lock > "${{ runner.temp }}/span-bell-gallery/build-sha256.txt"
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          script: |
+            adb shell wm size 540x1200
+            adb shell wm density 210
+            adb install -r packages/flutter/example/build/app/outputs/flutter-apk/app-debug.apk
+            (cd reference-helper && bash motion-parity/reference/android-helper/install.sh)
+            SPAN_AGGREGATE_SOURCE_SHA=7a218fef79a66efa54112615dc34ba00e5d3d98e SPAN_AGGREGATE_SOURCE_RUN="$GITHUB_RUN_ID" SPAN_AGGREGATE_OUT="${{ runner.temp }}/span-bell-gallery" python3 -u packages/flutter/example/tool/capture_bell_gallery.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-flutter-beui-bell-gallery
+          path: ${{ runner.temp }}/span-bell-gallery
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
