@@ -1,0 +1,43 @@
+{
+  "artifactId": 17953346647,
+  "artifactSha256": "157c09b162e4bb27f038eedaeca898c6e767bc6496dc3c515fb46313e0c01009",
+  "theme": "light",
+  "ids": [
+    "autocomplete",
+    "avatar",
+    "bottom-sheet",
+    "alert"
+  ],
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "sourcePaths": {
+    "autocomplete": {
+      "impl": "lib/src/advanced.dart",
+      "example": "example/lib/advanced_demo.dart"
+    },
+    "avatar": {
+      "impl": "lib/src/actions.dart",
+      "example": "example/lib/actions_demo.dart"
+    },
+    "bottom-sheet": {
+      "impl": "lib/src/overlays.dart",
+      "example": "example/lib/overlays_demo.dart"
+    },
+    "alert": {
+      "impl": "lib/src/overlays.dart",
+      "example": "example/lib/overlays_demo.dart"
+    }
+  },
+  "roiReceipts": {
+    "alert": {
+      "ref": "273dfed54b130ce011bd1544716b2778a99378e3",
+      "path": "packages/flutter/example/tool/rerecord-review/alert-light-roi-receipt.json",
+      "blob": "70b5f5908b9d1d6c8a5643d30a16728f265f7b84",
+      "content": "{\n  \"qualifiedIndependentReviewCandidate\": true,\n  \"originalManifestQualified\": false,\n  \"sourceCommit\": \"7fd4cfc406a5d2dce5500bc254f427742c1eca71\",\n  \"captureHarnessCommit\": \"08599d2478be21476626c9b1ae2a5caab7dbd022\",\n  \"sourceRun\": \"52052077025\",\n  \"sourceApkSha256\": \"09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334\",\n  \"artifactId\": 17953346647,\n  \"artifactZipSha256\": \"157c09b162e4bb27f038eedaeca898c6e767bc6496dc3c515fb46313e0c01009\",\n  \"componentId\": \"alert\",\n  \"theme\": \"light\",\n  \"rawVideo\": \"alert-light.mp4\",\n  \"rawVideoSha256\": \"3afab26e5b45cb507f66877ef65b56a4f573517dc5bb158b9a3d551b7a09a215\",\n  \"beforePngSha256\": \"5072f076453fc078c9185d844b5d8ba3061c2846c22bf177b8b7fb092c191734\",\n  \"afterPngSha256\": \"7c048603833baa890c1ff783804d3e7d9f6b7b41d63a58a7c7b851d78ba8814f\",\n  \"beforeXmlSha256\": \"8a19e59e4c90d6a4c08ab89f170857c3b8965d4ccaeaeceb32db2814a7f0a15d\",\n  \"afterXmlSha256\": \"b92763e44d5bee256579322ef0cf29ad430894e7f2c12e6f43e595e2321030fe\",\n  \"actualExpectedStatus\": \"Refreshed\",\n  \"actualStatusNativeNodes\": [\n    {\n      \"text\": \"\",\n      \"content-desc\": \"Refreshed\",\n      \"hint-text\": \"\",\n      \"focused\": \"false\",\n      \"selection-start\": \"-1\",\n      \"selection-end\": \"-1\",\n      \"class\": \"android.view.View\",\n      \"package\": \"com.example.span_example\",\n      \"resource-id\": \"\",\n      \"bounds\": \"[53,1105][487,1131]\",\n      \"visible-to-user\": \"true\",\n      \"clickable\": \"false\",\n      \"checkable\": \"false\",\n      \"checked\": \"false\",\n      \"selected\": \"false\",\n      \"enabled\": \"true\",\n      \"focusable\": \"true\"\n    }\n  ],\n  \"originalExcludedRoiPx\": [\n    0,\n    100,\n    540,\n    1100\n  ],\n  \"correctedSafeContentRoiPx\": [\n    0,\n    100,\n    540,\n    1164\n  ],\n  \"unchangedChangedChannelThreshold\": 12,\n  \"unchangedDistanceMarginThreshold\": 2,\n  \"actualChangedEndpointChannels\": 597,\n  \"rawFrames\": 31,\n  \"firstPts\": 0,\n  \"lastPts\": 5.698078,\n  \"actualBeforeFrame\": {\n    \"rawDecodedFrameIndex\": 0,\n    \"rawPtsSeconds\": 0,\n    \"fullDecodedRgbSha256\": \"9fecb4be6000075c579cac17884e93f387d3fed70968bfe10f9bd1cc9c66daf7\",\n    \"beforeDistance\": 2,\n    \"afterDistance\": 87.90452261306532,\n    \"actualThemeMarginMedian\": 242\n  },\n  \"actualAfterFrame\": {\n    \"rawDecodedFrameIndex\": 13,\n    \"rawPtsSeconds\": 2.618878,\n    \"fullDecodedRgbSha256\": \"c78a7d9e4e8688a5ecfc37bd2a4a197ce3d36abc48cc46691b58fc128d0d5964\",\n    \"beforeDistance\": 92.25125628140704,\n    \"afterDistance\": 2.3467336683417086,\n    \"actualThemeMarginMedian\": 243\n  },\n  \"actualDecodedThemeEveryFrame\": true,\n  \"inputEvents\": [\n    {\n      \"gesture\": \"tap\",\n      \"targetActualNode\": {\n        \"text\": \"\",\n        \"content-desc\": \"Refresh\",\n        \"hint-text\": \"\",\n        \"focused\": \"false\",\n        \"selection-start\": \"-1\",\n        \"selection-end\": \"-1\",\n        \"class\": \"android.widget.Button\",\n        \"package\": \"com.example.span_example\",\n        \"resource-id\": \"\",\n        \"bounds\": \"[376,890][472,953]\",\n        \"visible-to-user\": \"true\",\n        \"clickable\": \"true\",\n        \"checkable\": \"false\",\n        \"checked\": \"false\",\n        \"selected\": \"false\",\n        \"enabled\": \"true\",\n        \"focusable\": \"true\"\n      },\n      \"boundsPx\": [\n        376,\n        890,\n        472,\n        953\n      ],\n      \"startPx\": [\n        424,\n        921\n      ],\n      \"endPx\": [\n        424,\n        921\n      ],\n      \"nominalDurationMs\": 0,\n      \"hostDispatchStartSeconds\": 2.0373417569999788,\n      \"hostDispatchEndSeconds\": 2.769498999999996,\n      \"nativeSdkReceipt\": {\n        \"span_touch_down_delivery_end_elapsed_ns\": \"75061230444\",\n        \"span_touch_down_elapsed_ns\": \"74972161177\",\n        \"span_touch_down_ms\": \"74972\",\n        \"span_touch_elapsed_ms\": \"89\",\n        \"span_touch_move_count\": \"0\",\n        \"span_touch_up_delivery_end_elapsed_ns\": \"75119150076\",\n        \"span_touch_up_elapsed_ns\": \"75061302853\",\n        \"span_touch_up_ms\": \"75061\"\n      },\n      \"actualOverlayAnchorPtsSeconds\": 2.321445417,\n      \"actualInputClockBrackets\": true\n    }\n  ],\n  \"basis\": \"Original native MP4 decoded passthrough; actual native status XML lies below former visual crop. Same endpoint distance thresholds applied to corrected safe content ROI. Original manifest/source media unchanged.\"\n}"
+    }
+  }
+}

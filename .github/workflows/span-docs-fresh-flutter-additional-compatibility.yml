@@ -1,0 +1,52 @@
+name: Qualify subsequent independently approved fresh Flutter native theme captures
+on:
+  push:
+    branches: ['codex/span-docs-fresh-flutter-additional-compatibility']
+    paths: ['.github/workflows/span-docs-fresh-flutter-additional-compatibility.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-vfr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Fetch immutable reviewed actual native raw archive and exact ROI receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/rsmp15/span/actions/runs/52052077025 --jq .head_sha)" = "08599d2478be21476626c9b1ae2a5caab7dbd022"
+          config=packages/docs-web/scripts/fresh-flutter-additional-${{ matrix.shard }}.json
+          artifact=$(jq -r .artifactId "$config")
+          gh api repos/rsmp15/span/actions/artifacts/$artifact/zip >/tmp/flutter-fresh-additional-source.zip
+          echo "$(jq -r .artifactSha256 "$config")  /tmp/flutter-fresh-additional-source.zip" | sha256sum -c
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Actual original native H264 and exact VP9 BlockDuration, state/source verification
+        run: python3 packages/docs-web/scripts/pack-fresh-flutter-additional.py packages/docs-web/scripts/fresh-flutter-additional-${{ matrix.shard }}.json /tmp/flutter-fresh-additional-source.zip /tmp/flutter-fresh-additional-canonical
+      - name: Install actual browser verifier dependencies
+        working-directory: packages/docs-web
+        run: |
+          npm install --no-audit --no-fund
+          if ! command -v google-chrome >/dev/null; then npx playwright install chrome; fi
+      - name: Actual Chrome both codecs, observed state frame, original duration and endpoint pixels
+        working-directory: packages/docs-web
+        run: node scripts/verify-fresh-flutter-additional-chrome.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flutter-fresh-additional-${{ matrix.shard }}-canonical
+          path: /tmp/flutter-fresh-additional-canonical
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: flutter-fresh-additional-${{ matrix.shard }}-diagnostic
+          path: /tmp/flutter-fresh-additional-canonical
+          if-no-files-found: ignore
+          retention-days: 7

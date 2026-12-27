@@ -1,0 +1,76 @@
+{
+  "artifactId": 17953063140,
+  "artifactSha256": "87a290ea4cf9cd80661d9660bb2b0237c49e74ba31586b0eadaa792c410a5b47",
+  "theme": "light",
+  "ids": [
+    "motion-radio",
+    "motion-switch",
+    "motion-range-slider",
+    "motion-tabs",
+    "motion-add-to-cart",
+    "motion-bouncy-accordion",
+    "motion-notification-bell",
+    "motion-sortable-stack",
+    "motion-card",
+    "motion-swipe-deck",
+    "motion-swipeable-list",
+    "motion-like-button"
+  ],
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "sourcePaths": {
+    "motion-radio": {
+      "impl": "lib/src/beui_controls.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-switch": {
+      "impl": "lib/src/beui_controls.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-range-slider": {
+      "impl": "lib/src/beui_controls.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-tabs": {
+      "impl": "lib/src/beui_controls.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-add-to-cart": {
+      "impl": "lib/src/beui_fidelity.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-bouncy-accordion": {
+      "impl": "lib/src/beui_fidelity.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-notification-bell": {
+      "impl": "lib/src/beui_actions.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-sortable-stack": {
+      "impl": "lib/src/beui_gestures.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-card": {
+      "impl": "lib/src/beui_gestures.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-swipe-deck": {
+      "impl": "lib/src/beui_gestures.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-swipeable-list": {
+      "impl": "lib/src/beui_gestures.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-like-button": {
+      "impl": "lib/src/beui_actions.dart",
+      "example": "lib/src/motion.dart"
+    }
+  },
+  "roiReceipts": {}
+}

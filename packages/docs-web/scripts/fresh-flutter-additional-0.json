@@ -1,0 +1,26 @@
+{
+  "artifactId": 17952896605,
+  "artifactSha256": "10148147dd4e265b9fc4d28fd5518ef6c8edc8a81bf5f6d65e2a01d000c11761",
+  "theme": "light",
+  "ids": [
+    "button",
+    "slider"
+  ],
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "sourcePaths": {
+    "button": {
+      "impl": "lib/src/actions.dart",
+      "example": "example/lib/actions_demo.dart"
+    },
+    "slider": {
+      "impl": "lib/src/controls.dart",
+      "example": "example/lib/controls_demo.dart"
+    }
+  },
+  "roiReceipts": {}
+}
