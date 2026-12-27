@@ -1,0 +1,182 @@
+{
+  "chip": {
+    "before": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "actions": [],
+    "after": [
+      {
+        "label": "Sizes"
+      }
+    ],
+    "presentationOnly": "Source gallery displays fixed chip variants, no action callback."
+  },
+  "close-button": {
+    "before": [
+      {
+        "label": "Dismissible message"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Close message"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Restore message"
+      },
+      {
+        "label": "Dismissible message",
+        "absent": true
+      }
+    ]
+  },
+  "description": {
+    "before": [
+      {
+        "label": "We’ll never share your email."
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Email",
+          "class": "android.widget.EditText"
+        },
+        "text": "invalid"
+      },
+      {
+        "gesture": "back"
+      }
+    ],
+    "after": [
+      {
+        "label": "Enter a valid email address."
+      }
+    ]
+  },
+  "control-field": {
+    "before": [
+      {
+        "label": "Two-factor authentication"
+      },
+      {
+        "class": "android.widget.CheckBox",
+        "checked": "true",
+        "sameBoundsAs": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ],
+    "after": [
+      {
+        "class": "android.widget.CheckBox",
+        "checked": "false",
+        "sameBoundsAs": {
+          "label": "Two-factor authentication"
+        }
+      }
+    ]
+  },
+  "card": {
+    "before": [
+      {
+        "label": "Add to cart"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Add to cart"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Added to cart",
+        "clickable": "false"
+      }
+    ],
+    "transient": true
+  },
+  "combo-box": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "text",
+        "target": {
+          "label": "Enter or choose",
+          "class": "android.widget.EditText"
+        },
+        "text": "Work"
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Use typed value"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Saved Work",
+        "clickable": "false"
+      }
+    ]
+  },
+  "date-picker": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Date · Tue, Jan 12"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "regex": "^15(?:,|$)|(?:Friday,? )?January 15,? 2027|15 January 2027"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "OK"
+        }
+      }
+    ],
+    "after": [
+      {
+        "regex": "^Date .*Jan.*15",
+        "clickable": "false"
+      }
+    ]
+  }
+}

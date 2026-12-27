@@ -1,0 +1,28 @@
+{
+  "chat-attachment": {
+    "before": [
+      {
+        "label": "Ready",
+        "clickable": "false"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Add attachment"
+        }
+      },
+      {
+        "gesture": "picker",
+        "filename": "Span-demo.txt"
+      }
+    ],
+    "after": [
+      {
+        "label": "1 attached",
+        "clickable": "false"
+      }
+    ]
+  }
+}

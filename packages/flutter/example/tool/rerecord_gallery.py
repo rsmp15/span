@@ -84,9 +84,18 @@ def save_state(stem,phase,xml):
     return {'file':p.name,'sha256':digest(p),'xml':stem+'-'+phase+'.xml',
       'themePixelEvidence':theme_png(p)}
 def launch(slug):
+    # A real failed OS picker can keep the prior activity task foreground.
+    # Only dismiss the actually observed disposable CI DocumentsUI package.
+    try:
+        foreground=snapshot()
+        packages={n.get('package') for n in nodes(foreground)}
+        for package in ('com.google.android.documentsui','com.android.documentsui'):
+            if package in packages:
+                adb('shell','input','keyevent','KEYCODE_BACK');adb('shell','am','force-stop',package)
+    except Exception:pass
     adb('shell','am','force-stop','com.example.span_example')
     adb('logcat','-c')
-    adb('shell','am','start','-W','--ez','enable-impeller','false','--es','span_capture_component',slug,
+    adb('shell','am','start','-W','--activity-clear-task','--activity-new-task','--ez','enable-impeller','false','--es','span_capture_component',slug,
         '--es','span_capture_theme',THEME,'-n','com.example.span_example/.MainActivity',timeout=35)
     xml=wait_state(slug,[],20)
     logs=adb('logcat','-d','-s','flutter:I')
@@ -124,13 +133,14 @@ def focused_field(seconds=8,expected=None):
         except (RuntimeError,ET.ParseError,subprocess.SubprocessError):pass
         time.sleep(.2)
     raise RuntimeError('Actual focused native editor value not observed: '+str(expected))
-def act(slug,action,started):
+def act(slug,action,started,preverified_node=None):
     g=action['gesture']
     if g=='back':
         t=time.monotonic()-started;adb('shell','input','keyevent','KEYCODE_BACK')
         return {'gesture':'back','hostDispatchStartSeconds':t,'hostDispatchEndSeconds':time.monotonic()-started,'nativeInputClock':'unavailable for ADB keyevent'}
     if g=='text':
-        xml,n=await_target(slug,action)
+        n=preverified_node
+        if n is None:_,n=await_target(slug,action)
         focus=native_tap_node(n,started);field=focused_field()
         # Actual editor focus is verified before waiting for native IME
         # attachment. Verify the first delivered character, then exact text.
@@ -155,28 +165,51 @@ def act(slug,action,started):
                 'nativeInputClock':'SDK focus tap clock exact; ADB text key clock unavailable'}
     if g=='picker':
         filename=action['filename'];navigation=[]
+        def exact_file(xml):
+            root=ET.fromstring(xml);parents={child:parent for parent in root.iter() for child in parent}
+            for node in root.iter('node'):
+                if node.get('text')!=filename or 'Preview the file' in (node.get('content-desc') or ''):continue
+                if node.get('package') not in ('com.google.android.documentsui','com.android.documentsui'):continue
+                ancestor=node
+                while ancestor is not None:
+                    if ancestor.get('clickable')=='true' and 'Preview the file' not in (ancestor.get('content-desc') or ''):
+                        return node,ancestor
+                    ancestor=parents.get(ancestor)
+            return None
         for turn in range(10):
-            xml=snapshot()
-            # Actual title TextView only, never separate preview icon.
-            matches=[n for n in nodes(xml) if n.get('text')==filename and 'Preview the file' not in (n.get('content-desc') or '')]
-            if matches:
-                chosen=native_tap_node(matches[0],started)
-                for _ in range(6):
-                    time.sleep(.4);tree=snapshot()
+            xml=snapshot();selection=exact_file(xml)
+            if selection:
+                node,parent=selection
+                chosen=native_tap_node(node,started)
+                chosen['actualClickableFilenameParent']=dict(parent.attrib)
+                for attempt in range(10):
+                    time.sleep(.35);tree=snapshot()
                     if route_ok(tree,slug) and check(tree,[{'label':'1 attached'}]):
                         return {**chosen,'gesture':'picker','navigationReceipts':navigation}
                     for label in ('Open','OPEN','Select','SELECT','Done','DONE'):
-                        found=[n for n in matching(tree,{'label':label}) if n.get('clickable')=='true']
+                        found=[n for n in matching(tree,{'label':label}) if n.get('clickable')=='true' and n.get('package') in ('com.google.android.documentsui','com.android.documentsui')]
                         if found:navigation.append(native_tap_node(found[0],started));break
+                    # If the exact file row is genuinely still present after
+                    # native SDK selection, one actual ADB title tap is a
+                    # bounded fallback, not a preview icon or guessed point.
+                    if attempt==4:
+                        again=exact_file(tree)
+                        if again:
+                            title_node,clickable_parent=again;bb=rect(title_node);xx=(bb[0]+bb[2])//2;yy=(bb[1]+bb[3])//2
+                            t=time.monotonic()-started;adb('shell','input','tap',xx,yy)
+                            navigation.append({'gesture':'tap','actualFilenameNode':dict(title_node.attrib),'actualClickableFilenameParent':dict(clickable_parent.attrib),
+                                'startPx':[xx,yy],'boundsPx':bb,'hostDispatchStartSeconds':t,'hostDispatchEndSeconds':time.monotonic()-started,
+                                'nativeInputClock':'unavailable for actual ADB fallback title tap'})
                 return {**chosen,'gesture':'picker','navigationReceipts':navigation}
             for p in [{'regex':'^Downloads$'},{'regex':'Show roots|Open navigation drawer|Show navigation drawer'},{'regex':'^Internal storage$|Pixel|Emulated'},{'regex':'^Download$'}]:
-                found=[n for n in matching(xml,p) if n.get('enabled')=='true']
+                found=[n for n in matching(xml,p) if n.get('enabled')=='true' and n.get('package') in ('com.google.android.documentsui','com.android.documentsui')]
                 if found:navigation.append(native_tap_node(found[0],started));break
             time.sleep(.45)
-        raise RuntimeError('Actual native system document picker did not expose seeded title '+filename)
+        raise RuntimeError('Actual native system document picker did not expose seeded title with clickable parent '+filename)
     selector={**action['target']}
     if action.get('allowNonClickable'):selector['allowNonClickable']=True
-    xml,n=await_target(slug,{**action,'target':selector})
+    n=preverified_node
+    if n is None:_,n=await_target(slug,{**action,'target':selector})
     b=rect(n);x=(b[0]+b[2])//2;y=(b[1]+b[3])//2;x2=x;y2=y
     dur=action.get('duration',0)
     if g=='drag':
@@ -197,9 +230,9 @@ def act(slug,action,started):
     receipt=sdk(g,**extras)
     return {'gesture':g,'targetActualNode':dict(n.attrib),'boundsPx':b,'startPx':[x,y],'endPx':[x2,y2],
         'nominalDurationMs':dur,'hostDispatchStartSeconds':t,'hostDispatchEndSeconds':time.monotonic()-started,
-        'nativeSdkReceipt':receipt}
-BODY_FILTER='crop=540:1000:0:100,scale=270:500:flags=area'
-FRAME_BYTES=270*500*3
+        'nativeSdkReceipt':receipt,'targetBasis':'actual before XML observed before recorder' if preverified_node is not None else 'actual fresh native hierarchy'}
+BODY_FILTER='crop=540:1064:0:100,scale=270:532:flags=area'
+FRAME_BYTES=270*532*3
 def visual_movie(path,before,after,static):
     first=png_rgb(before,BODY_FILTER);last=png_rgb(after,BODY_FILTER)
     changed=[i for i,(a,b) in enumerate(zip(first,last)) if abs(a-b)>12]
@@ -223,7 +256,7 @@ def visual_movie(path,before,after,static):
     if proc.returncode:raise RuntimeError('Actual decode failure '+err.decode(errors='replace')[-800:])
     before_seen=any(f['beforeDistance']+2<f['afterDistance'] for f in frames)
     after_seen=any(f['afterDistance']+2<f['beforeDistance'] for f in frames)
-    return {'decodedFrames':len(frames),'distinctActualBodyFrameHashes':len(unique),'changedEndpointChannels':len(changed),
+    return {'contentRoiPx':[0,100,540,1164],'decodedFrames':len(frames),'distinctActualBodyFrameHashes':len(unique),'changedEndpointChannels':len(changed),
         'actualBeforeVisualSeen':before_seen,'actualAfterVisualSeen':after_seen,
         'actualDecodedThemeFrames':dict(collections.Counter(themes)),
         'themeEveryDecodedFrame':bool(frames) and all(t==THEME for t in themes),
@@ -245,9 +278,14 @@ def capture(slug,plan):
             raise RuntimeError('Actual source theme background mismatch '+str(before))
         actions=plan.get('actions',[]);static=bool(plan.get('presentationOnly'))
         if not actions and not static:raise RuntimeError('No actual interaction or explicit presentation-only reason')
-        remote='/sdcard/'+stem+'.mp4';local=OUT/(stem+'.mp4')
+        preverified=None
+        if actions and actions[0].get('target'):
+            selector={**actions[0]['target']}
+            if actions[0].get('allowNonClickable'):selector['allowNonClickable']=True
+            preverified=actual_target(before_xml,selector,actions[0]['gesture'])
+        remote='/data/local/tmp/'+stem+'.mp4';local=OUT/(stem+'.mp4')
         adb('shell','rm','-f',remote)
-        recording_seconds=20 if any(a['gesture']=='picker' for a in actions) else 15 if any(a['gesture']=='text' for a in actions) else 12 if len(actions)>1 else 7 if actions else 5
+        recording_seconds=35 if any(a['gesture']=='picker' for a in actions) else 20 if any(a['gesture']=='text' for a in actions) else 15 if len(actions)>1 else 10 if actions else 5
         started=time.monotonic();receipts=[];phase='record'
         args=['adb','shell','screenrecord','--verbose','--bit-rate','4500000','--time-limit',str(recording_seconds),remote]
         with (OUT/(stem+'-screenrecord.log')).open('w') as log:
@@ -255,18 +293,20 @@ def capture(slug,plan):
             try:
                 time.sleep(1.2)
                 if rec.poll() is not None:raise RuntimeError('Actual native recording exited before input')
-                for action in actions:
-                    receipts.append(act(slug,action,started));time.sleep(.25)
+                for index,action in enumerate(actions):
+                    receipts.append(act(slug,action,started,preverified if index==0 else None));time.sleep(.1 if plan.get('transient') else .25)
                 phase='after'
                 after_xml=wait_state(slug,plan.get('after',[]),require_route=not plan.get('overlayOpen'),require_marker=False)
-                time.sleep(.45)
-                after_xml=wait_state(slug,plan.get('after',[]),seconds=4,require_route=not plan.get('overlayOpen'),require_marker=False)
+                if not plan.get('transient'):
+                    time.sleep(.45)
+                    after_xml=wait_state(slug,plan.get('after',[]),seconds=4,require_route=not plan.get('overlayOpen'),require_marker=False)
                 after=save_state(stem,'after',after_xml)
                 rec.wait(timeout=recording_seconds+18)
             finally:
                 if rec.poll() is None:rec.terminate();rec.wait(timeout=5)
         if rec.returncode:raise RuntimeError('Actual native screenrecord failed')
         adb('pull',remote,local)
+        adb('shell','rm','-f',remote)
         (OUT/(stem+'-input.json')).write_text(json.dumps(receipts,indent=2))
         if after['themePixelEvidence']['themeDecoded']!=THEME:raise RuntimeError('Actual after screenshot theme mismatch')
         phase='decode'

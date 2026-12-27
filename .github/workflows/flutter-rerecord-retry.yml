@@ -1,0 +1,82 @@
+name: Span Flutter Native Missing-only Re-recordings
+on:
+  push:
+    branches: [codex/span-flutter-rerecord-retry]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: span-flutter-rerecord-retry-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  capture:
+    name: Actual native ${{ matrix.batch }} ${{ matrix.theme }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - batch: core-light
+            theme: light
+          - batch: core-dark
+            theme: dark
+          - batch: picker-light
+            theme: light
+          - batch: picker-dark
+            theme: dark
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: rsmp15/span
+          ref: f71df19af8ead1915cc4847e670b5df7f9714a6d
+          path: reference-helper
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: span-flutter-rerecord-apk
+          path: ${{ runner.temp }}/record-apk
+          run-id: 52050589918
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify exact pilot APK bytes and install emulator prerequisites
+        run: |
+          set -euo pipefail
+          cd "${{ runner.temp }}/record-apk"
+          echo "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334  app-debug.apk" | sha256sum -c -
+          echo "4f08c60af0493167cab29f084c6f5a0258d3cf64beb542fb90a1084215087634  pubspec.lock" | sha256sum -c -
+          echo "SPAN_APK_SHA=09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334" >> "$GITHUB_ENV"
+          echo "SPAN_APK_CAPTURE_SHA=cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5" >> "$GITHUB_ENV"
+          echo "SPAN_APK_RUN=52050589918" >> "$GITHUB_ENV"
+          mkdir -p "${{ runner.temp }}/native-recordings"
+          cp sha256.txt flutter-version.txt "${{ runner.temp }}/native-recordings/"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          script: |
+            adb shell wm size 540x1200
+            adb shell wm density 210
+            adb install -r "${{ runner.temp }}/record-apk/app-debug.apk"
+            python3 packages/flutter/example/tool/patch_android_capture_hint.py reference-helper/motion-parity/reference/android-helper/CaptureInstrumentation.java
+            python3 packages/flutter/example/tool/patch_capture_hold_drag.py reference-helper/motion-parity/reference/android-helper/CaptureInstrumentation.java
+            (cd reference-helper && bash motion-parity/reference/android-helper/install.sh)
+            SPAN_PRODUCT_SHA=7fd4cfc406a5d2dce5500bc254f427742c1eca71 SPAN_RECORD_OUT="${{ runner.temp }}/native-recordings" SPAN_RECORD_THEME="${{ matrix.theme }}" SPAN_RECORD_PLAN=packages/flutter/example/tool/rerecord-retry-plans/${{ matrix.batch }}.json SPAN_WINSCOPE_DIR="$PWD/reference-helper/motion-parity" python3 -u packages/flutter/example/tool/rerecord_gallery.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-flutter-rerecord-retry-${{ matrix.batch }}
+          path: ${{ runner.temp }}/native-recordings
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
