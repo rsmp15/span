@@ -37,6 +37,7 @@ jobs:
       - name: Analyze copied SDK snippet and build original gallery
         working-directory: packages/flutter/example
         run: |
+          set -euo pipefail
           flutter pub get
           flutter analyze lib/notification_bell_example.dart --no-fatal-infos | tee "${{ runner.temp }}/span-bell-gallery/snippet-analyze.log"
           flutter build apk --no-pub --debug --target-platform android-x64 --target lib/main.dart
