@@ -1,0 +1,40 @@
+name: Span self-hosted Geist typography actual browser review
+on:
+  push:
+    branches: ['codex/span-docs-typography-review']
+    paths: ['.github/workflows/span-docs-typography-review.yml']
+permissions:
+  contents: read
+jobs:
+  typography:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install exact React docs deps
+        working-directory: packages/docs-web
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Compile actual same-source Next production static export
+        working-directory: packages/docs-web
+        run: |
+          node scripts/sync-native-catalog.mjs
+          npx tsc --noEmit
+          node scripts/split-native-manifest.mjs
+          npm run build
+      - name: Verify self-hosted font bytes and actual desktop mobile glyphs
+        working-directory: packages/docs-web
+        run: |
+          node scripts/serve-static.mjs 8766 >/tmp/span-docs-typography-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for _ in {1..20}; do curl -fs http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          node scripts/test-typography.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: span-geist-actual-browser-evidence
+          path: packages/docs-web/test-output/
+          if-no-files-found: ignore
+          retention-days: 14
