@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "roiReceipts": {},
+  "captureHarnessCommit": "97c55e55f87994ab303a69bcfd5dda061f82c69e",
+  "sourceRun": "52061628681",
+  "artifactId": 17956623109,
+  "artifactSha256": "2f9aad9a9209abf1853365914bdc99fae42337fe2cc4709c364e4f55a7cf4eca",
+  "theme": "light",
+  "ids": [
+    "chat-attachment"
+  ],
+  "sourcePaths": {
+    "chat-attachment": {
+      "impl": "lib/src/advanced.dart",
+      "example": "example/lib/advanced_demo.dart"
+    }
+  }
+}

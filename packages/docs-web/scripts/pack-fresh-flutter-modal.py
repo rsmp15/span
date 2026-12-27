@@ -131,7 +131,7 @@ sr=subprocess.run(["ffmpeg","-nostdin","-hide_banner","-i",str(path),"-i",str(we
 score=float(re.findall(r"All:([0-9.]+)",sr.stderr)[-1]);assert score>=.97
 
 # Exact native before, actual modal/intermediate, and after decoded RGB source frames.
-for phase in ("actualBeforeFrame","actualModalFrame","actualAfterFrame"):
+for phase in ("actualBeforeFrame","actualModalFrame","actualSelectedDateModalFrame","actualAfterFrame"):
  if phase not in roi:continue
  f=roi[phase];idx=f["rawDecodedFrameIndex"];assert abs(nativePts[idx]/90000-f["rawPtsSeconds"])<.000002
  pixels=subprocess.check_output(["ffmpeg","-nostdin","-v","error","-i",str(path),"-vf",f"select=eq(n\\,{idx})","-frames:v","1","-pix_fmt","rgb24","-f","rawvideo","-"])
@@ -149,7 +149,7 @@ for e,originalEvent in zip(roi["inputEvents"],actualInputs):
  assert e["gesture"]=="tap" and e["actualInputClockBrackets"] and e["nativeSdkReceipt"]==originalEvent["nativeSdkReceipt"] and e["startPx"]==originalEvent["startPx"]
  rec=e["nativeSdkReceipt"];down=int(rec["span_touch_down_elapsed_ns"]);delivery=int(rec["span_touch_down_delivery_end_elapsed_ns"]);anchor=e["actualOverlayAnchorPtsSeconds"];assert abs(anchor-(down-clock["nativeFrameElapsedNs"][0])/1e9)<1e-9 and delivery>=down and 0<=anchor<=roi["lastPts"]
  anchors.append({"gesture":"tap","atSeconds":anchor,"devicePointPx":e["startPx"],"deviceSizePx":[540,1200],"nativeDownElapsedNs":str(down),"nativeDownDeliveryEndElapsedNs":str(delivery),"clockAgreementMaxNs":clockMax,"source":"Native Android SDK DOWN receipt mapped by Winscope v2 original recording clock; no compositor onset or ADB Back timing inferred."})
-f=roi.get("actualModalFrame") or roi["actualAfterFrame"];idx=f["rawDecodedFrameIndex"]
+f=roi.get("actualModalFrame") or roi.get("actualSelectedDateModalFrame") or roi["actualAfterFrame"];idx=f["rawDecodedFrameIndex"]
 receiptUrl=f"https://github.com/rsmp15/span/blob/{cfg['receiptRef']}/{cfg['receiptPath']}"
 observed={"frameIndex":idx,"sourcePtsTicks":nativePts[idx],"sourceTimeBase":"1/90000","state":cfg["observed"],"originalManifestQualified":False,"sourceReceiptUrl":receiptUrl,"sourceReceiptSha256":sha(receiptBytes)}
 diagnostics=[("first",0),("last",len(frames)-1)]+([("observed-state",observed["frameIndex"])] if observed else [])

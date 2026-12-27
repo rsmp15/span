@@ -39,6 +39,7 @@ try {
      for(let i=0;i<actual.length;i++)if(i%4!==3)sum+=Math.abs(actual[i]-expected[i]);
      return {mae:sum/(120*260*3),actualPng};
     };
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); // Actual loaded native frame must paint before the strict first-pixel comparison.
     const initial=await compare('first');
     let observedState=null,observedStateSeekMs=null;
     if(observedStateTimeMs!==null){const seeked=event('seeked');v.currentTime=observedStateTimeMs/1000;await seeked;if(v.readyState<2)await event('loadeddata');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));observedState=await compare('observed-state');observedStateSeekMs=v.currentTime*1000;}

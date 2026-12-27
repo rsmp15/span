@@ -1,0 +1,20 @@
+{
+  "receiptName": "date-picker-light-modal-receipt.json",
+  "receiptBlob": "6b44ae28052d467bb3838d8fd9924f07fb5d4c33",
+  "receiptRef": "ea95b235132d1433b5528d3da9333cd3687383ef",
+  "receiptPath": "packages/flutter/example/tool/rerecord-review/date-picker-light-modal-receipt.json",
+  "artifactId": 17956735486,
+  "artifactSha256": "6ab9b763474d15376dfe644a03a8e28b329ebfd6287aa937194505ebbe0307df",
+  "componentId": "date-picker",
+  "theme": "light",
+  "before": "Ready / Tue Jan 12",
+  "after": "Date Fri, Jan 15",
+  "observed": "Actual native light calendar selected Fri Jan15 before confirmation",
+  "sourcePaths": {
+    "impl": "lib/src/advanced.dart",
+    "example": "example/lib/advanced_demo.dart"
+  },
+  "rendererTier": "native Android",
+  "sourceRun": "52060360817",
+  "captureHarnessCommit": "25c2b6c21088eab8e87812bda6e68c566332ccd8"
+}

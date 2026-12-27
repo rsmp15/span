@@ -12,16 +12,15 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
-        shard: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, modal0, modal1, modal2, modal3]
+        shard: [20, 21, 22, 23, 24, 25, 26, 27, modal4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Fetch immutable reviewed actual native raw archive and exact ROI receipts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(gh api repos/rsmp15/span/actions/runs/52052077025 --jq .head_sha)" = "08599d2478be21476626c9b1ae2a5caab7dbd022"
           if [[ "${{ matrix.shard }}" = modal* ]]; then
             config=packages/docs-web/scripts/fresh-flutter-${{ matrix.shard }}.json
             artifact=$(jq -r .artifactId "$config")
@@ -29,6 +28,8 @@ jobs:
             config=packages/docs-web/scripts/fresh-flutter-additional-${{ matrix.shard }}.json
             artifact=$(jq -r .artifactId "$config")
           fi
+          sourceRun=$(jq -r .sourceRun "$config")
+          test "$(gh api repos/rsmp15/span/actions/runs/$sourceRun --jq .head_sha)" = "$(jq -r .captureHarnessCommit "$config")"
           gh api repos/rsmp15/span/actions/artifacts/$artifact/zip >/tmp/flutter-fresh-additional-source.zip
           echo "$(jq -r '.artifactSha256 // .artifactZipSha256' "$config")  /tmp/flutter-fresh-additional-source.zip" | sha256sum -c
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi

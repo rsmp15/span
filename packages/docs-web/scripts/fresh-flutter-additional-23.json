@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "roiReceipts": {},
+  "artifactId": 17956481215,
+  "artifactSha256": "6015777032a5cb95fc74d0c3556633cfb6ed57d814b2819b3cf99683378d299c",
+  "theme": "dark",
+  "ids": [
+    "chip",
+    "close-button",
+    "description",
+    "control-field",
+    "combo-box",
+    "date-picker"
+  ],
+  "captureHarnessCommit": "25c2b6c21088eab8e87812bda6e68c566332ccd8",
+  "sourceRun": "52060360817",
+  "sourcePaths": {
+    "chip": {
+      "impl": "lib/src/actions.dart",
+      "example": "example/lib/actions_demo.dart"
+    },
+    "close-button": {
+      "impl": "lib/src/actions.dart",
+      "example": "example/lib/actions_demo.dart"
+    },
+    "description": {
+      "impl": "lib/src/actions.dart",
+      "example": "example/lib/actions_demo.dart"
+    },
+    "control-field": {
+      "impl": "lib/src/fields.dart",
+      "example": "example/lib/fields_demo.dart"
+    },
+    "combo-box": {
+      "impl": "lib/src/advanced.dart",
+      "example": "example/lib/advanced_demo.dart"
+    },
+    "date-picker": {
+      "impl": "lib/src/advanced.dart",
+      "example": "example/lib/advanced_demo.dart"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "sourceCommit": "7fd4cfc406a5d2dce5500bc254f427742c1eca71",
+  "apkSha256": "09b07e009b9bda6e7fea115e36a22937f632fea2aa5f22f916ab9ae888cdc334",
+  "apkCaptureSourceCommit": "cd1bd1b6b0720b7eb23624e1b4ffbff0d24f74b5",
+  "apkSourceRun": "52050589918",
+  "roiReceipts": {},
+  "artifactId": 17954744803,
+  "artifactSha256": "5c970c9d5627dddf7b1802f7a8f2f2173d209baf4b3830a478597c2fd85cc990",
+  "theme": "light",
+  "ids": [
+    "motion-sparkline",
+    "motion-stack-carousel",
+    "motion-star-rating",
+    "motion-streaming-response",
+    "motion-swipe-actions",
+    "motion-text-animation",
+    "motion-toast",
+    "motion-todo-list",
+    "motion-tool-approval",
+    "motion-tool-result",
+    "motion-upvote-button",
+    "motion-voice-orb",
+    "motion-wheel-picker"
+  ],
+  "captureHarnessCommit": "08599d2478be21476626c9b1ae2a5caab7dbd022",
+  "sourceRun": "52052077025",
+  "sourcePaths": {
+    "motion-sparkline": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-stack-carousel": {
+      "impl": "lib/src/advanced_motion.dart",
+      "example": "example/lib/advanced_demo.dart"
+    },
+    "motion-star-rating": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-streaming-response": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-swipe-actions": {
+      "impl": "lib/src/advanced_motion.dart",
+      "example": "example/lib/advanced_demo.dart"
+    },
+    "motion-text-animation": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-toast": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-todo-list": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-tool-approval": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-tool-result": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-upvote-button": {
+      "impl": "lib/src/beui_actions.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-voice-orb": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    },
+    "motion-wheel-picker": {
+      "impl": "lib/src/motion.dart",
+      "example": "lib/src/motion.dart"
+    }
+  }
+}
