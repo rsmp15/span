@@ -1,0 +1,303 @@
+{
+  "button": {
+    "before": [
+      {
+        "label": "Pressed: 0"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Scale"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Pressed: 1"
+      }
+    ],
+    "preScroll": true
+  },
+  "checkbox": {
+    "before": [
+      {
+        "label": "Accept terms",
+        "checked": "false",
+        "clickable": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Accept terms",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Accept terms",
+        "checked": "true",
+        "clickable": "true"
+      }
+    ]
+  },
+  "accordion": {
+    "before": [
+      {
+        "label": "Your order ships within 2–3 business days."
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Returns"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Returns accepted within 30 days."
+      },
+      {
+        "label": "Your order ships within 2–3 business days.",
+        "absent": true
+      }
+    ]
+  },
+  "radio": {
+    "before": [
+      {
+        "label": "Secondary",
+        "checked": "false",
+        "clickable": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Secondary",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Secondary",
+        "checked": "true",
+        "clickable": "true"
+      }
+    ]
+  },
+  "radio-group": {
+    "before": [
+      {
+        "label": "Express shipping",
+        "checked": "false",
+        "clickable": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Express shipping",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Express shipping",
+        "checked": "true",
+        "clickable": "true"
+      }
+    ]
+  },
+  "switch": {
+    "before": [
+      {
+        "label": "Wi-Fi",
+        "checked": "false",
+        "clickable": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Wi-Fi",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Wi-Fi",
+        "checked": "true",
+        "clickable": "true"
+      }
+    ]
+  },
+  "slider": {
+    "before": [
+      {
+        "regex": "^Volume(?:,\\s*|\\n)30(?:%|\\.0)?$",
+        "class": "android.widget.SeekBar"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "drag",
+        "target": {
+          "regex": "^Volume(?:,\\s*|\\n)30(?:%|\\.0)?$",
+          "class": "android.widget.SeekBar"
+        },
+        "startFraction": 0.3,
+        "endFraction": 0.75,
+        "duration": 400
+      }
+    ],
+    "after": [
+      {
+        "regex": "^Volume(?:,\\s*|\\n)(?:6[0-9]|7[0-9]|8[0-9])(?:%|\\.0)?$",
+        "class": "android.widget.SeekBar"
+      }
+    ]
+  },
+  "select": {
+    "before": [
+      {
+        "label": "Select a state"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Select a state"
+        }
+      },
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "California"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "California"
+      }
+    ]
+  },
+  "tabs": {
+    "before": [
+      {
+        "label": "General",
+        "selected": "true"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Notifications",
+          "selected": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Notifications",
+        "selected": "true"
+      },
+      {
+        "label": "Manage account activity and mentions."
+      }
+    ]
+  },
+  "motion-button": {
+    "before": [
+      {
+        "label": "Save changes"
+      },
+      {
+        "label": "Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Save changes"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Saved"
+      }
+    ]
+  },
+  "motion-checkbox": {
+    "before": [
+      {
+        "label": "Accept terms",
+        "checked": "false"
+      },
+      {
+        "label": "Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Accept terms",
+          "checked": "false"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Accepted"
+      },
+      {
+        "label": "Accept terms",
+        "checked": "true"
+      }
+    ]
+  },
+  "glass-button": {
+    "before": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Ready"
+      }
+    ],
+    "actions": [
+      {
+        "gesture": "tap",
+        "target": {
+          "label": "Continue"
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "Translucent fallback"
+      },
+      {
+        "label": "Glass status: Pressed"
+      }
+    ]
+  }
+}
