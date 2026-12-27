@@ -61,6 +61,15 @@ def prepare():
     with ZipFile(REFERENCE) as z:
         original = inventory(z)
         check(original[BEZEL] == BEZEL_HASH, "Original bezel digest")
+        # v19's importer serializes this manifest using json.dumps ASCII
+        # escaping. Require identical records before using those original bytes.
+        manifest = "native-videos/manifest.json"
+        tracked_manifest = DOCS / "public" / manifest
+        raw = z.read(manifest)
+        check(json.loads(raw) == json.loads(tracked_manifest.read_bytes()),
+              "The v19 recording catalog differs from the source checkout")
+        print("Identical v19 recording metadata", digest(tracked_manifest.read_bytes()), digest(raw))
+        tracked_manifest.write_bytes(raw)
         previews = [p for p in original if p.startswith("previews/")]
         check(len(previews) == 212 and all(p.endswith(".png") and len(Path(p).parts) == 2 for p in previews),
               "Unexpected v19 web preview set")
