@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "scope": "Kotlin Compose 133 families actual native theme debug APK captures; worker-qualified raw rows, not certification of exact motion parity or publication; independent review gate persists",
+  "productSourceCommit": "ccafd40fe480fb6872881ebcc90efd44415a8a1b",
+  "themeCaptureSourceCommit": "e5f8d478693a5a267466e88a36acffa72b589488",
+  "nativeBuildRun": 52050361816,
+  "apkArtifactId": 17951982940,
+  "apkSha256": "f450cafdef02c325858eaa840fb5fbf2e3159fa7f956733f613daf85b11eeb5e",
+  "sourceMap": {
+    "ref": "9120b63917a8265a870c685a180a62c7d035ac38",
+    "path": "motion-parity/kotlin/rerecord/catalog-source-map.json",
+    "blobSha": "f3d21012ab49953723ee79c029dce73d91169bb1"
+  },
+  "stats": {
+    "rows": 264,
+    "uniquePairKeys": 264,
+    "uniqueRawSha256": 264,
+    "sourceFamilies": 133,
+    "missing": [
+      "dark/date-picker",
+      "dark/motion-image-generation"
+    ],
+    "countByBatch": [
+      37,
+      39,
+      29,
+      35,
+      32,
+      25,
+      37,
+      30
+    ],
+    "packetCount": 11350,
+    "receiptMd5Count": 9560,
+    "fullReceiptCount": 117,
+    "nativeScreenrecord": 101,
+    "measuredFramebuffer": 163,
+    "presentationOnly": 30,
+    "autonomous": 4
+  },
+  "canonicalPrimary": "Always original rawEvidence.file. Batch1/2 convenience transcode is not primary and may have a different terminal sample duration. Batch3+ primary equals raw byte-for-byte.",
+  "receiptLimit": "Legacy default ffmpeg VFR MD5 receipts may omit dense decoded sample checksums; all original packets and PTS preserved. Batch8 explicit -fps_mode passthrough -enc_time_base 1:90000, one decoded checksum per original frame; counts shown per row. No artificial hold or interpolation.",
+  "motionQualification": "Actual route and theme; state-asserted inputs or presentation-only as recorded. Actual measured framebuffer captures preserve real sample PNG hashes and observed sampling time; not exact timing parity. No cursor in native recording. Native command host times not exact delivered input clock.",
+  "canonicalStandalonePending92": {
+    "count": 92,
+    "batches": [
+      6,
+      7,
+      8
+    ],
+    "review": "Do not publish until independently approved by parent; retain existing old site and prior source evidence."
+  },
+  "held": [
+    {
+      "key": "dark/date-picker",
+      "artifactId": 17956931590,
+      "sourceRunId": 52060929304,
+      "artifactSha256": "0456b1a0bdb2108f979cd9c15ba2af52945d6e59354bc7f08be371786786526f",
+      "error": "RuntimeError('Actual recorded terminal frame differs materially from observed settled state: 19.32')",
+      "diagnostics": [
+        {
+          "file": "dark/diagnostics/date-picker-after.png",
+          "sha256": "b1aa9096f654e4ce61f8f9d0a2f14ecc38aecfcae14d05bf2898cccf4a9ad946",
+          "bytes": 23380
+        },
+        {
+          "file": "dark/diagnostics/date-picker-after.xml",
+          "sha256": "190bc5ea536d49c12fcc629ac3e0426630e4629f326b85d04640bef9a4d2012c",
+          "bytes": 4153
+        },
+        {
+          "file": "dark/diagnostics/date-picker-before.png",
+          "sha256": "841a0194452c80e0af9719c1698817746d283d57fc9a08004e9d871d5434c999",
+          "bytes": 23877
+        },
+        {
+          "file": "dark/diagnostics/date-picker-before.xml",
+          "sha256": "17fd219931567e113b81f5f19a139b34664f8e56779e33126132ad7d086b0ede",
+          "bytes": 4155
+        },
+        {
+          "file": "dark/diagnostics/date-picker-last.png",
+          "sha256": "5717e1a9e96d42fbdb7d0814cab80681c4f988a012da547da7b3bace214f4e30",
+          "bytes": 69881
+        }
+      ],
+      "qualification": "HELD_DIAGNOSTICS_ONLY",
+      "reason": "Native date selection genuinely observed in actual before/after UI, but the final captured frame did not match settled state."
+    },
+    {
+      "key": "dark/motion-image-generation",
+      "artifactId": 17957097827,
+      "sourceRunId": 52060929304,
+      "artifactSha256": "bb1367ed067a6a3b29ce3d395690cb3ef2fd64f7511d4b7e1471b47b8185e0ce",
+      "error": "RuntimeError('Insufficient actual sampled frames 13, distinct 5')",
+      "diagnostics": [
+        {
+          "file": "dark/diagnostics/motion-image-generation-before.png",
+          "sha256": "d1b93c4f0cdb166354228c559a3bd9a8cf9f088890ffce52d014ea600356adc1",
+          "bytes": 52051
+        },
+        {
+          "file": "dark/diagnostics/motion-image-generation-before.xml",
+          "sha256": "88f7f938f619eea739f61758759e431440c73ff254521217430dbc347b2f1646",
+          "bytes": 4394
+        }
+      ],
+      "qualification": "HELD_DIAGNOSTICS_ONLY",
+      "reason": "Only 13 actual native framebuffer samples, 5 distinct, below unchanged acceptance threshold."
+    }
+  ],
+  "files": [
+    "batch-1.json",
+    "batch-2.json",
+    "batch-3.json",
+    "batch-4.json",
+    "batch-5.json",
+    "batch-6.json",
+    "batch-7.json",
+    "batch-8.json"
+  ]
+}
