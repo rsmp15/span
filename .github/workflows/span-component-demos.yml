@@ -108,8 +108,9 @@ jobs:
           cp -r out/. "$RUNNER_TEMP/pages-out/"
           rm -rf out
           mv "$RUNNER_TEMP/pages-out" out
-          find out/_next -name '*.css' -exec sed -i -E 's|(["'\''(])/fonts/|\1/span/fonts/|g' {} +
-          sed -i -E 's|href="/fonts/|href="/span/fonts/|g' out/index.html out/404.html
+          find out/_next -name '*.css' -exec sed -i -E 's|(["'\''(])/((fonts|frames)/)|\1/span/\2|g' {} +
+          sed -i -E 's|(["'\''(])/((fonts|frames)/)|\1/span/\2|g' out/index.html out/404.html
+          if grep -rnE '["'\''(]/(fonts|frames)/' out/_next --include='*.css'; then echo "Found unpatched root-relative CSS asset URL"; exit 1; fi
           touch out/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
