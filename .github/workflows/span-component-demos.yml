@@ -108,9 +108,27 @@ jobs:
           cp -r out/. "$RUNNER_TEMP/pages-out/"
           rm -rf out
           mv "$RUNNER_TEMP/pages-out" out
-          find out/_next -name '*.css' -exec sed -i -E 's|(["'\''(])/((fonts|frames)/)|\1/span/\2|g' {} +
-          sed -i -E 's|(["'\''(])/((fonts|frames)/)|\1/span/\2|g' out/index.html out/404.html
-          if grep -rnE '["'\''(]/(fonts|frames)/' out/_next --include='*.css'; then echo "Found unpatched root-relative CSS asset URL"; exit 1; fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          pattern = re.compile(r'(["\'(])/(fonts|frames)/')
+          files = list(Path('out/_next').rglob('*.css')) + [Path('out/index.html'), Path('out/404.html')]
+          changed = 0
+          for p in files:
+              if not p.exists():
+                  continue
+              text = p.read_text(encoding='utf-8')
+              updated, n = pattern.subn(r'\1/span/\2/', text)
+              if n:
+                  p.write_text(updated, encoding='utf-8')
+                  changed += n
+                  print(f'Patched {n} URL(s) in {p}')
+          assert changed > 0, 'Expected to patch /fonts/ and /frames/ URLs'
+          for p in Path('out/_next').rglob('*.css'):
+              left = pattern.findall(p.read_text(encoding='utf-8'))
+              assert not left, f'Unpatched URL(s) in {p}: {left}'
+          print(f'PASS patched {changed} total URL(s)')
+          PY
           touch out/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
