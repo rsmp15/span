@@ -6,6 +6,11 @@ on:
 permissions:
   contents: read
   actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   site:
     runs-on: ubuntu-24.04
@@ -19,6 +24,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
       - name: Verify all source recordings, cue identities and v20 content
         env:
           GH_TOKEN: ${{ github.token }}
@@ -88,3 +95,35 @@ jobs:
           name: span-desktop-phone
           path: packages/docs-web/test-output/films/
           retention-days: 14
+      - name: Rebuild Next.js shell for GitHub Pages basePath
+        env:
+          NEXT_PUBLIC_BASE_PATH: /span
+        run: |
+          rm -rf out/_next out/404 out/_not-found out/404.html out/index.html out/index.txt out/__next*.txt
+          mkdir -p "$RUNNER_TEMP/pages-out"
+          cp -r out/. "$RUNNER_TEMP/pages-out/"
+          rm -rf out
+          npm run build
+          test -s out/index.html
+          cp -r out/. "$RUNNER_TEMP/pages-out/"
+          rm -rf out
+          mv "$RUNNER_TEMP/pages-out" out
+          find out/_next/static/css -name '*.css' -exec sed -i 's|url("/fonts/|url("/span/fonts/|g' {} +
+          sed -i 's|href="/fonts/|href="/span/fonts/|g' out/index.html out/404.html
+          touch out/.nojekyll
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: packages/docs-web/out/
+
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: site
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
